@@ -11,7 +11,7 @@ import urllib.request
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-MAIN = ROOT / 'extensions/shared/src/main/java/app/morphe/extension'
+MAIN = ROOT / 'shared/common/src/main/java/app/morphe/extension'
 
 
 def method(source, name):

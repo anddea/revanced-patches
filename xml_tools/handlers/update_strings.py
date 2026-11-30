@@ -27,6 +27,7 @@ OTHER_APP: dict[str, str] = {
 
 def replace_element(existing_elem: ET.Element, new_elem: ET.Element) -> None:
     """Replace an element's contents while preserving its position in the tree."""
+    existing_elem.tag = new_elem.tag
     existing_elem.attrib.clear()
     existing_elem.attrib.update(new_elem.attrib)
     existing_elem[:] = new_elem[:]
@@ -52,7 +53,7 @@ def parse_string_elements(filtered_strings: dict[str, dict[str, str]]) -> dict[s
 
 def build_existing_elements(root: ET.Element) -> dict[str, ET.Element]:
     """Return existing named string elements from the root."""
-    return {name: elem for elem in root.findall(".//string[@name]") if (name := elem.get("name")) is not None}
+    return {name: elem for elem in root.findall("./*[@name]") if (name := elem.get("name")) is not None}
 
 
 def update_existing_strings(root: ET.Element, new_elements: dict[str, ET.Element]) -> int:
@@ -231,26 +232,6 @@ def create_updated_strings_file(
         logger.exception("Failed to create or write updated strings file: %s", output_path)
 
 
-def filter_host_strings(
-    keys_from_input: set[str],
-    source_strings: dict[str, dict[str, str]],
-    host_strings_path: Path,
-) -> dict[str, dict[str, str]]:
-    """Return the host strings that were requested by the input file."""
-    filtered_host_strings = {key: source_strings[key] for key in keys_from_input if key in source_strings}
-    missing_in_host = sorted(keys_from_input - filtered_host_strings.keys())
-
-    if missing_in_host:
-        logger.warning(
-            "The following keys from the input file were NOT found in the host strings file (%s):",
-            host_strings_path,
-        )
-        for key in missing_in_host:
-            logger.warning("  - %s", key)
-
-    return filtered_host_strings
-
-
 def process_language_directory(
     lang_dir: Path,
     initial_keys_to_consider: set[str],
@@ -303,40 +284,21 @@ def process(app: str, input_file_path: Path) -> None:
         logger.error("No keys extracted from the input file. Aborting update process.")
         return
 
-    # Get the source strings from the main host file
-    host_strings_path = settings.get_resource_path(app, "settings") / "host/values/strings.xml"
-    _, _, source_strings = XMLProcessor.parse_file(host_strings_path)
+    found_keys: set[str] = set()
+    for host_path, locales in settings.string_catalogs(app, include_translation_queues=True, include_shared=True).values():
+        _, _, source_strings = XMLProcessor.parse_file(host_path)
+        selected = {
+            key: data
+            for key, data in source_strings.items()
+            if key in keys_from_input and data.get("translatable") != "false"
+        }
+        found_keys.update(selected)
+        if selected:
+            for lang_dir in locales.values():
+                process_language_directory(lang_dir, set(selected), selected)
 
-    if not source_strings:
-        logger.error("Could not parse source strings from %s. Aborting.", host_strings_path)
-        return
-
-    # Filter the source strings based on the keys from the input file
-    # This dictionary holds the potential strings to write {key: {text: xml_string}}
-    filtered_host_strings = filter_host_strings(keys_from_input, source_strings, host_strings_path)
-
-    if not filtered_host_strings:
-        logger.error("None of the requested keys were found in the host strings file. No files will be generated.")
-        return
-
-    # Get the set of keys we might potentially write (those found in host)
-    initial_keys_to_consider = set(filtered_host_strings.keys())
-
-    # Process translation directories
-    translations_dir = settings.get_resource_path(app, "translations")
-    try:
-        if not translations_dir.is_dir():
-            logger.error("Translations directory not found: %s", translations_dir)
-            return
-
-        language_directories = [lang_dir for lang_dir in translations_dir.iterdir() if lang_dir.is_dir()]
-        for lang_dir in language_directories:
-            process_language_directory(lang_dir, initial_keys_to_consider, filtered_host_strings)
-
-        logger.info("Finished processing %d language directories.", len(language_directories))
-
-    except Exception:
-        logger.exception("An error occurred while processing translation directories for app '%s'", app)
+    for key in sorted(keys_from_input - found_keys):
+        logger.warning("No translatable string named '%s' found for %s.", key, app)
 
 
 def _copy_translation_directory(
@@ -386,66 +348,28 @@ def copy_between_apps(source_app: str, input_file_path: Path) -> None:
         logger.error("No keys extracted from the input file. Aborting copy process.")
         return
 
-    source_host_path = settings.get_resource_path(source_app, "settings") / "host/values/strings.xml"
-    _, _, source_host_strings = XMLProcessor.parse_file(source_host_path)
-    if not source_host_strings:
-        logger.error("Could not parse source strings from %s. Aborting.", source_host_path)
-        return
+    found_keys: set[str] = set()
+    target_catalogs = settings.string_catalogs(target_app, include_shared=True)
+    for kind, (source_host_path, source_locales) in settings.string_catalogs(source_app, include_shared=True).items():
+        _, _, source_strings = XMLProcessor.parse_file(source_host_path)
+        selected = {key: data for key, data in source_strings.items() if key in keys_from_input}
+        if not selected:
+            continue
 
-    strings_to_copy = filter_host_strings(keys_from_input, source_host_strings, source_host_path)
-    if not strings_to_copy:
-        logger.error("None of the requested keys were found in the source host file. Aborting copy process.")
-        return
+        target_host_path, target_locales = target_catalogs[kind]
+        if source_host_path == target_host_path:
+            # Shared and universal resources already serve both applications.
+            found_keys.update(selected)
+            continue
+        updated, added = merge_strings_file(target_host_path, selected)
+        if not (updated or added):
+            continue
+        found_keys.update(selected)
+        logger.info("Copied %d %s string(s) from %s to %s.", updated + added, kind, source_app, target_app)
 
-    target_host_path = settings.get_resource_path(target_app, "settings") / "host/values/strings.xml"
-    host_updated, host_added = merge_strings_file(target_host_path, strings_to_copy)
-    logger.info(
-        "Copied %d host string(s) from %s to %s (%d replaced, %d appended).",
-        len(strings_to_copy),
-        source_app,
-        target_app,
-        host_updated,
-        host_added,
-    )
+        translatable = {key for key, data in selected.items() if data.get("translatable") != "false"}
+        for language in sorted(source_locales.keys() & target_locales.keys()):
+            _copy_translation_directory(source_locales[language], target_locales[language], translatable)
 
-    source_translations_dir = settings.get_resource_path(source_app, "translations")
-    target_translations_dir = settings.get_resource_path(target_app, "translations")
-    if not source_translations_dir.is_dir():
-        logger.warning("Source translations directory not found: %s", source_translations_dir)
-        return
-    if not target_translations_dir.is_dir():
-        logger.warning("Target translations directory not found: %s", target_translations_dir)
-        return
-
-    source_languages = {path.name for path in source_translations_dir.iterdir() if path.is_dir()}
-    target_languages = {path.name for path in target_translations_dir.iterdir() if path.is_dir()}
-    matching_languages = sorted(source_languages & target_languages)
-
-    total_updated = 0
-    total_added = 0
-    for language in matching_languages:
-        updated_count, added_count = _copy_translation_directory(
-            source_translations_dir / language,
-            target_translations_dir / language,
-            set(strings_to_copy),
-        )
-        total_updated += updated_count
-        total_added += added_count
-
-    skipped_languages = sorted(source_languages - target_languages)
-    if skipped_languages:
-        logger.info(
-            "Skipped %d source translation language(s) not present in %s: %s",
-            len(skipped_languages),
-            target_app,
-            ", ".join(skipped_languages),
-        )
-
-    logger.info(
-        "Copied requested translations from %s to %s across %d matching language(s) (%d replaced, %d appended).",
-        source_app,
-        target_app,
-        len(matching_languages),
-        total_updated,
-        total_added,
-    )
+    for key in sorted(keys_from_input - found_keys):
+        logger.warning("Could not copy string '%s' from %s to %s.", key, source_app, target_app)

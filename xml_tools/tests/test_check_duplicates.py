@@ -31,3 +31,18 @@ class DuplicateStringTests(TestCase):
                 self.assertEqual(  # noqa: PT009 - Standard-library unittest assertion.
                     check_duplicates.find_duplicate_strings(Path("strings.xml")), expected,
                 )
+
+    def test_duplicate_keys_use_resource_identity(self) -> None:
+        """Allow identical display text and flag a repeated resource declaration."""
+        from tempfile import TemporaryDirectory
+
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "strings.xml"
+            path.write_text(
+                '<resources><string name="first">Same</string><string name="second">Same</string>'
+                '<string name="first">Different</string><plurals name="second">'
+                '<item quantity="other">%d items</item></plurals></resources>',
+                encoding="utf-8",
+            )
+            self.assertEqual(check_duplicates.find_duplicate_keys(path), ["first", "second"])  # noqa: PT009
+            self.assertEqual(check_duplicates.find_duplicate_keys(path, android=True), ["string/first"])  # noqa: PT009

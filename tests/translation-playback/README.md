@@ -7,7 +7,7 @@ python3 tests/translation-playback/run.py --java-home "$JAVA_HOME"
 python3 tests/translation-playback/run.py --java-home "$JAVA_HOME" --mutation
 ```
 
-The normal Android unit suite also runs `TranslationPlaybackStateTest` through `:extensions:shared:testDebugUnitTest`.
+The normal Android unit suite also runs `TranslationPlaybackStateTest` through `:shared:common:test`.
 
 ## Scope
 

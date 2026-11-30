@@ -44,7 +44,7 @@ class EnhancedXMLProcessor(XMLProcessor):
             # Store the full element tag as a string to preserve attributes,
             # formatting, and nested tags (e.g., <b>, <i>).
             strings_dict: dict[str, dict[str, str]] = {}
-            for elem in root.findall(".//string[@name]"):
+            for elem in root.findall("./*[@name]"):
                 # Tail text belongs to the resource layout, not the string. Comments,
                 # sorting and indentation can change it without changing the resource.
                 elem.tail = None
@@ -141,27 +141,37 @@ def apply_forced_strings(target_path: Path, strings_to_force: dict[str, dict[str
         True if the file was modified, False otherwise.
 
     """
-    if not target_path.exists() or not strings_to_force:
+    if not strings_to_force:
         return False
 
     log_path = f"{context}/{target_path.name}" if context else str(target_path)
     _, target_root, _ = XMLProcessor.parse_file(target_path)
     if target_root is None:
-        return False
+        if target_path.exists():
+            return False
+        target_root = ET.Element("resources")
 
     modified = False
-    target_elements = {elem.get("name"): elem for elem in target_root.findall(".//string[@name]")}
+    target_elements = {elem.get("name"): elem for elem in target_root.findall("./*[@name]")}
 
     for name, data in strings_to_force.items():
         # ruff: noqa: ERA001
         # try:
         new_elem = DefusedET.fromstring(data["text"])
-        if name in target_elements:
-            existing_elem = target_elements[name]
+        existing_elem = target_elements.get(name)
+        if new_elem.tag == "plurals":
+            quantities = {item.attrib["quantity"]: item for item in new_elem.findall("item")}
+            if existing_elem is not None and existing_elem.tag == "plurals":
+                quantities = {item.attrib["quantity"]: item for item in existing_elem.findall("item")} | quantities
+            if "other" not in quantities:
+                continue
+            new_elem[:] = list(quantities.values())
+        if existing_elem is not None:
             # Only modify if the content is actually different
             if XMLProcessor.element_to_string(existing_elem) != XMLProcessor.element_to_string(new_elem):
                 # Perform a deep replacement of the element's content and attributes
                 existing_elem.clear()
+                existing_elem.tag = new_elem.tag
                 existing_elem.attrib.update(new_elem.attrib)
                 existing_elem.text = new_elem.text
                 existing_elem.tail = new_elem.tail
@@ -204,7 +214,7 @@ def remove_strings_from_xml(file_path: Path, keys_to_remove: set[str], context: 
         return False
 
     # Find all elements to remove in one pass
-    elements_to_remove = [elem for elem in root.findall(".//string[@name]") if elem.get("name") in keys_to_remove]
+    elements_to_remove = [elem for elem in root.findall("./*[@name]") if elem.get("name") in keys_to_remove]
 
     if not elements_to_remove:
         return False
@@ -259,7 +269,7 @@ def update_or_create_xml(output_path: Path, strings_to_add: dict[str, str]) -> N
         _, existing_root, _ = XMLProcessor.parse_file(output_path)
         if existing_root is not None:
             root = existing_root
-            for elem in root.findall(".//string[@name]"):
+            for elem in root.findall("./*[@name]"):
                 if (name := elem.get("name")) is not None:
                     existing_keys.add(name)
 
@@ -327,7 +337,9 @@ def _process_language_dir(
     strings_for_update_xml = {
         name: xml
         for name, xml in host_changed_strings.items()
-        if name not in lang_diff_keys and name not in missing_keys
+        if name not in lang_diff_keys
+        and name not in missing_keys
+        and DefusedET.fromstring(xml).get("translatable") != "false"
     }
 
     if strings_for_update_xml:
@@ -386,21 +398,17 @@ def process(app: str) -> None:
         logger.exception("Execution failed: Script must be run within a Git repository.")
         return
 
-    host_strings_path = settings.get_resource_path(app, "settings/host/values/strings.xml")
-    translations_dir = settings.get_resource_path(app, "translations")
-
-    if not translations_dir.is_dir():
-        logger.warning("Translations directory not found, skipping: %s", translations_dir)
-        return
-
-    host_changed_strings = processor.get_changed_strings(host_strings_path)
-    if host_changed_strings:
-        logger.info("Found %d new/changed string(s) in host diff.", len(host_changed_strings))
-
     any_updates = False
-    for lang_dir in sorted(translations_dir.iterdir()):
-        if lang_dir.is_dir() and _process_language_dir(lang_dir, processor, host_changed_strings):
-            any_updates = True
+    for host_path, locales in settings.string_catalogs(app, include_translation_queues=True).values():
+        if not locales:
+            continue
+        host_changed_strings = processor.get_changed_strings(host_path)
+        if host_changed_strings:
+            logger.info("Found %d new/changed string(s) in %s.", len(host_changed_strings), host_path)
+
+        for lang_dir in locales.values():
+            if _process_language_dir(lang_dir, processor, host_changed_strings):
+                any_updates = True
 
     if not any_updates:
         logger.info("✅ No new diff updates to process for any language.")

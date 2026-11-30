@@ -27,13 +27,14 @@ jobs:
       - name: Cache Gradle
         uses: burrunan/gradle-cache-action@404534c34a2faa40430357a3183522a845b04f3b # v3.0.3
 
+      - name: Install the Reseam CLI
+        uses: ./.github/actions/reseam-cli
+
       - name: Build
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: ./gradlew :patches:buildAndroid --no-daemon
+        run: ./gradlew unsignedBundle --no-daemon
 
       - name: Upload artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           archive: false
-          path: patches/build/libs
+          path: build/reseam/unsigned

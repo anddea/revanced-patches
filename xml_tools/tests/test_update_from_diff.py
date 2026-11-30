@@ -40,6 +40,20 @@ class StringDiffTests(unittest.TestCase):
                 after = EnhancedXMLProcessor.parse_string(f"<resources>{changed}</resources>")[2]
                 self.assertNotEqual(before, after)  # noqa: PT009 - Standard-library unittest assertion.
 
+    def test_plural_changes_include_the_whole_resource(self) -> None:
+        """Track a plural by its name and retain quantities and placeholders."""
+        before = (
+            '<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">'
+            '<plurals name="count"><item quantity="one">One</item>'
+            '<item quantity="other"><xliff:g id="count">%d</xliff:g> items</item></plurals></resources>'
+        )
+        after = before.replace("items", "videos")
+        original = EnhancedXMLProcessor.parse_string(before)[2]
+        changed = EnhancedXMLProcessor.parse_string(after)[2]
+        self.assertEqual(set(changed), {"count"})  # noqa: PT009
+        self.assertNotEqual(original, changed)  # noqa: PT009
+        self.assertIn('<xliff:g id="count">%d</xliff:g> videos', changed["count"]["text"])  # noqa: PT009
+
 
 class EmptyUpdateTests(unittest.TestCase):
     """Remove empty queues even when no forced strings file exists."""
@@ -51,9 +65,9 @@ class EmptyUpdateTests(unittest.TestCase):
             patch.object(update_from_diff, "Settings") as settings_class,
             patch.object(update_from_diff, "GitDiffProcessor") as processor_class,
         ):
-            settings_class.return_value.get_resource_path.side_effect = [
-                lang_dir.parent / "host.xml", lang_dir.parent,
-            ]
+            settings_class.return_value.string_catalogs.return_value = {
+                "settings": (lang_dir.parent / "host.xml", {lang_dir.name: lang_dir}),
+            }
             processor_class.return_value.get_changed_strings.side_effect = [host_changes, lang_changes]
             update_from_diff.process("music")
 

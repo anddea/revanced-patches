@@ -56,10 +56,7 @@ TARGET_XML_FILES: tuple[str, ...] = (
     "updated_strings.xml",
 )
 
-settings_instance = Settings()
-
-SCRIPT_DIR = settings_instance.BASE_DIR
-SEARCH_DIRECTORIES = [str(SCRIPT_DIR.parent / "revanced-patches")]
+SEARCH_DIRECTORIES = [str(Settings().BASE_DIR)]
 ALLOWED_EXTENSIONS = (".kt", ".java", ".xml")
 
 
@@ -218,97 +215,43 @@ def find_string_usage(string_name: str) -> None:
         logger.info("String '%s' not found in any files.", string_name)
 
 
+def process_extra_translation_strings(app: str, *, remove: bool) -> None:
+    """Check localized resources against the defaults of their own catalog."""
+    for source_path, locales in Settings().string_catalogs(app, include_translation_queues=True).values():
+        _, source_root, source_strings = XMLProcessor.parse_file(source_path)
+        if source_root is None:
+            continue
+        for lang_dir in locales.values():
+            for filename in TARGET_XML_FILES:
+                path = lang_dir / filename
+                if not path.is_file():
+                    continue
+                _, root, _ = XMLProcessor.parse_file(path)
+                if root is None:
+                    continue
+                extra = [element for element in root if "name" in element.attrib
+                         and element.attrib["name"] not in source_strings]
+                if not extra:
+                    continue
+                logger.info("%s contains %d entries absent from %s", path, len(extra), source_path)
+                if remove:
+                    for element in extra:
+                        root.remove(element)
+                    XMLProcessor.write_file(path, root)
+
+
 def validate_translation_strings(app: str) -> None:
-    """Check if strings in translation directories exist in the main strings.xml.
-
-    Args:
-        app (str): The application identifier to process.
-
-    """
-    settings = Settings()
-    base_path = settings.get_resource_path(app, "settings")
-    source_path = base_path / "host/values/strings.xml"
-    translations = settings.get_resource_path(app, "translations")
-
-    try:
-        # Get source strings from main strings.xml
-        _, _, source_strings = XMLProcessor.parse_file(source_path)
-        source_keys = set(source_strings.keys())
-
-        # Check each translation file
-        for lang_dir in translations.iterdir():
-            if lang_dir.is_dir():
-                for filename in TARGET_XML_FILES:
-                    trans_path = lang_dir / filename
-                    if trans_path.exists():
-                        _, _, trans_strings = XMLProcessor.parse_file(trans_path)
-                        trans_keys = set(trans_strings.keys())
-                        extra_strings = trans_keys - source_keys
-                        if extra_strings:
-                            logger.info(
-                                "Translation file %s contains strings not in main strings.xml: %s",
-                                trans_path,
-                                sorted(extra_strings),
-                            )
-                        else:
-                            logger.info("All strings in %s exist in main strings.xml", trans_path)
-    except Exception:
-        logger.exception("Error during translation validation: ")
+    """Report localized entries without a default in their catalog."""
+    process_extra_translation_strings(app, remove=False)
 
 
 def remove_extra_translation_strings(app: str) -> None:
-    """Remove strings in translation directories that don't exist in the main strings.xml.
-
-    Args:
-        app (str): The application identifier to process.
-
-    """
-    logger.info("Starting process: Remove Unused Strings (Extra Validation)")
-
-    settings = Settings()
-    base_path = settings.get_resource_path(app, "settings")
-    source_path = base_path / "host/values/strings.xml"
-    translations = settings.get_resource_path(app, "translations")
-
-    try:
-        # Get source strings from main strings.xml
-        _, _, source_strings = XMLProcessor.parse_file(source_path)
-        source_keys = set(source_strings.keys())
-
-        # Check and update each translation file
-        for lang_dir in translations.iterdir():
-            if lang_dir.is_dir():
-                for filename in TARGET_XML_FILES:
-                    trans_path = lang_dir / filename
-                    if trans_path.exists():
-                        _, _, trans_strings = XMLProcessor.parse_file(trans_path)
-                        trans_keys = set(trans_strings.keys())
-                        extra_strings = trans_keys - source_keys
-                        if extra_strings:
-                            # Create new root with only valid strings
-                            new_root = ET.Element("resources")
-                            kept_strings = 0
-                            for name, data in sorted(trans_strings.items()):
-                                if name in source_keys:
-                                    string_elem = DefusedET.fromstring(data["text"])
-                                    new_root.append(string_elem)
-                                    kept_strings += 1
-                            # Write updated file
-                            XMLProcessor.write_file(trans_path, new_root)
-                            logger.debug(
-                                "Updated %s: removed %s strings, kept %s strings",
-                                trans_path,
-                                len(extra_strings),
-                                kept_strings,
-                            )
-                        else:
-                            logger.debug("No extra strings to remove in %s", trans_path)
-    except Exception:
-        logger.exception("Error during translation string removal: ")
+    """Remove localized entries without a default in their catalog."""
+    process_extra_translation_strings(app, remove=True)
 
 
 def process(app: str) -> None:
-    """Remove unused strings from XML files for a given application.
+    """Prune unused Android host strings and orphaned translations in all catalogs.
 
     Args:
         app (str): The application identifier to process.
@@ -326,7 +269,6 @@ def process(app: str) -> None:
     base_path = settings.get_resource_path(app, "settings")
 
     main_strings_path = base_path / "host/values/strings.xml"
-    translations_dir = settings.get_resource_path(app, "translations")
 
     try:
         if not main_strings_path.exists():
@@ -355,14 +297,14 @@ def process(app: str) -> None:
             process_xml_file(main_strings_path, unused_names)
 
             # Remove unused strings from all target files in all translation directories
-            for lang_dir in translations_dir.iterdir():
+            for lang_dir in settings.string_catalogs(app)["host"][1].values():
                 if lang_dir.is_dir():
                     for target_filename in TARGET_XML_FILES:
                         target_file = lang_dir / target_filename
                         if target_file.exists():
                             process_xml_file(target_file, unused_names)
 
-        remove_extra_translation_strings(app)
-
     except Exception:
         logger.exception("Error during processing: ")
+    finally:
+        remove_extra_translation_strings(app)

@@ -5,10 +5,10 @@
 from __future__ import annotations
 
 import logging
-import re
 from typing import TYPE_CHECKING
 
 from config.settings import Settings
+from utils.xml_processor import XMLProcessor
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -53,15 +53,8 @@ def extract_keys(path: Path) -> set[str]:
         set of extracted keys
 
     """
-    key_pattern = re.compile(r'name="(\w+)"')
-    keys_found: set[str] = set()
-
-    with path.open(encoding="utf-8") as file:
-        for line in file:
-            matches = key_pattern.findall(line)
-            keys_found.update(matches)
-
-    return keys_found
+    _, _, strings = XMLProcessor.parse_file(path)
+    return set(strings)
 
 
 def process(app: str, base_dir: Path) -> None:
@@ -73,18 +66,25 @@ def process(app: str, base_dir: Path) -> None:
 
     """
     settings = Settings()
-    base_path = settings.get_resource_path(app, "settings")
+    upstream = Settings()
+    upstream.BASE_DIR = base_dir.parent if base_dir.name == "patches" else base_dir
+    upstream_paths = {
+        path for path, _ in upstream.string_catalogs(app, include_shared=True).values() if path.is_file()
+    }
+    legacy_path = base_dir / "src/main/resources" / app / "settings/host/values/strings.xml"
+    if legacy_path.is_file():
+        upstream_paths.add(legacy_path)
+    if not upstream_paths:
+        logger.warning("No upstream string catalogs found in %s", base_dir)
+        return
 
-    # Define file paths using base_dir
-    prefs_path_1 = base_dir / "src/main/resources" / app / "settings/host/values/strings.xml"
-    prefs_path_2 = base_path / "host/values/strings.xml"
+    local_keys = set()
+    for path, _locales in settings.string_catalogs(app, include_shared=True).values():
+        for key in extract_keys(path):
+            local_keys.update((key, f"morphe_{key}", f"revanced_{key}"))
 
-    # Extract keys from both files
-    keys_1 = extract_keys(prefs_path_1)
-    keys_2 = extract_keys(prefs_path_2)
-
-    # Find missing keys
-    missing_keys = keys_1 - keys_2 - BLACKLIST
+    upstream_keys = set().union(*(extract_keys(path) for path in upstream_paths))
+    missing_keys = upstream_keys - local_keys - BLACKLIST
 
     # Log results
     if missing_keys:

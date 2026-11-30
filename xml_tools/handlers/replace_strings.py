@@ -5,18 +5,15 @@
 from __future__ import annotations
 
 import logging
-import shutil
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import Any
+from xml.etree import ElementTree as ET
 
 from defusedxml import ElementTree as DefusedET
 
 from config.settings import Settings
+from handlers import trs
 from utils.xml_processor import XMLProcessor
-
-if TYPE_CHECKING:
-    from pathlib import Path
-    from xml.etree import ElementTree as ET
 
 logger = logging.getLogger("xml_tools")
 
@@ -138,6 +135,8 @@ def update_strings(
         _, target_root, _ = XMLProcessor.parse_file(target_path)
         _, source_root, source_strings = XMLProcessor.parse_file(source_path)
 
+        if target_root is None and not target_path.exists():
+            target_root = ET.Element("resources")
         if target_root is None or source_root is None:
             logger.error("Failed to parse files: %s or %s", target_path, source_path)
             return
@@ -145,10 +144,11 @@ def update_strings(
         # Create a dictionary of existing elements
         existing_elements: dict[str, Any] = {
             elem.get("name"): elem  # type: ignore[dict-item]
-            for elem in target_root.findall(".//string")
+            for elem in target_root.findall("./*[@name]")
             if elem.get("name") is not None
         }
 
+        updated = False
         # Update existing strings or add new ones
         for original_name, data in source_strings.items():
             normalized_name = _normalize_morphe_string_name(original_name)
@@ -167,6 +167,9 @@ def update_strings(
                 continue
 
             for name in names_to_process:
+                if filter_keys is not None and name not in filter_keys:
+                    continue
+                updated = True
                 new_elem: Any = DefusedET.fromstring(data["text"])
                 new_elem.set("name", name)
                 _replace_morphe_brand_text(new_elem)
@@ -174,6 +177,7 @@ def update_strings(
                 if name in existing_elements:
                     existing_elem: Any = existing_elements[name]
                     # Replace attributes and children
+                    existing_elem.tag = new_elem.tag
                     existing_elem.attrib.clear()
                     existing_elem.attrib.update(new_elem.attrib)
                     existing_elem[:] = new_elem[:]
@@ -181,6 +185,9 @@ def update_strings(
                     existing_elem.tail = new_elem.tail
                 else:
                     target_root.append(new_elem)
+
+        if not updated:
+            return
 
         # Write updated file
         XMLProcessor.write_file(target_path, target_root)
@@ -190,16 +197,16 @@ def update_strings(
         logger.exception("Failed to update strings in %s: ", target_path)
 
 
-def update_base_strings(base_path: Path, rvx_base_path: Path) -> None:
+def update_base_strings(base_path: Path, rvx_base_path: Path, host_keys: set[str]) -> None:
     """Update the base strings.xml file from RVX source."""
     source_path = base_path / "host/values/strings.xml"
     rvx_source_path = rvx_base_path / "settings/host/values/strings.xml"
     if rvx_source_path.exists():
-        update_strings(source_path, rvx_source_path)
+        update_strings(source_path, rvx_source_path, filter_keys=host_keys)
     replace_morphe_brand_text_in_file(source_path)
 
 
-def sync_translations(translations_path: Path, rvx_base_path: Path) -> None:
+def sync_translations(translations_path: Path, rvx_base_path: Path, host_keys: set[str]) -> None:
     """Sync translation folders and strings from RVX source."""
     rvx_translations = rvx_base_path / "translations"
     if not rvx_translations.exists():
@@ -214,14 +221,8 @@ def sync_translations(translations_path: Path, rvx_base_path: Path) -> None:
         dest_strings_path = dest_lang_dir / "strings.xml"
         source_strings_path = lang_dir / "strings.xml"
 
-        if not dest_lang_dir.exists() and source_strings_path.exists():
-            dest_lang_dir.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(source_strings_path, dest_strings_path)
-            logger.info("Created new translation folder %s and copied strings.xml", lang)
-
-        # Update existing translation strings
-        if source_strings_path.exists() and dest_strings_path.exists():
-            update_strings(dest_strings_path, source_strings_path)
+        if source_strings_path.is_file():
+            update_strings(dest_strings_path, source_strings_path, filter_keys=host_keys)
 
 
 def update_translations_with_keys(
@@ -234,6 +235,10 @@ def update_translations_with_keys(
     source_base_path = base_dir / "src/main/resources/addresources"
     if not source_base_path.exists():
         source_base_path = base_dir / "patches/src/main/resources/addresources"
+
+    if not source_base_path.is_dir():
+        logger.warning("Upstream translations directory not found: %s", source_base_path)
+        return
 
     for lang_dir in translations_path.iterdir():
         if not lang_dir.is_dir():
@@ -252,6 +257,53 @@ def update_translations_with_keys(
             logger.warning("No matching source translation found for language: %s", lang_dir.name)
 
 
+def replace_module_translations(app: str, base_dir: Path, *, is_morphe: bool) -> None:
+    """Import translations into existing module keys, validating their resource format."""
+    upstream = Settings()
+    upstream.BASE_DIR = base_dir.parent if base_dir.name == "patches" else base_dir
+    upstream_catalogs = upstream.string_catalogs(app)
+    legacy_root = upstream.BASE_DIR / "patches/src/main/resources/addresources"
+    pending = {}
+    for kind, catalog in trs.catalogs_for(app).items():
+        if kind == "host":
+            continue
+        upstream_default, upstream_locales = upstream_catalogs[kind]
+        entries = trs.flat_entries({kind: catalog})
+        upstream_entries = trs.export_rows(kind, upstream_default, entries)
+        for qualifier, folder in catalog.locales.items():
+            locale = qualifier.removeprefix("values-")
+            sources = []
+            if upstream_default.is_file() and locale in upstream_locales:
+                sources = [upstream_locales[locale] / "strings.xml"]
+            elif is_morphe and legacy_root.is_dir() and kind == "settings":
+                sources = _find_source_translation_files(legacy_root, locale, app)
+            changes = {}
+            for source in sources:
+                for key, value in trs.export_rows(kind, source, entries).items():
+                    entry = entries.get(key)
+                    if entry is None or entry.resource.get("translatable") == "false":
+                        continue
+                    if upstream_default.is_file():
+                        upstream_value = upstream_entries.get(key)
+                        if upstream_value is None or (
+                            trs.equivalent_signature(entry, upstream_value)
+                            != trs.equivalent_signature(entry, entry.value)
+                        ):
+                            continue
+                    if is_morphe:
+                        value = trs.restore_legacy_placeholders(value, entry)
+                        _replace_morphe_brand_text(value)
+                    try:
+                        trs.validate(value, entry)
+                    except ValueError:
+                        continue
+                    changes[key] = (entry, value)
+            if changes:
+                pending[folder / "strings.xml"] = list(changes.values())
+    trs.write_locale_changes(pending)
+
+
+
 def process(app: str, base_dir: Path) -> None:
     """Process files to update strings and copy new translation folders.
 
@@ -267,66 +319,18 @@ def process(app: str, base_dir: Path) -> None:
 
     is_morphe = "morphe-patches" in str(base_dir)
 
-    # Update base strings file
-    update_base_strings(base_path, rvx_base_path)
+    replace_module_translations(app, base_dir, is_morphe=is_morphe)
 
-    # Handle translations
-    # ruff: noqa: ERA001
-    # additional_keys: set[str] = {
-    #     "revanced_hide_ask_button_summary_off",
-    #     "revanced_hide_ask_button_summary_on",
-    #     "revanced_hide_ask_button_title",
-    #     "revanced_hide_ask_section_summary_off",
-    #     "revanced_hide_ask_section_summary_on",
-    #     "revanced_hide_ask_section_title",
-    #     "revanced_hide_hype_button_summary_off",
-    #     "revanced_hide_hype_button_summary_on",
-    #     "revanced_hide_hype_button_title",
-    #     "revanced_hide_player_control_buttons_background_summary_off",
-    #     "revanced_hide_player_control_buttons_background_summary_on",
-    #     "revanced_hide_player_control_buttons_background_title",
-    #     "revanced_hide_promote_button_summary_off",
-    #     "revanced_hide_promote_button_summary_on",
-    #     "revanced_hide_promote_button_title",
-    #     "revanced_hide_shorts_hashtag_button_summary_off",
-    #     "revanced_hide_shorts_hashtag_button_summary_on",
-    #     "revanced_hide_shorts_hashtag_button_title",
-    #     "revanced_hide_shorts_preview_comment_summary_off",
-    #     "revanced_hide_shorts_preview_comment_summary_on",
-    #     "revanced_hide_shorts_preview_comment_title",
-    #     "revanced_swipe_lowest_value_enable_auto_brightness_overlay_text",
-    #     "revanced_swipe_overlay_minimal_style_summary_off",
-    #     "revanced_swipe_overlay_minimal_style_summary_on",
-    #     "revanced_swipe_overlay_minimal_style_title",
-    #     "revanced_swipe_overlay_progress_brightness_color_summary",
-    #     "revanced_swipe_overlay_progress_brightness_color_title",
-    #     "revanced_swipe_overlay_progress_color_invalid_toast",
-    #     "revanced_swipe_overlay_progress_color_summary",
-    #     "revanced_swipe_overlay_progress_color_title",
-    #     "revanced_swipe_overlay_progress_seek_color_summary",
-    #     "revanced_swipe_overlay_progress_seek_color_title",
-    #     "revanced_swipe_overlay_progress_speed_color_summary",
-    #     "revanced_swipe_overlay_progress_speed_color_title",
-    #     "revanced_swipe_overlay_progress_volume_color_summary",
-    #     "revanced_swipe_overlay_progress_volume_color_title",
-    #     "revanced_swipe_overlay_style_entry_1",
-    #     "revanced_swipe_overlay_style_entry_2",
-    #     "revanced_swipe_overlay_style_entry_3",
-    #     "revanced_swipe_overlay_style_entry_4",
-    #     "revanced_swipe_overlay_style_entry_5",
-    #     "revanced_swipe_overlay_style_entry_6",
-    #     "revanced_swipe_overlay_style_entry_7",
-    #     "revanced_swipe_overlay_style_title",
-    #     "revanced_swipe_show_circular_overlay_summary_off",
-    #     "revanced_swipe_show_circular_overlay_summary_on",
-    #     "revanced_swipe_show_circular_overlay_title",
-    #     "revanced_swipe_text_overlay_size_invalid_toast",
-    #     "revanced_swipe_text_overlay_size_summary",
-    #     "revanced_swipe_text_overlay_size_title",
-    # }
+    _, _, host_strings = XMLProcessor.parse_file(base_path / "host/values/strings.xml")
+    if not host_strings:
+        return
 
+    # Legacy upstream XML can feed the Android host catalog. ReSeam catalogs
+    # require matching string forms and XLIFF placeholder IDs.
+    update_base_strings(base_path, rvx_base_path, set(host_strings))
+    _, _, host_strings = XMLProcessor.parse_file(base_path / "host/values/strings.xml")
+    translatable = {name for name, data in host_strings.items() if data.get("translatable") != "false"}
     if is_morphe:
-        update_translations_with_keys(translations_path, base_dir, app)
-        # update_translations_with_keys(translations_path, base_dir, app, additional_keys)
+        update_translations_with_keys(translations_path, base_dir, app, translatable)
     else:
-        sync_translations(translations_path, rvx_base_path)
+        sync_translations(translations_path, rvx_base_path, translatable)

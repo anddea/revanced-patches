@@ -44,7 +44,9 @@ def compare_and_update(source_path: Path, dest_path: Path, missing_path: Path) -
     """
     try:
         # Parse source and destination files
-        _, _, source_strings = XMLProcessor.parse_file(source_path)
+        _, source_root, source_strings = XMLProcessor.parse_file(source_path)
+        if source_root is None:
+            return
         non_translatable = {name for name, data in source_strings.items() if data.get("translatable") == "false"}
         if non_translatable:
             for path in (dest_path, dest_path.parent / "forced_strings.xml", dest_path.parent / "updated_strings.xml"):
@@ -83,19 +85,11 @@ def process(app: str) -> None:
         app: Application name (youtube/music)
 
     """
-    settings = Settings()
-    source_path = settings.get_resource_path(app, "settings") / "host/values/strings.xml"
-    translations = settings.get_resource_path(app, "translations")
-
-    try:
-        for lang_dir in translations.iterdir():
-            if lang_dir.is_dir():
-                dest_path = lang_dir / "strings.xml"
-                missing_path = lang_dir / "missing_strings.xml"
-                updated_path = lang_dir / "updated_strings.xml"
-                compare_and_update(source_path, dest_path, missing_path)
-                XMLProcessor.cleanup_if_empty(missing_path)
-                XMLProcessor.cleanup_if_empty(updated_path)
-
-    except Exception:
-        logger.exception("Failed to process %s translations: ", app)
+    for source_path, locales in Settings().string_catalogs(app, include_translation_queues=True).values():
+        for lang_dir in locales.values():
+            dest_path = lang_dir / "strings.xml"
+            missing_path = lang_dir / "missing_strings.xml"
+            updated_path = lang_dir / "updated_strings.xml"
+            compare_and_update(source_path, dest_path, missing_path)
+            XMLProcessor.cleanup_if_empty(missing_path)
+            XMLProcessor.cleanup_if_empty(updated_path)
