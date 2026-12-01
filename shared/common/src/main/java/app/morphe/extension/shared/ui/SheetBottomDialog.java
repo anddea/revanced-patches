@@ -35,6 +35,7 @@ import java.util.List;
 
 import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.shared.utils.Utils;
+import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 
 /**
  * A utility class for creating a bottom sheet dialog that slides up from the bottom of the screen.
@@ -91,6 +92,9 @@ public class SheetBottomDialog {
         dialog.setAnimView(dragContainer);
         dialog.setAnimationDuration(animationDuration);
 
+        if (GlassMenusPatch.isPatchIncluded()) {
+            GlassMenusPatch.onSlideDialog(dialog);
+        }
         return dialog;
     }
 

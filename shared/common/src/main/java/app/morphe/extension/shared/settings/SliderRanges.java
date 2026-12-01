@@ -8,6 +8,7 @@ import app.morphe.extension.shared.settings.SeekBarRanges.SeekBarConfig;
 import app.morphe.extension.youtube.patches.LiveChatTranslatePatch;
 import app.morphe.extension.youtube.settings.CoreSettings;
 import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings;
+import app.morphe.extension.shared.settings.GlassMenusSettings;
 import app.morphe.extension.youtube.settings.LiveChatTranslationSettings;
 import app.morphe.extension.youtube.settings.PlayerAmbientModeSettings;
 import app.morphe.extension.youtube.settings.PlayerButtonsSettings;
@@ -25,6 +26,9 @@ public final class SliderRanges {
 
     public static void registerAll() {
         // YouTube
+        SeekBarRanges.register(new SeekBarConfig(GlassMenusSettings.glassMenusOpacity, 0, 100, 5, "%"));
+        SeekBarRanges.register(new SeekBarConfig(GlassMenusSettings.glassMenusBlur, 4, 60, 2, "dp"));
+        SeekBarRanges.register(new SeekBarConfig(GlassMenusSettings.glassMenusDim, 0, 80, 5, "%"));
         SeekBarRanges.register(new SeekBarConfig(GeneralNavigationBarSettings.navigationBarGlassHeight, 60, 160, 5, "%"));
         SeekBarRanges.register(new SeekBarConfig(GeneralNavigationBarSettings.navigationBarGlassWidth, 50, 100, 5, "%"));
         SeekBarRanges.register(new SeekBarConfig(GeneralNavigationBarSettings.navigationBarGlassButtonSpacing, 8, 96, 4, "dp"));

@@ -9,6 +9,7 @@ dependencies {
     compileOnly("androidx.core:core-ktx:1.13.1")
 
     implementation("androidx.javascriptengine:javascriptengine:1.1.1")
+    implementation("org.lsposed.hiddenapibypass:hiddenapibypass:6.1")
     implementation("org.apache.commons:commons-collections4:4.6.0")
     implementation("com.google.code.gson:gson:2.15.0")
     implementation("org.apache.commons:commons-lang3:3.22.0")
