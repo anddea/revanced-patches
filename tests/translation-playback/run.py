@@ -33,7 +33,11 @@ KOTLIN_DEPENDENCIES = [
     ('org/jetbrains/annotations/13.0/annotations-13.0.jar', 'ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478'),
 ]
 EXTRACTED = {
-    'YandexAudioMethods': ('VoiceOverTranslationPatch', ['setVideoTime', 'pauseAudio', 'resumeAudio', 'shouldPlayTranslationAudio', 'applyPlaybackSpeedToPlayer', 'onAudioCompleted']),
+    'YandexAudioMethods': ('VoiceOverTranslationPatch', [
+        'setVideoTime', 'pauseAudio', 'resumeAudio', 'startPlaybackAfterSeek', 'cancelPendingSeekStart',
+        'isCurrentTranslationRequest', 'isCurrentTranslationRequestGeneration',
+        'shouldPlayTranslationAudio', 'applyPlaybackSpeedToPlayer', 'onAudioCompleted',
+    ]),
     'YandexRequestMethods': ('VoiceOverTranslationPatch', ['requestTranslation', 'pollTranslation', 'handleAudioRequested']),
     'NativePlaybackMethods': ('../../shared/VideoInformation', ['isPlayerPlaying']),
     'TtsPlaybackMethods': ('TtsEngine', ['pause', 'resume', 'startPlayer', 'setPlaybackRate', 'startPreparedPlayback', 'onPlaybackCompleted']),
@@ -86,10 +90,13 @@ def extract_method(source, name):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--yandex-audio', action='store_true', help='Run the Yandex audio synchronization tests only')
     parser.add_argument('--mutation', action='store_true')
     parser.add_argument('--java-home', default=os.environ.get('JAVA_HOME'))
     parser.add_argument('--output', type=Path, default=ROOT / 'build/translation-playback-tests')
     args = parser.parse_args()
+    if args.yandex_audio and args.mutation:
+        parser.error('--yandex-audio cannot be combined with --mutation')
     java = str(Path(args.java_home) / 'bin/java') if args.java_home else 'java'
     javac = str(Path(args.java_home) / 'bin/javac') if args.java_home else 'javac'
     output = args.output.resolve()
@@ -99,7 +106,10 @@ def main():
     for directory in (dependencies, generated, classes):
         directory.mkdir(parents=True, exist_ok=True)
     jars = []
-    for coordinate, expected_hash in DEPENDENCIES[:None if args.mutation else 2] + KOTLIN_DEPENDENCIES:
+    required_jars = DEPENDENCIES[:None if args.mutation else 2]
+    if not args.yandex_audio:
+        required_jars += KOTLIN_DEPENDENCIES
+    for coordinate, expected_hash in required_jars:
         path = dependencies / Path(coordinate).name
         if not path.exists():
             with urllib.request.urlopen('https://repo.maven.apache.org/maven2/' + coordinate) as response:
@@ -107,7 +117,9 @@ def main():
         if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
             raise ValueError(f'Dependency checksum mismatch: {path.name}')
         jars.append(path)
-    for target, (origin, methods) in EXTRACTED.items():
+    targets = ('YandexAudioMethods',) if args.yandex_audio else EXTRACTED
+    for target in targets:
+        origin, methods = EXTRACTED[target]
         source = (MAIN / RELATIVE_PACKAGE / f'{origin}.java').read_text()
         body = '\n'.join(extract_method(source, method) for method in methods)
         if target == 'YandexAudioMethods':
@@ -130,6 +142,14 @@ def main():
                 body += '\n    static void ' + name + '(MediaPlayer player, MediaPlayer mp, long requestId, String videoId) {' + callback + '\n    }'
         template = (HERE / f'{target}.java.in').read_text()
         (generated / f'{target}.java').write_text(template.replace('// PRODUCTION_METHODS', body))
+    if args.yandex_audio:
+        fixtures = HERE / 'fixtures' / Path(PACKAGE.replace('.', '/'))
+        sources = [generated / 'YandexAudioMethods.java', fixtures / 'YandexAudioMethodsTest.java']
+        classpath = os.pathsep.join(map(str, [classes, *jars]))
+        subprocess.run([javac, '-cp', classpath, '-d', str(classes), *map(str, sources)], check=True)
+        subprocess.run([java, '-cp', classpath, 'org.junit.runner.JUnitCore',
+                        PACKAGE + '.YandexAudioMethodsTest'], check=True)
+        return
     preference = (MAIN / 'app/morphe/extension/shared/settings/preference/AbstractPreferenceFragment.java').read_text()
     listener = re.search(r'    private final SharedPreferences.OnSharedPreferenceChangeListener listener = .*?\n    };', preference, re.S)
     if listener is None:

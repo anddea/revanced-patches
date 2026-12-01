@@ -531,7 +531,7 @@ public class VotApiClient {
             oauthToken = null;
         }
 
-        String cacheKey = videoUrl + "|" + sourceLang + "|" + targetLang + "|" + useLiveVoices;
+        String cacheKey = translationCacheKey(videoUrl, sourceLang, targetLang, useLiveVoices);
         CachedResult cached = translationCache.get(cacheKey);
         if (cached != null && !cached.isExpired()) {
             Logger.printDebug(() -> "VOT cache hit: " + cacheKey);
@@ -908,6 +908,17 @@ public class VotApiClient {
         }
         resetSession();
         clearTranslationCache();
+    }
+
+    private static String translationCacheKey(
+            String videoUrl, String sourceLang, String targetLang, boolean useLiveVoices) {
+        return videoUrl + "|" + sourceLang + "|" + targetLang + "|" + useLiveVoices;
+    }
+
+    /** Discards the cached result so recovery can request a fresh audio URL. */
+    static void invalidateTranslationCacheEntry(String videoUrl, String sourceLang, String targetLang) {
+        boolean useLiveVoices = VoiceOverTranslationYandexSettings.votUseLiveVoices.getValue();
+        translationCache.remove(translationCacheKey(videoUrl, sourceLang, targetLang, useLiveVoices));
     }
 
     /** Clears completed translation results, for example after changing the worker host. */
