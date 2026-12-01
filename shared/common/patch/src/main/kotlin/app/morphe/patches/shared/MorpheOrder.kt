@@ -5,6 +5,7 @@ import app.morphe.extension.music.patches.bindings.ForceOriginalAudioPatch as Mu
 import app.morphe.extension.music.patches.bindings.MusicGlassMiniplayer
 import app.morphe.extension.music.patches.downloads.bindings.LocalDownloadManager
 import app.morphe.extension.music.patches.flyout.bindings.FlyoutPatch
+import app.morphe.extension.music.patches.applemusicartwork.bindings.AppleMusicArtworkPatch
 import app.morphe.extension.music.patches.lyrics.bindings.LockScreenLyrics
 import app.morphe.extension.music.patches.lyrics.bindings.LyricsPatch
 import app.morphe.extension.music.patches.lyrics.bindings.MiniPlayerLyrics
@@ -131,6 +132,8 @@ private val placedOrder = listOf(
     ShortsPatch.setNavigationBar,
     LocalDownloadManager.onSetMetadata,
     LyricsPatch.onSetMetadata,
+    AppleMusicArtworkPatch.onSetMetadata,
+    AppleMusicArtworkPatch.onSetPlaybackState,
     MiniPlayerLyrics.onMediaSessionSetMetadata,
     LockScreenLyrics.onMediaSessionSetMetadata,
     MusicGlassMiniplayer.onSetPlaybackState,

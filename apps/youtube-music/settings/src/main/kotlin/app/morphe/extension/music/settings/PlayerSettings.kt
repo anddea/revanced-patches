@@ -214,6 +214,7 @@ object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
     val enableSwipeToDismissMiniplayer by
         toggle(default = true, key = "revanced_enable_swipe_to_dismiss_miniplayer")
     val enableThickSeekbar by toggle(default = true, key = "revanced_enable_thick_seekbar")
+    val appleMusicArtwork by toggle(default = false, key = "revanced_apple_music_artwork")
     val enableZenMode by
         toggle(
             default = false,
