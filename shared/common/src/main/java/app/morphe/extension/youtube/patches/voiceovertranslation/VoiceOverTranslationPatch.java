@@ -48,6 +48,7 @@ import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
 import app.reseam.runtime.Export;
 
 import app.morphe.extension.youtube.settings.VoiceOverTranslationYandexSettings;
+import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.SettingValues;
 import static app.morphe.extension.shared.utils.Utils.showToastShort;
 
@@ -778,7 +779,7 @@ public class VoiceOverTranslationPatch {
             FileOutputStream fos = null;
             try {
                 URL url = new URL(urlToFetch);
-                conn = (HttpURLConnection) url.openConnection();
+                conn = Requester.openHttpConnection(url);
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("Range", "bytes=0-");
                 conn.setRequestProperty("User-Agent", PROXY_USER_AGENT);

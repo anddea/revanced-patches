@@ -12,7 +12,7 @@ dependencies {
     implementation("org.apache.commons:commons-collections4:4.6.0")
     implementation("com.google.code.gson:gson:2.15.0")
     implementation("org.apache.commons:commons-lang3:3.22.0")
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
     implementation("com.google.protobuf:protobuf-javalite:4.36.2")
 
     testImplementation("junit:junit:4.13.2")
