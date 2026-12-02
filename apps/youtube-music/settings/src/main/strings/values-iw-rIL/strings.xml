@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="sb_toast_on_connection_error">הצג התראות שגיאת חיבור</string>
     <string name="app_refresh_rate_default">ברירת מחדל</string>
+    <string name="apple_music_artwork">עטיפה מונפשת של Apple Music</string>
+    <string name="apple_music_artwork_summary">מציג עטיפות אלבומים מונפשות בנגן. שולח ל-Apple Music את שמות השירים, האמנים והאלבומים ואת המדינה של המכשיר לצורך חיפוש, גם בזמן ניגון ברקע. Apple מקבלת גם את כתובת ה-IP שלך. העטיפות נשמרות במטמון במכשיר הזה</string>
     <string name="change_share_sheet">"שינוי תפריט שיתוף"</string>
     <string name="change_start_page">"דף התחלה"</string>
     <string name="change_start_page_default">ברירת מחדל</string>
@@ -10,6 +11,16 @@
     <string name="change_start_page_library">ספרייה</string>
     <string name="change_start_page_search">חיפוש</string>
     <string name="change_start_page_subscriptions">מינויים</string>
+    <string name="crossfade_duration_milliseconds_1000">שנייה אחת</string>
+    <string name="crossfade_duration_milliseconds_10000">10 שניות</string>
+    <string name="crossfade_duration_milliseconds_2000">2 שניות</string>
+    <string name="crossfade_duration_milliseconds_3000">3 שניות</string>
+    <string name="crossfade_duration_milliseconds_4000">4 שניות</string>
+    <string name="crossfade_duration_milliseconds_5000">5 שניות</string>
+    <string name="crossfade_duration_milliseconds_6000">6 שניות</string>
+    <string name="crossfade_duration_milliseconds_7000">7 שניות</string>
+    <string name="crossfade_duration_milliseconds_8000">8 שניות</string>
+    <string name="crossfade_duration_milliseconds_9000">9 שניות</string>
     <string name="custom_filter">הפעל מסנן מותאם אישית</string>
     <string name="custom_filter_strings">מסנן מותאם אישית</string>
     <string name="custom_filter_strings_summary">רשימה של מחרוזות בונה נתיב רכיבים לסינון מופרדות על ידי שורות חדשות</string>
@@ -18,12 +29,27 @@
     <string name="hide_account_menu">הפעל מסנן תפריט תחתון: ספרייה / שלך</string>
     <string name="hide_account_menu_filter_strings">מסנן תפריט תחתון: ספרייה / שלך</string>
     <string name="hide_account_menu_filter_strings_summary">הזן את שמות התפריטים התחתונים של הספרייה שעל פיהם תסנן, מופרדים בשורות חדשות</string>
+    <string name="hide_action_button_comment">הסתר לחצן תגובות</string>
+    <string name="hide_action_button_download">הסתר לחצן הורדה</string>
+    <string name="hide_action_button_share">הסתר לחצן שיתוף</string>
     <string name="hide_general_ads">הסתר מודעות כלליות</string>
     <string name="hide_handle">הסתר שם משתמש</string>
     <string name="hide_navigation_bar">הסתר סרגל ניווט</string>
+    <string name="hide_navigation_explore_button">הסתר כפתור חקור</string>
     <string name="hide_paid_promotion_label">הסתר תווית \'כולל קידום ממומן\'</string>
+    <string name="lyrics_caption_cookies">עוגיות כתוביות</string>
+    <string name="lyrics_deepl_api_key">מפתח API של DeepL</string>
+    <string name="lyrics_translation_language">שפת תרגום</string>
     <string name="morphe_app_refresh_rate_default">"ברירת מחדל"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"נסה לסגור את MicroG בכפייה"</string>
+    <string name="morphe_music_navigation_bar_glass_preview_home">"בית"</string>
+    <string name="morphe_music_navigation_bar_glass_size_button_spacing">מרווח כפתורים</string>
+    <string name="morphe_music_navigation_bar_glass_size_height">"גובה"</string>
+    <string name="morphe_music_navigation_bar_glass_size_width">"רוחב מקסימלי"</string>
+    <string name="morphe_sb_new_segment_choose_category">"בחר את קטגוריית המקטע"</string>
+    <string name="morphe_sb_new_segment_confirm_submit">"שלח"</string>
+    <string name="morphe_sb_new_segment_start_is_before_end">"התחלה חייבת להיות לפני הסוף"</string>
+    <string name="morphe_sb_new_segment_title">"מקטע חדש של SponsorBlock"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"כיבוי הגדרה זו עלול לגרום לבעיות השמעה"</string>
     <string name="navigation_bar_glass">הפעל שורת ניווט מזכוכית</string>
     <string name="navigation_bar_glass_button_spacing">מרווח כפתורים</string>
@@ -126,6 +152,11 @@
     <string name="sb_skip_automatically">דלג באופן אוטומטי</string>
     <string name="sb_skip_automatically_once">דלג באופן אוטומטי פעם אחת</string>
     <string name="sb_skip_ignore">השבת</string>
+    <string name="sb_toast_on_connection_error">הצג התראות שגיאת חיבור</string>
+    <string name="section_revanced_sb_diff_segments">שנה התנהגות מקטע</string>
+    <string name="settings_menu_filter_screen">"מסנן תפריט הגדרות"</string>
+    <string name="settings_menu_filter_screen_summary">הסתר פריטים ממסך ההגדרות הסטנדרטי של האפליקציה לפי השם הגלוי שלהם</string>
+    <string name="settings_menu_filter_strings">"מסנן תפריט הגדרות"</string>
     <string name="spoof_app_version">"זייף גרסת אפליקציה"</string>
     <string name="spoof_video_streams_client_type">לקוח ברירת מחדל</string>
 </resources>

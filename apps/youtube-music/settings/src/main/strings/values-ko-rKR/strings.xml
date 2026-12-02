@@ -7,7 +7,8 @@
     <string name="app_info">앱 정보</string>
     <string name="app_info_summary">앱 이름, 앱 버전, 패치 버전 및 패치된 날짜를 확인하려면 여기를 탭하세요</string>
     <string name="app_refresh_rate_default">기본값</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Apple Music 애니메이션 아트워크</string>
+    <string name="apple_music_artwork_summary">플레이어에 움직이는 앨범 표지를 표시합니다. 백그라운드 재생 중에도 검색을 위해 곡 제목, 아티스트, 앨범 이름, 기기의 국가 정보를 Apple Music으로 전송합니다. Apple은 IP 주소도 수신합니다. 앨범 표지는 이 기기에 캐시됩니다</string>
     <string name="change_action_bar_position">작업 버튼바 위치 변경</string>
     <string name="change_action_bar_position_summary">작업 버튼바가 재생 버튼 아래로 이동합니다</string>
     <string name="change_miniplayer_color">미니 플레이어 색상 변경</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">좋아요 표시한 음악</string>
     <string name="change_start_page_podcasts">팟캐스트</string>
     <string name="change_start_page_samples">샘플</string>
+    <string name="change_start_page_search">검색</string>
     <string name="change_start_page_subscriptions">"구독"</string>
     <string name="change_start_page_summary">앱 시작 페이지를 변경합니다</string>
     <string name="crossfade_about">정보</string>
@@ -79,7 +81,6 @@
     <string name="dark_theme">앱 테마</string>
     <string name="dark_theme_custom_color">사용자 정의 테마 색상</string>
     <string name="dark_theme_custom_color_summary">사용자 정의가 선택된 경우에 사용됩니다</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">기본 동영상 재생 속도</string>
     <string name="default_video_quality_mobile">모바일 네트워크 이용 시 기본 동영상 화질</string>
     <string name="default_video_quality_wifi">Wi-Fi 이용 시 기본 동영상 화질</string>
@@ -286,11 +287,13 @@
     <string name="lyrics_allow_transliteration_summary">가사 소스에서 제공하는 비라틴 문자 발음을 허용합니다; 이 설정을 비활성화하면 라틴 문자, 악센트가 있는 문자 및 성조 숫자만 유지합니다</string>
     <string name="lyrics_blur_inactive">비활성 줄 흐리게 처리</string>
     <string name="lyrics_blur_inactive_summary">현재 노래하고 있지 않은 모든 줄을 부드럽게 흐리게 처리하며, 멀어질수록 더 흐리게 표시합니다 (Android 12 및 이후 버전). Android 12 이전 버전에서는 비활성 줄이 선명하게 유지됨</string>
+    <string name="lyrics_caption_cookies">자막 쿠키</string>
     <string name="lyrics_clear_cache">저장된 가사 지우기</string>
     <string name="lyrics_credit_line_regex">정보 줄 마커</string>
     <string name="lyrics_credit_line_regex_summary">가사가 잘못 필터링되어 하단으로 내려가는 경우 이 설정을 조정하거나 비워 두세요. 쉼표로 구분된 마커: 마커가 포함된 줄에 콜론(:)이 뒤따르면 해당 줄은 크레딧 정보로 간주되어 하단에 표시됩니다. 비워두면 비활성화됩니다</string>
     <string name="lyrics_custom_regex">메타데이터 정규식</string>
     <string name="lyrics_custom_regex_summary">가사를 검색하기 전과 두 제목이 일치하는지 판단할 때 제목, 아티스트, 앨범에 적용할 정규식입니다. 비워 두면 두 기능 모두 비활성화됩니다. 기본값은 \'Official Video\', \'Remaster\', \'【插曲】\', \'- Topic\'과 같은 불필요한 문구를 제거합니다</string>
+    <string name="lyrics_deepl_api_key">DeepL API 키</string>
     <string name="lyrics_duet_opposite_side">듀엣 반대편 정렬</string>
     <string name="lyrics_duet_opposite_side_summary">듀엣 곡에서 두 번째 가수를 반대쪽 가장자리에 배치합니다. 두 가수 모두 같은 쪽에 유지하려면 이 설정을 끔</string>
     <string name="lyrics_dynamic_background">동적 배경</string>
@@ -384,6 +387,7 @@
     <string name="miniplayer_glass_artwork_padding">아트워크 패딩</string>
     <string name="miniplayer_glass_blur">글래스 블러</string>
     <string name="miniplayer_glass_blur_summary">글래스 미니 플레이어 뒤의 페이지가 얼마나 블러 처리되는지 설정합니다(Android 14 이상). 0으로 설정하면 페이지가 선명하게 보이며, Android 14 이전 버전에서는 페이지가 가려짐</string>
+    <string name="miniplayer_glass_bottom_spacing">하단 간격</string>
     <string name="miniplayer_glass_corner_radius">모서리 곡률</string>
     <string name="miniplayer_glass_hide_progress_bar">진행 표시줄 숨기기</string>
     <string name="miniplayer_glass_hide_progress_bar_summary">글래스 미니 플레이어 하단의 진행 표시줄을 숨김</string>
@@ -399,7 +403,6 @@
     <string name="morphe_app_refresh_rate_default">"기본값"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"이 기능이 작동하지 않는다면, MicroG를 강제로 종료하세요"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"music.apple.com에서 media-user-token 쿠키를 붙여넣으세요\n\n단계:\n1. music.apple.com에 회원 사용자로 로그인합니다\n2. 개발자 도구 → 애플리케이션 → 쿠키 → music.apple.com을 엽니다\n3. \'media-user-token\' 값을 복사합니다"</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token이 삭제됨"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: 잘못된 media-user-token - 확인 후 다시 시도하세요"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token이 저장됨"</string>
@@ -410,7 +413,9 @@
     <string name="morphe_music_crossfade_about_credit_title">"크레딧"</string>
     <string name="morphe_music_crossfade_about_how_summary">"크로스페이드는 한 곡의 끝부분과 다음 곡의 시작 부분을 겹쳐 재생하는 기능으로, 설정한 지속 시간과 곡선에 따라 크로스페이드를 적용합니다\n\n이 기능은 자동 다음 곡 재생과 수동으로 곡을 건너뛸 때 작동하며, 각각 별도로 활성화하거나 비활성화할 수 있습니다. 자동 다음 곡 재생에서는 곡이 끝나기 몇 초 전부터 크로스페이드가 시작됩니다"</string>
     <string name="morphe_music_crossfade_about_how_title">"작동 방식"</string>
-    <string name="morphe_music_crossfade_about_known_summary">"첫 번째 트랙으로 설정된 뮤직비디오나 현재 재생목록 외부에서 시작된 뮤직비디오는 오디오 전용 모드가 적용되기 전까지 잠시 동영상으로 표시될 수 있습니다\n\n뮤직비디오를 시청하기 위해 크로스페이드를 일시 중지하면 일부 동영상(자체 오디오를 사용하는 동영상)이 검은 화면으로 표시될 수 있습니다. 이를 방지하려면 트랙을 선택하기 전에 크로스페이드를 일시 중지하세요"</string>
+    <string name="morphe_music_crossfade_about_known_summary">"첫 번째 트랙으로 설정된 뮤직비디오나 현재 재생목록 외부에서 시작된 뮤직비디오는 오디오 전용 모드가 적용되기 전까지 잠시 동영상으로 표시될 수 있습니다
+
+뮤직비디오를 시청하기 위해 크로스페이드를 일시 중지하면 일부 동영상(자체 오디오를 사용하는 동영상)이 검은 화면으로 표시될 수 있습니다. 이를 방지하려면 트랙을 선택하기 전에 크로스페이드를 일시 중지하세요"</string>
     <string name="morphe_music_crossfade_about_known_title">"알려진 문제점"</string>
     <string name="morphe_music_crossfade_about_quirks_summary">"크로스페이드가 활성화되어 있으면 뮤직비디오는 오디오만 재생됩니다. 셔플 버튼을 길게 탭하여 크로스페이드를 일시 중지하면 동영상을 시청할 수 있습니다\n\n재생이 시작된 뮤직비디오는 다음 곡이 재생될 때까지 동영상 모드로 유지됩니다\n\n페이드 지속 시간보다 재생 시간이 짧은 곡에는 크로스페이드가 적용되지 않습니다\n\n전환 중에는 잠금 화면이나 알림에 이전 상태가 일시적으로 표시될 수 있습니다\n\n뮤직비디오를 시청하기 위해 크로스페이드를 일시 중지하면 일부 동영상 화면이 검게 표시될 수 있습니다. 이를 방지하려면 곡을 선택하기 전에 크로스페이드를 일시 중지하세요"</string>
     <string name="morphe_music_crossfade_about_quirks_title">"제한 사항"</string>
@@ -428,7 +433,6 @@
     <string name="morphe_music_crossfade_resumed_toast">"크로스페이드를 다시 시작하였습니다"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"크로스페이드가 활성화된 동안에는 동영상 모드를 사용할 수 없습니다"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer에서 arl 쿠키를 붙여넣으세요\n\n단계:\n1. deezer.com에 로그인합니다\n2. 개발자 도구 → 애플리케이션 → 쿠키 → deezer.com을 엽니다\n3. \'arl\' 값을 복사합니다"</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl 삭제됨"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: 잘못된 arl - 확인 후 다시 시도하세요"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl 저장됨"</string>
@@ -465,7 +469,7 @@
     <string name="morphe_music_lyrics_ai_config_status_failed">"<xliff:g id="arg1">%1$s</xliff:g>: 연결 실패. 설정을 확인하세요"</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid">"설정이 불완전하거나 제공자가 설정을 거부하였습니다"</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid_url">"기본 URL은 http:// 또는 https://로 시작해야 합니다"</string>
-    <string name="morphe_music_lyrics_ai_config_status_validating">"연결 유효성을 검사하는 중…"</string>
+    <string name="morphe_music_lyrics_ai_config_status_validating">연결 유효성을 검사하는 중…</string>
     <string name="morphe_music_lyrics_ai_config_test_connection">"연결 테스트"</string>
     <string name="morphe_music_lyrics_ai_config_toast_saved">"설정이 저장되었습니다"</string>
     <string name="morphe_music_lyrics_ai_prompt_dialog_hint">"자리 표시자: {task}, {language}, {title}, {artist}, {count}, {lines}. 알 수 없는 항목은 입력한 그대로 유지됩니다"</string>
@@ -576,12 +580,13 @@
     <string name="morphe_music_lyrics_translated_by_ai">"<xliff:g id="arg1">%1$s</xliff:g>에 의해 번역됨"</string>
     <string name="morphe_music_lyrics_translated_by_google">"Google에 의해 번역됨"</string>
     <string name="morphe_music_lyrics_translating">"번역하는 중…"</string>
-    <string name="morphe_music_lyrics_translation_language_title">"번역 언어"</string>
+    <string name="morphe_music_lyrics_translation_language_title">번역 언어</string>
     <string name="morphe_music_lyrics_translation_target_language">"번역 대상 언어:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_use_ai_section_title">"AI로 섹션 감지"</string>
+    <string name="morphe_music_lyrics_use_ai_section_title">AI로 섹션 감지</string>
     <string name="morphe_music_lyrics_with_ruby_provider">"<xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$s</xliff:g> 포함)"</string>
     <string name="morphe_music_lyrics_written_by">"작성자: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_music_miniplayer_glass_artwork_padding_title">"아트워크 패딩"</string>
+    <string name="morphe_music_miniplayer_glass_bottom_spacing_title">하단 간격</string>
     <string name="morphe_music_miniplayer_glass_corner_radius_title">"모서리 곡률"</string>
     <string name="morphe_music_miniplayer_glass_opacity_title">"불투명도"</string>
     <string name="morphe_music_miniplayer_glass_rim_title">"테두리 밝기"</string>
@@ -606,7 +611,6 @@
     <string name="morphe_music_playlist_download_started">"재생목록 다운로드가 시작됨"</string>
     <string name="morphe_music_scrobbling_log_out">"로그아웃"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Spotify에서 sp_dc 쿠키를 붙여넣으세요\n\n단계:\n1. open.spotify.com에 로그인합니다\n2. 개발자 도구 → 애플리케이션 → 쿠키 → open.spotify.com을 엽니다\n3. \'sp_dc\' 값을 복사합니다"</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc가 삭제됨"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: 잘못된 sp_dc - 확인 후 다시 시도하세요"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc가 저장됨"</string>
@@ -630,11 +634,13 @@
     <string name="navigation_bar_glass_album_tint_summary">재생 중인 곡의 앨범 아트 색상으로 글래스 내비게이션 바에 색조를 입힘</string>
     <string name="navigation_bar_glass_blur">"글래스 블러"</string>
     <string name="navigation_bar_glass_blur_summary">글래스 내비게이션 바 뒤의 페이지가 얼마나 블러 처리되는지 설정합니다(Android 14 이상). 0으로 설정하면 페이지가 선명하게 보이며, Android 14 이전 버전에서는 페이지가 가려짐</string>
+    <string name="navigation_bar_glass_bottom_spacing">하단 간격</string>
     <string name="navigation_bar_glass_button_spacing">"버튼 간격"</string>
     <string name="navigation_bar_glass_hide_indicator">선택된 버튼 표시기 숨기기</string>
     <string name="navigation_bar_glass_hide_indicator_summary">글래스 내비게이션 바에서 선택된 버튼 뒤의 둥근 강조 표시를 숨김</string>
     <string name="navigation_bar_glass_light">"밝은 글래스"</string>
     <string name="navigation_bar_glass_light_summary">더 밝고 투명한 느낌을 위해 글래스 탐색 바의 색상을 어두운 색 대신 흰색으로 설정합니다</string>
+    <string name="navigation_bar_glass_opacity_summary">글래스 하단바의 투명도를 설정할 수 있습니다 (0: 완전 투명, 100: 완전 불투명)</string>
     <string name="navigation_bar_glass_size">글래스 내비게이션 바 크기 및 스타일</string>
     <string name="navigation_bar_glass_size_summary">글래스 내비게이션 바의 높이, 너비, 버튼 간격, 불투명도 및 테두리 밝기를 미리보기와 함께 조정합니다. 화면 너비에 맞지 않는 버튼은 숨겨짐</string>
     <string name="navigation_bar_glass_summary">탐색 바를 플로팅 형태의 둥글고 반투명한 캡슐 모양으로 표시합니다</string>
@@ -653,9 +659,6 @@
     <string name="page_revanced_preference_screen_misc_title">기타</string>
     <string name="page_revanced_preference_screen_navigation_title">하단바</string>
     <string name="page_revanced_preference_screen_player_title">플레이어</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">동영상</string>
     <string name="remember_playback_speed_last_selected">재생 속도 저장 활성화</string>
     <string name="remember_playback_speed_last_selected_summary">재생 속도 값을 변경할 때마다 저장합니다</string>
@@ -724,7 +727,7 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="revanced_external_downloader_dialog_title">"외부 다운로더 앱"</string>
     <string name="revanced_external_downloader_not_installed_dialog_message">"<xliff:g id="arg1">%1$s</xliff:g> 가 설치되어 있지 않습니다\n웹사이트에서 <xliff:g id="arg2">%2$s</xliff:g> 를 다운로드하세요"</string>
     <string name="revanced_external_downloader_not_installed_dialog_title">"경고"</string>
-    <string name="revanced_external_downloader_not_installed_warning">"\'<xliff:g id="arg1">%1$s</xliff:g>\'가 설치되지 않았습니다. 설치하세요"</string>
+    <string name="revanced_external_downloader_not_installed_warning">\'<xliff:g id="arg1">%1$s</xliff:g>\'가 설치되지 않았습니다. 설치하세요</string>
     <string name="revanced_hide_premium_promotion_closed_toast">"Premium 프로모션 팝업이 닫아졌습니다"</string>
     <string name="revanced_remember_playback_speed_toast">"기본 재생 속도 값을 <xliff:g id="arg1">%1$s</xliff:g> 로 변경하였습니다"</string>
     <string name="revanced_remember_video_quality_auto_mobile">"모바일 네트워크에서의 기본 동영상 품질 값을 자동으로 변경합니다"</string>
@@ -764,7 +767,18 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="revanced_sb_segments_sponsor_sum">"유료 광고, 협찬과 같은 직/간접적인 광고 구간입니다"</string>
     <string name="revanced_sb_skip_automatically">"자동으로 건너뛰기"</string>
     <string name="revanced_sb_skip_automatically_once">"한 번만 자동으로 건너뛰기"</string>
-    <string name="revanced_sb_skip_ignore">"사용하지 않기"</string>
+    <string name="revanced_sb_skip_button_filler">"주제와 관련 없는 구간 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_hook">"흥미 유발 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_interaction">"상호 작용 요청 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"인트로 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_intro_end">"무음 구간 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_nomusic">"음악이 아닌 구간 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_outro">"최종 화면 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"미리 보기 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_preview_end">"요약 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"자체 홍보 구간 건너뛰기"</string>
+    <string name="revanced_sb_skip_button_sponsor">"스폰서 광고 건너뛰기"</string>
+    <string name="revanced_sb_skip_ignore">사용하지 않기</string>
     <string name="revanced_sb_skipped_filler">"주제와 관련 없는 구간을 건너뛰었습니다"</string>
     <string name="revanced_sb_skipped_hook">"흥미 유발 구간을 건너뛰었습니다"</string>
     <string name="revanced_sb_skipped_interaction">"상호 작용 요청을 건너뛰었습니다"</string>
@@ -780,10 +794,19 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock을 일시적으로 사용할 수 없습니다"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock을 일시적으로 사용할 수 없습니다 (상태 코드: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock을 일시적으로 사용할 수 없습니다 (응답 시간 초과)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"구간을 제출할 수 없습니다\n이미 존재하는 구간입니다"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"구간을 제출할 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"구간을 제출할 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"구간 제출 불가. 속도 제한 (동일 사용자 또는 IP에서 너무 많이 전송됨)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock을 일시적으로 사용할 수 없습니다"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"구간을 제출할 수 없습니다 (상태 코드: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"구간을 성공적으로 제출하였습니다"</string>
     <string name="revanced_settings_import_copy">"복사"</string>
     <string name="revanced_settings_import_reset">"RVX 설정을 기본값으로 초기화합니다"</string>
     <string name="revanced_settings_reset">"초기화"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"속여질 앱 버전이 잘못되었습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"앱 버전이 이전 앱 버전으로 속여집니다\n\n이 경우 앱 레이아웃과 기능이 변경되지만 알려지지 않은 부작용이 발생할 수 있습니다\n\n나중에 이 기능을 비활성화하면 앱 UI 버그를 방지하기 위해 앱 데이터를 지우는 것이 좋습니다"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"JavaScript 클라이언트는 n-sig 패턴 디코딩 요구사항으로 인하여 동영상 시작 시 약간의 지연이 발생할 수 있습니다\n\n때때로 n-sig 패턴 디코딩이 실패하여 동영상 시작이 지연되거나 동영상 스트림이 끊길 수 있습니다\n\n플레이어의 \'동영상 새로고침 버튼\'을 탭하여 동영상을 다시 불러오게 되면 이 문제를 쉽게 해결할 수 있습니다\n\n(전제 조건: \'동영상 새로고침 버튼 표시하기\'와 \'동영상 새로고침 버튼 항상 표시하기\'가 모두 활성화된 상태)\n\nJavaScript 클라이언트 중에서 권장되는 클라이언트는 TV Simply입니다"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike는 YouTube가 2021년에 숨긴 싫어요 수를 복원합니다. 싫어요 수는 해당 기능이 제거되기 전에 보관된 데이터를 기반으로 하며, 이후에 게시된 동영상의 싫어요 수는 사용자들의 투표 데이터를 바탕으로 추정합니다. 따라서 표시되는 수치는 정확하지 않을 수 있으며, 며칠마다 업데이트됩니다
 
@@ -798,7 +821,6 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="ryd_estimated_like_summary">좋아요 수가 숨겨진 동영상에서 추정되는 좋아요 수를 표시합니다</string>
     <string name="ryd_toast_on_connection_error">연결 오류 알림 표시</string>
     <string name="ryd_toast_on_connection_error_summary">Return YouTube Dislike 서버를 사용할 수 없을 경우에 알림을 표시합니다</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">건너뛸 구간의 데이터는 SponsorBlock API에 의해 제공됩니다. 자세한 내용을 보려면 여기를 탭하세요</string>
     <string name="sb_api_url">API URL 변경</string>
     <string name="sb_api_url_summary">SponsorBlock이 요청을 보낼 서버 URL입니다. 이것이 무슨 역할을 하는지 모르는 경우에는 이 URL을 변경하지 마세요</string>
@@ -835,6 +857,7 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="sb_category_self_promo_color_summary">"\'스폰서 광고\' 구간과 비슷하지만, 자발적으로 홍보하는 내용을 포함하는 구간입니다. 채널 굿즈 광고, 기부 광고와 동영상에 참여한 사람들을 홍보하는 광고가 해당됩니다"</string>
     <string name="sb_category_self_promo_summary">\'스폰서 광고\' 구간과 비슷하지만, 자발적으로 홍보하는 내용을 포함하는 구간입니다. 채널 굿즈 광고, 기부 광고와 동영상에 참여한 사람들을 홍보하는 광고가 해당됩니다</string>
     <string name="sb_category_sponsor">스폰서 광고</string>
+    <string name="sb_category_sponsor_color">스폰서 광고</string>
     <string name="sb_category_sponsor_color_summary">"유료 광고, 협찬과 같은 직/간접적인 광고 구간입니다"</string>
     <string name="sb_category_sponsor_summary">유료 광고, 협찬과 같은 직/간접적인 광고 구간입니다</string>
     <string name="sb_enabled">SponsorBlock 활성화</string>
@@ -870,7 +893,6 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="spoof_app_version_target">속이기에 사용될 앱 버전</string>
     <string name="spoof_app_version_target_summary">속여질 앱 버전을 선택하세요</string>
     <string name="spoof_video_streams_client_type">기본 클라이언트</string>
-    <string name="spotify_token">Spotify SpDc</string>
     <string name="theme_entry_amoled_black">순수 검정색</string>
     <string name="theme_entry_classic_youtube">클래식 (이전 YouTube)</string>
     <string name="theme_entry_dark_blue">어두운 파란색</string>
@@ -884,29 +906,4 @@ YouTube Music의 검색 및 설정과 같은 활동은 공개되지 않으므로
     <string name="theme_entry_material_you_secondary">Material You - 2차</string>
     <string name="theme_entry_material_you_tertiary">Material You - 3차</string>
     <string name="theme_entry_modern_youtube">모던 스타일 YouTube</string>
-    <string name="change_start_page_search">검색</string>
-    <string name="navigation_bar_glass_bottom_spacing">하단 간격</string>
-    <string name="navigation_bar_glass_opacity_summary">글래스 하단바의 투명도를 설정할 수 있습니다 (0: 완전 투명, 100: 완전 불투명)</string>
-    <string name="revanced_sb_skip_button_filler">"주제와 관련 없는 구간 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_hook">"흥미 유발 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_interaction">"상호 작용 요청 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"인트로 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_intro_end">"무음 구간 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_nomusic">"음악이 아닌 구간 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_outro">"최종 화면 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"미리 보기 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_preview_end">"요약 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"자체 홍보 구간 건너뛰기"</string>
-    <string name="revanced_sb_skip_button_sponsor">"스폰서 광고 건너뛰기"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"구간을 제출할 수 없습니다\n이미 존재하는 구간입니다"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"구간을 제출할 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"구간을 제출할 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"구간 제출 불가. 속도 제한 (동일 사용자 또는 IP에서 너무 많이 전송됨)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock을 일시적으로 사용할 수 없습니다"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"구간을 제출할 수 없습니다 (상태 코드: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"구간을 성공적으로 제출하였습니다"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"앱 버전이 이전 앱 버전으로 속여집니다\n\n이 경우 앱 레이아웃과 기능이 변경되지만 알려지지 않은 부작용이 발생할 수 있습니다\n\n나중에 이 기능을 비활성화하면 앱 UI 버그를 방지하기 위해 앱 데이터를 지우는 것이 좋습니다"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"JavaScript 클라이언트는 n-sig 패턴 디코딩 요구사항으로 인하여 동영상 시작 시 약간의 지연이 발생할 수 있습니다\n\n때때로 n-sig 패턴 디코딩이 실패하여 동영상 시작이 지연되거나 동영상 스트림이 끊길 수 있습니다\n\n플레이어의 \'동영상 새로고침 버튼\'을 탭하여 동영상을 다시 불러오게 되면 이 문제를 쉽게 해결할 수 있습니다\n\n(전제 조건: \'동영상 새로고침 버튼 표시하기\'와 \'동영상 새로고침 버튼 항상 표시하기\'가 모두 활성화된 상태)\n\nJavaScript 클라이언트 중에서 권장되는 클라이언트는 TV Simply입니다"</string>
-    <string name="sb_category_sponsor_color">스폰서 광고</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

@@ -16,7 +16,7 @@
     <string name="aislist_warnlist_channels">ช่องที่ถูกเตือน</string>
     <string name="alt_thumbnail_stills_about_summary">ภาพนิ่งถูกถ่ายจากจุดเริ่มต้น/กลาง/ท้ายของแต่ละวิดีโอ รูปภาพเหล่านี้ถูกสร้างไว้ใน YouTube และไม่มีการใช้ API ภายนอก</string>
     <string name="animation_type_hidden">ซ่อนโดยเจ้าของ</string>
-    <string name="app_name">ยูทูป</string>
+    <string name="app_name">ชื่อแอป</string>
     <string name="append_time_stamp_information_video_quality_menu_type_summary_off">"revanced_advanced_video_quality_menu_type_summary_on"</string>
     <string name="auto_captions_style">คำบรรยายแบบอัตโนมัติ</string>
     <string name="auto_captions_style_both_disabled">ไม่แสดง</string>
@@ -45,6 +45,7 @@
     <string name="change_form_factor_large">ยานยนต์</string>
     <string name="change_form_factor_small">โทรศัพท์</string>
     <string name="change_form_factor_small_width_dp">แท็บเล็ต</string>
+    <string name="change_form_factor_unknown">ไม่ทราบ</string>
     <string name="change_start_page">หน้าเริ่มต้น</string>
     <string name="change_start_page_all_subscriptions">การติดตามทั้งหมด</string>
     <string name="change_start_page_browse">เรียกดูช่อง</string>
@@ -95,7 +96,6 @@
     <string name="custom_seekbar_thumb_scale_type_original">ขนาดต้นฉบับ</string>
     <string name="custom_seekbar_thumb_summary">แทนที่ปุ่มเลื่อน seekbar ด้วยรูปภาพแบบกำหนดเองหรือ GIF เคลื่อนไหว</string>
     <string name="dark_theme_custom_color">ปรับแต่งโหมดมืด</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow จะแทนที่ชื่อและภาพขนาดย่อที่คลิกเบตด้วยที่มาจาก crowdsource ซึ่งแม่นยำกว่าและไม่เร้าอารมณ์มากเกินไป ชื่อเขียนและโหวตโดยชุมชน และภาพขนาดย่อคือเฟรมจากวิดีโอ
 
 วิดีโอถูกขอโดยใช้คำนำหน้าสั้นๆ ของรหัสวิดีโอที่แฮช ดังนั้นเซิร์ฟเวอร์ไม่สามารถบอกได้ว่าคุณกำลังดูวิดีโอใดกันแน่ หากวิดีโอไม่มีภาพขนาดย่อของ DeArrow จะแสดงภาพต้นฉบับหรือภาพนิ่ง"</string>
@@ -324,6 +324,7 @@
     <string name="hide_attributes_section_summary_off">"ส่วนสถานที่แนะนำ, เกม, เพลง และบุคคลที่กล่าวถึงแสดงอยู่"</string>
     <string name="hide_attributes_section_summary_on">"ส่วนสถานที่แนะนำ, เกม, เพลง และบุคคลที่กล่าวถึงถูกซ่อน"</string>
     <string name="hide_auto_dubbed_label">ซ่อนป้ายกำกับ \'มีการพากย์เสียงอัตโนมัติ\'</string>
+    <string name="hide_auto_generated_chapters">ซ่อนบทที่สร้างขึ้นโดยอัตโนมัติ</string>
     <string name="hide_autoplay_preview">ซ่อนตัวอย่างเล่นอัตโนมัติ</string>
     <string name="hide_autoplay_preview_summary">การแสดงตัวอย่างเล่นอัตโนมัติถูกซ่อน</string>
     <string name="hide_autoplay_preview_summary_off">"การแสดงตัวอย่างเล่นอัตโนมัติแสดงอยู่"</string>
@@ -801,7 +802,6 @@
     <string name="live_chat_translate_max_length_no_limit">ไม่จำกัด</string>
     <string name="live_chat_translate_max_length_summary">ข้อความที่ยาวกว่านี้จะแสดงแบบไม่แปล</string>
     <string name="live_chat_translate_provider">ผู้ให้บริการแปล</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">รูปแบบการแปล</string>
     <string name="live_chat_translate_style_original_and_translated">ต้นฉบับ (แปล)</string>
     <string name="live_chat_translate_style_translated_and_original">(แปล) ต้นฉบับ</string>
@@ -838,8 +838,14 @@
     <string name="miniplayer_opacity">ความทึบแสงของภาพซ้อนทับ</string>
     <string name="miniplayer_type">ประเภทของมินิเพลเยอร์</string>
     <string name="miniplayer_type_default">ค่าเริ่มต้น</string>
+    <string name="miniplayer_type_disabled">ปิดใช้งาน</string>
     <string name="miniplayer_type_minimal">น้อยที่สุด</string>
     <string name="miniplayer_type_minimal_2">มินิมอล 2</string>
+    <string name="miniplayer_type_modern_1">ทันสมัย 1</string>
+    <string name="miniplayer_type_modern_2">ทันสมัย 2</string>
+    <string name="miniplayer_type_modern_3">ทันสมัย 3</string>
+    <string name="miniplayer_type_modern_4">ทันสมัย 4</string>
+    <string name="miniplayer_type_phone">โทรศัพท์</string>
     <string name="miniplayer_type_tablet">ยานยนต์</string>
     <string name="miniplayer_width_dip">ขนาดเริ่มต้น</string>
     <string name="miniplayer_width_dip_summary">ตั้งค่าขนาดเริ่มต้นบนหน้าจอเป็นพิกเซล</string>
@@ -899,7 +905,6 @@
     <string name="morphe_dearrow_vote_submit">"ส่ง"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"เฟรมที่ <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"รูปภาพตัวอย่าง"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"ชื่อเรื่อง"</string>
     <string name="morphe_dearrow_vote_unverified">"ไม่ได้รับการยืนยัน"</string>
     <string name="morphe_dearrow_vote_upvoted">"ส่งการโหวตไปยัง DeArrow แล้ว"</string>
@@ -1029,7 +1034,6 @@
     <string name="override_youtube_music_buttons_summary">เปิดแอปเพลงที่คุณต้องการแทนแอป YouTube Music เริ่มต้น</string>
     <string name="page_morphe_captions_screen_summary">จัดการคำบรรยายอัตโนมัติและคุกกี้คำบรรยาย</string>
     <string name="page_morphe_captions_screen_title">คำบรรยาย</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">เลือกส่วนประกอบที่จะปรากฏในเมนูสำรวจ</string>
     <string name="page_morphe_explore_menu_screen_title">เมนูสำรวจ</string>
     <string name="page_morphe_hide_aislist_screen_summary">ซ่อนวิดีโอจากช่องที่ถูกตั้งค่าสถานะว่าเป็นเนื้อหาที่สร้างโดย AI โดยชุมชน AiSList</string>
@@ -1043,6 +1047,7 @@
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">ตัวกรองแบบกำหนดเอง</string>
     <string name="page_revanced_overlay_button_vot_title">Voice Over Translation Thailan</string>
+    <string name="patch_information_custom_branding">แบรนด์ที่กำหนดเอง</string>
     <string name="pip_flyout_button">แสดงเมนูภาพซ้อนภาพ</string>
     <string name="pip_overlay_button">แสดงปุ่มภาพซ้อนภาพ</string>
     <string name="playback_audio_time_stretching">การยืดเวลาของเสียง</string>
@@ -1072,6 +1077,7 @@
     <string name="preferred_caption_language">ภาษาคำบรรยายที่ต้องการ</string>
     <string name="preferred_caption_language_dialog">ภาษาคำบรรยายที่ต้องการ</string>
     <string name="preferred_caption_language_summary">เลือกภาษาคำบรรยายโดยอัตโนมัติสำหรับแต่ละวิดีโอ</string>
+    <string name="quality_auto">"อัตโนมัติ"</string>
     <string name="quick_actions_top_margin">ระยะขอบด้านบนของการดำเนินการอย่างรวดเร็ว</string>
     <string name="quick_actions_top_margin_summary">ตั้งค่าระยะขอบด้านบนของแถบการดำเนินการอย่างรวดเร็ว (0-32 dp)</string>
     <string name="reload_video">แสดงปุ่มโหลดวิดีโอ</string>
@@ -1254,6 +1260,7 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock ไม่พร้อมใช้งานชั่วคราว"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock ไม่พร้อมใช้งานชั่วคราว (สถานะ <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock ไม่พร้อมใช้งานชั่วคราว (API หมดเวลา)"</string>
+    <string name="revanced_sb_stats">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
     <string name="revanced_sb_stats_connection_failure">"สถิติไม่พร้อมใช้งานชั่วคราว (API ไม่ทำงาน)"</string>
     <string name="revanced_sb_stats_reputation">"ชื่อเสียงของคุณคือ &lt;b&gt;<xliff:g id="arg1">%1$.2f</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_saved">"คุณช่วยคนจาก &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; ส่วน"</string>
@@ -1416,6 +1423,7 @@
     <string name="sb_square_layout_summary">ปุ่มและส่วนควบคุมเป็นสี่เหลี่ยมจัตุรัส</string>
     <string name="sb_square_layout_summary_off">"ปุ่มและส่วนควบคุมเป็นแบบโค้งมน"</string>
     <string name="sb_square_layout_summary_on">"ปุ่มและส่วนควบคุมเป็นสี่เหลี่ยมจัตุรัส"</string>
+    <string name="sb_stats">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
     <string name="sb_toast_on_connection_error">แสดงการแจ้งเตือนข้อผิดพลาดการเชื่อมต่อ</string>
     <string name="sb_toast_on_connection_error_summary">แสดง «toast» หาก SponsorBlock ไม่พร้อมใช้งาน</string>
     <string name="sb_toast_on_connection_error_summary_off">"«Toast» ไม่แสดงหาก SponsorBlock ไม่พร้อมใช้งาน"</string>
@@ -1456,7 +1464,6 @@
     <string name="section_morphe_aislist_submit_category_title">รายงานช่อง AI</string>
     <string name="section_morphe_captions_screen_title">คำบรรยาย</string>
     <string name="section_morphe_dearrow_submitting_title">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">เมนูสำรวจ</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">รายการบล็อก: ความมั่นใจสูง</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">รายการเตือน: ความมั่นใจปานกลาง</string>
@@ -1465,9 +1472,11 @@
     <string name="section_morphe_spoof_video_streams_screen_title">ปลอมแปลงสตรีมวิดีโอ</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">ตัวกรองแบบกำหนดเอง</string>
+    <string name="section_revanced_sb_stats">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
     <string name="section_sb_appearance_title">หน้าตา</string>
     <string name="section_sb_create_segment_title">การสร้างกลุ่มใหม่</string>
     <string name="section_sb_diff_segments_title">เปลี่ยนพฤติกรรมของส่วน</string>
+    <string name="section_stats_title">กำลังส่งชื่อเรื่องและภาพหน้าปก</string>
     <string name="settings_menu_filter">ตัวกรองเมนูการตั้งค่า</string>
     <string name="settings_menu_filter_summary">ซ่อนรายการบนหน้าจอการตั้งค่าแอปมาตรฐานตามชื่อที่แสดง</string>
     <string name="shorts_autoplay_background">เล่นอัตโนมัติในเบื้องหลัง</string>
@@ -1500,7 +1509,6 @@
     <string name="spoof_video_streams_av1_summary_off">"ตัวแปลงสัญญาณวิดีโอคือ AVC (H.264) หรือ VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"ตัวแปลงสัญญาณวิดีโอคือ AVC (H.264), VP9 หรือ AV1\n\nการเล่นอาจกระตุกหรือเฟรมตก"</string>
     <string name="spoof_video_streams_client_type">ไคลเอ็นต์เริ่มต้น</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"บันทึกไปยังดูภายหลัง"</string>
     <string name="stable_caption_blocks">บล็อกคำบรรยายแบบเสถียร</string>
     <string name="stable_caption_blocks_summary">รวมคำบรรยายอัตโนมัติภาษาเดียวให้เป็นบล็อกที่คงที่และอ่านง่าย คำบรรยายสองภาษาจะใช้บล็อกเสมอ คำบางคำอาจปรากฏก่อนที่จะมีการพูด</string>
     <string name="status_bar_translucency_default">ค่าเริ่มต้น</string>

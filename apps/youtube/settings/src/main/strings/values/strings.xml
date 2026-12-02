@@ -181,7 +181,7 @@ Limitation: Back button on the toolbar may not work"</string>
     <string name="dark_theme">Dark theme</string>
     <string name="dark_theme_custom_color">Custom dark theme color</string>
     <string name="dark_theme_custom_color_summary">Used when Custom is selected</string>
-    <string name="dearrow_about">DeArrow</string>
+    <string name="dearrow_about" translatable="false">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow provides crowdsourced titles and thumbnails for YouTube videos. These are often more relevant than those provided by YouTube
 
 If enabled, video URLs will be sent to the API server and no other data is sent. If a video does not have DeArrow thumbnails, then the original or still captures are shown
@@ -675,7 +675,7 @@ Info:
 Limitations:
 • Filtered AI Shorts may show as an empty space
 • Some AI videos may still show"</string>
-    <string name="hide_aislist_attribution">AiSList</string>
+    <string name="hide_aislist_attribution" translatable="false">AiSList</string>
     <string name="hide_aislist_attribution_summary">"Data is provided by AiSList
 
 Tap here to open AiSlopList.com and see downloads for other platforms"</string>
@@ -1793,8 +1793,8 @@ The quality picker is shown for every download"</string>
     <string name="live_chat_translate_max_length_no_limit">No limit</string>
     <string name="live_chat_translate_max_length_summary">Longer messages are shown untranslated</string>
     <string name="live_chat_translate_provider">Translation provider</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
-    <string name="live_chat_translate_provider_google">Google Translate</string>
+    <string name="live_chat_translate_provider_deepl" translatable="false">DeepL</string>
+    <string name="live_chat_translate_provider_google" translatable="false">Google Translate</string>
     <string name="live_chat_translate_style">Translation style</string>
     <string name="live_chat_translate_style_original_and_translated">Original (translated)</string>
     <string name="live_chat_translate_style_translated_and_original">(Translated) original</string>
@@ -1926,7 +1926,7 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="morphe_dearrow_vote_submit">"Submit"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Frame at <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Thumbnails"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
+    <string name="morphe_dearrow_vote_title" translatable="false">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Titles"</string>
     <string name="morphe_dearrow_vote_unverified">"Unverified"</string>
     <string name="morphe_dearrow_vote_upvoted">"Vote submitted to DeArrow"</string>
@@ -2016,17 +2016,17 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="morphe_vot_openrouter_credits_message">"Your OpenRouter credit limit has been reached. Top up your balance or increase your key spending limit at OpenRouter.ai"</string>
     <string name="morphe_vot_openrouter_credits_title">"OpenRouter credit limit reached"</string>
     <string name="morphe_vot_openrouter_error">"OpenRouter translation failed (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_deepseek_flash_v4">"DeepSeek V4 Flash"</string>
-    <string name="morphe_vot_openrouter_model_gemma4_26b_a4b">"Gemma 4"</string>
-    <string name="morphe_vot_openrouter_model_hint">"e.g. qwen/qwen3.5-flash-02-23"</string>
-    <string name="morphe_vot_openrouter_model_mistral_nemo">"Mistral Nemo"</string>
+    <string name="morphe_vot_openrouter_model_deepseek_flash_v4" translatable="false">"DeepSeek V4 Flash"</string>
+    <string name="morphe_vot_openrouter_model_gemma4_26b_a4b" translatable="false">"Gemma 4"</string>
+    <string name="morphe_vot_openrouter_model_hint" translatable="false">"e.g. qwen/qwen3.5-flash-02-23"</string>
+    <string name="morphe_vot_openrouter_model_mistral_nemo" translatable="false">"Mistral Nemo"</string>
     <string name="morphe_vot_openrouter_model_title">"OpenRouter Model"</string>
     <string name="morphe_vot_openrouter_not_configured_message">"Enter your OpenRouter API key in settings before selecting this provider"</string>
     <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter not configured"</string>
     <string name="morphe_vot_openrouter_open_website">"Open OpenRouter.ai"</string>
-    <string name="morphe_vot_service_google">"Google Translate"</string>
-    <string name="morphe_vot_service_mymemory">"MyMemory"</string>
-    <string name="morphe_vot_service_openrouter">"OpenRouter"</string>
+    <string name="morphe_vot_service_google" translatable="false">"Google Translate"</string>
+    <string name="morphe_vot_service_mymemory" translatable="false">"MyMemory"</string>
+    <string name="morphe_vot_service_openrouter" translatable="false">"OpenRouter"</string>
     <string name="morphe_vot_translation_service_title">"Translation provider"</string>
     <string name="morphe_vot_tts_system">"System"</string>
     <string name="morphe_vot_tts_voice_type">"Voice"</string>
@@ -2165,7 +2165,7 @@ Tap and hold to open whitelist setting dialog"</string>
     <string name="override_youtube_music_buttons_summary">Opens your preferred music app instead of the stock YouTube Music app</string>
     <string name="page_morphe_captions_screen_summary">Manage automatic captions and caption cookies</string>
     <string name="page_morphe_captions_screen_title">Captions</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
+    <string name="page_morphe_dearrow_vote_title" translatable="false">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Choose which components appear in the explore menu</string>
     <string name="page_morphe_explore_menu_screen_title">Explore menu</string>
     <string name="page_morphe_hide_aislist_screen_summary">Hide videos from channels flagged as AI-generated content by the AiSList community list</string>
@@ -2182,7 +2182,7 @@ Tap and hold to open whitelist setting dialog"</string>
     <string name="page_revanced_overlay_button_vot_title">Voice Over Translation</string>
     <string name="page_revanced_preference_category_action_buttons">Action buttons</string>
     <string name="page_revanced_preference_category_patch_information">Patch information</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
+    <string name="page_revanced_preference_group_sb_title" translatable="false">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Hide or show elements in account menu and You tab</string>
     <string name="page_revanced_preference_screen_account_menu_title">Account menu</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Hide or show action buttons under videos</string>
@@ -2209,7 +2209,7 @@ Tap and hold to open whitelist setting dialog"</string>
     <string name="page_revanced_preference_screen_feed_title">Feed</string>
     <string name="page_revanced_preference_screen_fullscreen_summary">Hide or change fullscreen related components</string>
     <string name="page_revanced_preference_screen_fullscreen_title">Fullscreen</string>
-    <string name="page_revanced_preference_screen_gemini_title">Gemini</string>
+    <string name="page_revanced_preference_screen_gemini_title" translatable="false">Gemini</string>
     <string name="page_revanced_preference_screen_general_title">General</string>
     <string name="page_revanced_preference_screen_haptic_feedback_summary">Disable or enable haptic feedback</string>
     <string name="page_revanced_preference_screen_haptic_feedback_title">Haptic feedback</string>
@@ -2227,8 +2227,8 @@ Tap and hold to open whitelist setting dialog"</string>
     <string name="page_revanced_preference_screen_player_buttons_title">Player buttons</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Hide or change video player flyout menu components</string>
     <string name="page_revanced_preference_screen_player_title">Player</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
+    <string name="page_revanced_preference_screen_return_youtube_username_title" translatable="false">Return YouTube Username</string>
+    <string name="page_revanced_preference_screen_ryd_title" translatable="false">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Hide or customize seekbar components</string>
     <string name="page_revanced_preference_screen_seekbar_title">Seekbar</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Hide elements of the YouTube settings menu</string>
@@ -2247,8 +2247,8 @@ Tap and hold to open whitelist setting dialog"</string>
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Change settings related with watch history</string>
     <string name="page_revanced_preference_screen_watch_history_title">Watch history</string>
-    <string name="page_revanced_vot_google_title">Google</string>
-    <string name="page_revanced_vot_yandex_title">Yandex</string>
+    <string name="page_revanced_vot_google_title" translatable="false">Google</string>
+    <string name="page_revanced_vot_yandex_title" translatable="false">Yandex</string>
     <string name="patch_information_custom_branding">Custom branding</string>
     <string name="patch_information_settings">Settings</string>
     <string name="patch_information_translations">Translations</string>
@@ -2500,7 +2500,7 @@ No margins on top and bottom of player"</string>
     <string name="revanced_playback_audio_pitch_title">"Audio pitch"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Playback speed"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
+    <string name="revanced_preference_group_sb_title" translatable="false">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Fullscreen"</string>
     <string name="revanced_preference_screen_import_export_title">"Import / Export settings"</string>
     <string name="revanced_queue_manager_add_to_queue">"Add to queue"</string>
@@ -2730,7 +2730,7 @@ No margins on top and bottom of player"</string>
     <string name="revanced_vot_oauth_signed_in_summary">"Signed in as <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_oauth_switch_token_button">"Enter another token"</string>
     <string name="revanced_vot_original_audio_volume_title">"Original audio volume"</string>
-    <string name="revanced_vot_percent_value">"<xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_vot_percent_value" translatable="false">"<xliff:g id="arg1">%1$d</xliff:g>%%"</string>
     <string name="revanced_vot_playback_error">"Failed to play translation audio"</string>
     <string name="revanced_vot_proxy_url_fetch_failed">"Failed to fetch the VOT worker proxy host"</string>
     <string name="revanced_vot_proxy_url_fetch_success">"VOT worker proxy host updated to <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2755,7 +2755,7 @@ No margins on top and bottom of player"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Clear Cookies on Shutdown"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Clear Cookies on Startup"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Use Desktop User-Agent"</string>
-    <string name="revanced_webview_title">"WebView"</string>
+    <string name="revanced_webview_title" translatable="false">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Failed to add channel \'<xliff:g id="arg1">%1$s</xliff:g>\' to the <xliff:g id="arg2">%2$s</xliff:g> whitelist"</string>
     <string name="revanced_whitelist_added">"Channel \'<xliff:g id="arg1">%1$s</xliff:g>\' was added to the <xliff:g id="arg2">%2$s</xliff:g> whitelist"</string>
     <string name="revanced_whitelist_empty">"There are no whitelisted channels"</string>
@@ -2822,7 +2822,7 @@ No margins on top and bottom of player"</string>
     <string name="sanitize_video_subtitle_summary_on">"Phrases like \'#\', \'Fundraiser\', \'Shop\' and \'products\' are hidden from the video subtitles"</string>
     <string name="save_to_watch_later_button">Show Save to Watch later button</string>
     <string name="save_to_watch_later_button_summary">Tap to save to Watch later, tap and hold for queue options</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
+    <string name="sb_about_api" translatable="false">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Data is provided by the SponsorBlock API. Tap here to learn more and see downloads for other platforms</string>
     <string name="sb_api_url">Change API URL</string>
     <string name="sb_api_url_summary">The address SponsorBlock uses to make calls to the server</string>
@@ -2968,7 +2968,7 @@ No margins on top and bottom of player"</string>
     <string name="section_morphe_aislist_submit_category_title">Report AI channels</string>
     <string name="section_morphe_captions_screen_title">Captions</string>
     <string name="section_morphe_dearrow_submitting_title">Submitting titles and thumbnails</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
+    <string name="section_morphe_dearrow_vote_title" translatable="false">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Explore menu</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Blocklist: High confidence</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Warnlist: Moderate confidence</string>
@@ -2980,14 +2980,14 @@ No margins on top and bottom of player"</string>
     <string name="section_revanced_overlay_button">Overlay buttons</string>
     <string name="section_revanced_preference_category_action_buttons">Action buttons</string>
     <string name="section_revanced_preference_category_additional_settings">Additional settings</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
+    <string name="section_revanced_preference_category_android_vr" translatable="false">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animation / Feedback</string>
     <string name="section_revanced_preference_category_app_info">App info</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Custom actions</string>
     <string name="section_revanced_preference_category_experimental_flag">Experimental flags</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Image region restrictions</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
+    <string name="section_revanced_preference_category_js" translatable="false">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Keyword filter</string>
     <string name="section_revanced_preference_category_others">Others</string>
     <string name="section_revanced_preference_category_patch_information">Patch information</string>
@@ -3010,7 +3010,7 @@ No margins on top and bottom of player"</string>
     <string name="section_revanced_preference_screen_feed_flyout_menu_title">Flyout menu</string>
     <string name="section_revanced_preference_screen_feed_title">Feed</string>
     <string name="section_revanced_preference_screen_fullscreen_title">Fullscreen</string>
-    <string name="section_revanced_preference_screen_gemini_title">Gemini</string>
+    <string name="section_revanced_preference_screen_gemini_title" translatable="false">Gemini</string>
     <string name="section_revanced_preference_screen_general_title">General</string>
     <string name="section_revanced_preference_screen_haptic_feedback_title">Haptic feedback</string>
     <string name="section_revanced_preference_screen_hook_buttons_title">Hook buttons</string>
@@ -3019,8 +3019,8 @@ No margins on top and bottom of player"</string>
     <string name="section_revanced_preference_screen_navigation_bar_title">Navigation bar</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Player buttons</string>
     <string name="section_revanced_preference_screen_player_title">Player</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
+    <string name="section_revanced_preference_screen_return_youtube_username_title" translatable="false">Return YouTube Username</string>
+    <string name="section_revanced_preference_screen_ryd_title" translatable="false">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Seekbar</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Settings menu</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Shorts player</string>
@@ -3032,8 +3032,8 @@ No margins on top and bottom of player"</string>
     <string name="section_revanced_preference_screen_watch_history_title">Watch history</string>
     <string name="section_revanced_sb_stats">Stats</string>
     <string name="section_revanced_search_settings_category_title">Search settings</string>
-    <string name="section_revanced_vot_google_title">Google</string>
-    <string name="section_revanced_vot_yandex_title">Yandex</string>
+    <string name="section_revanced_vot_google_title" translatable="false">Google</string>
+    <string name="section_revanced_vot_yandex_title" translatable="false">Yandex</string>
     <string name="section_sb_appearance_title">Appearance</string>
     <string name="section_sb_create_segment_title">Creating new segments</string>
     <string name="section_sb_diff_segments_title">Change segment behavior</string>
@@ -3168,27 +3168,27 @@ Playback may stutter or drop frames"</string>
     <string name="spoof_video_streams_av1_summary_off">"Video codec is AVC (H.264) or VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Video codec is AVC (H.264), VP9, or AV1\n\nPlayback may stutter or drop frames"</string>
     <string name="spoof_video_streams_client_type">Default client</string>
-    <string name="spoof_video_streams_client_type_android">Android</string>
-    <string name="spoof_video_streams_client_type_android_creator">Android Studio</string>
-    <string name="spoof_video_streams_client_type_android_music_no_sdk">Android music no sdk</string>
-    <string name="spoof_video_streams_client_type_android_music_reel">Android music reel</string>
-    <string name="spoof_video_streams_client_type_android_vr_dash">Android VR Downgraded</string>
-    <string name="spoof_video_streams_client_type_android_vr_experimental">Android VR Experimental</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">Android VR</string>
-    <string name="spoof_video_streams_client_type_android_xr_dash">Android xr dash</string>
-    <string name="spoof_video_streams_client_type_android_xr_experimental">Android xr experimental</string>
-    <string name="spoof_video_streams_client_type_android_xr_sabr">Android xr sabr</string>
-    <string name="spoof_video_streams_client_type_get_channel_from_id">Get channel from id</string>
-    <string name="spoof_video_streams_client_type_mweb">Mobile Web</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">Save to watch later</string>
-    <string name="spoof_video_streams_client_type_tv_dash">Tv dash</string>
-    <string name="spoof_video_streams_client_type_tv_sabr">TV</string>
-    <string name="spoof_video_streams_client_type_tv_sabr_wii_u">Tv sabr wii u</string>
-    <string name="spoof_video_streams_client_type_tv_simply">TV Simply</string>
-    <string name="spoof_video_streams_client_type_visionos_1_02">visionOS</string>
-    <string name="spoof_video_streams_client_type_visionos_1_03">Visionos 1 03</string>
-    <string name="spoof_video_streams_client_type_visionos_1_06">visionOS Experimental</string>
-    <string name="spoof_video_streams_client_type_visionos_1_06_av1">Visionos 1 06 av1</string>
+    <string name="spoof_video_streams_client_type_android" translatable="false">Android</string>
+    <string name="spoof_video_streams_client_type_android_creator" translatable="false">Android Studio</string>
+    <string name="spoof_video_streams_client_type_android_music_no_sdk" translatable="false">Android music no sdk</string>
+    <string name="spoof_video_streams_client_type_android_music_reel" translatable="false">Android music reel</string>
+    <string name="spoof_video_streams_client_type_android_vr_dash" translatable="false">Android VR Downgraded</string>
+    <string name="spoof_video_streams_client_type_android_vr_experimental" translatable="false">Android VR Experimental</string>
+    <string name="spoof_video_streams_client_type_android_vr_sabr" translatable="false">Android VR</string>
+    <string name="spoof_video_streams_client_type_android_xr_dash" translatable="false">Android xr dash</string>
+    <string name="spoof_video_streams_client_type_android_xr_experimental" translatable="false">Android xr experimental</string>
+    <string name="spoof_video_streams_client_type_android_xr_sabr" translatable="false">Android xr sabr</string>
+    <string name="spoof_video_streams_client_type_get_channel_from_id" translatable="false">Get channel from id</string>
+    <string name="spoof_video_streams_client_type_mweb" translatable="false">Mobile Web</string>
+    <string name="spoof_video_streams_client_type_save_to_watch_later" translatable="false">Save to watch later</string>
+    <string name="spoof_video_streams_client_type_tv_dash" translatable="false">Tv dash</string>
+    <string name="spoof_video_streams_client_type_tv_sabr" translatable="false">TV</string>
+    <string name="spoof_video_streams_client_type_tv_sabr_wii_u" translatable="false">Tv sabr wii u</string>
+    <string name="spoof_video_streams_client_type_tv_simply" translatable="false">TV Simply</string>
+    <string name="spoof_video_streams_client_type_visionos_1_02" translatable="false">visionOS</string>
+    <string name="spoof_video_streams_client_type_visionos_1_03" translatable="false">Visionos 1 03</string>
+    <string name="spoof_video_streams_client_type_visionos_1_06" translatable="false">visionOS Experimental</string>
+    <string name="spoof_video_streams_client_type_visionos_1_06_av1" translatable="false">Visionos 1 06 av1</string>
     <string name="stable_caption_blocks">Stable caption blocks</string>
     <string name="stable_caption_blocks_summary">Group single-language automatic captions into stable, readable blocks. Bilingual captions always use blocks. Some words may appear before they are spoken</string>
     <string name="status_bar_translucency">Status bar translucency</string>
@@ -3377,14 +3377,14 @@ Authorization is required to request translation with live voices for videos tha
     <string name="vot_enabled_summary_off">"Yandex voice-over translation is disabled"</string>
     <string name="vot_enabled_summary_on">"Yandex voice-over translation is enabled"</string>
     <string name="vot_lang_auto">Auto-detect</string>
-    <string name="vot_mymemory_info">MyMemory</string>
+    <string name="vot_mymemory_info" translatable="false">MyMemory</string>
     <string name="vot_oauth_display_name">Vot oauth display name</string>
     <string name="vot_oauth_sign_in">Yandex OAuth token</string>
     <string name="vot_oauth_sign_in_summary">Required for live voices</string>
     <string name="vot_oauth_token">Yandex OAuth token</string>
     <string name="vot_oauth_token_expires_at">Vot oauth token expires at</string>
     <string name="vot_oauth_token_summary">Required for live voices</string>
-    <string name="vot_openrouter_info">OpenRouter</string>
+    <string name="vot_openrouter_info" translatable="false">OpenRouter</string>
     <string name="vot_original_audio_volume">Original audio volume</string>
     <string name="vot_original_audio_volume_summary">Volume of the original video track when translation is playing (0-100). Default: 20</string>
     <string name="vot_pause_video_while_preparing_translation">Pause video while preparing translation</string>
@@ -3395,9 +3395,9 @@ Authorization is required to request translation with live voices for videos tha
     <string name="vot_proxy_url_fetch">Fetch latest proxy server</string>
     <string name="vot_proxy_url_fetch_summary">Fetch the current proxy worker host manually. It is never updated automatically</string>
     <string name="vot_proxy_url_summary">VOT worker proxy host. Default: vot-worker.eu.cc</string>
-    <string name="vot_service_google">Google Translate</string>
-    <string name="vot_service_mymemory">MyMemory</string>
-    <string name="vot_service_openrouter">OpenRouter</string>
+    <string name="vot_service_google" translatable="false">Google Translate</string>
+    <string name="vot_service_mymemory" translatable="false">MyMemory</string>
+    <string name="vot_service_openrouter" translatable="false">OpenRouter</string>
     <string name="vot_source_language">Source language</string>
     <string name="vot_source_language_summary">Select the language of the video audio</string>
     <string name="vot_target_language">Target language</string>
@@ -3413,7 +3413,7 @@ Authorization is required to request translation with live voices for videos tha
     <string name="watch_history_management_summary">Click to open the YouTube watch history management</string>
     <string name="watch_next_processing_delay">Watch next processing delay</string>
     <string name="watch_next_processing_delay_summary">The amount of milliseconds delay in processing the watch next response</string>
-    <string name="webview">WebView</string>
+    <string name="webview" translatable="false">WebView</string>
     <string name="webview_summary">Open WebView to get Cookies</string>
     <string name="whitelist_settings">Channel whitelist</string>
     <string name="whitelist_settings_summary">Check or remove the list of channels added to the whitelist</string>

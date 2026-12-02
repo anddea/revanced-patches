@@ -77,6 +77,7 @@
     <string name="change_form_factor_large_width_dp">平板電腦 (最少 600 dp)</string>
     <string name="change_form_factor_small">手機</string>
     <string name="change_form_factor_small_width_dp">平板電腦</string>
+    <string name="change_form_factor_unknown">不明</string>
     <string name="change_player_flyout_menu_toggle">更改切換類型</string>
     <string name="change_player_flyout_menu_toggle_summary">使用檔案切換。</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"使用開關切換。"</string>
@@ -160,7 +161,6 @@
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">適配跳轉列</string>
     <string name="custom_seekbar_thumb_scale_type_original">原始大小</string>
     <string name="custom_seekbar_thumb_summary">將跳轉列滑桿替換為自訂圖片或動畫 GIF</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow 以更準確且不那麼誇大的社群提交內容取代點擊誘餌標題和縮圖。標題由社群撰寫和投票，縮圖則取自影片的畫面
 
 影片是透過雜湊影片 ID 的短前綴來請求，因此伺服器無法確切知道您正在查看哪部影片。如果影片沒有 DeArrow 縮圖，則會顯示原始影片或靜態擷取畫面"</string>
@@ -616,6 +616,7 @@
     <string name="hide_attributes_section_summary_off">"已顯示精選地點、遊戲、音樂和提及的人區塊"</string>
     <string name="hide_attributes_section_summary_on">"已隱藏精選地點、遊戲、音樂和提及的人區塊"</string>
     <string name="hide_auto_dubbed_label">隱藏「自動配音」標籤</string>
+    <string name="hide_auto_generated_chapters">隱藏自動生成的章節</string>
     <string name="hide_autoplay_preview">隱藏自動播放預覽</string>
     <string name="hide_autoplay_preview_summary">自動播放預覽已隱藏</string>
     <string name="hide_autoplay_preview_summary_off">"自動播放預覽已顯示"</string>
@@ -1633,7 +1634,6 @@
     <string name="live_chat_translate_max_length_no_limit">無限制</string>
     <string name="live_chat_translate_max_length_summary">較長的消息將不翻譯顯示</string>
     <string name="live_chat_translate_provider">翻譯供應商</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">翻譯風格</string>
     <string name="live_chat_translate_style_original_and_translated">原文（已翻譯）</string>
     <string name="live_chat_translate_style_translated_and_original">(已翻譯) 原文</string>
@@ -1690,8 +1690,14 @@
     <string name="miniplayer_rounded_corners_summary_on">"已設定角落為圓角。"</string>
     <string name="miniplayer_type">迷你播放器類型</string>
     <string name="miniplayer_type_default">預設</string>
+    <string name="miniplayer_type_disabled">停用</string>
     <string name="miniplayer_type_minimal">極簡</string>
     <string name="miniplayer_type_minimal_2">精簡 2</string>
+    <string name="miniplayer_type_modern_1">現代 1</string>
+    <string name="miniplayer_type_modern_2">現代 2</string>
+    <string name="miniplayer_type_modern_3">現代 3</string>
+    <string name="miniplayer_type_modern_4">現代 4</string>
+    <string name="miniplayer_type_phone">手機</string>
     <string name="miniplayer_type_tablet">汽車</string>
     <string name="miniplayer_width_dip">預設大小</string>
     <string name="miniplayer_width_dip_summary">設定開始的螢幕大小（以像素為單位）</string>
@@ -1751,7 +1757,6 @@
     <string name="morphe_dearrow_vote_submit">"提交"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"影格於 <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"縮圖"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"標題"</string>
     <string name="morphe_dearrow_vote_unverified">"未驗證"</string>
     <string name="morphe_dearrow_vote_upvoted">"投票已提交至 DeArrow"</string>
@@ -1957,7 +1962,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="override_youtube_music_buttons_summary">開啟您偏好的音樂應用程式，而非內建的 YouTube Music 應用程式</string>
     <string name="page_morphe_captions_screen_summary">管理自動字幕和字幕 Cookie</string>
     <string name="page_morphe_captions_screen_title">字幕</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">選擇要在探索選單中顯示哪些元件</string>
     <string name="page_morphe_explore_menu_screen_title">探索選單</string>
     <string name="page_morphe_hide_aislist_screen_summary">隱藏來自 AiSList 社群標記為 AI 生成內容的頻道影片</string>
@@ -1973,7 +1977,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="page_revanced_overlay_button_vot_title">語音翻譯</string>
     <string name="page_revanced_preference_category_action_buttons">操作按鈕</string>
     <string name="page_revanced_preference_category_patch_information">補丁資訊</string>
-    <string name="page_revanced_preference_group_sb_title">贊助區塊阻擋</string>
     <string name="page_revanced_preference_screen_account_menu_summary">隱藏或顯示帳戶選單和你的內容分頁中的元素。</string>
     <string name="page_revanced_preference_screen_account_menu_title">帳戶選單</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">隱藏或顯示影片下方的操作按鈕。</string>
@@ -2017,8 +2020,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="page_revanced_preference_screen_player_buttons_title">播放器按鈕</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">隱藏或更改影片播放器中的彈出選單。</string>
     <string name="page_revanced_preference_screen_player_title">播放器</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">恢復 YouTube 使用者名稱</string>
-    <string name="page_revanced_preference_screen_ryd_title">恢復 YouTube 不喜歡</string>
     <string name="page_revanced_preference_screen_seekbar_summary">自定義進度條組件。</string>
     <string name="page_revanced_preference_screen_seekbar_title">進度條</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">隱藏 YouTube 設定選單中的元素。</string>
@@ -2037,6 +2038,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="page_revanced_preference_screen_video_title">影片</string>
     <string name="page_revanced_preference_screen_watch_history_summary">變更與觀看歷史記錄相關的設定。</string>
     <string name="page_revanced_preference_screen_watch_history_title">觀看歷史記錄</string>
+    <string name="patch_information_custom_branding">自訂品牌</string>
     <string name="patch_information_translations">"翻譯"</string>
     <string name="patched_date">修補日期</string>
     <string name="patches_excluded"><font color="#EA4335">排除</font></string>
@@ -2070,6 +2072,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="preferred_caption_language">偏好字幕語言</string>
     <string name="preferred_caption_language_dialog">偏好字幕語言</string>
     <string name="preferred_caption_language_summary">自動選取每個影片的字幕語言。</string>
+    <string name="quality_auto">"自動"</string>
     <string name="quick_actions_top_margin">快速操作頂端邊距</string>
     <string name="quick_actions_top_margin_summary">設定快速操作欄的頂端邊距 (0-32 dp)</string>
     <string name="reload_video">顯示重新載入影片按鈕</string>
@@ -2139,6 +2142,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_change_form_factor_user_dialog_message">"變更包括：\n\n平板電腦版面配置\n• 社群貼文已隱藏\n• 不可用「在資訊流中播放」設定\n• Shorts 中不可用「混音」按鈕和「音效」按鈕\n• 「更多影片」疊加層可能不可用\n• 顯示未摺疊的舊版影片動作欄\n• 彈出式選單項目可能無法正常運作\n\n車載版面配置\n• 資訊流依主題和頻道排列\n• 不可用「在資訊流中播放」設定\n• Shorts 中不可用「混音」按鈕和「音效」按鈕\n• 「更多影片」疊加層可能不可用\n• Shorts 將在一般播放器中開啟\n• 顯示未摺疊的舊版影片動作欄"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"一些短暫通知使用伺服器端定義的主題，而不是應用程式主題。\n\n更改這些短暫通知的背景顏色。\n\n如果伺服器端發生變化，短暫通知的背景顏色可能不會改變。"</string>
     <string name="revanced_change_start_page_entry_explore">"探索"</string>
+    <string name="revanced_change_start_page_entry_home">"首頁"</string>
     <string name="revanced_change_start_page_entry_library">"媒體庫"</string>
     <string name="revanced_change_start_page_entry_notifications">"通知"</string>
     <string name="revanced_change_start_page_entry_search">"搜尋"</string>
@@ -2197,6 +2201,8 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_icon_custom">"自訂"</string>
     <string name="revanced_language_default">"應用程式語言"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"像素大小必須介於 <xliff:g id="arg1">%1$s</xliff:g> 和 <xliff:g id="arg2">%2$s</xliff:g> 之間"</string>
+    <string name="revanced_offline_download_complete">"下載完成"</string>
+    <string name="revanced_offline_download_started">"已開始下載"</string>
     <string name="revanced_overlay_button_gemini_summarize">"摘要"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"已清除循環播放區間"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"已複製循環播放區間的網址"</string>
@@ -2208,7 +2214,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_overlay_button_speed_dialog_reset">"播放速度重置：<xliff:g id="arg1">%1$s</xliff:g>x。"</string>
     <string name="revanced_playback_speed_normal">"正常"</string>
     <string name="revanced_preference_category_playback_speed">"播放速度"</string>
-    <string name="revanced_preference_group_sb_title">"贊助區塊阻擋"</string>
     <string name="revanced_preference_screen_fullscreen_title">"全螢幕"</string>
     <string name="revanced_preference_screen_import_export_title">"導入/導出設定"</string>
     <string name="revanced_queue_manager_add_to_queue">"加入佇列"</string>
@@ -2382,8 +2387,8 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> 至 <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"按讚"</string>
     <string name="revanced_search_in_channel_query_hint">"搜尋此頻道"</string>
-    <string name="revanced_search_in_channel_search_youtube">"搜尋 YouTube"</string>
-    <string name="revanced_search_in_channel_title">"搜尋頻道"</string>
+    <string name="revanced_search_in_channel_search_youtube">搜尋 YouTube</string>
+    <string name="revanced_search_in_channel_title">搜尋頻道</string>
     <string name="revanced_send">"送出"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"目前 YouTube 出現一個錯誤，無法自動翻譯字幕。\n\n這是 YouTube Transcript API 的問題，必須由 Google 來修復。\n\n作為暫時的解決辦法，你可以透過設定 Cookies 來解決這個問題。\n\n[免責聲明]\n\n使用 Cookies 並非萬無一失的方法。\n\n如果遇到以下情況，可能無法奏效：\n• Cookies 已過期。\n• 使用了無效的 Cookies。\n• YouTube Transcript API 不再驗證 Cookies。"</string>
     <string name="revanced_settings_export_title">"匯出設定"</string>
@@ -2403,7 +2408,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_shorts_custom_actions_gemini_label">"Gemini 摘要"</string>
     <string name="revanced_shorts_custom_actions_open_video_label">"開啟影片"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"重複狀態"</string>
-    <string name="revanced_shorts_custom_actions_speed_dialog_label">"速度對話框"</string>
+    <string name="revanced_shorts_custom_actions_speed_dialog_label">速度對話框</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"無效的偽裝應用程式版本: <xliff:g id="arg1">%1$s</xliff:g>。"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。\n\n這會改變應用程式的外觀和功能，但可能會產生未知的副作用。\n\n若之後關閉此設定，建議清除應用程式資料以避免 UI 錯誤"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"應用程式會佔用更多系統資源來尋找或解碼 n-sig 模式，導致影片啟動速度變慢。\n\nYouTube 伺服器上的 n-sig 模式變化頻繁，如果正規表示式無法找到 n-sig 模式，播放可能會失敗。\n\n此功能尚在開發中，請僅用於調試目的。"</string>
@@ -2441,7 +2446,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"關機時清除 Cookies"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"啟動時清除 Cookies"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"使用桌面用戶代理"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"無法將頻道 \'<xliff:g id="arg1">%1$s</xliff:g>\' 新增至 <xliff:g id="arg2">%2$s</xliff:g> 白名單。"</string>
     <string name="revanced_whitelist_added">"頻道 \'<xliff:g id="arg1">%1$s</xliff:g>\' 已加入 <xliff:g id="arg2">%2$s</xliff:g> 白名單。"</string>
     <string name="revanced_whitelist_empty">"沒有列入白名單的頻道。"</string>
@@ -2509,7 +2513,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="sanitize_video_subtitle_summary_on">"像這樣的短語 \'#\', \'Shop\' 和 \'N products\' 被隱藏在影片字幕中。"</string>
     <string name="save_to_watch_later_button">顯示「稍後觀看」按鈕</string>
     <string name="save_to_watch_later_button_summary">點擊以儲存至「稍後觀看」，長按以開啟佇列選項</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">數據由 SponsorBlock API 提供
 點擊此處了解更多資訊並查看其他平台的下載</string>
     <string name="sb_api_url">變更 API URL</string>
@@ -2641,7 +2644,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="section_morphe_aislist_submit_category_title">檢舉 AI 頻道</string>
     <string name="section_morphe_captions_screen_title">字幕</string>
     <string name="section_morphe_dearrow_submitting_title">正在提交標題和縮圖</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">探索選單</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">封鎖清單：高信度</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">警告清單：中等信度</string>
@@ -2653,14 +2655,12 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="section_revanced_overlay_button">畫面疊加按鈕</string>
     <string name="section_revanced_preference_category_action_buttons">操作按鈕</string>
     <string name="section_revanced_preference_category_additional_settings">其他設定</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">動畫 / 回饋</string>
     <string name="section_revanced_preference_category_app_info">應用程式資訊</string>
     <string name="section_revanced_preference_category_codec">編解碼器</string>
     <string name="section_revanced_preference_category_custom_actions">自訂操作</string>
     <string name="section_revanced_preference_category_experimental_flag">實驗性功能</string>
     <string name="section_revanced_preference_category_image_region_restrictions">影像區域限制</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">關鍵字篩選器</string>
     <string name="section_revanced_preference_category_others">其他</string>
     <string name="section_revanced_preference_category_patch_information">補丁資訊</string>
@@ -2691,8 +2691,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="section_revanced_preference_screen_navigation_bar_title">導覽列</string>
     <string name="section_revanced_preference_screen_player_buttons_title">播放器按鈕</string>
     <string name="section_revanced_preference_screen_player_title">播放器</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">恢復 YouTube 使用者名稱</string>
-    <string name="section_revanced_preference_screen_ryd_title">恢復 YouTube 不喜歡</string>
     <string name="section_revanced_preference_screen_seekbar_title">進度條</string>
     <string name="section_revanced_preference_screen_settings_menu_title">設定選單</string>
     <string name="section_revanced_preference_screen_shorts_player_title">短影音播放器</string>
@@ -2810,8 +2808,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="spoof_video_streams_av1_summary_off">"視訊轉碼器為 AVC (H.264) 或 VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"視訊轉碼器為 AVC (H.264)、VP9 或 AV1\n\n播放可能會卡頓或丟格"</string>
     <string name="spoof_video_streams_client_type">預設用戶端</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"儲存至「稍後觀看」"</string>
     <string name="stable_caption_blocks">穩定字幕區塊</string>
     <string name="stable_caption_blocks_summary">將單一語言的自動字幕整合為穩定、易讀的區塊。雙語字幕則會使用區塊。有些詞彙可能在被說出之前就出現。</string>
     <string name="status_bar_translucency_default">預設</string>
@@ -2969,7 +2965,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="watch_history_management_summary">按一下可開啟 YouTube 觀看記錄管理。</string>
     <string name="watch_next_processing_delay">觀看下一部影片的處理延遲</string>
     <string name="watch_next_processing_delay_summary">觀看下一部影片的處理延遲 (毫秒)。</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">開啟WebView取得Cookies。</string>
     <string name="whitelist_settings">頻道白名單</string>
     <string name="whitelist_settings_summary">查看或刪除已新增至白名單的頻道清單。</string>

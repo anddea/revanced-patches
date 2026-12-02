@@ -80,6 +80,7 @@ Toque e segure para trocar o tipo de informação adicionada"</string>
     <string name="change_form_factor_large_width_dp">Tablet (Min 600 dp)</string>
     <string name="change_form_factor_small">Telefone</string>
     <string name="change_form_factor_small_width_dp">Telefone (Max 480 dp)</string>
+    <string name="change_form_factor_unknown">Desconhecido</string>
     <string name="change_player_flyout_menu_toggle">Modificar tipo de alternância</string>
     <string name="change_player_flyout_menu_toggle_summary">Alternadores de texto são usados</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Alternadores serão usados"</string>
@@ -169,7 +170,6 @@ Limitação: O botão voltar na barra de ferramentas pode não funcionar"</strin
     <string name="dark_theme">Tema escuro</string>
     <string name="dark_theme_custom_color">Cor do tema escuro personalizado</string>
     <string name="dark_theme_custom_color_summary">Usado quando Personalizado for selecionado</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow substitui títulos e miniaturas de clickbait por outros colaborativos que são mais precisos e menos sensacionalistas. Os títulos são escritos e votados pela comunidade, e as miniaturas são frames extraídos do vídeo
 
 Os vídeos são solicitados por um prefixo curto do ID do vídeo com hash, então o servidor não pode dizer exatamente qual vídeo você está vendo. Se um vídeo não tiver miniatura DeArrow, a original ou uma captura estática é mostrada"</string>
@@ -658,6 +658,7 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
     <string name="hide_attributes_section_summary_off">"As seções de lugares em destaque, jogos, música e pessoas mencionadas são mostradas"</string>
     <string name="hide_attributes_section_summary_on">"As seções de lugares em destaque, jogos, música e pessoas mencionadas estão ocultas"</string>
     <string name="hide_auto_dubbed_label">Ocultar rótulo \'Dublagem automática\'</string>
+    <string name="hide_auto_generated_chapters">Ocultar capítulos gerados automaticamente</string>
     <string name="hide_autoplay_preview">Ocultar pré-visualização da reprodução automática</string>
     <string name="hide_autoplay_preview_summary">A prévia de reprodução automática está oculta</string>
     <string name="hide_autoplay_preview_summary_off">"A prévia de reprodução automática é exibida"</string>
@@ -1729,7 +1730,6 @@ Problema conhecido: Quando essa configuração está ativada, não é possível 
     <string name="live_chat_translate_max_length_no_limit">Sem limite</string>
     <string name="live_chat_translate_max_length_summary">Mensagens mais longas são exibidas sem tradução</string>
     <string name="live_chat_translate_provider">Provedor de tradução</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Estilo de tradução</string>
     <string name="live_chat_translate_style_original_and_translated">Original (traduzido)</string>
     <string name="live_chat_translate_style_translated_and_original">(Traduzido) original</string>
@@ -1791,8 +1791,14 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="miniplayer_rounded_corners_summary_on">"Os cantos serão arredondados"</string>
     <string name="miniplayer_type">Tipo de miniplayer</string>
     <string name="miniplayer_type_default">Padrão</string>
+    <string name="miniplayer_type_disabled">Desativado</string>
     <string name="miniplayer_type_minimal">Mínimo</string>
     <string name="miniplayer_type_minimal_2">Mínimo 2</string>
+    <string name="miniplayer_type_modern_1">Moderno 1</string>
+    <string name="miniplayer_type_modern_2">Moderno 2</string>
+    <string name="miniplayer_type_modern_3">Moderno 3</string>
+    <string name="miniplayer_type_modern_4">Moderno 4</string>
+    <string name="miniplayer_type_phone">Telefone</string>
     <string name="miniplayer_type_tablet">Tablet</string>
     <string name="miniplayer_width_dip">Tamanho padrão</string>
     <string name="miniplayer_width_dip_summary">Defina o tamanho inicial na tela, em pixels</string>
@@ -1852,7 +1858,6 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="morphe_dearrow_vote_submit">"Enviar"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Frame em <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Miniaturas"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Títulos"</string>
     <string name="morphe_dearrow_vote_unverified">"Não verificado"</string>
     <string name="morphe_dearrow_vote_upvoted">"Voto enviado ao DeArrow"</string>
@@ -1914,7 +1919,7 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="morphe_shorts_download_flyout_title">"Baixar"</string>
     <string name="morphe_spoof_video_streams_about_end_early">"• A reprodução pode terminar 1 segundo antes"</string>
     <string name="morphe_spoof_video_streams_about_js">"• Se a desobfuscação falhar, a reprodução pode falhar"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• O menu da faixa de áudio não é exibido"</string>
+    <string name="morphe_spoof_video_streams_about_no_audio_tracks">• O menu da faixa de áudio não é exibido</string>
     <string name="morphe_spoof_video_streams_about_no_av1">"• Sem codec de vídeo AV1"</string>
     <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Forçar áudio original não está disponível"</string>
     <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Modo imersivo 360° VR não está disponível"</string>
@@ -1958,6 +1963,7 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="navigation_bar_animations">Ativar animações da barra de navegação</string>
     <string name="navigation_bar_animations_summary">Anima as transições ao alternar entre as abas</string>
     <string name="navigation_bar_glass">Ativar barra de navegação de vidro</string>
+    <string name="navigation_bar_glass_bottom_spacing">"Espaçamento inferior"</string>
     <string name="navigation_bar_glass_button_spacing">Espaçamento dos botões</string>
     <string name="navigation_bar_glass_edge">Borda de vidro da barra de navegação</string>
     <string name="navigation_bar_glass_edge_summary">Desenha a borda iluminada ao redor da barra de navegação de vidro</string>
@@ -2080,7 +2086,6 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="override_youtube_music_buttons_summary">Abre seu app de música preferido em vez do app oficial do YouTube Music</string>
     <string name="page_morphe_captions_screen_summary">Gerencia legendas automáticas e cookies de legenda</string>
     <string name="page_morphe_captions_screen_title">Legendas</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Escolha quais componentes aparecem no menu Explorar</string>
     <string name="page_morphe_explore_menu_screen_title">Menu Explorar</string>
     <string name="page_morphe_hide_aislist_screen_summary">Ocultar vídeos de canais sinalizados como conteúdo gerado por IA pela lista da comunidade AiSList</string>
@@ -2097,7 +2102,6 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="page_revanced_overlay_button_vot_title">Tradução de voz</string>
     <string name="page_revanced_preference_category_action_buttons">Botões de ação</string>
     <string name="page_revanced_preference_category_patch_information">Informações do patch</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Ocultar ou mostrar elementos no menu de contas e na aba Você</string>
     <string name="page_revanced_preference_screen_account_menu_title">Menu da Conta</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Ocultar ou mostrar botões de ação sob os vídeos</string>
@@ -2140,9 +2144,7 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="page_revanced_preference_screen_player_buttons_summary">Oculte ou mostre botões em vídeos</string>
     <string name="page_revanced_preference_screen_player_buttons_title">Botões do player</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Ocultar ou alterar o menu flutuante no playerde vídeo</string>
-    <string name="page_revanced_preference_screen_player_title">Player</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Exibir Nome de Usuário do YouTube</string>
-    <string name="page_revanced_preference_screen_ryd_title">Voltar a mostrar Dislikes do YouTube</string>
+    <string name="page_revanced_preference_screen_player_title">Reprodutor</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Personalize os componentes da barra de progresso</string>
     <string name="page_revanced_preference_screen_seekbar_title">Barra de progresso</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Ocultar elementos no menu de configurações do YouTube</string>
@@ -2161,6 +2163,8 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="page_revanced_preference_screen_video_title">Vídeo</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Altere as configurações relacionadas ao histórico de exibição</string>
     <string name="page_revanced_preference_screen_watch_history_title">Histórico de exibição</string>
+    <string name="patch_information_custom_branding">Identidade visual personalizada</string>
+    <string name="patch_information_settings">"Configurações"</string>
     <string name="patch_information_translations">"Traduções"</string>
     <string name="patched_date">Data da atualização</string>
     <string name="patches_excluded"><font color="#EA4335">Excluído</font></string>
@@ -2194,6 +2198,7 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="preferred_caption_language">Idioma preferido das legendas</string>
     <string name="preferred_caption_language_dialog">Idioma preferido das legendas</string>
     <string name="preferred_caption_language_summary">Seleciona automaticamente um idioma de legenda para cada vídeo</string>
+    <string name="quality_auto">"Automático"</string>
     <string name="quick_actions_top_margin">Margem superior das ações rápidas</string>
     <string name="quick_actions_top_margin_summary">Defina a margem superior da barra de ações rápidas (0-32 dp)</string>
     <string name="reload_video">Mostrar botão de recarregar vídeo</string>
@@ -2264,7 +2269,20 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"O layout antigo do player não é utilizado"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"O layout antigo do player é utilizado\nSem margens na parte superior e inferior do player"</string>
     <string name="revanced_cancel">"Cancelar"</string>
-    <string name="revanced_change_form_factor_user_dialog_message">"As mudanças incluem:\n\nLayout de tablet\n• Posts da comunidade estão ocultos\n• A configuração de reprodução em feeds não está disponível\n• O botão Remix e o botão Som não estão disponíveis nos Shorts\n• A barra de ações antiga não recolhida é mostrada\n\nLayout automotivo\n• O feed é organizado por tópicos e canais\n• A configuração de reprodução em feeds não está disponível\n• O botão Remix e o botão Som não estão disponíveis nos Shorts\n• Os Shorts abrem no player padrão\n• A barra de ações antiga não recolhida é mostrada"</string>
+    <string name="revanced_change_form_factor_user_dialog_message">"As mudanças incluem:
+
+Layout de tablet
+• Posts da comunidade estão ocultos
+• A configuração de reprodução em feeds não está disponível
+• O botão Remix e o botão Som não estão disponíveis nos Shorts
+• A barra de ações antiga não recolhida é mostrada
+
+Layout automotivo
+• O feed é organizado por tópicos e canais
+• A configuração de reprodução em feeds não está disponível
+• O botão Remix e o botão Som não estão disponíveis nos Shorts
+• Os Shorts abrem no player padrão
+• A barra de ações antiga não recolhida é mostrada"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Algumas barras de buscas usam um tema definido no lado do servidor, não o tema do aplicativo\n\nAltere a cor de fundo dessas barras de busca\n\nSe houver alterações no lado do servidor, a cor de fundo da barra de busca pode não mudar"</string>
     <string name="revanced_change_start_page_entry_create">"Criar"</string>
     <string name="revanced_change_start_page_entry_explore">"Explorar"</string>
@@ -2288,9 +2306,20 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Velocidade de reprodução padrão em Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Velocidade de reprodução padrão"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Ativar este recurso irá desativar a mudança automática para o YouTube Mix quando a reprodução automática estiver ativada"</string>
-    <string name="revanced_disable_layout_updates_user_dialog_message">"O layout do app volta para o layout utilizado quando foi instalado pela primeira vez\n\nAlguns layouts controlados pelo servidor podem não voltar\n\nAs mudanças incluem:\n• Os componentes no menu suspenso do player (ou as configurações relacionadas) podem não funcionar\n• Os números animados não terão animação\n• A guia da biblioteca é exibida\n• A seção de música da descrição do vídeo pode não funcionar\n• O botão de alternar conta pode não aparecer na guia Biblioteca"</string>
+    <string name="revanced_disable_layout_updates_user_dialog_message">"O layout do app volta para o layout utilizado quando foi instalado pela primeira vez
+
+Alguns layouts controlados pelo servidor podem não voltar
+
+As mudanças incluem:
+• Os componentes no menu suspenso do player (ou as configurações relacionadas) podem não funcionar
+• Os números animados não terão animação
+• A guia da biblioteca é exibida
+• A seção de música da descrição do vídeo pode não funcionar
+• O botão de alternar conta pode não aparecer na guia Biblioteca"</string>
     <string name="revanced_dismiss_player_not_available_toast">"O ID do vídeo está indisponível. Por favor, recarregue o vídeo manualmente"</string>
-    <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Esta configuração força um atraso antes do carregamento da interface do player\n\nIsso pode ser usado ao testar algo no MainThread"</string>
+    <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Esta configuração força um atraso antes do carregamento da interface do player
+
+Isso pode ser usado ao testar algo no MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Ativar esta configuração irá desativar o botão Configurações na aba Você\n\nNeste caso, você pode precisar usar o seguinte caminho para acessar as configurações:\nAba Você → Ver canal → Menu → Configurações"</string>
     <string name="revanced_external_downloader_empty_warning">"O nome do pacote não pode estar vazio"</string>
     <string name="revanced_external_downloader_not_found_title">"Aplicativo não instalado"</string>
@@ -2301,7 +2330,8 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"No YouTube \'19.25.39\' ou versões anteriores, o ícone Hypar fica oculto na barra de ação do vídeo e no painel de descrição do vídeo\n\nComo solução alternativa, a versão do aplicativo é falsificada para 19.26.42 no endpoint \'/get_watch\' e no endpoint \'/next\'\n\nSe você desativar esta configuração, o ícone Hypar pode não aparecer na barra de ação do vídeo e no painel de descrição do vídeo\n\n※ Mesmo que essa configuração esteja desativada, o botão Hypar pode não estar oculto"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Use isto se a decodificação de HDR funcionar, mas o YouTube não disponibilizar HDR, como em alguns dispositivos com HyperOS que ocultam o HLG\n\nLimitações:\n• As cores podem parecer incorretas se a tela não for capaz de exibir HDR\n• A reprodução pode falhar se o decodificador não suportar HDR\n• O HDR ainda depende do cliente selecionado em \"Simular streams de vídeo\""</string>
     <string name="revanced_gemini_cancelled">"Cancelado"</string>
-    <string name="revanced_gemini_chat_input_hint">"\nPergunte sobre este Video"</string>
+    <string name="revanced_gemini_chat_input_hint">
+Pergunte sobre este Video</string>
     <string name="revanced_gemini_copy_success">"Resumo copiado para a área de transferência"</string>
     <string name="revanced_gemini_error_api_failed">"Falha na solicitação da API do Gemini: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_gemini_error_dialog_show">"Erro ao exibir a caixa de diálogo"</string>
@@ -2403,7 +2433,6 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_playback_audio_pitch_title">"Tom de áudio"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Velocidade de reprodução"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Tela cheia"</string>
     <string name="revanced_preference_screen_import_export_title">"Importar / Exportar configurações"</string>
     <string name="revanced_queue_manager_add_to_queue">"Adicionar à fila"</string>
@@ -2582,7 +2611,7 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_search_in_channel_search_youtube">"Pesquisar no YouTube"</string>
     <string name="revanced_search_in_channel_title">"Pesquisar no canal"</string>
     <string name="revanced_search_in_channel_webview_unavailable">"O WebView não está disponível. Usando a pesquisa de canal nativa"</string>
-    <string name="revanced_send">"Envio"</string>
+    <string name="revanced_send">Envio</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Atualmente, existe um bug no YouTube em que as traduzir legendas automaticamente não está disponível\n\nEste é um problema com a YouTube Transcript API, e o Google precisa corrigi-lo\n\nComo solução temporária, você pode resolver esse problema definindo Cookies\n\n[Aviso]\n\nO uso de Cookies não é uma solução definitiva\n\nIsso pode não funcionar se:\n• Os Cookies tiverem expirado\n• Cookies inválidos estiverem sendo usados\n• A YouTube Transcript API deixar de validar Cookies"</string>
     <string name="revanced_settings_export_title">"Exportar configurações"</string>
     <string name="revanced_settings_import">"Importar"</string>
@@ -2593,7 +2622,7 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_share_copy_url_success">"URL copiada para a área de transferência"</string>
     <string name="revanced_share_copy_url_timestamp_success">"URL com tempo copiado"</string>
     <string name="revanced_share_copy_video_information_success">"Informações do vídeo copiadas para a área de transferência"</string>
-    <string name="revanced_shorts_autoplay_disabled_toast">"Reprodução automática dos Shorts desativada"</string>
+    <string name="revanced_shorts_autoplay_disabled_toast">Reprodução automática dos Shorts desativada</string>
     <string name="revanced_shorts_autoplay_enabled_toast">"Reprodução automática dos Shorts ativada"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_label">"Copiar URL do vídeo"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_timestamp_label">"Copiar URL com marcação de tempo"</string>
@@ -2605,7 +2634,15 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Tradução de voz"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Versão da falsificação do app inválida: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"O app se identificará como uma versão mais antiga\n\nIsso mudará a aparência e os recursos do app, mas efeitos colaterais desconhecidos podem ocorrer\n\nSe esta opção for desativada posteriormente, é recomendável limpar os dados do app para evitar bugs na interface"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Clientes JavaScript podem sentir um pequeno atraso no início do vídeo devido à exigência de decodificar o padrão n-sig\n\nOcasionalmente, o padrão de n-sig não consegue ser decodificado, fazendo com que o vídeo comece atrasado ou que o vídeo seja travado\n\nIsto pode ser facilmente resolvido clicando no \'botão recarregar vídeo\' no player para recarregar o vídeo\n\n(Pré-requisitos: Tanto \'Exibir botão de recarregar vídeo\' quanto \'Sempre exibir botão de recarregar vídeo\' devem ser ativados)\n\nEntre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Clientes JavaScript podem sentir um pequeno atraso no início do vídeo devido à exigência de decodificar o padrão n-sig
+
+Ocasionalmente, o padrão de n-sig não consegue ser decodificado, fazendo com que o vídeo comece atrasado ou que o vídeo seja travado
+
+Isto pode ser facilmente resolvido clicando no 'botão recarregar vídeo' no player para recarregar o vídeo
+
+(Pré-requisitos: Tanto 'Exibir botão de recarregar vídeo' quanto 'Sempre exibir botão de recarregar vídeo' devem ser ativados)
+
+Entre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Automático"</string>
     <string name="revanced_swipe_zone_label_brightness">"Brilho"</string>
     <string name="revanced_swipe_zone_label_seek">"Procurar"</string>
@@ -2656,7 +2693,6 @@ Sem margens na parte superior e inferior do player"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Limpar Cookies ao desligar"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Limpar Cookies na inicialização"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Usar o agente do usuário da área de trabalho"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Falha ao adicionar o canal \'<xliff:g id="arg1">%1$s</xliff:g>\' à lista branca de <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_added">"O canal \'<xliff:g id="arg1">%1$s</xliff:g>\' foi adicionado à lista branca de <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"Não há canais na lista branca"</string>
@@ -2724,7 +2760,6 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="sanitize_video_subtitle_summary_on">"Frases como \'#\', \'Arrecadação de fundos\', \'Loja\' e \'produtos\' serão ocultadas da legenda do vídeo"</string>
     <string name="save_to_watch_later_button">Mostrar o botão \"Salvar em Assistir mais tarde\"</string>
     <string name="save_to_watch_later_button_summary">Toque para salvar em \"Assistir mais tarde\", toque e segure para opções da fila</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Os dados são fornecidos pela API do SponsorBlock. Toque aqui para aprender mais e ver downloads para outras plataformas</string>
     <string name="sb_api_url">Alterar URL da API</string>
     <string name="sb_api_url_summary">SponsorBlock usa esse endereço para fazer chamadas ao servidor</string>
@@ -2861,7 +2896,6 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="section_morphe_aislist_submit_category_title">Denunciar canais de IA</string>
     <string name="section_morphe_captions_screen_title">Legendas</string>
     <string name="section_morphe_dearrow_submitting_title">Enviando títulos e miniaturas</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Menu Explorar</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Lista de bloqueio: alta confiança</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Lista de alertas: confiança moderada</string>
@@ -2873,14 +2907,12 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="section_revanced_overlay_button">Botão de sobreposição</string>
     <string name="section_revanced_preference_category_action_buttons">Botões de ação</string>
     <string name="section_revanced_preference_category_additional_settings">Configurações adicionais</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animação / Feedback</string>
     <string name="section_revanced_preference_category_app_info">Informações do aplicativo</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Ações personalizadas</string>
     <string name="section_revanced_preference_category_experimental_flag">Sinalizadores experimentais</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Restrições de imagem por região</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Filtro por palavras-chave</string>
     <string name="section_revanced_preference_category_others">Outros</string>
     <string name="section_revanced_preference_category_patch_information">Informações do patch</string>
@@ -2910,9 +2942,7 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="section_revanced_preference_screen_misc_title">Diversos</string>
     <string name="section_revanced_preference_screen_navigation_bar_title">Barra de Navegação</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Botões do player</string>
-    <string name="section_revanced_preference_screen_player_title">Player</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Exibir Nome de Usuário do YouTube</string>
-    <string name="section_revanced_preference_screen_ryd_title">Voltar a mostrar Dislikes do YouTube</string>
+    <string name="section_revanced_preference_screen_player_title">Reprodutor</string>
     <string name="section_revanced_preference_screen_seekbar_title">Barra de progresso</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Menu de configurações</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Player de Shorts</string>
@@ -3050,8 +3080,6 @@ A reprodução pode engasgar ou perder quadros"</string>
     <string name="spoof_video_streams_av1_summary_off">"O codec de vídeo é AVC (H.264) ou VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"O codec de vídeo é AVC (H.264), VP9 ou AV1\n\nA reprodução pode engasgar ou perder quadros"</string>
     <string name="spoof_video_streams_client_type">Cliente padrão</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Salvar em Assistir mais tarde"</string>
     <string name="stable_caption_blocks">Blocos de legendas estáveis</string>
     <string name="stable_caption_blocks_summary">Agrupa legendas automáticas de idioma único em blocos estáveis e legíveis. Legendas bilíngues sempre usam blocos. Algumas palavras podem aparecer antes de serem faladas</string>
     <string name="status_bar_translucency">Translucidez da barra de status</string>
@@ -3269,7 +3297,6 @@ O fluxo de áudio é encaminhado por meio do worker.m</string>
     <string name="watch_history_management_summary">Clique para abrir o gerenciamento do histórico de exibição do YouTube</string>
     <string name="watch_next_processing_delay">Atraso de processamento do assistir ao próximo</string>
     <string name="watch_next_processing_delay_summary">A quantidade de milissegundos do atraso no processamento da resposta do assistir ao próximo</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">Abra o WebView para obter Cookies</string>
     <string name="whitelist_settings">Lista branca de canais</string>
     <string name="whitelist_settings_summary">Verifique ou remova a lista de canais adicionados à lista branca</string>

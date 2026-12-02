@@ -7,7 +7,8 @@
     <string name="app_info">О приложении</string>
     <string name="app_info_summary">Нажмите для проверки названия, версии, патча и когда пропатчено</string>
     <string name="app_refresh_rate_default">По умолчанию</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Анимированные обложки Apple Music</string>
+    <string name="apple_music_artwork_summary">Показывает анимированные обложки альбомов в проигрывателе. Для поиска отправляет в Apple Music названия композиций, имена исполнителей, названия альбомов и страну устройства, в том числе при фоновом воспроизведении. Apple также получает ваш IP-адрес. Обложки сохраняются в кэше на этом устройстве</string>
     <string name="change_action_bar_position">Изменить положение панели действий</string>
     <string name="change_action_bar_position_summary">Перемещает панель действий под кнопку воспроизведения</string>
     <string name="change_miniplayer_color">Изменить цвет миниплеера</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Понравившаяся музыка</string>
     <string name="change_start_page_podcasts">Подкасты</string>
     <string name="change_start_page_samples">Сэмплы</string>
+    <string name="change_start_page_search">Поиск</string>
     <string name="change_start_page_subscriptions">"Подписки"</string>
     <string name="change_start_page_summary">Выберите, на какой странице откроется приложение</string>
     <string name="crossfade_about">Информация</string>
@@ -79,7 +81,6 @@
     <string name="dark_theme">Тема приложения</string>
     <string name="dark_theme_custom_color">Пользовательский цвет темы</string>
     <string name="dark_theme_custom_color_summary">Используется, когда выбран «Пользовательский»</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">Скорость по умолчанию</string>
     <string name="default_video_quality_mobile">Качество видео для мобильной сети</string>
     <string name="default_video_quality_wifi">Качество видео для Wi-Fi сети</string>
@@ -285,11 +286,13 @@
     <string name="lyrics_allow_transliteration_summary">Разрешить не латинские варианты произношения из источника текста песни; если отключено, оставляются только латинские буквы, буквы с диакритическими знаками и цифры тонов</string>
     <string name="lyrics_blur_inactive">Размытие неактивных строк</string>
     <string name="lyrics_blur_inactive_summary">Мягко размывает каждую строку, которая не исполняется в данный момент, причем чем дальше строка, тем сильнее размытие (Android 12 и выше). В версиях до Android 12 неактивные строки остаются четкими</string>
+    <string name="lyrics_caption_cookies">Субтитры cookies</string>
     <string name="lyrics_clear_cache">Очистить сохраненные тексты песен</string>
     <string name="lyrics_credit_line_regex">Маркеры информационных строк</string>
     <string name="lyrics_credit_line_regex_summary">Если строки текста ошибочно определяются как информационные и уходят вниз, измените или очистите это поле. Маркеры через запятую: строки, содержащие маркер с двоеточием, показываются внизу как информация об авторах. Оставьте пустым, чтобы отключить</string>
     <string name="lyrics_custom_regex">Регулярное выражение для метаданных</string>
     <string name="lyrics_custom_regex_summary">Регулярное выражение применяется к названиям, исполнителям и альбомам перед поиском текстов песен и при оценке совпадения двух названий. Оставьте пустым, чтобы отключить оба. По умолчанию удаляется распространённый мусор, такой как \"Official Video\", \"Remaster\", \"【插曲】\" и \"- Topic\"</string>
+    <string name="lyrics_deepl_api_key">API-ключ DeepL</string>
     <string name="lyrics_duet_opposite_side">Выравнивание дуэта по противоположным сторонам</string>
     <string name="lyrics_duet_opposite_side_summary">Размещает второго исполнителя у противоположного края в песнях-дуэтах. Отключите, чтобы оба исполнителя оставались с одной стороны</string>
     <string name="lyrics_dynamic_background">Динамический фон</string>
@@ -399,7 +402,6 @@
     <string name="morphe_app_refresh_rate_default">"По умолчанию"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Если не работает, попробуйте принудительно закрыть MicroG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Вставьте cookie media-user-token с сайта music.apple.com\n\nШаги:\n1. Войдите на music.apple.com под своей учётной записью\n2. Откройте DevTools → Application → Cookies → music.apple.com\n3. Скопируйте значение «media-user-token»"</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token очищен"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: неверный media-user-token - пожалуйста, проверьте и попробуйте ещё раз"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token сохранён"</string>
@@ -428,7 +430,6 @@
     <string name="morphe_music_crossfade_resumed_toast">"Плавный переход возобновлен"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Видеорежим недоступен при включенном плавном переходе"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Вставьте файл cookie arl из Deezer\n\nШаги:\n1. Войдите на deezer.com\n2. Откройте DevTools → Приложение → Файлы cookie → deezer.com\n3. Скопируйте значение «arl»"</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl очищено"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: недействительный arl - пожалуйста проверьте и повторите попытку"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl сохранён"</string>
@@ -607,7 +608,6 @@
     <string name="morphe_music_playlist_download_started">"Скачивание плейлиста начато"</string>
     <string name="morphe_music_scrobbling_log_out">"Выйти"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Вставьте файл cookie sp_dc из Spotify\n\nШаги:\n1. Войдите на open.spotify.com\n2. Откройте DevTools → Приложение → Файлы cookie → open.spotify.com\n3. Скопируйте значение «sp_dc»"</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc очищен"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: invalid sp_dc - please check and try again"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc сохранен"</string>
@@ -658,9 +658,6 @@
     <string name="page_revanced_preference_screen_misc_title">Разное</string>
     <string name="page_revanced_preference_screen_navigation_title">Панель навигации</string>
     <string name="page_revanced_preference_screen_player_title">Плеер</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Вернуть имя пользователя YouTube</string>
-    <string name="page_revanced_preference_screen_ryd_title">Вернуть YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Видео</string>
     <string name="remember_playback_speed_last_selected">Запоминать изменения скорости</string>
     <string name="remember_playback_speed_last_selected_summary">Запоминает последнюю выбранную скорость воспроизведения</string>
@@ -722,6 +719,7 @@
     <string name="revanced_credits_title">"О разработчиках"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Недопустимый пользовательский фильтр: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_navigation_bar_color_value_invalid_invalid_toast">"Неверное значение цвета панели навигации"</string>
+    <string name="revanced_custom_playback_speeds_invalid">"Настраиваемые скорости воспроизведения должны быть меньше, чем <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Недопустимые пользовательские скорости воспроизведения. Используются значения по умолчанию"</string>
     <string name="revanced_default_app_settings_summary">"Чтобы открыть ссылку на YouTube Music в RVX Music, включите \"Открывать поддерживаемые ссылки\" и включите поддерживаемые веб-адреса"</string>
     <string name="revanced_enable_opus_codec_summary">"Включает кодек OPUS, если он присутствует в ответе проигрывателя\n\nИнформация:\n• Последние версии клиентов YouTube Music по умолчанию используют аудиокодек OPUS\n• Это может потребоваться, если клиент или видеопоток изменены"</string>
@@ -768,6 +766,17 @@
     <string name="revanced_sb_segments_sponsor_sum">"Платные промоакции, платные рефералы и прямая реклама. Не для саморекламы или бесплатных рекомендаций о делах / создателях / веб-сайтах / продуктах, которые им нравятся"</string>
     <string name="revanced_sb_skip_automatically">"Пропускать автоматически"</string>
     <string name="revanced_sb_skip_automatically_once">"Пропускать автоматически один раз"</string>
+    <string name="revanced_sb_skip_button_filler">"Пропустить отвлеченные темы"</string>
+    <string name="revanced_sb_skip_button_hook">"Пропустить вступление"</string>
+    <string name="revanced_sb_skip_button_interaction">"Пропустить взаимодействие"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Пропустить вступление"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Пропустить паузу"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Пропустить сегмент без музыки"</string>
+    <string name="revanced_sb_skip_button_outro">"Пропустить концовку"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Пропустить предпросмотр"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Пропустить пересказ"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Пропустить промо"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Пропустить спонсорскую рекламу"</string>
     <string name="revanced_sb_skip_ignore">"Отключить"</string>
     <string name="revanced_sb_skipped_filler">"Отвлеченные темы пропущены"</string>
     <string name="revanced_sb_skipped_hook">"Вступление пропущено"</string>
@@ -784,10 +793,19 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock временно недоступен"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock временно недоступен (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock временно недоступен (время API истекло)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Невозможно отправить сегмент\nУже существует"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Невозможно отправить сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Невозможно отправить сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Невозможно отправить сегмент. Превышен лимит запросов (слишком много от одного пользователя или IP)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock временно не работает"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Невозможно отправить сегмент (статус: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Сегмент успешно отправлен"</string>
     <string name="revanced_settings_import_copy">"Копировать"</string>
     <string name="revanced_settings_import_reset">"Настройки RVX восстановлены до значений по умолчанию"</string>
     <string name="revanced_settings_reset">"Сбросить"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Неверная версия подмены: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более раннюю\n\nЭто изменит внешний вид и функции приложения, но могут возникнуть неизвестные побочные эффекты\n\nЕсли позже функция будет отключена, рекомендуется очистить данные приложения, чтобы предотвратить ошибки интерфейса"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Используется больше ресурсов для обработки шаблона n-sig, видео запускается медленнее\n\nШаблон n-sig часто меняется на серверах YouTube, и просмотр может быть прерван, если регулярное выражение не найдет шаблон n-sig\n\nФункция в разработке, используйте только для отладки"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike возвращает счётчики дизлайков, которые YouTube скрыл в 2021 году. Счётчики берутся из данных, архивированных до удаления, и оцениваются для новых видео на основе голосов пользователей, поэтому они приблизительны и обновляются каждые несколько дней
 
@@ -802,7 +820,6 @@
     <string name="ryd_estimated_like_summary">Показывает приблизительное количество лайков на видео, где автор отключил лайки</string>
     <string name="ryd_toast_on_connection_error">Показывать уведомления об ошибках подключения</string>
     <string name="ryd_toast_on_connection_error_summary">Показывает уведомление, когда сервер Return YouTube Dislike недоступен</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Данные предоставлены SponsorBlock API. Нажмите здесь, чтобы узнать больше и увидеть опцию загрузки для других платформ</string>
     <string name="sb_api_url">Изменить адрес сервера API</string>
     <string name="sb_api_url_summary">Адрес, используемый для связи с сервером SponsorBlock. Не изменяйте его, если не знаете, что делаете</string>
@@ -839,6 +856,7 @@
     <string name="sb_category_self_promo_color_summary">"Похоже на спонсорскую рекламу, за исключением безвозмездной рекламы или саморекламы. Включает разделы о товарах, пожертвованиях или информации о том, с кем они сотрудничали"</string>
     <string name="sb_category_self_promo_summary">Похоже на спонсорскую рекламу, за исключением безвозмездной рекламы или саморекламы. Включает разделы о товарах, пожертвованиях или информации о том, с кем они сотрудничали</string>
     <string name="sb_category_sponsor">Спонсорская реклама</string>
+    <string name="sb_category_sponsor_color">Спонсорская реклама</string>
     <string name="sb_category_sponsor_color_summary">"Платные промоакции, платные рефералы и прямая реклама. Не для саморекламы или бесплатных рекомендаций о делах / создателях / веб-сайтах / продуктах, которые им нравятся"</string>
     <string name="sb_category_sponsor_summary">Платные промоакции, платные рефералы и прямая реклама. Не для саморекламы или бесплатных рекомендаций о делах / создателях / веб-сайтах / продуктах, которые им нравятся</string>
     <string name="sb_enabled">Включить SponsorBlock</string>
@@ -874,7 +892,6 @@
     <string name="spoof_app_version_target">Подменить версию приложения на</string>
     <string name="spoof_app_version_target_summary">Выберите целевую версию приложения для подмены</string>
     <string name="spoof_video_streams_client_type">Клиент по умолчанию</string>
-    <string name="spotify_token">Spotify SpDc</string>
     <string name="theme_entry_amoled_black">Черная (Amoled)</string>
     <string name="theme_entry_classic_youtube">Классическая (Старый YouTube)</string>
     <string name="theme_entry_dark_blue">Темно-синяя</string>
@@ -888,28 +905,4 @@
     <string name="theme_entry_material_you_secondary">Material You (Второстепенная)</string>
     <string name="theme_entry_material_you_tertiary">Material You (Дополнительная)</string>
     <string name="theme_entry_modern_youtube">Современный YouTube</string>
-    <string name="change_start_page_search">Поиск</string>
-    <string name="revanced_custom_playback_speeds_invalid">"Настраиваемые скорости воспроизведения должны быть меньше, чем <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_skip_button_filler">"Пропустить отвлеченные темы"</string>
-    <string name="revanced_sb_skip_button_hook">"Пропустить вступление"</string>
-    <string name="revanced_sb_skip_button_interaction">"Пропустить взаимодействие"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Пропустить вступление"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Пропустить паузу"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Пропустить сегмент без музыки"</string>
-    <string name="revanced_sb_skip_button_outro">"Пропустить концовку"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Пропустить предпросмотр"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Пропустить пересказ"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Пропустить промо"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Пропустить спонсорскую рекламу"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Невозможно отправить сегмент\nУже существует"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Невозможно отправить сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Невозможно отправить сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Невозможно отправить сегмент. Превышен лимит запросов (слишком много от одного пользователя или IP)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock временно не работает"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Невозможно отправить сегмент (статус: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Сегмент успешно отправлен"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более раннюю\n\nЭто изменит внешний вид и функции приложения, но могут возникнуть неизвестные побочные эффекты\n\nЕсли позже функция будет отключена, рекомендуется очистить данные приложения, чтобы предотвратить ошибки интерфейса"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Используется больше ресурсов для обработки шаблона n-sig, видео запускается медленнее\n\nШаблон n-sig часто меняется на серверах YouTube, и просмотр может быть прерван, если регулярное выражение не найдет шаблон n-sig\n\nФункция в разработке, используйте только для отладки"</string>
-    <string name="sb_category_sponsor_color">Спонсорская реклама</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

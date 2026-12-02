@@ -7,7 +7,8 @@
     <string name="app_info">Informations sur l\'application</string>
     <string name="app_info_summary">Cliquez pour consulter le nom de l\'application, sa version, la version du patch et la date de mise à jour</string>
     <string name="app_refresh_rate_default">Par défaut</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Pochette animée Apple Music</string>
+    <string name="apple_music_artwork_summary">Affiche des pochettes d’album animées dans le lecteur. Envoie les titres des morceaux, les artistes, les noms des albums et le pays de l’appareil à Apple Music pour les recherches, même pendant la lecture en arrière-plan. Apple reçoit également votre adresse IP. Les pochettes sont mises en cache sur cet appareil</string>
     <string name="change_action_bar_position">Modifier la position de la barre d\'action</string>
     <string name="change_action_bar_position_summary">Déplace la barre d\'action sous le bouton de lecture</string>
     <string name="change_miniplayer_color">Changer la couleur du mini-lecteur</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Musique \"J\'aime\"</string>
     <string name="change_start_page_podcasts">Podcasts</string>
     <string name="change_start_page_samples">Samples</string>
+    <string name="change_start_page_search">Rechercher</string>
     <string name="change_start_page_subscriptions">"Abonnements"</string>
     <string name="change_start_page_summary">Sélectionnez la page de démarrage de l\'appli</string>
     <string name="crossfade_about">À propos</string>
@@ -76,7 +78,7 @@ Utilisez des couleurs sombres si possible, car l'application ne prend pas en cha
     <string name="custom_player_background_color_secondary_summary">"Saisissez le code hex de la couleur secondaire d'arrière-plan du lecteur
 
 Utilisez des couleurs sombres si possible, car l'application ne prend pas en charge les thèmes clairs"</string>
-    <string name="deezer_arl">Deezer ARL</string>
+    <string name="dark_theme_custom_color_summary">Utilisé lorsque l\'option Personnalisé est sélectionnée</string>
     <string name="default_playback_speed">Vitesse de lecture par défaut</string>
     <string name="default_video_quality_mobile">Qualité vidéo par défaut sur les données mobiles</string>
     <string name="default_video_quality_wifi">Qualité vidéo par défaut sur le réseau Wi-Fi</string>
@@ -282,11 +284,13 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="lyrics_allow_transliteration_summary">Autoriser les lectures non latines provenant de la source des paroles ; désactivée, ne conserve que les lettres latines, les lettres accentuées et les chiffres de ton</string>
     <string name="lyrics_blur_inactive">Flouter les lignes inactives</string>
     <string name="lyrics_blur_inactive_summary">Floute légèrement chaque ligne qui n\'est pas chantée, de plus en plus intensément à mesure qu\'elle s\'éloigne (Android 12 et versions ultérieures). Avant Android 12, les lignes inactives restent nettes</string>
+    <string name="lyrics_caption_cookies">Cookies des sous-titres</string>
     <string name="lyrics_clear_cache">Effacer les paroles enregistrées</string>
     <string name="lyrics_credit_line_regex">Marqueurs de lignes d\'informations</string>
     <string name="lyrics_credit_line_regex_summary">Si certaines paroles sont incorrectement filtrées vers le bas, ajustez ou effacez ceci. Marqueurs séparés par des virgules : les lignes contenant un marqueur suivi de deux-points sont affichées comme informations de crédit en bas. Laissez vide pour désactiver</string>
     <string name="lyrics_custom_regex">Expression régulière des métadonnées</string>
     <string name="lyrics_custom_regex_summary">Expression régulière appliquée aux titres, artistes, et albums avant la recherche des paroles et lors de l\'évaluation de la correspondance entre deux titres. Laissez vide pour désactiver les deux fonctions. Par défaut supprime les éléments superflus courants comme \"Official Video\", \"Remaster\", \"【插曲】\",  et \"- Topic\"</string>
+    <string name="lyrics_deepl_api_key">Clé API DeepL</string>
     <string name="lyrics_duet_opposite_side">Alignement des duos sur les côtés opposés</string>
     <string name="lyrics_duet_opposite_side_summary">Place le second chanteur sur le bord opposé pour les chansons en duo. Désactivez pour garder les deux chanteurs du même côté</string>
     <string name="lyrics_dynamic_background">Arrière-plan dynamique</string>
@@ -395,7 +399,6 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="morphe_app_refresh_rate_default">"Par défaut"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Si cela ne fonctionne pas, essayez de forcer l\'arrêt de MicroG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Collez le cookie media-user-token de music.apple.com\n\nÉtapes :\n1. Connectez-vous à music.apple.com en tant qu\'utilisateur membre\n2. Ouvrez DevTools → Application → Cookies → music.apple.com\n3. Copiez la valeur de \"media-user-token\""</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music : media-user-token supprimé"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music : media-user-token invalide - veuillez vérifier et réessayer"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music : media-user-token enregistré"</string>
@@ -424,7 +427,6 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="morphe_music_crossfade_resumed_toast">"Fondu enchaîné repris"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Le mode vidéo n\'est pas disponible lorsque le fondu enchaîné est activé"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Collez le cookie arl de Deezer\n\nÉtapes :\n1. Connectez-vous à deezer.com\n2. Ouvrez DevTools → Application → Cookies → deezer.com\n3. Copiez la valeur de \"arl\""</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer : arl supprimé"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer : arl invalide - veuillez vérifier et réessayer"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer : arl enregistré"</string>
@@ -595,7 +597,6 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="morphe_music_navigation_bar_glass_size_width">"Largeur maximale"</string>
     <string name="morphe_music_scrobbling_log_out">"Se déconnecter"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Collez le cookie sp_dc de Spotify\n\nÉtapes :\n1. Connectez-vous à open.spotify.com\n2. Ouvrez DevTools → Application → Cookies → open.spotify.com\n3. Copiez la valeur de \"sp_dc\""</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify : sp_dc supprimé"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify : sp_dc invalide - veuillez vérifier et réessayer"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify : sp_dc enregistré"</string>
@@ -624,9 +625,12 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="navigation_bar_glass_hide_indicator_summary">Masque la surbrillance arrondie derrière le bouton sélectionné de la barre de navigation en verre</string>
     <string name="navigation_bar_glass_light">"Verre clair"</string>
     <string name="navigation_bar_glass_light_summary">Teinte la barre de navigation en verre en blanc plutôt qu\'en sombre, pour un verre plus clair et lumineux</string>
+    <string name="navigation_bar_glass_opacity_summary">Ajustez le niveau de transparence de la barre de navigation en verre (0 est transparent, 100 est opaque)</string>
     <string name="navigation_bar_glass_size">Taille et style de la barre de navigation en verre</string>
     <string name="navigation_bar_glass_size_summary">Ajustez la hauteur, la largeur, l\'espacement des boutons, l\'opacité et la luminosité du contour de la barre de navigation en verre, avec un aperçu. Les boutons qui ne tiennent pas dans la largeur de l\'écran sont masqués</string>
     <string name="navigation_bar_glass_summary">Affiche la barre de navigation sous forme de capsule flottante, arrondie et translucide</string>
+    <string name="notification_dot_color">couleur du point de notification</string>
+    <string name="notification_dot_color_summary">Modifie la couleur des points de notification</string>
     <string name="page_morphe_music_crossfade_screen_summary">Enchaîner harmonieusement les morceaux les uns avec les autres</string>
     <string name="page_morphe_music_crossfade_screen_title">Fondu enchaîné</string>
     <string name="page_morphe_music_miniplayer_screen_summary">Changer le style, les boutons et les gestes du mini-lecteur</string>
@@ -640,9 +644,6 @@ Limitations : Les segments SponsorBlock ne sont pas affichés dans la barre de 
     <string name="page_revanced_preference_screen_misc_title">Paramètres avancés</string>
     <string name="page_revanced_preference_screen_navigation_title">Barre de navigation</string>
     <string name="page_revanced_preference_screen_player_title">Lecteur</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Qualité et vitesse vidéo</string>
     <string name="remember_playback_speed_last_selected">Enregistrer la modification de la vitesse de lecture</string>
     <string name="remember_playback_speed_last_selected_summary">Enregistre la dernière vitesse de lecture sélectionnée</string>
@@ -751,6 +752,17 @@ Certaines fonctions peuvent ne pas fonctionner sur l'ancienne mise en page"</str
     <string name="revanced_sb_segments_sponsor_sum">"Partenariat rémunéré, parrainage rémunérés et publicités directes. Ne concerne pas l\'autopromotion ou les mentions gratuites pour des causes / créateurs / sites web / produits qu\'ils apprécient"</string>
     <string name="revanced_sb_skip_automatically">"Passer automatiquement"</string>
     <string name="revanced_sb_skip_automatically_once">"Passer automatiquement une fois"</string>
+    <string name="revanced_sb_skip_button_filler">"Passer le remplissage"</string>
+    <string name="revanced_sb_skip_button_hook">"Passer l\'accroche"</string>
+    <string name="revanced_sb_skip_button_interaction">"Passer l\'interaction"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Passer l\'intro"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Passer l\'entracte"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Passer le non musical"</string>
+    <string name="revanced_sb_skip_button_outro">"Passer l\'outro"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Passer l\'aperçu"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Passer le récapitulatif"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Passer la promotion"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Passer le sponsor"</string>
     <string name="revanced_sb_skip_ignore">"Désactiver"</string>
     <string name="revanced_sb_skipped_filler">"Remplissage passé"</string>
     <string name="revanced_sb_skipped_hook">"Accroche passée"</string>
@@ -767,10 +779,19 @@ Certaines fonctions peuvent ne pas fonctionner sur l'ancienne mise en page"</str
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock est temporairement indisponible"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock est temporairement indisponible (statut <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock est temporairement indisponible (délai d\'attente de l\'API dépassé)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Impossible de soumettre le segment\nIl existe déjà"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Impossible de soumettre le segment : <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Impossible de soumettre le segment : <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Impossible de soumettre le segment. Limite de taux atteinte (trop de soumissions depuis le même utilisateur ou la même IP)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock est temporairement indisponible"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Impossible de soumettre le segment (statut : <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Segment soumis avec succès"</string>
     <string name="revanced_settings_import_copy">"Copier"</string>
     <string name="revanced_settings_import_reset">"Réinitialisation des paramètres de RVX aux valeurs par défaut"</string>
     <string name="revanced_settings_reset">"Réinitialiser"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Version de falsification de l\'app invalide : <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"La version de l\'application sera falsifiée pour apparaître comme une version plus ancienne\n\nCela modifiera l\'apparence et les fonctionnalités de l\'application, mais des effets secondaires inconnus peuvent survenir\n\nSi cette option est désactivée ultérieurement, il est recommandé d\'effacer les données de l\'application afin d\'éviter les bugs d\'interface"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Les clients JavaScript peuvent rencontrer un léger retard dans le démarrage de la vidéo en raison de la nécessité de décoder le modèle n-sig\n\nIl arrive parfois que le modèle n-sig ne puisse pas être décodé, ce qui entraîne un démarrage tardif de la vidéo ou des saccades dans le flux vidéo\n\nCe problème peut être facilement résolu en cliquant sur le bouton Recharger la vidéo dans le lecteur pour recharger la vidéo\n\n(Conditions préalables : les options \'Afficher le bouton Recharger la vidéo\' et \'Toujours afficher le bouton Recharger la vidéo\' sont activées)\n\nParmi les clients JavaScript, le client recommandé est TV Simply"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike rétablit le nombre de \'Je n\'aime pas\' que YouTube a masqué en 2021. Les chiffres proviennent de données archivées avant la suppression et sont estimés pour les vidéos plus récentes à partir des votes de ses utilisateurs. Ils sont donc approximatifs et sont mis à jour tous les quelques jours
 
@@ -785,7 +806,6 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="ryd_estimated_like_summary">Affiche un nombre estimé de \'J’aime\' sur les vidéos où le créateur a désactivé les \'J’aime\'</string>
     <string name="ryd_toast_on_connection_error">Afficher les alertes d\'erreur de connexion</string>
     <string name="ryd_toast_on_connection_error_summary">Affiche une notification lorsque le serveur Return YouTube Dislike est indisponible</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Les données sont fournies par l\'API SponsorBlock. Cliquez ici pour en savoir plus et voir les téléchargements pour d\'autres plateformes</string>
     <string name="sb_api_url">Modifier l\'URL de l\'API</string>
     <string name="sb_api_url_summary">L\'adresse qu\'utilise SponsorBlock pour contacter le serveur. Ne le modifiez que si vous savez ce que vous faites</string>
@@ -822,6 +842,7 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="sb_category_self_promo_color_summary">"Similaire à \'Sponsor\', à l\'exception de la promotion non rémunérée ou l\'autopromotion. Comprend les sections produits, les dons, et des informations sur les partenaires avec lesquels ils ont collaboré"</string>
     <string name="sb_category_self_promo_summary">Similaire à \'Sponsor\', à l\'exception de la promotion non rémunérée ou l\'autopromotion. Comprend les sections produits, les dons, et des informations sur les partenaires avec lesquels ils ont collaboré</string>
     <string name="sb_category_sponsor">Sponsor</string>
+    <string name="sb_category_sponsor_color">Sponsor</string>
     <string name="sb_category_sponsor_color_summary">"Partenariat rémunéré, parrainage rémunérés et publicités directes. Ne concerne pas l\'autopromotion ou les mentions gratuites pour des causes / créateurs / sites web / produits qu\'ils apprécient"</string>
     <string name="sb_category_sponsor_summary">Partenariat rémunéré, parrainage rémunérés et publicités directes. Ne concerne pas l\'autopromotion ou les mentions gratuites pour des causes / créateurs / sites web / produits qu\'ils apprécient</string>
     <string name="sb_enabled">Activer Sponsorblock</string>
@@ -857,34 +878,6 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="spoof_app_version_target">Falsifier la version cible de l\'application</string>
     <string name="spoof_app_version_target_summary">Sélectionner la version de l\'application à falsifier</string>
     <string name="spoof_video_streams_client_type">Client par défaut</string>
-    <string name="spotify_token">Spotify SpDc</string>
-    <string name="change_start_page_search">Rechercher</string>
-    <string name="dark_theme_custom_color_summary">Utilisé lorsque l\'option Personnalisé est sélectionnée</string>
-    <string name="navigation_bar_glass_opacity_summary">Ajustez le niveau de transparence de la barre de navigation en verre (0 est transparent, 100 est opaque)</string>
-    <string name="notification_dot_color">couleur du point de notification</string>
-    <string name="notification_dot_color_summary">Modifie la couleur des points de notification</string>
-    <string name="revanced_sb_skip_button_filler">"Passer le remplissage"</string>
-    <string name="revanced_sb_skip_button_hook">"Passer l\'accroche"</string>
-    <string name="revanced_sb_skip_button_interaction">"Passer l\'interaction"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Passer l\'intro"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Passer l\'entracte"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Passer le non musical"</string>
-    <string name="revanced_sb_skip_button_outro">"Passer l\'outro"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Passer l\'aperçu"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Passer le récapitulatif"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Passer la promotion"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Passer le sponsor"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Impossible de soumettre le segment\nIl existe déjà"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Impossible de soumettre le segment : <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Impossible de soumettre le segment : <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Impossible de soumettre le segment. Limite de taux atteinte (trop de soumissions depuis le même utilisateur ou la même IP)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock est temporairement indisponible"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Impossible de soumettre le segment (statut : <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Segment soumis avec succès"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"La version de l\'application sera falsifiée pour apparaître comme une version plus ancienne\n\nCela modifiera l\'apparence et les fonctionnalités de l\'application, mais des effets secondaires inconnus peuvent survenir\n\nSi cette option est désactivée ultérieurement, il est recommandé d\'effacer les données de l\'application afin d\'éviter les bugs d\'interface"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Les clients JavaScript peuvent rencontrer un léger retard dans le démarrage de la vidéo en raison de la nécessité de décoder le modèle n-sig\n\nIl arrive parfois que le modèle n-sig ne puisse pas être décodé, ce qui entraîne un démarrage tardif de la vidéo ou des saccades dans le flux vidéo\n\nCe problème peut être facilement résolu en cliquant sur le bouton Recharger la vidéo dans le lecteur pour recharger la vidéo\n\n(Conditions préalables : les options \'Afficher le bouton Recharger la vidéo\' et \'Toujours afficher le bouton Recharger la vidéo\' sont activées)\n\nParmi les clients JavaScript, le client recommandé est TV Simply"</string>
-    <string name="sb_category_sponsor_color">Sponsor</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
     <string name="theme_entry_amoled_black">AMOLED Noir</string>
     <string name="theme_entry_classic_youtube">Traditionnel youtube</string>
     <string name="theme_entry_dark_blue">Bleu foncé</string>

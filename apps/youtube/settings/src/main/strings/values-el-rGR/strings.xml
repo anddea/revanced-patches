@@ -159,7 +159,6 @@
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">Προσαρμογή στη γραμμή προόδου</string>
     <string name="custom_seekbar_thumb_scale_type_original">Πρωτότυπο μέγεθος</string>
     <string name="custom_seekbar_thumb_summary">Αντικατάσταση του δείκτη της γραμμής προόδου με μια προσαρμοσμένη εικόνα ή ένα κινούμενο GIF</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"Το DeArrow αντικαθιστά τους παραπλανητικούς τίτλους και τις μικρογραφίες clickbait με αυτές που παρέχονται από το κοινό, οι οποίες είναι πιο ακριβείς και λιγότερο εντυπωσιακές. Οι τίτλοι γράφονται και ψηφίζονται από την κοινότητα, και οι μικρογραφίες είναι καρέ που λαμβάνονται από το βίντεο
 
 Τα βίντεο ζητούνται με ένα σύντομο πρόθεμα του κατακερματισμένου αναγνωριστικού βίντεο, έτσι ο διακομιστής δεν μπορεί να γνωρίζει ακριβώς ποιο βίντεο βλέπετε. Εάν ένα βίντεο δεν έχει μικρογραφία DeArrow, εμφανίζεται το πρωτότυπο ή ένα στατικό στιγμιότυπο"</string>
@@ -613,6 +612,7 @@
     <string name="hide_attributes_section_summary_off">"Εμφανίζεται.\n\nΑφορά τις ιδιότητες: Επιλεγμένα μέρη, Παιχνίδια, Μουσική, και «Οι χρήστες ανέφεραν»"</string>
     <string name="hide_attributes_section_summary_on">"Κρυμμένη.\n\nΑφορά τις ιδιότητες: Επιλεγμένα μέρη, Παιχνίδια, Μουσική, και «Οι χρήστες ανέφεραν»"</string>
     <string name="hide_auto_dubbed_label">Απόκρυψη ετικέτας \'Αυτόματης μεταγλώττισης\'</string>
+    <string name="hide_auto_generated_chapters">Απόκρυψη αυτόματων κεφαλαίων</string>
     <string name="hide_autoplay_preview">Απόκρυψη προεπισκόπισης αυτόματης αναπαραγωγής</string>
     <string name="hide_autoplay_preview_summary">Κρυμμένη</string>
     <string name="hide_autoplay_preview_summary_off">"Εμφανίζεται"</string>
@@ -1622,7 +1622,6 @@
     <string name="live_chat_translate_max_length_no_limit">Χωρίς όριο</string>
     <string name="live_chat_translate_max_length_summary">Τα μακρύτερα μηνύματα εμφανίζονται χωρίς μετάφραση</string>
     <string name="live_chat_translate_provider">Πάροχος μετάφρασης</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Στυλ μετάφρασης</string>
     <string name="live_chat_translate_style_original_and_translated">Πρωτότυπο (μεταφρασμένο)</string>
     <string name="live_chat_translate_style_translated_and_original">(Μεταφρασμένο) πρωτότυπο</string>
@@ -1676,8 +1675,14 @@
     <string name="miniplayer_rounded_corners_summary_on">"Οι γωνίες της ελαχιστοποιημένης οθόνης είναι στρογγυλεμένες"</string>
     <string name="miniplayer_type">Τύπος ελαχιστοποιημένης οθόνης αναπαραγωγής</string>
     <string name="miniplayer_type_default">Προεπιλογή</string>
+    <string name="miniplayer_type_disabled">Ανενεργό</string>
     <string name="miniplayer_type_minimal">Μινιμαλιστική</string>
     <string name="miniplayer_type_minimal_2">Μίνιμαλ 2</string>
+    <string name="miniplayer_type_modern_1">Μοντέρνος 1</string>
+    <string name="miniplayer_type_modern_2">Μοντέρνος 2</string>
+    <string name="miniplayer_type_modern_3">Μοντέρνος 3</string>
+    <string name="miniplayer_type_modern_4">Μοντέρνος 4</string>
+    <string name="miniplayer_type_phone">Τηλέφωνο</string>
     <string name="miniplayer_type_tablet">Αυτοκίνητο</string>
     <string name="miniplayer_width_dip">Προεπιλεγμένο μέγεθος</string>
     <string name="miniplayer_width_dip_summary">Ορίστε το αρχικό μέγεθος στην οθόνη, σε pixel</string>
@@ -1737,7 +1742,6 @@
     <string name="morphe_dearrow_vote_submit">"Υποβολή"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Στέλχος στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Μικρογραφίες"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Τίτλοι"</string>
     <string name="morphe_dearrow_vote_unverified">"Μη επαληθευμένο"</string>
     <string name="morphe_dearrow_vote_upvoted">"Η ψήφος υποβλήθηκε στο DeArrow"</string>
@@ -1940,7 +1944,6 @@
     <string name="override_youtube_music_buttons_summary">Ανοίγει την προτιμώμενη εφαρμογή μουσικής αντί για την προεπιλεγμένη εφαρμογή YouTube Music</string>
     <string name="page_morphe_captions_screen_summary">Διαχείριση αυτόματων υποτίτλων και cookies υποτίτλων</string>
     <string name="page_morphe_captions_screen_title">Υπότιτλοι</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Επιλέξτε ποια στοιχεία θα εμφανίζονται στο μενού εξερεύνησης</string>
     <string name="page_morphe_explore_menu_screen_title">Μενού εξερεύνησης</string>
     <string name="page_morphe_hide_aislist_screen_summary">Απόκρυψη βίντεο από κανάλια που έχουν επισημανθεί ως περιεχόμενο που δημιουργήθηκε από AI από τη λίστα AiSList</string>
@@ -1956,7 +1959,6 @@
     <string name="page_revanced_overlay_button_vot_title">"Μετάφραση φωνής"</string>
     <string name="page_revanced_preference_category_action_buttons">Κουμπιά ενεργειών</string>
     <string name="page_revanced_preference_category_patch_information">Πληροφορίες τροποποίησης</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Απόκρυψη ή εμφάνιση στοιχείων στο μενού λογαριασμού και στην καρτέλα «Εσείς»</string>
     <string name="page_revanced_preference_screen_account_menu_title">Μενού λογαριασμού</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Απόκρυψη ή εμφάνιση κουμπιών κάτω από τα βίντεο</string>
@@ -2000,8 +2002,6 @@
     <string name="page_revanced_preference_screen_player_buttons_title">Κουμπιά οθόνης αναπαραγωγής</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Απόκρυψη ή αλλαγή στοιχείων του αναδυόμενου μενού της οθόνης αναπαραγωγής βίντεο</string>
     <string name="page_revanced_preference_screen_player_title">Οθόνη αναπαραγωγής</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouΤube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Απόκρυψη ή προσαρμογή των στοιχείων της γραμμής προόδου</string>
     <string name="page_revanced_preference_screen_seekbar_title">Γραμμή προόδου</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Απόκρυψη στοιχείων στο μενού ρυθμίσεων του YouTube</string>
@@ -2053,6 +2053,7 @@
     <string name="preferred_caption_language">Προτιμώμενη γλώσσα υποτίτλων</string>
     <string name="preferred_caption_language_dialog">Προτιμώμενη γλώσσα υποτίτλων</string>
     <string name="preferred_caption_language_summary">Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο</string>
+    <string name="quality_auto">"Αυτόματη"</string>
     <string name="quick_actions_top_margin">Επάνω περιθώριο γρήγορες ενέργειες</string>
     <string name="quick_actions_top_margin_summary">Ορίστε το άνω περιθώριο της γραμμής γρήγορων ενεργειών (0-32 dp)</string>
     <string name="reload_video">Εμφάνιση κουμπιού επανεξέτασης βίντεο</string>
@@ -2185,7 +2186,6 @@
     <string name="revanced_overlay_button_speed_dialog_reset">"Η ταχύτητας αναπαραγωγής επαναφέρθηκε: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_playback_speed_normal">"Κανονική"</string>
     <string name="revanced_preference_category_playback_speed">"Ταχύτητα αναπαραγωγής"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Λειτουργία πλήρους οθόνης"</string>
     <string name="revanced_preference_screen_import_export_title">"Εισαγωγή / Εξαγωγή ρυθμίσεων"</string>
     <string name="revanced_queue_manager_add_to_queue">"Προσθήκη στην ουρά"</string>
@@ -2396,7 +2396,6 @@
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Εκκαθάριση των Cookies κατά το κλείσιμο"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Εκκαθάριση των Cookies κατά την εκκίνηση"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Χρήση User-Agent Υπολογιστή"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Αποτυχία προσθήκης καναλιού \'<xliff:g id="arg1">%1$s</xliff:g>\' στη λίστα επιτρεπόμενων <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_added">"Το κανάλι \'<xliff:g id="arg1">%1$s</xliff:g>\' προστέθηκε στη λίστα επιτρεπόμενων <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"Δεν υπάρχουν κανάλια στην λίστα επιτρεπόμενων"</string>
@@ -2464,7 +2463,6 @@
     <string name="sanitize_video_subtitle_summary_on">"Φράσεις όπως «#», «Έρανος», «Κατάστημα» και «προϊόντα» είναι κρυμμένες από τους υπότιτλους των βίντεο"</string>
     <string name="save_to_watch_later_button">Εμφάνιση κουμπιού \'Αποθήκευση για αργότερα\'</string>
     <string name="save_to_watch_later_button_summary">Πατήστε για αποθήκευση στην Παρακολούθηση αργότερα, πατήστε και κρατήστε για επιλογές ουράς</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Τα δεδομένα παρέχονται από το SponsorBlock API. Πατήστε για να μάθετε περισσότερα και να δείτε λήψεις για άλλες πλατφόρμες</string>
     <string name="sb_api_url">Αλλαγή διεύθυνσης API</string>
     <string name="sb_api_url_summary">Η διεύθυνση που χρησιμοποιεί το SponsorBlock για να κάνει κλήσεις στο διακομιστή</string>
@@ -2595,7 +2593,6 @@
     <string name="section_morphe_aislist_submit_category_title">Αναφορά καναλιών AI</string>
     <string name="section_morphe_captions_screen_title">Υπότιτλοι</string>
     <string name="section_morphe_dearrow_submitting_title">Υποβολή τίτλων και μικρογραφιών</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Μενού εξερεύνησης</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Μαύρη λίστα: Υψηλή βεβαιότητα</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Λίστα προειδοποίησης: Μέτρια βεβαιότητα</string>
@@ -2607,14 +2604,12 @@
     <string name="section_revanced_overlay_button">Προσθήκη κουμπιών στην οθόνη αναπαραγωγής</string>
     <string name="section_revanced_preference_category_action_buttons">Κουμπιά ενεργειών</string>
     <string name="section_revanced_preference_category_additional_settings">Πρόσθετες ρυθμίσεις</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Εφέ / Απόκριση</string>
     <string name="section_revanced_preference_category_app_info">Πληροφορίες εφαρμογής</string>
     <string name="section_revanced_preference_category_codec">Κωδικοποιητής</string>
     <string name="section_revanced_preference_category_custom_actions">Προσαρμοσμένες ενέργειες</string>
     <string name="section_revanced_preference_category_experimental_flag">Πειραματικές λειτουργίες</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Περιορισμοί περιοχής εικόνων</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Φίλτρο λέξεων-κλειδιών</string>
     <string name="section_revanced_preference_category_others">Άλλα</string>
     <string name="section_revanced_preference_category_patch_information">Πληροφορίες τροποποίησης</string>
@@ -2645,8 +2640,6 @@
     <string name="section_revanced_preference_screen_navigation_bar_title">Γραμμή πλοήγησης</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Κουμπιά οθόνης αναπαραγωγής</string>
     <string name="section_revanced_preference_screen_player_title">Οθόνη αναπαραγωγής</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouΤube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Γραμμή προόδου</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Μενού ρυθμίσεων</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Οθόνη αναπαραγωγής Shorts</string>
@@ -2760,8 +2753,6 @@
     <string name="spoof_video_streams_av1_summary_off">"Ο κωδικοποιητής βίντεο είναι ο AVC (H.264) ή ο VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Ο κωδικοποιητής βίντεο είναι ο AVC (H.264), ο VP9 ή ο AV1\n\nΗ αναπαραγωγή μπορεί να κομπιάζει ή να χάνει καρέ"</string>
     <string name="spoof_video_streams_client_type">Προεπιλεγμένο πρόγραμμα αναπαραγωγής</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Αποθήκευση στην Παρακολούθηση αργότερα"</string>
     <string name="stable_caption_blocks">Σταθερά τμήματα υποτίτλων</string>
     <string name="stable_caption_blocks_summary">Ομαδοποιεί τους αυτόματους υπότιτλους μιας γλώσσας σε σταθερά, αναγνώσιμα τμήματα. Οι δίγλωσσοι υπότιτλοι χρησιμοποιούν πάντα τμήματα. Ορισμένες λέξεις ενδέχεται να εμφανιστούν πριν προφερθούν</string>
     <string name="status_bar_translucency_default">Προεπιλογή</string>
@@ -2899,7 +2890,6 @@
     <string name="watch_history_management_summary">Πατήστε για άνοιγμα της διαχείρισης του ιστορικού παρακολούθησης του YouTube</string>
     <string name="watch_next_processing_delay">Καθυστέρηση επεξεργασίας επόμενης παρακολούθησης</string>
     <string name="watch_next_processing_delay_summary">Ο αριθμός των χιλιοστών του δευτερολέπτου που κρατάει η καθυστέρηση επεξεργασίας της απόκρισης επόμενης παρακολούθησης</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">Άνοιγμα του WebView για λήψη των Cookies</string>
     <string name="whitelist_settings">Λίστα επιτρεπόμενων καναλιών</string>
     <string name="whitelist_settings_summary">Ελέγξτε ή καταργήστε την λίστα των καναλιών που έχουν προστεθεί στη λίστα επιτρεπόμενων</string>

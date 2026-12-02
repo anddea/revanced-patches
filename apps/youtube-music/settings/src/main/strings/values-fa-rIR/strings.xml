@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="app_refresh_rate_default">پیش‌فرض</string>
+    <string name="apple_music_artwork">کاور متحرک Apple Music</string>
+    <string name="apple_music_artwork_summary">جلدهای متحرک آلبوم‌ها را در پخش‌کننده نشان می‌دهد. برای جست‌وجو، عنوان آهنگ‌ها، نام هنرمندان، نام آلبوم‌ها و کشور دستگاه را به Apple Music می‌فرستد، حتی هنگام پخش در پس‌زمینه. Apple نشانی IP شما را نیز دریافت می‌کند. تصاویر جلد در حافظهٔ نهان این دستگاه ذخیره می‌شوند</string>
     <string name="change_start_page">"صفحهٔ شروع"</string>
     <string name="change_start_page_default">پیش‌فرض</string>
     <string name="change_start_page_explore">کاوش</string>
@@ -8,6 +10,16 @@
     <string name="change_start_page_library">کتابخانه</string>
     <string name="change_start_page_search">جست‌وجو</string>
     <string name="change_start_page_subscriptions">عضویت‌ها</string>
+    <string name="crossfade_duration_milliseconds_1000">۱ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_10000">۱۰ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_2000">۲ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_3000">۳ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_4000">۴ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_5000">۵ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_6000">۶ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_7000">۷ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_8000">۸ ثانیه</string>
+    <string name="crossfade_duration_milliseconds_9000">۹ ثانیه</string>
     <string name="custom_filter">فعال‌کردن فیلتر سفارشی</string>
     <string name="custom_filter_strings">فیلتر سفارشی</string>
     <string name="custom_filter_strings_summary">رشته‌های سازندهٔ مسیر مؤلفه‌ها را برای فیلترکردن، با خطوط جدید از هم جدا کنید</string>
@@ -17,11 +29,25 @@
     <string name="hide_account_menu">فعال‌کردن فیلتر منوی پایین کتابخانه / شما</string>
     <string name="hide_account_menu_filter_strings">فیلتر منوی پایین کتابخانه / شما</string>
     <string name="hide_account_menu_filter_strings_summary">نام‌های منوی پایین کتابخانه / شما را که باید بر اساس آن‌ها فیلتر شود، هرکدام در یک خط وارد کنید</string>
+    <string name="hide_action_button_comment">پنهان‌کردن دکمهٔ دیدگاه‌ها</string>
+    <string name="hide_action_button_download">پنهان‌کردن دکمهٔ دانلود</string>
+    <string name="hide_action_button_share">پنهان‌کردن دکمهٔ اشتراک‌گذاری</string>
     <string name="hide_general_ads">پنهان‌کردن تبلیغات عمومی</string>
     <string name="hide_handle">پنهان کردن شناسه</string>
     <string name="hide_navigation_bar">پنهان‌کردن نوار پیمایش</string>
+    <string name="hide_navigation_explore_button">پنهان‌کردن دکمهٔ کاوش</string>
+    <string name="lyrics_caption_cookies">کوکی‌های زیرنویس</string>
+    <string name="lyrics_deepl_api_key">کلید API DeepL</string>
+    <string name="lyrics_translation_language">زبان ترجمه</string>
     <string name="morphe_app_refresh_rate_default">"پیش‌فرض"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"اگر کار نکرد، MicroG را به‌اجبار ببندید"</string>
+    <string name="morphe_music_navigation_bar_glass_size_button_spacing">فاصله‌ی دکمه‌ها</string>
+    <string name="morphe_music_navigation_bar_glass_size_height">"ارتفاع"</string>
+    <string name="morphe_music_navigation_bar_glass_size_width">"حداکثر عرض"</string>
+    <string name="morphe_sb_new_segment_choose_category">"دستهٔ بخش را انتخاب کنید"</string>
+    <string name="morphe_sb_new_segment_confirm_submit">"ارسال"</string>
+    <string name="morphe_sb_new_segment_start_is_before_end">"آغاز باید پیش از پایان باشد"</string>
+    <string name="morphe_sb_new_segment_title">"بخش جدید SponsorBlock"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"خاموش‌کردن این تنظیم ممکن است باعث مشکلات پخش شود"</string>
     <string name="navigation_bar_glass">فعال‌سازی نوار پیمایش شیشه‌ای</string>
     <string name="navigation_bar_glass_button_spacing">فاصله‌ی دکمه‌ها</string>
@@ -101,6 +127,9 @@
     <string name="sb_skip_automatically">ردکردن خودکار</string>
     <string name="sb_skip_automatically_once">یک‌بار ردکردن خودکار</string>
     <string name="sb_skip_ignore">غیرفعال‌کردن</string>
+    <string name="settings_menu_filter_screen">"فیلتر منوی تنظیمات"</string>
+    <string name="settings_menu_filter_screen_summary">موارد صفحهٔ استاندارد تنظیمات برنامه را بر اساس نام قابل‌مشاهدهٔ آن‌ها پنهان کنید</string>
+    <string name="settings_menu_filter_strings">"فیلتر منوی تنظیمات"</string>
     <string name="spoof_app_version">"جعل نسخهٔ برنامه"</string>
     <string name="spoof_video_streams_client_type">کلاینت پیش‌فرض</string>
 </resources>

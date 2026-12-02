@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="sb_toast_on_connection_error">แสดงการแจ้งเตือนข้อผิดพลาดการเชื่อมต่อ</string>
     <string name="app_refresh_rate_default">ค่าเริ่มต้น</string>
+    <string name="apple_music_artwork">ภาพอาร์ตเวิร์กแบบเคลื่อนไหวของ Apple Music</string>
+    <string name="apple_music_artwork_summary">แสดงภาพปกอัลบั้มแบบเคลื่อนไหวในโปรแกรมเล่น โดยส่งชื่อเพลง ชื่อศิลปิน ชื่ออัลบั้ม และประเทศของอุปกรณ์ไปยัง Apple Music เพื่อค้นหาปก รวมถึงขณะเล่นในเบื้องหลัง Apple ยังได้รับที่อยู่ IP ของคุณด้วย ภาพปกจะเก็บไว้ในแคชของอุปกรณ์นี้</string>
     <string name="change_start_page">"หน้าเริ่มต้น"</string>
     <string name="change_start_page_default">ค่าเริ่มต้น</string>
     <string name="change_start_page_explore">สำรวจ</string>
@@ -9,6 +10,16 @@
     <string name="change_start_page_library">คลัง</string>
     <string name="change_start_page_search">ค้นหา</string>
     <string name="change_start_page_subscriptions">การติดตาม</string>
+    <string name="crossfade_duration_milliseconds_1000">1 วินาที</string>
+    <string name="crossfade_duration_milliseconds_10000">10 วินาที</string>
+    <string name="crossfade_duration_milliseconds_2000">2 วินาที</string>
+    <string name="crossfade_duration_milliseconds_3000">3 วินาที</string>
+    <string name="crossfade_duration_milliseconds_4000">4 วินาที</string>
+    <string name="crossfade_duration_milliseconds_5000">5 วินาที</string>
+    <string name="crossfade_duration_milliseconds_6000">6 วินาที</string>
+    <string name="crossfade_duration_milliseconds_7000">7 วินาที</string>
+    <string name="crossfade_duration_milliseconds_8000">8 วินาที</string>
+    <string name="crossfade_duration_milliseconds_9000">9 วินาที</string>
     <string name="custom_filter">เปิดใช้งานตัวกรองแบบกำหนดเอง</string>
     <string name="custom_filter_strings">ตัวกรองแบบกำหนดเอง</string>
     <string name="custom_filter_strings_summary">รายการสตริงตัวสร้างเส้นทางส่วนประกอบที่จะกรอง คั่นด้วยบรรทัดใหม่</string>
@@ -17,12 +28,26 @@
     <string name="hide_account_menu">เปิดใช้งานตัวกรองเมนูด้านล่าง คลัง / คุณ</string>
     <string name="hide_account_menu_filter_strings">ตัวกรองเมนูด้านล่าง คลัง / คุณ</string>
     <string name="hide_account_menu_filter_strings_summary">ป้อนชื่อเมนูด้านล่างคลัง / คุณที่คุณต้องการกรอง คั่นด้วยบรรทัดใหม่</string>
+    <string name="hide_action_button_comment">ซ่อนปุ่มแสดงความคิดเห็น</string>
+    <string name="hide_action_button_download">ซ่อนปุ่มดาวน์โหลด</string>
+    <string name="hide_action_button_share">ซ่อนปุ่มแชร์</string>
     <string name="hide_general_ads">ซ่อนโฆษณาโดยทั่วไป</string>
     <string name="hide_handle">ซ่อนแฮนเดิล</string>
     <string name="hide_navigation_bar">ซ่อนแถบนำทาง</string>
+    <string name="hide_navigation_explore_button">ซ่อนปุ่ม \'สำรวจ\'</string>
     <string name="hide_paid_promotion_label">ซ่อนป้ายกำกับ \'มีโปรโมชั่นแบบเสียเงิน\'</string>
+    <string name="lyrics_caption_cookies">คุกกี้คำบรรยาย</string>
+    <string name="lyrics_deepl_api_key">คีย์ API ของ DeepL</string>
+    <string name="lyrics_translation_language">ภาษาที่ใช้แปล</string>
     <string name="morphe_app_refresh_rate_default">"ค่าเริ่มต้น"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"หากไม่ได้ผล ให้ลองบังคับปิด MicroG"</string>
+    <string name="morphe_music_navigation_bar_glass_size_button_spacing">ระยะห่างระหว่างปุ่ม</string>
+    <string name="morphe_music_navigation_bar_glass_size_height">"ความสูง"</string>
+    <string name="morphe_music_navigation_bar_glass_size_width">"ความกว้างสูงสุด"</string>
+    <string name="morphe_sb_new_segment_choose_category">"กรุณาเลือกหมวดหมู่ของส่วน"</string>
+    <string name="morphe_sb_new_segment_confirm_submit">"ส่ง"</string>
+    <string name="morphe_sb_new_segment_start_is_before_end">"จุดเริ่มต้นต้องอยู่ก่อนจุดสิ้นสุด"</string>
+    <string name="morphe_sb_new_segment_title">"SponsorBlock ส่วนใหม่"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"การปิดการตั้งค่านี้อาจทำให้เกิดปัญหาในการเล่น"</string>
     <string name="navigation_bar_glass">เปิดใช้งานแถบนำทางแบบกระจก</string>
     <string name="navigation_bar_glass_button_spacing">ระยะห่างระหว่างปุ่ม</string>
@@ -126,6 +151,11 @@
     <string name="sb_skip_automatically">ข้ามอัตโนมัติ</string>
     <string name="sb_skip_automatically_once">ข้ามโดยอัตโนมัติหนึ่งครั้ง</string>
     <string name="sb_skip_ignore">ปิดการใช้งาน</string>
+    <string name="sb_toast_on_connection_error">แสดงการแจ้งเตือนข้อผิดพลาดการเชื่อมต่อ</string>
+    <string name="section_revanced_sb_diff_segments">เปลี่ยนพฤติกรรมของส่วน</string>
+    <string name="settings_menu_filter_screen">"ตัวกรองเมนูการตั้งค่า"</string>
+    <string name="settings_menu_filter_screen_summary">ซ่อนรายการบนหน้าจอการตั้งค่าแอปมาตรฐานตามชื่อที่แสดง</string>
+    <string name="settings_menu_filter_strings">"ตัวกรองเมนูการตั้งค่า"</string>
     <string name="spoof_app_version">"ปลอมแปลงเวอร์ชันแอป"</string>
     <string name="spoof_video_streams_client_type">ไคลเอ็นต์เริ่มต้น</string>
 </resources>

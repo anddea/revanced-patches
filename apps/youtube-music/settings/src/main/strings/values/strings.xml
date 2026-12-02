@@ -8,7 +8,9 @@
     <string name="app_info">App info</string>
     <string name="app_info_summary">Click to check the app name, app version, patch version, and patched date</string>
     <string name="app_refresh_rate_default">Default</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Apple Music animated artwork</string>
+    <string name="apple_music_artwork_summary">Shows animated album covers in the player. Sends song titles, artists, album names, and device country to Apple Music for lookups, including during background playback. Apple also receives your IP address. Artwork is cached on this device</string>
+    <string name="apple_music_token" translatable="false">Apple Music Media-user-token</string>
     <string name="change_action_bar_position">Change action bar position</string>
     <string name="change_action_bar_position_summary">Moves the action bar below the play button</string>
     <string name="change_miniplayer_color">Change miniplayer color</string>
@@ -81,7 +83,7 @@ Use dark colors if possible, as the app does not support light themes"</string>
     <string name="dark_theme">App theme</string>
     <string name="dark_theme_custom_color">Custom theme color</string>
     <string name="dark_theme_custom_color_summary">Used when Custom is selected</string>
-    <string name="deezer_arl">Deezer ARL</string>
+    <string name="deezer_arl" translatable="false">Deezer ARL</string>
     <string name="default_playback_speed">Default playback speed</string>
     <string name="default_video_quality_mobile">Default video quality on mobile network</string>
     <string name="default_video_quality_wifi">Default video quality on Wi-Fi network</string>
@@ -135,8 +137,6 @@ Limitations:
     <string name="enable_thick_seekbar_summary">"Enables the thick seekbar
 
 Limitations: SponsorBlock segments are not shown in the seekbar"</string>
-    <string name="apple_music_artwork">Apple Music animated artwork</string>
-    <string name="apple_music_artwork_summary">Shows animated album covers in the player. Sends song titles, artists, album names, and device country to Apple Music for lookups, including during background playback. Apple also receives your IP address. Artwork is cached on this device.</string>
     <string name="enable_zen_mode">Enable Zen mode</string>
     <string name="enable_zen_mode_podcast">Enable Zen mode in podcasts</string>
     <string name="enable_zen_mode_podcast_summary">Enables Zen mode in podcasts</string>
@@ -427,11 +427,11 @@ Limitations: SponsorBlock segments are not shown in the seekbar"</string>
     <string name="miniplayer_glass_style_summary">Adjust the corner radius, the artwork padding, the rim brightness, the opacity and the bottom spacing of the glass miniplayer, with a preview</string>
     <string name="miniplayer_glass_summary">Shows the floating miniplayer as a rounded, translucent glass card</string>
     <string name="morphe_app_refresh_rate_default">"Default"</string>
-    <string name="morphe_custom_branding_name_entry_2">"YT Music RVX"</string>
+    <string name="morphe_custom_branding_name_entry_2" translatable="false">"YT Music RVX"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"If it does not work, try force-closing MicroG"</string>
-    <string name="morphe_music_apple_music_token_dialog_hint">"media-user-token"</string>
+    <string name="morphe_music_apple_music_token_dialog_hint" translatable="false">"media-user-token"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Paste the media-user-token cookie from music.apple.com\n\nSteps:\n1. Sign in at music.apple.com as a member user\n2. Open DevTools → Application → Cookies → music.apple.com\n3. Copy the value of \"media-user-token\""</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
+    <string name="morphe_music_apple_music_token_title" translatable="false">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token cleared"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: invalid media-user-token — please check and try again"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token saved"</string>
@@ -459,9 +459,9 @@ Limitations: SponsorBlock segments are not shown in the seekbar"</string>
     <string name="morphe_music_crossfade_paused_toast">"Crossfade paused for this session"</string>
     <string name="morphe_music_crossfade_resumed_toast">"Crossfade resumed"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Video mode is not available while crossfade is enabled"</string>
-    <string name="morphe_music_deezer_arl_dialog_hint">"arl"</string>
+    <string name="morphe_music_deezer_arl_dialog_hint" translatable="false">"arl"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Paste the arl cookie from Deezer.\n\nSteps:\n1. Sign in at deezer.com\n2. Open DevTools → Application → Cookies → deezer.com\n3. Copy the value of \"arl\""</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
+    <string name="morphe_music_deezer_arl_title" translatable="false">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl cleared"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: invalid arl — please check and try again"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl saved"</string>
@@ -518,7 +518,7 @@ Limitations: SponsorBlock segments are not shown in the seekbar"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_building">"Reading <xliff:g id="arg1">%1$s</xliff:g>: <xliff:g id="arg2">%2$d</xliff:g>%%"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_chinese">"Chinese words (pinyin-pro, ~17 MB)"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_cldr">"Greek, Slavic Cyrillic (incl. Russian, Ukrainian, Bulgarian, Serbian, Belarusian, Macedonian), Georgian, Armenian, Hebrew, Arabic, Amharic and Syriac transliteration (CLDR, ~0.5 MB)"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_downloading">"<xliff:g id="arg1">%1$s</xliff:g>: <xliff:g id="arg2">%2$d</xliff:g>%%"</string>
+    <string name="morphe_music_lyrics_local_romanization_dict_downloading" translatable="false">"<xliff:g id="arg1">%1$s</xliff:g>: <xliff:g id="arg2">%2$d</xliff:g>%%"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_failed">"Download failed — turn this off and on again to retry"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_japanese">"Japanese (SudachiDict, ~75 MB)"</string>
     <string name="morphe_music_lyrics_local_romanization_dict_ready">"Readings ready (<xliff:g id="arg1">%1$d</xliff:g> entries)"</string>
@@ -640,14 +640,14 @@ Limitations: SponsorBlock segments are not shown in the seekbar"</string>
     <string name="morphe_music_playlist_download_progress">"Downloading track <xliff:g id="arg1">%1$s</xliff:g> of <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="morphe_music_playlist_download_started">"Playlist download started"</string>
     <string name="morphe_music_scrobbling_log_out">"Log out"</string>
-    <string name="morphe_music_spotify_token_dialog_hint">"sp_dc"</string>
+    <string name="morphe_music_spotify_token_dialog_hint" translatable="false">"sp_dc"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Paste the sp_dc cookie from Spotify.\n\nSteps:\n1. Sign in at open.spotify.com\n2. Open DevTools → Application → Cookies → open.spotify.com\n3. Copy the value of \"sp_dc\""</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
+    <string name="morphe_music_spotify_token_title" translatable="false">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc cleared"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: invalid sp_dc — please check and try again"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc saved"</string>
     <string name="morphe_music_token_dialog_get_token">"Get token"</string>
-    <string name="morphe_music_youtube_cookies_dialog_hint">"SID=...; HSID=...; SSID=...; SAPISID=..."</string>
+    <string name="morphe_music_youtube_cookies_dialog_hint" translatable="false">"SID=...; HSID=...; SSID=...; SAPISID=..."</string>
     <string name="morphe_music_youtube_cookies_dialog_instruction">"Paste your YouTube cookies to query captions and timetext from YouTube.\n\nSteps:\n1. Open youtube.com in a browser and sign in\n2. Open DevTools (F12) → Application → Cookies → youtube.com\n3. Copy the full cookie string (key=value pairs separated by semicolons)\n\nRequired cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO"</string>
     <string name="morphe_music_youtube_cookies_title">"YouTube Cookies"</string>
     <string name="morphe_music_youtube_cookies_toast_cleared">"YouTube: cookies cleared"</string>
@@ -698,9 +698,9 @@ Limitations: SponsorBlock segments are not shown in the seekbar"</string>
     <string name="page_revanced_preference_screen_misc_title">Miscellaneous</string>
     <string name="page_revanced_preference_screen_navigation_title">Navigation bar</string>
     <string name="page_revanced_preference_screen_player_title">Player</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
+    <string name="page_revanced_preference_screen_return_youtube_username_title" translatable="false">Return YouTube Username</string>
+    <string name="page_revanced_preference_screen_ryd_title" translatable="false">Return YouTube Dislike</string>
+    <string name="page_revanced_preference_screen_sb_title" translatable="false">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="remember_playback_speed_last_selected">Remember playback speed changes</string>
     <string name="remember_playback_speed_last_selected_summary">Remembers the last playback speed selected</string>
@@ -863,7 +863,7 @@ Some features may not work properly in the old player layout"</string>
     <string name="ryd_toast_on_connection_error">Show a toast if API is unavailable</string>
     <string name="ryd_toast_on_connection_error_summary">Shows a toast if the Return YouTube Dislike API is unavailable</string>
     <string name="ryd_user_id">Return YouTube Dislike user ID</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
+    <string name="sb_about_api" translatable="false">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Data is provided by the SponsorBlock API. Tap here to learn more and see downloads for other platforms</string>
     <string name="sb_api_url">Change API URL</string>
     <string name="sb_api_url_summary">The address SponsorBlock uses to make calls to the server. Do not change this unless you know what you\'re doing</string>
@@ -944,28 +944,28 @@ Some features may not work properly in the old player layout"</string>
     <string name="spoof_app_version_target">Spoof app version target</string>
     <string name="spoof_app_version_target_summary">Select the spoof app version target</string>
     <string name="spoof_video_streams_client_type">Default client</string>
-    <string name="spoof_video_streams_client_type_android">Android</string>
-    <string name="spoof_video_streams_client_type_android_creator">Android Creator</string>
-    <string name="spoof_video_streams_client_type_android_music_no_sdk">Android Music No SDK</string>
-    <string name="spoof_video_streams_client_type_android_music_reel">Android Music Reel</string>
-    <string name="spoof_video_streams_client_type_android_vr_dash">Android VR Downgraded</string>
-    <string name="spoof_video_streams_client_type_android_vr_experimental">Android VR Experimental</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">Android VR</string>
-    <string name="spoof_video_streams_client_type_android_xr_dash">Android XR Downgraded</string>
-    <string name="spoof_video_streams_client_type_android_xr_experimental">Android XR Experimental</string>
-    <string name="spoof_video_streams_client_type_android_xr_sabr">Android XR</string>
-    <string name="spoof_video_streams_client_type_get_channel_from_id">Get channel from ID</string>
-    <string name="spoof_video_streams_client_type_mweb">Mobile Web</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">Save to Watch later</string>
-    <string name="spoof_video_streams_client_type_tv_dash">TV Downgraded</string>
-    <string name="spoof_video_streams_client_type_tv_sabr">TV</string>
-    <string name="spoof_video_streams_client_type_tv_sabr_wii_u">TV Wii U</string>
-    <string name="spoof_video_streams_client_type_tv_simply">TV Simply</string>
-    <string name="spoof_video_streams_client_type_visionos_1_02">visionOS</string>
-    <string name="spoof_video_streams_client_type_visionos_1_03">visionOS 1.03</string>
-    <string name="spoof_video_streams_client_type_visionos_1_06">visionOS Experimental</string>
-    <string name="spoof_video_streams_client_type_visionos_1_06_av1">visionOS Experimental AV1</string>
-    <string name="spotify_token">Spotify SpDc</string>
+    <string name="spoof_video_streams_client_type_android" translatable="false">Android</string>
+    <string name="spoof_video_streams_client_type_android_creator" translatable="false">Android Creator</string>
+    <string name="spoof_video_streams_client_type_android_music_no_sdk" translatable="false">Android Music No SDK</string>
+    <string name="spoof_video_streams_client_type_android_music_reel" translatable="false">Android Music Reel</string>
+    <string name="spoof_video_streams_client_type_android_vr_dash" translatable="false">Android VR Downgraded</string>
+    <string name="spoof_video_streams_client_type_android_vr_experimental" translatable="false">Android VR Experimental</string>
+    <string name="spoof_video_streams_client_type_android_vr_sabr" translatable="false">Android VR</string>
+    <string name="spoof_video_streams_client_type_android_xr_dash" translatable="false">Android XR Downgraded</string>
+    <string name="spoof_video_streams_client_type_android_xr_experimental" translatable="false">Android XR Experimental</string>
+    <string name="spoof_video_streams_client_type_android_xr_sabr" translatable="false">Android XR</string>
+    <string name="spoof_video_streams_client_type_get_channel_from_id" translatable="false">Get channel from ID</string>
+    <string name="spoof_video_streams_client_type_mweb" translatable="false">Mobile Web</string>
+    <string name="spoof_video_streams_client_type_save_to_watch_later" translatable="false">Save to Watch later</string>
+    <string name="spoof_video_streams_client_type_tv_dash" translatable="false">TV Downgraded</string>
+    <string name="spoof_video_streams_client_type_tv_sabr" translatable="false">TV</string>
+    <string name="spoof_video_streams_client_type_tv_sabr_wii_u" translatable="false">TV Wii U</string>
+    <string name="spoof_video_streams_client_type_tv_simply" translatable="false">TV Simply</string>
+    <string name="spoof_video_streams_client_type_visionos_1_02" translatable="false">visionOS</string>
+    <string name="spoof_video_streams_client_type_visionos_1_03" translatable="false">visionOS 1.03</string>
+    <string name="spoof_video_streams_client_type_visionos_1_06" translatable="false">visionOS Experimental</string>
+    <string name="spoof_video_streams_client_type_visionos_1_06_av1" translatable="false">visionOS Experimental AV1</string>
+    <string name="spotify_token" translatable="false">Spotify SpDc</string>
     <string name="swipe_navigation">Swipe to switch navigation tabs</string>
     <string name="swipe_navigation_summary">Swipe left or right anywhere on the screen to switch between visible navigation items, including custom tabs</string>
     <string name="theme_entry_amoled_black">Amoled Black</string>

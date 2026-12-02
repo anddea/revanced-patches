@@ -7,7 +7,8 @@
     <string name="app_info">App info</string>
     <string name="app_info_summary">Klik untuk memeriksa nama aplikasi, versi aplikasi, versi patch, dan tanggal patch</string>
     <string name="app_refresh_rate_default">Bawaan</string>
-    <string name="apple_music_token">Token Pengguna Media Apple Music</string>
+    <string name="apple_music_artwork">Karya seni animasi Apple Music</string>
+    <string name="apple_music_artwork_summary">Menampilkan sampul album animasi di pemutar. Mengirim judul lagu, nama artis, nama album, dan negara perangkat ke Apple Music untuk pencarian, termasuk saat pemutaran di latar belakang. Apple juga menerima alamat IP Anda. Sampul disimpan dalam cache di perangkat ini</string>
     <string name="change_action_bar_position">Ubah posisi bilah tindakan</string>
     <string name="change_action_bar_position_summary">Pindahkan bilah tindakan di bawah tombol putar</string>
     <string name="change_miniplayer_color">Ubah warna pemutar mini</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Musik yang disukai</string>
     <string name="change_start_page_podcasts">Siniar</string>
     <string name="change_start_page_samples">Sampel</string>
+    <string name="change_start_page_search">Telusuri</string>
     <string name="change_start_page_subscriptions">"Subscription"</string>
     <string name="change_start_page_summary">Pilih di halaman mana aplikasi dibuka</string>
     <string name="crossfade_about">Tentang</string>
@@ -79,7 +81,6 @@ Gunakan warna gelap jika memungkinkan, karena aplikasi ini tidak mendukung tema 
     <string name="dark_theme">Tema aplikasi</string>
     <string name="dark_theme_custom_color">Warna tema Kustom</string>
     <string name="dark_theme_custom_color_summary">Digunakan saat Kustom dipilih</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">Kecepatan pemutaran default</string>
     <string name="default_video_quality_mobile">Kualitas video bawaan di jaringan seluler</string>
     <string name="default_video_quality_wifi">Kualitas video default di jaringan Wi-Fi</string>
@@ -287,11 +288,13 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="lyrics_allow_transliteration_summary">Izinkan bacaan non-Latin dari sumber lirik; saat dinonaktifkan, hanya pertahankan huruf Latin, huruf beraksen, dan digit nada</string>
     <string name="lyrics_blur_inactive">Buramkan baris tidak aktif</string>
     <string name="lyrics_blur_inactive_summary">Memburamkan setiap baris yang tidak sedang dinyanyikan secara halus, semakin jauh semakin buram (Android 12 dan yang lebih baru). Sebelum Android 12, baris tidak aktif tetap tajam</string>
+    <string name="lyrics_caption_cookies">Cookie teks</string>
     <string name="lyrics_clear_cache">Hapus lirik tersimpan</string>
     <string name="lyrics_credit_line_regex">Penanda baris info</string>
     <string name="lyrics_credit_line_regex_summary">Jika lirik salah disaring ke bagian bawah, sesuaikan atau hapus ini. Penanda yang dipisahkan dengan koma: baris yang berisi penanda diikuti dengan titik dua akan ditampilkan sebagai info kredit di bagian bawah. Biarkan kosong untuk menonaktifkan</string>
     <string name="lyrics_custom_regex">Regex metadata</string>
     <string name="lyrics_custom_regex_summary">Ekspresi reguler diterapkan pada judul, artis, dan album sebelum mencari lirik dan saat menilai apakah dua judul cocok. Biarkan kosong untuk menonaktifkan keduanya. Default menghapus keramaian umum seperti \"Official Video\", \"Remaster\", \"【插曲】\", dan \"- Topic\"</string>
+    <string name="lyrics_deepl_api_key">Kunci API DeepL</string>
     <string name="lyrics_duet_opposite_side">Perataan duet sisi berlawanan</string>
     <string name="lyrics_duet_opposite_side_summary">Menempatkan penyanyi kedua di tepi berlawanan pada lagu duet. Matikan untuk menjaga kedua penyanyi tetap di sisi yang sama</string>
     <string name="lyrics_dynamic_background">Latar belakang dinamis</string>
@@ -385,6 +388,7 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="miniplayer_glass_artwork_padding">Padding karya seni</string>
     <string name="miniplayer_glass_blur">Blur kaca</string>
     <string name="miniplayer_glass_blur_summary">Seberapa banyak halaman di belakang pemutar mini kaca dikaburkan (Android 14 dan versi terbaru). Pada angka 0 halaman terlihat tajam, dan sebelum Android 14 halaman akan tertutup</string>
+    <string name="miniplayer_glass_bottom_spacing">Jarak bawah</string>
     <string name="miniplayer_glass_corner_radius">Radius sudut</string>
     <string name="miniplayer_glass_hide_progress_bar">Sembunyikan bilah kemajuan</string>
     <string name="miniplayer_glass_hide_progress_bar_summary">Menyembunyikan bilah kemajuan di bagian bawah pemutar mini kaca</string>
@@ -400,7 +404,6 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="morphe_app_refresh_rate_default">"Bawaan"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Jika tidak berhasil, coba hentikan paksa MicroG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Tempel cookie media-user-token dari music.apple.com\n\nLangkah-langkah:\n1. Masuk ke music.apple.com sebagai pengguna terdaftar\n2. Buka DevTools → Application → Cookies → music.apple.com\n3. Salin nilai \"media-user-token\""</string>
-    <string name="morphe_music_apple_music_token_title">"Token Pengguna Media Apple Music"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token dihapus"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: token media-user tidak valid - silakan periksa dan coba lagi"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token disimpan"</string>
@@ -429,7 +432,6 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="morphe_music_crossfade_resumed_toast">"Pudar silang dilanjutkan"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Mode video tidak tersedia saat pudar silang diaktifkan"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Tempel cookie arl dari Deezer\n\nLangkah-langkah:\n1. Masuk ke deezer.com\n2. Buka DevTools → Application → Cookies → deezer.com\n3. Salin nilai \"arl\""</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl dihapus"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: arl tidak valid - silakan periksa dan coba lagi"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl disimpan"</string>
@@ -583,6 +585,7 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="morphe_music_lyrics_with_ruby_provider">"<xliff:g id="arg1">%1$s</xliff:g> (dengan <xliff:g id="arg2">%2$s</xliff:g>)"</string>
     <string name="morphe_music_lyrics_written_by">"Ditulis oleh: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_music_miniplayer_glass_artwork_padding_title">"Padding karya seni"</string>
+    <string name="morphe_music_miniplayer_glass_bottom_spacing_title">Jarak bawah</string>
     <string name="morphe_music_miniplayer_glass_corner_radius_title">"Radius sudut"</string>
     <string name="morphe_music_miniplayer_glass_opacity_title">"Opasitas"</string>
     <string name="morphe_music_miniplayer_glass_rim_title">"Kecerahan tepi"</string>
@@ -607,7 +610,6 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="morphe_music_playlist_download_started">"Pengunduhan daftar putar dimulai"</string>
     <string name="morphe_music_scrobbling_log_out">"Keluar"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Tempel cookie sp_dc dari Spotify\n\nLangkah-langkah:\n1. Masuk ke open.spotify.com\n2. Buka DevTools → Application → Cookies → open.spotify.com\n3. Salin nilai \"sp_dc\""</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc dihapus"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: sp_dc tidak valid - silakan periksa dan coba lagi"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc disimpan"</string>
@@ -626,16 +628,20 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Saat ini sedang masuk ke \'Android VR\'"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"Mematikan setelan ini dapat menyebabkan masalah pemutaran"</string>
     <string name="musixmatch_token">Token Musixmatch</string>
+    <string name="native_downloads">Unduhan asli</string>
+    <string name="native_downloads_summary">Gunakan unduhan bawaan di YouTube Music 7.25 atau versi yang lebih baru, versi yang lebih lama menggunakan pengunduh yang telah dikonfigurasi</string>
     <string name="navigation_bar_glass">Aktifkan bilah navigasi glass</string>
     <string name="navigation_bar_glass_album_tint">Warna sampul album</string>
     <string name="navigation_bar_glass_album_tint_summary">Memberi warna pada bilah navigasi kaca dengan warna sampul album dari lagu yang sedang diputar</string>
     <string name="navigation_bar_glass_blur">"Blur kaca"</string>
     <string name="navigation_bar_glass_blur_summary">Seberapa banyak halaman di belakang bilah navigasi kaca dikaburkan (Android 14 dan versi terbaru). Pada angka 0 halaman terlihat tajam, dan sebelum Android 14 halaman akan tertutup</string>
+    <string name="navigation_bar_glass_bottom_spacing">Jarak bawah</string>
     <string name="navigation_bar_glass_button_spacing">"Jarak antar tombol"</string>
     <string name="navigation_bar_glass_hide_indicator">Sembunyikan indikator tombol terpilih</string>
     <string name="navigation_bar_glass_hide_indicator_summary">Menyembunyikan sorotan bulat di belakang tombol terpilih pada bilah navigasi kaca</string>
     <string name="navigation_bar_glass_light">"Kaca terang"</string>
     <string name="navigation_bar_glass_light_summary">Memberi warna putih pada bilah navigasi kaca, bukan gelap, untuk kaca yang lebih terang dan jernih</string>
+    <string name="navigation_bar_glass_opacity_summary">Sesuaikan tingkat transparansi bilah navigasi kaca (0 transparan, 100 buram)</string>
     <string name="navigation_bar_glass_size">Ukuran dan gaya bilah navigasi kaca</string>
     <string name="navigation_bar_glass_size_summary">Sesuaikan tinggi, lebar, jarak tombol, opasitas, dan kecerahan tepi bilah navigasi kaca, dengan pratinjau. Tombol yang tidak pas dengan lebar layar akan disembunyikan</string>
     <string name="navigation_bar_glass_summary">Menampilkan bilah navigasi sebagai kapsul transparan, bulat, dan mengapung</string>
@@ -654,9 +660,6 @@ Keterbatasan: Segmen SponsorBlock tidak ditampilkan di seekbar"</string>
     <string name="page_revanced_preference_screen_misc_title">Lain-lain</string>
     <string name="page_revanced_preference_screen_navigation_title">Bilah Navigasi</string>
     <string name="page_revanced_preference_screen_player_title">Pemutar</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="remember_playback_speed_last_selected">Ingat perubahan kecepatan pemutaran</string>
     <string name="remember_playback_speed_last_selected_summary">Remembers the last playback speed selected</string>
@@ -746,7 +749,7 @@ Beberapa fitur mungkin tidak berfungsi dengan baik dalam tata letak pemutar lama
     <string name="revanced_ryd_failure_connection_timeout">"Dislike sementara tidak tersedia (waktu API habis)"</string>
     <string name="revanced_ryd_failure_generic">"Dislike tidak tersedia (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Disembunyikan oleh pemilik"</string>
-    <string name="revanced_sb_segments_filler">"Pengisi Tidak Relevan / Lelucon"</string>
+    <string name="revanced_sb_segments_filler">Pengisi Tidak Relevan / Lelucon</string>
     <string name="revanced_sb_segments_filler_sum">"Adegan berbelit-belit yang ditambahkan hanya sebagai filler atau candaan yang tidak diperlukan untuk memahami isi utama video. Tidak termasuk bagian yang mengandung konteks atau detail latar belakang"</string>
     <string name="revanced_sb_segments_hook">"Pengantar / Sapaan"</string>
     <string name="revanced_sb_segments_hook_sum">"Trailer yang dinarasikan untuk video mendatang, salam, dan ucapan perpisahan. Tidak termasuk bagian yang menambahkan konten tambahan"</string>
@@ -758,7 +761,7 @@ Beberapa fitur mungkin tidak berfungsi dengan baik dalam tata letak pemutar lama
     <string name="revanced_sb_segments_nomusic_sum">"Hanya untuk digunakan dalam video musik. Bagian video musik tanpa musik, yang belum tercakup dalam kategori lain"</string>
     <string name="revanced_sb_segments_outro">"Kartu Akhir / Kredit"</string>
     <string name="revanced_sb_segments_outro_sum">"Kredit atau saat kartu akhir YouTube muncul. Bukan untuk menyimpulkan informasi"</string>
-    <string name="revanced_sb_segments_preview">"Pratinjau / Rekap / Pengait"</string>
+    <string name="revanced_sb_segments_preview">Pratinjau / Rekap / Pengait</string>
     <string name="revanced_sb_segments_preview_sum">"Kumpulan klip yang menunjukkan apa yang akan datang atau apa yang terjadi dalam video atau dalam video lain dari suatu seri, di mana semua informasi diulang di tempat lain"</string>
     <string name="revanced_sb_segments_selfpromo">"Tidak Dibayar/Promosi Diri Sendiri"</string>
     <string name="revanced_sb_segments_selfpromo_sum">"Mirip dengan Sponsor, kecuali untuk promosi yang tidak berbayar atau promosi sendiri. Termasuk bagian tentang barang dagangan, donasi, atau informasi tentang dengan siapa mereka berkolaborasi"</string>
@@ -766,6 +769,17 @@ Beberapa fitur mungkin tidak berfungsi dengan baik dalam tata letak pemutar lama
     <string name="revanced_sb_segments_sponsor_sum">"Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk tujuan / kreator / situs web / produk yang mereka sukai"</string>
     <string name="revanced_sb_skip_automatically">"Lewati otomatis"</string>
     <string name="revanced_sb_skip_automatically_once">"Lewati otomatis sekali"</string>
+    <string name="revanced_sb_skip_button_filler">"Lewati singgungan"</string>
+    <string name="revanced_sb_skip_button_hook">"Lewati pengantar"</string>
+    <string name="revanced_sb_skip_button_interaction">"Lewati interaksi"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Lewati intro"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Lewati jeda"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Lewati non-musik"</string>
+    <string name="revanced_sb_skip_button_outro">"Lewati outro"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Lewati pratinjau"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Lewati rekap"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Lewati promo"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Lewati sponsor"</string>
     <string name="revanced_sb_skip_ignore">"Nonaktifkan"</string>
     <string name="revanced_sb_skipped_filler">"Singgungan dilewati"</string>
     <string name="revanced_sb_skipped_hook">"Sapaan dilewati"</string>
@@ -782,10 +796,19 @@ Beberapa fitur mungkin tidak berfungsi dengan baik dalam tata letak pemutar lama
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock sementara tidak tersedia"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock sementara tidak tersedia (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock tidak tersedia (API kehabisan waktu)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Tidak dapat mengirim segmen\nSudah ada"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Tidak dapat mengirim segmen: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Tak dapat mengirim segmen: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Tidak dapat mengirimkan segmen. Rate Limited (terlalu banyak dari pengguna atau IP yang sama)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock sementara tidak tersedia"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Tak dapat mengirim segmen (status: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Segmen berhasil terkirim"</string>
     <string name="revanced_settings_import_copy">"Salin"</string>
     <string name="revanced_settings_import_reset">"Setelan RVX diatur ke bawaan"</string>
     <string name="revanced_settings_reset">"Setel ulang"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Versi aplikasi spoof tidak valid: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"Versi aplikasi akan dipalsukan ke versi yang lebih lama\n\nIni akan mengubah tampilan dan fitur aplikasi, tetapi efek samping yang tidak diketahui dapat terjadi\n\nJika kemudian dimatikan, disarankan untuk menghapus data aplikasi untuk mencegah kerusakan UI"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Pengguna klien JavaScript mungkin mengalami sedikit keterlambatan saat memutar video karena perlu melakukan dekode pola n-sig\n\nTerkadang, pola n-sig gagal didekode, sehingga video terlambat dimulai atau aliran video tersendat\n\nMasalah ini dapat diatasi dengan mudah dengan mengklik tombol \'Muat Ulang Video\' di pemutar untuk memuat ulang video\n\n(Prasyarat: Opsi \'Tampilkan tombol muat ulang video\' dan \'Selalu tampilkan tombol muat ulang video\' harus diaktifkan)\n\nDi antara klien JavaScript, klien yang direkomendasikan adalah TV Simply"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike mengembalikan jumlah dislike yang disembunyikan YouTube pada tahun 2021. Jumlah tersebut berasal dari data yang diarsipkan sebelum penghapusan dan diperkirakan untuk video yang lebih baru dari suara penggunanya, sehingga bersifat perkiraan dan diperbarui setiap beberapa hari
 
@@ -800,7 +823,6 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="ryd_estimated_like_summary">Menampilkan perkiraan jumlah suka pada video di mana pembuatnya telah menonaktifkan fitur suka</string>
     <string name="ryd_toast_on_connection_error">Tampilkan peringatan kesalahan sambungan</string>
     <string name="ryd_toast_on_connection_error_summary">Menampilkan notifikasi saat server Return YouTube Dislike tidak tersedia</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Data disediakan oleh API SponsorBlock. Tekan di sini untuk mempelajari lebih lanjut dan melihat unduhan untuk platform lain</string>
     <string name="sb_api_url">Ubah URL API</string>
     <string name="sb_api_url_summary">Alamat yang digunakan SponsorBlock untuk melakukan panggilan ke server. Jangan ubah ini kecuali Anda tahu apa yang Anda lakukan</string>
@@ -837,6 +859,7 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="sb_category_self_promo_color_summary">"Mirip dengan Sponsor, kecuali untuk promosi yang tidak berbayar atau promosi sendiri. Termasuk bagian tentang barang dagangan, donasi, atau informasi tentang dengan siapa mereka berkolaborasi"</string>
     <string name="sb_category_self_promo_summary">Mirip dengan Sponsor, kecuali untuk promosi yang tidak berbayar atau promosi sendiri. Termasuk bagian tentang barang dagangan, donasi, atau informasi tentang dengan siapa mereka berkolaborasi</string>
     <string name="sb_category_sponsor">Sponsor</string>
+    <string name="sb_category_sponsor_color">Sponsor</string>
     <string name="sb_category_sponsor_color_summary">"Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk tujuan / kreator / situs web / produk yang mereka sukai"</string>
     <string name="sb_category_sponsor_summary">Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk tujuan / kreator / situs web / produk yang mereka sukai</string>
     <string name="sb_enabled">Aktifkan SponsorBlock</string>
@@ -872,7 +895,8 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="spoof_app_version_target">Target versi aplikasi yang dipalsukan</string>
     <string name="spoof_app_version_target_summary">Pilih target pemalsuan versi aplikasi</string>
     <string name="spoof_video_streams_client_type">Klien bawaan</string>
-    <string name="spotify_token">Spotify SpDc</string>
+    <string name="swipe_navigation">Geser untuk beralih tab navigasi</string>
+    <string name="swipe_navigation_summary">Geser ke kiri atau ke kanan di mana saja pada layar untuk beralih di antara item navigasi yang terlihat, termasuk tab khusus</string>
     <string name="theme_entry_amoled_black">Hitam Pekat</string>
     <string name="theme_entry_classic_youtube">Klasik (YouTube Lama)</string>
     <string name="theme_entry_dark_blue">Biru Gelap</string>
@@ -886,32 +910,4 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="theme_entry_material_you_secondary">Material You - Sekunder</string>
     <string name="theme_entry_material_you_tertiary">Material You - Ketiga</string>
     <string name="theme_entry_modern_youtube">YouTube Modern</string>
-    <string name="change_start_page_search">Telusuri</string>
-    <string name="navigation_bar_glass_opacity_summary">Sesuaikan tingkat transparansi bilah navigasi kaca (0 transparan, 100 buram)</string>
-    <string name="revanced_sb_skip_button_filler">"Lewati singgungan"</string>
-    <string name="revanced_sb_skip_button_hook">"Lewati pengantar"</string>
-    <string name="revanced_sb_skip_button_interaction">"Lewati interaksi"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Lewati intro"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Lewati jeda"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Lewati non-musik"</string>
-    <string name="revanced_sb_skip_button_outro">"Lewati outro"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Lewati pratinjau"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Lewati rekap"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Lewati promo"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Lewati sponsor"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Tidak dapat mengirim segmen\nSudah ada"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Tidak dapat mengirim segmen: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Tak dapat mengirim segmen: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Tidak dapat mengirimkan segmen. Rate Limited (terlalu banyak dari pengguna atau IP yang sama)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock sementara tidak tersedia"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Tak dapat mengirim segmen (status: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Segmen berhasil terkirim"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"Versi aplikasi akan dipalsukan ke versi yang lebih lama\n\nIni akan mengubah tampilan dan fitur aplikasi, tetapi efek samping yang tidak diketahui dapat terjadi\n\nJika kemudian dimatikan, disarankan untuk menghapus data aplikasi untuk mencegah kerusakan UI"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Pengguna klien JavaScript mungkin mengalami sedikit keterlambatan saat memutar video karena perlu melakukan dekode pola n-sig\n\nTerkadang, pola n-sig gagal didekode, sehingga video terlambat dimulai atau aliran video tersendat\n\nMasalah ini dapat diatasi dengan mudah dengan mengklik tombol \'Muat Ulang Video\' di pemutar untuk memuat ulang video\n\n(Prasyarat: Opsi \'Tampilkan tombol muat ulang video\' dan \'Selalu tampilkan tombol muat ulang video\' harus diaktifkan)\n\nDi antara klien JavaScript, klien yang direkomendasikan adalah TV Simply"</string>
-    <string name="sb_category_sponsor_color">Sponsor</string>
-    <string name="morphe_music_miniplayer_glass_bottom_spacing_title">Jarak bawah</string>
-    <string name="native_downloads">Unduhan asli</string>
-    <string name="native_downloads_summary">Gunakan unduhan bawaan di YouTube Music 7.25 atau versi yang lebih baru, versi yang lebih lama menggunakan pengunduh yang telah dikonfigurasi.</string>
-    <string name="swipe_navigation">Geser untuk beralih tab navigasi</string>
-    <string name="swipe_navigation_summary">Geser ke kiri atau ke kanan di mana saja pada layar untuk beralih di antara item navigasi yang terlihat, termasuk tab khusus.</string>
 </resources>

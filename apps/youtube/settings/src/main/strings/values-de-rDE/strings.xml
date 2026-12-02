@@ -26,7 +26,7 @@
     <string name="animation_type_original">Original</string>
     <string name="animation_type_thumbs_up">Mag ich</string>
     <string name="animation_type_thumbs_up_cairo">Mag ich (Cairo)</string>
-    <string name="app_name">App Name</string>
+    <string name="app_name">App-Name</string>
     <string name="app_version">App Version</string>
     <string name="append_time_stamp_information">Zeitstempelinformationen anhängen</string>
     <string name="append_time_stamp_information_playback_speed_menu_type">Playback speed menu type</string>
@@ -74,6 +74,7 @@
     <string name="change_form_factor_large_width_dp">Tablet (min. 600 dp)</string>
     <string name="change_form_factor_small">Telefon</string>
     <string name="change_form_factor_small_width_dp">Tablet</string>
+    <string name="change_form_factor_unknown">Unbekannt</string>
     <string name="change_player_flyout_menu_toggle">Umschalttyp ändern</string>
     <string name="change_player_flyout_menu_toggle_summary">Textschalter werden verwendet</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Schalter werden verwendet"</string>
@@ -156,7 +157,6 @@ Einschränkung: Zurück-Taste in der Symbolleiste funktioniert möglicherweise n
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">An Seekbar anpassen</string>
     <string name="custom_seekbar_thumb_scale_type_original">Originalgröße</string>
     <string name="custom_seekbar_thumb_summary">Ersetzt den Seekbar-Regler durch ein benutzerdefiniertes Bild oder ein animiertes GIF</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow ersetzt Clickbait-Titel und -Thumbnails durch von der Community erstellte, die genauer und weniger sensationell sind. Titel werden von der Community geschrieben und abgestimmt, und Thumbnails sind Einzelbilder aus dem Video
 
 Videos werden über ein kurzes Präfix der gehashten Video-ID angefordert, sodass der Server nicht genau wissen kann, welches Video du gerade ansiehst. Wenn ein Video kein DeArrow-Thumbnail hat, wird das Original oder ein Standbild angezeigt"</string>
@@ -612,6 +612,7 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
     <string name="hide_attributes_section_summary_off">"Empfohlene Orte, Spiele, Musik und Erwähnungen von Personen werden angezeigt"</string>
     <string name="hide_attributes_section_summary_on">"Empfohlene Orte, Spiele, Musik und Erwähnungen von Personen sind ausgeblendet"</string>
     <string name="hide_auto_dubbed_label">Hinweis „Automatisch synchronisiert“ ausblenden</string>
+    <string name="hide_auto_generated_chapters">Automatisch generierte Kapitel ausblenden</string>
     <string name="hide_autoplay_preview">Autoplay-Vorschau ausblenden</string>
     <string name="hide_autoplay_preview_summary">Autoplay-Vorschau ist ausgeblendet</string>
     <string name="hide_autoplay_preview_summary_off">"Autoplay-Vorschau wird angezeigt"</string>
@@ -1624,7 +1625,6 @@ Bekanntes Problem: Wenn diese Einstellung aktiviert ist, sind YouTube Doodles ni
     <string name="live_chat_translate_max_length_no_limit">Kein Limit</string>
     <string name="live_chat_translate_max_length_summary">Längere Nachrichten werden nicht übersetzt angezeigt</string>
     <string name="live_chat_translate_provider">Übersetzungsanbieter</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Übersetzungsstil</string>
     <string name="live_chat_translate_style_original_and_translated">Original (übersetzt)</string>
     <string name="live_chat_translate_style_translated_and_original">(Übersetzt) Original</string>
@@ -1678,8 +1678,14 @@ Der Mini-Player kann mit einer Wischgeste vom Bildschirm nach links oder rechts 
     <string name="miniplayer_rounded_corners_summary_on">"Ecken sind abgerundet"</string>
     <string name="miniplayer_type">Miniplayer-Typ</string>
     <string name="miniplayer_type_default">Standard</string>
+    <string name="miniplayer_type_disabled">Deaktiviert</string>
     <string name="miniplayer_type_minimal">Minimal</string>
     <string name="miniplayer_type_minimal_2">Minimal 2</string>
+    <string name="miniplayer_type_modern_1">Modern 1</string>
+    <string name="miniplayer_type_modern_2">Modern 2</string>
+    <string name="miniplayer_type_modern_3">Modern 3</string>
+    <string name="miniplayer_type_modern_4">Modern 4</string>
+    <string name="miniplayer_type_phone">Telefon</string>
     <string name="miniplayer_type_tablet">Auto</string>
     <string name="miniplayer_width_dip">Standardgröße</string>
     <string name="miniplayer_width_dip_summary">Lege die Anfangsgröße auf dem Bildschirm in Pixeln fest</string>
@@ -1739,7 +1745,6 @@ Der Mini-Player kann mit einer Wischgeste vom Bildschirm nach links oder rechts 
     <string name="morphe_dearrow_vote_submit">"Absenden"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Frame bei <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Vorschaubilder"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Titel"</string>
     <string name="morphe_dearrow_vote_unverified">"Unbestätigt"</string>
     <string name="morphe_dearrow_vote_upvoted">"Stimme an DeArrow übermittelt"</string>
@@ -1932,7 +1937,6 @@ Tippen und halten Sie, um den Einstellungsdialog für die Whitelist anzuzeigen"<
     <string name="override_youtube_music_buttons_summary">Öffnet deine bevorzugte Musik-App anstelle der Standard-YouTube-Music-App</string>
     <string name="page_morphe_captions_screen_summary">Automatische Untertitel und Untertitel-Cookies verwalten</string>
     <string name="page_morphe_captions_screen_title">Untertitel</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Wähle aus, welche Einträge im Entdecken-Menü angezeigt werden sollen</string>
     <string name="page_morphe_explore_menu_screen_title">Entdecken-Menü</string>
     <string name="page_morphe_hide_aislist_screen_summary">Videos von Kanälen ausblenden, die von der AiSList-Community als KI-generierte Inhalte gekennzeichnet wurden</string>
@@ -1948,7 +1952,6 @@ Tippen und halten Sie, um den Einstellungsdialog für die Whitelist anzuzeigen"<
     <string name="page_revanced_overlay_button_vot_title">"Sprachausgabe-Übersetzung"</string>
     <string name="page_revanced_preference_category_action_buttons">Aktionsschaltflächen</string>
     <string name="page_revanced_preference_category_patch_information">Patch-Informationen</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Zeige oder verstecke Elemente im Account-Menü und auf der \"Mein YouTube\"-Seite</string>
     <string name="page_revanced_preference_screen_account_menu_title">Account-Menü</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Aktionsschaltflächen unter Videos ausblenden oder anzeigen</string>
@@ -1992,8 +1995,6 @@ Tippen und halten Sie, um den Einstellungsdialog für die Whitelist anzuzeigen"<
     <string name="page_revanced_preference_screen_player_buttons_title">Player Buttons</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Komponenten des Flyout-Menüs des Videoplayers ausblenden oder ändern</string>
     <string name="page_revanced_preference_screen_player_title">Player</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Die Suchleisten-Komponenten anpassen</string>
     <string name="page_revanced_preference_screen_seekbar_title">Suchleiste</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Elemente des YouTube-Einstellungsmenüs ausblenden</string>
@@ -2012,6 +2013,7 @@ Tippen und halten Sie, um den Einstellungsdialog für die Whitelist anzuzeigen"<
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Einstellungen im Zusammenhang mit dem Beobachtungsverlauf ändern</string>
     <string name="page_revanced_preference_screen_watch_history_title">Historie ansehen</string>
+    <string name="patch_information_custom_branding">Eigenes Branding</string>
     <string name="patch_information_translations">"Übersetzungen"</string>
     <string name="patched_date">Patch Datum</string>
     <string name="patches_excluded"><font color="#EA4335">ausgeschlossen</font></string>
@@ -2045,6 +2047,7 @@ Tippen und halten Sie, um den Einstellungsdialog für die Whitelist anzuzeigen"<
     <string name="preferred_caption_language">Bevorzugte Untertitelsprache</string>
     <string name="preferred_caption_language_dialog">Bevorzugte Untertitelsprache</string>
     <string name="preferred_caption_language_summary">Wählt automatisch eine Untertitel-Sprache für jedes Video aus</string>
+    <string name="quality_auto">Auto</string>
     <string name="quick_actions_top_margin">Oberer Rand für Schnellaktionen</string>
     <string name="quick_actions_top_margin_summary">Lege den oberen Rand der Schnellaktionsleiste fest (0-32 dp)</string>
     <string name="reload_video">Video-Wiederholschaltfläche anzeigen</string>
@@ -2114,6 +2117,7 @@ Keine Ränder oben und unten des Spielers"</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Änderungen umfassen:\n\nTablet-Layout\n• Community-Beiträge werden ausgeblendet\n• Die Einstellung \"Wiedergabe in Feeds\" ist nicht verfügbar\n• Remix-Schaltfläche und Sound-Schaltfläche sind in Shorts nicht verfügbar\n• Das Overlay \"Weitere Videos\" ist möglicherweise nicht verfügbar\n• Nicht zusammengeklappte alte Video-Aktionsleiste wird angezeigt\n• Flyout-Menüelemente funktionieren möglicherweise nicht korrekt\n\nAutomobil-Layout\n• Der Feed ist nach Themen und Kanälen organisiert\n• Die Einstellung \"Wiedergabe in Feeds\" ist nicht verfügbar\n• Remix-Schaltfläche und Sound-Schaltfläche sind in Shorts nicht verfügbar\n• Das Overlay \"Weitere Videos\" ist möglicherweise nicht verfügbar\n• Shorts öffnen sich im regulären Player\n• Nicht zusammengeklappte alte Video-Aktionsleiste wird angezeigt"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Einige Snackbars verwenden ein auf der Serverseite definiertes Theme und nicht das App-Theme\n\nÄndern Sie die Hintergrundfarbe dieser Snackbars\n\nBei serverseitigen Änderungen kann sich die Hintergrundfarbe der Snackleiste nicht ändern"</string>
     <string name="revanced_change_start_page_entry_explore">"Entdecken"</string>
+    <string name="revanced_change_start_page_entry_home">"Startseite"</string>
     <string name="revanced_change_start_page_entry_library">"Bibliothek"</string>
     <string name="revanced_change_start_page_entry_notifications">"Benachrichtigungen"</string>
     <string name="revanced_change_start_page_entry_search">"Suche"</string>
@@ -2172,13 +2176,14 @@ Keine Ränder oben und unten des Spielers"</string>
     <string name="revanced_icon_custom">"Benutzerdefiniert"</string>
     <string name="revanced_language_default">"App-Sprache"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Pixelgröße muss zwischen <xliff:g id="arg1">%1$s</xliff:g> und <xliff:g id="arg2">%2$s</xliff:g> liegen"</string>
+    <string name="revanced_offline_download_complete">"Download abgeschlossen"</string>
+    <string name="revanced_offline_download_started">"Download gestartet"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Zusammenfassen"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"Tap and hold to change button state"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Wiedergabeliste kann aufgrund von Kanal-Id nicht generiert werden"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Wiedergabegeschwindigkeit zurücksetzen: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Wiedergabegeschwindigkeit"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Vollbild"</string>
     <string name="revanced_preference_screen_import_export_title">"Einstellungen importieren / exportieren"</string>
     <string name="revanced_queue_manager_add_to_queue">"Zur Warteschlange hinzufügen"</string>
@@ -2389,7 +2394,6 @@ Keine Ränder oben und unten des Spielers"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Cookies beim Beenden löschen"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Cookies beim Start löschen"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Desktop-User-Agent verwenden"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Der Kanal \'<xliff:g id="arg1">%1$s</xliff:g>\' konnte nicht auf die Whitelist für <xliff:g id="arg2">%2$s</xliff:g> gesetzt werden"</string>
     <string name="revanced_whitelist_added">"Der Kanal \'<xliff:g id="arg1">%1$s</xliff:g>\' wurde auf die Whitelist für <xliff:g id="arg2">%2$s</xliff:g> gesetzt"</string>
     <string name="revanced_whitelist_empty">"Es gibt keine Kanäle auf der Whitelist"</string>
@@ -2437,7 +2441,6 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
     <string name="sanitize_video_subtitle_summary_on">"Ausdrücke wie \'#\', \'Spendenaktion\', \'Shop\' und \'Produkte\' werden in den Videountertiteln ausgeblendet"</string>
     <string name="save_to_watch_later_button">Schaltfläche \'Später ansehen\' anzeigen</string>
     <string name="save_to_watch_later_button_summary">Tippen zum Speichern unter \'Später ansehen\', tippen und halten für Warteschlangenoptionen</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Die Daten werden von der SponsorBlock API bereitgestellt. Tippen Sie hier, um mehr zu erfahren und Downloads für andere Plattformen zu sehen</string>
     <string name="sb_api_url">API URL ändern</string>
     <string name="sb_api_url_summary">Die Adresse des SponsorBlocks für Anrufe an den Server</string>
@@ -2568,7 +2571,6 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
     <string name="section_morphe_aislist_submit_category_title">KI-Kanäle melden</string>
     <string name="section_morphe_captions_screen_title">Untertitel</string>
     <string name="section_morphe_dearrow_submitting_title">Titel und Thumbnails werden übermittelt</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Entdecken-Menü</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Blockierliste: Hohe Wahrscheinlichkeit</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Warnliste: Moderate Wahrscheinlichkeit</string>
@@ -2580,14 +2582,12 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
     <string name="section_revanced_overlay_button">Overlay-Schaltfläche</string>
     <string name="section_revanced_preference_category_action_buttons">Aktionsschaltflächen</string>
     <string name="section_revanced_preference_category_additional_settings">Zusätzliche Einstellungen</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animation / Feedback</string>
     <string name="section_revanced_preference_category_app_info">App Info</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Benutzerdefinierte Aktionen</string>
     <string name="section_revanced_preference_category_experimental_flag">Experimentelle Flags</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Bildregion-Beschränkungen</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Stichwortfilter</string>
     <string name="section_revanced_preference_category_others">Andere</string>
     <string name="section_revanced_preference_category_patch_information">Patch-Informationen</string>
@@ -2618,8 +2618,6 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
     <string name="section_revanced_preference_screen_navigation_bar_title">Navigationsleiste</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Player Buttons</string>
     <string name="section_revanced_preference_screen_player_title">Player</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Suchleiste</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Einstellungsmenü</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Shorts Player</string>
@@ -2725,8 +2723,6 @@ Die Wiedergabe kann stottern oder Frames verlieren"</string>
     <string name="spoof_video_streams_av1_summary_off">"Video-Codec ist AVC (H.264) oder VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Video-Codec ist AVC (H.264), VP9 oder AV1\n\nDie Wiedergabe kann stottern oder Frames verlieren"</string>
     <string name="spoof_video_streams_client_type">Standard-Client</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Später ansehen"</string>
     <string name="stable_caption_blocks">Stabile Untertitelblöcke</string>
     <string name="stable_caption_blocks_summary">Gruppiert einsprachige automatische Untertitel in stabilen, lesbaren Blöcken. Zweisprachige Untertitel verwenden immer Blöcke. Einige Wörter können erscheinen, bevor sie gesprochen werden</string>
     <string name="status_bar_translucency_default">Standard</string>
@@ -2867,7 +2863,6 @@ Passen Sie die Helligkeit an, indem Sie auf der linken Seite des Bildschirms ver
     <string name="watch_history_management_summary">Klicken Sie hier, um die Verwaltung der YouTube Beobachtungsverlauf zu öffnen</string>
     <string name="watch_next_processing_delay">Watch next processing delay</string>
     <string name="watch_next_processing_delay_summary">The amount of milliseconds delay in processing the watch next response</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">WebView öffnen, um Cookies abzurufen</string>
     <string name="whitelist_settings">Kanal Whitelist</string>
     <string name="whitelist_settings_summary">Überprüfen oder die Liste der Kanäle entfernen, die zur Whitelist hinzugefügt wurden</string>

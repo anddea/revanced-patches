@@ -80,6 +80,7 @@ Appuyez longuement pour modifier le type d\'information ajouté"</string>
     <string name="change_form_factor_large_width_dp">Tablette (Min 600 dpi)</string>
     <string name="change_form_factor_small">Téléphone</string>
     <string name="change_form_factor_small_width_dp">Tablette</string>
+    <string name="change_form_factor_unknown">Inconnu</string>
     <string name="change_player_flyout_menu_toggle">Type de bouton à bascule</string>
     <string name="change_player_flyout_menu_toggle_summary">Les boutons à bascule avec textes sont utilisés</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Les boutons à bascule sont utilisés"</string>
@@ -167,7 +168,6 @@ Limitation : Le bouton Retour de la barre d\'outils peut ne pas fonctionner"</st
     <string name="dark_theme">Thème sombre</string>
     <string name="dark_theme_custom_color">Couleur personnalisée du thème sombre</string>
     <string name="dark_theme_custom_color_summary">Utilisé lorsque l\'option Personnalisé est sélectionnée</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow remplace les titres et les miniatures racoleurs par des versions proposées par la communauté, plus fidèles au contenu et moins sensationnalistes. Les titres sont rédigés et soumis au vote de la communauté, tandis que les miniatures sont des images extraites de la vidéo
 
 Les vidéos sont recherchées à l\'aide d\'un court préfixe de l\'identifiant vidéo haché, ce qui empêche le serveur de savoir précisément quelle vidéo vous regardez. Si aucune miniature DeArrow n\'est disponible pour une vidéo, la miniature originale ou une capture d\'écran de la vidéo est affichée"</string>
@@ -642,6 +642,7 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
     <string name="hide_attributes_section_summary_off">"Les sections Lieux mentionnés, Jeux, Musique et Personnes mentionnées sont affichées"</string>
     <string name="hide_attributes_section_summary_on">"Les sections Lieux mentionnés, Jeux, Musique et Personnes mentionnées sont masquées"</string>
     <string name="hide_auto_dubbed_label">Masquer le libellé \'Doublée automatiquement\'</string>
+    <string name="hide_auto_generated_chapters">Masquer les chapitres générés automatiquement</string>
     <string name="hide_autoplay_preview">Masquer l\'aperçu de lecture automatique</string>
     <string name="hide_autoplay_preview_summary">L\'aperçu de lecture automatique est masqué</string>
     <string name="hide_autoplay_preview_summary_off">"L\'aperçu de lecture automatique est affiché"</string>
@@ -1711,7 +1712,6 @@ Problème connu : lorsque ce paramètre est activé, les Doodles YouTube ne son
     <string name="live_chat_translate_max_length_no_limit">Aucune limite</string>
     <string name="live_chat_translate_max_length_summary">Les messages plus longs sont affichés sans être traduits</string>
     <string name="live_chat_translate_provider">Fournisseur de traduction</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Style de traduction</string>
     <string name="live_chat_translate_style_original_and_translated">Original (traduit)</string>
     <string name="live_chat_translate_style_translated_and_original">(Traduit) original</string>
@@ -1771,8 +1771,14 @@ Le minilecteur peut être glissé hors de l\'écran vers la gauche ou la droite"
     <string name="miniplayer_rounded_corners_summary_on">"Les coins sont arrondis"</string>
     <string name="miniplayer_type">Type de mini-lecteur</string>
     <string name="miniplayer_type_default">Par défaut</string>
+    <string name="miniplayer_type_disabled">Désactivé</string>
     <string name="miniplayer_type_minimal">Minimaliste</string>
     <string name="miniplayer_type_minimal_2">Minimaliste 2</string>
+    <string name="miniplayer_type_modern_1">Moderne 1</string>
+    <string name="miniplayer_type_modern_2">Moderne 2</string>
+    <string name="miniplayer_type_modern_3">Moderne 3</string>
+    <string name="miniplayer_type_modern_4">Moderne 4</string>
+    <string name="miniplayer_type_phone">Téléphone</string>
     <string name="miniplayer_type_tablet">Automobile</string>
     <string name="miniplayer_width_dip">Taille par défaut</string>
     <string name="miniplayer_width_dip_summary">Définir la taille initiale à l\'écran, en pixels</string>
@@ -1832,7 +1838,6 @@ Le minilecteur peut être glissé hors de l\'écran vers la gauche ou la droite"
     <string name="morphe_dearrow_vote_submit">"Soumettre"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Image à <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Miniatures"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Titres"</string>
     <string name="morphe_dearrow_vote_unverified">"Non vérifié"</string>
     <string name="morphe_dearrow_vote_upvoted">"Vote soumis à DeArrow"</string>
@@ -2054,7 +2059,6 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="override_youtube_music_buttons_summary">Ouvre votre application musicale préférée au lieu de l\'application YouTube Music par défaut</string>
     <string name="page_morphe_captions_screen_summary">Gérez les sous-titres automatiques et les cookies de sous-titres</string>
     <string name="page_morphe_captions_screen_title">Sous-titres</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Choisissez les composants qui apparaissent dans le menu \'Explorer\'</string>
     <string name="page_morphe_explore_menu_screen_title">Menu \'Explorer\'</string>
     <string name="page_morphe_hide_aislist_screen_summary">Masquer les vidéos des chaînes signalées comme diffusant du contenu généré par IA par la liste communautaire AiSList</string>
@@ -2071,7 +2075,6 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="page_revanced_overlay_button_vot_title">Traduction voix off</string>
     <string name="page_revanced_preference_category_action_buttons">Boutons d\'action</string>
     <string name="page_revanced_preference_category_patch_information">Informations sur les patchs</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Masque ou affiche des éléments dans le menu du compte et dans l\'onglet \'Vous\'</string>
     <string name="page_revanced_preference_screen_account_menu_title">Menu du compte</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Masque ou affiche les boutons sous les vidéos</string>
@@ -2115,8 +2118,6 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="page_revanced_preference_screen_player_buttons_title">Boutons du lecteur</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Masque ou modifie des options du menu déroulant dans le lecteur vidéo</string>
     <string name="page_revanced_preference_screen_player_title">Lecteur</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Personnaliser les éléments de la barre de progression</string>
     <string name="page_revanced_preference_screen_seekbar_title">Barre de progression</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Masque des éléments dans le menu paramètre YouTube</string>
@@ -2135,6 +2136,8 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="page_revanced_preference_screen_video_title">Vitesses et qualités vidéo</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Modifie les paramètres liés à l\'historique de visionnage</string>
     <string name="page_revanced_preference_screen_watch_history_title">Historique de visionnage</string>
+    <string name="patch_information_custom_branding">Image de marque personnalisée</string>
+    <string name="patch_information_settings">"Paramètres"</string>
     <string name="patch_information_translations">"Traductions"</string>
     <string name="patched_date">Date du patch</string>
     <string name="patches_excluded"><font color="#EA4335">Exclus</font></string>
@@ -2168,6 +2171,7 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="preferred_caption_language">Langue préférée des sous-titres</string>
     <string name="preferred_caption_language_dialog">Langue préférée des sous-titres</string>
     <string name="preferred_caption_language_summary">Sélectionne automatiquement une langue de sous-titrage pour chaque vidéo</string>
+    <string name="quality_auto">Auto</string>
     <string name="quick_actions_top_margin">Marge supérieure des actions rapides</string>
     <string name="quick_actions_top_margin_summary">Définir la marge supérieure de la barre d\'actions rapides (0-32 dp)</string>
     <string name="reload_video">Afficher un bouton \'Recharger la vidéo\'</string>
@@ -2302,6 +2306,8 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"La taille en pixels doit être comprise entre <xliff:g id="arg1">%1$s</xliff:g> et <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Faites glisser pour réorganiser"</string>
     <string name="revanced_navigation_bar_order_title">"Ordre de la barre de navigation"</string>
+    <string name="revanced_offline_download_complete">"Téléchargement terminé"</string>
+    <string name="revanced_offline_download_started">"Téléchargement démarré"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Résumer"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Segment de boucle effacé"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL du segment de boucle copiée"</string>
@@ -2316,7 +2322,6 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_playback_audio_pitch_title">"Hauteur tonale audio"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Vitesse de lecture"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Plein écran"</string>
     <string name="revanced_preference_screen_import_export_title">"Importer / Exporter les paramètres"</string>
     <string name="revanced_queue_manager_add_to_queue">"Ajouter à la file d\'attente"</string>
@@ -2570,7 +2575,6 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Effacer les Cookies lors de l\'arrêt"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Effacer les Cookies au démarrage"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Utiliser l\'agent utilisateur de bureau"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Impossible d\'ajouter la chaîne \'<xliff:g id="arg1">%1$s</xliff:g>\' à la liste blanche \'<xliff:g id="arg2">%2$s</xliff:g>\'"</string>
     <string name="revanced_whitelist_added">"La chaîne \'<xliff:g id="arg1">%1$s</xliff:g>\' a été ajoutée à la liste blanche \'<xliff:g id="arg2">%2$s</xliff:g>\'"</string>
     <string name="revanced_whitelist_empty">"Il n\'y a pas de chaînes dans la liste blanche"</string>
@@ -2638,7 +2642,6 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="sanitize_video_subtitle_summary_on">"Les phrases telles que \'#\', \'Financement\' \'Magasin\' et \'produits\' seront masqués sur les sous-titres vidéos"</string>
     <string name="save_to_watch_later_button">Afficher un bouton \'Enregistrer dans \"À regarder plus tard\"\'</string>
     <string name="save_to_watch_later_button_summary">Appuyez pour enregistrer dans \'À regarder plus tard\', appuyez longuement pour afficher les options de file d\'attente</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Les données sont fournies par l\'API SponsorBlock. Cliquez ici pour en savoir plus et voir les téléchargements pour d\'autres plateformes</string>
     <string name="sb_api_url">Modifier l\'URL de l\'API</string>
     <string name="sb_api_url_summary">L\'adresse utilisée par SponsorBlock pour contacter son serveur</string>
@@ -2773,7 +2776,6 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="section_morphe_aislist_submit_category_title">Signaler les chaînes IA</string>
     <string name="section_morphe_captions_screen_title">Sous-titres</string>
     <string name="section_morphe_dearrow_submitting_title">Soumission des titres et des miniatures</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Menu \'Explorer\'</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Liste de blocage : confiance élevée</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Liste d\'avertissement : confiance modérée</string>
@@ -2785,14 +2787,12 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="section_revanced_overlay_button">Ajouts de boutons</string>
     <string name="section_revanced_preference_category_action_buttons">Boutons d\'action</string>
     <string name="section_revanced_preference_category_additional_settings">Paramètres supplémentaires</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animation / Retour d\'expérience</string>
     <string name="section_revanced_preference_category_app_info">Info sur l\'app</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Actions personnalisées</string>
     <string name="section_revanced_preference_category_experimental_flag">Options expérimentales</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Restriction des images selon les régions</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Filtre par mots-clés</string>
     <string name="section_revanced_preference_category_others">Autres</string>
     <string name="section_revanced_preference_category_patch_information">Informations sur les patchs</string>
@@ -2823,8 +2823,6 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="section_revanced_preference_screen_navigation_bar_title">Barre de navigation</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Boutons du lecteur</string>
     <string name="section_revanced_preference_screen_player_title">Lecteur</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Barre de progression</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Menu paramètre</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Lecteur Shorts</string>
@@ -2950,8 +2948,6 @@ La lecture peut présenter des saccades ou des pertes d’images
     <string name="spoof_video_streams_av1_summary_off">"Le codec vidéo est AVC (H.264) ou VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Le codec vidéo est AVC (H.264), VP9 ou AV1\n\nLa lecture peut présenter des saccades ou des pertes d’images \n"</string>
     <string name="spoof_video_streams_client_type">Client par défaut</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Enregistrer dans \'À regarder plus tard\'"</string>
     <string name="stable_caption_blocks">Blocs de sous-titres stables</string>
     <string name="stable_caption_blocks_summary">Regroupe les sous-titres automatiques dans une seule langue en blocs stables et lisibles. Les sous-titres bilingues utilisent toujours des blocs. Certains mots peuvent apparaître avant d\'être prononcés</string>
     <string name="status_bar_translucency_default">Par défaut</string>
@@ -3157,7 +3153,6 @@ L\'autorisation est requise</string>
     <string name="watch_history_management_summary">Cliquez pour ouvrir la gestion de l\'historique de visionnage YouTube</string>
     <string name="watch_next_processing_delay">Délai de traitement de visionnage suivant</string>
     <string name="watch_next_processing_delay_summary">La durée du délai en millisecondes pour le traitement de la réponse de visionnage suivante</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">Ouvrez WebView pour obtenir des Cookies</string>
     <string name="whitelist_settings">Liste blanche des chaînes</string>
     <string name="whitelist_settings_summary">Vérifier ou supprimer les chaînes ajoutés à la liste blanche</string>

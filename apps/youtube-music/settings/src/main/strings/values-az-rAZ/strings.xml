@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="sb_toast_on_connection_error">API əlçatan deyilsə ani bildirişi göstər</string>
     <string name="app_refresh_rate_default">İlkin</string>
+    <string name="apple_music_artwork">Apple Music animasiyalı cildi</string>
+    <string name="apple_music_artwork_summary">Pleyerdə animasiyalı albom üzlüklərini göstərir. Axtarış üçün mahnı adlarını, ifaçıları, albom adlarını və cihazın ölkəsini Apple Music-ə göndərir, o cümlədən fonda oxutma zamanı. Apple IP ünvanınızı da alır. Üzlük şəkilləri bu cihazda keşlənir</string>
     <string name="change_start_page">"Başlanğıc səhifəsi"</string>
     <string name="change_start_page_default">İlkin</string>
     <string name="change_start_page_explore">Kəşf et</string>
@@ -9,6 +10,16 @@
     <string name="change_start_page_library">Kitabxana</string>
     <string name="change_start_page_search">Axtarış</string>
     <string name="change_start_page_subscriptions">Abunəliklər</string>
+    <string name="crossfade_duration_milliseconds_1000">1 saniyə</string>
+    <string name="crossfade_duration_milliseconds_10000">10 saniyə</string>
+    <string name="crossfade_duration_milliseconds_2000">2 saniyə</string>
+    <string name="crossfade_duration_milliseconds_3000">3 saniyə</string>
+    <string name="crossfade_duration_milliseconds_4000">4 saniyə</string>
+    <string name="crossfade_duration_milliseconds_5000">5 saniyə</string>
+    <string name="crossfade_duration_milliseconds_6000">6 saniyə</string>
+    <string name="crossfade_duration_milliseconds_7000">7 saniyə</string>
+    <string name="crossfade_duration_milliseconds_8000">8 saniyə</string>
+    <string name="crossfade_duration_milliseconds_9000">9 saniyə</string>
     <string name="custom_filter">Fərdi filtri aktivləşdir</string>
     <string name="custom_filter_strings">Fərdi filtr</string>
     <string name="custom_filter_strings_summary">Yeni cərgələrlə ayrılan, filtr üçün element yol qurucusu sətirlərinin siyahısı</string>
@@ -17,12 +28,26 @@
     <string name="hide_account_menu">Kitabxananı / Aşağı menyu filtrinizi aktivləşdirin</string>
     <string name="hide_account_menu_filter_strings">Kitabxana / Aşağı menyu filtriniz</string>
     <string name="hide_account_menu_filter_strings_summary">Filtrləmək üçün Kitabxana / Siz alt menyu adlarını yeni sətirlərlə ayrılmış şəkildə qeyd et</string>
+    <string name="hide_action_button_comment">Şərhlər düyməsin gizlət</string>
+    <string name="hide_action_button_download">Endirin düyməsini gizlət</string>
+    <string name="hide_action_button_share">Paylaş düyməsini gizlət</string>
     <string name="hide_general_ads">Ümumi reklamları gizlət</string>
     <string name="hide_handle">Dəstəyi gizlət</string>
     <string name="hide_navigation_bar">Fəaliyyət cizgisini gizlət</string>
+    <string name="hide_navigation_explore_button">Kəşf edin düyməsini gizlət</string>
     <string name="hide_paid_promotion_label">\"Ödənişli tanıtım içərir\" etiketini gizlət</string>
+    <string name="lyrics_caption_cookies">Titr bazaları</string>
+    <string name="lyrics_deepl_api_key">DeepL API açarı</string>
+    <string name="lyrics_translation_language">Tərcümə dili</string>
     <string name="morphe_app_refresh_rate_default">"İlkin"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Əgər bu işləmirsə, MicroG-ni məcburi qapatmağa çalışın"</string>
+    <string name="morphe_music_navigation_bar_glass_size_button_spacing">Düymə boşluğu</string>
+    <string name="morphe_music_navigation_bar_glass_size_height">"Hündürlük"</string>
+    <string name="morphe_music_navigation_bar_glass_size_width">"Ən yüksək en"</string>
+    <string name="morphe_sb_new_segment_choose_category">"Bölüm kateqoriyasını seç"</string>
+    <string name="morphe_sb_new_segment_confirm_submit">"Təqdim et"</string>
+    <string name="morphe_sb_new_segment_start_is_before_end">"Başlanğıc sondan əvvəl olmalıdır"</string>
+    <string name="morphe_sb_new_segment_title">"Yeni SponsorBlock bölümü"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər"</string>
     <string name="navigation_bar_glass">Şüşə fəaliyyət cərgəsini aktivləşdir</string>
     <string name="navigation_bar_glass_button_spacing">Düymə boşluğu</string>
@@ -125,6 +150,11 @@
     <string name="sb_skip_automatically">Birbaşa ötür</string>
     <string name="sb_skip_automatically_once">Bir dəfə avtomatik ötür</string>
     <string name="sb_skip_ignore">Qapat</string>
+    <string name="sb_toast_on_connection_error">API əlçatan deyilsə ani bildirişi göstər</string>
+    <string name="section_revanced_sb_diff_segments">Bölüm davranışını dəyişdir</string>
+    <string name="settings_menu_filter_screen">"Ayarlar menyusu filtri"</string>
+    <string name="settings_menu_filter_screen_summary">Standart tətbiq ayarları ekranındakı elementləri görünən adları ilə gizlət</string>
+    <string name="settings_menu_filter_strings">"Ayarlar menyusu filtri"</string>
     <string name="spoof_app_version">"Tətbiq versiyasını saxtalaşdır"</string>
     <string name="spoof_video_streams_client_type">İlkin qəbuledici</string>
 </resources>

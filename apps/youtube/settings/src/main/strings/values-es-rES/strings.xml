@@ -81,6 +81,7 @@ Pulsa y mantén pulsado para activar el tipo de información añadido"</string>
     <string name="change_form_factor_large_width_dp">Tablet (min. 600 dp)</string>
     <string name="change_form_factor_small">Teléfono</string>
     <string name="change_form_factor_small_width_dp">Teléfono (Max. 480 dp)</string>
+    <string name="change_form_factor_unknown">Desconocido</string>
     <string name="change_player_flyout_menu_toggle">Cambiar tipo de interruptores</string>
     <string name="change_player_flyout_menu_toggle_summary">Se utilizan interruptores de texto</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Se utilizan interruptores cambiables"</string>
@@ -170,7 +171,6 @@ Limitación: Es posible que el botón Atrás de la barra de herramientas no func
     <string name="dark_theme">Tema Oscuro</string>
     <string name="dark_theme_custom_color">Color personalizado del tema oscuro</string>
     <string name="dark_theme_custom_color_summary">Usado cuando se selecciona Personalizado</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow reemplaza los títulos y miniaturas de clickbait por otros generados por la comunidad que son más precisos y menos sensacionalistas. Los títulos son escritos y votados por la comunidad, y las miniaturas son fotogramas tomados del vídeo
 
 Los vídeos se solicitan mediante un prefijo corto del ID de vídeo con hash, por lo que el servidor no puede saber exactamente qué vídeo estás viendo. Si un vídeo no tiene miniatura de DeArrow, se muestra la original o una captura fija"</string>
@@ -570,9 +570,13 @@ Problema conocido: a veces, la superposición de deslizamiento aparece antes de 
     <string name="gemini_settings_search_summary_on">"Gemini se utiliza cuando la búsqueda de configuración local no encuentra resultados"</string>
     <string name="gemini_transcribe_subtitles_font_size">Tamaño de la fuente de los subtítulos</string>
     <string name="gemini_transcribe_subtitles_font_size_summary">El tamaño de la fuente de los subtítulos transcritos del video. Toca el cuadro de subtítulos para ocultarlo o mantén presionado para arrastrarlo a otra posición</string>
-    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"GmsCore no tiene permiso para ejecutarse en segundo plano\n\nSigue la guía \"Don\'t kill my app!\" para tu dispositivo y aplica las instrucciones a tu instalación de GmsCore\n\nEsto es necesario para que la aplicación funcione"</string>
+    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"GmsCore no tiene permiso para ejecutarse en segundo plano
+
+Sigue la guía \"Don't kill my app!\" para tu dispositivo y aplica las instrucciones a tu instalación de GmsCore
+
+Esto es necesario para que la aplicación funcione"</string>
     <string name="gms_core_dialog_open_website_text">"Abrir sitio web"</string>
-    <string name="gms_core_offline_account_login_error">"Si cambiaste recientemente los datos de inicio de sesión de tu cuenta, desinstala y vuelve a instalar GmsCore"</string>
+    <string name="gms_core_offline_account_login_error">Si cambiaste recientemente los datos de inicio de sesión de tu cuenta, desinstala y vuelve a instalar GmsCore</string>
     <string name="google_vot_auto_translate">Traducir vídeos automáticamente</string>
     <string name="google_vot_auto_translate_summary">La traducción de Google se inicia automáticamente para cada vídeo</string>
     <string name="google_vot_auto_translate_summary_off">"Pulsa el botón de traducción para iniciar la traducción de Google"</string>
@@ -659,6 +663,7 @@ La lista se descarga de GitHub y los vídeos se filtran en tu dispositivo"</stri
     <string name="hide_attributes_section_summary_off">"Las secciones \"Lugares destacados\", \"Juegos\", \"Música\" y \"Personas mencionadas\" están visibles"</string>
     <string name="hide_attributes_section_summary_on">"Las secciones \"Lugares destacados\", \"Juegos\", \"Música\" y \"Personas mencionadas\" están ocultas"</string>
     <string name="hide_auto_dubbed_label">Ocultar etiqueta \'Doblado automáticamente\'</string>
+    <string name="hide_auto_generated_chapters">Ocultar capítulos generados automáticamente</string>
     <string name="hide_autoplay_preview">Ocultar vista previa del siguiente vídeo</string>
     <string name="hide_autoplay_preview_summary">La vista previa automática está oculta</string>
     <string name="hide_autoplay_preview_summary_off">"La vista previa automática está visible"</string>
@@ -1737,7 +1742,6 @@ El selector de calidad aparece en cada descarga"</string>
     <string name="live_chat_translate_max_length_no_limit">Sin límite</string>
     <string name="live_chat_translate_max_length_summary">Los mensajes más largos se muestran sin traducir</string>
     <string name="live_chat_translate_provider">Proveedor de traducción</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Estilo de traducción</string>
     <string name="live_chat_translate_style_original_and_translated">Original (traducido)</string>
     <string name="live_chat_translate_style_translated_and_original">(Traducido) original</string>
@@ -1799,8 +1803,14 @@ El mini reproductor puede ser arrastrado de la pantalla a la izquierda o derecha
     <string name="miniplayer_rounded_corners_summary_on">"Las esquinas están redondeadas"</string>
     <string name="miniplayer_type">Tipo de reproductor en miniatura</string>
     <string name="miniplayer_type_default">Predeterminada</string>
+    <string name="miniplayer_type_disabled">Desactivado</string>
     <string name="miniplayer_type_minimal">Mínimo</string>
     <string name="miniplayer_type_minimal_2">Mínimo 2</string>
+    <string name="miniplayer_type_modern_1">Moderno 1</string>
+    <string name="miniplayer_type_modern_2">Moderno 2</string>
+    <string name="miniplayer_type_modern_3">Moderno 3</string>
+    <string name="miniplayer_type_modern_4">Moderno 4</string>
+    <string name="miniplayer_type_phone">Teléfono</string>
     <string name="miniplayer_type_tablet">Tablet</string>
     <string name="miniplayer_width_dip">Tamaño predeterminado</string>
     <string name="miniplayer_width_dip_summary">Establece el tamaño inicial en pantalla, en píxeles</string>
@@ -1860,7 +1870,6 @@ El mini reproductor puede ser arrastrado de la pantalla a la izquierda o derecha
     <string name="morphe_dearrow_vote_submit">"Enviar"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Fotograma en <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Miniaturas"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Títulos"</string>
     <string name="morphe_dearrow_vote_unverified">"No verificado"</string>
     <string name="morphe_dearrow_vote_upvoted">"Voto enviado a DeArrow"</string>
@@ -1871,7 +1880,9 @@ El mini reproductor puede ser arrastrado de la pantalla a la izquierda o derecha
     <string name="morphe_debug_saved_push_notifications_none_found">"No se encontraron notificaciones push guardadas"</string>
     <string name="morphe_debug_saved_push_notifications_title">"Exportar notificaciones push guardadas"</string>
     <string name="morphe_dual_captions_enabled_title">"Subtítulos bilingües"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"Es posible que \'Ampliar la duración del DVR de la transmisión en directo\' no esté disponible\n\nPara solucionar esto, activa \'Suplantar transmisiones de video\' y cambia \'Cliente predeterminado\' a \'TV\' o \'visionOS\'"</string>
+    <string name="morphe_expand_livestream_dvr_duration_not_available">"Es posible que \'Ampliar la duración del DVR de la transmisión en directo\' no esté disponible
+
+Para solucionar esto, activa \'Suplantar transmisiones de video\' y cambia \'Cliente predeterminado\' a \'TV\' o \'visionOS\'"</string>
     <string name="morphe_expand_livestream_dvr_duration_summary">"Te permite rebobinar las transmisiones en directo hasta 7 días atrás"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Si no funciona, prueba a forzar el cierre de MicroG"</string>
     <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Habilita un filtro para cargar canales"</string>
@@ -1881,7 +1892,7 @@ El mini reproductor puede ser arrastrado de la pantalla a la izquierda o derecha
     <string name="morphe_hide_stats_hidden_all_reset_title">"¿Restablecer contador de todo el tiempo?"</string>
     <string name="morphe_live_chat_translate_copied">"Mensaje copiado al portapapeles"</string>
     <string name="morphe_livestream_dvr_not_available">"Es posible que \'Activar DVR para transmisiones en directo\' no esté disponible\n\nPara solucionarlo, activa \'Falsificar transmisiones de vídeo\' y cambia \'Cliente predeterminado\' a \'TV Simply\' o \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"Permite avanzar o retroceder en todas las transmisiones en directo, incluso en aquellas que normalmente restringen esta función"</string>
+    <string name="morphe_livestream_dvr_summary">Permite avanzar o retroceder en todas las transmisiones en directo, incluso en aquellas que normalmente restringen esta función</string>
     <string name="morphe_music_package_name">Nombre del paquete de la app de música</string>
     <string name="morphe_music_package_name_summary">Nombre del paquete de tu app de música instalada</string>
     <string name="morphe_navigation_bar_glass_size_bottom_spacing">"Espaciamiento inferior"</string>
@@ -2088,7 +2099,6 @@ Toque y mantenga presionado para abrir el diálogo de configuración de la lista
     <string name="override_youtube_music_buttons_summary">Abre tu aplicación de música preferida en lugar de la aplicación YouTube Music original</string>
     <string name="page_morphe_captions_screen_summary">Administra subtítulos automáticos y cookies de subtítulos</string>
     <string name="page_morphe_captions_screen_title">Subtítulos</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Elige qué componentes aparecen en el menú Explorar</string>
     <string name="page_morphe_explore_menu_screen_title">Menú Explorar</string>
     <string name="page_morphe_hide_aislist_screen_summary">Oculta vídeos de canales marcados como contenido generado por IA por la lista comunitaria AiSList</string>
@@ -2105,7 +2115,6 @@ Toque y mantenga presionado para abrir el diálogo de configuración de la lista
     <string name="page_revanced_overlay_button_vot_title">Traductor De Voz</string>
     <string name="page_revanced_preference_category_action_buttons">Botones de acción</string>
     <string name="page_revanced_preference_category_patch_information">Información de parches</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Ocultar o mostrar elementos en el menú de la cuenta y la pestaña \"Tú\"</string>
     <string name="page_revanced_preference_screen_account_menu_title">Menú de cuenta</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Ocultar o mostrar botones de acción bajo los vídeos</string>
@@ -2149,8 +2158,6 @@ Toque y mantenga presionado para abrir el diálogo de configuración de la lista
     <string name="page_revanced_preference_screen_player_buttons_title">Botones del reproductor</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Ocultar o cambiar componentes del menú desplegable en el reproductor de vídeo</string>
     <string name="page_revanced_preference_screen_player_title">Reproductor</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Restaurar el nombre de usuario de YouTube</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Personalizar los componentes de la barra de progreso</string>
     <string name="page_revanced_preference_screen_seekbar_title">Barra de progreso</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Ocultar elementos del menú de configuración de YouTube</string>
@@ -2169,6 +2176,8 @@ Toque y mantenga presionado para abrir el diálogo de configuración de la lista
     <string name="page_revanced_preference_screen_video_title">Vídeo</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Cambiar ajustes relacionados con el historial de reproducciones</string>
     <string name="page_revanced_preference_screen_watch_history_title">Historial de reproducciones</string>
+    <string name="patch_information_custom_branding">Marca personalizada</string>
+    <string name="patch_information_settings">"Ajustes"</string>
     <string name="patch_information_translations">"Traducciones"</string>
     <string name="patched_date">Fecha de parcheado</string>
     <string name="patches_excluded"><font color="#EA4335">Excluidos</font></string>
@@ -2202,6 +2211,7 @@ Toque y mantenga presionado para abrir el diálogo de configuración de la lista
     <string name="preferred_caption_language">Idioma preferido para subtítulos</string>
     <string name="preferred_caption_language_dialog">Idioma preferido para subtítulos</string>
     <string name="preferred_caption_language_summary">Selecciona automáticamente un idioma para los subtítulos de cada vídeo</string>
+    <string name="quality_auto">"Automático"</string>
     <string name="quick_actions_top_margin">Margen superior de acciones rápidas</string>
     <string name="quick_actions_top_margin_summary">Configura el espacio entre la barra de progreso y el contenedor de acciones rápidas, entre 0 y 32</string>
     <string name="reload_video">Mostrar botón de recargar vídeo</string>
@@ -2296,10 +2306,23 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Velocidad predeterminada de reproducción en Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Velocidad predeterminada de reproducción"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Al activar esta función, se desactivará el cambio automático a YouTube Mix al reproducir música con la reproducción automática activada"</string>
-    <string name="revanced_disable_layout_updates_user_dialog_message">"El diseño de la aplicación vuelve al diseño utilizado cuando se instaló por primera vez\n\nEs posible que algunos diseños del lado del servidor no se restablezcan\n\nLos cambios incluyen:\n• Es posible que los componentes del menú desplegable del reproductor (o ajustes relacionados) no funcionen\n• Los números rotativos (contadores) no están animados\n• Se muestra la pestaña de la Biblioteca\n• Es posible que la sección de música en la descripción del video no funcione\n• No se pueden ocultar los elementos del menú desplegable del reproductor\n• Es posible que el botón de cambio de cuenta no aparezca en la pestaña de la Biblioteca. Usa la configuración \"Activar barra de búsqueda ancha en la pestaña Tú\""</string>
+    <string name="revanced_disable_layout_updates_user_dialog_message">"El diseño de la aplicación vuelve al diseño utilizado cuando se instaló por primera vez
+
+Es posible que algunos diseños del lado del servidor no se restablezcan
+
+Los cambios incluyen:
+• Es posible que los componentes del menú desplegable del reproductor (o ajustes relacionados) no funcionen
+• Los números rotativos (contadores) no están animados
+• Se muestra la pestaña de la Biblioteca
+• Es posible que la sección de música en la descripción del video no funcione
+• No se pueden ocultar los elementos del menú desplegable del reproductor
+• Es posible que el botón de cambio de cuenta no aparezca en la pestaña de la Biblioteca. Usa la configuración "Activar barra de búsqueda ancha en la pestaña Tú""</string>
     <string name="revanced_dismiss_player_not_available_toast">"El ID del vídeo no está disponible. Vuelve a cargar el vídeo manualmente"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Este ajuste fuerza una demora antes de que se cargue la interfaz de usuario del reproductor\n\nEsto se puede utilizar al probar algo en el MainThread"</string>
-    <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Si activas esta opción, se desactivará el botón Configuración de la pestaña Tú\n\nEn este caso, es posible que tengas que utilizar la siguiente ruta para acceder a la configuración:\nPestaña \"Tú\" → Ver canal → Menú → Configuración"</string>
+    <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Si activas esta opción, se desactivará el botón Configuración de la pestaña Tú
+
+En este caso, es posible que tengas que utilizar la siguiente ruta para acceder a la configuración:
+Pestaña \"Tú\" → Ver canal → Menú → Configuración"</string>
     <string name="revanced_external_downloader_empty_warning">"El nombre de paquete no puede estar vacío"</string>
     <string name="revanced_external_downloader_not_found_title">"Aplicación no instalada"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> no está instalado. Por favor, instálalo"</string>
@@ -2410,7 +2433,6 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_playback_audio_pitch_title">"Tono de audio"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Velocidad de reproducción"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Pantalla completa"</string>
     <string name="revanced_preference_screen_import_export_title">"Importar / Exportar ajustes"</string>
     <string name="revanced_queue_manager_add_to_queue">"Añadir a la cola"</string>
@@ -2432,7 +2454,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_queue_manager_fetch_succeeded_create">"Cola creada"</string>
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Cola eliminada correctamente"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Eliminado de la cola"</string>
-    <string name="revanced_queue_manager_fetch_succeeded_save">"Cola guardada correctamente en \"<xliff:g id="arg1">%1$s</xliff:g>\""</string>
+    <string name="revanced_queue_manager_fetch_succeeded_save">Cola guardada correctamente en \"<xliff:g id="arg1">%1$s</xliff:g>\"</string>
     <string name="revanced_queue_manager_open_queue">"Abrir cola"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Eliminar de la cola"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Eliminar y abrir cola"</string>
@@ -2452,7 +2474,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_remember_video_quality_toast_shorts">"Se ha cambiado la calidad <xliff:g id="arg1">%1$s</xliff:g> de los Shorts a: <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_remember_video_quality_wifi">"wifi"</string>
     <string name="revanced_reset_to_default_toast">"Restablecer valores predeterminados"</string>
-    <string name="revanced_restart_first_run">"Reiniciar para cargar la configuración"</string>
+    <string name="revanced_restart_first_run">Reiniciar para cargar la configuración</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Los \'No me gusta\' no están disponibles (se alcanzó el límite de la API del cliente)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Los \'No me gusta\' no están disponibles (estado <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Los \'No me gusta\' no están disponibles temporalmente (la API no responde)"</string>
@@ -2477,7 +2499,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_sb_new_segment_highlight_submit">"Enviar destacado"</string>
     <string name="revanced_sb_new_segment_mark_current_time_as_question">"¿Establecer <xliff:g id="arg1">%1$s</xliff:g> como el inicio o el final de un nuevo segmento?"</string>
     <string name="revanced_sb_new_segment_mark_end">"Final"</string>
-    <string name="revanced_sb_new_segment_mark_locations_first">"Marca dos ubicaciones en la barra de tiempo"</string>
+    <string name="revanced_sb_new_segment_mark_locations_first">Marca dos ubicaciones en la barra de tiempo</string>
     <string name="revanced_sb_new_segment_mark_start">"Inicio"</string>
     <string name="revanced_sb_new_segment_now">"Ahora"</string>
     <string name="revanced_sb_new_segment_preview_segment_first">"Previsualiza el segmento y asegúrate de que se omite sin problemas"</string>
@@ -2486,28 +2508,28 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_sb_new_segment_time_start">"Tiempo en que inicia el segmento"</string>
     <string name="revanced_sb_new_segment_title">"Nuevo segmento de SponsorBlock"</string>
     <string name="revanced_sb_segments_filler">"Relleno / Bromas"</string>
-    <string name="revanced_sb_segments_filler_sum">"Escenas o bromas tangenciales que no son necesarias para entender el contenido principal del vídeo. No incluye segmentos que proporcionen contexto o detalles de fondo"</string>
+    <string name="revanced_sb_segments_filler_sum">Escenas o bromas tangenciales que no son necesarias para entender el contenido principal del vídeo. No incluye segmentos que proporcionen contexto o detalles de fondo</string>
     <string name="revanced_sb_segments_highlight">"Destacado"</string>
     <string name="revanced_sb_segments_highlight_sum">"La parte del vídeo que la mayoría de la gente está buscando"</string>
     <string name="revanced_sb_segments_hook">"Enganche / Saludos"</string>
-    <string name="revanced_sb_segments_hook_sum">"Tráileres narrados para el próximo vídeo, saludos y despedidas. No incluye secciones que añadan contenido adicional"</string>
+    <string name="revanced_sb_segments_hook_sum">Tráileres narrados para el próximo vídeo, saludos y despedidas. No incluye secciones que añadan contenido adicional</string>
     <string name="revanced_sb_segments_interaction">"Recordatorio de interacción (suscripción)"</string>
-    <string name="revanced_sb_segments_interaction_sum">"Un breve recordatorio para que des me gusta, te suscribas o les sigas en medio del contenido. Si es largo o trata sobre algo específico, debería ir en la sección de promoción propia"</string>
+    <string name="revanced_sb_segments_interaction_sum">Un breve recordatorio para que des me gusta, te suscribas o les sigas en medio del contenido. Si es largo o trata sobre algo específico, debería ir en la sección de promoción propia</string>
     <string name="revanced_sb_segments_intro">"Interrupción / Animación de introducción"</string>
-    <string name="revanced_sb_segments_intro_sum">"Un intervalo sin contenido real. Puede ser una pausa, un fotograma estático o una animación que se repite. No incluye transiciones que contengan información"</string>
+    <string name="revanced_sb_segments_intro_sum">Un intervalo sin contenido real. Puede ser una pausa, un fotograma estático o una animación que se repite. No incluye transiciones que contengan información</string>
     <string name="revanced_sb_segments_nomusic">"Música: sección sin música"</string>
-    <string name="revanced_sb_segments_nomusic_sum">"Solo para usar en vídeos musicales. Secciones de vídeos musicales sin música, que no estén ya cubiertas por otra categoría"</string>
+    <string name="revanced_sb_segments_nomusic_sum">Solo para usar en vídeos musicales. Secciones de vídeos musicales sin música, que no estén ya cubiertas por otra categoría</string>
     <string name="revanced_sb_segments_outro">"Tarjetas finales / Créditos"</string>
-    <string name="revanced_sb_segments_outro_sum">"Créditos o cuando aparecen las tarjetas finales de YouTube. No es para conclusiones con información"</string>
+    <string name="revanced_sb_segments_outro_sum">Créditos o cuando aparecen las tarjetas finales de YouTube. No es para conclusiones con información</string>
     <string name="revanced_sb_segments_preview">"Adelanto / Resumen"</string>
-    <string name="revanced_sb_segments_preview_sum">"Colección de clips que muestran lo que está por venir o lo que sucedió en el vídeo o en otros vídeos de una serie, donde toda la información se repite en otra parte"</string>
+    <string name="revanced_sb_segments_preview_sum">Colección de clips que muestran lo que está por venir o lo que sucedió en el vídeo o en otros vídeos de una serie, donde toda la información se repite en otra parte</string>
     <string name="revanced_sb_segments_selfpromo">"Autopromoción / no pagada"</string>
-    <string name="revanced_sb_segments_selfpromo_sum">"Similar a \"Patrocinador\", excepto cuando se trata de promoción propia o no pagada. Incluye secciones sobre mercancía, donaciones, o información sobre con quién colaboraron"</string>
+    <string name="revanced_sb_segments_selfpromo_sum">Similar a \"Patrocinador\", excepto cuando se trata de promoción propia o no pagada. Incluye secciones sobre mercancía, donaciones, o información sobre con quién colaboraron</string>
     <string name="revanced_sb_segments_sponsor">"Patrocinador"</string>
     <string name="revanced_sb_segments_sponsor_sum">"Promoción pagada, referencias pagadas y anuncios directos. No para autopromoción o gritos gratuitos a causas/creadores/sitios web/productos que les gustan"</string>
     <string name="revanced_sb_settings_export_failed">"Error al exportar: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_sb_settings_ie_sum">"Su configuración JSON de SponsorBlock que puede importarse/exportarse a ReVanced y otras plataformas SponsorBlock"</string>
-    <string name="revanced_sb_settings_ie_sum_warning">"Tus ajustes de SponsorBlock en formato JSON que pueden ser importados / exportados a Morphe y otras plataformas de SponsorBlock. Esto incluye tu ID de usuario privado. Asegúrate de compartir esto sabiamente"</string>
+    <string name="revanced_sb_settings_ie_sum_warning">Tus ajustes de SponsorBlock en formato JSON que pueden ser importados / exportados a Morphe y otras plataformas de SponsorBlock. Esto incluye tu ID de usuario privado. Asegúrate de compartir esto sabiamente</string>
     <string name="revanced_sb_settings_import_failed">"Error al importar: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_sb_settings_import_successful">"Ajustes importados correctamente"</string>
     <string name="revanced_sb_settings_revanced_export_user_id_warning">"Tu configuración contiene una ID de usuario de SponsorBlock privada\n\nTu ID de usuario es como una contraseña y nunca debe compartirse"</string>
@@ -2532,7 +2554,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_sb_skip_seekbaronly">"Mostrar en la barra de progreso"</string>
     <string name="revanced_sb_skip_showbutton">"Mostrar botón Omitir"</string>
     <string name="revanced_sb_skipped_filler">"Relleno omitido"</string>
-    <string name="revanced_sb_skipped_highlight">"Saltado en destacado"</string>
+    <string name="revanced_sb_skipped_highlight">Saltado en destacado</string>
     <string name="revanced_sb_skipped_hook">"Enganche omitido"</string>
     <string name="revanced_sb_skipped_interaction">"Recordatorio molesto omitido"</string>
     <string name="revanced_sb_skipped_intro_beginning">"Introducción omitida"</string>
@@ -2566,7 +2588,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_sb_stats_submissions_sum">"Pulsa aquí para ver tus segmentos"</string>
     <string name="revanced_sb_stats_username">"Tu nombre de usuario: &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_username_change">"Pulsa aquí para cambiar tu nombre de usuario"</string>
-    <string name="revanced_sb_stats_username_change_unknown_error">"No se puede cambiar el nombre de usuario: Código de estado: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_sb_stats_username_change_unknown_error">No se puede cambiar el nombre de usuario: Código de estado: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g></string>
     <string name="revanced_sb_stats_username_changed">"Nombre de usuario cambiado correctamente"</string>
     <string name="revanced_sb_submit_failed_duplicate">"No se puede enviar el segmento\nYa existe"</string>
     <string name="revanced_sb_submit_failed_forbidden">"No se puede enviar el segmento: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2600,7 +2622,7 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_share_copy_url_success">"URL copiada al portapapeles"</string>
     <string name="revanced_share_copy_url_timestamp_success">"URL con marca de tiempo copiada"</string>
     <string name="revanced_share_copy_video_information_success">"Información del vídeo copiada al portapapeles"</string>
-    <string name="revanced_shorts_autoplay_disabled_toast">"Reproducción automáticas de Shorts desactivada"</string>
+    <string name="revanced_shorts_autoplay_disabled_toast">Reproducción automáticas de Shorts desactivada</string>
     <string name="revanced_shorts_autoplay_enabled_toast">"Reproducción automática de Shorts activada"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_label">"Copiar URL del vídeo"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_timestamp_label">"Copiar URL con marca de tiempo"</string>
@@ -2664,7 +2686,6 @@ No hay márgenes en la parte superior e inferior del reproductor"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Borrar cookies al apagar"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Borrar cookies al iniciar"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Usar agente de usuario de escritorio"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Error al añadir el canal <xliff:g id="arg1">%1$s</xliff:g> a la lista blanca <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_added">"El canal <xliff:g id="arg1">%1$s</xliff:g> se agregó a la lista blanca <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"No hay canales en esta lista"</string>
@@ -2732,7 +2753,6 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="sanitize_video_subtitle_summary_on">"Frases como \"#\", \"Tienda\" y \"productos\" se ocultan en los subtítulos de vídeo"</string>
     <string name="save_to_watch_later_button">Mostrar botón \'Guardar para ver más tarde\'</string>
     <string name="save_to_watch_later_button_summary">Pulsa para guardar en \'Ver más tarde\', mantén pulsado para opciones de cola</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Los datos son proporcionados por la API de SponsorBlock. Pulsa aquí para aprender más y ver las descargas para otras plataformas</string>
     <string name="sb_api_url">Cambiar URL de API</string>
     <string name="sb_api_url_summary">La dirección que SponsorBlock utiliza para hacer llamadas al servidor</string>
@@ -2869,7 +2889,6 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="section_morphe_aislist_submit_category_title">Reportar canales de IA</string>
     <string name="section_morphe_captions_screen_title">Subtítulos</string>
     <string name="section_morphe_dearrow_submitting_title">Enviando títulos y miniaturas</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Menú Explorar</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Lista de bloqueo: alta confianza</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Lista de advertencias: confianza moderada</string>
@@ -2881,14 +2900,12 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="section_revanced_overlay_button">Botón superpuesto</string>
     <string name="section_revanced_preference_category_action_buttons">Botones de acción</string>
     <string name="section_revanced_preference_category_additional_settings">Ajustes adicionales</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animación / Comentarios</string>
     <string name="section_revanced_preference_category_app_info">Información de la app</string>
     <string name="section_revanced_preference_category_codec">Códec</string>
     <string name="section_revanced_preference_category_custom_actions">Acciones personalizadas</string>
     <string name="section_revanced_preference_category_experimental_flag">Funciones experimentales</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Restricciones de región de imágenes</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Filtro de palabras clave</string>
     <string name="section_revanced_preference_category_others">Otros</string>
     <string name="section_revanced_preference_category_patch_information">Información de parches</string>
@@ -2919,8 +2936,6 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="section_revanced_preference_screen_navigation_bar_title">Barra de navegación</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Botones del reproductor</string>
     <string name="section_revanced_preference_screen_player_title">Reproductor</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Restaurar el nombre de usuario de YouTube</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Barra de progreso</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Menú de configuración</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Reproductor de Shorts</string>
@@ -3053,8 +3068,6 @@ La reproducción puede entrecortarse o perder fotogramas"</string>
     <string name="spoof_video_streams_av1_summary_off">"El códec de video es AVC (H.264) o VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"El códec de video es AVC (H.264), VP9 o AV1\n\nLa reproducción puede entrecortarse o perder fotogramas"</string>
     <string name="spoof_video_streams_client_type">Cliente predeterminado</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Guardar en \'Ver más tarde\'"</string>
     <string name="stable_caption_blocks">Bloques de subtítulos estables</string>
     <string name="stable_caption_blocks_summary">Agrupa los subtítulos automáticos en un solo idioma en bloques estables y legibles. Los subtítulos bilingües siempre usan bloques. Algunas palabras pueden aparecer antes de que se pronuncien</string>
     <string name="status_bar_translucency">Translucidez de la barra de estado</string>
@@ -3270,7 +3283,6 @@ Se requiere autorización para solicitar la traducción con voces en vivo para l
     <string name="watch_history_management_summary">Pulsa para abrir la administración del historial de reproducciones de YouTube</string>
     <string name="watch_next_processing_delay">Demora de procesamiento de \"ver siguiente\"</string>
     <string name="watch_next_processing_delay_summary">La cantidad de milisegundos de demora en el procesamiento de la respuesta de \"ver siguiente\"</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">Abre WebView para obtener cookies</string>
     <string name="whitelist_settings">Lista blanca de canales</string>
     <string name="whitelist_settings_summary">Verifique o elimine la lista de canales agregados a la lista blanca</string>

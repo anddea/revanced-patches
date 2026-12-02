@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
-    <string name="sb_toast_on_connection_error">সংযোগ ত্রুটি সতর্কতা দেখান</string>
     <string name="app_refresh_rate_default">ডিফল্ট</string>
+    <string name="apple_music_artwork">Apple Music অ্যানিমেটেড আর্টওয়ার্ক</string>
+    <string name="apple_music_artwork_summary">প্লেয়ারে অ্যানিমেটেড অ্যালবাম কভার দেখায়। খোঁজার জন্য গানের শিরোনাম, শিল্পীর নাম, অ্যালবামের নাম এবং ডিভাইসের দেশ Apple Music-এ পাঠায়, এমনকি ব্যাকগ্রাউন্ডে চালানোর সময়ও। Apple আপনার IP ঠিকানাও পায়। কভারগুলো এই ডিভাইসে ক্যাশে রাখা হয়।</string>
     <string name="change_start_page">"শুরুর পৃষ্ঠা"</string>
     <string name="change_start_page_default">ডিফল্ট</string>
     <string name="change_start_page_explore">ঘুরে দেখুন</string>
@@ -9,6 +10,16 @@
     <string name="change_start_page_library">লাইব্রেরি</string>
     <string name="change_start_page_search">অনুসন্ধান</string>
     <string name="change_start_page_subscriptions">সাবস্ক্রিপশন</string>
+    <string name="crossfade_duration_milliseconds_1000">১ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_10000">১০ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_2000">২ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_3000">৩ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_4000">৪ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_5000">৫ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_6000">৬ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_7000">৭ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_8000">৮ সেকেন্ড</string>
+    <string name="crossfade_duration_milliseconds_9000">৯ সেকেন্ড</string>
     <string name="custom_filter">কাস্টম ফিল্টার সক্রিয় করুন</string>
     <string name="custom_filter_strings">কাস্টম ফিল্টার</string>
     <string name="custom_filter_strings_summary">নতুন লাইন দ্বারা পৃথক করা ফিল্টার করার জন্য উপাদান পাথ বিল্ডার স্ট্রিং এর তালিকা</string>
@@ -17,12 +28,26 @@
     <string name="hide_account_menu">লাইব্রেরি / আপনি নিচের মেনু ফিল্টার সক্রিয় করুন</string>
     <string name="hide_account_menu_filter_strings">লাইব্রেরি / আপনি নিচের মেনু ফিল্টার</string>
     <string name="hide_account_menu_filter_strings_summary">ফিল্টার করতে লাইব্রেরি / আপনি নিচের মেনুর নামগুলো লিখুন, প্রতি লাইনে একটি করে</string>
+    <string name="hide_action_button_comment">কমেন্টস বোতামটি লুকান</string>
+    <string name="hide_action_button_download">ডাউনলোড বোতাম লুকান</string>
+    <string name="hide_action_button_share">শেয়ার বোতামটি লুকান</string>
     <string name="hide_general_ads">সাধারণ বিজ্ঞাপন লুকান</string>
     <string name="hide_handle">হ্যান্ডেল লুকান</string>
     <string name="hide_navigation_bar">নেভিগেশন বার লুকান</string>
+    <string name="hide_navigation_explore_button">\'অন্বেষণ\' বোতাম লুকান</string>
     <string name="hide_paid_promotion_label">\'অর্থের বিনিময়ে প্রচার অন্তর্ভুক্ত রয়েছে\' লেবেলটি লুকান।</string>
+    <string name="lyrics_caption_cookies">ক্যাপশন কুকিজ</string>
+    <string name="lyrics_deepl_api_key">DeepL API কী</string>
+    <string name="lyrics_translation_language">অনুবাদ ভাষা</string>
     <string name="morphe_app_refresh_rate_default">"ডিফল্ট"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"যদি এটি কাজ না করে, তাহলে MicroG জোর করে বন্ধ করার চেষ্টা করুন।"</string>
+    <string name="morphe_music_navigation_bar_glass_size_button_spacing">বাটন স্পেসিং</string>
+    <string name="morphe_music_navigation_bar_glass_size_height">"উচ্চতা"</string>
+    <string name="morphe_music_navigation_bar_glass_size_width">"সর্বোচ্চ প্রস্থ"</string>
+    <string name="morphe_sb_new_segment_choose_category">"সেগমেন্টের বিভাগ নির্বাচন করুন"</string>
+    <string name="morphe_sb_new_segment_confirm_submit">"জমা দিন"</string>
+    <string name="morphe_sb_new_segment_start_is_before_end">"শুরু অবশ্যই শেষের আগে হতে হবে"</string>
+    <string name="morphe_sb_new_segment_title">"নতুন SponsorBlock সেগমেন্ট"</string>
     <string name="morphe_spoof_video_streams_user_dialog_message">"এই সেটিং বন্ধ করলে প্লেব্যাক সমস্যা হতে পারে"</string>
     <string name="navigation_bar_glass">গ্লাস নেভিগেশন বার সক্রিয় করুন</string>
     <string name="navigation_bar_glass_button_spacing">বাটন স্পেসিং</string>
@@ -125,6 +150,11 @@
     <string name="sb_skip_automatically">স্বয়ংক্রিয়ভাবে এড়িয়ে যান</string>
     <string name="sb_skip_automatically_once">একবার স্বয়ংক্রিয়ভাবে এড়িয়ে যান</string>
     <string name="sb_skip_ignore">নিষ্ক্রিয় করুন</string>
+    <string name="sb_toast_on_connection_error">সংযোগ ত্রুটি সতর্কতা দেখান</string>
+    <string name="section_revanced_sb_diff_segments">সেগমেন্ট আচরণ পরিবর্তন করুন</string>
+    <string name="settings_menu_filter_screen">"সেটিংস মেনু ফিল্টার"</string>
+    <string name="settings_menu_filter_screen_summary">দৃশ্যমান নামের মাধ্যমে স্ট্যান্ডার্ড অ্যাপ সেটিংস স্ক্রিনে আইটেম লুকান</string>
+    <string name="settings_menu_filter_strings">"সেটিংস মেনু ফিল্টার"</string>
     <string name="spoof_app_version">"অ্যাপের সংস্করণ স্পুফ করুন"</string>
     <string name="spoof_video_streams_client_type">ডিফল্ট ক্লায়েন্ট</string>
 </resources>

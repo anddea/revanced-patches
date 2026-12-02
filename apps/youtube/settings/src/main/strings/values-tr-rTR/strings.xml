@@ -76,6 +76,7 @@
     <string name="change_form_factor_large_width_dp">Tablet (Min 600 dp)</string>
     <string name="change_form_factor_small">Telefon</string>
     <string name="change_form_factor_small_width_dp">Tablet</string>
+    <string name="change_form_factor_unknown">Bilinmiyor</string>
     <string name="change_player_flyout_menu_toggle">Geçiş anahtarı tipini değiştir</string>
     <string name="change_player_flyout_menu_toggle_summary">Yazı geçişleri kullanılıryor</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Anahtar geçişleri kullanılıyor"</string>
@@ -162,7 +163,6 @@ Sınırlama: Araç çubuğundaki Geri butonu çalışmayabilir"</string>
     <string name="dark_theme">Koyu tema</string>
     <string name="dark_theme_custom_color">Özel koyu tema rengi</string>
     <string name="dark_theme_custom_color_summary">Özel seçildiğinde kullanılır</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow, tıklama tuzağı başlıkları ve küçük resimleri, daha doğru ve daha az sansasyonel olan topluluk kaynaklı olanlarla değiştirir. Başlıklar topluluk tarafından yazılır ve oylanır, küçük resimler ise videodan alınan karelerdir
 
 Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu tam olarak hangi videoya baktığınızı söyleyemez. Bir videoda DeArrow küçük resmi yoksa, orijinal veya sabit bir kare gösterilir"</string>
@@ -619,6 +619,7 @@ Liste GitHub\'dan indirilir ve videolar cihazınızda filtrelenir"</string>
     <string name="hide_attributes_section_summary_off">"Öne çıkan yerler, Oyunlar, Müzik ve Bahsedilen kişiler kısımları görünür"</string>
     <string name="hide_attributes_section_summary_on">"Öne çıkan yerler, Oyunlar, Müzik ve Bahsedilen kişiler kısımları gizli"</string>
     <string name="hide_auto_dubbed_label">\'Dublajlı\' etiketini gizle</string>
+    <string name="hide_auto_generated_chapters">Otomatik oluşturulan bölümleri gizle</string>
     <string name="hide_autoplay_preview">Otomatik oynatma ön izlemesini gizle</string>
     <string name="hide_autoplay_preview_summary">Otomatik oynatma ön izlemesi gizli</string>
     <string name="hide_autoplay_preview_summary_off">"Otomatik oynatma ön izlemesi görünür"</string>
@@ -1653,7 +1654,6 @@ Bilinen sorun: Bu ayar etkinleştirildiğinde YouTube Doodle\'larına tıklanama
     <string name="live_chat_translate_max_length_no_limit">Limitsiz</string>
     <string name="live_chat_translate_max_length_summary">Daha uzun mesajlar çevrilmeden gösterilir</string>
     <string name="live_chat_translate_provider">Çeviri sağlayıcısı</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Çeviri stili</string>
     <string name="live_chat_translate_style_original_and_translated">Orijinal (çevrilmiş)</string>
     <string name="live_chat_translate_style_translated_and_original">(Çevrilmiş) orijinal</string>
@@ -1713,8 +1713,14 @@ Mini oynatıcı, ekranın dışına sağa veya sola sürüklenebilir"</string>
     <string name="miniplayer_rounded_corners_summary_on">"Köşeler yuvarlatılmış"</string>
     <string name="miniplayer_type">Mini oynatıcı tipi</string>
     <string name="miniplayer_type_default">Varsayılan</string>
+    <string name="miniplayer_type_disabled">Devre dışı</string>
     <string name="miniplayer_type_minimal">Minimal</string>
     <string name="miniplayer_type_minimal_2">Minimal 2</string>
+    <string name="miniplayer_type_modern_1">Modern 1</string>
+    <string name="miniplayer_type_modern_2">Modern 2</string>
+    <string name="miniplayer_type_modern_3">Modern 3</string>
+    <string name="miniplayer_type_modern_4">Modern 4</string>
+    <string name="miniplayer_type_phone">Telefon</string>
     <string name="miniplayer_type_tablet">Otomotiv</string>
     <string name="miniplayer_width_dip">Varsayılan boyut</string>
     <string name="miniplayer_width_dip_summary">Başlangıç ekran boyutunu piksel cinsinden ayarlayın</string>
@@ -1774,7 +1780,6 @@ Mini oynatıcı, ekranın dışına sağa veya sola sürüklenebilir"</string>
     <string name="morphe_dearrow_vote_submit">"Gönder"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"<xliff:g id="arg1">%1$s</xliff:g> anındaki kare"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Küçük resimler"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Başlıklar"</string>
     <string name="morphe_dearrow_vote_unverified">"Doğrulanmamış"</string>
     <string name="morphe_dearrow_vote_upvoted">"Oy DeArrow\'a gönderildi"</string>
@@ -1984,7 +1989,6 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="override_youtube_music_buttons_summary">Tercih ettiğiniz müzik uygulamasını, yerleşik YouTube Music uygulaması yerine açar</string>
     <string name="page_morphe_captions_screen_summary">Otomatik altyazıları ve altyazı çerezlerini yönetin</string>
     <string name="page_morphe_captions_screen_title">Altyazılar</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Keşfet menüsünde hangi bileşenlerin görüneceğini seçin</string>
     <string name="page_morphe_explore_menu_screen_title">Keşfet menüsü</string>
     <string name="page_morphe_hide_aislist_screen_summary">AiSList topluluğu tarafından yapay zeka tarafından oluşturulan içerik olarak işaretlenen kanallardan videoları gizle</string>
@@ -2000,7 +2004,6 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="page_revanced_overlay_button_vot_title">Seslendirme Çevirisi</string>
     <string name="page_revanced_preference_category_action_buttons">Eylem düğmeleri</string>
     <string name="page_revanced_preference_category_patch_information">Yama Bilgileri</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Hesap menüsünde ve siz sekmesinde gizli veya göster</string>
     <string name="page_revanced_preference_screen_account_menu_title">Hesap Menüsü</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Videonun altındaki aksiyon düğmeleri gizle veya göster</string>
@@ -2035,7 +2038,7 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="page_revanced_preference_screen_import_export_summary">Ayarları içe veya dışa aktarın</string>
     <string name="page_revanced_preference_screen_import_export_title">Ayarları içe / dışa aktar</string>
     <string name="page_revanced_preference_screen_miniplayer_summary">Uygulama içi simge durumuna küçültülmüş oynatıcının stilini değiştirin</string>
-    <string name="page_revanced_preference_screen_miniplayer_title">Miniplayer</string>
+    <string name="page_revanced_preference_screen_miniplayer_title">Mini oynatıcı</string>
     <string name="page_revanced_preference_screen_misc_title">Diğer Ayarlar</string>
     <string name="page_revanced_preference_screen_navigation_bar_summary">Gezinme çubuğu bölümü bileşenlerini gizleyin veya gösterin</string>
     <string name="page_revanced_preference_screen_navigation_bar_title">Gezinme çubuğu</string>
@@ -2044,8 +2047,6 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="page_revanced_preference_screen_player_buttons_title">Oynatıcı butonları</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Video oynatıcıdaki açılır menüyü gizleyin veya değiştirin</string>
     <string name="page_revanced_preference_screen_player_title">Oynatıcı</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Zaman çubuğu bileşenlerini özelleştir</string>
     <string name="page_revanced_preference_screen_seekbar_title">Zaman çubuğu</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">YouTube ayarlar menüsünde elementleri gizle</string>
@@ -2064,6 +2065,8 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">İzlemek geçmişi ile alakalı ayarları değiştirir</string>
     <string name="page_revanced_preference_screen_watch_history_title">İzleme geçmişi</string>
+    <string name="patch_information_custom_branding">Özel marka</string>
+    <string name="patch_information_settings">"Ayarlar"</string>
     <string name="patch_information_translations">"Çeviriler"</string>
     <string name="patched_date">Yamalanma tarihi</string>
     <string name="patches_excluded"><font color="#EA4335">Hariç tutulan</font></string>
@@ -2097,6 +2100,7 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="preferred_caption_language">Tercih edilen altyazı dili</string>
     <string name="preferred_caption_language_dialog">Tercih edilen altyazı dili</string>
     <string name="preferred_caption_language_summary">Her video için otomatik olarak bir altyazı dili seçer</string>
+    <string name="quality_auto">"Oto"</string>
     <string name="quick_actions_top_margin">Hızlı eylemler üst boşluğu</string>
     <string name="quick_actions_top_margin_summary">Hızlı eylemler çubuğunun üst boşluğunu ayarlayın (0-32 dp)</string>
     <string name="reload_video">Videoyu yeniden yükle düğmesini göster</string>
@@ -2167,6 +2171,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Bazı kısa bildirim çubukları, uygulama temasını değil, sunucu tarafında tanımlanmış bir temayı kullanır\n\nBu kısa bildirim çubuklarının arkaplan rengini değiştirir\n\nSunucu tarafında değişiklikler olursa, kısa bildirim çubuğunun arkaplan rengi değişmeyebilir"</string>
     <string name="revanced_change_start_page_entry_create">"Oluştur"</string>
     <string name="revanced_change_start_page_entry_explore">"Keşfet"</string>
+    <string name="revanced_change_start_page_entry_home">"Ana Sayfa"</string>
     <string name="revanced_change_start_page_entry_library">"Kitaplık"</string>
     <string name="revanced_change_start_page_entry_notifications">"Bildirimler"</string>
     <string name="revanced_change_start_page_entry_search">"Arama"</string>
@@ -2227,6 +2232,8 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_icon_custom">"Özel"</string>
     <string name="revanced_language_default">"Uygulama dili"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Piksel boyutu <xliff:g id="arg1">%1$s</xliff:g> ve <xliff:g id="arg2">%2$s</xliff:g> arasında olmalıdır"</string>
+    <string name="revanced_offline_download_complete">"İndirme tamamlandı"</string>
+    <string name="revanced_offline_download_started">"İndirme başladı"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Özetle"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Döngü bölümü temizlendi"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Döngü segmentinin URL\'si kopyalandı"</string>
@@ -2239,7 +2246,6 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Oynatma hızı sıfırlandı: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_preference_category_playback_speed">"Oynatma hızı"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Tam Ekran"</string>
     <string name="revanced_preference_screen_import_export_title">"Ayarları içe / dışa aktar"</string>
     <string name="revanced_queue_manager_add_to_queue">"Sıraya ekle"</string>
@@ -2469,7 +2475,6 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Başlangıçta Çerezleri Temizle"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Başlangıçta Çerezleri Temizle"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Masaüstü Kullanıcı Aracını Kullan"</string>
-    <string name="revanced_webview_title">"Web Görünümü"</string>
     <string name="revanced_whitelist_add_failed">"Kanal \'<xliff:g id="arg1">%1$s</xliff:g>\', \'<xliff:g id="arg2">%2$s</xliff:g>\' beyaz listesine eklenemedi"</string>
     <string name="revanced_whitelist_added">"\'<xliff:g id="arg1">%1$s</xliff:g>\' kanalı \'<xliff:g id="arg2">%2$s</xliff:g>\' beyaz listesine eklendi"</string>
     <string name="revanced_whitelist_empty">"Beyaz listeye alınmış kanal yok"</string>
@@ -2537,7 +2542,6 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="sanitize_video_subtitle_summary_on">"\'#\', \'Bağış Kampanyası\', \'Alışveriş Yap\' ve \'ürünler\' gibi ifadeler video altyazılarından gizlenir"</string>
     <string name="save_to_watch_later_button">Daha sonra izle düğmesini göster</string>
     <string name="save_to_watch_later_button_summary">Daha sonra izlemek için dokunun, sıra seçenekleri için basılı tutun</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Veriler, SponsorBlock API tarafından sağlanmaktadır. Daha fazla bilgi edinmek ve diğer platformlar için indirmeleri görmek için buraya dokunun</string>
     <string name="sb_api_url">API URL\'sini değiştir</string>
     <string name="sb_api_url_summary">SponsorBlock\'un sunucuya çağrı yapmak için kullandığı adres</string>
@@ -2668,7 +2672,6 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="section_morphe_aislist_submit_category_title">Yapay zekâ kanallarını bildir</string>
     <string name="section_morphe_captions_screen_title">Altyazılar</string>
     <string name="section_morphe_dearrow_submitting_title">Başlıklar ve küçük resimler gönderiliyor</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Keşfet menüsü</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Engelleme Listesi: Yüksek güven</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Uyarı Listesi: Orta güven</string>
@@ -2680,14 +2683,12 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="section_revanced_overlay_button">Bindirme düğmesi</string>
     <string name="section_revanced_preference_category_action_buttons">Eylem düğmeleri</string>
     <string name="section_revanced_preference_category_additional_settings">Ek ayarlar</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animasyon / geri bildirim</string>
     <string name="section_revanced_preference_category_app_info">Uygulama Bilgileri</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Özel eylemler</string>
     <string name="section_revanced_preference_category_experimental_flag">Deneysel Parametreler</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Resim bölgesi kısıtlamaları</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Anahtar kelime filtresi</string>
     <string name="section_revanced_preference_category_others">Diğerleri</string>
     <string name="section_revanced_preference_category_patch_information">Yama Bilgileri</string>
@@ -2713,13 +2714,11 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="section_revanced_preference_screen_general_title">Genel</string>
     <string name="section_revanced_preference_screen_haptic_feedback_title">Titreşimli geri bildirim</string>
     <string name="section_revanced_preference_screen_hook_buttons_title">Düğme eylemlerini değiştir</string>
-    <string name="section_revanced_preference_screen_miniplayer_title">Miniplayer</string>
+    <string name="section_revanced_preference_screen_miniplayer_title">Mini oynatıcı</string>
     <string name="section_revanced_preference_screen_misc_title">Diğer Ayarlar</string>
     <string name="section_revanced_preference_screen_navigation_bar_title">Gezinme çubuğu</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Oynatıcı butonları</string>
     <string name="section_revanced_preference_screen_player_title">Oynatıcı</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Zaman çubuğu</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Ayarlar menüsü</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Shorts oynatıcı</string>
@@ -2833,8 +2832,6 @@ Oynatma takılabilir veya kare atlayabilir"</string>
     <string name="spoof_video_streams_av1_summary_off">"Video kodeği AVC (H.264) veya VP9\'dur"</string>
     <string name="spoof_video_streams_av1_summary_on">"Video kodeği AVC (H.264), VP9 veya AV1\'dir\n\nOynatma takılabilir veya kare atlayabilir"</string>
     <string name="spoof_video_streams_client_type">Varsayılan istemci</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Daha sonra izle"</string>
     <string name="stable_caption_blocks">Sabit altyazı blokları</string>
     <string name="stable_caption_blocks_summary">Tek dilli otomatik altyazıları düzgün ve okunabilir bloklar halinde grupla. İki dilli altyazılar her zaman blokları kullanır. Bazı kelimeler konuşulmadan önce gösterilebilir</string>
     <string name="status_bar_translucency_default">Varsayılan</string>
@@ -2958,6 +2955,7 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="theme_entry_light_pink">Açık Pembe</string>
     <string name="theme_entry_light_red">Açık Kırmızı</string>
     <string name="theme_entry_light_yellow">Açık Sarı</string>
+    <string name="theme_entry_material_you_neutral">Material You (Natural)</string>
     <string name="theme_entry_pale_blue">Soluk Mavi</string>
     <string name="theme_entry_pale_green">Soluk Yeşil</string>
     <string name="theme_entry_pale_yellow">Soluk Sarı</string>
@@ -3010,7 +3008,6 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="watch_history_management_summary">YouTube izleme geçmişi yönetimini açmak için tıklayın</string>
     <string name="watch_next_processing_delay">Sıradakini izle işleme gecikmesi</string>
     <string name="watch_next_processing_delay_summary">Sıradakini izle (watch next) yanıtını işlemedeki milisaniye cinsinden gecikme miktarı</string>
-    <string name="webview">Web Görünümü</string>
     <string name="webview_summary">Çerezleri almak için WebView\'i açın</string>
     <string name="whitelist_settings">Kanal beyaz listesi</string>
     <string name="whitelist_settings_summary">Beyaz listeye eklenen kanalların listesini kontrol edin veya kaldırın</string>
@@ -3018,5 +3015,4 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="yandex_transcribe_subtitles_language">Yandex dili</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex videoları herhangi bir dilden deşifre edebilir, ancak çıktı yalnızca İngilizce (en), Rusça (ru) ve Kazakça (kk) dillerinde mevcuttur. Başka bir dil kodu girerseniz veya \'app\' (uygulamanın varsayılan dili anlamına gelir) kullanırsanız, Gemini\'dan çeviri yapması istenir (API anahtarı gerekir)"</string>
     <string name="yandex_transcribe_subtitles_summary">Gemini yerine Yandex yazıya dökme işlemi kullanın. Yandex daha hızlı ve daha güvenilirdir. API anahtarı gerekmez</string>
-    <string name="theme_entry_material_you_neutral">Material You (Natural)</string>
 </resources>

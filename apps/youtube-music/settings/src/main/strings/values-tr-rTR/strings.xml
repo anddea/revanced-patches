@@ -7,7 +7,8 @@
     <string name="app_info">Uygulama bilgisi</string>
     <string name="app_info_summary">Uygulama adını, uygulama sürümünü, yama sürümünü ve yama tarihini kontrol etmek için tıklayın</string>
     <string name="app_refresh_rate_default">Varsayılan</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Apple Music hareketli kapak görseli</string>
+    <string name="apple_music_artwork_summary">Oynatıcıda animasyonlu albüm kapaklarını gösterir. Arka planda oynatma sırasında da arama yapmak için şarkı adlarını, sanatçıları, albüm adlarını ve cihazın ülkesini Apple Music’e gönderir. Apple ayrıca IP adresinizi alır. Kapak görselleri bu cihazda önbelleğe alınır</string>
     <string name="change_action_bar_position">Eylem çubuğu konumunu değiştir</string>
     <string name="change_action_bar_position_summary">Eylem çubuğunu oynat düğmesinin altına taşır</string>
     <string name="change_miniplayer_color">Mini oynatıcı rengini değiştir</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Beğenilen müzik</string>
     <string name="change_start_page_podcasts">Podcast\'ler</string>
     <string name="change_start_page_samples">Örnekler</string>
+    <string name="change_start_page_search">Arama</string>
     <string name="change_start_page_subscriptions">"Abonelikler"</string>
     <string name="change_start_page_summary">Uygulamanın başlangıç sayfasını değiştirin</string>
     <string name="crossfade_about">Hakkında</string>
@@ -79,7 +81,6 @@ Uygulama açık temaları desteklemediğinden mümkünse koyu renkler kullanın"
     <string name="dark_theme">Uygulama teması</string>
     <string name="dark_theme_custom_color">Özel tema rengi</string>
     <string name="dark_theme_custom_color_summary">\"Özel\" seçeneği seçildiğinde kullanılır</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">Varsayılan oynatma hızı</string>
     <string name="default_video_quality_mobile">Mobil ağda varsayılan video kalitesi</string>
     <string name="default_video_quality_wifi">Wi̇-Fi ağında varsayılan video kalitesi</string>
@@ -149,7 +150,11 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="external_downloader_package_name_dialog">Harici indirici paket adı</string>
     <string name="external_downloader_package_name_dialog_summary">Yüklü olan harici indirme uygulamanızın paket adı, örneğin NewPipe veya YTDLnis gibi</string>
     <string name="external_downloader_package_name_summary">Yüklü olan harici indirme uygulamanızın paket adı, örneğin NewPipe veya YTDLnis gibi</string>
-    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"GmsCore\'un arka planda çalışmasına izin verilmiyor\n\nCihazınız için \'Don\'t kill my app!\' kılavuzunu izleyin ve talimatları GmsCore kurulumunuza uygulayın\n\nBu, uygulamanın çalışması için gereklidir"</string>
+    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"GmsCore'un arka planda çalışmasına izin verilmiyor
+
+Cihazınız için 'Don't kill my app!' kılavuzunu izleyin ve talimatları GmsCore kurulumunuza uygulayın
+
+Bu, uygulamanın çalışması için gereklidir"</string>
     <string name="gms_core_settings_summary">"Bildirimleri alabilmek için bulut mesajlaşmayı etkinleştirin"</string>
     <string name="hide_account_menu">Hesap menüsünü gizle</string>
     <string name="hide_account_menu_empty_component">Boş bileşenleri gizle</string>
@@ -288,11 +293,13 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="lyrics_allow_transliteration_summary">Şarkı sözü kaynağından Latin olmayan okumalara izin ver; kapalıyken yalnızca Latin harflerini, aksanlı harfleri ve ses tonu rakamlarını koru</string>
     <string name="lyrics_blur_inactive">Aktif olmayan satırları bulanıklaştır</string>
     <string name="lyrics_blur_inactive_summary">Şu anda söylenmeyen her satırı hafifçe bulanıklaştırır, uzaklaştıkça bu etki artar (Android 12 ve sonrası). Android 12 öncesinde aktif olmayan satırlar net kalır</string>
+    <string name="lyrics_caption_cookies">Altyazı çerezleri</string>
     <string name="lyrics_clear_cache">Saklanan şarkı sözlerini temizle</string>
     <string name="lyrics_credit_line_regex">Bilgi satırı belirteçleri</string>
     <string name="lyrics_credit_line_regex_summary">Şarkı sözleri yanlışlıkla en alta filtreleniyorsa bu ayarı düzenleyin veya temizleyin. Virgülle ayrılmış belirteçler: Bir belirteç ve ardından iki nokta üst üste içeren satırlar, en altta künye bilgisi olarak gösterilir. Devre dışı bırakmak için boş bırakın</string>
     <string name="lyrics_custom_regex">Şarkı sözü filtresi normal ifadesi</string>
     <string name="lyrics_custom_regex_summary">Düzenli ifade; şarkı sözleri aranmadan önce ve iki başlığın eşleşip eşleşmediği değerlendirilirken başlıklara, sanatçılara ve albümlere uygulanır. Her ikisini de devre dışı bırakmak için boş bırakın. Varsayılan ayar, \"Official Video\", \"Remaster\", \"【插曲】\" ve \"- Topic\" gibi yaygın gereksiz ifadeleri kaldırır</string>
+    <string name="lyrics_deepl_api_key">DeepL API anahtarı</string>
     <string name="lyrics_duet_opposite_side">Karşı taraf düet hizalaması</string>
     <string name="lyrics_duet_opposite_side_summary">Düet şarkılarda ikinci şarkıcıyı karşı kenara yerleştirir. Her iki şarkıcıyı da aynı tarafta tutmak için kapatın</string>
     <string name="lyrics_dynamic_background">Dinamik arka plan</string>
@@ -401,7 +408,6 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="morphe_app_refresh_rate_default">"Varsayılan"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Çalışmazsa, MicroG\'u zorla kapatmayı deneyin"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Music.apple.com\'dan alınan media-user-token çerezini yapıştırın\n\nAdımlar:\n1. music.apple.com adresine üye kullanıcı olarak giriş yapın\n2. DevTools → Application → Cookies → music.apple.com bölümünü açın\n3. \"media-user-token\" değerini kopyalayın"</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token temizlendi"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: geçersiz medya-kullanıcı-belirtici - lütfen kontrol edip tekrar deneyin"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token kaydedildi"</string>
@@ -430,7 +436,6 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="morphe_music_crossfade_resumed_toast">"Geçiş devam ettirildi"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Geçiş etkinken video modu kullanılamaz"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Deezer\'dan arl çerezini yapıştırın\n\nAdımlar:\n1. deezer.com adresinde oturum açın\n2. DevTools → Uygulama → Çerezler → deezer.com yolunu izleyin\n3. \"arl\" değerini kopyalayın"</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl temizlendi"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: geçersiz arl - lütfen kontrol edip tekrar deneyin"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl kaydedildi"</string>
@@ -601,7 +606,6 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="morphe_music_navigation_bar_glass_size_width">"Maksimum genişlik"</string>
     <string name="morphe_music_scrobbling_log_out">"Oturumu Kapat"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Spotify\'dan sp_dc çerezini yapıştırın\n\nAdımlar:\n1. open.spotify.com adresinde oturum açın\n2. DevTools → Application → Cookies → open.spotify.com bölümünü açın\n3. \"sp_dc\" değerini kopyalayın"</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc temizlendi"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: geçersiz sp_dc - lütfen kontrol edip tekrar deneyin"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc kaydedildi"</string>
@@ -630,9 +634,12 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="navigation_bar_glass_hide_indicator_summary">Cam navigasyon çubuğunun seçili düğmesinin arkasındaki yuvarlak vurguyu gizler</string>
     <string name="navigation_bar_glass_light">"Açık renkli cam"</string>
     <string name="navigation_bar_glass_light_summary">Daha açık ve net bir cam için, cam gezinme çubuğunu koyu yerine beyaza boyar</string>
+    <string name="navigation_bar_glass_opacity_summary">Cam gezinme çubuğunun şeffaflık düzeyini ayarlayın (0 şeffaf, 100 opak)</string>
     <string name="navigation_bar_glass_size">Cam navigasyon çubuğu boyutu ve stili</string>
     <string name="navigation_bar_glass_size_summary">Cam navigasyon çubuğunun yüksekliğini, genişliğini, düğme aralığını, opaklığını ve kenar parlaklığını önizleme ile ayarlayın. Ekran genişliğine sığmayan düğmeler gizlenir</string>
     <string name="navigation_bar_glass_summary">Gezinme çubuğunu yüzen, yuvarlak, yarı saydam bir kapsül olarak gösterir</string>
+    <string name="notification_dot_color">Bildirim nokta rengi</string>
+    <string name="notification_dot_color_summary">Bildirim noktalarının rengini değiştirir</string>
     <string name="page_morphe_music_crossfade_screen_summary">Parçaları yumuşak bir şekilde birbirine karıştırır</string>
     <string name="page_morphe_music_crossfade_screen_title">Geçiş</string>
     <string name="page_morphe_music_miniplayer_screen_summary">Mini oynatıcının stilini, düğmelerini ve hareketlerini değiştirin</string>
@@ -646,9 +653,6 @@ Sınırlamalar: SponsorBlock segmentleri arama çubuğunda gösterilmiyor"</stri
     <string name="page_revanced_preference_screen_misc_title">Diğer ayarlar</string>
     <string name="page_revanced_preference_screen_navigation_title">Gezinti çubuğu</string>
     <string name="page_revanced_preference_screen_player_title">Oynatıcı</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">YouTube Kullanıcı Adına geri dönüş</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="remember_playback_speed_last_selected">Oynatma hızı değişimlerini hatırla</string>
     <string name="remember_playback_speed_last_selected_summary">Oynatma hızını değiştirdiğinizde en son seçili oynatma hızı değerini hatırlar</string>
@@ -758,6 +762,17 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="revanced_sb_segments_sponsor_sum">"Ücretli tanıtım, ücretli yönlendirmeler ve doğrudan reklamlar. Kendi tanıtımını yapmak veya beğendikleri olaylara / içerik üreticilerine / web sitelerine / ürünlere ücretsiz olarak atıfta bulunanlar için değil"</string>
     <string name="revanced_sb_skip_automatically">"Otomatik atla"</string>
     <string name="revanced_sb_skip_automatically_once">"Bir defalık otomatik atla"</string>
+    <string name="revanced_sb_skip_button_filler">"Konu dışını atla"</string>
+    <string name="revanced_sb_skip_button_hook">"Girişi atla"</string>
+    <string name="revanced_sb_skip_button_interaction">"Etkileşimi atla"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Girişi atla"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Arayı atla"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Müziksiz kısmı atla"</string>
+    <string name="revanced_sb_skip_button_outro">"Bitişi atla"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Ön izlemeyi atla"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Özeti atla"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Tanıtımı atla"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Sponsoru atla"</string>
     <string name="revanced_sb_skip_ignore">"Devre dışı bırak"</string>
     <string name="revanced_sb_skipped_filler">"Konu dışı atlandı"</string>
     <string name="revanced_sb_skipped_hook">"Giriş atlandı"</string>
@@ -774,10 +789,19 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock geçici olarak kullanılamıyor"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock geçici olarak kullanılamıyor (durum <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock geçici olarak kullanılamıyor (API zaman aşımı)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Kısmı gönderilemiyor\nAynısı mevcut"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Kısım gönderilemiyor: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Kısım gönderilemedi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Segment gönderilemedi. Hız Sınırlı (aynı kullanıcıdan veya IP\'den çok fazla)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock geçici olarak kapalı"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Kısım gönderilemedi (durum: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Kısım başarıyla gönderildi"</string>
     <string name="revanced_settings_import_copy">"Kopyala"</string>
     <string name="revanced_settings_import_reset">"RVX ayarları varsayılanlara sıfırlandı"</string>
     <string name="revanced_settings_reset">"Sıfırla"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Geçersiz sahte uygulama sürümü: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir\n\nBu işlem uygulamanın görünümünü ve özelliklerini değiştirecektir; ancak öngörülemeyen yan etkiler ortaya çıkabilir\n\nDaha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"JavaScript istemcileri, n-sig deseninin kodunu çözme gerekliliği nedeniyle videoyu başlatırken hafif bir gecikme yaşayabilir\n\nBazen n-sig deseninin kodu çözülemez, bu da videonun geç başlamasına veya video akışının takılmasına neden olur\n\nBu durum, videoyu yeniden yüklemek için oynatıcıdaki \'Videoyu yenile düğmesi\'ne tıklanarak kolayca çözülebilir\n\n(Ön koşullar: Hem \'Videoyu yenile düğmesini göster\' hem de \'Videoyu yenile düğmesini her zaman göster\' etkinleştirilmelidir)\n\nJavaScript istemcileri arasında önerilen istemci Basit TV"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike, YouTube\'nin 2021 yılında gizlediği beğenilmeme sayılarını geri getirir. Sayılar, kaldırılmasından önce arşivlenen verilerden gelir ve yeni videolar için kullanıcılarının oylarından tahmin edilir, bu nedenle yaklaşık sayılardır ve her birkaç gün güncellenir
 
@@ -792,7 +816,6 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="ryd_estimated_like_summary">İçerik üreticisinin beğenmeleri kapattığı videolarda tahmini bir beğeni sayısı gösterir</string>
     <string name="ryd_toast_on_connection_error">Bağlantı hatası uyarılarını göster</string>
     <string name="ryd_toast_on_connection_error_summary">Return YouTube Dislike sunucusu kullanılamadığında bir bildirim gösterir</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Veriler, SponsorBlock API tarafından sağlanmaktadır. Daha fazla bilgi edinmek ve diğer platformlar için indirmeleri görmek için buraya dokunun</string>
     <string name="sb_api_url">API URL\'sini değiştir</string>
     <string name="sb_api_url_summary">SponsorBlock\'un sunucuya çağrı yapmak için kullandığı adres. Ne yaptığınızı bilmiyorsanız bunu değiştirmeyin</string>
@@ -829,6 +852,7 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="sb_category_self_promo_color_summary">"Ücretsiz veya kendi kendine tanıtım haricinde Sponsora benzer. Ürünler, bağışlar veya kiminle işbirliği yaptıklarına ilişkin bilgilerle ilgili bölümler içerir"</string>
     <string name="sb_category_self_promo_summary">Ücretsiz veya kendi kendine tanıtım haricinde Sponsora benzer. Ürünler, bağışlar veya kiminle işbirliği yaptıklarına ilişkin bilgilerle ilgili bölümler içerir</string>
     <string name="sb_category_sponsor">Sponsor</string>
+    <string name="sb_category_sponsor_color">Sponsor</string>
     <string name="sb_category_sponsor_color_summary">"Ücretli tanıtım, ücretli yönlendirmeler ve doğrudan reklamlar. Kendi tanıtımını yapmak veya beğendikleri olaylara / içerik üreticilerine / web sitelerine / ürünlere ücretsiz olarak atıfta bulunanlar için değil"</string>
     <string name="sb_category_sponsor_summary">Ücretli tanıtım, ücretli yönlendirmeler ve doğrudan reklamlar. Kendi tanıtımını yapmak veya beğendikleri olaylara / içerik üreticilerine / web sitelerine / ürünlere ücretsiz olarak atıfta bulunanlar için değil</string>
     <string name="sb_enabled">SponsorBlock\'u etkinleştir</string>
@@ -864,7 +888,6 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="spoof_app_version_target">Hedef uygulama sürümü taklidi</string>
     <string name="spoof_app_version_target_summary">Sahte uygulama sürümü hedefini seçin</string>
     <string name="spoof_video_streams_client_type">Varsayılan istemci</string>
-    <string name="spotify_token">Spotify SpDc</string>
     <string name="theme_entry_amoled_black">Amoled Siyah</string>
     <string name="theme_entry_classic_youtube">Klasik (Eski YouTube)</string>
     <string name="theme_entry_dark_blue">Koyu Mavi</string>
@@ -874,30 +897,4 @@ Eski oynatıcı düzeninde bazı ayarlar düzgün çalışmayabilir"</string>
     <string name="theme_entry_dark_red">Koyu Kırmızı</string>
     <string name="theme_entry_dark_yellow">Koyu Sarı</string>
     <string name="theme_entry_material_you_neutral">Material You (Natural)</string>
-    <string name="change_start_page_search">Arama</string>
-    <string name="navigation_bar_glass_opacity_summary">Cam gezinme çubuğunun şeffaflık düzeyini ayarlayın (0 şeffaf, 100 opak)</string>
-    <string name="notification_dot_color">Bildirim nokta rengi</string>
-    <string name="notification_dot_color_summary">Bildirim noktalarının rengini değiştirir</string>
-    <string name="revanced_sb_skip_button_filler">"Konu dışını atla"</string>
-    <string name="revanced_sb_skip_button_hook">"Girişi atla"</string>
-    <string name="revanced_sb_skip_button_interaction">"Etkileşimi atla"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Girişi atla"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Arayı atla"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Müziksiz kısmı atla"</string>
-    <string name="revanced_sb_skip_button_outro">"Bitişi atla"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Ön izlemeyi atla"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Özeti atla"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Tanıtımı atla"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Sponsoru atla"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Kısmı gönderilemiyor\nAynısı mevcut"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Kısım gönderilemiyor: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Kısım gönderilemedi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Segment gönderilemedi. Hız Sınırlı (aynı kullanıcıdan veya IP\'den çok fazla)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock geçici olarak kapalı"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Kısım gönderilemedi (durum: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Kısım başarıyla gönderildi"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir\n\nBu işlem uygulamanın görünümünü ve özelliklerini değiştirecektir; ancak öngörülemeyen yan etkiler ortaya çıkabilir\n\nDaha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"JavaScript istemcileri, n-sig deseninin kodunu çözme gerekliliği nedeniyle videoyu başlatırken hafif bir gecikme yaşayabilir\n\nBazen n-sig deseninin kodu çözülemez, bu da videonun geç başlamasına veya video akışının takılmasına neden olur\n\nBu durum, videoyu yeniden yüklemek için oynatıcıdaki \'Videoyu yenile düğmesi\'ne tıklanarak kolayca çözülebilir\n\n(Ön koşullar: Hem \'Videoyu yenile düğmesini göster\' hem de \'Videoyu yenile düğmesini her zaman göster\' etkinleştirilmelidir)\n\nJavaScript istemcileri arasında önerilen istemci Basit TV"</string>
-    <string name="sb_category_sponsor_color">Sponsor</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

@@ -7,7 +7,8 @@
     <string name="app_info">應用程式資訊</string>
     <string name="app_info_summary">點擊檢查應用程式名稱、應用程式版本、補丁版本和補丁日期。</string>
     <string name="app_refresh_rate_default">預設</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Apple Music 動態封面</string>
+    <string name="apple_music_artwork_summary">在播放器中顯示動態專輯封面。為了查詢封面，應用程式會將歌曲名稱、演出者、專輯名稱及裝置所在國家或地區傳送至 Apple Music，背景播放時也會傳送。Apple 也會收到你的 IP 位址。封面會快取在這部裝置上。</string>
     <string name="change_action_bar_position">變更動作欄位置</string>
     <string name="change_action_bar_position_summary">將動作欄移動到播放按鈕下方。</string>
     <string name="change_miniplayer_color">變更迷你播放器顏色</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">喜歡的音樂</string>
     <string name="change_start_page_podcasts">Podcast</string>
     <string name="change_start_page_samples">範例</string>
+    <string name="change_start_page_search">搜尋</string>
     <string name="change_start_page_subscriptions">"訂閱內容"</string>
     <string name="change_start_page_summary">更改應用程式開啟時的頁面</string>
     <string name="crossfade_about">關於</string>
@@ -76,7 +78,6 @@
     <string name="custom_player_background_color_secondary_summary">"輸入播放器背景顏色的十六進位代碼。
 
 如果可以，請使用深色，因為該應用程式不支援淺色主題。"</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">預設播放速度</string>
     <string name="default_video_quality_mobile">行動數據的預設影片畫質</string>
     <string name="default_video_quality_wifi">Wi-Fi 預設的影片畫質</string>
@@ -279,11 +280,13 @@
     <string name="lyrics_allow_transliteration_summary">允許來自歌詞來源的非拉丁文發音；關閉時，僅保留拉丁字母、帶音符號字母和聲調數字</string>
     <string name="lyrics_blur_inactive">模糊非活動行</string>
     <string name="lyrics_blur_inactive_summary">輕微模糊所有目前未在演唱的行，距離越遠模糊程度越高（Android 12 及更高版本）。在 Android 12 之前，非活動行將保持清晰</string>
+    <string name="lyrics_caption_cookies">字幕 Cookie</string>
     <string name="lyrics_clear_cache">清除儲存的歌詞</string>
     <string name="lyrics_credit_line_regex">資訊列標記</string>
     <string name="lyrics_credit_line_regex_summary">如果歌詞被錯誤地過濾到底部，請調整或清除它。逗號分隔的標記：包含標記後跟冒號的行在底部顯示為製作團隊資訊。留空以停用</string>
     <string name="lyrics_custom_regex">元資料正規表示式</string>
     <string name="lyrics_custom_regex_summary">套用於標題、演出者和專輯的正規表示式，在查詢歌詞之前以及判斷兩個標題是否相符時使用。留空可同時停用兩者。預設會移除常見的干擾內容，例如「Official Video」、「Remaster」、「【插曲】」和「- Topic」。</string>
+    <string name="lyrics_deepl_api_key">DeepL API 金鑰</string>
     <string name="lyrics_duet_opposite_side">對唱分側對齊</string>
     <string name="lyrics_duet_opposite_side_summary">在對唱歌曲中將第二位歌手置於相反邊緣。關閉此選項以使兩位歌手保持在同一側</string>
     <string name="lyrics_dynamic_background">動態背景</string>
@@ -392,7 +395,6 @@
     <string name="morphe_app_refresh_rate_default">"預設"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"如果無法運作，請嘗試強制關閉 MicroG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"貼上來自 music.apple.com 的 media-user-token Cookie\n\n步驟：\n1. 以會員身分登入 music.apple.com\n2. 開啟 DevTools → Application → Cookies → music.apple.com\n3. 複製「media-user-token」的值"</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music：媒體使用者權杖已清除"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music：無效的媒體使用者權杖 — 請檢查並重試"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music：media-user-token 已儲存"</string>
@@ -421,7 +423,6 @@
     <string name="morphe_music_crossfade_resumed_toast">"已復原淡入淡出效果"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"啟用淡入淡出時，影片模式不可用"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"貼上來自 Deezer 的 arl cookie。\n\n步驟：\n1. 登入 deezer.com\n2. 開啟 DevTools → Application → Cookies → deezer.com\n3. 複製「arl」的值"</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer：arl 已清除"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer：arl 無效 — 請檢查並重試"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer：arl 已儲存"</string>
@@ -592,7 +593,6 @@
     <string name="morphe_music_navigation_bar_glass_size_width">"最大寬度"</string>
     <string name="morphe_music_scrobbling_log_out">"登出"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"貼上來自 Spotify 的 sp_dc cookie。\n\n步驟：\n1. 登入 open.spotify.com\n2. 開啟 DevTools → Application → Cookies → open.spotify.com\n3. 複製「sp_dc」的值"</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify：sp_dc 已清除"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify：sp_dc 無效 — 請檢查並重試"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify：sp_dc 已儲存"</string>
@@ -621,6 +621,7 @@
     <string name="navigation_bar_glass_hide_indicator_summary">隱藏玻璃導航欄已選按鈕後方的圓形高亮顯示</string>
     <string name="navigation_bar_glass_light">"淺色玻璃"</string>
     <string name="navigation_bar_glass_light_summary">將玻璃導覽列染成白色而非深色，使玻璃效果更輕盈、更清晰</string>
+    <string name="navigation_bar_glass_opacity_summary">調整玻璃效果導覽列的透明程度 (0 為完全透明，100 為完全不透明)</string>
     <string name="navigation_bar_glass_size">玻璃導航欄的大小與樣式</string>
     <string name="navigation_bar_glass_size_summary">調整玻璃導航欄的高度、寬度、按鈕間距、不透明度和邊框亮度，並提供預覽。超出螢幕寬度的按鈕將被隱藏</string>
     <string name="navigation_bar_glass_summary">將導覽列顯示為浮動、圓角且半透明的膠囊形狀</string>
@@ -637,9 +638,6 @@
     <string name="page_revanced_preference_screen_misc_title">更多設定</string>
     <string name="page_revanced_preference_screen_navigation_title">導覽列</string>
     <string name="page_revanced_preference_screen_player_title">播放器</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">恢復 YouTube 使用者名稱</string>
-    <string name="page_revanced_preference_screen_ryd_title">恢復Youtube 倒讚</string>
-    <string name="page_revanced_preference_screen_sb_title">贊助區塊阻擋（SponsorBlock）</string>
     <string name="page_revanced_preference_screen_video_title">影片</string>
     <string name="remember_playback_speed_last_selected">記住播放速度的變更</string>
     <string name="remember_playback_speed_last_selected_summary">記住上次選擇的播放速度</string>
@@ -737,6 +735,17 @@
     <string name="revanced_sb_segments_sponsor_sum">"付費推廣、付費推薦和直接廣告\n非自我推廣或免費提及、推薦他們喜歡的事物、創作者、網站、產品"</string>
     <string name="revanced_sb_skip_automatically">"自動跳過"</string>
     <string name="revanced_sb_skip_automatically_once">"自動跳過一次"</string>
+    <string name="revanced_sb_skip_button_filler">"跳過離題"</string>
+    <string name="revanced_sb_skip_button_hook">"跳過掛鉤"</string>
+    <string name="revanced_sb_skip_button_interaction">"跳過互動"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"跳過開頭"</string>
+    <string name="revanced_sb_skip_button_intro_end">"跳過中場休息"</string>
+    <string name="revanced_sb_skip_button_nomusic">"跳過非音樂"</string>
+    <string name="revanced_sb_skip_button_outro">"跳過片尾"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"跳過預覽"</string>
+    <string name="revanced_sb_skip_button_preview_end">"跳過回顧"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"跳過推廣"</string>
+    <string name="revanced_sb_skip_button_sponsor">"跳過贊助商廣告"</string>
     <string name="revanced_sb_skip_ignore">"停用"</string>
     <string name="revanced_sb_skipped_filler">"已跳過不相關內容"</string>
     <string name="revanced_sb_skipped_hook">"已跳過掛鉤"</string>
@@ -753,10 +762,19 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock 暫時無法使用"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock 暫時無法使用（狀態 <xliff:g id="arg1">%1$d</xliff:g>）"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock 暫時無法使用（API 逾時）"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"無法提交片段。\n已經存在"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"無法提交片段：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"無法提交片段：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"無法提交片段。速率限制（同一位使用者或 IP 的提交次數過多）"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock 暫時離線"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"無法提交片段（狀態：<xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>）"</string>
+    <string name="revanced_sb_submit_succeeded">"新片段提交成功"</string>
     <string name="revanced_settings_import_copy">"複製"</string>
     <string name="revanced_settings_import_reset">"將 RVX 設定重設為預設值"</string>
     <string name="revanced_settings_reset">"重設"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"無效的偽裝應用程式版本: <xliff:g id="arg1">%1$s</xliff:g>。"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。\n\n這會改變應用程式的外觀和功能，但可能會產生未知的副作用。\n\n若之後關閉此設定，建議清除應用程式資料以避免 UI 錯誤"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"應用程式會佔用更多系統資源來尋找或解碼 n-sig 模式，導致影片啟動速度變慢。\n\nYouTube 伺服器上的 n-sig 模式變化頻繁，如果正規表示式無法找到 n-sig 模式，播放可能會失敗。\n\n此功能尚在開發中，請僅用於調試目的。"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike 會還原 YouTube 於 2021 年隱藏的不喜歡計數。計數來自移除前存檔的數據，而對於較新的影片，則根據用戶的投票進行估算，因此數字為近似值，且每隔幾天更新一次
 
@@ -771,7 +789,6 @@
     <string name="ryd_estimated_like_summary">在創作者停用「讚」功能時，顯示預估的「讚」人數</string>
     <string name="ryd_toast_on_connection_error">顯示連線錯誤警示</string>
     <string name="ryd_toast_on_connection_error_summary">在 Return YouTube Dislike 伺服器無法使用時顯示通知</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">資料由 SponsorBlock API 提供. 點擊此處來了解更多。</string>
     <string name="sb_api_url">更改 API 網址</string>
     <string name="sb_api_url_summary">SponsorBlock 用於調用伺服器位置
@@ -814,6 +831,7 @@
     <string name="sb_category_self_promo_summary">類似贊助商廣告，但是非付費或自我推廣
 這包括有關商品、捐贈或與他人的合作資訊</string>
     <string name="sb_category_sponsor">贊助商廣告</string>
+    <string name="sb_category_sponsor_color">贊助商廣告</string>
     <string name="sb_category_sponsor_color_summary">"付費推廣、付費推薦和直接廣告\n非自我推廣或免費提及、推薦他們喜歡的事物、創作者、網站、產品"</string>
     <string name="sb_category_sponsor_summary">付費推廣、付費推薦和直接廣告
 非自我推廣或免費提及、推薦他們喜歡的事物、創作者、網站、產品</string>
@@ -842,29 +860,4 @@
     <string name="spoof_app_version_target">應用程式偽裝目標版本</string>
     <string name="spoof_app_version_target_summary">選擇欲偽裝的應用程式版本</string>
     <string name="spoof_video_streams_client_type">預設用戶端</string>
-    <string name="spotify_token">Spotify SpDc</string>
-    <string name="change_start_page_search">搜尋</string>
-    <string name="navigation_bar_glass_opacity_summary">調整玻璃效果導覽列的透明程度 (0 為完全透明，100 為完全不透明)</string>
-    <string name="revanced_sb_skip_button_filler">"跳過離題"</string>
-    <string name="revanced_sb_skip_button_hook">"跳過掛鉤"</string>
-    <string name="revanced_sb_skip_button_interaction">"跳過互動"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"跳過開頭"</string>
-    <string name="revanced_sb_skip_button_intro_end">"跳過中場休息"</string>
-    <string name="revanced_sb_skip_button_nomusic">"跳過非音樂"</string>
-    <string name="revanced_sb_skip_button_outro">"跳過片尾"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"跳過預覽"</string>
-    <string name="revanced_sb_skip_button_preview_end">"跳過回顧"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"跳過推廣"</string>
-    <string name="revanced_sb_skip_button_sponsor">"跳過贊助商廣告"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"無法提交片段。\n已經存在"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"無法提交片段：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"無法提交片段：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"無法提交片段。速率限制（同一位使用者或 IP 的提交次數過多）"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock 暫時離線"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"無法提交片段（狀態：<xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>）"</string>
-    <string name="revanced_sb_submit_succeeded">"新片段提交成功"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。\n\n這會改變應用程式的外觀和功能，但可能會產生未知的副作用。\n\n若之後關閉此設定，建議清除應用程式資料以避免 UI 錯誤"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"應用程式會佔用更多系統資源來尋找或解碼 n-sig 模式，導致影片啟動速度變慢。\n\nYouTube 伺服器上的 n-sig 模式變化頻繁，如果正規表示式無法找到 n-sig 模式，播放可能會失敗。\n\n此功能尚在開發中，請僅用於調試目的。"</string>
-    <string name="sb_category_sponsor_color">贊助商廣告</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

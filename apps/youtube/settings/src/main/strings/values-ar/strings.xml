@@ -80,6 +80,7 @@
     <string name="change_form_factor_large_width_dp">الجهاز اللوحي (الحد الأدنى 600 dp)</string>
     <string name="change_form_factor_small">الجوّال</string>
     <string name="change_form_factor_small_width_dp">الجهاز اللوحي</string>
+    <string name="change_form_factor_unknown">غير معروف</string>
     <string name="change_player_flyout_menu_toggle">تغيير نوع التبديل</string>
     <string name="change_player_flyout_menu_toggle_summary">يتم استخدام مفتاح التبديل النصي</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"يتم استخدام مفتاح التبديل"</string>
@@ -169,7 +170,6 @@
     <string name="dark_theme">مظهر مظلم</string>
     <string name="dark_theme_custom_color">لون مخصص للسمة الداكنة</string>
     <string name="dark_theme_custom_color_summary">يُستخدم عند اختيار \"مُخصَّص\"</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"يستبدل DeArrow العناوين والصور المصغّرة التي تعتمد على طُعم النقر بتلك المقدَّمة من المجتمع، والتي تكون أكثر دقةً وأقل إثارة. تُكتب العناوين ويصوِّت عليها المجتمع، والصور المصغّرة هي إطارات مأخوذة من الفيديو
 
 تُطلب الفيديوهات ببادئة قصيرة من معرّف الفيديو المجزّأ، لذا لا يمكن للخادم معرفة الفيديو الذي تشاهده بالضبط. إذا لم يكن للفيديو صورة مصغّرة من DeArrow، فتُعرض الصورة الأصلية أو لقطة ثابتة"</string>
@@ -645,6 +645,7 @@
     <string name="hide_attributes_section_summary_off">"يتم عرض أقسام الأماكن المميزة، الألعاب، الموسيقى والأشخاص المذكورون"</string>
     <string name="hide_attributes_section_summary_on">"تم إخفاء أقسام الأماكن المميزة، الألعاب، الموسيقى والأشخاص المذكورون"</string>
     <string name="hide_auto_dubbed_label">إخفاء علامة \'مُدبلج تلقائيًا\'</string>
+    <string name="hide_auto_generated_chapters">إخفاء الفصول التي تم إنشاؤها تلقائيًا</string>
     <string name="hide_autoplay_preview">إخفاء عرض التشغيل التلقائي</string>
     <string name="hide_autoplay_preview_summary">تم إخفاء معاينة التشغيل التلقائي</string>
     <string name="hide_autoplay_preview_summary_off">"يتم عرض معاينة التشغيل التلقائي"</string>
@@ -1683,7 +1684,6 @@
     <string name="live_chat_translate_max_length_no_limit">بلا حدود</string>
     <string name="live_chat_translate_max_length_summary">الرسائل الطويلة تظهر بدون ترجمة</string>
     <string name="live_chat_translate_provider">مزوّد الترجمة</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">أسلوب الترجمة</string>
     <string name="live_chat_translate_style_original_and_translated">الأصل (مترجمة)</string>
     <string name="live_chat_translate_style_translated_and_original">(مترجمة) الأصل</string>
@@ -1737,8 +1737,14 @@
     <string name="miniplayer_rounded_corners_summary_on">"الزوايا مستديرة"</string>
     <string name="miniplayer_type">نوع المشغل المصغر</string>
     <string name="miniplayer_type_default">الوضع الافتراضي</string>
+    <string name="miniplayer_type_disabled">معطل</string>
     <string name="miniplayer_type_minimal">بسيط</string>
     <string name="miniplayer_type_minimal_2">بسيط 2</string>
+    <string name="miniplayer_type_modern_1">حديث 1</string>
+    <string name="miniplayer_type_modern_2">حديث 2</string>
+    <string name="miniplayer_type_modern_3">حديث 3</string>
+    <string name="miniplayer_type_modern_4">حديث 4</string>
+    <string name="miniplayer_type_phone">الجوّال</string>
     <string name="miniplayer_type_tablet">Automotive</string>
     <string name="miniplayer_width_dip">الحجم الافتراضي</string>
     <string name="miniplayer_width_dip_summary">تعيين الحجم الأولي على الشاشة، بالبكسل</string>
@@ -1798,7 +1804,6 @@
     <string name="morphe_dearrow_vote_submit">"إرسال"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"إطار عند <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"الصور المصغرة"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"العناوين"</string>
     <string name="morphe_dearrow_vote_unverified">"غير معتمد"</string>
     <string name="morphe_dearrow_vote_upvoted">"تم إرسال التصويت إلى DeArrow"</string>
@@ -2003,7 +2008,6 @@
     <string name="override_youtube_music_buttons_summary">يفتح تطبيق الموسيقى المفضل لديك بدلًا من تطبيق YouTube Music الافتراضي</string>
     <string name="page_morphe_captions_screen_summary">التحكم في الترجمة التلقائية وملفات تعريف ارتباط الترجمة</string>
     <string name="page_morphe_captions_screen_title">الترجمة</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">اختر المكونات التي تظهر في قائمة استكشاف</string>
     <string name="page_morphe_explore_menu_screen_title">قائمة استكشاف</string>
     <string name="page_morphe_hide_aislist_screen_summary">إخفاء الفيديوهات من القنوات التي تم تصنيفها على أنها محتوى تم إنشاؤه بواسطة الذكاء الاصطناعي بواسطة قائمة مجتمع AiSList</string>
@@ -2020,7 +2024,6 @@
     <string name="page_revanced_overlay_button_vot_title">ترجمة صوتية</string>
     <string name="page_revanced_preference_category_action_buttons">أزرار الإجراء</string>
     <string name="page_revanced_preference_category_patch_information">معلومات التعديل</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">إخفاء أو عرض العناصر في قائمة الحساب وعلامة التبويب أنت</string>
     <string name="page_revanced_preference_screen_account_menu_title">قائمة الحساب</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">إخفاء أو عرض أزرار الإجراءات تحت الفيديو</string>
@@ -2064,8 +2067,6 @@
     <string name="page_revanced_preference_screen_player_buttons_title">أزرار المشغل</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">إخفاء أو تغيير مكونات قائمة مشغل الفيديو المنبثقة</string>
     <string name="page_revanced_preference_screen_player_title">المشغل</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">إخفاء أو تخصيص مكونات شريط التقدم</string>
     <string name="page_revanced_preference_screen_seekbar_title">شريط تقدم الفيديو</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">إخفاء العناصر في قائمة إعدادات YouTube</string>
@@ -2084,6 +2085,8 @@
     <string name="page_revanced_preference_screen_video_title">الفيديو</string>
     <string name="page_revanced_preference_screen_watch_history_summary">تغيير الإعدادات المتعلقة بسجل المشاهدة</string>
     <string name="page_revanced_preference_screen_watch_history_title">سجل المشاهدة</string>
+    <string name="patch_information_custom_branding">تخصيص الهوية</string>
+    <string name="patch_information_settings">"الإعدادات"</string>
     <string name="patch_information_translations">"الترجمات"</string>
     <string name="patched_date">تاريخ التعديل</string>
     <string name="patches_excluded"><font color="#EA4335">مستبعد</font></string>
@@ -2117,6 +2120,7 @@
     <string name="preferred_caption_language">لغة الترجمة المفضلة</string>
     <string name="preferred_caption_language_dialog">لغة الترجمة المفضلة</string>
     <string name="preferred_caption_language_summary">يختار تلقائيًا لغة الترجمة لكل فيديو</string>
+    <string name="quality_auto">"تلقائي"</string>
     <string name="quick_actions_top_margin">إزاحة الإجراءات السريعة للأعلى</string>
     <string name="quick_actions_top_margin_summary">ضبط إزاحة شريط الإجراءات السريعة للأعلى (0-32 dp)</string>
     <string name="reload_video">عرض زر إعادة تحميل الفيديو</string>
@@ -2184,7 +2188,11 @@
     <string name="restore_shorts_old_player_layout_summary_on">"تم استخدام تصميم المشغل القديم\nلا توجد هوامش في الجزء العلوي والسفلي من المشغل"</string>
     <string name="revanced_cancel">"إلغاء"</string>
     <string name="revanced_change_form_factor_user_dialog_message">"تتضمن التغييرات ما يلي:\n\nتصميم الجهاز اللوحي\n• يتم إخفاء منشورات المنتدى\n• إعداد التشغيل في الخلاصات غير متوفر\n• زر ريمكس وزر الصوت غير متوفرين في Shorts\n• قد لا تتوفر واجهات \'مزيد من الفيديوهات\'\n• يظهر شريط إجراءات الفيديو القديم غير المطوي\n• قد لا تعمل عناصر القائمة المنبثقة بشكل صحيح\n\nتصميم Automotive\n• يتم تنظيم الخلاصة حسب المواضيع والقنوات\n• إعداد التشغيل في الخلاصات غير متوفر\n• زر ريمكس وزر الصوت غير متوفرين في Shorts\n• قد لا تتوفر واجهات \'مزيد من الفيديوهات\'\n• تفتح فيديوهات Shorts في المشغل العادي\n• يظهر شريط إجراءات الفيديو القديم غير المطوي"</string>
-    <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"بعض أشرطة التنبيهات (Snackbars) تستخدم ثيم (مظهر) محدد من جهة الخادم (السيرفر)، وليس من ثيم التطبيق\n\nقم بتغيير لون خلفية هذه الـ Snackbars\n\nإذا كانت هناك تغييرات من جهة السيرفر، قد لا يتغير لون خلفية الـ Snackbar"</string>
+    <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">بعض أشرطة التنبيهات (Snackbars) تستخدم ثيم (مظهر) محدد من جهة الخادم (السيرفر)، وليس من ثيم التطبيق
+
+قم بتغيير لون خلفية هذه الـ Snackbars
+
+إذا كانت هناك تغييرات من جهة السيرفر، قد لا يتغير لون خلفية الـ Snackbar</string>
     <string name="revanced_change_start_page_entry_create">"خلق"</string>
     <string name="revanced_change_start_page_entry_explore">"استكشف"</string>
     <string name="revanced_change_start_page_entry_home">"بيت"</string>
@@ -2250,6 +2258,8 @@
     <string name="revanced_icon_custom">"مخصص"</string>
     <string name="revanced_language_default">"لغة التطبيق"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"حجم البكسل يجب أن يكون بين <xliff:g id="arg1">%1$s</xliff:g> و <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_download_complete">"اكتمل التنزيل"</string>
+    <string name="revanced_offline_download_started">"بدأ التنزيل"</string>
     <string name="revanced_overlay_button_gemini_summarize">"تلخيص"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Mrluffy2k1@gmail.com"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"انقر مع الاستمرار لتغيير حالة الزر"</string>
@@ -2257,7 +2267,6 @@
     <string name="revanced_overlay_button_speed_dialog_reset">"إعادة تعيين سرعة التشغيل: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_playback_speed_normal">"عادي"</string>
     <string name="revanced_preference_category_playback_speed">"سرعة التشغيل"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"ملء الشاشة"</string>
     <string name="revanced_preference_screen_import_export_title">"استيراد / تصدير الإعدادات"</string>
     <string name="revanced_queue_manager_add_to_queue">"إضافة إلى قائمة المحتوى التالي"</string>
@@ -2490,7 +2499,6 @@
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"مسح ملفات تعريف الارتباط عند إيقاف التشغيل"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"مسح ملفات تعريف الارتباط عند بدء التشغيل"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"استخدام وكيل مستخدم سطح المكتب"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"فشلت إضافة القناة \'<xliff:g id="arg1">%1$s</xliff:g>\' إلى القائمة البيضاء <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_added">"تم إضافة القناة \'<xliff:g id="arg1">%1$s</xliff:g>\' إلى القائمة البيضاء <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"لا توجد قنوات مدرجة في القائمة البيضاء"</string>
@@ -2558,7 +2566,6 @@
     <string name="sanitize_video_subtitle_summary_on">"تم إخفاء عبارات مثل \'#\'، \'جمع التبرعات\'، \'المتجر\' و \'المنتجات\' من ترجمات الفيديو"</string>
     <string name="save_to_watch_later_button">عرض زر الحفظ في المشاهدة لاحقًا</string>
     <string name="save_to_watch_later_button_summary">انقر للحفظ في المشاهدة لاحقًا، واضغط مع الاستمرار لخيارات قائمة المحتوى التالي</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">يتم توفير البيانات بواسطة SponsorBlock API. اضغط هنا لمعرفة المزيد والتنزيل لمنصات أخرى</string>
     <string name="sb_api_url">تغيير عنوان API</string>
     <string name="sb_api_url_summary">العنوان الذي يستخدمه SponsorBlock لإجراء اتصالات إلى الخادم</string>
@@ -2689,7 +2696,6 @@
     <string name="section_morphe_aislist_submit_category_title">الإبلاغ عن قنوات الذكاء الاصطناعي</string>
     <string name="section_morphe_captions_screen_title">الترجمة</string>
     <string name="section_morphe_dearrow_submitting_title">جاري إرسال العناوين والصور المصغرة</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">قائمة استكشاف</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">القائمة السوداء: ثقة عالية</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">قائمة التحذير: ثقة متوسطة</string>
@@ -2701,14 +2707,12 @@
     <string name="section_revanced_overlay_button">زر الواجهة</string>
     <string name="section_revanced_preference_category_action_buttons">أزرار الإجراء</string>
     <string name="section_revanced_preference_category_additional_settings">إعدادات إضافية</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">تأثير الحركة / رد الفعل</string>
     <string name="section_revanced_preference_category_app_info">معلومات التطبيق</string>
     <string name="section_revanced_preference_category_codec">الترميز</string>
     <string name="section_revanced_preference_category_custom_actions">الإجراءات المخصصة</string>
     <string name="section_revanced_preference_category_experimental_flag">تعديلات تجريبية</string>
     <string name="section_revanced_preference_category_image_region_restrictions">قيود منطقة الصورة</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">تصفية الكلمات المفتاحية</string>
     <string name="section_revanced_preference_category_others">أخرى</string>
     <string name="section_revanced_preference_category_patch_information">معلومات التعديل</string>
@@ -2739,8 +2743,6 @@
     <string name="section_revanced_preference_screen_navigation_bar_title">شريط التنقل</string>
     <string name="section_revanced_preference_screen_player_buttons_title">أزرار المشغل</string>
     <string name="section_revanced_preference_screen_player_title">المشغل</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">شريط تقدم الفيديو</string>
     <string name="section_revanced_preference_screen_settings_menu_title">قائمة الإعدادات</string>
     <string name="section_revanced_preference_screen_shorts_player_title">مشغل Shorts</string>
@@ -2855,8 +2857,6 @@
     <string name="spoof_video_streams_av1_summary_off">"برنامج ترميز الفيديو هو AVC (H.264) أو VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"برنامج ترميز الفيديو هو AVC (H.264)، VP9، أو AV1\n\nقد يحدث تقطيع أو فقدان إطارات أثناء التشغيل"</string>
     <string name="spoof_video_streams_client_type">العميل الافتراضي</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"الحفظ في المشاهدة لاحقًا"</string>
     <string name="stable_caption_blocks">تنسيق الترجمة الآلية</string>
     <string name="stable_caption_blocks_summary">تجميع الترجمات التلقائية أحادية اللغة في كتل ثابتة وسهلة القراءة. أما الترجمات الثنائية اللغة فتستخدم الكتل دائمًا. قد تظهر بعض الكلمات قبل نطقها</string>
     <string name="status_bar_translucency_default">الوضع الافتراضي</string>
@@ -3037,7 +3037,6 @@
     <string name="watch_history_management_summary">انقر لفتح إدارة سجل مشاهدة YouTube</string>
     <string name="watch_next_processing_delay">تأخير معالجة Watch Next</string>
     <string name="watch_next_processing_delay_summary">مقدار التأخير بجزء الثانية في معالجة استجابة Watch Next</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">فتح WebView للحصول على ملفات تعريف الارتباط</string>
     <string name="whitelist_settings">قائمة القناة البيضاء</string>
     <string name="whitelist_settings_summary">التحقق من قائمة القنوات المضافة إلى القائمة البيضاء أو إزالتها</string>

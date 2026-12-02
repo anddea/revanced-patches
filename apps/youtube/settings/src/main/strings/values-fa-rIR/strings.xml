@@ -12,6 +12,7 @@
     <string name="aislist_warnlist_channels">کانال‌های فهرست هشدار</string>
     <string name="alt_thumbnail_stills_about_summary">تصاویر ثابت از ابتدا / میانه / انتهای هر ویدئو گرفته می‌شوند. این تصاویر در YouTube تعبیه شده‌اند و از API خارجی استفاده نمی‌شود</string>
     <string name="animation_type_hidden">توسط مالک پنهان شده است</string>
+    <string name="app_name">نام برنامه</string>
     <string name="append_time_stamp_information_type">Append information type</string>
     <string name="append_time_stamp_information_type_summary">Append video quality</string>
     <string name="append_time_stamp_information_type_summary_on">"Append video quality"</string>
@@ -35,6 +36,7 @@
     <string name="change_form_factor_large">خودرویی</string>
     <string name="change_form_factor_small">تلفن</string>
     <string name="change_form_factor_small_width_dp">تبلت</string>
+    <string name="change_form_factor_unknown">نامشخص</string>
     <string name="change_server_side_snack_bar_background_summary">Background color of the server-side snackbar has changed</string>
     <string name="change_server_side_snack_bar_background_summary_on">"Background color of the server-side snackbar has changed"</string>
     <string name="change_start_page">صفحهٔ شروع</string>
@@ -86,7 +88,6 @@
     <string name="dark_theme">تم تاریک</string>
     <string name="dark_theme_custom_color">رنگ سفارشی برای تم تیره</string>
     <string name="dark_theme_custom_color_summary">زمانی استفاده می‌شود که گزینه «سفارشی» (Custom) انتخاب شده باشد</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow عنوان‌های کلیک‌بیت و بندانگشتی‌ها را با نمونه‌های جمع‌سپاری‌شده جایگزین می‌کند که دقیق‌تر و کم‌جنجال‌تر هستند. عنوان‌ها توسط جامعه نوشته و رأی‌گیری می‌شوند و بندانگشتی‌ها فریم‌هایی هستند که از ویدیو گرفته شده‌اند
 
 ویدیوها با پیشوند کوتاهی از شناسه هش‌شده ویدیو درخواست می‌شوند، بنابراین سرور نمی‌تواند دقیقاً بفهمد به کدام ویدیو نگاه می‌کنید. اگر ویدیویی بندانگشتی DeArrow نداشته باشد، تصویر اصلی یا یک فریم ثابت نمایش داده می‌شود"</string>
@@ -256,6 +257,7 @@
     <string name="hide_ask_section">پنهان‌کردن بخش پرسش</string>
     <string name="hide_attributes_section">پنهان‌کردن بخش ویژگی‌ها</string>
     <string name="hide_auto_dubbed_label">پنهان‌کردن برچسب «دوبلهٔ خودکار»</string>
+    <string name="hide_auto_generated_chapters">پنهان کردن فصل‌های تولید شده به صورت خودکار</string>
     <string name="hide_autoplay_preview">پنهان‌کردن پیش‌نمایش پخش خودکار</string>
     <string name="hide_autoplay_preview_summary">پیش‌نمایش پخش خودکار پنهان است</string>
     <string name="hide_autoplay_preview_summary_off">"پیش‌نمایش پخش خودکار نمایش داده می‌شود"</string>
@@ -488,7 +490,6 @@
     <string name="live_chat_translate_max_length_no_limit">بدون محدودیت</string>
     <string name="live_chat_translate_max_length_summary">پیام‌های طولانی‌تر بدون ترجمه نمایش داده می‌شوند</string>
     <string name="live_chat_translate_provider">ارائه‌دهندهٔ ترجمه</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">سبک ترجمه</string>
     <string name="live_chat_translate_style_original_and_translated">اصلی (ترجمه‌شده)</string>
     <string name="live_chat_translate_style_translated_and_original">(ترجمه‌شده) اصلی</string>
@@ -505,8 +506,14 @@
     <string name="miniplayer_opacity">شفافیت روی‌هم‌افتادگی</string>
     <string name="miniplayer_type">نوع مینی‌پخش‌کننده</string>
     <string name="miniplayer_type_default">پیش‌فرض</string>
+    <string name="miniplayer_type_disabled">غیرفعال</string>
     <string name="miniplayer_type_minimal">حداقلی</string>
     <string name="miniplayer_type_minimal_2">مینیمال ۲</string>
+    <string name="miniplayer_type_modern_1">مدرن ۱</string>
+    <string name="miniplayer_type_modern_2">مدرن ۲</string>
+    <string name="miniplayer_type_modern_3">مدرن ۳</string>
+    <string name="miniplayer_type_modern_4">مدرن ۴</string>
+    <string name="miniplayer_type_phone">تلفن</string>
     <string name="miniplayer_type_tablet">خودرویی</string>
     <string name="miniplayer_width_dip">اندازهٔ پیش‌فرض</string>
     <string name="miniplayer_width_dip_summary">اندازهٔ آغازین روی صفحه را بر حسب پیکسل تنظیم کنید</string>
@@ -566,7 +573,6 @@
     <string name="morphe_dearrow_vote_submit">"ارسال"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"فریم در <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"تصاویر بندانگشتی"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"عنوان‌ها"</string>
     <string name="morphe_dearrow_vote_unverified">"تأییدنشده"</string>
     <string name="morphe_dearrow_vote_upvoted">"رأی به DeArrow ارسال شد"</string>
@@ -698,7 +704,6 @@
     <string name="override_youtube_music_buttons_summary">به‌جای برنامهٔ اصلی YouTube Music، برنامهٔ موسیقی دلخواه شما را باز می‌کند</string>
     <string name="page_morphe_captions_screen_summary">زیرنویس‌های خودکار و کوکی‌های زیرنویس را مدیریت کنید</string>
     <string name="page_morphe_captions_screen_title">زیرنویس‌ها</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">انتخاب کنید کدام مؤلفه‌ها در منوی کاوش نمایش داده شوند</string>
     <string name="page_morphe_explore_menu_screen_title">منوی کاوش</string>
     <string name="page_morphe_hide_aislist_screen_summary">ویدئوهای کانال‌هایی را که فهرست جامعهٔ AiSList محتوای تولیدشده با هوش مصنوعی اعلام کرده است پنهان می‌کند</string>
@@ -712,6 +717,7 @@
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">فیلتر سفارشی</string>
     <string name="page_revanced_overlay_button_vot_title">"ترجمهٔ صوتی"</string>
+    <string name="patch_information_custom_branding">برندسازی سفارشی</string>
     <string name="pip_flyout_button">نمایش منوی تصویر در تصویر</string>
     <string name="pip_overlay_button">نمایش دکمه تصویر در تصویر</string>
     <string name="playback_audio_time_stretching">کشش زمانی صدا</string>
@@ -741,6 +747,7 @@
     <string name="preferred_caption_language">زبان ترجیحی زیرنویس‌ها</string>
     <string name="preferred_caption_language_dialog">زبان ترجیحی زیرنویس‌ها</string>
     <string name="preferred_caption_language_summary">به طور خودکار یک زبان زیرنویس برای هر ویدئو انتخاب می‌کند</string>
+    <string name="quality_auto">"خودکار"</string>
     <string name="quick_actions_top_margin">حاشیهٔ بالای عملیات سریع</string>
     <string name="quick_actions_top_margin_summary">حاشیهٔ بالای نوار عملیات سریع را تنظیم کنید (۰ تا ۳۲ dp)</string>
     <string name="remember_livestream_position">به‌خاطر سپردن موقعیت پخش زنده</string>
@@ -887,6 +894,7 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock موقتاً در دسترس نیست"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock موقتاً در دسترس نیست (وضعیت <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock موقتاً در دسترس نیست (مهلت API تمام شد)"</string>
+    <string name="revanced_sb_stats">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
     <string name="revanced_sb_stats_connection_failure">"آمار موقتاً در دسترس نیست (API از کار افتاده است)"</string>
     <string name="revanced_sb_stats_reputation">"اعتبار شما: &lt;b&gt;<xliff:g id="arg1">%1$.2f</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_saved">"شما افراد را از &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; بخش نجات داده‌اید"</string>
@@ -980,6 +988,7 @@
     <string name="sb_skip_ignore">غیرفعال‌کردن</string>
     <string name="sb_skip_seekbaronly">نمایش در نوار جست‌وجو</string>
     <string name="sb_skip_showbutton">نمایش دکمهٔ ردکردن</string>
+    <string name="sb_stats">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
     <string name="sb_toast_on_skip_duration_eight_seconds">۸ ثانیه</string>
     <string name="sb_toast_on_skip_duration_five_seconds">۵ ثانیه</string>
     <string name="sb_toast_on_skip_duration_four_seconds">۴ ثانیه</string>
@@ -998,7 +1007,6 @@
     <string name="section_morphe_aislist_submit_category_title">گزارش کانال‌های هوش مصنوعی</string>
     <string name="section_morphe_captions_screen_title">زیرنویس‌ها</string>
     <string name="section_morphe_dearrow_submitting_title">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">منوی کاوش</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">فهرست مسدودشده: اطمینان زیاد</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">فهرست هشدار: اطمینان متوسط</string>
@@ -1007,6 +1015,8 @@
     <string name="section_morphe_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">فیلتر سفارشی</string>
+    <string name="section_revanced_sb_stats">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
+    <string name="section_stats_title">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
     <string name="settings_menu_filter">فیلتر منوی تنظیمات</string>
     <string name="settings_menu_filter_summary">موارد صفحهٔ استاندارد تنظیمات برنامه را بر اساس نام قابل‌مشاهدهٔ آن‌ها پنهان کنید</string>
     <string name="shorts_autoplay_background">پخش خودکار در پس‌زمینه</string>
@@ -1031,7 +1041,6 @@
     <string name="spoof_video_streams_about">پیامدهای جعل</string>
     <string name="spoof_video_streams_av1">اجازه‌دادن به AV1 در \"Android VR\" / \"visionOS\"</string>
     <string name="spoof_video_streams_client_type">کلاینت پیش‌فرض</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"ذخیره برای بعداً تماشا کردن"</string>
     <string name="stable_caption_blocks">بلاک‌های کپشن پایدار</string>
     <string name="stable_caption_blocks_summary">زیرنویس‌های خودکار تک‌زبانه را در بلوک‌های پایدار و خواندنی گروه‌بندی می‌کند. زیرنویس‌های دو زبانه همیشه از بلوک‌ها استفاده می‌کنند. برخی کلمات ممکن است پیش از گفته شدن ظاهر شوند</string>
     <string name="status_bar_translucency_default">پیش‌فرض</string>

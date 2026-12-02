@@ -90,7 +90,6 @@
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">Çəkmə zolağına uyğunlaşdır</string>
     <string name="custom_seekbar_thumb_scale_type_original">Orijinal ölçü</string>
     <string name="custom_seekbar_thumb_summary">Çəkmə cizgisi baş barmağını fərdi şəkil və ya animasiyalı GIF ilə əvəzlə</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow diqqətçəkən başlıqları və miniatürləri daha dəqiq və daha az sensasiyalı olan ictimai variantlarla əvəzləyir. Başlıqlar icma tərəfindən yazılır və səsverməyə qoyulur, miniatürlər isə videodan götürülmüş kadrlar olur
 
 ​Videolar parçalanmış video ID-sinin qısa prefiksi vasitəsilə sorğulanır, beləliklə server tam olaraq hansı videoya baxdığınızı bilə bilmir. Əgər videonun DeArrow miniatürü yoxdursa, orijinal və ya kadr çəkilişi göstərilir"</string>
@@ -314,6 +313,7 @@ Məhdudiyyətlər:
     <string name="hide_attributes_section_summary_off">"Seçilən yerlər, Oyunlar, Musiqi və qeyd edilən insanlar bölmələri görünür"</string>
     <string name="hide_attributes_section_summary_on">"Seçilən yerlər, Oyunlar, Musiqi və qeyd edilən insanlar bölmələri gizlədilir"</string>
     <string name="hide_auto_dubbed_label">\'Avtomatik dublyaj\' etiketini gizlət</string>
+    <string name="hide_auto_generated_chapters">Avtomatik yaradılan fəsilləri gizlət</string>
     <string name="hide_autoplay_preview">Avtomatik oynatma önizləməsini gizlət</string>
     <string name="hide_autoplay_preview_summary">Avtomatik oynatma önizləməsi gizlidir</string>
     <string name="hide_autoplay_preview_summary_off">"Avtomatik oynatma önizləməsi göstərilir"</string>
@@ -797,7 +797,6 @@ Açar sözlər video başlıqlarında görünən istənilən mətn ola bilər. @
     <string name="live_chat_translate_max_length_no_limit">Limitsiz</string>
     <string name="live_chat_translate_max_length_summary">Daha uzun mesajlar tərcümə olunmadan göstərilir</string>
     <string name="live_chat_translate_provider">Tərcümə təminatçısı</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Tərcümə üslubu</string>
     <string name="live_chat_translate_style_original_and_translated">Orijinal (tərcümə olunmuş)</string>
     <string name="live_chat_translate_style_translated_and_original">(Tərcümə olunmuş) orijinal</string>
@@ -850,8 +849,14 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="miniplayer_rounded_corners_summary_on">"Künclər dairəvidir"</string>
     <string name="miniplayer_type">Kiçik oynadıcı növü</string>
     <string name="miniplayer_type_default">İlkin</string>
+    <string name="miniplayer_type_disabled">Qapalı</string>
     <string name="miniplayer_type_minimal">Ən kiçik</string>
     <string name="miniplayer_type_minimal_2">Ən kiçik 2</string>
+    <string name="miniplayer_type_modern_1">Müasir 1</string>
+    <string name="miniplayer_type_modern_2">Müasir 2</string>
+    <string name="miniplayer_type_modern_3">Müasir 3</string>
+    <string name="miniplayer_type_modern_4">Müasir 4</string>
+    <string name="miniplayer_type_phone">Telefon</string>
     <string name="miniplayer_type_tablet">Avtomobil</string>
     <string name="miniplayer_width_dip">İlkin ölçü</string>
     <string name="miniplayer_width_dip_summary">​Ekrandakı başlanğıc ölçüsünü piksel olaraq təyin et</string>
@@ -911,7 +916,6 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="morphe_dearrow_vote_submit">"Təqdim et"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"<xliff:g id="arg1">%1$s</xliff:g> \'də kadr"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Miniatürlər"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Başlıqlar"</string>
     <string name="morphe_dearrow_vote_unverified">"Təsdiqlənməmiş"</string>
     <string name="morphe_dearrow_vote_upvoted">"Səs DeArrow-a təqdim edildi"</string>
@@ -1041,7 +1045,6 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="override_youtube_music_buttons_summary">Əsas YouTube Music tətbiqi əvəzinə üstünlük verdiyiniz musiqi tətbiqini açır</string>
     <string name="page_morphe_captions_screen_summary">Avtomatik titrləri və titr bazaların idarə et</string>
     <string name="page_morphe_captions_screen_title">Titrlər</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Kəşf et menyusunda hansı elementlər görünür seç</string>
     <string name="page_morphe_explore_menu_screen_title">Kəşf edin menyusu</string>
     <string name="page_morphe_hide_aislist_screen_summary">AiSList icma siyahısı tərəfindən süni intellekt ilə yaradılan məzmun kimi nişanlanmış kanallardan videoları gizlət</string>
@@ -1084,6 +1087,7 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="preferred_caption_language">Üstünlük verilmiş titr dili</string>
     <string name="preferred_caption_language_dialog">Üstünlük verilmiş titr dili</string>
     <string name="preferred_caption_language_summary">Hər video üçün avtomatik altyazı dilini seçir</string>
+    <string name="quality_auto">"Avtomatik"</string>
     <string name="quick_actions_top_margin">Sürətli fəaliyyətlərin yuxarı kənar boşluğu</string>
     <string name="quick_actions_top_margin_summary">Sürətli fəaliyyətlər cərgəsinin yuxarı kənar boşluğunu təyin et (0-32 dp)</string>
     <string name="reload_video">Videonu təkrar yüklə düyməsini göstər</string>
@@ -1266,6 +1270,7 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock müvəqqəti əlçatan deyil"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock müvəqqəti əlçatan deyil (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock müvəqqəti əlçatmazdır (API zaman aşımı)"</string>
+    <string name="revanced_sb_stats">Başlıqlar və miniatürlər təqdim olunur</string>
     <string name="revanced_sb_stats_connection_failure">"Statistika müvəqqəti mövcud deyil (API işləmir)"</string>
     <string name="revanced_sb_stats_reputation">"Nüfuzunuz: &lt;b&gt;<xliff:g id="arg1">%1$.2f</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_saved">"İnsanları &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; bölümdən azad etdiniz"</string>
@@ -1424,6 +1429,7 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="sb_square_layout_summary">Düymələr və idarəedicilər kvadratdır</string>
     <string name="sb_square_layout_summary_off">"Düymələr və idarəedicilər dairəvidir"</string>
     <string name="sb_square_layout_summary_on">"Düymələr və idarəedicilər kvadratdır"</string>
+    <string name="sb_stats">Başlıqlar və miniatürlər təqdim olunur</string>
     <string name="sb_toast_on_connection_error">API əlçatan deyilsə ani bildirişi göstər</string>
     <string name="sb_toast_on_connection_error_summary">SponsorBlock əlçatan deyilsə bildiriş göstərilir</string>
     <string name="sb_toast_on_connection_error_summary_off">"SponsorBlock əlçatan deyilsə, bildiriş göstərilmir"</string>
@@ -1464,7 +1470,6 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="section_morphe_aislist_submit_category_title">Süni intellekt kanallarını bildir</string>
     <string name="section_morphe_captions_screen_title">Titrlər</string>
     <string name="section_morphe_dearrow_submitting_title">Başlıqlar və miniatürlər təqdim olunur</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Kəşf edin menyusu</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Bloklama siyahısı: Yüksək etibarlılıq</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Xəbərdarlıq siyahısı: Orta dərəcədə etibarlılıq</string>
@@ -1473,9 +1478,11 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="section_morphe_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Fərdi filtr</string>
+    <string name="section_revanced_sb_stats">Başlıqlar və miniatürlər təqdim olunur</string>
     <string name="section_sb_appearance_title">Görünüş</string>
     <string name="section_sb_create_segment_title">Yeni bölümlər yaradılır</string>
     <string name="section_sb_diff_segments_title">Bölüm davranışını dəyişdir</string>
+    <string name="section_stats_title">Başlıqlar və miniatürlər təqdim olunur</string>
     <string name="settings_menu_filter">Ayarlar menyusu filtri</string>
     <string name="settings_menu_filter_summary">Standart tətbiq ayarları ekranındakı elementləri görünən adları ilə gizlət</string>
     <string name="shorts_autoplay_background">Fonda avtomatik oynatma</string>
@@ -1508,7 +1515,6 @@ Oynatma ilişə bilər və ya kadrlar buraxıla bilər"</string>
     <string name="spoof_video_streams_av1_summary_off">"Video kodlayıcı AVC (H.264) və ya VP9-dur"</string>
     <string name="spoof_video_streams_av1_summary_on">"Video kodlayıcı AVC (H.264), VP9 və ya AV1-dir\n\nOynatma ilişə bilər və ya kadrlar buraxıla bilər"</string>
     <string name="spoof_video_streams_client_type">İlkin qəbuledici</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Sonra izləmək üçün saxla"</string>
     <string name="stable_caption_blocks">Stabil titr blokları</string>
     <string name="stable_caption_blocks_summary">Tək dilli, avtomatik titrləri sabit, rahat oxunan bloklarda qruplaşdırır. İkidilli altyazılar həmişə blokları istifadə edir. Bəzi sözlər deyilməzdən əvvəl görünə bilər</string>
     <string name="status_bar_translucency_default">İlkin</string>

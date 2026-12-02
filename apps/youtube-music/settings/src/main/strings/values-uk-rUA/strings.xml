@@ -7,7 +7,8 @@
     <string name="app_info">Про застосунок</string>
     <string name="app_info_summary">Натисніть , щоб перевірити назву, версію, патч і коли пропатчено</string>
     <string name="app_refresh_rate_default">Типова</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Анімована обкладинка Apple Music</string>
+    <string name="apple_music_artwork_summary">Показує анімовані обкладинки альбомів у програвачі. Для пошуку надсилає назви пісень, імена виконавців, назви альбомів і країну пристрою до Apple Music, зокрема під час фонового відтворення. Apple також отримує вашу IP-адресу. Обкладинки кешуються на цьому пристрої</string>
     <string name="change_action_bar_position">Змінити положення панелі дій</string>
     <string name="change_action_bar_position_summary">Переміщує панель дій під кнопку відтворення</string>
     <string name="change_miniplayer_color">Змінити колір мініплеєра</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Музика, яка сподобалась</string>
     <string name="change_start_page_podcasts">Подкасти</string>
     <string name="change_start_page_samples">Семпли</string>
+    <string name="change_start_page_search">Пошук на YouTube</string>
     <string name="change_start_page_subscriptions">"Підписки"</string>
     <string name="change_start_page_summary">Виберіть сторінку з якої буде стартувати застосунок</string>
     <string name="crossfade_about">Інформація</string>
@@ -79,7 +81,6 @@
     <string name="dark_theme">Тема застосунку</string>
     <string name="dark_theme_custom_color">Користувацький колір теми</string>
     <string name="dark_theme_custom_color_summary">Використовується, коли вибрано Користувацький</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">Типова швидкість відтворення</string>
     <string name="default_video_quality_mobile">Типова якість відео в мобільній мережі</string>
     <string name="default_video_quality_wifi">Типова якість відео в Wi-Fi мережі</string>
@@ -287,11 +288,13 @@
     <string name="lyrics_allow_transliteration_summary">Дозволити нелатинські читання з джерела тексту пісні; якщо вимкнено, залишати лише латинські літери, літери з діакритикою та цифри тонів</string>
     <string name="lyrics_blur_inactive">Розмиття неактивних рядків</string>
     <string name="lyrics_blur_inactive_summary">М\'яко розмиває кожен рядок, який зараз не співається, і чим далі рядок, тим сильніше розмиття (Android 12 і новіше). До Android 12 неактивні рядки залишаються чіткими</string>
+    <string name="lyrics_caption_cookies">Файли cookie субтитрів</string>
     <string name="lyrics_clear_cache">Очистити збережені тексти пісень</string>
     <string name="lyrics_credit_line_regex">Маркери інформаційного рядка</string>
     <string name="lyrics_credit_line_regex_summary">Якщо тексти пісень неправильно відфільтровано вниз, налаштуйте або очистіть це. Маркери, розділені комами: рядки, що містять маркер, за яким іде двокрапка, показуються як інформація про авторів унизу. Залиште порожнім, щоб вимкнути</string>
     <string name="lyrics_custom_regex">Регулярний вираз для метаданих</string>
     <string name="lyrics_custom_regex_summary">Регулярний вираз, застосований до назв, виконавців та альбомів перед пошуком тексту пісні та при оцінці відповідності двох назв. Залиште порожнім, щоб вимкнути обидва. Типове значення видаляє типове сміття, наприклад \"Official Video\", \"Remaster\", \"【插曲】\" та \"- Topic\"</string>
+    <string name="lyrics_deepl_api_key">Ключ API DeepL</string>
     <string name="lyrics_duet_opposite_side">Вирівнювання дуету з протилежних боків</string>
     <string name="lyrics_duet_opposite_side_summary">Розміщує другого виконавця на протилежному краї в піснях-дуетах. Вимкніть, щоб обидва виконавці були з одного боку</string>
     <string name="lyrics_dynamic_background">Динамічний фон</string>
@@ -400,7 +403,6 @@
     <string name="morphe_app_refresh_rate_default">"Типова"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Якщо це не працює, спробуйте примусово закрити MicroG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Вставте cookie media-user-token із music.apple.com\n\nКроки:\n1. Увійдіть на music.apple.com як користувач-учасник\n2. Відкрийте DevTools → Application → Cookies → music.apple.com\n3. Скопіюйте значення \"media-user-token\""</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token очищено"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: недійсний media-user-token - перевірте і спробуйте ще раз"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token збережено"</string>
@@ -429,7 +431,6 @@
     <string name="morphe_music_crossfade_resumed_toast">"Плавний перехід відновлено"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Режим відео недоступний, поки плавний перехід увімкнено"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Вставте cookie arl із Deezer\n\nКроки:\n1. Увійдіть на deezer.com\n2. Відкрийте DevTools → Application → Cookies → deezer.com\n3. Скопіюйте значення \"arl\""</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl очищено"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: недійсний arl - перевірте і спробуйте ще раз"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl збережено"</string>
@@ -600,7 +601,6 @@
     <string name="morphe_music_navigation_bar_glass_size_width">"Максимальна ширина"</string>
     <string name="morphe_music_scrobbling_log_out">"Вийти"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Вставте cookie sp_dc зі Spotify\n\nКроки:\n1. Увійдіть на open.spotify.com\n2. Відкрийте DevTools → Application → Cookies → open.spotify.com\n3. Скопіюйте значення \"sp_dc\""</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc очищено"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: недійсний sp_dc - перевірте і спробуйте ще раз"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc збережено"</string>
@@ -629,6 +629,7 @@
     <string name="navigation_bar_glass_hide_indicator_summary">Приховує закруглене підсвічування за вибраною кнопкою скляної панелі навігації</string>
     <string name="navigation_bar_glass_light">"Світле скло"</string>
     <string name="navigation_bar_glass_light_summary">Робить скляну панель навігації білою замість темної, щоб скло було світлішим і прозорішим</string>
+    <string name="navigation_bar_glass_opacity_summary">Налаштовує рівень прозорості скляної панелі навігації (0 - прозора, 100 - непрозора)</string>
     <string name="navigation_bar_glass_size">Розмір і стиль скляної панелі навігації</string>
     <string name="navigation_bar_glass_size_summary">Налаштуйте висоту, ширину, відступ між кнопками, непрозорість і яскравість краю скляної панелі навігації з попереднім переглядом. Кнопки, які не вміщуються в ширину екрана, приховуються</string>
     <string name="navigation_bar_glass_summary">Показує панель навігації як плаваючу закруглену напівпрозору капсулу</string>
@@ -647,9 +648,6 @@
     <string name="page_revanced_preference_screen_misc_title">Різне</string>
     <string name="page_revanced_preference_screen_navigation_title">Панель навігації</string>
     <string name="page_revanced_preference_screen_player_title">Плеєр</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Повернути ім\'я користувача YouTube</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Відео</string>
     <string name="remember_playback_speed_last_selected">Запам\'ятовувати зміни швидкості відтворення</string>
     <string name="remember_playback_speed_last_selected_summary">Запам\'ятовує останню вибрану швидкість відтворення</string>
@@ -757,6 +755,17 @@
     <string name="revanced_sb_segments_sponsor_sum">"Рекламні інтеграції, реферальні посилання і пряма реклама. Не для самореклами або рекомендацій різних подій / творців / сайтів / продуктів, які подобаються автору відео"</string>
     <string name="revanced_sb_skip_automatically">"Пропустити автоматично"</string>
     <string name="revanced_sb_skip_automatically_once">"Пропустити один раз"</string>
+    <string name="revanced_sb_skip_button_filler">"Пропустити дотичне"</string>
+    <string name="revanced_sb_skip_button_hook">"Пропустити зачіпку"</string>
+    <string name="revanced_sb_skip_button_interaction">"Пропустити взаємодію"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Пропустити вступ"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Пропустити паузу"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Пропустити без музики"</string>
+    <string name="revanced_sb_skip_button_outro">"Пропустити закінчення"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Пропустити прев\'ю"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Пропустити підсумок"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Пропустити саморекламу"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Пропустити спонсор"</string>
     <string name="revanced_sb_skip_ignore">"Вимкнути"</string>
     <string name="revanced_sb_skipped_filler">"Пропущено дотичну тему"</string>
     <string name="revanced_sb_skipped_hook">"Пропущено зачіпку"</string>
@@ -773,10 +782,19 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock тимчасово не доступний"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock тимчасово недоступний (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock тимчасово недоступний (тайм-аут API)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Неможливо надіслати сегмент\nВін вже існує"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Неможливо надіслати сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Неможливо надіслати сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Неможливо надіслати сегмент. Частота обмежена (занадто багато від одного користувача або IP)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock тимчасово не працює"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Не вдалося надіслати сегмент (статус: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Сегмент успішно надіслано"</string>
     <string name="revanced_settings_import_copy">"Копіювати"</string>
     <string name="revanced_settings_import_reset">"Налаштування RVX скинуто до типових"</string>
     <string name="revanced_settings_reset">"Скинути"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Невірна версія підміни: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"Версія застосунку буде підмінено до старішої версії\n\nЦе змінить вигляд і функції застосунку, але можуть виникнути невідомі побічні ефекти\n\nЯкщо пізніше вимкнути, рекомендується очистити дані застосунку, щоб запобігти помилкам інтерфейсу"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"У клієнта JavaScript може виникнути невелика затримка при запуску відео через необхідність декодування шаблону n-sig\n\nІноді шаблон n-sig не вдається декодувати, через що відео починається із запізненням або трансляція відео затинається\n\nЦе можна легко вирішити, натиснувши \'Кнопку перезавантаження відео\' у плеєрі, щоб перезавантажити відео\n\n(Необхідні умови: \'Показувати кнопку перезавантаження відео\' і \'Завжди показувати кнопку перезавантаження відео\' увімкнені)\n\nСеред клієнтів JavaScript рекомендується Простий TV"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike повертає кількість дизлайків, яку YouTube приховав у 2021 році. Дані беруться з архіву, створеного до видалення, а для новіших відео оцінюються за голосами користувачів розширення, тож вони приблизні й оновлюються кожні кілька днів
 
@@ -791,7 +809,6 @@
     <string name="ryd_estimated_like_summary">Показує приблизну кількість лайків на відео, де автор вимкнув лайки</string>
     <string name="ryd_toast_on_connection_error">Показувати сповіщення про помилки з’єднання</string>
     <string name="ryd_toast_on_connection_error_summary">Показує сповіщення, коли сервер Return YouTube Dislike недоступний</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Дані надаються SponsorBlock API. Натисніть тут, щоб дізнатися більше та побачити завантаження для інших платформ</string>
     <string name="sb_api_url">Змінити URL-адресу API</string>
     <string name="sb_api_url_summary">Адреса, яку SponsorBlock використовує для звернень до сервера. Не змінюйте це, якщо не знаєте, що робите</string>
@@ -828,6 +845,7 @@
     <string name="sb_category_self_promo_color_summary">"Подібно до \"Спонсор\", за винятком неоплачуваної або самореклами. Включає секції про товари, пожертви або інформацію про те, з ким вони співпрацювали"</string>
     <string name="sb_category_self_promo_summary">Подібно до \"Спонсор\", за винятком неоплачуваної або самореклами. Включає секції про товари, пожертви або інформацію про те, з ким вони співпрацювали</string>
     <string name="sb_category_sponsor">Спонсор</string>
+    <string name="sb_category_sponsor_color">Спонсор</string>
     <string name="sb_category_sponsor_color_summary">"Рекламні інтеграції, реферальні посилання і пряма реклама. Не для самореклами або рекомендацій різних подій / творців / сайтів / продуктів, які подобаються автору відео"</string>
     <string name="sb_category_sponsor_summary">Рекламні інтеграції, реферальні посилання і пряма реклама. Не для самореклами або рекомендацій різних подій / творців / сайтів / продуктів, які подобаються автору відео</string>
     <string name="sb_enabled">Увімкнути SponsorBlock</string>
@@ -863,7 +881,6 @@
     <string name="spoof_app_version_target">Підмінити версію застосунку на</string>
     <string name="spoof_app_version_target_summary">Виберіть зі списку цільову версію для підміни</string>
     <string name="spoof_video_streams_client_type">Типовий клієнт</string>
-    <string name="spotify_token">Spotify SpDc</string>
     <string name="theme_entry_amoled_black">AMOLED Чорний</string>
     <string name="theme_entry_classic_youtube">Класична (Старий YouTube)</string>
     <string name="theme_entry_dark_blue">Темно-синій</string>
@@ -877,28 +894,4 @@
     <string name="theme_entry_material_you_secondary">Material You - Вторинний</string>
     <string name="theme_entry_material_you_tertiary">Material You - Третинний</string>
     <string name="theme_entry_modern_youtube">Сучасний YouTube</string>
-    <string name="change_start_page_search">Пошук на YouTube</string>
-    <string name="navigation_bar_glass_opacity_summary">Налаштовує рівень прозорості скляної панелі навігації (0 - прозора, 100 - непрозора)</string>
-    <string name="revanced_sb_skip_button_filler">"Пропустити дотичне"</string>
-    <string name="revanced_sb_skip_button_hook">"Пропустити зачіпку"</string>
-    <string name="revanced_sb_skip_button_interaction">"Пропустити взаємодію"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Пропустити вступ"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Пропустити паузу"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Пропустити без музики"</string>
-    <string name="revanced_sb_skip_button_outro">"Пропустити закінчення"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Пропустити прев\'ю"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Пропустити підсумок"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Пропустити саморекламу"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Пропустити спонсор"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Неможливо надіслати сегмент\nВін вже існує"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Неможливо надіслати сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Неможливо надіслати сегмент: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Неможливо надіслати сегмент. Частота обмежена (занадто багато від одного користувача або IP)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock тимчасово не працює"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Не вдалося надіслати сегмент (статус: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Сегмент успішно надіслано"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"Версія застосунку буде підмінено до старішої версії\n\nЦе змінить вигляд і функції застосунку, але можуть виникнути невідомі побічні ефекти\n\nЯкщо пізніше вимкнути, рекомендується очистити дані застосунку, щоб запобігти помилкам інтерфейсу"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"У клієнта JavaScript може виникнути невелика затримка при запуску відео через необхідність декодування шаблону n-sig\n\nІноді шаблон n-sig не вдається декодувати, через що відео починається із запізненням або трансляція відео затинається\n\nЦе можна легко вирішити, натиснувши \'Кнопку перезавантаження відео\' у плеєрі, щоб перезавантажити відео\n\n(Необхідні умови: \'Показувати кнопку перезавантаження відео\' і \'Завжди показувати кнопку перезавантаження відео\' увімкнені)\n\nСеред клієнтів JavaScript рекомендується Простий TV"</string>
-    <string name="sb_category_sponsor_color">Спонсор</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

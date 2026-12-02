@@ -71,6 +71,7 @@ Ketuk dan tahan untuk beralih jenis informasi yang ditambahkan"</string>
     <string name="change_form_factor_large_width_dp">Tablet (Minimal 600 dp)</string>
     <string name="change_form_factor_small">Ponsel</string>
     <string name="change_form_factor_small_width_dp">Tablet</string>
+    <string name="change_form_factor_unknown">Tidak diketahui</string>
     <string name="change_player_flyout_menu_toggle">Ubah jenis sakelar</string>
     <string name="change_player_flyout_menu_toggle_summary">Pengalih teks digunakan</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Sakelar tombol digunakan"</string>
@@ -157,7 +158,6 @@ Keterbatasan: Tombol Kembali pada bilah alat mungkin tidak berfungsi"</string>
     <string name="dark_theme">Tema gelap</string>
     <string name="dark_theme_custom_color">Warna tema gelap Kustom</string>
     <string name="dark_theme_custom_color_summary">Digunakan saat Kustom dipilih</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow mengganti judul dan thumbnail clickbait dengan yang berasal dari crowdsource yang lebih akurat dan kurang sensasional. Judul ditulis dan dipilih oleh komunitas, dan thumbnail adalah bingkai yang diambil dari video
 
 Video diminta dengan awalan pendek dari ID video yang di-hash, sehingga server tidak dapat mengetahui dengan pasti video mana yang Anda lihat. Jika video tidak memiliki thumbnail DeArrow, yang asli atau tangkapan diam akan ditampilkan"</string>
@@ -541,7 +541,7 @@ Masalah yang diketahui: Terkadang overlay geser muncul sebelum beralih ke mode l
     <string name="gemini_transcribe_subtitles_font_size_summary">q</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG tidak memiliki izin untuk berjalan di latar belakang\n\nIkuti panduan \"Don\'t kill my app\" untuk ponsel Anda dan terapkan instruksi ke pemasangan MicroG Anda\n\nIni diperlukan agar aplikasi berfungsi"</string>
     <string name="gms_core_dialog_open_website_text">"Buka situs web"</string>
-    <string name="gms_core_offline_account_login_error">"Jika Anda baru saja mengubah detail login akun Anda, maka uninstal dan instal ulang GmsCore"</string>
+    <string name="gms_core_offline_account_login_error">Jika Anda baru saja mengubah detail login akun Anda, maka uninstal dan instal ulang GmsCore</string>
     <string name="google_vot_auto_translate_summary_off">"Ketuk tombol terjemahan untuk memulai terjemahan Google"</string>
     <string name="google_vot_caption_language">Bahasa</string>
     <string name="google_vot_enabled">Terjemahan sulih suara</string>
@@ -603,6 +603,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
     <string name="hide_attributes_section_summary_off">"Bagian tempat Unggulan, Game, Musik, dan disebutkan Orang ditampilkan"</string>
     <string name="hide_attributes_section_summary_on">"Bagian tempat Unggulan, Game, Musik, dan disebutkan Orang disembunyikan"</string>
     <string name="hide_auto_dubbed_label">Sembunyikan label \'Sulih suara Otomatis\'</string>
+    <string name="hide_auto_generated_chapters">Sembunyikan bab yang dibuat otomatis</string>
     <string name="hide_autoplay_preview">Sembunyikan pratinjau putar otomatis</string>
     <string name="hide_autoplay_preview_summary">Pratinjau putar otomatis disembunyikan</string>
     <string name="hide_autoplay_preview_summary_off">"Pratinjau putar otomatis ditampilkan"</string>
@@ -634,6 +635,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
     <string name="hide_category_bar_in_related_videos_summary_on">"Disembunyikan di video terkait"</string>
     <string name="hide_channel_buttons">Sembunyikan tombol saluran</string>
     <string name="hide_channel_buttons_summary">Menyembunyikan tombol seperti Subscribe, Lihat Saluran, Komunitas, dan YouTube Music dari profil saluran di hasil penelusuran</string>
+    <string name="hide_channel_guidelines">Sembunyikan pedoman saluran</string>
     <string name="hide_channel_tab">Aktifkan penyaring tab saluran</string>
     <string name="hide_channel_tab_filter_strings">Penyaring tab saluran</string>
     <string name="hide_channel_tab_filter_strings_summary">Masukkan nama tab saluran yang ingin Anda saring, dipisahkan dengan baris baru</string>
@@ -667,6 +669,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
     <string name="hide_comments_create_a_short_button_summary">Tombol Buat Short disembunyikan</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Tombol Buat Short ditampilkan"</string>
     <string name="hide_comments_create_ashort_button_summary_on">"Tombol Buat Short disembunyikan"</string>
+    <string name="hide_comments_emoji_and_timestamp_buttons">Sembunyikan tombol emoji dan stempel waktu</string>
     <string name="hide_comments_section">Sembunyikan bagian komentar</string>
     <string name="hide_comments_section_in_home_feed">Sembunyikan bagian komentar di feed Beranda</string>
     <string name="hide_comments_section_in_home_feed_summary">Bagian komentar di bawah video di umpan Beranda disembunyikan</string>
@@ -711,6 +714,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
     <string name="hide_dislike_button_summary">Tombol Tidak Suka disembunyikan</string>
     <string name="hide_dislike_button_summary_off">"Tombol Tidak Suka ditampilkan"</string>
     <string name="hide_dislike_button_summary_on">"Tombol Tidak Suka disembunyikan"</string>
+    <string name="hide_double_tap_overlay_filter">Sembunyikan penyaring hamparan ketuk dua kali</string>
     <string name="hide_download_button">Sembunyikan tombol Unduh</string>
     <string name="hide_download_button_summary">Tombol unduh disembunyikan</string>
     <string name="hide_download_button_summary_off">"Tombol unduh ditampilkan"</string>
@@ -930,10 +934,12 @@ Kata kunci dapat berupa teks apa pun yang muncul dalam judul video. Kata kunci @
     <string name="hide_player_captions_button_summary">Tombol teks disembunyikan</string>
     <string name="hide_player_captions_button_summary_off">"Tombol teks ditampilkan"</string>
     <string name="hide_player_captions_button_summary_on">"Tombol teks disembunyikan"</string>
+    <string name="hide_player_cast_button">Sembunyikan tombol Cast</string>
     <string name="hide_player_control_buttons_background">Sembunyikan latar belakang kontrol pemutar</string>
     <string name="hide_player_control_buttons_background_summary">Latar belakang kontrol pemutar disembunyikan</string>
     <string name="hide_player_control_buttons_background_summary_off">"Latar belakang kontrol pemutar ditampilkan"</string>
     <string name="hide_player_control_buttons_background_summary_on">"Latar belakang kontrol pemutar disembunyikan"</string>
+    <string name="hide_player_flyout_menu_captions">Sembunyikan menu Teks</string>
     <string name="hide_player_flyout_menu_enhanced_bitrate">Sembunyikan menu 1080p Premium</string>
     <string name="hide_player_flyout_menu_enhanced_bitrate_summary">Menu Premium 1080p disembunyikan</string>
     <string name="hide_player_flyout_menu_enhanced_bitrate_summary_off">"Menu Premium 1080p ditampilkan"</string>
@@ -943,6 +949,8 @@ Kata kunci dapat berupa teks apa pun yang muncul dalam judul video. Kata kunci @
     <string name="hide_player_flyout_menu_help_summary_off">"Membantu &amp; menu umpan balik ditampilkan"</string>
     <string name="hide_player_flyout_menu_help_summary_on">"Menu bantuan &amp; umpan balik disembunyikan"</string>
     <string name="hide_player_flyout_menu_quality">Sembunyikan menu Kualitas</string>
+    <string name="hide_player_flyout_menu_report">Sembunyikan menu Laporkan</string>
+    <string name="hide_player_flyout_menu_sleep_timer">Sembunyikan menu Waktu tidur</string>
     <string name="hide_player_flyout_menu_stats_for_nerds">Sembunyikan menu Informasi statistik</string>
     <string name="hide_player_flyout_menu_stats_for_nerds_summary">Menu Informasi statistik disembunyikan</string>
     <string name="hide_player_flyout_menu_stats_for_nerds_summary_on">"Menu Informasi statistik disembunyikan"</string>
@@ -956,6 +964,7 @@ Batasan: Semua tombol hamparan mungkin akan disembunyikan setelah video berakhir
     <string name="hide_player_popup_ads_summary">Iklan popup pemutar disembunyikan</string>
     <string name="hide_player_popup_ads_summary_off">"Iklan popup pemutar ditampilkan"</string>
     <string name="hide_player_popup_ads_summary_on">"Iklan popup pemutar disembunyikan"</string>
+    <string name="hide_playlist_button">Sembunyikan tombol Simpan</string>
     <string name="hide_podcasts_menu">Sembunyikan menu Podcast</string>
     <string name="hide_post_comment_button">Sembunyikan tombol Komentar</string>
     <string name="hide_post_comments_preview">Sembunyikan pratinjau komentar</string>
@@ -981,6 +990,7 @@ Batasan: Semua tombol hamparan mungkin akan disembunyikan setelah video berakhir
     <string name="hide_quick_actions_dislike_button_summary_on">"Tombol Tidak Suka disembunyikan"</string>
     <string name="hide_quick_actions_live_chat_button">Sembunyikan tombol \'Live chat\'</string>
     <string name="hide_quick_actions_more_button">Sembunyikan tombol Lainnya</string>
+    <string name="hide_quick_actions_save_to_playlist_button">Sembunyikan tombol Simpan</string>
     <string name="hide_quick_actions_share_button">Sembunyikan tombol Bagikan</string>
     <string name="hide_quick_actions_summary">Tindakan cepat dalam layar penuh disembunyikan</string>
     <string name="hide_quick_actions_summary_off">"Tindakan cepat dalam layar penuh ditampilkan"</string>
@@ -1068,6 +1078,7 @@ Batasan: Semua tombol hamparan mungkin akan disembunyikan setelah video berakhir
     <string name="hide_shorts_remix_button_summary">Tombol remix disembunyikan</string>
     <string name="hide_shorts_remix_button_summary_off">"Tombol remix ditampilkan"</string>
     <string name="hide_shorts_remix_button_summary_on">"Tombol remix disembunyikan"</string>
+    <string name="hide_shorts_save_button">Sembunyikan tombol Simpan</string>
     <string name="hide_shorts_share_button">Sembunyikan tombol Bagikan</string>
     <string name="hide_shorts_shelf_channel">Sembunyikan di saluran</string>
     <string name="hide_shorts_shelf_channel_summary_off">"Ditampilkan di saluran"</string>
@@ -1153,6 +1164,7 @@ Batasan: Semua tombol hamparan mungkin akan disembunyikan setelah video berakhir
     <string name="hide_timed_reactions_summary">Reaksi terjadwal disembunyikan</string>
     <string name="hide_timed_reactions_summary_off">"Reaksi terjadwal ditampilkan"</string>
     <string name="hide_timed_reactions_summary_on">"Reaksi terjadwal disembunyikan"</string>
+    <string name="hide_toolbar_cast_button">Sembunyikan tombol Cast</string>
     <string name="hide_toolbar_notification_button">Sembunyikan tombol notifikasi</string>
     <string name="hide_toolbar_notification_button_summary">Tombol notifikasi di sembunyikan</string>
     <string name="hide_toolbar_notification_button_summary_off">"Tombol notifikasi di tampilkan"</string>
@@ -1206,6 +1218,7 @@ Keterbatasan:
     <string name="hide_visual_spacer_summary">Pemisah visual disembunyikan</string>
     <string name="hide_visual_spacer_summary_off">"Pemisah visual ditampilkan"</string>
     <string name="hide_visual_spacer_summary_on">"Pemisah visual disembunyikan"</string>
+    <string name="hide_voice_search_button">Sembunyikan tombol pencarian suara</string>
     <string name="hide_web_search_results">Sembunyikan hasil pencarian web</string>
     <string name="hide_web_search_results_summary">Hasil pencarian web disembunyikan</string>
     <string name="hide_web_search_results_summary_off">"Hasil pencarian web ditampilkan"</string>
@@ -1224,6 +1237,7 @@ Keterbatasan:
     <string name="hide_youtube_premium_menu">Sembunyikan menu YouTube Premium</string>
     <string name="hide_youtube_studio_menu">Sembunyikan menu YouTube Studio</string>
     <string name="hide_youtube_works_menu">Sembunyikan menu \'Cara YouTube bekerja\'</string>
+    <string name="icon_custom">Kustom</string>
     <string name="language_default">Bahasa aplikasi</string>
     <string name="language_en">Inggris\n<small>English</small></string>
     <string name="language_ja">Jepang\n<small>日本語</small></string>
@@ -1247,7 +1261,6 @@ Keterbatasan:
     <string name="live_chat_translate_max_length_no_limit">Tanpa batas</string>
     <string name="live_chat_translate_max_length_summary">Pesan yang lebih panjang ditampilkan tanpa diterjemahkan</string>
     <string name="live_chat_translate_provider">Penyedia terjemahan</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Gaya terjemahan</string>
     <string name="live_chat_translate_style_original_and_translated">Asli (diterjemahkan)</string>
     <string name="live_chat_translate_style_translated_and_original">(Diterjemahkan) asli</string>
@@ -1301,8 +1314,14 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="miniplayer_rounded_corners_summary_on">"Sudutnya membulat"</string>
     <string name="miniplayer_type">Jenis pemutar mini</string>
     <string name="miniplayer_type_default">Bawaan</string>
+    <string name="miniplayer_type_disabled">Dinonaktifkan</string>
     <string name="miniplayer_type_minimal">Minimal</string>
     <string name="miniplayer_type_minimal_2">Minimal 2</string>
+    <string name="miniplayer_type_modern_1">Modern 1</string>
+    <string name="miniplayer_type_modern_2">Modern 2</string>
+    <string name="miniplayer_type_modern_3">Modern 3</string>
+    <string name="miniplayer_type_modern_4">Modern 4</string>
+    <string name="miniplayer_type_phone">Ponsel</string>
     <string name="miniplayer_type_tablet">Otomotif</string>
     <string name="miniplayer_width_dip">Ukuran bawaan</string>
     <string name="miniplayer_width_dip_summary">Atur ukuran awal di layar, dalam piksel</string>
@@ -1362,7 +1381,6 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="morphe_dearrow_vote_submit">"Kirim"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Frame pada <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Thumbnail"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Judul"</string>
     <string name="morphe_dearrow_vote_unverified">"Belum terverifikasi"</string>
     <string name="morphe_dearrow_vote_upvoted">"Vote telah dikirim ke DeArrow"</string>
@@ -1386,6 +1404,7 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="morphe_livestream_dvr_summary">"Mengizinkan pencarian di semua siaran langsung, bahkan yang biasanya membatasi fitur tersebut"</string>
     <string name="morphe_music_package_name">Nama paket aplikasi musik</string>
     <string name="morphe_music_package_name_summary">Nama paket aplikasi musik yang terinstal</string>
+    <string name="morphe_navigation_bar_glass_size_bottom_spacing">Jarak bawah</string>
     <string name="morphe_navigation_bar_glass_size_button_spacing">"Jarak tombol"</string>
     <string name="morphe_navigation_bar_glass_size_buttons_shown">"Tombol yang ditampilkan: <xliff:g id="arg1">%1$d</xliff:g> dari <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="morphe_navigation_bar_glass_size_height">"Tinggi"</string>
@@ -1429,10 +1448,12 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Mode imersif 360° VR tidak tersedia"</string>
     <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Volume stabil tidak tersedia"</string>
     <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Masuk ke Android VR diperlukan"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Mengaktifkan opsi ini mungkin menggunakan perangkat lunak decoding AV1\n\nPemutaran video dengan AV1 mungkin tersendat atau kehilangan bingkai"</string>
+    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Mengaktifkan opsi ini mungkin menggunakan perangkat lunak decoding AV1
+
+Pemutaran video dengan AV1 mungkin tersendat atau kehilangan bingkai"</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Saat ini sedang masuk ke \'Android VR\'"</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Keluar"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Mematikan setelan ini dapat menyebabkan masalah pemutaran"</string>
+    <string name="morphe_spoof_video_streams_user_dialog_message">Mematikan setelan ini dapat menyebabkan masalah pemutaran</string>
     <string name="morphe_video_action_bar_layout_user_dialog_message">"Batasan: Tata letak Klasik kembali ke overlay \'Video lainnya\' gaya lama"</string>
     <string name="morphe_video_quality_prioritize_dialog">"Jika setelan ini dimatikan, maka video lama tidak dapat menampilkan pilihan kualitas video"</string>
     <string name="morphe_vot_caption_language_title">"Bahasa"</string>
@@ -1462,9 +1483,11 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="morphe_vot_voice_gender_female_multilingual">"Wanita multibahasa"</string>
     <string name="morphe_vot_voice_gender_male">"Pria"</string>
     <string name="morphe_vot_voice_gender_male_multilingual">"Pria multibahasa"</string>
+    <string name="native_downloads">Unduhan asli</string>
     <string name="navigation_bar_animations">Aktifkan animasi bilah navigasi</string>
     <string name="navigation_bar_animations_summary">Menganimasikan transisi saat beralih antar tab</string>
     <string name="navigation_bar_glass">Aktifkan bilah navigasi kaca</string>
+    <string name="navigation_bar_glass_bottom_spacing">Jarak bawah</string>
     <string name="navigation_bar_glass_button_spacing">Jarak tombol</string>
     <string name="navigation_bar_glass_edge">Tepi bilah navigasi kaca</string>
     <string name="navigation_bar_glass_edge_summary">Menggambar tepi cahaya di sekitar bilah navigasi kaca</string>
@@ -1501,7 +1524,6 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="override_youtube_music_buttons_summary">Membuka aplikasi musik pilihan Anda daripada aplikasi bawaan YouTube Music</string>
     <string name="page_morphe_captions_screen_summary">Kelola teks otomatis dan cookie teks</string>
     <string name="page_morphe_captions_screen_title">Teks</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Pilih komponen mana yang akan ditampilkan di menu eksplorasi</string>
     <string name="page_morphe_explore_menu_screen_title">Menu eksplorasi</string>
     <string name="page_morphe_hide_aislist_screen_summary">Sembunyikan video dari saluran yang ditandai sebagai konten buatan AI oleh daftar komunitas AiSList</string>
@@ -1529,8 +1551,15 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="page_revanced_preference_screen_general_title">Umum</string>
     <string name="page_revanced_preference_screen_haptic_feedback_summary">Nonaktifkan atau aktifkan umpan balik haptik</string>
     <string name="page_revanced_preference_screen_haptic_feedback_title">Umpan balik haptik</string>
+    <string name="page_revanced_preference_screen_miniplayer_title">Pemutar mini</string>
+    <string name="page_revanced_preference_screen_misc_title">Lain-lain</string>
+    <string name="page_revanced_preference_screen_navigation_bar_title">Bilah Navigasi</string>
+    <string name="page_revanced_preference_screen_player_title">Pemutar</string>
     <string name="page_revanced_preference_screen_video_filter_summary">Sembunyikan video berdasarkan kata kunci atau penayangan</string>
     <string name="page_revanced_preference_screen_video_filter_title">Penyaring video</string>
+    <string name="page_revanced_preference_screen_video_title">Video</string>
+    <string name="patch_information_custom_branding">Branding kustom</string>
+    <string name="patch_information_settings">"Pengaturan"</string>
     <string name="pip_flyout_button">Tampilkan menu Picture-in-Picture</string>
     <string name="pip_overlay_button">Tampilkan tombol Picture-in-Picture</string>
     <string name="playback_audio_time_stretching">Perpanjangan waktu audio</string>
@@ -1560,6 +1589,7 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="preferred_caption_language">Bahasa teks pilihan</string>
     <string name="preferred_caption_language_dialog">Bahasa teks pilihan</string>
     <string name="preferred_caption_language_summary">Memilih bahasa teks secara otomatis untuk setiap video</string>
+    <string name="quality_auto">"Otomatis"</string>
     <string name="quick_actions_top_margin">Batas atas tindakan cepat</string>
     <string name="quick_actions_top_margin_summary">Tetapkan batas atas bilah tindakan cepat (0-32 dp)</string>
     <string name="reload_video">Tampilkan tombol muat ulang video</string>
@@ -1593,8 +1623,17 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="restore_old_settings_menus">Pulihkan menu setelan lama YouTube</string>
     <string name="restore_original_titles">Pulihkan judul asli</string>
     <string name="restore_original_titles_summary">Menampilkan judul video asli, deskripsi video, dan deskripsi saluran, bukan yang diterjemahkan secara otomatis</string>
+    <string name="restore_shorts_old_player_layout">Pulihkan tata letak pemutar lama</string>
     <string name="revanced_cancel">"Membatalkan"</string>
-    <string name="revanced_change_form_factor_user_dialog_message">"Perubahan meliputi:\n\nTata letak Tablet\n• Postingan komunitas disembunyikan\n\nTata letak Otomotif\n• Shorts terbuka di pemutar reguler\n• Feed diatur berdasarkan topik dan saluran\n• Deskripsi video tidak dapat dibuka saat \'Spoof data streaming\' dimatikan"</string>
+    <string name="revanced_change_form_factor_user_dialog_message">"Perubahan meliputi:
+
+Tata letak Tablet
+• Postingan komunitas disembunyikan
+
+Tata letak Otomotif
+• Shorts terbuka di pemutar reguler
+• Feed diatur berdasarkan topik dan saluran
+• Deskripsi video tidak dapat dibuka saat 'Spoof data streaming' dimatikan"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Beberapa snack bar memiliki tema tersendiri yang ditentukan dari server, bukan dari tema aplikasi\n\nUbah warna latar belakang snack bar ini\n\nJika ada perubahan di sisi server, warna latar belakang bilah camilan mungkin tidak berubah"</string>
     <string name="revanced_change_start_page_entry_create">"Buat"</string>
     <string name="revanced_change_start_page_entry_explore">"Jelajahi"</string>
@@ -1616,7 +1655,16 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Kecepatan pemutaran default di Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Kecepatan pemutaran default"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Mengaktifkan fitur ini akan menonaktifkan peralihan otomatis ke YouTube Mix saat memutar musik ketika putar otomatis dinyalakan"</string>
-    <string name="revanced_disable_layout_updates_user_dialog_message">"Tata letak aplikasi kembali ke tata letak yang digunakan saat pertama kali dipasang\n\nBeberapa tata letak sisi server mungkin tidak kembali\n\nPerubahan termasuk:\n• Komponen di menu pemutar yang melayang (atau setelan terkait) mungkin tidak berfungsi\n• Angka yang bergulir tidak dianimasi\n• Tab pustaka ditampilkan\n• Bagian musik dari deskripsi video mungkin tidak berfungsi\n• Tombol beralih akun mungkin tidak muncul di tab Pustaka"</string>
+    <string name="revanced_disable_layout_updates_user_dialog_message">"Tata letak aplikasi kembali ke tata letak yang digunakan saat pertama kali dipasang
+
+Beberapa tata letak sisi server mungkin tidak kembali
+
+Perubahan termasuk:
+• Komponen di menu pemutar yang melayang (atau setelan terkait) mungkin tidak berfungsi
+• Angka yang bergulir tidak dianimasi
+• Tab pustaka ditampilkan
+• Bagian musik dari deskripsi video mungkin tidak berfungsi
+• Tombol beralih akun mungkin tidak muncul di tab Pustaka"</string>
     <string name="revanced_dismiss_player_not_available_toast">"ID video tidak tersedia. Silakan muat ulang video secara manual"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Setelan ini memaksa penundaan sebelum antarmuka pemutar dimuat\n\nIni dapat digunakan saat menguji sesuatu di Utas Utama"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Mengaktifkan opsi ini akan menonaktifkan tombol Setelan di tab Anda\n\nDalam hal ini, Anda mungkin perlu menggunakan jalur berikut untuk mengakses setelan:\nTab Anda → Lihat channel → Menu → Setelan"</string>
@@ -1626,7 +1674,14 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_external_downloader_other_item">"Lainnya"</string>
     <string name="revanced_external_downloader_other_item_hint">"Masukkan nama paket"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Tidak dapat menemukan aplikasi terpasang dengan nama paket: <xliff:g id="arg1">%1$s</xliff:g>\n\nPastikan nama paket benar dan aplikasi sudah terpasang"</string>
-    <string name="revanced_fix_hype_button_icon_user_dialog_message">"ASLI\n\"Di YouTube versi 19.25.39 atau sebelumnya, ikon Hype disembunyikan di bilah aksi video dan panel deskripsi video\n\nSebagai solusi sementara, versi aplikasi dipalsukan menjadi 19.26.42 di endpoint \'/get_watch\' dan endpoint \'/next\'\n\nJika Anda menonaktifkan pengaturan ini, ikon Hype mungkin tidak muncul di bilah aksi video dan panel deskripsi video\n\n※ Meskipun pengaturan ini dinonaktifkan, tombol Hype mungkin tidak disembunyikan\""</string>
+    <string name="revanced_fix_hype_button_icon_user_dialog_message">ASLI
+"Di YouTube versi 19.25.39 atau sebelumnya, ikon Hype disembunyikan di bilah aksi video dan panel deskripsi video
+
+Sebagai solusi sementara, versi aplikasi dipalsukan menjadi 19.26.42 di endpoint '/get_watch' dan endpoint '/next'
+
+Jika Anda menonaktifkan pengaturan ini, ikon Hype mungkin tidak muncul di bilah aksi video dan panel deskripsi video
+
+※ Meskipun pengaturan ini dinonaktifkan, tombol Hype mungkin tidak disembunyikan"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Gunakan ini jika dekode HDR berfungsi tetapi YouTube tidak menyediakan pilihan HDR, seperti pada beberapa perangkat HyperOS yang menyembunyikan HLG\n\nBatasan:\n• Warna mungkin terlihat keliru jika layar sebenarnya tidak dapat menampilkan HDR\n• Pemutaran mungkin gagal jika dekoder tidak dapat menangani HDR\n• HDR tetap bergantung pada klien palsukan aliran video"</string>
     <string name="revanced_gemini_cancelled">"Dibatalkan"</string>
     <string name="revanced_gemini_chat_input_hint">"Tanyakan tentang video ini"</string>
@@ -1653,8 +1708,11 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Kata kunci terlalu pendek dan butuh tanda kutip: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"K -&gt; 1 000\nM -&gt; 1 000 000\nB -&gt; 1 000 000 000\ntayangan -&gt; tayangan"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Menampilkan YouTube Doodles dapat mencegah header khusus untuk ditampilkan"</string>
+    <string name="revanced_icon_custom">Kustom</string>
     <string name="revanced_language_default">"Bahasa aplikasi"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Ukuran piksel harus antara <xliff:g id="arg1">%1$s</xliff:g> dan <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_download_complete">"Pengunduhan selesai"</string>
+    <string name="revanced_offline_download_started">"Pengunduhan dimulai"</string>
     <string name="revanced_playback_speed_normal">"Biasa"</string>
     <string name="revanced_queue_manager_add_to_queue">"Tambahkan ke antrean"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Tambahkan ke antrean dan buka"</string>
@@ -1710,7 +1768,7 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_sb_guidelines_popup_title">"Ikuti pedoman"</string>
     <string name="revanced_sb_new_segment_choose_category">"Pilih kategori segmen"</string>
     <string name="revanced_sb_new_segment_confirm_title">"Apakah waktunya benar?"</string>
-    <string name="revanced_sb_new_segment_disabled_category">"Kategori dinonaktifkan di setelan. Aktifkan kategori untuk dikirim"</string>
+    <string name="revanced_sb_new_segment_disabled_category">Kategori dinonaktifkan di setelan. Aktifkan kategori untuk dikirim</string>
     <string name="revanced_sb_new_segment_edit_by_hand_content">"Apakah Anda ingin mengubah waktu awal atau akhir segmen?"</string>
     <string name="revanced_sb_new_segment_edit_by_hand_parse_error">"Waktu yang diberikan tidak sah"</string>
     <string name="revanced_sb_new_segment_edit_by_hand_title">"Ubah waktu segmen secara manual"</string>
@@ -1749,8 +1807,10 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_sb_settings_ie_sum">"Konfigurasi JSON SponsorBlock Anda yang dapat diimpor/diekspor ke ReVanced dan platform SponsorBlock lainnya"</string>
     <string name="revanced_sb_settings_ie_sum_warning">"Konfigurasi JSON SponsorBlock Anda yang dapat diimpor/diekspor ke ReVanced dan platform SponsorBlock lainnya, termasuk ID pengguna Anda. Pastikan untuk membagikannya dengan bijak"</string>
     <string name="revanced_sb_settings_import_failed">"Gagal mengimpor: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_settings_import_successful">"Setelan berhasil diimpor"</string>
-    <string name="revanced_sb_settings_revanced_export_user_id_warning">"Setelan Anda berisi Id pengguna pribadi SponsorBlock\n\nId pengguna Anda seperti kata sandi dan jangan pernah dibagikan"</string>
+    <string name="revanced_sb_settings_import_successful">Setelan berhasil diimpor</string>
+    <string name="revanced_sb_settings_revanced_export_user_id_warning">"Setelan Anda berisi Id pengguna pribadi SponsorBlock
+
+Id pengguna Anda seperti kata sandi dan jangan pernah dibagikan"</string>
     <string name="revanced_sb_settings_revanced_export_user_id_warning_dismiss">"Jangan tampilkan lagi"</string>
     <string name="revanced_sb_skip_automatically">"Lewati otomatis"</string>
     <string name="revanced_sb_skip_automatically_once">"Lewati otomatis sekali"</string>
@@ -1788,6 +1848,7 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock sementara tidak tersedia"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock sementara tidak tersedia (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock tidak tersedia (API kehabisan waktu)"</string>
+    <string name="revanced_sb_stats">Mengirimkan judul dan thumbnail</string>
     <string name="revanced_sb_stats_connection_failure">"Statistik sementara tidak tersedia (API tidak aktif)"</string>
     <string name="revanced_sb_stats_reputation">"Reputasi Anda: &lt;b&gt;<xliff:g id="arg1">%1$.2f</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_saved">"Anda menghindarkan orang dari &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; segmen"</string>
@@ -1829,6 +1890,7 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_share_copy_url_success">"URL disalin ke papan klip"</string>
     <string name="revanced_share_copy_url_timestamp_success">"URL dengan penanda waktu telah disalin"</string>
     <string name="revanced_share_copy_video_information_success">"Informasi video disalin ke papan klip"</string>
+    <string name="revanced_shorts_custom_actions_external_downloader_label">"Pengunduh eksternal"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Versi aplikasi palsu tidak sah: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Versi aplikasi akan dipalsukan ke versi yang lebih lama\n\nIni akan mengubah tampilan dan fitur aplikasi, tetapi efek samping yang tidak diketahui dapat terjadi\n\nJika kemudian dimatikan, disarankan untuk menghapus data aplikasi untuk mencegah kerusakan UI"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Pengguna klien JavaScript mungkin mengalami sedikit keterlambatan saat memutar video karena perlu melakukan dekode pola n-sig\n\nTerkadang, pola n-sig gagal didekode, sehingga video terlambat dimulai atau aliran video tersendat\n\nMasalah ini dapat diatasi dengan mudah dengan mengklik tombol \'Muat Ulang Video\' di pemutar untuk memuat ulang video\n\n(Prasyarat: Opsi \'Tampilkan tombol muat ulang video\' dan \'Selalu tampilkan tombol muat ulang video\' harus diaktifkan)\n\nDi antara klien JavaScript, klien yang direkomendasikan adalah TV Simply"</string>
@@ -1836,7 +1898,9 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_swipe_zone_label_brightness">"Kecerahan"</string>
     <string name="revanced_swipe_zone_label_speed">"Kecepatan"</string>
     <string name="revanced_swipe_zone_label_volume">"Volume"</string>
-    <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"Menonaktifkan setelan ini juga akan menonaktifkan pemblokiran iklan di Shorts\n\nJika mengubah setelan ini tidak berpengaruh, coba beralih ke mode Penyamaran"</string>
+    <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"Menonaktifkan setelan ini juga akan menonaktifkan pemblokiran iklan di Shorts
+
+Jika mengubah setelan ini tidak berpengaruh, coba beralih ke mode Penyamaran"</string>
     <string name="revanced_transcript_cookies_dialog_auth_text">"Otentikasi"</string>
     <string name="revanced_transcript_cookies_dialog_message">"Auth\n══════════════\n1. Klik \'Auth\' untuk membuka halaman masuk di WebView\n2. Masuk ke Akun Google Anda\n3. Putar video apa pun yang mendukung subtitle terjemahan otomatis\n4. Aktifkan subtitle terjemahan otomatis dan lihat apakah berfungsi\n4-1. Jika subtitle terjemahan otomatis tidak berfungsi, beralihlah ke video lain yang mendukung subtitle terjemahan otomatis dan coba langkah 4 lagi\n5. Klik tiga titik di bilah alat untuk membuka menu konteks\n6. Klik \'Dapatkan Cookies\'\n7. Klik \'Salin\' untuk menyalin Cookie\n8. Tutup WebView dan tempelkan Cookie yang telah disalin ke pengaturan \'Cookie Transkrip\'\n\n\nNo Auth\n══════════════\n1. Klik \'No Auth\' untuk membuka video di WebView\n2. Putar video setidaknya selama 3 detik\n3. Klik tiga titik di bilah alat untuk membuka menu konteks\n4. Klik \'Dapatkan Cookie\'\n5. Klik \'Salin\' untuk menyalin Cookie\n6. Tutup WebView dan tempelkan Cookie yang telah disalin ke pengaturan \'Cookie Transkrip\'\n\nPenafian: Cookie yang diterbitkan tanpa masuk mungkin tidak valid atau mungkin memerlukan waktu untuk tersedia di API Transkrip"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Tanpa Otentikasi"</string>
@@ -1863,7 +1927,6 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Hapus Cookie saat Matikan"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Hapus Cookie saat Memulai"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Gunakan Agen Pengguna Komputer"</string>
-    <string name="revanced_webview_title">"Tampilan web"</string>
     <string name="revanced_whitelist_add_failed">"Gagal menambah saluran \'<xliff:g id="arg1">%1$s</xliff:g>\' di <xliff:g id="arg2">%2$s</xliff:g> daftar keinginan"</string>
     <string name="revanced_whitelist_added">"Saluran \'<xliff:g id="arg1">%1$s</xliff:g>\' ditambahkan di <xliff:g id="arg2">%2$s</xliff:g> dattar keinginan"</string>
     <string name="revanced_whitelist_empty">"Daftar keinginan kosong"</string>
@@ -1909,6 +1972,7 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="ryd_dislike_percentage_summary">Dislike ditampilkan sebagai persentase</string>
     <string name="ryd_dislike_percentage_summary_off">"Dislike ditampilkan sebagai angka"</string>
     <string name="ryd_dislike_percentage_summary_on">"Dislike ditampilkan sebagai persentase"</string>
+    <string name="ryd_enabled">Aktifkan Return YouTube Dislike</string>
     <string name="ryd_estimated_like">Tampilkan perkiraan suka</string>
     <string name="ryd_estimated_like_summary">Video dengan suka yang dinonaktifkan menampilkan perkiraan jumlah suka</string>
     <string name="ryd_estimated_like_summary_off">"Perkiraan jumlah suka tidak ditampilkan"</string>
@@ -1924,6 +1988,7 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="sanitize_video_subtitle">Bersihkan teks subtitel video</string>
     <string name="save_to_watch_later_button">Tampilkan tombol Simpan ke Tonton Nanti</string>
     <string name="save_to_watch_later_button_summary">Ketuk untuk menyimpan ke Tonton Nanti, ketuk dan tahan untuk pilihan antrean</string>
+    <string name="sb_about_api_summary">Data disediakan oleh API SponsorBlock. Tekan di sini untuk mempelajari lebih lanjut dan melihat unduhan untuk platform lain</string>
     <string name="sb_api_url">Ubah URL API</string>
     <string name="sb_api_url_summary">Alamat yang digunakan SponsorBlock untuk membuat panggilan ke server</string>
     <string name="sb_auto_hide_skip_button">Sembunyikan tombol Lewati secara otomatis</string>
@@ -2010,6 +2075,7 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="sb_square_layout_summary">Tombol dan kontrol berbentuk persegi</string>
     <string name="sb_square_layout_summary_off">"Tombol dan kontrol berbentuk bulat"</string>
     <string name="sb_square_layout_summary_on">"Tombol dan kontrol berbentuk persegi"</string>
+    <string name="sb_stats">Mengirimkan judul dan thumbnail</string>
     <string name="sb_toast_on_connection_error">Tampilkan peringatan kesalahan sambungan</string>
     <string name="sb_toast_on_connection_error_summary">Pesan timbul ditampilkan jika SponsorBlock tidak tersedia</string>
     <string name="sb_toast_on_connection_error_summary_off">"Pesan timbul tidak ditampilkan jika SponsorBlock tidak tersedia"</string>
@@ -2047,10 +2113,10 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="secondary_caption_language">Bahasa teks sekunder</string>
     <string name="secondary_caption_language_dialog">Bahasa teks sekunder</string>
     <string name="secondary_caption_language_summary">Menampilkan bahasa kedua melalui teks, serta menambahkan tombol pilihan teks Dwibahasa ke dalam menu teks</string>
+    <string name="section_about_title">Tentang</string>
     <string name="section_morphe_aislist_submit_category_title">Laporkan saluran AI</string>
     <string name="section_morphe_captions_screen_title">Teks</string>
     <string name="section_morphe_dearrow_submitting_title">Mengirimkan judul dan thumbnail</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Menu eksplorasi</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Daftar blokir: Keyakinan tinggi</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Daftar peringatan: Keyakinan sedang</string>
@@ -2072,10 +2138,16 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="section_revanced_preference_screen_feed_title">Feed</string>
     <string name="section_revanced_preference_screen_general_title">Umum</string>
     <string name="section_revanced_preference_screen_haptic_feedback_title">Umpan balik haptik</string>
+    <string name="section_revanced_preference_screen_miniplayer_title">Pemutar mini</string>
+    <string name="section_revanced_preference_screen_misc_title">Lain-lain</string>
+    <string name="section_revanced_preference_screen_navigation_bar_title">Bilah Navigasi</string>
+    <string name="section_revanced_preference_screen_player_title">Pemutar</string>
+    <string name="section_revanced_sb_stats">Mengirimkan judul dan thumbnail</string>
     <string name="section_sb_appearance_title">Tampilan</string>
     <string name="section_sb_create_segment_title">Membuat segmen baru</string>
     <string name="section_sb_diff_segments_title">Ubah perilaku segmen</string>
     <string name="section_sb_general_title">Umum</string>
+    <string name="section_stats_title">Mengirimkan judul dan thumbnail</string>
     <string name="settings_menu_filter">Filter menu Setelan</string>
     <string name="settings_menu_filter_summary">Sembunyikan item di layar setelan aplikasi standar berdasarkan nama yang terlihat</string>
     <string name="shorts_autoplay_background">Putar otomatis di latar belakang</string>
@@ -2114,7 +2186,6 @@ Pemutaran mungkin tersendat atau kehilangan bingkai"</string>
     <string name="spoof_video_streams_av1_summary_off">"Codec video adalah AVC (H.264) atau VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Codec video adalah AVC (H.264), VP9, atau AV1\n\nPemutaran mungkin tersendat atau kehilangan bingkai"</string>
     <string name="spoof_video_streams_client_type">Klien bawaan</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Simpan ke Tonton Nanti"</string>
     <string name="stable_caption_blocks">Blok teks tetap</string>
     <string name="stable_caption_blocks_summary">Kelompokkan teks otomatis dalam satu bahasa ke dalam blok yang stabil dan mudah dibaca. Takarir dwibahasa selalu menggunakan format blok. Beberapa kata mungkin muncul sebelum kata tersebut diucapkan</string>
     <string name="status_bar_translucency_default">Bawaan</string>
@@ -2145,6 +2216,8 @@ Sesuaikan kecerahan dengan mengusap secara vertikal pada sisi kiri layar"</strin
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"Mengusap ke bawah ke nilai terendah dari gerakan kecerahan akan menyalakan kecerahan otomatis"</string>
     <string name="swipe_magnitude_threshold">Ambang batas magnitudo usap</string>
     <string name="swipe_magnitude_threshold_summary">Atur jarak usap yang diperlukan agar penyesuaian dimulai</string>
+    <string name="swipe_navigation">Geser untuk beralih tab navigasi</string>
+    <string name="swipe_navigation_summary">Geser ke kiri atau ke kanan di mana saja pada layar untuk beralih di antara item navigasi yang terlihat, termasuk tab khusus</string>
     <string name="swipe_overlay_brightness_color">Warna kecerahan lapisan usap</string>
     <string name="swipe_overlay_brightness_color_summary">Atur warna bilah kemajuan kontrol kecerahan</string>
     <string name="swipe_overlay_opacity">Opasitas latar belakang hamparan usap</string>
@@ -2266,7 +2339,6 @@ Anda harus melakukan otentikasi untuk meminta terjemahan dengan suara asli untuk
     <string name="watch_history_management_summary">Klik untuk membuka pengelolaan riwayat tontonan YouTube</string>
     <string name="watch_next_processing_delay">Putar selanjutnya telat memproses</string>
     <string name="watch_next_processing_delay_summary">Jumlah penundaan milidetik dalam memproses respons jam tangan berikutnya</string>
-    <string name="webview">Tampilan web</string>
     <string name="webview_summary">Buka tampilan Web untuk aktifkan cookie</string>
     <string name="whitelist_settings">Daftar putih saluran</string>
     <string name="whitelist_settings_summary">Cek atau hapus kumpulan saluran yang di tambahkan di daftar keinginan</string>
@@ -2274,16 +2346,4 @@ Anda harus melakukan otentikasi untuk meminta terjemahan dengan suara asli untuk
     <string name="yandex_transcribe_subtitles_language">Terjemahan dari Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex bisa menyalakan suara dari video dalam bahasa apa pun, tapi hasilnya hanya tersedia dalam bahasa Inggris (en), Rusia (ru), dan Kazakh (kk). ​Jika Anda memasukkan kode bahasa lain atau menggunakan \'app\' (yang merupakan bahasa default aplikasi), Gemini akan diminta untuk menerjemahkan (diperlukan kunci API)"</string>
     <string name="yandex_transcribe_subtitles_summary">Gunakan transkripsi Yandex alih-alih Gemini. Yandex lebih cepat dan lebih dapat diandalkan. Tidak diperlukan kunci API</string>
-    <string name="hide_double_tap_overlay_filter">Sembunyikan penyaring hamparan ketuk dua kali</string>
-    <string name="hide_voice_search_button">Sembunyikan tombol pencarian suara</string>
-    <string name="icon_custom">Kustom</string>
-    <string name="page_revanced_preference_screen_misc_title">Lain-lain</string>
-    <string name="page_revanced_preference_screen_player_title">Pemutar</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_video_title">Video</string>
-    <string name="ryd_enabled">Aktifkan Return YouTube Dislike</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
-    <string name="sb_about_api_summary">Data disediakan oleh API SponsorBlock. Tekan di sini untuk mempelajari lebih lanjut dan melihat unduhan untuk platform lain</string>
-    <string name="section_about_title">Tentang</string>
 </resources>

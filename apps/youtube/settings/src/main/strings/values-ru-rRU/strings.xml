@@ -80,6 +80,7 @@
     <string name="change_form_factor_large_width_dp">Планшет (Мин. 600 dip)</string>
     <string name="change_form_factor_small">Телефонный</string>
     <string name="change_form_factor_small_width_dp">Планшетный</string>
+    <string name="change_form_factor_unknown">Неизвестно</string>
     <string name="change_player_flyout_menu_toggle">Изменить тип переключателя</string>
     <string name="change_player_flyout_menu_toggle_summary">Текущий переключатель - Текстовый</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Текущий переключатель - Визуальный"</string>
@@ -169,7 +170,6 @@
     <string name="dark_theme">Темная тема</string>
     <string name="dark_theme_custom_color">Пользовательский темный цвет темы</string>
     <string name="dark_theme_custom_color_summary">Используется, когда выбран параметр «Пользовательский»</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow заменяет кликбейтные заголовки и миниатюры на созданные сообществом, которые более точны и менее сенсационны. Заголовки пишутся и оцениваются сообществом, а миниатюры — это кадры из видео
 
 Видео запрашиваются по короткому префиксу хеша идентификатора видео, поэтому сервер не может точно определить, какое видео вы смотрите. Если для видео нет миниатюры DeArrow, показывается оригинал или статичный кадр"</string>
@@ -658,6 +658,7 @@
     <string name="hide_attributes_section_summary_off">"Разделы \"Упомянутые или показанные места\", \"Игры\", \"Музыка\" и \"Люди, которых упоминали\" показаны"</string>
     <string name="hide_attributes_section_summary_on">"Разделы \"Упомянутые или показанные места\", \"Игры\", \"Музыка\" и \"Люди, которых упоминали\" скрыты"</string>
     <string name="hide_auto_dubbed_label">Скрыть надпись \"Автоматически озвучено\"</string>
+    <string name="hide_auto_generated_chapters">Скрыть автоматически созданные главы</string>
     <string name="hide_autoplay_preview">Скрыть предварительный просмотр автовоспроизведения</string>
     <string name="hide_autoplay_preview_summary">Предпросмотр автовоспроизведения скрыт</string>
     <string name="hide_autoplay_preview_summary_off">"Предпросмотр автовоспроизведения показан"</string>
@@ -1738,7 +1739,6 @@
     <string name="live_chat_translate_max_length_no_limit">Без ограничений</string>
     <string name="live_chat_translate_max_length_summary">Более длинные сообщения отображаются без перевода</string>
     <string name="live_chat_translate_provider">Поставщик перевода</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Стиль перевода</string>
     <string name="live_chat_translate_style_original_and_translated">Оригинал (перевод)</string>
     <string name="live_chat_translate_style_translated_and_original">(Перевод) оригинал</string>
@@ -1798,8 +1798,14 @@
     <string name="miniplayer_rounded_corners_summary_on">"Скругления углов включено"</string>
     <string name="miniplayer_type">Тип миниплеера</string>
     <string name="miniplayer_type_default">По умолчанию</string>
+    <string name="miniplayer_type_disabled">Отключено</string>
     <string name="miniplayer_type_minimal">Минимальный</string>
     <string name="miniplayer_type_minimal_2">Минимальный 2</string>
+    <string name="miniplayer_type_modern_1">Современный 1</string>
+    <string name="miniplayer_type_modern_2">Современный 2</string>
+    <string name="miniplayer_type_modern_3">Современный 3</string>
+    <string name="miniplayer_type_modern_4">Современный 4</string>
+    <string name="miniplayer_type_phone">Телефонный</string>
     <string name="miniplayer_type_tablet">Автомобильный</string>
     <string name="miniplayer_width_dip">Размер по умолчанию</string>
     <string name="miniplayer_width_dip_summary">Установите начальный размер на экране, в пикселях</string>
@@ -1859,7 +1865,6 @@
     <string name="morphe_dearrow_vote_submit">"Отправить"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Кадр в <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Миниатюры"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Названия"</string>
     <string name="morphe_dearrow_vote_unverified">"Непроверенный"</string>
     <string name="morphe_dearrow_vote_upvoted">"Голос отправлен в DeArrow"</string>
@@ -2081,7 +2086,6 @@
     <string name="override_youtube_music_buttons_summary">Открывает предпочитаемое вами музыкальное приложение вместо стандартного приложения YouTube Music</string>
     <string name="page_morphe_captions_screen_summary">Управление автоматическими субтитрами и cookie-файлами субтитров</string>
     <string name="page_morphe_captions_screen_title">Субтитры</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Выберите, какие компоненты отображать в меню «Навигатор»</string>
     <string name="page_morphe_explore_menu_screen_title">Меню «Навигатор»</string>
     <string name="page_morphe_hide_aislist_screen_summary">Скрыть видео из каналов, помеченных как сгенерированные ИИ сообществом AiSList</string>
@@ -2098,7 +2102,6 @@
     <string name="page_revanced_overlay_button_vot_title">Закадровый перевод</string>
     <string name="page_revanced_preference_category_action_buttons">Кнопки действий</string>
     <string name="page_revanced_preference_category_patch_information">Информация о патчах</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Настройка меню аккаунта и вкладки Вы</string>
     <string name="page_revanced_preference_screen_account_menu_title">Меню аккаунта</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Настройка кнопок действий под видео</string>
@@ -2142,8 +2145,6 @@
     <string name="page_revanced_preference_screen_player_buttons_title">Кнопки плеера</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Скрыть или изменить \"Выдвижное меню\" в плеере</string>
     <string name="page_revanced_preference_screen_player_title">Плеер</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Имя пользователя YouTube - \"RYU\"</string>
-    <string name="page_revanced_preference_screen_ryd_title">Вернуть YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Настроить компоненты шкалы воспроизведения</string>
     <string name="page_revanced_preference_screen_seekbar_title">Шкала воспроизведения</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Настройка меню YouTube</string>
@@ -2162,6 +2163,8 @@
     <string name="page_revanced_preference_screen_video_title">Видео</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Изменить настройки истории просмотра</string>
     <string name="page_revanced_preference_screen_watch_history_title">История просмотра</string>
+    <string name="patch_information_custom_branding">Своё оформление</string>
+    <string name="patch_information_settings">"Настройки"</string>
     <string name="patch_information_translations">"Переводы"</string>
     <string name="patched_date">Дата применения патчей</string>
     <string name="patches_excluded"><font color="#EA4335">Не применён</font></string>
@@ -2195,6 +2198,7 @@
     <string name="preferred_caption_language">Предпочитаемый язык субтитров</string>
     <string name="preferred_caption_language_dialog">Предпочитаемый язык субтитров</string>
     <string name="preferred_caption_language_summary">Автоматически выбирает язык субтитров для каждого видео</string>
+    <string name="quality_auto">"Авто"</string>
     <string name="quick_actions_top_margin">Верхний отступ быстрых действий</string>
     <string name="quick_actions_top_margin_summary">Установите верхний отступ панели быстрых действий (0-32 dp)</string>
     <string name="reload_video">Показать кнопку перезагрузки видео</string>
@@ -2406,7 +2410,6 @@
     <string name="revanced_playback_audio_pitch_title">"Звуковой шаг"</string>
     <string name="revanced_playback_speed_normal">"Обычная"</string>
     <string name="revanced_preference_category_playback_speed">"Скорость просмотра"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Полноэкранный режим"</string>
     <string name="revanced_preference_screen_import_export_title">"Импорт/экспорт настроек"</string>
     <string name="revanced_queue_manager_add_to_queue">"Добавить в очередь"</string>
@@ -2660,7 +2663,6 @@
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Очистить куки при выключении"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Очистить куки при запуске"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Использовать User-Agent рабочего стола"</string>
-    <string name="revanced_webview_title">"Webview"</string>
     <string name="revanced_whitelist_add_failed">"Ошибка добавления канала \'<xliff:g id="arg1">%1$s</xliff:g>\' в белый список <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_added">"Канал \'<xliff:g id="arg1">%1$s</xliff:g>\' добавлен в белый список <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"Каналы в белом списке отсутствуют"</string>
@@ -2728,7 +2730,6 @@
     <string name="sanitize_video_subtitle_summary_on">"Фильтр фраз типа \"#\", \"Магазин\" и \"N продуктов\" в субтитрах отключен"</string>
     <string name="save_to_watch_later_button">Показывать кнопку «Сохранить в Смотреть позже»</string>
     <string name="save_to_watch_later_button_summary">Нажмите, чтобы сохранить в «Смотреть позже», нажмите и удерживайте для параметров очереди</string>
-    <string name="sb_about_api">Об API (sponsor.ajay.app)</string>
     <string name="sb_about_api_summary">Данные предоставлены SponsorBlock API. Нажмите здесь, чтобы узнать больше и скачать версии для других платформ</string>
     <string name="sb_api_url">Изменить URL-адрес API</string>
     <string name="sb_api_url_summary">Адрес, используемый SponsorBlock для вызовов на сервер</string>
@@ -2865,7 +2866,6 @@
     <string name="section_morphe_aislist_submit_category_title">Пожаловаться на AI-каналы</string>
     <string name="section_morphe_captions_screen_title">Субтитры</string>
     <string name="section_morphe_dearrow_submitting_title">Отправка названий и миниатюр</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Меню «Навигатор»</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Черный список: высокая уверенность</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Список предупреждений: умеренная уверенность</string>
@@ -2877,14 +2877,12 @@
     <string name="section_revanced_overlay_button">Компоненты в плеере</string>
     <string name="section_revanced_preference_category_action_buttons">Кнопки действий</string>
     <string name="section_revanced_preference_category_additional_settings">Дополнительные настройки</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Анимация / Обратная связь</string>
     <string name="section_revanced_preference_category_app_info">О приложении</string>
     <string name="section_revanced_preference_category_codec">Кодек</string>
     <string name="section_revanced_preference_category_custom_actions">Пользовательские действия</string>
     <string name="section_revanced_preference_category_experimental_flag">Экспериментальные опции</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Ограничения изображений по региону</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Фильтр ключевых слов</string>
     <string name="section_revanced_preference_category_others">Другие</string>
     <string name="section_revanced_preference_category_patch_information">Информация о патчах</string>
@@ -2915,8 +2913,6 @@
     <string name="section_revanced_preference_screen_navigation_bar_title">Панель навигации</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Кнопки плеера</string>
     <string name="section_revanced_preference_screen_player_title">Плеер</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Имя пользователя YouTube - \"RYU\"</string>
-    <string name="section_revanced_preference_screen_ryd_title">Вернуть YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Шкала воспроизведения</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Меню настроек</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Плеер Shorts</string>
@@ -3047,8 +3043,6 @@
     <string name="spoof_video_streams_av1_summary_off">"Видеокодек AVC (H.264) или VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"Видеокодек: AVC (H.264), VP9 или AV1\n\nВоспроизведение может зависать или пропускать кадры"</string>
     <string name="spoof_video_streams_client_type">Клиент по умолчанию</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Сохранить в «Смотреть позже»"</string>
     <string name="stable_caption_blocks">Стабильные блоки субтитров</string>
     <string name="stable_caption_blocks_summary">Группирует одноязычные автоматические субтитры в стабильные, читабельные блоки. Двуязычные субтитры всегда используют блоки. Некоторые слова могут появиться до того, как они будут произнесены</string>
     <string name="status_bar_translucency">Прозрачность строки состояния</string>
@@ -3254,7 +3248,6 @@
     <string name="watch_history_management_summary">Управление истории просмотра YouTube</string>
     <string name="watch_next_processing_delay">Задержка перед \"смотреть следующее\"</string>
     <string name="watch_next_processing_delay_summary">Миллисекунды задержки перед \"смотреть следующее\"</string>
-    <string name="webview">Webview</string>
     <string name="webview_summary">Откройте WebView для получения куки</string>
     <string name="whitelist_settings">\"Белый список\" канала</string>
     <string name="whitelist_settings_summary">Управление каналами в белом списке</string>

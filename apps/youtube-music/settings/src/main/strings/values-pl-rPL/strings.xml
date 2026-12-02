@@ -7,7 +7,8 @@
     <string name="app_info">Informacje o aplikacji</string>
     <string name="app_info_summary">Kliknij, by sprawdzić nazwę aplikacji, wersję aplikacji, wersję łatek oraz datę załatania</string>
     <string name="app_refresh_rate_default">Domyślna</string>
-    <string name="apple_music_token">Apple Music Media-user-token</string>
+    <string name="apple_music_artwork">Animowane okładki z Apple Music</string>
+    <string name="apple_music_artwork_summary">Wyświetla animowane okładki albumów w odtwarzaczu. Wysyła tytuły utworów, nazwy wykonawców i albumów oraz kraj urządzenia do Apple Music w celu wyszukania okładek, również podczas odtwarzania w tle. Apple otrzymuje także Twój adres IP. Okładki są zapisywane w pamięci podręcznej tego urządzenia</string>
     <string name="change_action_bar_position">Zmień pozycję paska akcji</string>
     <string name="change_action_bar_position_summary">Przenosi pasek akcji pod przycisk odtwarzania</string>
     <string name="change_miniplayer_color">Zmień kolor miniodtwarzacza</string>
@@ -30,6 +31,7 @@
     <string name="change_start_page_liked_music">Muzyka, która Ci się podoba</string>
     <string name="change_start_page_podcasts">Podcasty</string>
     <string name="change_start_page_samples">Sample</string>
+    <string name="change_start_page_search">Wyszukiwanie</string>
     <string name="change_start_page_subscriptions">"Subskrypcje"</string>
     <string name="change_start_page_summary">Wybierz, na której stronie ma otwierać się aplikacja</string>
     <string name="crossfade_about">Informacje</string>
@@ -79,7 +81,6 @@ Jeśli to możliwe, użyj ciemnych kolorów, gdyż aplikacja nie obsługuje jasn
     <string name="dark_theme">Motyw aplikacji</string>
     <string name="dark_theme_custom_color">Niestandardowy kolor motywu</string>
     <string name="dark_theme_custom_color_summary">Używane, gdy wybrano opcję Niestandardowe</string>
-    <string name="deezer_arl">Deezer ARL</string>
     <string name="default_playback_speed">Domyślna prędkość odtwarzania</string>
     <string name="default_video_quality_mobile">Domyślna jakość filmu podczas używania sieci mobilnej</string>
     <string name="default_video_quality_wifi">Domyślna jakość filmu podczas używania Wi-Fi</string>
@@ -285,11 +286,13 @@ Ograniczenie: segmenty SponsorBlocka nie są pokazywane na pasku"</string>
     <string name="lyrics_allow_transliteration_summary">Zezwala na transkrypcję w alfabetach niełacińskich ze źródła tekstu. Gdy wyłączone, zachowywane są tylko litery łacińskie, litery ze znakami diakrytycznymi oraz cyfry tonów</string>
     <string name="lyrics_blur_inactive">Rozmywaj nieaktywne wersy</string>
     <string name="lyrics_blur_inactive_summary">Delikatnie rozmywa każdy wers, który nie jest aktualnie śpiewany: im dalej, tym mocniej (Android 12 i nowsze). W wersjach starszych niż Android 12, nieaktywne wersy pozostają ostre</string>
+    <string name="lyrics_caption_cookies">Ciasteczka napisów</string>
     <string name="lyrics_clear_cache">Wyczyść zapisane teksty</string>
     <string name="lyrics_credit_line_regex">Znaczniki wierszy informacyjnych</string>
     <string name="lyrics_credit_line_regex_summary">Jeśli standardowy tekst utworu jest błędnie przenoszony na sam dół, dostosuj to pole lub je wyczyść. Znaczniki oddzielane przecinkami: wiersze zawierające znacznik, po którym następuje dwukropek, są traktowane jako informacje o twórcach i wyświetlane na dole. Pozostaw puste, aby wyłączyć</string>
     <string name="lyrics_custom_regex">Wyrażenie regularne dla metadanych</string>
     <string name="lyrics_custom_regex_summary">Wyrażenie regularne stosowane do tytułów, wykonawców i albumów przed wyszukaniem tekstu oraz podczas oceniania zgodności dwóch tytułów. Pozostaw puste, aby wyłączyć obie funkcje. Domyślne ustawienie usuwa powszechne zbędne elementy, takie jak \"Official Video\", \"Remaster\", \"【插曲】\" i \"- Topic\"</string>
+    <string name="lyrics_deepl_api_key">Klucz API DeepL</string>
     <string name="lyrics_duet_opposite_side">Wyrównanie duetu po przeciwnych stronach</string>
     <string name="lyrics_duet_opposite_side_summary">Umieszcza drugiego wykonawcę przy przeciwnej krawędzi w utworach śpiewanych w duecie. Wyłącz, aby pozostawić obu wykonawców po tej samej stronie</string>
     <string name="lyrics_dynamic_background">Dynamiczne tło</string>
@@ -402,7 +405,6 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_app_refresh_rate_default">"Domyślna"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Jeśli to nie zadziała, spróbuj wymusić zatrzymanie microG"</string>
     <string name="morphe_music_apple_music_token_dialog_instruction">"Wklej ciasteczka media-user-token z music.apple.com\n\nKroki:\n1. Zaloguj się na music.apple.com jako subskrybent\n2. Otwórz DevTools → Application → Cookies → music.apple.com\n3. Skopiuj wartość \"media-user-token\""</string>
-    <string name="morphe_music_apple_music_token_title">"Apple Music Media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: wyczyszczono media-user-token"</string>
     <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: nieprawidłowy media-user-token, sprawdź i spróbuj ponownie"</string>
     <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: zapisano media-user-token"</string>
@@ -431,7 +433,6 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_crossfade_resumed_toast">"Przenikanie wznowione"</string>
     <string name="morphe_music_crossfade_video_mode_disabled_toast">"Tryb teledysku niedostępny podczas przenikania"</string>
     <string name="morphe_music_deezer_arl_dialog_instruction">"Wklej ciasteczka arl z Deezera\n\nKroki:\n1. Zaloguj się na deezer.com\n2. Otwórz DevTools → Application → Cookies → deezer.com\n3. Skopiuj wartość \"arl\""</string>
-    <string name="morphe_music_deezer_arl_title">"Deezer ARL"</string>
     <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: wyczyszczono arl"</string>
     <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: nieprawidłowy arl, sprawdź i spróbuj ponownie"</string>
     <string name="morphe_music_deezer_arl_toast_saved">"Deezer: zapisano arl"</string>
@@ -468,7 +469,7 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_lyrics_ai_config_status_failed">"<xliff:g id="arg1">%1$s</xliff:g>: Połączenie nie powiodło się. Sprawdź ustawienia"</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid">"Ustawienia są niekompletne lub zostały odrzucone przez dostawcę"</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid_url">"Bazowy adres musi zaczynać się od http:// lub https://"</string>
-    <string name="morphe_music_lyrics_ai_config_status_validating">"Weryfikacja połączenia…"</string>
+    <string name="morphe_music_lyrics_ai_config_status_validating">Weryfikacja połączenia…</string>
     <string name="morphe_music_lyrics_ai_config_test_connection">"Testuj połączenie"</string>
     <string name="morphe_music_lyrics_ai_config_toast_saved">"Zapisano ustawienia"</string>
     <string name="morphe_music_lyrics_ai_prompt_dialog_hint">"Zmienne: {task}, {language}, {title}, {artist}, {count}, {lines}. Nieznane zmienne są pozostawiane bez zmian"</string>
@@ -579,7 +580,7 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_lyrics_translated_by_ai">"Przetłumaczone przez <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_music_lyrics_translated_by_google">"Przetłumaczone przez Google"</string>
     <string name="morphe_music_lyrics_translating">"Tłumaczenie…"</string>
-    <string name="morphe_music_lyrics_translation_language_title">"Język tłumaczenia"</string>
+    <string name="morphe_music_lyrics_translation_language_title">Język tłumaczenia</string>
     <string name="morphe_music_lyrics_translation_target_language">"Docelowy język tłumaczenia:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_music_lyrics_use_ai_section_title">"Wykrywaj sekcje za pomocą AI"</string>
     <string name="morphe_music_lyrics_with_ruby_provider">"<xliff:g id="arg1">%1$s</xliff:g> (z <xliff:g id="arg2">%2$s</xliff:g>)"</string>
@@ -589,7 +590,7 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_miniplayer_glass_corner_radius_title">"Promień zaokrąglenia rogów"</string>
     <string name="morphe_music_miniplayer_glass_opacity_title">"Krycie"</string>
     <string name="morphe_music_miniplayer_glass_rim_title">"Jasność krawędzi"</string>
-    <string name="morphe_music_miniplayer_glass_style_title">"Styl przezroczystego miniodtwarzacza"</string>
+    <string name="morphe_music_miniplayer_glass_style_title">Styl przezroczystego miniodtwarzacza</string>
     <string name="morphe_music_musixmatch_token_dialog_hint">"token użytkownika"</string>
     <string name="morphe_music_musixmatch_token_dialog_instruction">"Dodaj token tylko wtedy, gdy chcesz użyć własnego konta. Musi on pochodzić z aplikacji Musixmatch na Androida: tokeny skopiowane z musixmatch.com należą do wycofanego klienta na komputery, a API je odrzuca"</string>
     <string name="morphe_music_musixmatch_token_optional_hint">"Musixmatch działa bez tokena, więc to pole może pozostać puste"</string>
@@ -601,7 +602,7 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_navigation_bar_glass_size_button_spacing">"Odstęp między przyciskami"</string>
     <string name="morphe_music_navigation_bar_glass_size_buttons_shown">"Widoczne przyciski: <xliff:g id="arg1">%1$s</xliff:g> z <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="morphe_music_navigation_bar_glass_size_height">"Wysokość"</string>
-    <string name="morphe_music_navigation_bar_glass_size_title">"Rozmiar i styl przezroczystego paska nawigacji"</string>
+    <string name="morphe_music_navigation_bar_glass_size_title">Rozmiar i styl przezroczystego paska nawigacji</string>
     <string name="morphe_music_navigation_bar_glass_size_width">"Maks. szerokość"</string>
     <string name="morphe_music_not_in_playlist">"Nie na liście odtwarzania"</string>
     <string name="morphe_music_playlist_download_complete">"Playlista zapisana: <xliff:g id="arg1">%1$s</xliff:g> utwory"</string>
@@ -610,7 +611,6 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="morphe_music_playlist_download_started">"Rozpoczęło się pobieranie playlisty"</string>
     <string name="morphe_music_scrobbling_log_out">"Wyloguj się"</string>
     <string name="morphe_music_spotify_token_dialog_instruction">"Wklej ciasteczka sp_dc ze Spotify\n\nKroki:\n1. Zaloguj się na open.spotify.com\n2. Otwórz DevTools → Application → Cookies → open.spotify.com\n3. Skopiuj wartość \"sp_dc\""</string>
-    <string name="morphe_music_spotify_token_title">"Spotify SpDc"</string>
     <string name="morphe_music_spotify_token_toast_cleared">"Spotify: wyczyszczono sp_dc"</string>
     <string name="morphe_music_spotify_token_toast_invalid">"Spotify: nieprawidłowy sp_dc, sprawdź i spróbuj ponownie"</string>
     <string name="morphe_music_spotify_token_toast_saved">"Spotify: zapisano sp_dc"</string>
@@ -661,9 +661,6 @@ Użyj wartości dodatniej, jeśli teksty wyprzedzają utwór</string>
     <string name="page_revanced_preference_screen_misc_title">Pozostałe</string>
     <string name="page_revanced_preference_screen_navigation_title">Pasek nawigacji</string>
     <string name="page_revanced_preference_screen_player_title">Odtwarzacz</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
-    <string name="page_revanced_preference_screen_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_video_title">Teledyski</string>
     <string name="remember_playback_speed_last_selected">Zapamiętuj zmiany prędkości odtwarzania</string>
     <string name="remember_playback_speed_last_selected_summary">Zapisuje ostatnią wybraną prędkość odtwarzania</string>
@@ -772,6 +769,17 @@ Niektóre ustawienia mogą nie działać poprawnie ze starym układem odtwarzacz
     <string name="revanced_sb_segments_sponsor_sum">"Płatna promocja, płatne rekomendacje oraz bezpośrednie reklamy. Nie do autopromocji ani darmowych wyrazów uznania dla kwestii / twórców / stron / produktów, które im się podobają"</string>
     <string name="revanced_sb_skip_automatically">"Pomijaj automatycznie"</string>
     <string name="revanced_sb_skip_automatically_once">"Pomiń automatycznie raz"</string>
+    <string name="revanced_sb_skip_button_filler">"Pomiń wypełniacz"</string>
+    <string name="revanced_sb_skip_button_hook">"Pomiń wstęp"</string>
+    <string name="revanced_sb_skip_button_interaction">"Pomiń przypomnienie o interakcji"</string>
+    <string name="revanced_sb_skip_button_intro_beginning">"Pomiń intro"</string>
+    <string name="revanced_sb_skip_button_intro_end">"Pomiń przerwę"</string>
+    <string name="revanced_sb_skip_button_nomusic">"Pomiń fragment bez muzyki"</string>
+    <string name="revanced_sb_skip_button_outro">"Pomiń outro"</string>
+    <string name="revanced_sb_skip_button_preview_beginning">"Pomiń zapowiedź"</string>
+    <string name="revanced_sb_skip_button_preview_end">"Pomiń podsumowanie"</string>
+    <string name="revanced_sb_skip_button_selfpromo">"Pomiń autoreklamę"</string>
+    <string name="revanced_sb_skip_button_sponsor">"Pomiń treści sponsorowane"</string>
     <string name="revanced_sb_skip_ignore">"Wyłącz"</string>
     <string name="revanced_sb_skipped_filler">"Pominięto wypełniacz"</string>
     <string name="revanced_sb_skipped_hook">"Pominięto wstęp"</string>
@@ -788,10 +796,19 @@ Niektóre ustawienia mogą nie działać poprawnie ze starym układem odtwarzacz
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"SponsorBlock jest niedostępny"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"SponsorBlock jest niedostępny (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"SponsorBlock jest niedostępny (API nie reaguje)"</string>
+    <string name="revanced_sb_submit_failed_duplicate">"Nie można wysłać segmentu\nJuż istnieje"</string>
+    <string name="revanced_sb_submit_failed_forbidden">"Nie można wysłać segmentu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_invalid">"Nie można wysłać segmentu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_sb_submit_failed_rate_limit">"Nie można wysłać segmentu (zbyt wiele żądań od tego samego użytkownika lub IP)"</string>
+    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock jest niedostępny"</string>
+    <string name="revanced_sb_submit_failed_unknown_error">"Nie można wysłać segmentu (status: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_sb_submit_succeeded">"Segment został wysłany pomyślnie"</string>
     <string name="revanced_settings_import_copy">"Kopiuj"</string>
     <string name="revanced_settings_import_reset">"Przywrócono domyślne ustawienia RVX"</string>
     <string name="revanced_settings_reset">"Zresetuj"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Nieprawidłowa oszukiwana wersja aplikacji: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_app_version_user_dialog_message">"Aplikacja będzie przedstawiać się serwerom jako starsza wersja\n\nZmieni to wygląd i dostępne funkcje aplikacji, ale mogą wystąpić nieprzewidziane skutki uboczne\n\n​Jeśli później wyłączysz tę opcję, zaleca się wyczyszczenie danych aplikacji, aby uniknąć błędów interfejsu"</string>
+    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Aplikacja używa więcej zasobów systemu, by znaleźć bądź dekodować wzorce n-sig, przez co film zaczyna się o wiele powolniej\n\nCzasami wzorzec n-sig może nie zostać zdekodowany, co powoduje opóźnienie rozpoczęcia odtwarzania filmu, lub przerywanie strumienia filmu\n\nMoże być to łatwo rozwiązane poprzez kliknięcie przycisku od odświeżenia filmu w odtwarzaczu\n\nWarunki: \'Przycisk od odświeżenia filmu\' oraz \'Zawsze pokazuj przycisk od odświeżenia filmu\n\nSpośród klientów JavaScript, rekomendowanym klientem jest Uproszczony TV"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike przywraca licznik łapek w dół, który YouTube ukrył w 2021 roku. Liczby pochodzą z danych zarchiwizowanych przed usunięciem, a dla nowszych filmów są szacowane na podstawie głosów użytkowników rozszerzenia, dlatego są to wartości przybliżone i aktualizują się co kilka dni
 
@@ -806,7 +823,6 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
     <string name="ryd_estimated_like_summary">Wyświetla przybliżoną liczbę polubień w filmach, w których twórca ukrył statystyki</string>
     <string name="ryd_toast_on_connection_error">Pokaż powiadomienia o błędach połączenia</string>
     <string name="ryd_toast_on_connection_error_summary">Wyświetla powiadomienie, gdy serwer Return YouTube Dislike jest niedostępny</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">Dane są dostarczane przez API SponsorBlock. Stuknij tutaj, aby dowiedzieć się więcej i pobrać na inne platformy</string>
     <string name="sb_api_url">Zmień adres API</string>
     <string name="sb_api_url_summary">Adres SponsorBlock jest używany do wykonywania połączeń z serwerem. Nie zmieniaj tego, chyba że wiesz, co robisz</string>
@@ -843,6 +859,7 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
     <string name="sb_category_self_promo_color_summary">"Podobne do treści sponsorowanych, z wyjątkiem nieopłaconych lub autoreklam. Obejmuje to sekcje o własnych towarach, darowiznach czy informacjach o tym, z kim współpracowali"</string>
     <string name="sb_category_self_promo_summary">Podobne do treści sponsorowanych, z wyjątkiem nieopłaconych lub autoreklam. Obejmuje to sekcje o własnych towarach, darowiznach czy informacjach o tym, z kim współpracowali</string>
     <string name="sb_category_sponsor">Treści sponsorowane</string>
+    <string name="sb_category_sponsor_color">Treści sponsorowane</string>
     <string name="sb_category_sponsor_color_summary">"Płatna promocja, płatne rekomendacje oraz bezpośrednie reklamy. Nie do autopromocji ani darmowych wyrazów uznania dla kwestii / twórców / stron / produktów, które im się podobają"</string>
     <string name="sb_category_sponsor_summary">Płatna promocja, płatne rekomendacje oraz bezpośrednie reklamy. Nie do autopromocji ani darmowych wyrazów uznania dla kwestii / twórców / stron / produktów, które im się podobają</string>
     <string name="sb_enabled">Włącz SponsorBlock</string>
@@ -878,7 +895,6 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
     <string name="spoof_app_version_target">Docelowa wersja aplikacji</string>
     <string name="spoof_app_version_target_summary">Wybierz wersję, którą chcesz oszukiwać</string>
     <string name="spoof_video_streams_client_type">Domyślny klient</string>
-    <string name="spotify_token">Spotify SpDc</string>
     <string name="swipe_navigation">"Przesuń, aby przełączać karty nawigacyjne"</string>
     <string name="swipe_navigation_summary">"Przesuń palcem w lewo lub w prawo w dowolnym miejscu ekranu, aby przełączać się między widocznymi elementami nawigacji, w tym niestandardowymi kartami"</string>
     <string name="theme_entry_amoled_black">Amoled Czarny</string>
@@ -894,27 +910,4 @@ Identyfikator oglądanego filmu jest wysyłany do API Return YouTube Dislike, a 
     <string name="theme_entry_material_you_secondary">Material You - Średni</string>
     <string name="theme_entry_material_you_tertiary">Material You - Trzeciorzędny</string>
     <string name="theme_entry_modern_youtube">Nowoczesny YouTube</string>
-    <string name="change_start_page_search">Wyszukiwanie</string>
-    <string name="revanced_sb_skip_button_filler">"Pomiń wypełniacz"</string>
-    <string name="revanced_sb_skip_button_hook">"Pomiń wstęp"</string>
-    <string name="revanced_sb_skip_button_interaction">"Pomiń przypomnienie o interakcji"</string>
-    <string name="revanced_sb_skip_button_intro_beginning">"Pomiń intro"</string>
-    <string name="revanced_sb_skip_button_intro_end">"Pomiń przerwę"</string>
-    <string name="revanced_sb_skip_button_nomusic">"Pomiń fragment bez muzyki"</string>
-    <string name="revanced_sb_skip_button_outro">"Pomiń outro"</string>
-    <string name="revanced_sb_skip_button_preview_beginning">"Pomiń zapowiedź"</string>
-    <string name="revanced_sb_skip_button_preview_end">"Pomiń podsumowanie"</string>
-    <string name="revanced_sb_skip_button_selfpromo">"Pomiń autoreklamę"</string>
-    <string name="revanced_sb_skip_button_sponsor">"Pomiń treści sponsorowane"</string>
-    <string name="revanced_sb_submit_failed_duplicate">"Nie można wysłać segmentu\nJuż istnieje"</string>
-    <string name="revanced_sb_submit_failed_forbidden">"Nie można wysłać segmentu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_invalid">"Nie można wysłać segmentu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="revanced_sb_submit_failed_rate_limit">"Nie można wysłać segmentu (zbyt wiele żądań od tego samego użytkownika lub IP)"</string>
-    <string name="revanced_sb_submit_failed_timeout">"SponsorBlock jest niedostępny"</string>
-    <string name="revanced_sb_submit_failed_unknown_error">"Nie można wysłać segmentu (status: <xliff:g id="arg1">%1$d</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="revanced_sb_submit_succeeded">"Segment został wysłany pomyślnie"</string>
-    <string name="revanced_spoof_app_version_user_dialog_message">"Aplikacja będzie przedstawiać się serwerom jako starsza wersja\n\nZmieni to wygląd i dostępne funkcje aplikacji, ale mogą wystąpić nieprzewidziane skutki uboczne\n\n​Jeśli później wyłączysz tę opcję, zaleca się wyczyszczenie danych aplikacji, aby uniknąć błędów interfejsu"</string>
-    <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Aplikacja używa więcej zasobów systemu, by znaleźć bądź dekodować wzorce n-sig, przez co film zaczyna się o wiele powolniej\n\nCzasami wzorzec n-sig może nie zostać zdekodowany, co powoduje opóźnienie rozpoczęcia odtwarzania filmu, lub przerywanie strumienia filmu\n\nMoże być to łatwo rozwiązane poprzez kliknięcie przycisku od odświeżenia filmu w odtwarzaczu\n\nWarunki: \'Przycisk od odświeżenia filmu\' oraz \'Zawsze pokazuj przycisk od odświeżenia filmu\n\nSpośród klientów JavaScript, rekomendowanym klientem jest Uproszczony TV"</string>
-    <string name="sb_category_sponsor_color">Treści sponsorowane</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
 </resources>

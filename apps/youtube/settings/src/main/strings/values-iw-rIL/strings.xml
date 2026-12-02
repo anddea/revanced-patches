@@ -143,7 +143,6 @@
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">התאם לסרגל דילוג</string>
     <string name="custom_seekbar_thumb_scale_type_original">גודל מקורי</string>
     <string name="custom_seekbar_thumb_summary">החלף את סמן סרגל הדילוג בתמונה מותאמת אישית או ב-GIF מונפש</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow מחליף כותרות ומיניאטורות קליקבייט בכאלה שמגיעות מהקהל, שהן מדויקות יותר ופחות סנסציוניות. הכותרות נכתבות ומוצבעות על ידי הקהילה, והמיניאטורות הן פריימים שנלקחו מהסרטון
 
 הסרטונים מתבקשים באמצעות קידומת קצרה של מזהה הווידאו המגובב, כך שהשרת לא יכול לדעת בדיוק איזה סרטון אתה מסתכל. אם לסרטון אין מיניאטורה של DeArrow, מוצגת התמונה המקורית או תמונת סטילס"</string>
@@ -376,6 +375,7 @@
     <string name="hide_attributes_section_summary_off">"המדורים \'מקומות שמככבים בסרטון\', \'משחקים\', \'מוזיקה\', ו\'אנשים שאוזכרו\' מוצגים"</string>
     <string name="hide_attributes_section_summary_on">"המדורים \'מקומות שמככבים בסרטון\', \'משחקים\', \'מוזיקה\', ו\'אנשים שאוזכרו\' מוסתרים"</string>
     <string name="hide_auto_dubbed_label">הסתר תווית \'דיבוב אוטומטי\'</string>
+    <string name="hide_auto_generated_chapters">הסתר פרקים שנוצרו באופן אוטומטי</string>
     <string name="hide_autoplay_preview">הסתר תצוגה מקדימה אוטומטית</string>
     <string name="hide_autoplay_preview_summary">תצוגה מקדימה בהפעלה אוטומטית מוסתרת</string>
     <string name="hide_autoplay_preview_summary_off">"תצוגה מקדימה בהפעלה אוטומטית מוצגת"</string>
@@ -852,7 +852,6 @@
     <string name="live_chat_translate_max_length_no_limit">ללא הגבלה</string>
     <string name="live_chat_translate_max_length_summary">הודעות ארוכות יותר יוצגו ללא תרגום</string>
     <string name="live_chat_translate_provider">ספק תרגום</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">סגנון תרגום</string>
     <string name="live_chat_translate_style_original_and_translated">מקור (מתורגם)</string>
     <string name="live_chat_translate_style_translated_and_original">(מתורגם) מקור</string>
@@ -905,8 +904,14 @@
     <string name="miniplayer_rounded_corners_summary_on">"הפינות מעוגלות"</string>
     <string name="miniplayer_type">סוג מיני-נגן</string>
     <string name="miniplayer_type_default">ברירת מחדל</string>
+    <string name="miniplayer_type_disabled">מושבת</string>
     <string name="miniplayer_type_minimal">מינימלי</string>
     <string name="miniplayer_type_minimal_2">מינימלי 2</string>
+    <string name="miniplayer_type_modern_1">מודרני 1</string>
+    <string name="miniplayer_type_modern_2">מודרני 2</string>
+    <string name="miniplayer_type_modern_3">מודרני 3</string>
+    <string name="miniplayer_type_modern_4">מודרני 4</string>
+    <string name="miniplayer_type_phone">טלפון</string>
     <string name="miniplayer_type_tablet">רכב</string>
     <string name="miniplayer_width_dip">גודל ברירת מחדל</string>
     <string name="miniplayer_width_dip_summary">הגדר את הגודל הראשוני על המסך, בפיקסלים</string>
@@ -966,7 +971,6 @@
     <string name="morphe_dearrow_vote_submit">"שלח"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"פריים ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"תמונות ממוזערות"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"כותרות"</string>
     <string name="morphe_dearrow_vote_unverified">"לא מאומת"</string>
     <string name="morphe_dearrow_vote_upvoted">"ההצבעה נשלחה ל-DeArrow"</string>
@@ -1099,7 +1103,6 @@
     <string name="override_youtube_music_buttons_summary">פותח את אפליקציית המוזיקה המועדפת עליך במקום אפליקציית YouTube Music הרגילה</string>
     <string name="page_morphe_captions_screen_summary">ניהול כתוביות אוטומטיות ועוגיות כתוביות</string>
     <string name="page_morphe_captions_screen_title">כתוביות</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">בחר אילו רכיבים יופיעו בתפריט החקירה</string>
     <string name="page_morphe_explore_menu_screen_title">תפריט חקירה</string>
     <string name="page_morphe_hide_aislist_screen_summary">הסתר סרטונים מערוצים שסומנו כתוכן שנוצר בבינה מלאכותית ברשימת AiSList</string>
@@ -1113,6 +1116,7 @@
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">מסנן מותאם אישית</string>
     <string name="page_revanced_overlay_button_vot_title">"תרגום דיבוב"</string>
+    <string name="patch_information_settings">"הגדרות"</string>
     <string name="pip_flyout_button">הצג תפריט תמונה בתוך תמונה</string>
     <string name="pip_overlay_button">הצג כפתור תמונה בתוך תמונה</string>
     <string name="playback_audio_time_stretching">מתיחת זמן אודיו (Audio time stretching)</string>
@@ -1142,6 +1146,7 @@
     <string name="preferred_caption_language">שפת כתוביות מועדפת</string>
     <string name="preferred_caption_language_dialog">שפת כתוביות מועדפת</string>
     <string name="preferred_caption_language_summary">בוחר אוטומטית שפת כתוביות עבור כל סרטון</string>
+    <string name="quality_auto">"אוטומטי"</string>
     <string name="quick_actions_top_margin">שוליים עליונים לפעולות מהירות</string>
     <string name="quick_actions_top_margin_summary">הגדר את השוליים העליונים של סרגל הפעולות המהירות (0-32 dp)</string>
     <string name="reload_video">הצג לחצן טעינת סרטון</string>
@@ -1330,6 +1335,7 @@
     <string name="revanced_sb_sponsorblock_connection_failure_generic">"המערכת SponsorBlock אינה זמינה באופן זמני"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_status">"המערכת SponsorBlock אינה זמינה באופן זמני (מצב <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_sb_sponsorblock_connection_failure_timeout">"המערכת SponsorBlock אינה זמינה באופן זמני (תם פסק זמן ה-API)"</string>
+    <string name="revanced_sb_stats">שולח כותרות ותמונות ממוזערות</string>
     <string name="revanced_sb_stats_connection_failure">"סטטיסטיקה אינה זמינה באופן זמני (API מושבת)"</string>
     <string name="revanced_sb_stats_reputation">"המוניטין שלך הוא &lt;b&gt;<xliff:g id="arg1">%1$.2f</xliff:g>&lt;/b&gt;"</string>
     <string name="revanced_sb_stats_saved">"הצלת אנשים מ-&lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; מקטעים"</string>
@@ -1491,6 +1497,7 @@
     <string name="sb_square_layout_summary">הלחצנים והפקדים מרובעים</string>
     <string name="sb_square_layout_summary_off">"הלחצנים והפקדים מעוגלים"</string>
     <string name="sb_square_layout_summary_on">"הלחצנים והפקדים מרובעים"</string>
+    <string name="sb_stats">שולח כותרות ותמונות ממוזערות</string>
     <string name="sb_toast_on_connection_error">הצג התראות שגיאת חיבור</string>
     <string name="sb_toast_on_connection_error_summary">הודעה קופצת מוצגת אם SponsorBlock אינו זמין</string>
     <string name="sb_toast_on_connection_error_summary_off">"הודעה קופצת אינה מוצגת אם SponsorBlock אינו זמין"</string>
@@ -1531,7 +1538,6 @@
     <string name="section_morphe_aislist_submit_category_title">דווח על ערוצי AI</string>
     <string name="section_morphe_captions_screen_title">כתוביות</string>
     <string name="section_morphe_dearrow_submitting_title">שולח כותרות ותמונות ממוזערות</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">תפריט חקירה</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">רשימה חסומה: ביטחון גבוה</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">רשימת אזהרה: ביטחון בינוני</string>
@@ -1540,9 +1546,11 @@
     <string name="section_morphe_spoof_video_streams_screen_title">זיוף זרמי וידאו</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">מסנן מותאם אישית</string>
+    <string name="section_revanced_sb_stats">שולח כותרות ותמונות ממוזערות</string>
     <string name="section_sb_appearance_title">מראה</string>
     <string name="section_sb_create_segment_title">יוצר מקטעים חדשים</string>
     <string name="section_sb_diff_segments_title">שנה התנהגות מקטע</string>
+    <string name="section_stats_title">שולח כותרות ותמונות ממוזערות</string>
     <string name="settings_menu_filter">מסנן תפריט הגדרות</string>
     <string name="settings_menu_filter_summary">הסתר פריטים ממסך ההגדרות הסטנדרטי של האפליקציה לפי השם הגלוי שלהם</string>
     <string name="shorts_autoplay_background">הפעלה אוטומטית ברקע</string>
@@ -1578,7 +1586,6 @@
     <string name="spoof_video_streams_av1_summary_off">"מקודד וידאו הוא AVC (H.264) או VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"מקודד וידאו הוא AVC (H.264), VP9, או AV1\n\nההפעלה עשויה לגמגם או לדלג על פריימים"</string>
     <string name="spoof_video_streams_client_type">לקוח ברירת מחדל</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"שמור לצפייה מאוחרת"</string>
     <string name="stable_caption_blocks">בלוקים יציבים של כתוביות</string>
     <string name="stable_caption_blocks_summary">מקבץ כתוביות אוטומטיות בשפה אחת לבלוקים יציבים וקריאים. כתוביות דו-לשוניות תמיד משתמשות בבלוקים. ייתכן שחלק מהמילים יופיעו לפני שייאמרו</string>
     <string name="status_bar_translucency_default">ברירת מחדל</string>

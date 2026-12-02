@@ -81,6 +81,7 @@ Tocca e tieni premuto per cambiare il tipo di informazione mostrata"</string>
     <string name="change_form_factor_large_width_dp">Tablet (minimo 600 dp)</string>
     <string name="change_form_factor_small">Telefono</string>
     <string name="change_form_factor_small_width_dp">Tablet</string>
+    <string name="change_form_factor_unknown">Sconosciuto</string>
     <string name="change_player_flyout_menu_toggle">Cambia il tipo di interruttori</string>
     <string name="change_player_flyout_menu_toggle_summary">Testi</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Levette"</string>
@@ -170,7 +171,6 @@ Nota: il pulsante Indietro della barra degli strumenti potrebbe non funzionare"<
     <string name="dark_theme">Tema scuro</string>
     <string name="dark_theme_custom_color">Colore personalizzato per il tema scuro</string>
     <string name="dark_theme_custom_color_summary">Utilizzato quando è selezionata l\'opzione Personalizzato</string>
-    <string name="dearrow_about">DeArrow</string>
     <string name="dearrow_about_summary">"DeArrow sostituisce i titoli e le miniature clickbait con quelli forniti dalla community, più accurati e meno sensazionalistici. I titoli sono scritti e votati dalla community, e le miniature sono fotogrammi tratti dal video
 
 I video vengono richiesti tramite un breve prefisso dell\'ID video con hash, quindi il server non può sapere esattamente quale video stai guardando. Se un video non ha una miniatura DeArrow, viene mostrata quella originale o un fotogramma"</string>
@@ -569,9 +569,13 @@ Nota: a volte la sovrapposizione di scorrimento appare prima di passare alla mod
     <string name="gemini_settings_search_summary_on">"Gemini viene utilizzato quando la ricerca nelle impostazioni locali non produce alcun risultato"</string>
     <string name="gemini_transcribe_subtitles_font_size">Dimensione del carattere dei sottotitoli</string>
     <string name="gemini_transcribe_subtitles_font_size_summary">La dimensione del carattere dei sottotitoli dei video trascritti. Tocca la scatola dei sottotitoli per nasconderla o premere a lungo per trascinarlo in una posizione diversa</string>
-    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG non ha l\'autorizzazione per essere eseguito in sedondo piano\n\nSegui la guida \"Don\'t kill my app\" per il tuo telefono e applica le istruzioni alla tua installazione di MicroG\n\nQuesto è necessario per il corretto funzionamento dell\'applicazione"</string>
+    <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG non ha l'autorizzazione per essere eseguito in sedondo piano
+
+Segui la guida \"Don't kill my app\" per il tuo telefono e applica le istruzioni alla tua installazione di MicroG
+
+Questo è necessario per il corretto funzionamento dell'applicazione"</string>
     <string name="gms_core_dialog_open_website_text">"Apri sito web"</string>
-    <string name="gms_core_offline_account_login_error">"Se hai modificato di recente i dati di accesso al tuo account, disinstalla e reinstalla GmsCore"</string>
+    <string name="gms_core_offline_account_login_error">Se hai modificato di recente i dati di accesso al tuo account, disinstalla e reinstalla GmsCore</string>
     <string name="google_vot_auto_translate">Doppia i video automaticamente</string>
     <string name="google_vot_auto_translate_summary">La traduzione di Google si avvia automaticamente per ogni video</string>
     <string name="google_vot_auto_translate_summary_off">"Tocca il pulsante di traduzione per avviare la traduzione con Google"</string>
@@ -658,6 +662,7 @@ Tocca qui per aprire AiSlopList.com e visualizzare le opzioni di scaricamento pe
     <string name="hide_attributes_section_summary_off">"Le sezioni Luoghi in evidenza, Giochi, Musica e Persone menzionate sono visibili"</string>
     <string name="hide_attributes_section_summary_on">"Le sezioni Luoghi in evidenza, Giochi, Musica e Persone menzionate sono nascoste"</string>
     <string name="hide_auto_dubbed_label">Nascondi l\'etichetta \'Doppiato automaticamente\'</string>
+    <string name="hide_auto_generated_chapters">Nascondi capitoli generati automaticamente</string>
     <string name="hide_autoplay_preview">Nascondi l\'anteprima in riproduzione automatica</string>
     <string name="hide_autoplay_preview_summary">L\'anteprima riproduzione automatica è nascosta</string>
     <string name="hide_autoplay_preview_summary_off">"L\'anteprima riproduzione automatica è visibile"</string>
@@ -1741,7 +1746,6 @@ Per ogni scaricamento viene visualizzato il menu di selezione della qualità"</s
     <string name="live_chat_translate_max_length_no_limit">Senza limite</string>
     <string name="live_chat_translate_max_length_summary">I messaggi più lunghi vengono mostrati senza traduzione</string>
     <string name="live_chat_translate_provider">Fornitore di traduzione</string>
-    <string name="live_chat_translate_provider_deepl">DeepL</string>
     <string name="live_chat_translate_style">Stile di traduzione</string>
     <string name="live_chat_translate_style_original_and_translated">Originale (tradotto)</string>
     <string name="live_chat_translate_style_translated_and_original">(Tradotto) originale</string>
@@ -1803,25 +1807,39 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="miniplayer_rounded_corners_summary_on">"Gli angoli sono arrotondati"</string>
     <string name="miniplayer_type">Tipo di Riproduttore minimizzato</string>
     <string name="miniplayer_type_default">Predefinita</string>
+    <string name="miniplayer_type_disabled">Disabilitato</string>
     <string name="miniplayer_type_minimal">Minimale</string>
     <string name="miniplayer_type_minimal_2">Minimale 2</string>
+    <string name="miniplayer_type_modern_1">Moderno 1</string>
+    <string name="miniplayer_type_modern_2">Moderno 2</string>
+    <string name="miniplayer_type_modern_3">Moderno 3</string>
+    <string name="miniplayer_type_modern_4">Moderno 4</string>
+    <string name="miniplayer_type_phone">Telefono</string>
     <string name="miniplayer_type_tablet">Automobile</string>
     <string name="miniplayer_width_dip">Dimensione predefinita</string>
     <string name="miniplayer_width_dip_summary">Imposta la dimensione sullo schermo iniziale, in pixel</string>
-    <string name="morphe_ads_channel_whitelist_title">"Lista bianca annunci dei canali"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Questo canale è già nella lista nera di AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Questo canale è già nella lista di avviso di AiSList"</string>
+    <string name="morphe_ads_channel_whitelist_title">Lista bianca annunci dei canali</string>
+    <string name="morphe_aislist_submit_already_blocklisted">Questo canale è già nella lista nera di AiSList</string>
+    <string name="morphe_aislist_submit_already_warnlisted">Questo canale è già nella lista di avviso di AiSList</string>
     <string name="morphe_aislist_submit_dialog_confirm">"Segnala"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Invia <xliff:g id="arg1">%1$s</xliff:g> ad AiSList, usando questo video come prova?\n\nSegnala solo canali che:\n• Usano voci, elementi visivi, copioni o musica IA come contenuto principale\n• Producono contenuti in serie con strumenti IA e poco lavoro umano\n\nNon segnalare canali che parlano solo di IA o che usano l\'IA per alcune parti dei loro video\n\nLe segnalazioni sono pubbliche e vengono esaminate prima che un canale venga aggiunto a un elenco. La rimozione è possibile solo tramite una richiesta su GitHub"</string>
+    <string name="morphe_aislist_submit_dialog_message">"Invia <xliff:g id="arg1">%1$s</xliff:g> ad AiSList, usando questo video come prova?
+
+Segnala solo canali che:
+• Usano voci, elementi visivi, copioni o musica IA come contenuto principale
+• Producono contenuti in serie con strumenti IA e poco lavoro umano
+
+Non segnalare canali che parlano solo di IA o che usano l'IA per alcune parti dei loro video
+
+Le segnalazioni sono pubbliche e vengono esaminate prima che un canale venga aggiunto a un elenco. La rimozione è possibile solo tramite una richiesta su GitHub"</string>
     <string name="morphe_aislist_submit_failed">"Segnalazione non riuscita, controlla la connessione"</string>
     <string name="morphe_aislist_submit_failed_channel">"Impossibile trovare il canale di questo video"</string>
     <string name="morphe_aislist_submit_failed_conflict">"AiSList non ha potuto salvare la segnalazione, riprova più tardi"</string>
     <string name="morphe_aislist_submit_failed_rate_limit">"Sono state inviate troppe segnalazioni, riprova più tardi"</string>
     <string name="morphe_aislist_submit_failed_rejected">"AiSList ha rifiutato la segnalazione"</string>
-    <string name="morphe_aislist_submit_no_username">"Imposta un nome del segnalatore nelle impostazioni del filtro dei canali IA per segnalare i canali"</string>
+    <string name="morphe_aislist_submit_no_username">Imposta un nome del segnalatore nelle impostazioni del filtro dei canali IA per segnalare i canali</string>
     <string name="morphe_aislist_submit_resolving">"Ricerca del canale in corso…"</string>
     <string name="morphe_aislist_submit_success">"Canale segnalato e in attesa di revisione"</string>
-    <string name="morphe_aislist_submit_title">"Segnala canale IA"</string>
+    <string name="morphe_aislist_submit_title">Segnala canale IA</string>
     <string name="morphe_app_refresh_rate_default">"Predefinita"</string>
     <string name="morphe_caption_block_translation_failed">"Alcune traduzioni dei sottotitoli non sono disponibili. Vengono mostrati i sottotitoli disponibili"</string>
     <string name="morphe_caption_blocks_too_large">"Entrambe le lingue dei sottotitoli non rientrano in questo player. Viene mostrata la lingua principale"</string>
@@ -1864,7 +1882,6 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_dearrow_vote_submit">"Invia"</string>
     <string name="morphe_dearrow_vote_thumbnail_time">"Frame a <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="morphe_dearrow_vote_thumbnails">"Miniature"</string>
-    <string name="morphe_dearrow_vote_title">"DeArrow"</string>
     <string name="morphe_dearrow_vote_titles">"Titoli"</string>
     <string name="morphe_dearrow_vote_unverified">"Non verificato"</string>
     <string name="morphe_dearrow_vote_upvoted">"Voto inviato a DeArrow"</string>
@@ -1875,7 +1892,9 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_debug_saved_push_notifications_none_found">"Nessuna notifica push salvata trovata"</string>
     <string name="morphe_debug_saved_push_notifications_title">"Esporta notifiche push salvate"</string>
     <string name="morphe_dual_captions_enabled_title">"Sottotitoli bilingue"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Espandi durata DVR in diretta\' potrebbe non essere disponibile\n\nPer risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
+    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Espandi durata DVR in diretta\' potrebbe non essere disponibile
+
+Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
     <string name="morphe_expand_livestream_dvr_duration_summary">"Consente di riavvolgere i video in diretta fino a 7 giorni"</string>
     <string name="morphe_external_potoken_provider_user_dialog_message">"Se non funziona, prova a forzare la chiusura di MicroG"</string>
     <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Abilita un filtro per caricare i canali"</string>
@@ -1884,7 +1903,9 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_hide_stats_hidden_24h_reset_title">"Resettare il contatore delle ultime 24 ore?"</string>
     <string name="morphe_hide_stats_hidden_all_reset_title">"Azzerare il contatore totale?"</string>
     <string name="morphe_live_chat_translate_copied">"Messaggio copiato negli appunti"</string>
-    <string name="morphe_livestream_dvr_not_available">"\'Abilita registrazione DVR in diretta\' potrebbe non essere disponibile\n\nPer risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
+    <string name="morphe_livestream_dvr_not_available">"\'Abilita registrazione DVR in diretta\' potrebbe non essere disponibile
+
+Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
     <string name="morphe_livestream_dvr_summary">"Consente l\'avanzamento su tutti i video in diretta, anche su quelli che normalmente lo limitano"</string>
     <string name="morphe_music_package_name">Nome pacchetto dell\'applicazione musicale</string>
     <string name="morphe_music_package_name_summary">Nome del pacchetto dell\'applicazione musicale installata</string>
@@ -1909,12 +1930,12 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_preferred_caption_language_title">"Lingua preferita per i sottotitoli"</string>
     <string name="morphe_queue_manager_check_failed_auth">"Non connesso"</string>
     <string name="morphe_queue_manager_check_failed_video_id">"ID video non trovato"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Questa funzione non funziona con le dirette 24/7 e altre dirette che sono \'sempre attive\'"</string>
+    <string name="morphe_remember_livestream_position_user_dialog_message">Questa funzione non funziona con le dirette 24/7 e altre dirette che sono \'sempre attive\'</string>
     <string name="morphe_restore_original_titles_loading">"Caricamento del titolo…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Questo video è già stato salvato nella lista di riproduzione Guarda più tardi"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Impossibile salvare questo video nella lista di riproduzione Guarda più tardi"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Salva in Guarda più tardi"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Video salvato con successo nella lista di riproduzione Guarda più tardi"</string>
+    <string name="morphe_save_to_watch_later_already_exists_toast">Questo video è già stato salvato nella lista di riproduzione Guarda più tardi</string>
+    <string name="morphe_save_to_watch_later_error_toast">Impossibile salvare questo video nella lista di riproduzione Guarda più tardi</string>
+    <string name="morphe_save_to_watch_later_flyout_title">Salva in Guarda più tardi</string>
+    <string name="morphe_save_to_watch_later_success_toast">Video salvato con successo nella lista di riproduzione Guarda più tardi</string>
     <string name="morphe_search_comments_applied">"Cambia l\'ordine di ordinamento o apri nuovamente i commenti per cercarli"</string>
     <string name="morphe_search_comments_clear">"Cancella"</string>
     <string name="morphe_search_comments_cleared">"Ricerca cancellata. Cambia l\'ordine di ordinamento o apri nuovamente i commenti per mostrare tutti i commenti"</string>
@@ -1925,11 +1946,11 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Più riprodotti"</string>
     <string name="morphe_shorts_download_flyout_title">"Download"</string>
     <string name="morphe_spoof_video_streams_about_end_early">"• La riproduzione potrebbe terminare 1 secondo prima"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• In caso di fallimento della deoffuscazione, la riproduzione potrebbe fallire"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• Manca il menù Traccia audio"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Nessuna codifica video AV1"</string>
+    <string name="morphe_spoof_video_streams_about_js">• In caso di fallimento della deoffuscazione, la riproduzione potrebbe fallire</string>
+    <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Manca il menù Traccia audio</string>
+    <string name="morphe_spoof_video_streams_about_no_av1">• Nessuna codifica video AV1</string>
     <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• L\'audio originale forzato non è disponibile"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Modalità immersiva VR a 360° non disponibile"</string>
+    <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Modalità immersiva VR a 360° non disponibile</string>
     <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Il volume stabile non è disponibile"</string>
     <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• È richiesto l\'accesso con Android VR"</string>
     <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Abilitando questa impostazione potrebbe essere utilizzata la decodifica AV1 via software\n\nLa riproduzione video con AV1 potrebbe rallentare o perdere fotogrammi"</string>
@@ -1941,7 +1962,7 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="morphe_vot_caption_language_title">"Lingua"</string>
     <string name="morphe_vot_cost_free">"Gratuito"</string>
     <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> per 100 ore di video"</string>
-    <string name="morphe_vot_enabled_title">"Doppiaggio"</string>
+    <string name="morphe_vot_enabled_title">Doppiaggio</string>
     <string name="morphe_vot_export_api_key_warning">"Le tue impostazioni contengono una chiave API OpenRouter\n\nLa tua chiave API non deve mai essere condivisa. Chiunque vi abbia accesso può utilizzare i tuoi crediti OpenRouter"</string>
     <string name="morphe_vot_http_error_message">"Il servizio di traduzione ha restituito un errore HTTP <xliff:g id="arg1">%1$s</xliff:g>. Il tuo indirizzo IP probabilmente è stato limitato per un massimo di 24 ore\n\nPer continuare a utilizzare le traduzioni, passa a un altro provider di traduzione nelle impostazioni o utilizza una VPN"</string>
     <string name="morphe_vot_http_error_title">"Traduzione non disponibile"</string>
@@ -2093,7 +2114,6 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="override_youtube_music_buttons_summary">Apre l\'applicazione musicale preferita anziché l\'applicazione YouTube Music integrata</string>
     <string name="page_morphe_captions_screen_summary">Gestisci i sottotitoli automatici ed i cookie dei sottotitoli</string>
     <string name="page_morphe_captions_screen_title">Sottotitoli</string>
-    <string name="page_morphe_dearrow_vote_title">DeArrow</string>
     <string name="page_morphe_explore_menu_screen_summary">Scegli quali componenti mostrare nel menù a comparsa</string>
     <string name="page_morphe_explore_menu_screen_title">Menù esplora</string>
     <string name="page_morphe_hide_aislist_screen_summary">Nascondi i video provenienti da canali contrassegnati come contenuti generati dall\'IA dalla lista AiSList</string>
@@ -2110,7 +2130,6 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="page_revanced_overlay_button_vot_title">Doppiaggio</string>
     <string name="page_revanced_preference_category_action_buttons">Pulsanti di azione</string>
     <string name="page_revanced_preference_category_patch_information">Informazioni patch</string>
-    <string name="page_revanced_preference_group_sb_title">SponsorBlock</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Personalizza i componenti dei menù dell\'account e della scheda Tu</string>
     <string name="page_revanced_preference_screen_account_menu_title">Menù dell\'account</string>
     <string name="page_revanced_preference_screen_action_buttons_summary">Personalizza i pulsanti di azione sotto i video</string>
@@ -2154,8 +2173,6 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="page_revanced_preference_screen_player_buttons_title">Pulsanti</string>
     <string name="page_revanced_preference_screen_player_flyout_menu_summary">Personalizza i componenti dei menù a comparsa nel riproduttore</string>
     <string name="page_revanced_preference_screen_player_title">Riproduttore</string>
-    <string name="page_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="page_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="page_revanced_preference_screen_seekbar_summary">Personalizza i componenti della barra di avanzamento</string>
     <string name="page_revanced_preference_screen_seekbar_title">Barra di avanzamento</string>
     <string name="page_revanced_preference_screen_settings_menu_summary">Personalizza i componenti del menù delle impostazioni di YouTube</string>
@@ -2174,6 +2191,8 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Cambia le impostazioni della cronologia</string>
     <string name="page_revanced_preference_screen_watch_history_title">Cronologia</string>
+    <string name="patch_information_custom_branding">Marchio personalizzato</string>
+    <string name="patch_information_settings">"Impostazioni"</string>
     <string name="patch_information_translations">"Traduzioni"</string>
     <string name="patched_date">Data e ora della patch</string>
     <string name="patches_excluded"><font color="#EA4335">Escluso</font></string>
@@ -2207,6 +2226,7 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="preferred_caption_language">Lingua preferita per i sottotitoli</string>
     <string name="preferred_caption_language_dialog">Lingua preferita per i sottotitoli</string>
     <string name="preferred_caption_language_summary">Seleziona automaticamente una lingua dei sottotitoli per ogni video</string>
+    <string name="quality_auto">"Automatico"</string>
     <string name="quick_actions_top_margin">Margine superiore delle azioni rapide</string>
     <string name="quick_actions_top_margin_summary">Imposta il margine superiore della barra delle azioni rapide (da 0 a 32 dp)</string>
     <string name="reload_video">Mostra il pulsante ricarica video</string>
@@ -2277,7 +2297,22 @@ Note:
     <string name="restore_shorts_old_player_layout_summary_off">"La vecchia interfaccia è disattivata"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"La vecchia interfaccia è attivata\n(Nessun margine in alto e in basso del riproduttore.)"</string>
     <string name="revanced_cancel">"Cancella"</string>
-    <string name="revanced_change_form_factor_user_dialog_message">"Le modifiche includono:\n\nInterfaccia tablet\n• Gli annunci della comunità sono nascosti\n• L\'impostazione \'Riproduzione nei feed\' non è disponibile\n• Il pulsante Remix e il pulsante Audio non sono disponibili negli Short\n• L\'overlay \'Altri video\' potrebbe non essere disponibile\n• Viene mostrata la vecchia barra delle azioni del video non compattata\n\nInterfaccia auto\n• Il feed è organizzato per argomenti e canali\n• L\'impostazione \'Riproduzione nei feed\' non è disponibile\n• Il pulsante Remix e il pulsante Audio non sono disponibili negli Short\n• L\'overlay \'Altri video\' potrebbe non essere disponibile\n• Gli Short si aprono nel rirpoduttore normale\n• Viene mostrata la vecchia barra delle azioni del video non compattata"</string>
+    <string name="revanced_change_form_factor_user_dialog_message">"Le modifiche includono:
+
+Interfaccia tablet
+• Gli annunci della comunità sono nascosti
+• L'impostazione 'Riproduzione nei feed' non è disponibile
+• Il pulsante Remix e il pulsante Audio non sono disponibili negli Short
+• L'overlay 'Altri video' potrebbe non essere disponibile
+• Viene mostrata la vecchia barra delle azioni del video non compattata
+
+Interfaccia auto
+• Il feed è organizzato per argomenti e canali
+• L'impostazione 'Riproduzione nei feed' non è disponibile
+• Il pulsante Remix e il pulsante Audio non sono disponibili negli Short
+• L'overlay 'Altri video' potrebbe non essere disponibile
+• Gli Short si aprono nel rirpoduttore normale
+• Viene mostrata la vecchia barra delle azioni del video non compattata"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Alcune notifiche snackbar usano un tema definito sul lato server, non sul tema dell\'app\n\nCambia il colore di sfondo di queste notifiche\n\nSe ci sono cambiamenti sul lato server, il colore potrebbe non cambiare"</string>
     <string name="revanced_change_start_page_entry_create">"Crea"</string>
     <string name="revanced_change_start_page_entry_explore">"Esplora"</string>
@@ -2296,12 +2331,22 @@ Note:
     <string name="revanced_custom_playback_speeds_invalid">"Le velocità di riproduzione personalizzate devono essere inferiori a <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Velocità di riproduzione personalizzata non valida"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Colore della barra di avanzamento non valido"</string>
-    <string name="revanced_debug_logs_clear_buffer_title">"Cancella i registri di debug"</string>
+    <string name="revanced_debug_logs_clear_buffer_title">Cancella i registri di debug</string>
     <string name="revanced_default_playback_audio_pitch_title">"Tonalità audio predefinita per la riproduzione"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Velocità di riproduzione predefinita degli Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Velocità di riproduzione predefinita dei video"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"L\'attivazione di questa impostazione disattiverà il cambio automatico alle playlist miste durante la riproduzione di musica con la riproduzione automatica attiva"</string>
-    <string name="revanced_disable_layout_updates_user_dialog_message">"L\'interfaccia dell\'applicazione viene ripristinata alla versione utilizzata al momento dell\'installazione\n\nAlcune interfacce lato server potrebbero non essere ripristinate\n\nI cambiamenti riguarderanno:\n• I componenti nel menù a comparsa del lettore (o le impostazioni correlate), i quali potrebbero non funzionare\n• I numeri progressivi (non più animati)\n• La scheda Libreria (visualizzata)\n• La sezione Musica della descrizione del video, che potrebbe non funzionare\n• Gli elementi del menù a comparsa del rirproduttore, che non possono essere nascosti\n• Il pulsante di cambio account, che potrebbe non apparire nella scheda Libreria"</string>
+    <string name="revanced_disable_layout_updates_user_dialog_message">"L\'interfaccia dell'applicazione viene ripristinata alla versione utilizzata al momento dell'installazione
+
+Alcune interfacce lato server potrebbero non essere ripristinate
+
+I cambiamenti riguarderanno:
+• I componenti nel menù a comparsa del lettore (o le impostazioni correlate), i quali potrebbero non funzionare
+• I numeri progressivi (non più animati)
+• La scheda Libreria (visualizzata)
+• La sezione Musica della descrizione del video, che potrebbe non funzionare
+• Gli elementi del menù a comparsa del rirproduttore, che non possono essere nascosti
+• Il pulsante di cambio account, che potrebbe non apparire nella scheda Libreria"</string>
     <string name="revanced_dismiss_player_not_available_toast">"ID video non disponibile. Ricarica manualmente il video"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Questa impostazione impone un ritardo prima del caricamento dell\'interfaccia utente\nPuò essere usata quando si testa qualcosa sul MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"L\'attivazione di questa impostazione disattiverà il pulsante Impostazioni nella scheda Tu\n\nPerciò segui questi percorsi per accedere alle impostazioni:\n• Scheda Tu → Visualizza canale → 3 punti verticali → Impostazioni\n• Scheda Home → Pulsante Esplora → Tendenze → 3 punti verticali → Impostazioni"</string>
@@ -2312,7 +2357,12 @@ Note:
     <string name="revanced_external_downloader_other_item_hint">"Inserisci nome pacchetto"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Impossibile trovare un\'app installata con il nome del pacchetto: <xliff:g id="arg1">%1$s</xliff:g>\n\nVerifica che il nome del pacchetto sia corretto e che l\'app sia installata"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"In YouTube 19.25.39 o versioni precedenti, l\'icona del pulsante Dai Hype è nascosta nella barra delle azioni e nel pannello di descrizione del video\nCome soluzione alternativa, la versione dell\'app viene camuffata in 19.26.42 negli endpoint \"/get_watch\" e \"/next\"\n\nSe disattivi questa impostazione, l\'icona potrebbe nascosta nella barra delle azioni e nel pannello di descrizione del video\nMa anche se questa impostazione è disattivata, il pulsante Dai Hype potrebbe non essere nascosto"</string>
-    <string name="revanced_force_hdr_video_user_dialog_message">"Usa questa opzione se la decodifica HDR funziona ma YouTube non offre l\'HDR, come su alcuni dispositivi HyperOS che nascondono HLG\n\nLimitazioni:\n• I colori potrebbero apparire errati se lo schermo non puo effettivamente mostrare l\'HDR\n• La riproduzione potrebbe fallire se il decodificatore non è in grado di gestire l\'HDR\n• L\'HDR dipende ancora dal client falsificato dei flussi video"</string>
+    <string name="revanced_force_hdr_video_user_dialog_message">"Usa questa opzione se la decodifica HDR funziona ma YouTube non offre l\'HDR, come su alcuni dispositivi HyperOS che nascondono HLG
+
+Limitazioni:
+• I colori potrebbero apparire errati se lo schermo non puo effettivamente mostrare l'HDR
+• La riproduzione potrebbe fallire se il decodificatore non è in grado di gestire l'HDR
+• L\'HDR dipende ancora dal client falsificato dei flussi video"</string>
     <string name="revanced_gemini_cancelled">"Cancellato"</string>
     <string name="revanced_gemini_chat_input_hint">"Chiedi per questo video"</string>
     <string name="revanced_gemini_copy_success">"Riassunto copiato negli appunti"</string>
@@ -2352,14 +2402,14 @@ Note:
     <string name="revanced_navigation_bar_visibility_instructions">"Tocca un elemento per visualizzarlo o nasconderlo. Crea e Notifiche condividono lo stesso spazio. Le modifiche vengono applicate dopo il riavvio"</string>
     <string name="revanced_offline_action_delete">"Elimina"</string>
     <string name="revanced_offline_action_open_youtube">"Apri con YouTube"</string>
-    <string name="revanced_offline_action_play_background">"Riproduci in sottofondo"</string>
+    <string name="revanced_offline_action_play_background">Riproduci in sottofondo</string>
     <string name="revanced_offline_action_share">"Condividi"</string>
     <string name="revanced_offline_already_downloaded">"Questo video è già stato scaricato"</string>
     <string name="revanced_offline_already_downloading">"Questo video sta già venendo scaricato"</string>
     <string name="revanced_offline_av1_unplayable_toast">"Questo dispositivo potrebbe non essere in grado di riprodurre questo video in formato AV1. Lo schermo potrebbe rimanere nero"</string>
     <string name="revanced_offline_close">"Chiudi"</string>
     <string name="revanced_offline_delete_message">"Elimina \"<xliff:g id="arg1">%1$s</xliff:g>\" da questo dispositivo?"</string>
-    <string name="revanced_offline_delete_title">"Elimina contenuto scaricato"</string>
+    <string name="revanced_offline_delete_title">Elimina contenuto scaricato</string>
     <string name="revanced_offline_download_complete">"Scaricamento completo"</string>
     <string name="revanced_offline_download_complete_toast">"Scaricati: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_failed">"Scaricamento fallito: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2373,7 +2423,7 @@ Note:
     <string name="revanced_offline_download_starting">"Iniziando…"</string>
     <string name="revanced_offline_download_unavailable">"Questo video non può essere scaricato"</string>
     <string name="revanced_offline_error_forbidden">"Il server video ha rifiutato lo scaricamento"</string>
-    <string name="revanced_offline_error_space">"Spazio libero insufficiente, sono necessari <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_error_space">Spazio libero insufficiente, sono necessari <xliff:g id="arg1">%1$s</xliff:g></string>
     <string name="revanced_offline_error_time_limit">"È stato raggiunto il limite di tempo per lo scaricamento in sottofondo su Android"</string>
     <string name="revanced_offline_library_empty">"Nessun video scaricato"</string>
     <string name="revanced_offline_library_no_results">"Nessun contenuto scaricato corrisponde alla tua ricerca"</string>
@@ -2390,7 +2440,7 @@ Note:
     <string name="revanced_offline_no_formats">"Non è stata trovata alcuna qualità scaricabile per questo video"</string>
     <string name="revanced_offline_nothing_playing">"Non c\'è nulla in riproduzione"</string>
     <string name="revanced_offline_notification_channel_downloads">"Scaricamenti video"</string>
-    <string name="revanced_offline_notification_channel_playback">"Riproduzione locale"</string>
+    <string name="revanced_offline_notification_channel_playback">Riproduzione locale</string>
     <string name="revanced_offline_pause">"Pausa"</string>
     <string name="revanced_offline_picker_av1_hint">"Documento più piccolo"</string>
     <string name="revanced_offline_picker_av1_unplayable">"non è possibile riprodurre su questo dispositivo"</string>
@@ -2404,7 +2454,7 @@ Note:
     <string name="revanced_offline_previous">"Precedente"</string>
     <string name="revanced_offline_share_unsupported">"La condivisione non è supportata su questa versione di Android"</string>
     <string name="revanced_offline_video_missing">"Questo contenuto scaricato non è più disponibile"</string>
-    <string name="revanced_overlay_button_gemini_summarize">"Riassumi"</string>
+    <string name="revanced_overlay_button_gemini_summarize">Riassumi</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Segmento del loop cancellato"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL del segmento del loop copiato"</string>
     <string name="revanced_overlay_button_loop_segment_copy_unavailable_toast">"Selezionare prima l\'inizio e la fine del loop"</string>
@@ -2418,7 +2468,6 @@ Note:
     <string name="revanced_playback_audio_pitch_title">"Intonazione audio"</string>
     <string name="revanced_playback_speed_normal">"Normale"</string>
     <string name="revanced_preference_category_playback_speed">"Velocità di riproduzione"</string>
-    <string name="revanced_preference_group_sb_title">"SponsorBlock"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Schermo intero"</string>
     <string name="revanced_preference_screen_import_export_title">"Esporta / Importa impostazioni"</string>
     <string name="revanced_queue_manager_add_to_queue">"Aggiungi alla coda"</string>
@@ -2448,7 +2497,13 @@ Note:
     <string name="revanced_queue_manager_remove_queue">"Rimuovi la coda"</string>
     <string name="revanced_queue_manager_save_queue">"Salva coda nella playlist"</string>
     <string name="revanced_queue_manager_show_original_video_information">"Mostra le informazioni del video originale"</string>
-    <string name="revanced_queue_manager_user_dialog_message">"Invece di aprire uno scaricatore esterno, apri la finestra di dialogo del gestore delle code\n\nPuoi anche aprire il gestore delle code tenendo premuto il pulsante Indietro sulla barra di navigazione\n\nQuesta impostazione è ancora in fase di sviluppo, pertanto la maggior parte delle funzionalità potrebbe non funzionare\n\nUsala solo per scopi di diagnosi errori"</string>
+    <string name="revanced_queue_manager_user_dialog_message">"Invece di aprire uno scaricatore esterno, apri la finestra di dialogo del gestore delle code
+
+Puoi anche aprire il gestore delle code tenendo premuto il pulsante Indietro sulla barra di navigazione
+
+Questa impostazione è ancora in fase di sviluppo, pertanto la maggior parte delle funzionalità potrebbe non funzionare
+
+Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_queue_manager_video_information">"Informazioni del video originale"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Canale\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTitolo\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Canale\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTitolo\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nDescrizione\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
@@ -2612,7 +2667,7 @@ Note:
     <string name="revanced_shorts_autoplay_enabled_toast">"Shorts autoplayer disattivato"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_label">"Copia l\'URL del video"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_timestamp_label">"Copia l\'URL del video con timestamp"</string>
-    <string name="revanced_shorts_custom_actions_external_downloader_label">"Scaricatore esterno"</string>
+    <string name="revanced_shorts_custom_actions_external_downloader_label">Scaricatore esterno</string>
     <string name="revanced_shorts_custom_actions_gemini_label">"Riepilogo di Gemini"</string>
     <string name="revanced_shorts_custom_actions_open_video_label">"Apri il video"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Stato di ripetizione"</string>
@@ -2633,7 +2688,7 @@ Note:
     <string name="revanced_transcript_cookies_dialog_title">"Esporta i cookie di trascrizione"</string>
     <string name="revanced_vot_audio_proxy_title">"Riproduzione proxy dell\'audio"</string>
     <string name="revanced_vot_auth_required">"È richiesta l\'autorizzazione. Aggiungi il token OAuth di Yandex nelle impostazioni"</string>
-    <string name="revanced_vot_enabled_title">"Abilita il doppiaggio"</string>
+    <string name="revanced_vot_enabled_title">Abilita il doppiaggio</string>
     <string name="revanced_vot_live_voices_unavailable">"Live voices non disponibile, verrà usata la modalità standard"</string>
     <string name="revanced_vot_oauth_account_management_title">"Token Yandex OAuth"</string>
     <string name="revanced_vot_oauth_auth_method_message">"Scegli il metodo di autorizzazione"</string>
@@ -2672,7 +2727,6 @@ Note:
     <string name="revanced_webview_intent_clear_cookies_on_shutdown">"Cancella i cookie allo spegnimento"</string>
     <string name="revanced_webview_intent_clear_cookies_on_startup">"Cancella i cookie all\'avvio"</string>
     <string name="revanced_webview_intent_use_desktop_user_agent">"Usa desktop user-agent"</string>
-    <string name="revanced_webview_title">"WebView"</string>
     <string name="revanced_whitelist_add_failed">"Aggiunta del canale \"<xliff:g id="arg1">%1$s</xliff:g>\" alla whitelist <xliff:g id="arg2">%2$s</xliff:g> non riuscita"</string>
     <string name="revanced_whitelist_added">"Il canale \"<xliff:g id="arg1">%1$s</xliff:g>\" è stato aggiunto alla whitelist <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_whitelist_empty">"Non ci sono canali nella whitelist"</string>
@@ -2740,7 +2794,6 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="sanitize_video_subtitle_summary_on">"Le frasi come \"#\", \"Raccolta fondi\", \"Negozio\" e \"Prodotti\" dei sottotitoli dei video sono nascoste"</string>
     <string name="save_to_watch_later_button">Mostra il pulsante Salva in Guarda più tardi</string>
     <string name="save_to_watch_later_button_summary">Tocca per salvare in Guarda più tardi, tocca e tieni premuto per le opzioni della coda</string>
-    <string name="sb_about_api">sponsor.ajay.app</string>
     <string name="sb_about_api_summary">I dati sono forniti dall\'API di SponsorBlock. Tocca qui per saperne di più e vedere i download per altre piattaforme</string>
     <string name="sb_api_url">Modifica l\'URL dell\'API</string>
     <string name="sb_api_url_summary">L\'indirizzo SponsorBlock usato per contattare il server</string>
@@ -2877,7 +2930,6 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="section_morphe_aislist_submit_category_title">Segnala canali IA</string>
     <string name="section_morphe_captions_screen_title">Sottotitoli</string>
     <string name="section_morphe_dearrow_submitting_title">Invio di titoli e miniature</string>
-    <string name="section_morphe_dearrow_vote_title">DeArrow</string>
     <string name="section_morphe_explore_menu_screen_title">Menù esplora</string>
     <string name="section_morphe_hide_aislist_blocklist_category_title">Lista nera: Alta affidabilità</string>
     <string name="section_morphe_hide_aislist_warnlist_category_title">Lista avviso: Affidabilità moderata</string>
@@ -2889,14 +2941,12 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="section_revanced_overlay_button">Pulsanti in sovrapposizione</string>
     <string name="section_revanced_preference_category_action_buttons">Pulsanti di azione</string>
     <string name="section_revanced_preference_category_additional_settings">Impostazioni aggiuntive</string>
-    <string name="section_revanced_preference_category_android_vr">Android VR</string>
     <string name="section_revanced_preference_category_animation_feedback">Animazione o feedback</string>
     <string name="section_revanced_preference_category_app_info">Informazioni sull\'app</string>
     <string name="section_revanced_preference_category_codec">Codec</string>
     <string name="section_revanced_preference_category_custom_actions">Azioni personalizzate</string>
     <string name="section_revanced_preference_category_experimental_flag">Opzioni sperimentali</string>
     <string name="section_revanced_preference_category_image_region_restrictions">Restrizioni regionali delle immagini</string>
-    <string name="section_revanced_preference_category_js">JavaScript</string>
     <string name="section_revanced_preference_category_keyword_filter">Filtro per parola chiave</string>
     <string name="section_revanced_preference_category_others">Altri</string>
     <string name="section_revanced_preference_category_patch_information">Informazioni patch</string>
@@ -2927,8 +2977,6 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="section_revanced_preference_screen_navigation_bar_title">Barra di navigazione</string>
     <string name="section_revanced_preference_screen_player_buttons_title">Pulsanti</string>
     <string name="section_revanced_preference_screen_player_title">Riproduttore</string>
-    <string name="section_revanced_preference_screen_return_youtube_username_title">Return YouTube Username</string>
-    <string name="section_revanced_preference_screen_ryd_title">Return YouTube Dislike</string>
     <string name="section_revanced_preference_screen_seekbar_title">Barra di avanzamento</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Menù delle impostazioni</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Riproduttore</string>
@@ -3061,8 +3109,6 @@ La riproduzione potrebbe subire interruzioni o perdere fotogrammi"</string>
     <string name="spoof_video_streams_av1_summary_off">"La codifica video è AVC (H.264) o VP9"</string>
     <string name="spoof_video_streams_av1_summary_on">"La codifica video è AVC (H.264), VP9 o AV1\n\nLa riproduzione potrebbe subire interruzioni o perdere fotogrammi"</string>
     <string name="spoof_video_streams_client_type">Client predefinito</string>
-    <string name="spoof_video_streams_client_type_android_vr_sabr">"Android VR"</string>
-    <string name="spoof_video_streams_client_type_save_to_watch_later">"Salva in Guarda più tardi"</string>
     <string name="stable_caption_blocks">Blocchi sottotitoli stabili</string>
     <string name="stable_caption_blocks_summary">Raggruppa i sottotitoli automatici in lingua singola in blocchi stabili e leggibili. I sottotitoli bilingue utilizzano sempre i blocchi. Alcune parole potrebbero apparire prima di essere pronunciate</string>
     <string name="status_bar_translucency">Trasparenza della barra di stato</string>
@@ -3278,7 +3324,6 @@ Se i server di Yandex non sono disponibili nella tua regione, utilizza l\'opzion
     <string name="watch_history_management_summary">Tocca per aprire la gestione della cronologia di YouTube</string>
     <string name="watch_next_processing_delay">Ritardo di elaborazione del video successivo</string>
     <string name="watch_next_processing_delay_summary">La quantità di millisecondi di ritardo nell\'elaborazione della risposta del video successivo</string>
-    <string name="webview">WebView</string>
     <string name="webview_summary">Apri WebView per ottenere i cookie</string>
     <string name="whitelist_settings">Whitelist dei canali</string>
     <string name="whitelist_settings_summary">Controlla o rimuovi l\'elenco dei canali aggiunti alla whitelist</string>
