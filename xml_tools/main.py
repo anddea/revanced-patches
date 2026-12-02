@@ -16,9 +16,6 @@ from config import Settings
 from core import log_process, setup_logging
 from handlers import (
     check_duplicates,
-    check_icons,
-    check_prefs,
-    check_prefs_reverse,
     check_strings,
     dot_games,
     missing_strings,
@@ -26,6 +23,7 @@ from handlers import (
     remove_unused_strings,
     replace_strings,
     sort_strings,
+    trs,
     update_from_diff,
     update_strings,
 )
@@ -64,14 +62,11 @@ class CLIConfig:
 @click.option("-a", "--all", "run_all", is_flag=True, help="Run all commands in order")
 @click.option("-m", "--missing", is_flag=True, help="Run missing strings check")
 @click.option("-r", "--replace", is_flag=True, help="Run replace strings operation")
-@click.option("--remove", is_flag=True, help="Remove unused strings")
+@click.option("--remove", is_flag=True, help="Remove unused Android host strings")
 @click.option("--remove-resources", is_flag=True, help="Remove unused resource files")
 @click.option("-s", "--sort", is_flag=True, help="Sort strings in XML files")
 @click.option("-c", "--check", is_flag=True, help="Run missing strings check")
-@click.option("-d", "--duplicates", is_flag=True, help="Run duplicate strings check")
-@click.option("-p", "--prefs", is_flag=True, help="Run missing preferences check")
-@click.option("-pr", "--reverse", is_flag=True, help="Run missing preferences check (reverse)")
-@click.option("--icons", is_flag=True, help="Check icon preference keys against XML.")
+@click.option("-d", "--duplicates", is_flag=True, help="Check catalogs for duplicate resource keys")
 @click.option("--dot", is_flag=True, help="Remove unwanted dots from YouTube and Music strings")
 @click.option(
     "--update-file",
@@ -82,7 +77,7 @@ class CLIConfig:
     "--copy-file",
     type=click.Path(exists=True, dir_okay=False, readable=True, path_type=Path),
     help=(
-        "Copy keys from the selected app to the other app's host strings.xml and matching translations. "
+        "Copy keys to the corresponding catalogs and matching locales in the other app. "
         "Use --youtube for YouTube -> Music or --music for Music -> YouTube."
     ),
 )
@@ -138,22 +133,78 @@ def cli(ctx: click.Context, **kwargs: dict[str, Any]) -> None:
         "sort",
         "check",
         "duplicates",
-        "prefs",
-        "reverse",
         "update_file",
         "copy_file",
         "update_from_diff",
-        "icons",
         "dot",
     ]
     if kwargs.get("run_all"):
         process_all(ctx.obj)
     elif any(kwargs.get(flag) for flag in command_flags):
         handle_individual_operations(ctx.obj, kwargs)
-    else:
+    elif ctx.invoked_subcommand is None:
         # If no command flag/option is provided, show help
         click.echo(ctx.get_help())
         sys.exit(0)
+
+
+def local_trs_directory(directory: Path) -> Path:
+    """Require TRS output to stay inside this patches checkout."""
+    destination = directory.resolve()
+    root = settings.BASE_DIR.resolve()
+    if any(not path.resolve().is_relative_to(root) for path in (destination, *(destination / app for app in trs.PROJECTS))):
+        raise click.ClickException("TRS output must be inside the patches repository. Use trs-import to read ../trs.")
+    return destination
+
+
+@cli.command("sync-catalogs")
+def sync_catalogs() -> None:
+    """Fill missing translations across the local YouTube and Music catalogs."""
+    try:
+        click.echo(f"Filled {trs.sync_catalogs()} missing entries across patch catalogs.")
+    except (OSError, ValueError, SyntaxError) as error:
+        raise click.ClickException(str(error)) from error
+
+
+@cli.command("trs-export")
+@click.argument("directory", type=click.Path(file_okay=False, path_type=Path))
+@click.option("--migrate-trs", is_flag=True, help="Import legacy translations before replacing the catalog.")
+def trs_export(directory: Path, migrate_trs: bool) -> None:
+    """Export both apps' strings and clean sidecars in the patches repository."""
+    try:
+        directory = directory.resolve()
+        sibling_trs = (settings.BASE_DIR.parent / "trs").resolve()
+        if directory == sibling_trs:
+            if any(not (directory / app).resolve().is_relative_to(directory) for app in trs.PROJECTS):
+                raise click.ClickException("TRS project directory points outside the TRS checkout.")
+        else:
+            directory = local_trs_directory(directory)
+        trs.export_all(directory, migrate=migrate_trs)
+    except (OSError, ValueError, SyntaxError) as error:
+        raise click.ClickException(str(error)) from error
+
+
+@cli.command("trs-import")
+@click.argument("directory", type=click.Path(exists=True, file_okay=False, path_type=Path))
+def trs_import(directory: Path) -> None:
+    """Import translations, queues, and history from DIRECTORY."""
+    try:
+        for app in trs.PROJECTS:
+            trs.import_project(app, directory / app)
+    except (OSError, ValueError, SyntaxError) as error:
+        raise click.ClickException(str(error)) from error
+
+
+
+@cli.command("trs-sync")
+@click.argument("directory", type=click.Path(exists=True, file_okay=False, path_type=Path))
+def trs_sync(directory: Path) -> None:
+    """Import and refresh a local export inside the patches repository."""
+    directory = local_trs_directory(directory)
+    try:
+        trs.sync(directory)
+    except (OSError, ValueError, SyntaxError) as error:
+        raise click.ClickException(str(error)) from error
 
 
 def process_all(config: CLIConfig) -> None:
@@ -185,13 +236,10 @@ def process_all(config: CLIConfig) -> None:
         ("Missing Strings Creation (YouTube Music)", missing_strings.process, ["music"]),
         ("Remove Unused Resources (YouTube)", remove_unused_resources.process, ["youtube"]),
         ("Remove Unused Resources (YouTube Music)", remove_unused_resources.process, ["music"]),
-        ("Missing Prefs Check", check_prefs.process, ["youtube", base_dir]),
-        ("Missing Prefs Check (Reverse)", check_prefs_reverse.process, ["youtube", base_dir]),
         ("Missing Strings Check (YouTube)", check_strings.process, ["youtube", base_dir]),
         ("Missing Strings Check (YouTube Music)", check_strings.process, ["music", base_dir]),
         ("Duplicate Strings Check (YouTube)", check_duplicates.process, ["youtube"]),
         ("Duplicate Strings Check (YouTube Music)", check_duplicates.process, ["music"]),
-        ("Check Icon Preferences", check_icons.process, ["youtube"]),
         ("Update Strings from Git Diff (YouTube)", update_from_diff.process, ["youtube"]),
         ("Update Strings from Git Diff (YouTube Music)", update_from_diff.process, ["music"]),
         ("Remove Unwanted Dots", dot_games.process, []),
@@ -322,8 +370,6 @@ def handle_individual_operations(
         ("replace", "Replace Strings", replace_strings.process, (app, base_dir)),
         ("check", "Check Strings", check_strings.process, (app, base_dir)),
         ("duplicates", "Check Duplicate Strings", check_duplicates.process, (app,)),
-        ("prefs", "Check Preferences", check_prefs.process, (app, base_dir)),
-        ("reverse", "Check Preferences (Reverse)", check_prefs_reverse.process, (app, base_dir)),
         ("update_file", "Update Strings from File", update_strings.process, (app, options.get("update_file"))),
         (
             "copy_file",
@@ -332,12 +378,11 @@ def handle_individual_operations(
             (app, options.get("copy_file")),
         ),
         ("update_from_diff", "Update Forced Strings from Git Diff", update_from_diff.process, (app,)),
-        ("icons", "Check Icon Preferences", check_icons.process, (app,)),
         ("dot", "Remove Unwanted Dots", dot_games.process, ()),
     ]
 
     something_processed = False
-    base_dir_required = {"replace", "check", "prefs", "reverse"}
+    base_dir_required = {"replace", "check"}
 
     for option_key, operation_name, handler, args in operations:
         if not options.get(option_key):

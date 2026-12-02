@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_refresh_rate">Penyegaran layar aplikasi</string>
+    <string name="app_refresh_rate_default">Bawaan</string>
+    <string name="app_refresh_rate_dialog">Penyegaran layar aplikasi</string>
+    <string name="app_refresh_rate_type">Timpa penyegaran layar</string>
+    <string name="app_refresh_rate_type_always">Selalu</string>
+    <string name="app_refresh_rate_type_fullscreen">Pemutaran layar penuh</string>
+    <string name="app_refresh_rate_type_portrait">Pemutaran potret</string>
+    <string name="app_refresh_rate_type_portrait_fullscreen">Pemutaran potret dan layar penuh</string>
+    <string name="bypass_image_region_restrictions">Abaikan pembatasan wilayah gambar</string>
+    <string name="bypass_image_region_restrictions_domain">Domain alternatif</string>
+    <string name="bypass_image_region_restrictions_domain_summary">Domain untuk mengambil gambar.\nCatatan: Hanya masukkan nama domain, yaitu tanpa awalan \"https\:\/\/\"</string>
+    <string name="bypass_image_region_restrictions_summary">Mengabaikan domain yang diblokir di beberapa wilayah sehingga thumbnail playlist, avatar saluran, dll. dapat diterima</string>
+    <string name="bypass_image_region_restrictions_summary_off">"Menggunakan host gambar asli\n\nMengaktifkan ini dapat memperbaiki gambar yang hilang yang diblokir di beberapa wilayah"</string>
+    <string name="bypass_image_region_restrictions_summary_on">"Menggunakan sumber gambar yt4.ggpht.com"</string>
+    <string name="custom_branding_apply_to_rvx_settings">Gunakan ikon RVX Di pengaturan</string>
+    <string name="custom_branding_apply_to_rvx_settings_summary">Gunakan ikon aplikasi yang dipilih untuk entri pengaturan RVX jika tersedia</string>
+    <string name="custom_branding_icon">Ikon aplikasi</string>
+    <string name="custom_branding_name">nama aplikasi</string>
+    <string name="custom_branding_splash_animation_size">Ukuran animasi splash</string>
+    <string name="custom_branding_splash_animation_size_summary">Mengatur ukuran animasi splash kustom</string>
+    <string name="custom_branding_use_as_system_splash">Gunakan sebagai splash sistem</string>
+    <string name="custom_branding_use_as_system_splash_summary">Gunakan animasi terpilih sebagai splash sistem Android</string>
+    <string name="debug">Aktifkan pencatatan debug</string>
+    <string name="debug_protobuffer">Buffer protokol log</string>
+    <string name="debug_protobuffer_summary">Menambahkan informasi catatan tambahan untuk pengembang guna mengidentifikasi komponen aplikasi</string>
+    <string name="debug_protobuffer_summary_off">"Pencatatan debug tidak menyertakan buffer protokol"</string>
+    <string name="debug_protobuffer_summary_on">"Pencatatan debug termasuk buffer protokol"</string>
+    <string name="debug_spannable">Log spannable</string>
+    <string name="debug_spannable_summary">Includes spannable in the debug log</string>
+    <string name="debug_spannable_summary_off">"Log debug tidak menyertakan spannable"</string>
+    <string name="debug_spannable_summary_on">"Log debug menyertakan spannable"</string>
+    <string name="debug_summary">Prints the debug log</string>
+    <string name="debug_summary_off">"Pencatatan debug dinonaktifkan"</string>
+    <string name="debug_summary_on">"Pencatatan debug diaktifkan"</string>
+    <string name="debug_toast_on_error">Tampilkan pesan timbul pada kesalahan RVX</string>
+    <string name="debug_toast_on_error_summary">Pesan timbul ditampilkan jika terjadi kesalahan</string>
+    <string name="debug_toast_on_error_summary_off">"Pesan timbul tidak ditampilkan jika terjadi kesalahan"</string>
+    <string name="debug_toast_on_error_summary_on">"Pesan timbul ditampilkan jika terjadi kesalahan"</string>
+    <string name="default_app_settings">Buka setelan aplikasi bawaan</string>
+    <string name="default_app_settings_summary">Untuk membuka tautan YouTube di RVX, aktifkan \"Buka tautan yang didukung\" dan aktifkan semua \"Alamat web yang didukung\"</string>
+    <string name="disable_auto_captions">Matikan teks otomatis</string>
+    <string name="disable_auto_captions_summary">Menonaktifkan teks otomatis agar tidak aktif</string>
+    <string name="disable_auto_captions_summary_off">"Teks otomatis diaktifkan"</string>
+    <string name="disable_auto_captions_summary_on">"Teks otomatis dinonaktifkan"</string>
+    <string name="disable_drc_audio">Nonaktifkan audio DRC</string>
+    <string name="disable_drc_audio_summary">Menonaktifkan DRC (Dynamic Range Compression) yang diterapkan ke audio</string>
+    <string name="disable_drc_audio_summary_off">"Audio DRC diaktifkan"</string>
+    <string name="disable_drc_audio_summary_on">"Audio DRC dinonaktifkan"</string>
+    <string name="disable_quic_protocol">Nonaktifkan protokol QUIC</string>
+    <string name="disable_quic_protocol_summary">Menonaktifkan protokol QUIC pada CronetEngine</string>
+    <string name="enable_comments_scroll_top">Aktifkan fitur gulir ke atas pada komentar</string>
+    <string name="enable_comments_scroll_top_summary">"Clicking on the comment panel title ('Comments') scrolls to the top
+
+Limitations: Does not apply to comment replies"</string>
+    <string name="enable_comments_scroll_top_summary_off">"Mengklik judul panel komentar (\'Komentar\') tidak akan menghasilkan apa pun"</string>
+    <string name="enable_comments_scroll_top_summary_on">"Mengklik judul panel komentar (\'Komentar\') akan menggulir ke atas\n\nKeterbatasan:\n• Tidak berlaku untuk balasan komentar\n• Dalam mode \'Berwaktu\', mengklik judul panel komentar (\'Komentar\') akan menggulir ke bawah"</string>
+    <string name="enable_opus_codec">Aktifkan OPUS codec</string>
+    <string name="enable_opus_codec_summary">Mengaktifkan codec OPUS jika respons pemutar menyertakannya</string>
+    <string name="expand_livestream_dvr_duration">Perluas durasi siaran langsung DVR</string>
+    <string name="expand_livestream_dvr_duration_summary">Mengizinkan Anda untuk memutar ulang siaran langsung hingga 7 hari ke masa lalu</string>
+    <string name="force_original_audio">Paksa bahasa audio asli</string>
+    <string name="force_original_audio_summary">Selalu memutar trek audio asli video tersebut daripada versi sulih suara</string>
+    <string name="force_original_audio_summary_off">"Menggunakan audio bawaan"</string>
+    <string name="force_original_audio_summary_on">"Menggunakan bahasa audio asli"</string>
+    <string name="glass_menus">Aktifkan menu kaca</string>
+    <string name="glass_menus_blur">Buram</string>
+    <string name="glass_menus_blur_summary">Seberapa banyak konten di belakang menu dibuat blur</string>
+    <string name="glass_menus_dim">Redupkan</string>
+    <string name="glass_menus_dim_summary">Seberapa banyak layar di sekitar lembar bawah digelapkan</string>
+    <string name="glass_menus_opacity">Opasitas kaca</string>
+    <string name="glass_menus_opacity_summary">Seberapa banyak menu menutupi konten yang blur (0 adalah bening, 100 adalah tidak tembus pandang)</string>
+    <string name="glass_menus_summary">Menampilkan menu dan lembar bawah sebagai kaca buram, dengan konten di belakangnya dibuat blur. Efek buram tersedia pada Android 12 dan yang lebih baru. Menu tetap hampir buram sepenuhnya saat efek buram dari sistem maupun dari dalam aplikasi tidak tersedia</string>
+    <string name="gms_core_dialog_continue_text">"Lanjutkan"</string>
+    <string name="gms_core_dialog_dismiss_text">Jangan tampilkan lagi</string>
+    <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Pengoptimalan baterai MicroG harus dinonaktifkan untuk mencegah masalah\n\nMenonaktifkan pengoptimalan MicroG tidak akan berdampak buruk pada penggunaan baterai\n\nKetuk tombol lanjutkan dan izinkan perubahan pengoptimalan"</string>
+    <string name="gms_core_dialog_open_website_text">"Buka situs web"</string>
+    <string name="gms_core_dialog_title">"Diperlukan tindakan"</string>
+    <string name="gms_core_settings">Buka Setelan GmsCore</string>
+    <string name="gms_core_settings_summary">Untuk menerima notifikasi di RVX, aktifkan Cloud Messaging</string>
+    <string name="gms_core_toast_not_installed_message">"MicroG belum dipasang. Pasang dulu"</string>
+    <string name="gms_show_dialog">Tampilkan dialog optimalisasi untuk GMSCore</string>
+    <string name="hide_comments_information_button_summary">Sembunyikan tombol informasi di komentar</string>
+    <string name="hide_fullscreen_ads">Sembunyikan iklan layar penuh</string>
+    <string name="hide_fullscreen_ads_summary">"Menyembunyikan iklan layar penuh
+
+Keterbatasan:
+• Terkadang Anda mungkin melihat layar hitam kosong, bukan feed beranda"</string>
+    <string name="hide_fullscreen_ads_summary_off">"Iklan layar penuh ditampilkan"</string>
+    <string name="hide_fullscreen_ads_summary_on">"Iklan layar penuh disembunyikan"</string>
+    <string name="hide_promotion_alert_banner">Sembunyikan spanduk peringatan promosi</string>
+    <string name="hide_promotion_alert_banner_summary">Sembunyikan banner peringatan promosi</string>
+    <string name="hide_promotion_alert_banner_summary_off">"Spanduk peringatan promosi ditampilkan"</string>
+    <string name="hide_promotion_alert_banner_summary_on">"Spanduk peringatan promosi disembunyikan"</string>
+    <string name="icon_custom">Kustom</string>
+    <string name="livestream_dvr">Aktifkan siaran langsung DVR</string>
+    <string name="livestream_dvr_summary">Mengizinkan pencarian di semua siaran langsung, bahkan yang biasanya membatasi fitur tersebut</string>
+    <string name="morphe_app_refresh_rate_default">"Bawaan"</string>
+    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="morphe_app_refresh_rate_title">"Penyegaran layar aplikasi"</string>
+    <string name="morphe_glass_menus_screen_title">Menu kaca</string>
+    <string name="morphe_hide_player_flyout_audio_track_not_available">"Menu \'Trek Audio\' disembunyikan\n\nUntuk menampilkan menu \'Trek Audio\', ubah \'Palsukan aliran video\' ke klien apa pun selain \'Android Studio\' dan \'Android VR Downgraded\'"</string>
+    <string name="morphe_live_chat_translate_max_length_no_limit">"Tanpa batas"</string>
+    <string name="morphe_oauth2_connection_failure_auth_error">"Tidak dapat masuk ke VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Tidak dapat masuk ke VR, autentikasi situs web tidak disetujui"</string>
+    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 sementara tidak tersedia"</string>
+    <string name="morphe_oauth2_connection_failure_status">"OAuth2 untuk sementara tidak tersedia (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="morphe_oauth2_connection_failure_status_400">"Masuk ke \'Android VR\' telah kadaluwarsa, coba masuk ke VR lagi"</string>
+    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 sementara tidak tersedia (API kehabisan waktu)"</string>
+    <string name="morphe_oauth2_toast_invalid">"Token masuk VR tidak sah, coba masuk ke VR lagi"</string>
+    <string name="morphe_oauth2_toast_reset">"Keluar dari \'Android VR\'"</string>
+    <string name="morphe_playback_in_feeds_entry_off">"Nonaktif"</string>
+    <string name="morphe_potoken_provider_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nJika anda pengguna YouTube Premium, pengaturan ini mungkin tidak diperlukan"</string>
+    <string name="morphe_potoken_provider_unavailable_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nUntuk menggunakan fitur ini, matikan \'Spoof video streams\'"</string>
+    <string name="morphe_settings_menu_filter_picker_empty">"Buka layar setelan aplikasi standar sekali untuk mengisi daftar"</string>
+    <string name="morphe_settings_menu_filter_screen_title">"Filter menu Setelan"</string>
+    <string name="morphe_spoof_video_streams_no_clients_toast">"Tidak dapat mengambil aliran klien apa pun"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kode aktivasi: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Ketuk \'Buka situs web\' di bawah ini untuk membuka situs web \'Hubungkan perangkat\'\n2. Tempel dari papan klip (atau ketik) kode aktivasi yang ditampilkan di atas\n3. Masuk ke Google jika diminta. Jika Anda memiliki beberapa akun, pilih akun YouTube ini\n4. Ketuk \'Izinkan akses YouTube VR\'\n5. Kembali ke aplikasi ini setelah muncul pesan \'Perangkat terhubung\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Petunjuk"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Masuk ke \'Android VR\' dapat memperbaiki masalah pemutaran untuk beberapa pengguna\n\nUntuk masuk, tekan lanjutkan di bawah ini"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Keluar"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Masuk ke \'Android VR\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentikasi disimpan\n\n• Setelan RVX Anda tidak akan mengimpor/mengekspor autentikasi Android VR\n• Jika aplikasi ini tidak digunakan selama 6 bulan, Google akan menghapus autentikasi ini\n• Anda perlu masuk kembali jika Anda mengubah kata sandi Google Anda atau menghapus pendaftaran perangkat ini dari setelan Google Anda"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Berhasil masuk"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Gagal dalam menghasilkan kode aktivasi"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Opsional: masuk ke situs web YouTube untuk memutar video dengan akun Anda. Ketuk di sini untuk melanjutkan"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Web Seluler\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Saat ini sedang masuk ke \'Mobile Web\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web Seluler\' memutar video tanpa login, atau login ke situs web YouTube\n\n• Saat login, video yang memerlukan akun dapat diputar, seperti video yang dibatasi usia\n• Halaman login Google terbuka di aplikasi ini\n• Login hanya digunakan untuk mendapatkan video yang Anda putar\n• Login hanya disimpan di perangkat ini\n\nUntuk login, tekan lanjutkan di bawah"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Login ke \'Web Seluler\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Masuk tersimpan\n\n• Pengaturan RVX Anda tidak akan mengimpor/mengekspor masuk \'Web Seluler\'\n• Jika Google mengakhiri sesi masuk, video akan diputar tanpa masuk sampai Anda masuk kembali\n• Keluar juga akan mengeluarkan perangkat ini dari situs web YouTube"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Masuk Web Seluler telah kadaluwarsa, coba masuk ke \'Web Seluler\' lagi"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Keluar dari \'Web Seluler\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' tidak tersedia. Instal atau aktifkan untuk masuk"</string>
+    <string name="page_morphe_theme_settings_title">Pengaturan Tema</string>
+    <string name="potoken_provider">Provider PoToken</string>
+    <string name="potoken_provider_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)
+
+Jika anda pengguna YouTube Premium, pengaturan ini mungkin tidak diperlukan"</string>
+    <string name="replace_links_with_shortener">Ubah tautan berbagi ke youtu.be</string>
+    <string name="replace_links_with_shortener_summary">Memaksa video untuk menggunakan format pemendek URL \'youtu.be\'</string>
+    <string name="replace_music_links_with_youtube">Ubah tautan berbagi ke youtube.com</string>
+    <string name="replace_music_links_with_youtube_summary">Mengganti music.youtube.com dengan youtube.com di tautan yang dibagikan</string>
+    <string name="return_youtube_username_display_format_summary">Pilih format tampilan nama pengguna</string>
+    <string name="return_youtube_username_enabled_summary">Mengganti penanganan dengan nama pengguna di komentar</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about_summary">"Kunci Developer YouTube Data API v3 diperlukan untuk mengganti handle dengan nama pengguna
+
+Kuota harian untuk kunci API pada paket gratis adalah 10.000, dan 1 kuota digunakan untuk mengganti handle dengan nama pengguna untuk 1 komentar
+
+Klik untuk melihat cara mendapatkan kunci API"</string>
+    <string name="revanced_confirm_user_dialog_title">"Apakah kamu yakin ingin melanjutkan?"</string>
+    <string name="revanced_debug_logs_clear_toast">"Pencatatan debug telah dibersihkan"</string>
+    <string name="revanced_debug_logs_copied_to_clipboard">"Pencatatan debug disalin"</string>
+    <string name="revanced_debug_logs_disabled">"Pencatatan debug dinonaktifkan"</string>
+    <string name="revanced_debug_logs_export_success">"Log berhasil diekspor"</string>
+    <string name="revanced_debug_logs_failed_to_copy_to_clipboard">"Log terlalu besar untuk disalin"</string>
+    <string name="revanced_debug_logs_failed_to_export">"Gagal mengekspor pencatatan debug: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_logs_none_found">"Tidak ditemukan pencatatan debug"</string>
+    <string name="revanced_fullscreen_ads_closed_toast">"Iklan layar penuh ditutup"</string>
+    <string name="revanced_language">Bahasa RVX</string>
+    <string name="revanced_language_am">Amharik (አማርኛ)</string>
+    <string name="revanced_language_ar">Arab (العربية)</string>
+    <string name="revanced_language_az">Azerbaijan (Azərbaycan)</string>
+    <string name="revanced_language_be">Belarusia (беларуская)</string>
+    <string name="revanced_language_bg">Bulgaria (Български)</string>
+    <string name="revanced_language_bn">Bengali (বাংলা)</string>
+    <string name="revanced_language_ca">Catalan</string>
+    <string name="revanced_language_default">Bahasa aplikasi</string>
+    <string name="revanced_language_en">Inggris (English)</string>
+    <string name="revanced_language_hi">India (हिन्दी)</string>
+    <string name="revanced_language_id">Indonesian (Indonesia)</string>
+    <string name="revanced_language_ja">Jepang (日本語)</string>
+    <string name="revanced_language_ko">Korea (한국어)</string>
+    <string name="revanced_queue_manager_queue">"Antrean"</string>
+    <string name="revanced_reset_to_default_toast">"Atur ulang ke nilai awal"</string>
+    <string name="revanced_restart">"Mulai ulang"</string>
+    <string name="revanced_restart_dialog_message">"Mulai ulang aplikasi untuk menerapkan perubahan"</string>
+    <string name="revanced_restart_title">"Diperlukan mulai ulang"</string>
+    <string name="revanced_settings_import_copy">"Salin"</string>
+    <string name="revanced_settings_reset">"Setel ulang"</string>
+    <string name="revanced_webview_cookies">"Cookies"</string>
+    <string name="revanced_webview_data_sync_id">"Id Sinkronisasi Data"</string>
+    <string name="revanced_webview_toast_copy_success">"\"<xliff:g id="arg1">%1$s</xliff:g>\" disalin ke papan klip"</string>
+    <string name="revanced_webview_toast_empty">"\"<xliff:g id="arg1">%1$s</xliff:g>\" kosong"</string>
+    <string name="revanced_webview_toast_no_network">"Silahkan periksa koneksi jaringan Anda"</string>
+    <string name="revanced_webview_toast_unavailable">"WebView tidak tersedia"</string>
+    <string name="sanitize_sharing_links">Bersihkan tautan berbagi</string>
+    <string name="sanitize_sharing_links_summary">Menghapus parameter kueri pelacakan dari tautan yang dibagikan</string>
+    <string name="sanitize_sharing_links_summary_off">"Parameter kueri pelacakan tidak dihapus dari tautan yang dibagikan"</string>
+    <string name="sanitize_sharing_links_summary_on">"Parameter kueri pelacakan dihapus dari tautan yang dibagikan"</string>
+    <string name="settings_disable_bold_icons">Nonaktifkan ikon tebal</string>
+    <string name="settings_disable_bold_icons_summary">Ikon tidak tebal</string>
+    <string name="settings_disable_bold_icons_summary_off">"Ikon tebal"</string>
+    <string name="settings_disable_bold_icons_summary_on">"Ikon tidak tebal"</string>
+    <string name="settings_name">Nama setelan RVX</string>
+    <string name="settings_new_indicator_days">Sorot setelan baru</string>
+    <string name="settings_new_indicator_days_off">Nonaktif</string>
+    <string name="settings_new_indicator_days_summary">Jumlah hari titik ditampilkan di samping setelan dan opsi yang ditambahkan oleh pembaruan</string>
+    <string name="settings_search_history">Tampilkan setelan riwayat pencarian</string>
+    <string name="settings_search_history_clear_all">Hapus semua</string>
+    <string name="settings_search_history_remove">Hapus dari riwayat pencarian</string>
+    <string name="settings_search_history_summary_off">"Riwayat pencarian setelan tidak ditampilkan"</string>
+    <string name="settings_search_history_summary_on">"Riwayat pencarian setelan ditampilkan"</string>
+    <string name="show_slider_summaries_summary">Menampilkan atau menyembunyikan ringkasan di bawah pengaturan slider</string>
+    <string name="skip_silence">Lewati keheningan</string>
+    <string name="skip_silence_minimum_pause">Durasi jeda minimum</string>
+    <string name="skip_silence_minimum_pause_summary">Hanya jeda yang setidaknya selama ini yang dipersingkat. Berlaku saat video berikutnya dimulai</string>
+    <string name="skip_silence_summary">Secara otomatis melewati jeda hening di audio video</string>
+    <string name="spoof_video_streams">Palsukan aliran video</string>
+    <string name="spoof_video_streams_player_js_variant">Varian pemutar JavaScript</string>
+    <string name="spoof_video_streams_player_js_variant_phone">Ponsel</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about">Masuk VR \'Android\'</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan</string>
+    <string name="spoof_video_streams_sign_in_mweb_about">Login Web Seluler</string>
+    <string name="spoof_video_streams_sign_in_mweb_about_summary">Opsional: masuk ke situs web YouTube untuk memutar video dengan akun Anda. Ketuk di sini untuk melanjutkan</string>
+    <string name="spoof_video_streams_stats_for_nerds">Tampilkan pemalsuan pada \'Informasi statistik\'</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary">Jenis klien ditampilkan dalam Informasi statistik</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_off">"Klien disembunyikan dalam Informasi statistik"</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_on">"Jenis klien ditampilkan dalam Informasi statistik"</string>
+    <string name="spoof_video_streams_summary">"Memperbaiki masalah pemutaran untuk sebagian besar pengguna dengan meminta aliran video yang kompatibel
+
+Jika Anda pengguna YouTube Premium, setelan ini mungkin tidak diperlukan"</string>
+    <string name="spoof_video_streams_summary_off">"Aliran video tidak dipalsukan\n\nPemutaran mungkin tidak berfungsi\n\nUntuk mengunakan fitur ini, matikan \'Penyedia PoToken\'"</string>
+    <string name="spoof_video_streams_summary_on">"Aliran video dipalsukan\n\nJika Anda adalah pengguna YouTube Premium, setelan ini mungkin tidak diperlukan"</string>
+    <string name="watch_history_type">Jenis riwayat tontonan</string>
+    <string name="watch_history_type_block">Halangi riwayat tontonan</string>
+    <string name="watch_history_type_replace">Menimpa domain</string>
+    <string name="watch_history_type_summary">"• Asli: Mengikuti pengaturan riwayat tontonan akun Google, tetapi riwayat tontonan mungkin tidak berfungsi karena DNS atau VPN
+• Ganti domain: Mengikuti pengaturan riwayat tontonan akun Google
+• Blokir riwayat tontonan: Riwayat tontonan diblokir"</string>
+</resources>

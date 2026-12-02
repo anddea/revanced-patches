@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_refresh_rate">Frequenza di aggiornamento dell\'app</string>
+    <string name="app_refresh_rate_default">Predefinita</string>
+    <string name="app_refresh_rate_dialog">Frequenza di aggiornamento dell\'app</string>
+    <string name="app_refresh_rate_type">Sovrascrivi frequenza di aggiornamento</string>
+    <string name="app_refresh_rate_type_always">Sempre</string>
+    <string name="app_refresh_rate_type_fullscreen">Riproduzione a schermo intero</string>
+    <string name="app_refresh_rate_type_portrait">Riproduzione in verticale</string>
+    <string name="app_refresh_rate_type_portrait_fullscreen">Riproduzione in verticale e a schermo intero</string>
+    <string name="bypass_image_region_restrictions">Aggira le restrizioni regionali delle immagini</string>
+    <string name="bypass_image_region_restrictions_domain">Dominio alternativo</string>
+    <string name="bypass_image_region_restrictions_domain_summary">Il dominio da cui prelevare le immagini.\nNota: Inserisce solo il nome di dominio, cioè senza il prefisso \"https\:\/\/\"</string>
+    <string name="bypass_image_region_restrictions_summary">Ignora il dominio bloccato in alcune regioni in modo che le miniature della playlist, gli avatar del canale, ecc. possano essere ricevuti</string>
+    <string name="bypass_image_region_restrictions_summary_off">"Utilizzo dell\'host di immagini originale\n\nAbilitare questa opzione può risolvere le immagini mancanti che sono bloccate in alcune regioni"</string>
+    <string name="bypass_image_region_restrictions_summary_on">"Usando l\'host yt4.ggpht.com per le immagini"</string>
+    <string name="custom_branding_apply_to_rvx_settings">Utilizza l\'icona nelle impostazioni di RVX</string>
+    <string name="custom_branding_apply_to_rvx_settings_summary">Se disponibile, utilizza l\'icona dell\'app selezionata per la voce relativa alle impostazioni RVX</string>
+    <string name="custom_branding_icon">Icona dell\'applicazione</string>
+    <string name="custom_branding_name">Nome app</string>
+    <string name="custom_branding_splash_animation_size">Dimensioni dell\'animazione di avvio</string>
+    <string name="custom_branding_splash_animation_size_summary">Imposta le dimensioni dell\'animazione di avvio personalizzata</string>
+    <string name="custom_branding_use_as_system_splash">Utilizza come schermata iniziale di sistema</string>
+    <string name="custom_branding_use_as_system_splash_summary">Utilizza l\'animazione selezionata come schermata iniziale di sistema di Android</string>
+    <string name="debug">Abilita i registri di debug</string>
+    <string name="debug_protobuffer">Buffer di protocollo per registri</string>
+    <string name="debug_protobuffer_summary">Aggiunge informazioni di registrazione aggiuntive per gli sviluppatori, al fine di identificare i componenti dell\'app</string>
+    <string name="debug_protobuffer_summary_off">"I registri di debug non includono proto buffer"</string>
+    <string name="debug_protobuffer_summary_on">"I registri di debug includono proto buffer"</string>
+    <string name="debug_spannable">Includi lo spannable</string>
+    <string name="debug_spannable_summary">Include espansione nel registro debug</string>
+    <string name="debug_spannable_summary_off">"I registri di debug non includono lo spannable"</string>
+    <string name="debug_spannable_summary_on">"I registri di debug includono lo spannable"</string>
+    <string name="debug_summary">Stampa il registro di debug</string>
+    <string name="debug_summary_off">"I registri di debug sono disabilitati"</string>
+    <string name="debug_summary_on">"I registri di debug sono abilitati"</string>
+    <string name="debug_toast_on_error">Mostra notifica per errore di RVX</string>
+    <string name="debug_toast_on_error_summary">Il toast viene mostrato se si verifica un errore</string>
+    <string name="debug_toast_on_error_summary_off">"Il toast non viene mostrato se si verifica un errore"</string>
+    <string name="debug_toast_on_error_summary_on">"Il toast viene mostrato se si verifica un errore"</string>
+    <string name="default_app_settings">Apri le impostazioni predefinite dell\'app</string>
+    <string name="default_app_settings_summary">Per aprire RVX da un\'applicazione esterna, attiva \"Apri collegamenti supportati\" e tutti gli indirizzi web supportati</string>
+    <string name="disable_auto_captions">Disabilita i sottotitoli automatici</string>
+    <string name="disable_auto_captions_summary">Sottotitoli automatici forzati disabilitati</string>
+    <string name="disable_auto_captions_summary_off">"I sottotitoli Auto sono abilitati"</string>
+    <string name="disable_auto_captions_summary_on">"I sottotitoli Auto sono disabilitati"</string>
+    <string name="disable_drc_audio">Disabilita l\'audio DRC</string>
+    <string name="disable_drc_audio_summary">Disabilita DRC (Compressione Gamma Dinamica) applicato all\'audio</string>
+    <string name="disable_drc_audio_summary_off">"L\'audio DRC è abilitato"</string>
+    <string name="disable_drc_audio_summary_on">"L\'audio DRC è disabilitato"</string>
+    <string name="disable_quic_protocol">Disabilita il protocollo QUIC</string>
+    <string name="disable_quic_protocol_summary">"Disattiva il protocollo QUIC di CronetEngine"</string>
+    <string name="enable_comments_scroll_top">Attiva lo scorrimento verso l\'alto nei commenti</string>
+    <string name="enable_comments_scroll_top_summary">"Facendo clic sul titolo del pannello commenti ('Commenti') scorre in alto
+
+Limitazioni: Non si applica alle risposte ai commenti"</string>
+    <string name="enable_comments_scroll_top_summary_off">"Toccando il titolo del pannello dei commenti (\"Commenti\") non succede nulla"</string>
+    <string name="enable_comments_scroll_top_summary_on">"Toccando il titolo del pannello dei commenti (\"Commenti\") si scorre fino in cima\n\nNote:\n• Non si applica alle risposte ai commenti\n• In \"In ordine di timestamp\", toccando il titolo si scorre fino in fondo"</string>
+    <string name="enable_opus_codec">Attiva il codec Opus</string>
+    <string name="enable_opus_codec_summary">Attiva il codec Opus se la risposta del riproduttore lo include</string>
+    <string name="expand_livestream_dvr_duration">Espandi la durata DVR sui video in diretta</string>
+    <string name="expand_livestream_dvr_duration_summary">Consente di riavvolgere i video in diretta fino a 7 giorni</string>
+    <string name="force_original_audio">Forza la lingua originale dell\'audio</string>
+    <string name="force_original_audio_summary">Riproduce sempre la traccia audio originale del video invece di una versione doppiata</string>
+    <string name="force_original_audio_summary_off">"Utilizza audio predefinito"</string>
+    <string name="force_original_audio_summary_on">"Utilizza la lingua originale dell\'audio"</string>
+    <string name="glass_menus">Abilita menu in vetro</string>
+    <string name="glass_menus_blur">Sfocatura</string>
+    <string name="glass_menus_blur_summary">Quanto il contenuto dietro il menu è sfocato</string>
+    <string name="glass_menus_dim">Oscuramento</string>
+    <string name="glass_menus_dim_summary">Quanto lo schermo intorno a un bottom sheet è oscurato</string>
+    <string name="glass_menus_opacity">Opacità vetro</string>
+    <string name="glass_menus_opacity_summary">Quanto il menu copre il contenuto sfocato (0 è trasparente, 100 è opaco)</string>
+    <string name="glass_menus_summary">Mostra i menu e i bottom sheet come vetro satinato, con il contenuto sottostante sfocato. La sfocatura è disponibile su Android 12 e versioni successive. I menu rimangono quasi opachi quando la sfocatura non è disponibile né nel sistema né nell’app</string>
+    <string name="gms_core_dialog_continue_text">"Continua"</string>
+    <string name="gms_core_dialog_dismiss_text">"Non mostrare di nuovo"</string>
+    <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Le ottimizzazioni della batteria di MicroG devono essere disabilitate per evitare problemi\n\nDisabilitare le ottimizzazioni della batteria non influirà negativamente sull\'utilizzo della batteria\n\nTocca \"Continua\" per consentire le modifiche"</string>
+    <string name="gms_core_dialog_open_website_text">"Apri sito web"</string>
+    <string name="gms_core_dialog_title">"Azione necessaria"</string>
+    <string name="gms_core_settings">Apri GmsCore</string>
+    <string name="gms_core_settings_summary">Attiva \"Cloud Messaging\" per ricevere le notifiche di RVX</string>
+    <string name="gms_core_toast_not_installed_message">"MicroG non è installato. Installalo"</string>
+    <string name="gms_show_dialog">Mostra la finestra di ottimizzazione per GMSCore</string>
+    <string name="gms_show_dialog_summary">Visualizza la finestra di ottimizzazione per GMSCore a ogni avvio dell\'applicazione</string>
+    <string name="hide_comments_information_button">Nascondi il pulsante Informazioni</string>
+    <string name="hide_comments_information_button_summary">Nasconde il pulsante Informazioni nel pannello dei commenti</string>
+    <string name="hide_comments_information_button_summary_off">"Il pulsante Informazioni è visibile"</string>
+    <string name="hide_comments_information_button_summary_on">"Il pulsante Informazioni è nascosto"</string>
+    <string name="hide_fullscreen_ads">Nascondi le pubblicità a schermo intero</string>
+    <string name="hide_fullscreen_ads_summary">"Nasconde gli annunci a schermo intero"</string>
+    <string name="hide_fullscreen_ads_summary_off">"Le pubblicità a schermo intero sono visibili"</string>
+    <string name="hide_fullscreen_ads_summary_on">"Le pubblicità a schermo intero sono nascoste"</string>
+    <string name="hide_promotion_alert_banner">Nascondi il banner di avviso promozionale</string>
+    <string name="hide_promotion_alert_banner_summary">Nasconde il banner di avviso promozionale</string>
+    <string name="hide_promotion_alert_banner_summary_off">"Il banner di avviso promozionale è visibile"</string>
+    <string name="hide_promotion_alert_banner_summary_on">"Il banner di avviso promozionale è nascosto"</string>
+    <string name="icon_custom">Personalizzata</string>
+    <string name="livestream_dvr">Abilita DVR sui video in diretta</string>
+    <string name="livestream_dvr_summary">Consente l\'avanzamento su tutti i video in diretta, anche su quelli che normalmente lo limitano</string>
+    <string name="morphe_app_refresh_rate_default">"Predefinita"</string>
+    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> fps"</string>
+    <string name="morphe_app_refresh_rate_title">"Frequenza di aggiornamento dell\'app"</string>
+    <string name="morphe_glass_menus_screen_title">Menu in vetro</string>
+    <string name="morphe_hide_player_flyout_audio_track_not_available">"Il menu \'Traccia Audio\' è nascosto
+
+Per mostrare il menu \'Traccia Audio\', cambia \'Falsificazione dei flussi video\' in qualsiasi client tranne \'Android Studio\' e \'Android VR Downgraded\'"</string>
+    <string name="morphe_live_chat_translate_max_length_no_limit">"Senza limite"</string>
+    <string name="morphe_oauth2_connection_failure_auth_error">"Impossibile accedere ad Android VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Impossibile accedere ad Android VR, l\'autenticazione del sito non è stata approvata"</string>
+    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 non è al momento disponibile"</string>
+    <string name="morphe_oauth2_connection_failure_status">OAuth2 non è al momento disponibile (stato <xliff:g id="arg1">%1$d</xliff:g>)</string>
+    <string name="morphe_oauth2_connection_failure_status_400">"L\'accesso ad \'Android VR\' è scaduto, prova ad accedere nuovamente a VR"</string>
+    <string name="morphe_oauth2_connection_failure_timeout">OAuth2 non è al momento disponibile (API scaduta)</string>
+    <string name="morphe_oauth2_toast_invalid">"Token di accesso Android VR non valido, prova ad accedere nuovamente"</string>
+    <string name="morphe_oauth2_toast_reset">"Disconnesso da \'Android VR\'"</string>
+    <string name="morphe_playback_in_feeds_entry_off">"Disattivato"</string>
+    <string name="morphe_potoken_provider_summary">"Risolve i problemi di riproduzione con il fornitore PoToken integrato (sperimentale)\n\nSe sei un utente di YouTube Premium, questa impostazione potrebbe non essere necessaria"</string>
+    <string name="morphe_potoken_provider_unavailable_summary">"Risolve i problemi di riproduzione con il fornitore PoToken integrato (sperimentale)
+
+Per utilizzare questa funzione, disattiva l'opzione \'Falsificazione dei flussi video\'"</string>
+    <string name="morphe_settings_menu_filter_picker_empty">Apri la schermata delle impostazioni normali dell\'applicazione una volta per popolare l\'elenco</string>
+    <string name="morphe_settings_menu_filter_screen_title">Filtro menù Impostazioni</string>
+    <string name="morphe_spoof_video_streams_no_clients_toast">"Impossibile recuperare il flusso da qualsiasi client"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' richiede un accesso separato. Tocca qui per continuare"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Per utilizzare questa funzione, cambia \'Client predefinito\' in \'Android VR\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Codice attivazione: <xliff:g id="arg1">%1$s</xliff:g>
+
+1. Premi \"Apri sito web\" qui di seguito per aprire il sito \"Connetti ad un dispositivo\"
+2. Incolla dagli appunti (o digita) il codice attivazione mostrato sopra
+3. Effettua l'accesso a Google se richiesto. Se hai più account, scegli questo account YouTube
+4. Premi su \"Concedi accesso a YouTube VR\"
+5. Torna a questa applicazione dopo aver ottenuto il messaggio \"Dispositivo connesso\""</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Istruzioni"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Accedere con Android VR potrebbe risolvere i problemi di riproduzione per alcuni utenti
+
+Per accedere, premi su Continua"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Disconnettiti"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Accedi a \"Android VR\""</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autenticazione salvata\n\n• Le tue impostazioni RVX non importeranno o esporteranno l\'autenticazione per Android VR\n• Se questa app non verrà utilizzata per 6 mesi, Google rimuoverà questa autenticazione\n• In caso di cambio password dell\'account Google o deregistrazione di questo dispositivo dalle impostazioni Google, dovrai accedere nuovamente"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Accesso effettuato con successo"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Impossibile emettere un codice attivazione"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Facoltativo: accedi al sito web di YouTube per riprodurre i video con il tuo account. Tocca qui per continuare"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Per utilizzare questa funzione, imposta \'Client predefinito\' su \'Web mobile\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Al momento hai eseguito l\'accesso a \"Mobile Web\""</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web mobile\' riproduce i video senza aver effettuato l\'accesso o dopo l\'accesso al sito Web di YouTube\n\n• Se hai effettuato l\'accesso, puoi riprodurre i video che richiedono un account, come quelli con limitazioni di età\n• La pagina di accesso di Google si apre in questa app\n• L\'accesso viene utilizzato solo per ottenere i video che riproduci\n• L\'accesso viene salvato solo su questo dispositivo\n\nPer accedere, premi continua qui sotto"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Accedi a \'Web mobile\'"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Accesso salvato\n\n• Le impostazioni di RVX non importeranno/esporteranno l\'accesso a \"Mobile Web\"\n• Se Google termina l\'accesso, i video verranno riprodotti senza accesso finché non effettuerai nuovamente l\'accesso\n• La disconnessione disconnette anche questo dispositivo dal sito web di YouTube"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Accesso a Mobile Web scaduto, prova ad accedere nuovamente a \"Mobile Web\""</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Disconnessione da \"Mobile Web\""</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" non è disponibile. Installalo o abilitalo per effettuare l\'accesso"</string>
+    <string name="page_morphe_theme_settings_title">Impostazioni dei temi</string>
+    <string name="potoken_provider">Fornitore PoToken</string>
+    <string name="potoken_provider_summary">"Risolve i problemi di riproduzione con il fornitore PoToken integrato (sperimentale)
+
+Se sei un utente di YouTube Premium, questa impostazione potrebbe non essere necessaria"</string>
+    <string name="replace_links_with_shortener">Cambia i collegamenti di condivisione in youtu.be</string>
+    <string name="replace_links_with_shortener_summary">Forza i video e gli Shorts a utilizzare il formato URL abbreviato youtu.be</string>
+    <string name="replace_music_links_with_youtube">Cambia i collegamenti di condivisione in youtube.com</string>
+    <string name="replace_music_links_with_youtube_summary">Sostituisce music.youtube.com con youtube.com nei link condivisi</string>
+    <string name="return_youtube_username_display_format">Cambia il formato di visualizzazione</string>
+    <string name="return_youtube_username_display_format_handle_username">\@handle (Nome utente)</string>
+    <string name="return_youtube_username_display_format_summary">Seleziona il formato di visualizzazione del nome utente</string>
+    <string name="return_youtube_username_display_format_username_handle">Nome utente (@handle)</string>
+    <string name="return_youtube_username_display_format_username_only">Nome utente</string>
+    <string name="return_youtube_username_enabled">Attiva Return YouTube Username</string>
+    <string name="return_youtube_username_enabled_summary">Sostituisce gli handles con i nomi utente nei commenti</string>
+    <string name="return_youtube_username_enabled_summary_off">"Gli handle sono visibili"</string>
+    <string name="return_youtube_username_enabled_summary_on">"I nomi utente sono visibili"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about">Informazioni sulla chiave API di dati di YouTube</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about_summary">"Una chiave sviluppatore di YouTube Data API v3 è necessaria per sostituire gli handle con i nomi utente
+
+La quota giornaliera per le chiavi API nel piano gratuito è di 10.000 e 1 quota viene usata per sostituire un handle con un nome utente per 1 commento
+
+Tocca qui per vedere come emettere una chiave API"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key">Chiave API di dati di YouTube</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">La chiave sviluppatore per usare YouTube Data API v3</string>
+    <string name="revanced_confirm_user_dialog_title">"Sei sicuro di voler procedere?"</string>
+    <string name="revanced_debug_logs_clear_toast">"Registri di debug cancellati"</string>
+    <string name="revanced_debug_logs_copied_to_clipboard">"Registri di debug copiati"</string>
+    <string name="revanced_debug_logs_disabled">"La registrazione di debug è disabilitata"</string>
+    <string name="revanced_debug_logs_export_success">Registri di debug esportati con successo</string>
+    <string name="revanced_debug_logs_failed_to_copy_to_clipboard">I registri di debug sono troppo lunghi per essere copiati</string>
+    <string name="revanced_debug_logs_failed_to_export">"Esportazione del registro non riuscita: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_logs_none_found">"Nessun registro di debug trovato"</string>
+    <string name="revanced_fullscreen_ads_closed_toast">"Annunci a schermo intero chiusi"</string>
+    <string name="revanced_language">Lingua di RVX</string>
+    <string name="revanced_language_am">Amarico (አማርኛ)</string>
+    <string name="revanced_language_ar">Arabo (العربية)</string>
+    <string name="revanced_language_az">Azero (Azərbaycan)</string>
+    <string name="revanced_language_be">Bielorusso (беларуская)</string>
+    <string name="revanced_language_bg">Bulgaro (Български)</string>
+    <string name="revanced_language_bn">Bengalese (বাংলা)</string>
+    <string name="revanced_language_ca">Catalano (Català)</string>
+    <string name="revanced_language_cs">Ceco (Čeština)</string>
+    <string name="revanced_language_da">Danese (Dansk)</string>
+    <string name="revanced_language_de">Tedesco (Deutsch)</string>
+    <string name="revanced_language_default">Lingua dell\'app</string>
+    <string name="revanced_language_el">Greco (Ελληνικά)</string>
+    <string name="revanced_language_en">Inglese (English)</string>
+    <string name="revanced_language_es">Spagnolo (Español)</string>
+    <string name="revanced_language_et">Estone (Eesti)</string>
+    <string name="revanced_language_fa">Persiano (فارسی)</string>
+    <string name="revanced_language_fi">Finlandese (Suomi)</string>
+    <string name="revanced_language_fr">Francese (Français)</string>
+    <string name="revanced_language_ga">Irlandese (Gaeilge)</string>
+    <string name="revanced_language_gu">Gugiarati (ગુજરાતી)</string>
+    <string name="revanced_language_he">Ebraico (עברי)</string>
+    <string name="revanced_language_hi">Hindi (हिन्दी)</string>
+    <string name="revanced_language_hr">Croato (Hrvatski)</string>
+    <string name="revanced_language_hu">Ungherese (Magyar)</string>
+    <string name="revanced_language_id">Indonesiano (Indonesia)</string>
+    <string name="revanced_language_it">Italiano (Italiano)</string>
+    <string name="revanced_language_ja">Giapponese (日本語)</string>
+    <string name="revanced_language_kk">Cazaco (Қазақ тілі)</string>
+    <string name="revanced_language_ko">Coreano (한국어)</string>
+    <string name="revanced_language_lt">Lituano (Lietuvių)</string>
+    <string name="revanced_language_lv">Lettone (Latviešu)</string>
+    <string name="revanced_language_mk">Macedone (Македонски)</string>
+    <string name="revanced_language_mn">Mongolo (Монгол)</string>
+    <string name="revanced_language_mr">Maratti (मराठी)</string>
+    <string name="revanced_language_ms">Malese (Melayu)</string>
+    <string name="revanced_language_my">Birmano (ဗမာ)</string>
+    <string name="revanced_language_nl">Olandese (Nederlands)</string>
+    <string name="revanced_language_or">Oriya (ଓଡ଼ିଆ)</string>
+    <string name="revanced_language_pa">Pangiabi (ਪੰਜਾਬੀ)</string>
+    <string name="revanced_language_pl">Polacco (Polski)</string>
+    <string name="revanced_language_pt">Portoghese (Português)</string>
+    <string name="revanced_language_ro">Rumeno (Română)</string>
+    <string name="revanced_language_ru">Russo (Русский)</string>
+    <string name="revanced_language_sk">Slovacco (Slovenčina)</string>
+    <string name="revanced_language_sl">Sloveno (Slovenščina)</string>
+    <string name="revanced_language_sq">Albanese (Shqip)</string>
+    <string name="revanced_language_sr">Serbo (Српски)</string>
+    <string name="revanced_language_sv">Svedese (Svenska)</string>
+    <string name="revanced_language_sw">Suahili (Kiswahili)</string>
+    <string name="revanced_language_ta">Tàmil (தமிழ்)</string>
+    <string name="revanced_language_te">Tèlugu (తెలుగు)</string>
+    <string name="revanced_language_th">Tailandese (ไทย)</string>
+    <string name="revanced_language_tl">Filippino (Filippino)</string>
+    <string name="revanced_language_tr">Turco (Türkçe)</string>
+    <string name="revanced_language_uk">Ucraino (Українська)</string>
+    <string name="revanced_language_ur">Urdù (اردو)</string>
+    <string name="revanced_language_vi">Vietnamese (Tiếng Việt)</string>
+    <string name="revanced_language_zh">Cinese (中文)</string>
+    <string name="revanced_queue_manager_queue">"Coda"</string>
+    <string name="revanced_reset_to_default_toast">"Ripristinato ai valori predefiniti"</string>
+    <string name="revanced_restart">"Riavvia"</string>
+    <string name="revanced_restart_dialog_message">"Riavvia l\'app per rendere effettiva questa modifica"</string>
+    <string name="revanced_restart_title">"Riavvio richiesto"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Vai su &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Crea un nuovo progetto&lt;/a&gt;.&lt;br&gt;. Clicca il pulsante &lt;b&gt;CREA&lt;/b&gt;.&lt;br&gt;3. Vai su &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;dati YouTube API v3&lt;/a&gt;.&lt;br&gt;4. Fare clic sul pulsante &lt;b&gt;ABILITA&lt;/b&gt;.&lt;br&gt;5. Fare clic sul pulsante &lt;b&gt;CREA CREDENZIALI&lt;/b&gt;.&lt;br&gt;6. Selezionare l\'opzione &lt;b&gt;Dati pubblici&lt;/b&gt;.&lt;br&gt;7. Fare clic sul pulsante &lt;b&gt;AVANTI&lt;/b&gt;&lt;br&gt;8. Copia la chiave API.&lt;br&gt;&lt;br&gt;※ La chiave API non dovrebbe mai essere condivisa con gli altri, quindi non è inclusa nelle impostazioni di Esportazione / Importazione"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Inserimento della chiave sviluppatore YouTube Data API v3"</string>
+    <string name="revanced_settings_import_copy">"Copia"</string>
+    <string name="revanced_settings_reset">"Reimposta"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Codice di attivazione copiato negli appunti (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Emissione di un token di accesso non riuscita"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Tocca \"Ripristina\" e riprova"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Token di accesso e codice di attivazione ripristinati"</string>
+    <string name="revanced_webview_cookies">"Cookie"</string>
+    <string name="revanced_webview_data_sync_id">"ID di sincronizzazione dati"</string>
+    <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> copiato negli appunti"</string>
+    <string name="revanced_webview_toast_empty">"<xliff:g id="arg1">%1$s</xliff:g> è vuota"</string>
+    <string name="revanced_webview_toast_no_network">"Controlla la tua connessione di rete"</string>
+    <string name="revanced_webview_toast_unavailable">"WebView non è disponibile"</string>
+    <string name="sanitize_sharing_links">Sanifica collegamenti di condivisione</string>
+    <string name="sanitize_sharing_links_summary">Rimuove i parametri di query di tracciamento dai link condivisi</string>
+    <string name="sanitize_sharing_links_summary_off">"Il parametro di tracciamento non viene rimosso dai collegamenti condivisi"</string>
+    <string name="sanitize_sharing_links_summary_on">"Il parametro di tracciamento viene rimosso dai collegamenti condivisi"</string>
+    <string name="settings_disable_bold_icons">Disabilita icone in grassetto</string>
+    <string name="settings_disable_bold_icons_summary">Le icone non sono in grassetto</string>
+    <string name="settings_disable_bold_icons_summary_off">"Le icone sono in grassetto"</string>
+    <string name="settings_disable_bold_icons_summary_on">"Le icone non sono in grassetto"</string>
+    <string name="settings_name">Nome impostazioni RVX</string>
+    <string name="settings_new_indicator_days">Evidenzia nuove impostazioni</string>
+    <string name="settings_new_indicator_days_off">Disattivato</string>
+    <string name="settings_new_indicator_days_summary">Numero di giorni in cui viene mostrato un punto accanto alle impostazioni e opzioni aggiunte tramite un aggiornamento</string>
+    <string name="settings_search_history">Mostra la cronologia di ricerca delle impostazioni</string>
+    <string name="settings_search_history_clear_all">Cancella tutto</string>
+    <string name="settings_search_history_remove">Rimuovere dalla cronologia di ricerca</string>
+    <string name="settings_search_history_summary">Salva recenti query di ricerca per mostrarle quando la barra di ricerca è vuota</string>
+    <string name="settings_search_history_summary_off">"La cronologia di ricerca delle impostazioni non viene mostrata"</string>
+    <string name="settings_search_history_summary_on">"La cronologia di ricerca delle impostazioni è visualizzata"</string>
+    <string name="show_slider_summaries">Mostra i riepiloghi delle impostazioni dello slider</string>
+    <string name="show_slider_summaries_summary">Mostra o nasconde i riepiloghi sotto le impostazioni dello slider</string>
+    <string name="show_slider_summaries_summary_off">"I riassunti sotto le impostazioni dello slider sono nascosti"</string>
+    <string name="show_slider_summaries_summary_on">"I riassunti sotto le impostazioni dello slider sono visibili"</string>
+    <string name="skip_silence">Salta il silenzio</string>
+    <string name="skip_silence_minimum_pause">Durata minima della pausa</string>
+    <string name="skip_silence_minimum_pause_summary">Solo le pause di almeno questa durata vengono ridotte. L\'effetto si applica quando inizia il video successivo</string>
+    <string name="skip_silence_summary">Salta automaticamente le pause di silenzio nell\'audio dei video</string>
+    <string name="spoof_streaming_data_use_js">Mostra i client JavaScript tra i client disponibili</string>
+    <string name="spoof_streaming_data_use_js_summary">I client JavaScript sono visibili tra i client disponibili</string>
+    <string name="spoof_video_streams">Utilizza un client simulato per il flusso video</string>
+    <string name="spoof_video_streams_player_js_variant">Variante JavaScript del riproduttore</string>
+    <string name="spoof_video_streams_player_js_variant_phone">Telefono</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about">Accesso con \'Android VR\'</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' richiede un accesso separato. Tocca qui per continuare</string>
+    <string name="spoof_video_streams_sign_in_mweb_about">Accesso via Web mobile</string>
+    <string name="spoof_video_streams_sign_in_mweb_about_summary">Facoltativo: accedi al sito web di YouTube per riprodurre i video con il tuo account. Tocca qui per continuare</string>
+    <string name="spoof_video_streams_stats_for_nerds">Mostra nelle statistiche per nerd</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary">Il tipo di client è mostrato nelle statistiche per nerd</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_off">"Il client è nascosto nelle statistiche per nerd"</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_on">"Il tipo di client è mostrato nelle statistiche per nerd"</string>
+    <string name="spoof_video_streams_summary">"Risolve i problemi di riproduzione per la maggior parte degli utenti richiedendo uno streaming video compatibile
+
+Se sei un utente YouTube Premium, questa impostazione potrebbe non essere necessaria"</string>
+    <string name="spoof_video_streams_summary_off">"I flussi video non sono falsificati\n\nLa riproduzione potrebbe non funzionare\n\nPer usare questa funzione, disattiva \'Fornitore PoToken\'"</string>
+    <string name="spoof_video_streams_summary_on">"I flussi video sono falsificati\n\nSe sei un utente YouTube Premium, questa impostazione potrebbe non essere necessaria"</string>
+    <string name="watch_history_type">Cambia il tipo di cronologia</string>
+    <string name="watch_history_type_block">Blocca cronologia</string>
+    <string name="watch_history_type_original">Originale</string>
+    <string name="watch_history_type_replace">Sostituisci dominio</string>
+    <string name="watch_history_type_summary">"• Originale: segue le impostazioni della cronologia delle visualizzazioni dell'account Google, ma la cronologia delle visualizzazioni potrebbe non funzionare a causa di DNS o VPN
+• Sostituisci dominio: segue le impostazioni della cronologia delle visualizzazioni dell'account Google
+• Blocca cronologia delle visualizzazioni: la cronologia delle visualizzazioni è bloccata"</string>
+</resources>
