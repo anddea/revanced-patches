@@ -1,3 +1,27 @@
+# [5.0.0-dev.1](https://github.com/anddea/revanced-patches/compare/v4.4.0-dev.9...v5.0.0-dev.1) (2026-12-02)
+
+
+### Bug Fixes
+
+* **YouTube - Voice-over translation:** Recover failed audio and gate stale seeks ([#1955](https://github.com/anddea/revanced-patches/issues/1955)) ([0e429b8](https://github.com/anddea/revanced-patches/commit/0e429b849be7b479150f663c34742ada863c021d))
+* **YouTube & YouTube Music:** Do not stall requests on a network that drops IPv6 traffic ([#1957](https://github.com/anddea/revanced-patches/issues/1957)) ([d061ba5](https://github.com/anddea/revanced-patches/commit/d061ba534ca95dde8720c83a3d91242f62769e52))
+
+
+### Code Refactoring
+
+* Migrate to Reseam patcher ([9d2d129](https://github.com/anddea/revanced-patches/commit/9d2d12975c02201dd4bec8e7f5f9b6f8115ae99e))
+
+
+### Features
+
+* **YouTube  Music:** Add `Apple Music animated artwork` patch ([cb7dc2c](https://github.com/anddea/revanced-patches/commit/cb7dc2c77cf3db688252d5d0eb7a708bdb8e4ab8))
+* **YouTube & YouTube Music:** Add `Glass menus` patch ([83b6395](https://github.com/anddea/revanced-patches/commit/83b6395f872e59e7d75532a13ff4a7d3f7aa6950))
+
+
+### BREAKING CHANGES
+
+* Patches are now migrated to [Reseam](https://reseam.app/download/) patcher
+
 # [4.4.0-dev.9](https://github.com/anddea/revanced-patches/compare/v4.4.0-dev.8...v4.4.0-dev.9) (2026-11-23)
 
 
