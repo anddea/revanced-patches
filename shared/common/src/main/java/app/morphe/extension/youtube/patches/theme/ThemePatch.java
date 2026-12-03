@@ -130,6 +130,8 @@ public final class ThemePatch {
             0xFF0F0F0F, 0xFF030303, 0xFF131313, 0xFF303030,
             0xFF000000, 0xFF424242, 0xFF212121, 0x99282828, 0xCC000000,
             0x99000000,
+            // Mainstage base, raised and menu surfaces keep their stock shades.
+            0xFF141416, 0xFF2D2D31, 0xFF2A2A2D,
     };
     private static final int STOCK_DARK_THEME_STATUS_BAR_COLOR_INDEX = 7;
 
@@ -663,6 +665,8 @@ public final class ThemePatch {
                 {0x5A, 0x34, 0x12, (byte) 0xFF}, {0x5B, 0x34, 0x12, (byte) 0xFF},
                 {0x5C, 0x34, 0x12, (byte) 0xFF}, {0x5D, 0x34, 0x12, (byte) 0xFF},
                 {0x5E, 0x34, 0x12, (byte) 0xFF},
+                {0x5F, 0x34, 0x12, (byte) 0xFF}, {0x60, 0x34, 0x12, (byte) 0xFF},
+                {0x61, 0x34, 0x12, (byte) 0xFF},
         };
         private static final byte[] LIGHT_PLACEHOLDER =
                 {0x21, 0x43, 0x65, (byte) 0xFF};
@@ -674,7 +678,26 @@ public final class ThemePatch {
          * the light background only. The last two keep the opposite foreground palette stock.
          */
         private static final String COMPRESSED_TABLE =
-                "H4sIAI0omWoC/+3cv28U+R3H4e/u2sYGg9fQUFjRmlyB7iS05zMXrjoLpLQxsPz+YRuzAguDrcVGojpTJwVNJNJZSkNpKf8A0rUpKFNSpSYp02w+s/5wtnI5OXBFouh50JuZlz2DR8PSUi/j5S+/rZdaKbGp+LVPfPGHrrdqO3Hdd3G6XNbK43KmPIjjWvy+WrpRS+VJuV968ZWVOJ4pz+Nss2zE7sX3/5+0arvH39X2v6qpeA+ljOy7bnbf+WisGTtZ3R87Xb3S8m35Mo8zefwqj7N5PBvH4cEbX431fvhZ7UYpk/v+nhb3/axfxn4dexrbjn0f+2tsLK6biz2J/T72fexvsV/US/lNbCv2x1ir9Xitt/6wu9DbfLKx8ri7cH+p92hh42E3Tu+tLi0/ah98yZfl888PumRhbX1peWXj+TdnP+bicwf/8JmDL/nq4Etmy+zsT1/ydGNpY/Ppwr2lXmz50YPe2uaT+4MLyhdf/PRtj5c2ur2VpdWFB73u84VzZ9vls88OeI6F9c1e92P+0Hb7I67+Jq4+8O23P7z9r9vlzJn/5Hk/3HDuY2/4+t98uFZXHjzcyDuW11bXej9+4h9d8uHP+1W71OvN0tmq/m0OlclWAQAAAAAAAAAAAAAAAAAA/oc0Spn7ufMWAQAAAAAAAAAAAAAAAAAAAOC/p1bvlNcvShmJ88lWKa+2fv5/CtIHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPolNGOtWDs2F5uPLcbWY1uxl7Ht2E7sText7F3sfXVzrZTRUq/O4lim5meP96uuZV/Mrmdfym5kX84eyu5kD2dfyR7Jvpp9KPta9mj29eyx7BvZh7NvZh/JvpU9nn07+2j2nexj2XezJ7KnL3QH3cye6Tzr1+qd8vpFGTzzZLzYV1u77/VUo1Y+lU8qAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPT7JTRjrVg7Nhebjy3G1mNbsZex7dhO7E3sbexd7H11c62U0VKvzuJYpuZnj/errmVfzK5nX8puZF/OHsruZA9nX8keyb6afSj7WvZo9vXssewb2Yezb2Yfyb6VPZ59O/to9p3sY9l3syeypy90B93Mnuk869fqnfL6RRk882S82Fdbu+/1VGP3PX0Kn1QAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA6PdLaMZasXZsLjYfW4ytx7ZiL2PbsZ3Ym9jb2LvY++rmWimjpV6dxbFMzc8e71ddy76YXc++lN3Ivpw9lN3JHs6+kj2SfTX7UPa17NHs69lj2TeyD2ffzD6SfSt7PPt29tHsO9nHsu9mT2RX77Dq5l7/qVbvlNcvyuCZJ+PFvtrafa+nGo3yqXxSAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAKDfL6EZa8XasbnYfGwxth7bir2Mbcd2Ym9ib2PvYu+rm2uljJZ6dRbHMnX69Ol+1bXs6enpQdf3+u9VN/b6H1UPZZ88eXJw/XD2xMTEoEeyG43GoA9lnzhxYtCj2e12e9Bj2XEY9OHs8+fPD/rIvzzf+N7z/6Hqo3v3/7nqY3s9+P7Eh/svdAf3N7NnOs/6/wT6f3X22IsCAA==";
+                "H4sIAAAAAAAC/+3Uv2/U9x3H8c/dgTE/bWyCGazqoBkQEegwJiVTLUi61oAh/D4buIKFsa3D0CJVwslcVQzt0A2pQ1dLXTsgRerU" +
+                "gT+BpZ1pxy7u+75+E1skxIUyVY8HevH10/58z+c7Q73sKn/5bb3USomNxp8N4pPfdr1Z+12cexIf3ioL5X45Vu7EdSH+niudqJky" +
+                "X26XbnxmNq7HyuP46GFZit2Mr/8/adbWrr+pbXypRuN1KKVvw7nxDR/3xwZjB3r3xw73XtLy03I8r2N5PZHX8byejOvW6hWfi3W/" +
+                "/V6/3lLKyIb36VcbvtePYz+LPYg9i30T+0dse5ybiM3Hfh/7JvbP2I/qpfw8thz7Y+xFbKRRSjv2p9hfY3+PNZv3F7qLdzvt7sP5" +
+                "pdn7nfbtme699tLdTnx4c27m1r3W5keOlyNHNjvSXlicuTW79Pizk+9y+NTm33xs8yMnNj8yXsbH337kwdLM0sMH7Zsz3dite3e6" +
+                "Cw/nb1cHyiefvP22+zNLne7szFz7TrfzuH3qZKt8/PEmz6O9+LDbeZcHbbXe4fRncXrTV7/1+tX/tFWOHftvnu/rG0696w2ffs8v" +
+                "19zsnbtLecethbmF7nef8XeOvH68n7TK55+//Ql0O7/I87cW5uM9nV96sNYP4nWa7X3mTqd6oU6WL774AA8z1vpAj3OyjI6+8Tj3" +
+                "F253uvPtX96dXeqM/fCXT/zwl8dLvT5Y5pZ7/89tKSPNAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACERikTH3L1DavV" +
+                "p8qrr0rpi+8z0ixlZTk++T8+31UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYLWEwVgz1opNxCZj07HF2HLsaexZbCX2" +
+                "PPYi9jL2qndzLe6PNWOt2MbH7i/13onSX8ro5PhQ1bXss9n17HPZjezz2Vuyp7K3Zl/I7su+mL0t+8vs/uxL2duzL2fvyL6SvTP7" +
+                "avau7GvZu7OvZ+/JvpE9kH3wTKfqweyxqUdV781u5/mh7Ons4eyZ6Fp9qjS/LtXPOBJv0Mry2vtzqFEr78tvPAAAAAAAAAAAAAAA" +
+                "AAAAAAAAAAAAAAAAAAAAAAAAAACsrpYwGGvGWrGJ2GRsOrYYW449jT2LrcSex17EXsZe9W6uxf2xZqwVm4hNxqZj/aXeOxHXMjo5" +
+                "PrTa61r22ex69rnsRvb57C3ZU9lbsy9k92VfzN6W/WV2f/al7O3Zl7N3ZF/J3pl9NXtX9rXs3dnXs/dk38geyD54plP1YPbY1KOq" +
+                "92a38/xQ9nT2cPZM9r61rg00+570+qM3ev+GrtWnyquvSvWajMQburK89n4eaqy9D+/DvxAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA" +
+                "AAAAAAAAAAAAWF0tYTDWjLViE7HJ2HRsMbYcexp7FluJPY+9iL2MverdXIv7Y81YK7bxsftLvXei9JcyOjk+VHUt+2x2PftcdiP7" +
+                "fPaW7KnsrdkXsvuyL2Zvy/4yuz/7Uvb27MvZO7KvZO/Mvpq9K/ta9u7s69l7sm9kD2S//vkH1/vPvd6b3c7zQ9nT2cPZM9G1+lRp" +
+                "fl2qn3Ek3qCV5bX351CjUd6X33gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAWF0tYTDWjLViE7HJ2HRsMbYcexp7FluJ" +
+                "PY+9iL2MverdXIv7Y81YKzYRm4xNx/pLvXcirmX08OHDq72uZR88eLDq+nr/q9eN9f53r7dkHzhwoDq/NXtgYKDqvuxGo1H1tuzh" +
+                "4eGq+7NbrVbV27PjUvWO7NOnT1e9843nt2v9+f+h17vX7/9br/esd/X1gdf3n+lU9w9mj009qnpv9v59+6oeyj5+9GjVw9lHjxyp" +
+                "et9a1waafU96/dEbvX9D/wcHmvLNvI4CAA==";
 
         private static ResourcesLoader loader;
 

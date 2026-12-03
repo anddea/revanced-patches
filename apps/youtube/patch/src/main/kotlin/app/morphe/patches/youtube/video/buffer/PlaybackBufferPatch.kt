@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3386
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.video.buffer
@@ -16,6 +17,8 @@ import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.reseam.patch.after
 import app.reseam.patch.patch
+import app.reseam.patch.points
+import app.reseam.patch.dex.Opcode
 
 private val rows = SettingsRows()
 
@@ -35,8 +38,15 @@ val playbackBufferPatch = patch(PLAYBACK_BUFFER.title) { // TODO: Make this an i
         rows.addPreference(arrayOf("PREFERENCE_SCREEN: VIDEO", "SETTINGS: PLAYBACK_BUFFER"))
         PLAYBACK_BUFFER.markIncluded()
 
-        ShouldContinueLoadingFingerprintMatch0.captureAs("bufferedDurationUs").after {
-            capture("bufferedDurationUs").assign(PlaybackBufferPatch.scaleBufferedDurationUs(capture("bufferedDurationUs")))
+        // 21.45 reads the buffered duration on two paths. Scale both consistently.
+        val duration = ShouldContinueLoadingFingerprintMatch0.field()
+        ShouldContinueLoadingFingerprint.points {
+            opcode(Opcode.IGET_WIDE)
+            field { owner(duration.owner); name(duration.name); type("J") }
+        }.forEach {
+            captureAs("bufferedDurationUs").after {
+                capture("bufferedDurationUs").assign(PlaybackBufferPatch.scaleBufferedDurationUs(capture("bufferedDurationUs")))
+            }
         }
 
         TracksSelectedFingerprintMatch2.captureAs("byteLimit").after {

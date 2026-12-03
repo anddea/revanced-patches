@@ -6,6 +6,7 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 @file:Suppress("SpellCheckingInspection")
@@ -420,4 +421,13 @@ internal fun MethodTarget.miniplayerRoundedCornersOutlineProvider() = point("Min
     then(within = ANYWHERE) {
         where { methodRef?.descriptor == "Landroid/view/View;->setOutlineProvider(Landroid/view/ViewOutlineProvider;)V" }
     }
+}
+
+// 21.45 passes transition state directly to a private outline setter.
+internal val MiniplayerRoundedCornersModernFingerprint = methods("MiniplayerRoundedCornersModernFingerprint") {
+    exactFlags(AccessFlags.PRIVATE or AccessFlags.FINAL)
+    returns("V")
+    params("Landroid/view/View;", "Z", "Z")
+    calls { owner("Landroid/view/View;"); name("setClipToOutline"); params("Z"); returns("V") }
+    calls { owner("Landroid/view/View;"); name("setOutlineProvider"); params("Landroid/view/ViewOutlineProvider;"); returns("V") }
 }

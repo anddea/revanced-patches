@@ -25,7 +25,7 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
         toggle(
             default = false,
             key = "rvx_settings_use_app_theme",
-            icon = SharedPreferenceIcons.icon("rvx_settings_accent_color"),
+            icon = SharedPreferenceIcons.icon("rvx_settings_use_app_theme"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val settingsAccentColor by

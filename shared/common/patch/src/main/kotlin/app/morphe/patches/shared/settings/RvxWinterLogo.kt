@@ -7,7 +7,13 @@ import org.w3c.dom.Element
 
 /** Compiles the winter SVG's solid paths and circles as an Android drawable. */
 internal fun PatchRuntime.addWinterLogo(): Int {
-    val svg = bundledResource("rvx", "logo_xisr_winter.svg")
+    return addSeasonalDrawable("logo_xisr_winter.svg", "rvx_about_xisr_winter")
+}
+
+internal fun PatchRuntime.addWinterHat(): Int = addSeasonalDrawable("santa_hat.svg", "rvx_about_santa_hat")
+
+private fun PatchRuntime.addSeasonalDrawable(file: String, name: String): Int {
+    val svg = bundledResource("rvx", file)
     val root = DocumentBuilderFactory.newInstance().newDocumentBuilder()
         .parse(svg.inputStream()).documentElement
     val paths = buildString {
@@ -34,6 +40,5 @@ internal fun PatchRuntime.addWinterLogo(): Int {
             $paths
         </vector>
     """.trimIndent()
-    val name = "rvx_about_xisr_winter"
     return resources.addFile("drawable", name, "res/drawable/$name.xml", drawable.encodeToByteArray()).toInt()
 }

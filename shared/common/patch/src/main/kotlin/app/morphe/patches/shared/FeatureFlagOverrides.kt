@@ -9,6 +9,8 @@ import app.reseam.patch.PointsTarget
 import app.reseam.patch.ValueRef
 import app.reseam.patch.after
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.buildInstructions
+import app.reseam.patch.dex.regA
 import app.reseam.patch.methods
 import app.reseam.patch.point
 import app.reseam.patch.points
@@ -29,6 +31,16 @@ fun PointTarget.insertLiteralOverride(hook: ExtMethod) = overrideLiteralResult {
 /** Replaces the value this `move-result` reads with what [override] returns for it. */
 fun PointTarget.overrideResult(override: CodeScope.(result: ValueRef) -> ValueRef) =
     captureAs("result").after { capture("result").assign(override(capture("result"))) }
+
+/** A one-register primitive hook for crowded methods whose frame cannot grow safely. */
+fun PointTarget.overrideResultInPlace(hook: ExtMethod) {
+    check(hook.isStatic && hook.proto in setOf("(I)I", "(Z)Z"))
+    val register = requireNotNull(instruction.regA)
+    method.method.insertInstructions(index + 1, buildInstructions {
+        invokeRange(Opcode.INVOKE_STATIC_RANGE, hook.ref, register, 1)
+        moveResult(register, hook.proto.substringAfter(')'))
+    })
+}
 
 /**
  * Morphe's `forEachInlinedFeatureFlagSite`: every `move-result` of an inlined read of feature flag [literal].

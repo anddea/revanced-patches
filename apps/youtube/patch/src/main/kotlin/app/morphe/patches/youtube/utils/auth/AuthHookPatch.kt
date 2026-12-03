@@ -46,6 +46,9 @@ val authHookPatch = patch {
             captureAs("incognito", "Z").before { AuthUtils.setIncognitoStatus(capture("incognito")) }
         }
 
+        if (!hookWatchedAccount(pageIdField, incognitoField)) {
+            log.warn("Could not observe every selected account manager; marking downloads as watched may be unavailable")
+        }
         hookBuildRequest(AuthUtils.setRequestHeaders)
     }
 }

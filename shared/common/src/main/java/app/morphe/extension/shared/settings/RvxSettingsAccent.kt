@@ -1,5 +1,9 @@
 package app.morphe.extension.shared.settings
 
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import java.lang.ref.WeakReference
 import android.graphics.Color
 import android.view.View
 import app.morphe.extension.shared.utils.BaseThemeUtils
@@ -14,6 +18,43 @@ import org.json.JSONObject
 
 @Suppress("unused")
 object RvxSettingsAccent {
+    private var dialogFrame = WeakReference<View>(null)
+    private var dialogBundle: ReseamBundle? = null
+
+    /** Custom dialogs share the palette only while their host has RVX settings open. */
+    @JvmStatic
+    fun dialogColor(context: Context, role: String, fallback: Int): Int {
+        val frame = dialogFrame.get()?.takeIf { it.isAttachedToWindow } ?: return fallback
+        val host = activity(context) ?: return fallback
+        if (host !== activity(frame.context)) return fallback
+        val bundle = dialogBundle ?: return fallback
+        val appTheme = YouTubeSharedSettings.settingsUseAppTheme
+        if (bundle.settings.getBoolean(appTheme.key, appTheme.default)) return fallback
+        val colors = bundle.ui(context).colors
+        return when (role) {
+            "background" -> colors.surfaceContainerHigh
+            "foreground" -> colors.onSurface
+            "input" -> colors.surfaceContainerHighest
+            "primary" -> colors.primary
+            "onPrimary" -> colors.onPrimary
+            "secondary" -> colors.secondaryContainer
+            "onSecondary" -> colors.onSecondaryContainer
+            "hint" -> colors.onSurfaceVariant
+            else -> fallback
+        }
+    }
+
+    private fun activity(context: Context): Activity? {
+        var current = context
+        while (current is ContextWrapper) {
+            if (current is Activity) return current
+            val base = current.baseContext
+            if (base === current) break
+            current = base
+        }
+        return null
+    }
+
     private val linearSrgb = FloatArray(256) {
         val channel = it / 255f
         if (channel <= 0.04045f) channel / 12.92f else ((channel + 0.055f) / 1.055f).pow(2.4f)
@@ -42,10 +83,16 @@ object RvxSettingsAccent {
         }
         frame.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(view: View) {
+                dialogFrame = WeakReference(view)
+                dialogBundle = bundle
                 bundle.settings.addOnChangeListener(listener)
             }
 
             override fun onViewDetachedFromWindow(view: View) {
+                if (dialogFrame.get() === view) {
+                    dialogFrame.clear()
+                    dialogBundle = null
+                }
                 frame.removeCallbacks(refresh)
                 bundle.settings.removeOnChangeListener(listener)
             }

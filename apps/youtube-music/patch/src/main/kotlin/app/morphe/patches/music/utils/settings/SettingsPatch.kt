@@ -83,6 +83,7 @@ import app.reseam.patch.patch
 import app.reseam.patch.point
 import app.reseam.patch.settings.onAction
 import app.reseam.patch.settings.section
+import app.reseam.patch.settings.stored
 import app.reseam.patch.OptionPreset
 
 private val TRANSLATIONS = setOf(
@@ -227,6 +228,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE_MUSIC.title) {
     val misc = MusicSettingsPages.of(CategoryType.MISC)
     settings(
         musicSettings,
+        stored(BaseAppSettings.settingsSearchEntries),
         section(
             MusicSettingsPages.themeSettings,
             SharedSettingsStrings.sectionRvxSettingsTitle,

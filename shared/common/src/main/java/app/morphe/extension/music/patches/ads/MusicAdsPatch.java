@@ -22,6 +22,11 @@ public class MusicAdsPatch {
         return !HIDE_MUSIC_ADS && original;
     }
 
+    @Export
+    public static void hideGetPremiumPanel(View panel, int originalVisibility) {
+        panel.setVisibility(View.GONE);
+    }
+
     /**
      * Injection point.
      * <p>

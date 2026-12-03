@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.music.player.components
@@ -65,6 +66,7 @@ import app.morphe.patches.music.utils.playservice.is_8_12_or_greater
 import app.morphe.patches.music.utils.playservice.is_8_51_or_greater
 import app.morphe.patches.music.utils.playservice.is_9_00_or_greater
 import app.morphe.patches.music.utils.playservice.is_9_15_or_greater
+import app.morphe.patches.music.utils.playservice.is_9_43_or_greater
 import app.morphe.patches.music.utils.playservice.is_9_39_or_greater
 import app.morphe.patches.music.utils.playservice.versionCheckPatch
 import app.morphe.patches.music.utils.resourceid.colorGrey
@@ -950,8 +952,19 @@ private fun PatchRuntime.hookSwipeToDismiss() {
     // YT Music 9.00+ consumes the downward motion before the watch-page dismiss
     // handler.
     if (is_9_00_or_greater) {
-        PlayerPageBehaviorFingerprint.before {
-            whenTrue(PlayerPatch.enableSwipeToDismissMiniPlayer()) { returnVoid() }
+        if (!is_9_43_or_greater) {
+            PlayerPageBehaviorFingerprint.before {
+                whenTrue(PlayerPatch.enableSwipeToDismissMiniPlayer()) { returnVoid() }
+            }
+        } else {
+            val motionFlag = PlayerPageBehaviorMotionFlag
+            listOf(PlayerPageBehaviorInterceptTouchEventFingerprint, PlayerPageBehaviorTouchEventFingerprint).forEach {
+                it.before {
+                    whenTrue(PlayerPatch.enableSwipeToDismissMiniPlayer()) {
+                        thisObject.set(motionFlag, bool(false))
+                    }
+                }
+            }
         }
     }
 

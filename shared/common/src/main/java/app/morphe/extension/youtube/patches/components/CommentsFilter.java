@@ -41,6 +41,8 @@ public final class CommentsFilter extends Filter {
     private static final Pattern COMMENT_PREVIEW_TEXT_PATTERN = Pattern.compile("comments_entry_point_teaser.+ContainerType");
     private static final String FEED_VIDEO_PATH = "video_lockup_with_attachment";
     private static final String VIDEO_METADATA_CAROUSEL_PATH = "video_metadata_carousel.";
+    private static final ByteArrayFilterGroup COMMENTS_CAROUSEL =
+            new ByteArrayFilterGroup(null, VIDEO_METADATA_CAROUSEL_PATH);
 
     private final StringFilterGroup chipBar;
     private final StringFilterGroup commentsFilterBar;
@@ -292,6 +294,12 @@ public final class CommentsFilter extends Filter {
             return bytes;
         }
 
+        // This hook receives every element, including payloads outside our partial schema.
+        // Only attempt to decode elements that can contain the comments' carousel.
+        if (bytes == null || !COMMENTS_CAROUSEL.check(bytes).isFiltered()) {
+            return bytes;
+        }
+
         String[] commentsCarouselFilterStrings = rawFilterText.split("\\n");
         boolean matchContains = PlayerCommentsSettings.hideCommentsCarouselFilterType.getValue();
 
@@ -308,6 +316,10 @@ public final class CommentsFilter extends Filter {
             var videoMetadataCarouselModel = model.getVideoMetadataCarouselModel().toBuilder();
             var data = videoMetadataCarouselModel.getData().toBuilder();
             var carouselTitleDatasList = data.getCarouselTitleDatasList();
+            if (carouselTitleDatasList.size() != data.getCarouselItemDatasCount()) {
+                Logger.printDebug(() -> "Skipping comments carousel with mismatched titles and items");
+                return bytes;
+            }
             boolean modified = false;
 
             for (int i = carouselTitleDatasList.size() - 1; i > -1; i--) {

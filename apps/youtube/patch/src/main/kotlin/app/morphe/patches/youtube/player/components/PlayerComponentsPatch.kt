@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.player.components
@@ -60,6 +61,7 @@ import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.PointTarget
 import app.reseam.patch.after
+import app.morphe.patches.youtube.utils.playservice.is_21_42_or_greater
 import app.reseam.patch.before
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.types.Instruction
@@ -110,14 +112,20 @@ internal val speedOverlayPatch = patch {
 
         // region patch for Disable speed overlay (Enable slide to seek)
 
-        nextGenWatchLayoutFingerprint.apply {
-            val booleanValue = point { invoke { name("booleanValue") } }
-            val ownFieldRead: app.reseam.patch.PointMatch.() -> Unit = {
-                opcode(Opcode.IGET_OBJECT)
-                field { owner(nextGenWatchLayoutFingerprint.owner) }
+        if (is_21_42_or_greater) {
+            nextGenWatchLayoutSpeedState.hookSpeedOverlay(
+                nextGenWatchLayoutSpeedState.next { opcode(Opcode.IGET_OBJECT) }
+            )
+        } else {
+            nextGenWatchLayoutFingerprint.apply {
+                val booleanValue = point { invoke { name("booleanValue") } }
+                val ownFieldRead: app.reseam.patch.PointMatch.() -> Unit = {
+                    opcode(Opcode.IGET_OBJECT)
+                    field { owner(nextGenWatchLayoutFingerprint.owner) }
+                }
+                val insert = points(block = ownFieldRead).all.first { it.index >= booleanValue.index - 10 }
+                insert.after { whenFalse(PlayerPatch.disableSpeedOverlay()) { jumpTo(booleanValue.next(block = ownFieldRead)) } }
             }
-            val insert = points(block = ownFieldRead).all.first { it.index >= booleanValue.index - 10 }
-            insert.after { whenFalse(PlayerPatch.disableSpeedOverlay()) { jumpTo(booleanValue.next(block = ownFieldRead)) } }
         }
 
         val slideToSeekBooleanMethod = slideToSeekMotionEventFingerprintMatch0.next { }.callee()

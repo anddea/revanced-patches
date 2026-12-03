@@ -3,6 +3,7 @@
  * https://github.com/anddea/revanced-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.layout.widesearchbar
@@ -22,6 +23,7 @@ import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.utils.toolbar.hookToolBarWithImageView
 import app.morphe.patches.youtube.utils.toolbar.toolBarHookPatch
 import app.reseam.patch.before
+import app.reseam.patch.after
 import app.reseam.patch.patch
 
 private val rows = SettingsRows()
@@ -53,13 +55,8 @@ val wideSearchBarPatch = patch(WIDE_SEARCH_BAR.title) {
 
         hookToolBarWithImageView(WideSearchBarPatch.setSearchButtonView)
 
-        listOf(
-            ActionbarRingoViewFingerprintMatch5,
-            ActionbarRingoViewFingerprintMatch3,
-            ActionbarRingoViewFingerprintMatch1,
-        ).forEach {
-            it.captureArgumentAs("toolbar", 0).before { WideSearchBarPatch.initializeWideSearchbar(capture("toolbar")) }
-        }
+        // 21.42+ joins the toolbar branches at one return.
+        ActionbarRingoViewFingerprint.after { WideSearchBarPatch.initializeWideSearchbar(result) }
 
         if (is_21_02_or_greater) {
             applyYouTabWideSearchBar2031()

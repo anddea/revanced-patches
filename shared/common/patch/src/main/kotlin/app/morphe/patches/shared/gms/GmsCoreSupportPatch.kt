@@ -6,6 +6,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.shared.gms
@@ -283,7 +284,8 @@ fun gmsCoreSupportPatch(
         } else {
             listOf(primesBackgroundInitializationFingerprint, primesLifecycleEventFingerprint).forEach {
                 it.points { newInstance(ILLEGAL_STATE_EXCEPTION) }.all.last()
-                    .previous { opcode(Opcode.IF_EQZ) }
+                    // 9.45 inverts the guard: both layouts accept true.
+                    .previous { opcode(Opcode.IF_EQZ, Opcode.IF_NEZ) }
                     .captureArgumentAs("check", 0)
                     .before { capture("check").assign(bool(true)) }
             }

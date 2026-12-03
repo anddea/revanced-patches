@@ -531,7 +531,7 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                         )
                         val item = call(PivotBarRendererFingerprint, proto)
                             .callVirtual(PivotBarRendererFingerprint.returnType, "orElse", "(Ljava/lang/Object;)Ljava/lang/Object;", nullObject)
-                        items.assign(ClassicSubscriptionsLayoutPatch.addSubscriptionsPivotBarItem(items, item).cast(itemsType))
+                        items.assign(call(protoListBuilder, ClassicSubscriptionsLayoutPatch.addSubscriptionsPivotBarItem(items, item)))
                     }
                 }
             }

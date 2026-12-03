@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.utils.pip
@@ -45,6 +46,7 @@ package app.morphe.patches.youtube.utils.pip
 import app.morphe.extension.youtube.utils.bindings.VideoUtils
 import app.morphe.patches.shared.overrideResult
 import app.morphe.patches.youtube.utils.playservice.is_21_04_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.patch
@@ -56,7 +58,8 @@ val pipStateHookPatch = patch {
         // YouTube 21.39: PiP entry method signature changed (returns Z); use the V2 fingerprint.
         val pipAllowedCheck =
             if (is_21_04_or_greater) {
-                if (pipPlaybackModernFingerprint.all.isNotEmpty()) pipPlaybackModernFingerprintMatch2
+                if (is_21_45_or_greater) pipPlaybackModernV3FingerprintMatch2
+                else if (pipPlaybackModernFingerprint.all.isNotEmpty()) pipPlaybackModernFingerprintMatch2
                 else pipPlaybackModernV2FingerprintMatch2
             } else pipPlaybackFingerprintMatch4
 

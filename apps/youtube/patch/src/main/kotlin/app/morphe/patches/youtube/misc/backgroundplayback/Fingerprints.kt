@@ -9,6 +9,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.misc.backgroundplayback
@@ -17,6 +18,8 @@ import app.morphe.patches.shared.ANYWHERE
 import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.paramsLike
 import app.morphe.patches.youtube.utils.resourceid.backgroundCategory
+import app.morphe.patches.shared.mapping.ResourceType
+import app.morphe.patches.shared.mapping.getResourceId
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.MethodsTarget
 import app.reseam.patch.classTarget
@@ -111,6 +114,7 @@ internal val BackgroundPlaybackManagerCairoFragmentParentFingerprint = method("B
     returns("V")
     params()
     strings("yt_android_settings")
+    opcodeSequence(Opcode.IGET_OBJECT, Opcode.CONST_4, Opcode.IPUT_OBJECT)
     custom { owner != "Lcom/google/android/apps/youtube/app/settings/AboutPrefsFragment;" }
 }
 
@@ -341,3 +345,21 @@ internal fun backgroundPlaybackSettingConstructorFingerprint(
 
 internal fun backgroundPlaybackSettingConstructorFingerprintMatch0(fingerprint: MethodTarget) =
     fingerprint.point { invoke(Opcode.INVOKE_DIRECT) { name("<init>") } }
+
+// 21.45 replaces the synchronous category title getter with a reactive mapper.
+internal val BackgroundPlaybackSettingsModernFingerprint = method("BackgroundPlaybackSettingsModernFingerprint") {
+    returns("Ljava/lang/Object;"); params("Ljava/lang/Object;")
+    calls { owner("Ljava/lang/Boolean;"); name("booleanValue"); params(); returns("Z") }
+    literals(getResourceId(ResourceType.STRING, "pref_background_and_offline_category"),
+        getResourceId(ResourceType.STRING, "pref_background_category"))
+}
+internal val BackgroundPlaybackSettingsModernGate = BackgroundPlaybackSettingsModernFingerprint.point {
+    invokeVirtual { params(); returns("Z") }
+    then(within = 3) { invoke { owner("Ljava/lang/Boolean;"); name("booleanValue"); params(); returns("Z") } }
+}.previous { invokeVirtual { params(); returns("Z") } }.callee()
+
+internal val BackgroundPlaybackCairoCloseStore = BackgroundPlaybackManagerCairoFragmentParentFingerprint.point {
+    opcode(Opcode.IGET_OBJECT)
+    then { opcode(Opcode.CONST_4) }
+    then { opcode(Opcode.IPUT_OBJECT); field { type("Ljava/lang/Object;") } }
+}

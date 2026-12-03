@@ -2,6 +2,7 @@ pluginManagement {
     repositories {
         mavenCentral()
         gradlePluginPortal()
+        @Suppress("UnstableApiUsage")
         maven("https://git.reseam.app/api/packages/reseam/maven") {
             mavenContent { includeGroupAndSubgroups("app.reseam") }
         }
@@ -12,7 +13,7 @@ pluginManagement {
 }
 
 plugins {
-    id("app.reseam.workspace") version "1.2.1"
+    id("app.reseam.workspace") version "1.4.1"
 }
 
 rootProject.name = "rvx"

@@ -141,6 +141,7 @@ val videoPlaybackPatch = patch(VIDEO_PLAYBACK.title) {
     settings(youtubeSettings) { rows.sections() }
 
     execute {
+        installOfflineWatchProgressiveExo()
         resources.copyResources(
             "youtube/speed",
             "drawable",

@@ -44,6 +44,8 @@ import app.morphe.extension.youtube.settings.FeedVideoActionsSettings
 import app.morphe.extension.shared.settings.SettingValues
 import android.content.Context
 import android.util.AttributeSet
+import android.view.MotionEvent
+import android.view.ViewGroup
 import android.widget.HorizontalScrollView
 import androidx.core.view.isVisible
 
@@ -52,6 +54,60 @@ class ScrollableOverlayButtonsContainer @JvmOverloads constructor(
     attrs: AttributeSet? = null,
     defStyleAttr: Int = 0
 ) : HorizontalScrollView(context, attrs, defStyleAttr) {
+
+    private var touching = false
+    private val snapAfterScroll = Runnable {
+        if (!touching) snapToButton()
+    }
+
+    // Let native flings retain their momentum. Each scroll frame postpones the snap until
+    // movement stops, including keyboard and accessibility scrolling.
+    private fun scheduleSnap() {
+        removeCallbacks(snapAfterScroll)
+        if (!touching) postDelayed(snapAfterScroll, 80L)
+    }
+
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            touching = true
+            removeCallbacks(snapAfterScroll)
+        }
+        val handled = super.dispatchTouchEvent(event)
+        if (event.actionMasked == MotionEvent.ACTION_UP || event.actionMasked == MotionEvent.ACTION_CANCEL) {
+            touching = false
+            scheduleSnap()
+        }
+        return handled
+    }
+
+    override fun onScrollChanged(left: Int, top: Int, oldLeft: Int, oldTop: Int) {
+        super.onScrollChanged(left, top, oldLeft, oldTop)
+        scheduleSnap()
+    }
+
+    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
+        super.onLayout(changed, left, top, right, bottom)
+        // Rotation and button visibility changes can move the valid boundaries.
+        scheduleSnap()
+    }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(snapAfterScroll)
+        touching = false
+        super.onDetachedFromWindow()
+    }
+
+    private fun snapToButton() {
+        val buttons = getChildAt(0) as? ViewGroup ?: return
+        val maxScroll = (buttons.width - (width - paddingLeft - paddingRight)).coerceAtLeast(0)
+        val offsets = (0 until buttons.childCount)
+            .map { buttons.getChildAt(it) }
+            .filter { it.visibility != GONE }
+            .map { buttons.left + it.left - paddingLeft }
+            .toIntArray()
+        val target = OverlayButtonSnap.nearestOffset(scrollX, maxScroll, offsets)
+        if (scrollX != target) smoothScrollTo(target, 0)
+    }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val maxButtons = if (resources.configuration.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE) {

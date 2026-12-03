@@ -4,6 +4,7 @@
     <string name="add_miniplayer_next_button_summary">Añade un botón de siguiente pista al minireproductor</string>
     <string name="add_miniplayer_previous_button">Añade un botón de anterior al minireproductor</string>
     <string name="add_miniplayer_previous_button_summary">Añade un botón de pista anterior al minireproductor</string>
+    <string name="always_shuffle">Siempre baraja</string>
     <string name="app_info">Información de la Aplicación</string>
     <string name="app_info_summary">Clic para ver el nombre de la app, versión de la app, versión de parche y fecha de parcheo</string>
     <string name="app_refresh_rate_default">Predeterminada</string>
@@ -111,6 +112,7 @@ Información:
 • Esta función está en desarrollo, por lo que puede ser inestable"</string>
     <string name="downloads_mark">Marcar canciones descargadas</string>
     <string name="downloads_mark_summary">Las canciones ya descargadas muestran una marca antes de sus detalles en las listas de reproducción, álbumes y resultados de búsqueda</string>
+    <string name="downloads_sort">Orden de clasificación de las descargas</string>
     <string name="enable_compact_dialog">Activar diálogo compacto</string>
     <string name="enable_compact_dialog_summary">"Activa el diálogo compacto en el teléfono
 
@@ -283,6 +285,16 @@ Limitantes: Los segmentos de SponsorBlock no se mostrarán en la barra de acció
     <string name="in_app_downloads">Descargar en la aplicación</string>
     <string name="in_app_downloads_summary">Descarga el audio dentro de YouTube Music en lugar de abrir la aplicación de descarga externa</string>
     <string name="lyrics_about">Sobre letras de terceros</string>
+    <string name="lyrics_ai_api_token">Token API de IA</string>
+    <string name="lyrics_ai_base_url">URL base de IA</string>
+    <string name="lyrics_ai_extra_body">Cuerpo de la solicitud extra de IA</string>
+    <string name="lyrics_ai_extra_headers">Encabezados de peticiones AI extra</string>
+    <string name="lyrics_ai_model">Modelo de IA</string>
+    <string name="lyrics_ai_reasoning_effort">Esfuerzo de razonamiento por IA</string>
+    <string name="lyrics_ai_romanization_prompt">Prompt de romanización con IA</string>
+    <string name="lyrics_ai_ruby_prompt">Indicador de rubí de IA</string>
+    <string name="lyrics_ai_section_prompt">Prompt de la sección de IA</string>
+    <string name="lyrics_ai_translation_prompt">Prompt de traducción con IA</string>
     <string name="lyrics_allow_transliteration">Habilitar transliteración</string>
     <string name="lyrics_allow_transliteration_summary">Permitir lecturas no latinas procedentes de la fuente de letras; cuando está desactivado, conserva solo letras latinas, letras acentuadas y dígitos de tono</string>
     <string name="lyrics_blur_inactive">Desenfocar líneas inactivas</string>
@@ -322,11 +334,17 @@ Limitantes: Los segmentos de SponsorBlock no se mostrarán en la barra de acció
     <string name="lyrics_keep_screen_on_summary">Evita que la pantalla se apague mientras el panel de letras está abierto</string>
     <string name="lyrics_line_scale">Reducir líneas inactivas</string>
     <string name="lyrics_line_scale_summary">Dibuja cada línea que no se está cantando actualmente ligeramente más pequeña, además de atenuarla</string>
+    <string name="lyrics_local_dictionaries">Diccionarios locales</string>
     <string name="lyrics_mediasession">Mostrar letras de MediaSession en la pantalla de bloqueo</string>
+    <string name="lyrics_mini_artist_char_limit">Límite de caracteres del artista</string>
+    <string name="lyrics_mini_artist_max_ms">Tiempo máximo de exhibición del artista</string>
+    <string name="lyrics_mini_artist_min_ms">Tiempo mínimo de exhibición del artista</string>
+    <string name="lyrics_mini_char_limit">Límite de caracteres de línea</string>
     <string name="lyrics_mini_char_limit_dialog">Límites de longitud de línea</string>
     <string name="lyrics_mini_char_limit_dialog_summary">Límites de línea de la letra y del artista, y peso de caracteres de ancho completo</string>
     <string name="lyrics_mini_encapsulation">Formato de línea de letra</string>
     <string name="lyrics_mini_encapsulation_summary">Formato de la línea de letra en el miniplayer y en MediaSession. {lrc} es la línea y {n} es cuántas veces seguidas se canta. El texto entre dos puntos solo se muestra cuando la línea se repite. Usa \\: para dos puntos</string>
+    <string name="lyrics_mini_full_width_multiplier">Multiplicador de caracteres de ancho completo</string>
     <string name="lyrics_mini_instrumental">Interludio instrumental</string>
     <string name="lyrics_mini_instrumental_summary">Se muestra en el miniplayer y en la MediaSession durante un interludio instrumental. Cada línea es un fotograma de animación. {t} es el título, {a} es el artista y {lrc} es la última línea de la letra</string>
     <string name="lyrics_mini_next_offset_ms">Desfase de tiempo del miniplayer y de la MediaSession</string>
@@ -338,11 +356,16 @@ Limitantes: Los segmentos de SponsorBlock no se mostrarán en la barra de acció
     <string name="lyrics_miniplayer">Mostrar letras en el reproductor en miniatura</string>
     <string name="lyrics_offset_ms">Desfase de tiempo global</string>
     <string name="lyrics_offset_ms_summary">Las letras sincronizadas siguen a la reproducción. Si se desvían, ajusta el desfase de tiempo. Desplaza las letras sincronizadas hacia adelante o hacia atrás. Usa un valor positivo si la letra va por delante de la canción</string>
+    <string name="lyrics_quicklrc_enabled">QuickLRC</string>
     <string name="lyrics_relax_scroll">Desplazamiento relajado</string>
     <string name="lyrics_relax_scroll_summary">Ralentiza la animación de desplazamiento de la letra y mantiene las líneas inactivas a tamaño completo</string>
+    <string name="lyrics_rime_builtin_selected">Tablas de palabras Rime integradas</string>
+    <string name="lyrics_rime_custom_dicts">Tablas de palabras Rime personalizadas</string>
     <string name="lyrics_romanization_providers">Romanización o transliteración</string>
     <string name="lyrics_romanization_providers_dialog">Romanización o transliteración</string>
+    <string name="lyrics_romanize">Romanizar letras</string>
     <string name="lyrics_romanize_language">Idioma de romanización o transliteración</string>
+    <string name="lyrics_romanize_only">Mostrar solo romanización</string>
     <string name="lyrics_ruby_language">Destino de Ruby</string>
     <string name="lyrics_sb_matching">Usar segmentos de SponsorBlock para el desfase de las letras</string>
     <string name="lyrics_sb_matching_summary">Sincroniza las letras sin los segmentos que omite SponsorBlock y las ajusta al audio resultante. Desactivado ignora SponsorBlock por completo</string>
@@ -372,11 +395,14 @@ Limitantes: Los segmentos de SponsorBlock no se mostrarán en la barra de acció
     <string name="lyrics_text_size_summary">Tamaño del texto de las letras</string>
     <string name="lyrics_transcribe_key">Clave API de QuickLRC</string>
     <string name="lyrics_transcribe_key_summary">QuickLRC transcribe o alinea temporalmente las letras de la pista actual</string>
+    <string name="lyrics_translate">Traducir letras</string>
+    <string name="lyrics_translate_only">Mostrar solo traducción</string>
     <string name="lyrics_translation_language">Idioma de traducción</string>
     <string name="lyrics_translation_providers">Traducción</string>
     <string name="lyrics_translation_providers_dialog">Traducción</string>
     <string name="lyrics_use_ai_section">Detectar secciones con IA</string>
     <string name="lyrics_use_ai_section_summary">Solo se utiliza cuando el proveedor no envía etiquetas de sección, como «Estribillo» o «Verso», que tu modelo compatible con OpenAI detecta a continuación. Editar la fila también abre su prompt</string>
+    <string name="lyrics_use_embedded">Usa letras incrustadas</string>
     <string name="lyrics_word_smooth_sweep">Animar palabras sincronizadas suavemente</string>
     <string name="lyrics_word_smooth_sweep_summary">Resalta cada palabra con un barrido suave, brillo y un ligero levantamiento mientras se canta. Desactívalo para ahorrar batería o para un relleno nítido en dispositivos más lentos</string>
     <string name="lyrics_word_sync">Resaltar palabras o sílabas sincronizadas</string>
@@ -636,14 +662,18 @@ Limitantes: Los segmentos de SponsorBlock no se mostrarán en la barra de acció
     <string name="navigation_bar_glass_blur_summary">Cuánto se desenfoca la página detrás de la barra de navegación de cristal (Android 14 y posteriores). En 0 la página se ve nítida y, antes de Android 14, la página queda cubierta</string>
     <string name="navigation_bar_glass_bottom_spacing">"Espaciamiento inferior"</string>
     <string name="navigation_bar_glass_button_spacing">"Espacio de botones"</string>
+    <string name="navigation_bar_glass_height">Altura del vidrio</string>
     <string name="navigation_bar_glass_hide_indicator">Ocultar indicador de botón seleccionado</string>
     <string name="navigation_bar_glass_hide_indicator_summary">Oculta el resaltado redondeado detrás del botón seleccionado de la barra de navegación de cristal</string>
     <string name="navigation_bar_glass_light">"Cristal claro"</string>
     <string name="navigation_bar_glass_light_summary">Tinta la barra de navegación de cristal de blanco en lugar de oscuro, para un cristal más claro y luminoso</string>
+    <string name="navigation_bar_glass_opacity">Opacidad del vidrio en barra de navegación</string>
     <string name="navigation_bar_glass_opacity_summary">Ajusta el nivel de transparencia de la barra de navegación de cristal (0 es transparente, 100 es opaco)</string>
+    <string name="navigation_bar_glass_rim">Borde de cristal</string>
     <string name="navigation_bar_glass_size">Tamaño y estilo de la barra de navegación de cristal</string>
     <string name="navigation_bar_glass_size_summary">Ajusta la altura, el ancho, el espacio de los botones, la opacidad y el brillo del borde de la barra de navegación de cristal, con una vista previa. Los botones que no caben en el ancho de la pantalla se ocultan</string>
     <string name="navigation_bar_glass_summary">Muestra la barra de navegación como una cápsula translúcida, redondeada y flotante</string>
+    <string name="navigation_bar_glass_width">Ancho de vidrio</string>
     <string name="notification_dot_color">Color de punto de notificación</string>
     <string name="notification_dot_color_summary">Cambia el color de los puntos de notificación</string>
     <string name="page_morphe_music_crossfade_screen_summary">Realiza una transición suave entre canciones</string>
@@ -816,6 +846,7 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="ryd_estimated_like_summary">Muestra una estimación del número de \'Me gusta\' en los vídeos donde el creador ha desactivado los \'Me gusta\'</string>
     <string name="ryd_toast_on_connection_error">Mostrar alertas de error de conexión</string>
     <string name="ryd_toast_on_connection_error_summary">Muestra una notificación cuando el servidor de Return YouTube Dislike no está disponible</string>
+    <string name="ryd_user_id">Devolver el ID de usuario de YouTube No me gusta</string>
     <string name="sb_about_api_summary">Los datos son proporcionados por la API de SponsorBlock. Pulsa aquí para aprender más y ver las descargas para otras plataformas</string>
     <string name="sb_api_url">Cambiar URL de la API</string>
     <string name="sb_api_url_summary">Dirección que el SponsorBlock utiliza para hacer llamadas al servidor. No cambie esto a menos que sepa qué está haciendo</string>
@@ -857,6 +888,8 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="sb_category_sponsor_summary">Promoción pagada, referencias pagadas y anuncios directos. No es para promoción propia ni para menciones gratuitas a causas, creadores, sitios web o productos que les gusten</string>
     <string name="sb_enabled">Activar SponsorBlock</string>
     <string name="sb_enabled_summary">SponsorBlock es un sistema colaborativo para omitir partes molestas en vídeos de YouTube</string>
+    <string name="sb_last_vip_check">Última comprobación VIP</string>
+    <string name="sb_private_user_id">ID de usuario privado</string>
     <string name="sb_skip_automatically">Omitir automáticamente</string>
     <string name="sb_skip_automatically_once">Omitir automáticamente una vez</string>
     <string name="sb_skip_ignore">Desactivado</string>
@@ -864,6 +897,7 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="sb_toast_on_connection_error_summary">Muestra un mensaje si la API de SponsorBlock no está disponible</string>
     <string name="sb_toast_on_skip">Mostrar mensaje al omitir segmento automáticamente</string>
     <string name="sb_toast_on_skip_summary">Mensaje emergente que se muestra cuando se salta un segmento automáticamente</string>
+    <string name="sb_user_is_vip">El usuario es VIP</string>
     <string name="section_about_title">Acerca de</string>
     <string name="section_morphe_music_crossfade_about_title">Acerca de</string>
     <string name="section_morphe_music_lyrics_section_display_title">Pantalla</string>
@@ -872,6 +906,7 @@ El ID del vídeo que ves se envía a la API de Return YouTube Dislike, y tus me 
     <string name="section_morphe_music_lyrics_source_title">Servicio de letras</string>
     <string name="section_morphe_settings_music_lyrics_metadata_title">Filtros</string>
     <string name="section_revanced_sb_diff_segments">Cambiar el comportamiento del segmento</string>
+    <string name="settings_menu_filter_discovered">Entradas de menú de configuración descubiertas</string>
     <string name="settings_menu_filter_screen">Filtro del menú de ajustes</string>
     <string name="settings_menu_filter_screen_summary">Oculta elementos en la pantalla de configuración de la aplicación estándar por su nombre visible</string>
     <string name="settings_menu_filter_strings">"Filtro del menú de ajustes"</string>

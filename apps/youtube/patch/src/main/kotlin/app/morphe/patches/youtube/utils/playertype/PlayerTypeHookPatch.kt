@@ -1,3 +1,5 @@
+/* Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03. */
+
 package app.morphe.patches.youtube.utils.playertype
 
 import app.morphe.extension.youtube.patches.utils.bindings.PlayerTypeHookPatch
@@ -8,6 +10,9 @@ import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.hookConstructors
 import app.morphe.patches.shared.litho.addLithoFilter
 import app.morphe.patches.shared.morpheOrderPatch
+import app.morphe.patches.shared.mapping.ResourceType
+import app.morphe.patches.shared.mapping.getResourceId
+import app.morphe.patches.youtube.utils.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.utils.extension.Constants.COMPONENTS_PATH
 import app.morphe.patches.youtube.utils.extension.Constants.SHARED_PATH
 import app.morphe.patches.youtube.utils.extension.sharedExtensionPatch
@@ -78,7 +83,11 @@ val playerTypeHookPatch = patch {
             exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
             returns("V")
             params(PlayerTypeEnumFingerprint.descriptor)
-            custom { owner.endsWith("/YouTubePlayerOverlaysLayout;") }
+            custom {
+                if (is_21_41_or_greater) {
+                    owner == "Lcom/google/android/apps/youtube/app/player/YouTubePlayerViewNotForReflection;"
+                } else owner.endsWith("/YouTubePlayerOverlaysLayout;")
+            }
         }
 
         addInMorpheOrder(PlayerOverlaysSetPlayerTypeFingerprint, PlayerTypeHookPatch.setPlayerType) {
@@ -109,18 +118,22 @@ val playerTypeHookPatch = patch {
             returns("V")
             exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
             params(controlStateType.owner)
-            opcodeSequence(
-                Opcode.IF_EQZ,
-                Opcode.IGET_OBJECT,
-                Opcode.IGET_OBJECT,
-                Opcode.IF_NE,
-            )
-            custom {
-                instructions.any { it.opcode == Opcode.INVOKE_VIRTUAL && it.methodRef?.name == "equals" }
+            if (is_21_41_or_greater) {
+                accesses { owner(controlStateType.owner) }
+                literals(getResourceId(ResourceType.STRING, "accessibility_play"),
+                    getResourceId(ResourceType.STRING, "accessibility_pause"))
+            } else {
+                opcodeSequence(Opcode.IF_EQZ, Opcode.IGET_OBJECT, Opcode.IGET_OBJECT, Opcode.IF_NE)
+                custom {
+                    instructions.any { it.opcode == Opcode.INVOKE_VIRTUAL && it.methodRef?.name == "equals" }
+                }
             }
         }
 
-        val videoStateField = dynamicVideoStateFingerprint.point {
+        val videoStateField = if (is_21_41_or_greater) dynamicVideoStateFingerprint.point {
+            opcode(Opcode.IGET_OBJECT)
+            field { owner(controlStateType.owner) }
+        }.field() else dynamicVideoStateFingerprint.point {
             opcode(Opcode.IF_EQZ)
             then { opcode(Opcode.IGET_OBJECT) }
             then { opcode(Opcode.IGET_OBJECT) }
@@ -128,7 +141,9 @@ val playerTypeHookPatch = patch {
         }.previous { opcode(Opcode.IGET_OBJECT) }.previous { opcode(Opcode.IGET_OBJECT) }.field()
 
         dynamicVideoStateFingerprint.before {
-            PlayerTypeHookPatch.setVideoState(param(0).field(videoStateField))
+            whenNotNull(param(0)) {
+                PlayerTypeHookPatch.setVideoState(param(0).field(videoStateField))
+            }
         }
 
         // endregion

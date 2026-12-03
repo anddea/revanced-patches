@@ -374,8 +374,8 @@ Limitation: If \'Restore old video action bar\' is turned off, \'More videos\' o
     <string name="disable_playlist_autoplay_summary_on">"Playlists are prevented from automatically advancing to the next video"</string>
     <string name="disable_resuming_miniplayer">Disable resuming Miniplayer</string>
     <string name="disable_resuming_miniplayer_summary">Continue watching will not resume on app startup</string>
-    <string name="disable_resuming_miniplayer_summary_off">"&lt;b&gt;Continue watching&lt;/b&gt; will resume on app startup.&lt;br&gt;&lt;br&gt;Info:&lt;br&gt;• &lt;b&gt;Continue watching&lt;/b&gt; is the YouTube Premium feature&lt;br&gt;• This setting does not force &lt;b&gt;Continue watching&lt;/b&gt; to be enabled"</string>
-    <string name="disable_resuming_miniplayer_summary_on">"&lt;b&gt;Continue watching&lt;/b&gt; will not resume on app startup"</string>
+    <string name="disable_resuming_miniplayer_summary_off">"<b>Continue watching</b> will resume on app startup.\n\nInfo:\n• <b>Continue watching</b> is the YouTube Premium feature\n• This setting does not force <b>Continue watching</b> to be enabled"</string>
+    <string name="disable_resuming_miniplayer_summary_on">"<b>Continue watching</b> will not resume on app startup"</string>
     <string name="disable_resuming_shorts_player">Disable resuming Shorts player</string>
     <string name="disable_resuming_shorts_player_summary">Shorts player will not resume on app startup</string>
     <string name="disable_resuming_shorts_player_summary_off">"Shorts player will resume on app startup"</string>
@@ -438,6 +438,8 @@ Info:
     <string name="disable_vp9_codec_summary_off">"VP9 codec is enabled"</string>
     <string name="disable_vp9_codec_summary_on">"VP9 codec is disabled\n\nInfo:\n• Maximum resolution is 1080p\n• Video playback will use more internet data than VP9\n• VP9 codec is still used for HDR video"</string>
     <string name="double_back_to_close_timeout">Double back to close timeout</string>
+    <string name="double_tap_seek_backward">Double-tap to seek backward</string>
+    <string name="double_tap_seek_forward">Double-tap to seek forward</string>
     <string name="download_force4k">Force 4K download availability</string>
     <string name="download_force4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them. Such videos may play without video inside YouTube, but can be exported to your device</string>
     <string name="dual_captions_enabled">Bilingual captions</string>
@@ -641,8 +643,8 @@ Known issue: Sometimes the swipe overlay appears before switching to fullscreen 
     <string name="hide_account_menu_filter_strings_summary">List of account menu names to filter, separated by new lines</string>
     <string name="hide_account_menu_filter_type">Account menu filter type</string>
     <string name="hide_account_menu_filter_type_summary">Filter if contains.\n\nTo hide the \'Get YouTube Premium\' menu, you can use \'YouTube Premium\' or \'Premium\' as keywords</string>
-    <string name="hide_account_menu_filter_type_summary_off">"Filter if matches.&lt;br&gt;&lt;br&gt;To hide the &lt;b&gt;\'Get YouTube Premium\'&lt;/b&gt; menu, you can only use &lt;b&gt;\'Get YouTube Premium\'&lt;/b&gt; as keywords"</string>
-    <string name="hide_account_menu_filter_type_summary_on">"Filter if contains.&lt;br&gt;&lt;br&gt;To hide the &lt;b&gt;\'Get YouTube Premium\'&lt;/b&gt; menu, you can use &lt;b&gt;\'YouTube Premium\'&lt;/b&gt; or &lt;b&gt;\'Premium\'&lt;/b&gt; as keywords"</string>
+    <string name="hide_account_menu_filter_type_summary_off">"Filter if matches.\n\nTo hide the <b>\'Get YouTube Premium\'</b> menu, you can only use <b>\'Get YouTube Premium\'</b> as keywords"</string>
+    <string name="hide_account_menu_filter_type_summary_on">"Filter if contains.\n\nTo hide the <b>\'Get YouTube Premium\'</b> menu, you can use <b>\'YouTube Premium\'</b> or <b>\'Premium\'</b> as keywords"</string>
     <string name="hide_account_menu_summary">"Hide elements of the account menu and You tab
 Some components may not be hidden"</string>
     <string name="hide_action_bar">Hide action bar</string>
@@ -784,8 +786,8 @@ Tap here to open AiSlopList.com and see downloads for other platforms"</string>
     <string name="hide_comments_carousel_filter_strings_summary">Enter the comments carousel names to filter by, separated by new lines</string>
     <string name="hide_comments_carousel_filter_type">Comments carousel filter type</string>
     <string name="hide_comments_carousel_filter_type_summary">Filter if contains.\n\nEnter community to hide every carousel whose title contains that text. Matching is case-sensitive. Wildcards are not needed</string>
-    <string name="hide_comments_carousel_filter_type_summary_off">"Filter if matches.&lt;br&gt;&lt;br&gt;Enter the full carousel title to hide it"</string>
-    <string name="hide_comments_carousel_filter_type_summary_on">"Filter if contains.&lt;br&gt;&lt;br&gt;Enter &lt;b&gt;community&lt;/b&gt; to hide every carousel whose title contains that text. Matching is case-sensitive. Wildcards are not needed"</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"Filter if matches.\n\nEnter the full carousel title to hide it"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"Filter if contains.\n\nEnter <b>community</b> to hide every carousel whose title contains that text. Matching is case-sensitive. Wildcards are not needed"</string>
     <string name="hide_comments_create_a_short_button">Hide Create a Short button</string>
     <string name="hide_comments_create_a_short_button_summary">Create a Short button is hidden</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Create a Short button is shown"</string>
@@ -925,8 +927,8 @@ Settings → Autoplay / Playback → Autoplay next video"</string>
     <string name="hide_feed_flyout_menu_filter_strings_summary">List of flyout menu names to filter, separated by new lines</string>
     <string name="hide_feed_flyout_menu_filter_type">Feed flyout menu filter type</string>
     <string name="hide_feed_flyout_menu_filter_type_summary">Filter if contains.\n\nTo hide the \'Play next in queue\' menu, you can use \'Play next\' or \'in queue\' as keywords</string>
-    <string name="hide_feed_flyout_menu_filter_type_summary_off">"Filter if matches.&lt;br&gt;&lt;br&gt;To hide the &lt;b&gt;\'Play next in queue\'&lt;/b&gt; menu, you can only use &lt;b&gt;\'Play next in queue\'&lt;/b&gt; as keywords"</string>
-    <string name="hide_feed_flyout_menu_filter_type_summary_on">"Filter if contains.&lt;br&gt;&lt;br&gt;To hide the &lt;b&gt;\'Play next in queue\'&lt;/b&gt; menu, you can use &lt;b&gt;\'Play next\'&lt;/b&gt; or &lt;b&gt;\'in queue\'&lt;/b&gt; as keywords"</string>
+    <string name="hide_feed_flyout_menu_filter_type_summary_off">"Filter if matches.\n\nTo hide the <b>\'Play next in queue\'</b> menu, you can only use <b>\'Play next in queue\'</b> as keywords"</string>
+    <string name="hide_feed_flyout_menu_filter_type_summary_on">"Filter if contains.\n\nTo hide the <b>\'Play next in queue\'</b> menu, you can use <b>\'Play next\'</b> or <b>\'in queue\'</b> as keywords"</string>
     <string name="hide_feed_flyout_menu_summary">Feed flyout menu filter is enabled</string>
     <string name="hide_feed_flyout_menu_summary_off">"Feed flyout menu filter is disabled"</string>
     <string name="hide_feed_flyout_menu_summary_on">"Feed flyout menu filter is enabled"</string>
@@ -1038,8 +1040,8 @@ Keywords can be any text shown in video titles. @UserName keyword hides all cont
     <string name="hide_keyword_content_subscriptions_summary_on">"Videos in Subscriptions feed are filtered"</string>
     <string name="hide_keyword_content_use_and_operator">Use \'AND\' operator (\'&amp;\')</string>
     <string name="hide_keyword_content_use_and_operator_summary">\'AND\' operator (\'&amp;\') is enabled.\n\nWhen \"Blue\" &amp; \"Red\" is used as a keyword, keywords containing both Blue and Red will be filtered</string>
-    <string name="hide_keyword_content_use_and_operator_summary_off">"\'AND\' operator (\'&amp;\') is disabled.&lt;br&gt;&lt;br&gt;When &lt;strong&gt;\"Blue\" &amp; \"Red\"&lt;/strong&gt; is used as a keyword, keywords containing &lt;strong&gt;\"Blue\" &amp; \"Red\"&lt;/strong&gt; will be filtered"</string>
-    <string name="hide_keyword_content_use_and_operator_summary_on">"\'AND\' operator (\'&amp;\') is enabled.&lt;br&gt;&lt;br&gt;When &lt;strong&gt;\"Blue\" &amp; \"Red\"&lt;/strong&gt; is used as a keyword, keywords containing both &lt;strong&gt;Blue&lt;/strong&gt; and &lt;strong&gt;Red&lt;/strong&gt; will be filtered"</string>
+    <string name="hide_keyword_content_use_and_operator_summary_off">"\'AND\' operator (\'&amp;\') is disabled.\n\nWhen <b>\"Blue\" &amp; \"Red\"</b> is used as a keyword, keywords containing <b>\"Blue\" &amp; \"Red\"</b> will be filtered"</string>
+    <string name="hide_keyword_content_use_and_operator_summary_on">"\'AND\' operator (\'&amp;\') is enabled.\n\nWhen <b>\"Blue\" &amp; \"Red\"</b> is used as a keyword, keywords containing both <b>Blue</b> and <b>Red</b> will be filtered"</string>
     <string name="hide_latest_posts">Hide latest posts</string>
     <string name="hide_latest_posts_summary">Latest posts are hidden</string>
     <string name="hide_latest_posts_summary_off">"Latest posts are shown"</string>
@@ -1802,6 +1804,9 @@ The quality picker is shown for every download"</string>
     <string name="live_chat_translate_summary">Translates live chat and live chat replay messages once they are on screen</string>
     <string name="live_chat_translate_use_color">Custom translated text color</string>
     <string name="live_chat_translate_use_color_summary">Applies a custom color to the translated text</string>
+    <string name="mark_downloads_as_watched">Mark downloads as watched</string>
+    <string name="mark_downloads_as_watched_summary_off">Downloaded videos are not added to your watch history</string>
+    <string name="mark_downloads_as_watched_summary_on">"A video is added to your YouTube watch history when its download is saved. Not done when signed out, in incognito mode, in Ghost mode or while watch history is blocked"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Disable playback with horizontal drag</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">Playback will pause when the miniplayer is dragged off-screen</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"Playback continues when the miniplayer is dragged off-screen"</string>
@@ -1948,6 +1953,9 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="morphe_live_chat_translate_copied">"Message copied to clipboard"</string>
     <string name="morphe_livestream_dvr_not_available">"\'Enable livestream DVR\' may not be available\n\nTo fix this, turn on \'Spoof video streams\' and change the \'Default client\' to \'TV Simply\' or \'visionOS\'"</string>
     <string name="morphe_livestream_dvr_summary">"Allows seeking on all livestreams, even those that normally restrict it"</string>
+    <string name="morphe_mark_downloads_as_watched_summary_off">Downloaded videos are not added to your watch history</string>
+    <string name="morphe_mark_downloads_as_watched_summary_on">"A video is added to your YouTube watch history when its download is saved. Not done when signed out, in incognito mode, in Ghost mode or while watch history is blocked"</string>
+    <string name="morphe_mark_downloads_as_watched_title">Mark downloads as watched</string>
     <string name="morphe_music_package_name">Music app package name</string>
     <string name="morphe_music_package_name_summary">Package name of your installed music app</string>
     <string name="morphe_navigation_bar_glass_size_bottom_spacing">"Bottom spacing"</string>
@@ -2063,7 +2071,52 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="navigation_bar_style_transparent">Transparent</string>
     <string name="notification_dot_color">Notification dot color</string>
     <string name="notification_dot_color_summary">Changes the color of notification dots</string>
+    <string name="offline_aspect_mode">Offline player aspect ratio</string>
+    <string name="offline_audio_aac">M4A audio</string>
+    <string name="offline_audio_aac_summary_off">Audio-only M4A downloads are hidden</string>
+    <string name="offline_audio_aac_summary_on">Audio-only M4A (AAC) downloads are offered</string>
+    <string name="offline_audio_folder">Audio folder</string>
+    <string name="offline_audio_folder_summary">Folder inside Music for downloaded audio</string>
+    <string name="offline_audio_opus">Opus audio</string>
+    <string name="offline_audio_opus_summary_off">Audio-only Opus downloads are hidden</string>
+    <string name="offline_audio_opus_summary_on">Audio-only Opus downloads are offered</string>
+    <string name="offline_codec_av1">AV1 video</string>
+    <string name="offline_codec_av1_summary_off">AV1 qualities are hidden</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) qualities are offered</string>
+    <string name="offline_codec_h264">H.264 video</string>
+    <string name="offline_codec_h264_summary_off">H.264 qualities are hidden</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) qualities are offered</string>
+    <string name="offline_codec_vp9">VP9 video</string>
+    <string name="offline_codec_vp9_summary_off">VP9 qualities are hidden</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) qualities are offered</string>
+    <string name="offline_file_name_video_id">Include video ID in file names</string>
+    <string name="offline_file_name_video_id_summary_off">"Files are named like Title. A number is added when that name is taken"</string>
+    <string name="offline_file_name_video_id_summary_on">"Files are named like Title [videoId]"</string>
     <string name="offline_library_sort">Title</string>
+    <string name="offline_max_height">Highest quality</string>
+    <string name="offline_min_height">Lowest quality</string>
+    <string name="offline_remaining_time">Show remaining time</string>
+    <string name="offline_save_thumbnail">Save thumbnail with downloads</string>
+    <string name="offline_save_thumbnail_summary_off">Only the downloaded video or audio is saved</string>
+    <string name="offline_save_thumbnail_summary_on">Every download also saves the thumbnail of the video to the thumbnail folder</string>
+    <string name="offline_show_format_ids">Show format IDs</string>
+    <string name="offline_show_format_ids_summary_off">Format IDs are hidden</string>
+    <string name="offline_show_format_ids_summary_on">The quality picker shows the format ID of each stream</string>
+    <string name="offline_show_option_icons">Show download option icons</string>
+    <string name="offline_show_option_icons_summary">Show icons beside the options of the built-in downloader: subtitles, SponsorBlock, audio language and voice-over</string>
+    <string name="offline_sponsorblock_include">Include SponsorBlock</string>
+    <string name="offline_subtitles_format">Subtitle format</string>
+    <string name="offline_subtitles_include">Include subtitles</string>
+    <string name="offline_subtitles_languages">Subtitle languages</string>
+    <string name="offline_subtitles_style">Subtitle style</string>
+    <string name="offline_thumbnail_folder">Thumbnail folder</string>
+    <string name="offline_thumbnail_folder_summary">Folder inside Pictures for saved thumbnails</string>
+    <string name="offline_use_youtube_player">Play downloads in YouTube\'s player</string>
+    <string name="offline_use_youtube_player_summary_off">Downloads open in the built-in player</string>
+    <string name="offline_use_youtube_player_summary_on">"Downloads open on the video page of YouTube, with comments, SponsorBlock and player buttons. Needs an internet connection, otherwise the built-in player opens"</string>
+    <string name="offline_video_folder">Video folder</string>
+    <string name="offline_video_folder_summary">Folder inside Movies for downloaded videos</string>
+    <string name="offline_voice_over_include">Include voice-over translation</string>
     <string name="open_channel_of_live_avatar">Open channel from live avatar</string>
     <string name="open_channel_of_live_avatar_summary">Prevents the live stream from opening when tapping the channel\'s avatar</string>
     <string name="open_links_externally">Open links externally</string>
@@ -2385,6 +2438,9 @@ No margins on top and bottom of player"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Enabling this feature will disable automatic switching to YouTube Mix when playing music while autoplay is turned on"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"App layout reverts to the layout it was using when it was first installed\n\nSome server-side layouts may not revert\n\nChanges include:\n• Components in player flyout menu (or related settings) may not work\n• Rolling numbers are not animated\n• The Library tab is used\n• The Music section of video description may not work\n• Account switch button may not appear on the Library tab. Use the \'Enable wide search bar in You tab\' setting"</string>
     <string name="revanced_dismiss_player_not_available_toast">"Video id is unavailable. Please manually reopen the video"</string>
+    <string name="revanced_double_tap_seek_backward_title">Double-tap to seek backward</string>
+    <string name="revanced_double_tap_seek_forward_title">Double-tap to seek forward</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Use YouTube setting</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"This setting forces a delay before the player UI loads\n\nThis can be used when testing something on the MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Enabling this setting will disable the Settings button in You tab\n\nIn this case, you may need to use the following path to access the settings:\nYou tab → View channel → Menu → Settings"</string>
     <string name="revanced_external_downloader_empty_warning">"The package name cannot be empty"</string>
@@ -2435,57 +2491,233 @@ No margins on top and bottom of player"</string>
     <string name="revanced_offline_action_delete">"Delete"</string>
     <string name="revanced_offline_action_open_youtube">"Open on YouTube"</string>
     <string name="revanced_offline_action_play_background">"Play in background"</string>
+    <string name="revanced_offline_action_play_builtin">Play in built-in player</string>
     <string name="revanced_offline_action_share">"Share"</string>
     <string name="revanced_offline_already_downloaded">"This video is already downloaded"</string>
     <string name="revanced_offline_already_downloading">"This video is already downloading"</string>
-    <string name="revanced_offline_av1_unplayable_toast">"This device may not be able to play this AV1 video. The picture may stay blank"</string>
+    <string name="revanced_offline_aspect_fit">Fit</string>
+    <string name="revanced_offline_aspect_original">Original (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Stretch</string>
+    <string name="revanced_offline_aspect_zoom">Zoom</string>
+    <string name="revanced_offline_audio_aac_summary_off">Audio-only M4A downloads are hidden</string>
+    <string name="revanced_offline_audio_aac_summary_on">Audio-only M4A (AAC) downloads are offered</string>
+    <string name="revanced_offline_audio_aac_title">M4A audio</string>
+    <string name="revanced_offline_audio_folder_summary">Folder inside Music for downloaded audio</string>
+    <string name="revanced_offline_audio_folder_title">Audio folder</string>
+    <string name="revanced_offline_audio_label"><xliff:g id="arg1">%1$s</xliff:g> audio</string>
+    <string name="revanced_offline_audio_opus_summary_off">Audio-only Opus downloads are hidden</string>
+    <string name="revanced_offline_audio_opus_summary_on">Audio-only Opus downloads are offered</string>
+    <string name="revanced_offline_audio_opus_title">Opus audio</string>
+    <string name="revanced_offline_audio_track">Audio language</string>
+    <string name="revanced_offline_audio_track_hint">Choose one audio track</string>
+    <string name="revanced_offline_av1_unplayable_toast">This device may not be able to play this AV1 video. The picture may stay blank</string>
+    <string name="revanced_offline_batch_audio">Audio only</string>
+    <string name="revanced_offline_batch_best">Best available</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> videos</string>
+    <string name="revanced_offline_batch_download_selected">Download (<xliff:g id="arg1">%1$d</xliff:g> selected)</string>
+    <string name="revanced_offline_batch_edit">Edit</string>
+    <string name="revanced_offline_batch_footer">Choose videos or audio only per item. The codec determines the container; no transcoding. Already-downloaded items are skipped</string>
+    <string name="revanced_offline_batch_global_quality">Maximum video quality: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">This is not a playlist link or id</string>
+    <string name="revanced_offline_batch_input_message">Paste a playlist link or id. A copied playlist link is filled in</string>
+    <string name="revanced_offline_batch_loading">Loading playlist…</string>
+    <string name="revanced_offline_batch_menu">Download playlist</string>
+    <string name="revanced_offline_batch_no_quality">No quality within the limit</string>
+    <string name="revanced_offline_batch_nothing_new">Every video of this playlist is already downloaded or downloading</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> already downloaded</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> cancelled</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> downloaded</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> failed</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> items queued</string>
+    <string name="revanced_offline_batch_range">Quality range in Download options: <xliff:g id="arg1">%1$s</xliff:g> to <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Select all</string>
+    <string name="revanced_offline_batch_select_none">Select none</string>
+    <string name="revanced_offline_batch_subtitle">Maximum quality</string>
+    <string name="revanced_offline_batch_subtitles_limited">Subtitles rate-limited; remaining subtitle requests skipped</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> subtitle tracks saved</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> subtitle tracks skipped</string>
+    <string name="revanced_offline_batch_title">Playlist</string>
+    <string name="revanced_offline_batch_unavailable">This playlist could not be loaded, or it has no videos</string>
+    <string name="revanced_offline_batch_video">Video · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Cancel</string>
+    <string name="revanced_offline_cancel_all">Cancel all</string>
+    <string name="revanced_offline_cancel_all_message">Cancel <xliff:g id="arg1">%1$d</xliff:g> queued and running downloads?</string>
+    <string name="revanced_offline_category_file_names">File names</string>
+    <string name="revanced_offline_category_folders">Folders</string>
+    <string name="revanced_offline_category_formats">Formats</string>
+    <string name="revanced_offline_category_quality">Quality range</string>
+    <string name="revanced_offline_category_thumbnails">Thumbnails</string>
+    <string name="revanced_offline_category_watch_history">Watch history</string>
     <string name="revanced_offline_close">"Close"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 qualities are hidden</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) qualities are offered</string>
+    <string name="revanced_offline_codec_av1_title">AV1 video</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 qualities are hidden</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) qualities are offered</string>
+    <string name="revanced_offline_codec_h264_title">H.264 video</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 qualities are hidden</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) qualities are offered</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 video</string>
+    <string name="revanced_offline_codecs_all_off">Every video codec is turned off in Download options, so all codecs are used</string>
     <string name="revanced_offline_delete_message">"Delete \"<xliff:g id="arg1">%1$s</xliff:g>\" from this device?"</string>
     <string name="revanced_offline_delete_title">"Delete download"</string>
     <string name="revanced_offline_download_complete">"Download complete"</string>
     <string name="revanced_offline_download_complete_toast">"Downloaded: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_failed">"Download failed: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_merging">"Merging video and audio…"</string>
+    <string name="revanced_offline_download_options_summary">Codecs, quality range, folders, file names, thumbnails and watch history of the built-in downloader</string>
+    <string name="revanced_offline_download_options_title">Download options</string>
+    <string name="revanced_offline_download_pause">Pause download</string>
+    <string name="revanced_offline_download_paused">Paused</string>
+    <string name="revanced_offline_download_pausing">Pausing…</string>
     <string name="revanced_offline_download_preparing">"Preparing download…"</string>
     <string name="revanced_offline_download_progress">"Downloading <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
     <string name="revanced_offline_download_queued">"Queued"</string>
     <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> queued"</string>
-    <string name="revanced_offline_download_saving">"Saving to Movies/RVX…"</string>
+    <string name="revanced_offline_download_resume">Resume download</string>
+    <string name="revanced_offline_download_saving">Saving…</string>
     <string name="revanced_offline_download_started">"Download started"</string>
     <string name="revanced_offline_download_starting">"Starting…"</string>
     <string name="revanced_offline_download_unavailable">"This video cannot be downloaded"</string>
+    <string name="revanced_offline_download_waiting">Waiting for connection…</string>
     <string name="revanced_offline_error_forbidden">"The video server refused the download"</string>
     <string name="revanced_offline_error_space">"Not enough free space, <xliff:g id="arg1">%1$s</xliff:g> needed"</string>
     <string name="revanced_offline_error_time_limit">"Android\'s background download time limit was reached"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Files are named like Title. A number is added when that name is taken"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Files are named like Title [videoId]"</string>
+    <string name="revanced_offline_file_name_video_id_title">Include video ID in file names</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"No downloaded videos yet"</string>
     <string name="revanced_offline_library_no_results">"No downloads match your search"</string>
     <string name="revanced_offline_library_resume">"Resume at <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_library_search">"Search downloads"</string>
     <string name="revanced_offline_library_sort">"Sort"</string>
-    <string name="revanced_offline_library_sort_newest">"Newest"</string>
-    <string name="revanced_offline_library_sort_oldest">"Oldest"</string>
-    <string name="revanced_offline_library_sort_size">"Size"</string>
+    <string name="revanced_offline_library_sort_newest">Newest first</string>
+    <string name="revanced_offline_library_sort_oldest">Oldest first</string>
+    <string name="revanced_offline_library_sort_size">Largest first</string>
     <string name="revanced_offline_library_sort_title">"Title"</string>
     <string name="revanced_offline_library_title">"Downloads"</string>
     <string name="revanced_offline_loading_formats">"Loading available qualities…"</string>
+    <string name="revanced_offline_max_height_title">Highest quality</string>
+    <string name="revanced_offline_min_height_title">Lowest quality</string>
     <string name="revanced_offline_next">"Next"</string>
     <string name="revanced_offline_no_formats">"No downloadable quality found for this video"</string>
     <string name="revanced_offline_nothing_playing">"Nothing is playing"</string>
     <string name="revanced_offline_notification_channel_downloads">"Video downloads"</string>
     <string name="revanced_offline_notification_channel_playback">"Offline playback"</string>
     <string name="revanced_offline_pause">"Pause"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Audio only</string>
     <string name="revanced_offline_picker_av1_hint">"Smaller file"</string>
     <string name="revanced_offline_picker_av1_unplayable">"can\'t play on this device"</string>
-    <string name="revanced_offline_picker_footer">"Saved in Movies/RVX (MP4, or WebM for VP9)"</string>
+    <string name="revanced_offline_picker_footer">"Videos are saved to <xliff:g id="arg1">%1$s</xliff:g>
+Audio is saved to <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">id: <xliff:g id="arg1">%1$d</xliff:g></string>
     <string name="revanced_offline_picker_h264_hint">"Plays everywhere"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">M4A file</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 with AAC audio</string>
+    <string name="revanced_offline_picker_no_video_match">No video quality matches the codecs and the quality range in Download options</string>
+    <string name="revanced_offline_picker_opus_hint">Ogg file</string>
     <string name="revanced_offline_picker_subtitle">"Download quality"</string>
-    <string name="revanced_offline_picker_vp9_hint">"Plays on this device"</string>
+    <string name="revanced_offline_picker_thumbnail">Thumbnail image</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Original size, saved to <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Thumbnail</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM with Opus audio</string>
     <string name="revanced_offline_play">"Play"</string>
     <string name="revanced_offline_playback_error">"This video cannot be played"</string>
+    <string name="revanced_offline_player_aspect">Aspect ratio</string>
+    <string name="revanced_offline_player_fullscreen">Fullscreen</string>
+    <string name="revanced_offline_player_repeat">Always repeat</string>
+    <string name="revanced_offline_player_repeat_pause">Always repeat, then pause</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Playback speed</string>
+    <string name="revanced_offline_player_speed_normal">Normal</string>
+    <string name="revanced_offline_player_speed_unsupported">This download cannot play at <xliff:g id="arg1">%1$s</xliff:g></string>
     <string name="revanced_offline_playing_background">"Playing in background"</string>
+    <string name="revanced_offline_premium">Premium</string>
     <string name="revanced_offline_previous">"Previous"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Only the downloaded video or audio is saved</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Every download also saves the thumbnail of the video to the thumbnail folder</string>
+    <string name="revanced_offline_save_thumbnail_title">Save thumbnail with downloads</string>
     <string name="revanced_offline_share_unsupported">"Sharing is not supported on this Android version"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Format IDs are hidden</string>
+    <string name="revanced_offline_show_format_ids_summary_on">The quality picker shows the format ID of each stream</string>
+    <string name="revanced_offline_show_format_ids_title">Show format IDs</string>
+    <string name="revanced_offline_show_option_icons_summary">Show icons beside the options of the built-in downloader: subtitles, SponsorBlock, audio language and voice-over</string>
+    <string name="revanced_offline_show_option_icons_title">Show download option icons</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock lookup failed</string>
+    <string name="revanced_offline_sponsorblock_include">Include SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">Checking SponsorBlock segments…</string>
+    <string name="revanced_offline_sponsorblock_none">No SponsorBlock segments available</string>
+    <string name="revanced_offline_sponsorblock_summary">Skip selected interruptions in the built-in player using your SponsorBlock category settings</string>
+    <string name="revanced_offline_subtitles_background">Background opacity</string>
+    <string name="revanced_offline_subtitles_bottom">Bottom</string>
+    <string name="revanced_offline_subtitles_cap">Choose up to <xliff:g id="arg1">%1$d</xliff:g> subtitle tracks</string>
+    <string name="revanced_offline_subtitles_cc">Subtitles</string>
+    <string name="revanced_offline_subtitles_colour">Colour</string>
+    <string name="revanced_offline_subtitles_custom">Custom…</string>
+    <string name="revanced_offline_subtitles_custom_colour">Custom (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Custom subtitle colour</string>
+    <string name="revanced_offline_subtitles_cyan">Cyan</string>
+    <string name="revanced_offline_subtitles_delete_failed">A subtitle file could not be deleted</string>
+    <string name="revanced_offline_subtitles_done">Done</string>
+    <string name="revanced_offline_subtitles_extra_large">Extra large</string>
+    <string name="revanced_offline_subtitles_failed">Video saved. Could not download <xliff:g id="arg1">%1$s</xliff:g> subtitles</string>
+    <string name="revanced_offline_subtitles_font">Font</string>
+    <string name="revanced_offline_subtitles_font_casual">Casual</string>
+    <string name="revanced_offline_subtitles_font_condensed">Condensed</string>
+    <string name="revanced_offline_subtitles_font_cursive">Cursive</string>
+    <string name="revanced_offline_subtitles_font_default">Default (sans-serif)</string>
+    <string name="revanced_offline_subtitles_font_medium">Sans-serif medium</string>
+    <string name="revanced_offline_subtitles_font_monospace">Monospace</string>
+    <string name="revanced_offline_subtitles_font_serif">Serif</string>
+    <string name="revanced_offline_subtitles_footer">Subtitles (if available) are saved to Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">Format: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Subtitle format</string>
+    <string name="revanced_offline_subtitles_green">Green</string>
+    <string name="revanced_offline_subtitles_include">Include subtitles</string>
+    <string name="revanced_offline_subtitles_languages">Languages (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> selected)</string>
+    <string name="revanced_offline_subtitles_languages_title">Subtitle languages</string>
+    <string name="revanced_offline_subtitles_large">Large</string>
+    <string name="revanced_offline_subtitles_limited">Video saved. <xliff:g id="arg1">%1$s</xliff:g> subtitles limited; remaining tracks skipped</string>
+    <string name="revanced_offline_subtitles_medium">Medium</string>
+    <string name="revanced_offline_subtitles_middle">Middle</string>
+    <string name="revanced_offline_subtitles_none">No subtitles to download</string>
+    <string name="revanced_offline_subtitles_off">Off</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Position</string>
+    <string name="revanced_offline_subtitles_preparing">Saving subtitles (auto-translation may take about a minute)…</string>
+    <string name="revanced_offline_subtitles_preview">Subtitle appearance preview</string>
+    <string name="revanced_offline_subtitles_reset">Reset</string>
+    <string name="revanced_offline_subtitles_size">Size</string>
+    <string name="revanced_offline_subtitles_small">Small</string>
+    <string name="revanced_offline_subtitles_style">Subtitle style</string>
+    <string name="revanced_offline_subtitles_top">Top</string>
+    <string name="revanced_offline_subtitles_translated">Auto-translated</string>
+    <string name="revanced_offline_subtitles_vertical_position">Vertical position (centre from top)</string>
+    <string name="revanced_offline_subtitles_white">White</string>
+    <string name="revanced_offline_subtitles_yellow">Yellow</string>
+    <string name="revanced_offline_thumbnail_failed">The thumbnail could not be saved</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Folder inside Pictures for saved thumbnails</string>
+    <string name="revanced_offline_thumbnail_folder_title">Thumbnail folder</string>
+    <string name="revanced_offline_thumbnail_saved">Thumbnail saved to <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Downloads open in the built-in player</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"Downloads open on the video page of YouTube, with comments, SponsorBlock and player buttons. Needs an internet connection, otherwise the built-in player opens"</string>
+    <string name="revanced_offline_use_youtube_player_title">Play downloads in YouTube\'s player</string>
+    <string name="revanced_offline_video_folder_summary">Folder inside Movies for downloaded videos</string>
+    <string name="revanced_offline_video_folder_title">Video folder</string>
     <string name="revanced_offline_video_missing">"This download no longer exists"</string>
+    <string name="revanced_offline_voice_over_failed">The voice-over was not saved: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Include voice-over translation</string>
+    <string name="revanced_offline_voice_over_preparing">Preparing the voice-over translation…</string>
+    <string name="revanced_offline_voice_over_same_language">The video is already in the translation language</string>
+    <string name="revanced_offline_voice_over_saved">Voice-over saved to <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Saving the voice-over translation…</string>
+    <string name="revanced_offline_voice_over_summary">Also saves the Yandex translation as an MP3 in the audio folder</string>
+    <string name="revanced_offline_voice_over_too_long">The video is too long to translate</string>
+    <string name="revanced_offline_voice_over_waiting">Waiting for the voice-over translation…</string>
     <string name="revanced_overlay_button_gemini_summarize">"Summarize"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Loop segment cleared"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Loop segment URL copied"</string>
@@ -2789,6 +3021,35 @@ No margins on top and bottom of player"</string>
     <string name="revanced_yandex_status_subs_found">"Subtitles found, fetching..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"The transcription is slightly delayed"</string>
     <string name="revanced_yandex_status_youtube_specific">"Handling YouTube audio request..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> of <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">Export cancelled. <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries were kept in the destination</string>
+    <string name="rvx_export_cancelling">Cancelling… Processed <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries · <xliff:g id="arg3">%3$d</xliff:g> exported</string>
+    <string name="rvx_export_choose_folder">Choose folder</string>
+    <string name="rvx_export_cleanup_failed">The provider could not remove <xliff:g id="arg1">%1$d</xliff:g> incomplete items. Check the destination</string>
+    <string name="rvx_export_complete">Export complete: <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries</string>
+    <string name="rvx_export_destination_failed">The folder became unavailable or could not be written. <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries were exported. Choose a folder to start again; completed copies will not be removed</string>
+    <string name="rvx_export_file">Export file</string>
+    <string name="rvx_export_folder">Folder: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">Export was interrupted. Start it again from your downloads</string>
+    <string name="rvx_export_list_failed">Could not read the device files</string>
+    <string name="rvx_export_loading">Finding published device files…</string>
+    <string name="rvx_export_lookup_failed">Could not read playlist information. Check the link and Internet connection</string>
+    <string name="rvx_export_lookup_message">For a playlist not listed here, enter its link or ID. This looks up the order online and only exports files already in your Downloads</string>
+    <string name="rvx_export_lookup_playlist">Find playlist by link</string>
+    <string name="rvx_export_missing">Source files unavailable: <xliff:g id="arg1">%1$d</xliff:g> entries</string>
+    <string name="rvx_export_no_files">No published device files are available to export</string>
+    <string name="rvx_export_no_grant">Folder permission is missing. Choose a writable folder again</string>
+    <string name="rvx_export_no_playlists">No playlists with published device files are available to export</string>
+    <string name="rvx_export_no_sources">No files exported (<xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries)</string>
+    <string name="rvx_export_partial">Partial export: <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries</string>
+    <string name="rvx_export_picker_failed">Could not open the system folder picker</string>
+    <string name="rvx_export_picking">Choose a writable folder in the file picker</string>
+    <string name="rvx_export_playlist">Export playlist</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> entries)</string>
+    <string name="rvx_export_playlist_not_written">The M3U8 playlist was not written</string>
+    <string name="rvx_export_progress">Processed <xliff:g id="arg1">%1$d</xliff:g> of <xliff:g id="arg2">%2$d</xliff:g> entries · <xliff:g id="arg3">%3$d</xliff:g> exported</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> entries to copy. Original files stay in place</string>
+    <string name="rvx_export_use_previous">Use previous folder</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">Dislike data is provided by the Return YouTube Dislike API. Tap here to learn more</string>
     <string name="ryd_compact_layout">Compact Like button</string>

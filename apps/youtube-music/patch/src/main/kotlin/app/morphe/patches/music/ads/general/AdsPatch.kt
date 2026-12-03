@@ -32,6 +32,8 @@ import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
+import app.reseam.patch.dex.regA
+import app.reseam.patch.dex.referencedRegisters
 import app.reseam.patch.point
 import app.reseam.patch.redirectTo
 
@@ -118,12 +120,17 @@ val adsPatch = adsPatch(
         // get premium button at the bottom of the account switching menu
         val footerLiteral = accountMenuFooterFingerprint.point { literal(privacyTosFooter) }
         val footerView = requireNotNull(footerLiteral.next { opcode(Opcode.IGET_OBJECT) }.instruction.fieldRef)
-        val footerNullCheck = footerLiteral.next { opcode(Opcode.INVOKE_VIRTUAL) }
+        val footerPanel = footerLiteral.next { opcode(Opcode.INVOKE_VIRTUAL) }
             .next { opcode(Opcode.INVOKE_VIRTUAL) }
             .callee()
             .point { field { owner(footerView.definingClass); name(footerView.name); type(footerView.fieldType) } }
-            .next { opcode(Opcode.IF_NEZ) }
-        footerNullCheck.captureAs("showGetPremium", "Z").before { capture("showGetPremium").assign(bool(false)) }
+        val panelRegister = requireNotNull(footerPanel.instruction.regA)
+        // Redirect the panel's visibility call so every stock branch hides it without
+        // overwriting a visibility register that other account-menu components reuse.
+        footerPanel.next {
+            invokeVirtual { owner("Landroid/view/View;"); name("setVisibility"); params("I"); returns("V") }
+            where { referencedRegisters.firstOrNull() == panelRegister }
+        }.redirectTo(MusicAdsPatch.hideGetPremiumPanel)
 
         addLithoFilter(ADS_FILTER_CLASS_DESCRIPTOR)
 

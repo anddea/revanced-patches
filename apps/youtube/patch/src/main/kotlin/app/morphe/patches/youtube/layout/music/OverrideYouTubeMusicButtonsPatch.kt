@@ -8,6 +8,7 @@
 package app.morphe.patches.youtube.layout.music
 
 import app.morphe.extension.youtube.patches.bindings.OverrideYouTubeMusicButtonsPatch
+import app.morphe.patches.youtube.YouTubePatchStrings
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.utils.patch.PatchList.OVERRIDE_YOUTUBE_MUSIC_BUTTONS
 import app.morphe.patches.youtube.utils.settings.SettingsRows
@@ -19,7 +20,36 @@ private const val INTENT = "android.content.Intent"
 private const val ACTION_MAIN = "android.intent.action.MAIN"
 private const val CATEGORY_LAUNCHER = "android.intent.category.LAUNCHER"
 
-internal val overrideYouTubeMusicManifestPatch = patch {
+private val rows = SettingsRows()
+
+@Suppress("unused")
+val overrideYouTubeMusicButtonsPatch = patch(OVERRIDE_YOUTUBE_MUSIC_BUTTONS.title) {
+    description(OVERRIDE_YOUTUBE_MUSIC_BUTTONS.summary)
+    dependsOn(settingsPatch)
+    compatibleWith(COMPATIBILITY_YOUTUBE)
+
+    settings(youtubeSettings) { rows.sections() }
+
+    execute {
+        rows.addPreference(
+            arrayOf(
+                "PREFERENCE_SCREEN: GENERAL",
+                "SETTINGS: HOOK_BUTTONS",
+                "SETTINGS: OVERRIDE_YOUTUBE_MUSIC_BUTTONS"
+            )
+        )
+        OVERRIDE_YOUTUBE_MUSIC_BUTTONS.markIncluded()
+
+        bytecode.redirectCalls(INTENT, "setPackage", OverrideYouTubeMusicButtonsPatch.overrideSetPackage)
+        bytecode.redirectCalls(INTENT, "setData", OverrideYouTubeMusicButtonsPatch.overrideSetData)
+        bytecode.redirectCalls(INTENT, "setComponent", OverrideYouTubeMusicButtonsPatch.overrideSetComponent)
+    }
+}
+
+@Suppress("unused")
+val overrideYouTubeMusicManifestPatch = patch(YouTubePatchStrings.musicAppVisibility) {
+    description(YouTubePatchStrings.musicAppVisibilityDescription)
+    dependsOn(overrideYouTubeMusicButtonsPatch)
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
@@ -43,31 +73,5 @@ internal val overrideYouTubeMusicManifestPatch = patch {
                 findByTag("application").single(),
             )
         }
-    }
-}
-
-private val rows = SettingsRows()
-
-@Suppress("unused")
-val overrideYouTubeMusicButtonsPatch = patch(OVERRIDE_YOUTUBE_MUSIC_BUTTONS.title) {
-    description(OVERRIDE_YOUTUBE_MUSIC_BUTTONS.summary)
-    dependsOn(settingsPatch, overrideYouTubeMusicManifestPatch)
-    compatibleWith(COMPATIBILITY_YOUTUBE)
-
-    settings(youtubeSettings) { rows.sections() }
-
-    execute {
-        rows.addPreference(
-            arrayOf(
-                "PREFERENCE_SCREEN: GENERAL",
-                "SETTINGS: HOOK_BUTTONS",
-                "SETTINGS: OVERRIDE_YOUTUBE_MUSIC_BUTTONS"
-            )
-        )
-        OVERRIDE_YOUTUBE_MUSIC_BUTTONS.markIncluded()
-
-        bytecode.redirectCalls(INTENT, "setPackage", OverrideYouTubeMusicButtonsPatch.overrideSetPackage)
-        bytecode.redirectCalls(INTENT, "setData", OverrideYouTubeMusicButtonsPatch.overrideSetData)
-        bytecode.redirectCalls(INTENT, "setComponent", OverrideYouTubeMusicButtonsPatch.overrideSetComponent)
     }
 }

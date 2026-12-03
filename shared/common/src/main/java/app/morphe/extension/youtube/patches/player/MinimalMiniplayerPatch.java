@@ -282,6 +282,8 @@ public final class MinimalMiniplayerPatch {
 
     @Nullable
     private static GlassBackdrop glassBackdrop;
+    private static final RectF glassBackdropArea = new RectF();
+    private static final Rect glassBackdropBounds = new Rect();
     private static boolean recordingBackdrop;
     private static boolean backdropFailed;
     private static final List<View> viewsBehind = new ArrayList<>();
@@ -1659,7 +1661,10 @@ public final class MinimalMiniplayerPatch {
                 if (glassBackdrop == null) {
                     glassBackdrop = new GlassBackdrop("GlassMinimalMiniplayer", GLASS_BLUR_RADIUS);
                 }
-                glassBackdrop.draw(canvas, container, viewsBehind, background);
+                glassBackdropBounds.set(0, 0, container.getWidth(), container.getHeight());
+                getCapsule(glassBackdropBounds, glassBackdropArea);
+                glassBackdropArea.inset(-GLASS_BLUR_RADIUS, -GLASS_BLUR_RADIUS);
+                glassBackdrop.draw(canvas, container, viewsBehind, glassBackdropArea, background);
             } catch (Exception ex) {
                 backdropFailed = true;
                 Logger.printException(() -> "Glass miniplayer backdrop failure", ex);

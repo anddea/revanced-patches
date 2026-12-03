@@ -72,6 +72,13 @@ Limitations: Does not apply to comment replies"</string>
     <string name="glass_menus_opacity">Glass opacity</string>
     <string name="glass_menus_opacity_summary">How much the menu covers the blurred content (0 is clear, 100 is opaque)</string>
     <string name="glass_menus_summary">Shows menus and bottom sheets as frosted glass, with the content behind them blurred on Android 12 and newer. Menus remain nearly opaque when neither system nor in-app blur is available</string>
+    <string name="glass_menus_video_rate">Video glass update rate</string>
+    <string name="glass_menus_video_rate_battery_saver">Battery saver</string>
+    <string name="glass_menus_video_rate_real_time">Real time (uses more battery)</string>
+    <string name="glass_menus_video_rate_smooth">Smooth</string>
+    <string name="glass_menus_video_rate_static">Static</string>
+    <string name="glass_menus_video_tint">Video color tint</string>
+    <string name="glass_menus_video_tint_summary">Tint menus over a video with its colors while keeping text readable</string>
     <string name="gms_core_dialog_continue_text">"Continue"</string>
     <string name="gms_core_dialog_dismiss_text">"Don\'t show again"</string>
     <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"GmsCore battery optimizations must be disabled to prevent issues\n\nDisabling battery optimizations for GmsCore will not negatively affect battery usage\n\nTap the continue button and allow optimization changes"</string>
@@ -283,8 +290,6 @@ Click to see how to issue an API key"</string>
     <string name="sanitize_sharing_links_summary_on">"Tracking query parameter is removed from shared links"</string>
     <string name="section_app_theme_title">App Theme</string>
     <string name="section_rvx_settings_title">RVX Settings</string>
-    <string name="settings_use_app_theme">Use app theme color</string>
-    <string name="settings_use_app_theme_summary">Match the RVX Settings background to the app theme color</string>
     <string name="settings_accent_color">Settings accent color</string>
     <string name="settings_accent_color_summary">Choose a color for the RVX Settings accents and surfaces</string>
     <string name="settings_disable_bold_icons">Disable bold icons</string>
@@ -307,6 +312,8 @@ Click to see how to issue an API key"</string>
     <string name="settings_search_history_summary">Save recent search queries to show them when the search bar is empty</string>
     <string name="settings_search_history_summary_off">"Settings search history is not shown"</string>
     <string name="settings_search_history_summary_on">"Settings search history is shown"</string>
+    <string name="settings_use_app_theme">Use app theme color</string>
+    <string name="settings_use_app_theme_summary">Match the RVX Settings background to the app theme color</string>
     <string name="settings_winter_style">Winter style</string>
     <string name="settings_winter_style_summary">Show the winter logo and snowfall in RVX Settings during December and January</string>
     <string name="show_slider_summaries">Show summaries for slider settings</string>

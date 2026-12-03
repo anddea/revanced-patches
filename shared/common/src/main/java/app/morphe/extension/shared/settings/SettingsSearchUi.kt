@@ -18,6 +18,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import app.reseam.runtime.Export
 import app.reseam.runtime.ReseamBundle
+import app.reseam.runtime.Settings
 import app.reseam.runtime.ui.Icons
 import app.reseam.runtime.ui.ListItem
 import app.reseam.runtime.ui.Tokens
@@ -108,6 +109,27 @@ object SettingsSearchUi {
                 parent.addView(this, parent.indexOfChild(search) + 1)
             }
         }
+
+        // A backup can change history while this page is already open.
+        val refreshHistory = Runnable { showHistory() }
+        val listener = Settings.OnChangeListener { key ->
+            if (key == null || key == BaseAppSettings.settingsSearchHistory.key ||
+                key == BaseAppSettings.settingsSearchEntries.key) {
+                search.removeCallbacks(refreshHistory)
+                search.post(refreshHistory)
+            }
+        }
+        search.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+            override fun onViewAttachedToWindow(view: View) {
+                bundle.settings.addOnChangeListener(listener)
+            }
+
+            override fun onViewDetachedFromWindow(view: View) {
+                search.removeCallbacks(refreshHistory)
+                bundle.settings.removeOnChangeListener(listener)
+            }
+        })
+        if (search.isAttachedToWindow) bundle.settings.addOnChangeListener(listener)
 
         // Reseam clears focus on touch-down outside the box, including taps on history.
         field.setOnFocusChangeListener { _, focused ->

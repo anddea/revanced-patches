@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * Glass renderer consolidation ported from lavinhoque33, 2026-12-04.
  * https://github.com/MorpheApp/morphe-patches/pull/4338
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
@@ -10,26 +11,15 @@ package app.morphe.extension.youtube.patches.general;
 import app.morphe.extension.youtube.settings.PlayerMiniplayerSettings;
 import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings;
 import app.morphe.extension.shared.settings.SettingValues;
-import android.animation.ValueAnimator;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.ColorFilter;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
-import android.graphics.Path;
-import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
-import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
-import android.view.animation.DecelerateInterpolator;
 
 import androidx.annotation.ColorInt;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -49,12 +39,11 @@ import app.morphe.extension.shared.settings.SeekBarRanges;
 import app.morphe.extension.youtube.utils.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
-import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.youtube.patches.general.NavigationButtonsPatch.NavigationBarStyle;
 import app.morphe.extension.youtube.patches.player.MinimalMiniplayerPatch;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
-import app.morphe.extension.youtube.shared.RootView;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 /**
  * Draws the bottom navigation bar as a floating, rounded, translucent capsule.
@@ -457,7 +446,7 @@ public final class GlassNavigationBar {
         View pivotBar = currentPivotBar.get();
         if (pivotBar == null || !pivotBar.isAttachedToWindow() || pivotBar.getWidth() <= 0
                 || pivotBar.getVisibility() != View.VISIBLE
-                || !(pivotBar.getBackground() instanceof GlassDrawable)) {
+                || !(pivotBar.getBackground() instanceof GlassDrawable) || !isHorizontalBottomBar(pivotBar)) {
             return false;
         }
 
@@ -750,443 +739,77 @@ public final class GlassNavigationBar {
         );
     }
 
-    private static final class GlassDrawable extends Drawable {
-        private static final int STYLE_UNKNOWN = -1;
-        private static final int STYLE_LIGHT = 0;
-        private static final int STYLE_DARK = 1;
-        private static final int STYLE_SHORTS = 2;
+    private static void getCapsuleHorizontalBounds(View host, int width, RectF out) {
+        float left = host.getPaddingLeft();
+        float right = width - host.getPaddingRight();
+        View tab = getSelectedTabView();
+        if (tab != null && tab.getParent() instanceof View tabs && tabs.getParent() == host
+                && tabs.getWidth() > 0) {
+            left = Math.max(left, tabs.getLeft() + tabs.getTranslationX());
+            right = Math.min(right, tabs.getRight() + tabs.getTranslationX());
+        }
+        out.left = left;
+        out.right = right;
+    }
 
-        private static final int SHADOW_LAYERS = 3;
 
-        private static final long INDICATOR_ANIMATION_MILLISECONDS = 200;
-
-        private final View host;
-
-        /**
-         * The room between the top of the bar and the top of the capsule, if the capsule is lower than the
-         * content of the buttons laid out by the app would need, as the content is not moved above the bar.
-         */
-        int capsuleTop;
-
-        /**
-         * The capsule height follows button content and the height setting, independently of the
-         * host bounds, which also include the space reserved below the capsule.
-         */
-        int capsuleHeight;
-
+    private static final class GlassDrawable extends
+            app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable {
+        private int capsuleTop;
+        private int capsuleHeight;
         static final int MARGIN_HORIZONTAL = Dim.dp12;
-        /**
-         * How far the capsule reaches into the room below the buttons.
-         */
-        private static final int MAX_MARGIN_BOTTOM = Dim.dp4;
-        private static final int INDICATOR_INSET = Dim.dp4;
-        private static final int INDICATOR_MAX_WIDTH = Dim.dp(96);
-        private static final float STROKE_WIDTH = Dim.dp1;
-        /**
-         * The rim of the capsule, lit from outside, and the dark line inside it, which give the glass its thickness.
-         */
-        private static final float RIM_WIDTH = Utils.dipToPixels(1.5f);
-        private static final float BEVEL_WIDTH = Dim.dp1;
-
-        private final Paint shadowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint sheenPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint rimPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint bevelPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-        private final RectF capsule = new RectF();
-        private final Path capsulePath = new Path();
-
-        /**
-         * The blurred background of the app, drawn inside the capsule, or null if the app
-         * gave the bar a plain color.
-         */
-        @Nullable
-        private Drawable appBackground;
-
-        /**
-         * If drawing the background of the app failed, so it is no longer drawn.
-         */
-        private static boolean appBackgroundFailed;
-
-        private final Drawable.Callback appBackgroundCallback = new Drawable.Callback() {
-            @Override
-            public void invalidateDrawable(@NonNull Drawable who) {
-                invalidateSelf();
-            }
-
-            @Override
-            public void scheduleDrawable(@NonNull Drawable who, @NonNull Runnable what, long when) {
-                scheduleSelf(what, when);
-            }
-
-            @Override
-            public void unscheduleDrawable(@NonNull Drawable who, @NonNull Runnable what) {
-                unscheduleSelf(what);
-            }
-        };
-        private final RectF scratch = new RectF();
-
-        private int style = STYLE_UNKNOWN;
-        private int shadowAlpha;
-        @ColorInt
-        private int sheenTopColor;
-        @ColorInt
-        private int strokeTopColor;
-        @ColorInt
-        private int strokeBottomColor;
-        /**
-         * The rim is brightest at the rounded ends of the capsule, where the light hits the edge.
-         */
-        @ColorInt
-        private int rimEndColor;
-        @ColorInt
-        private int rimMiddleColor;
-
-        /**
-         * The vertical edges of the capsule the gradients were made for.
-         */
-        private float shaderTop = Float.NaN;
-        private float shaderBottom = Float.NaN;
-        private float shaderLeft = Float.NaN;
-        private float shaderRight = Float.NaN;
-
-        @ColorInt
-        private int fillColor;
-        /**
-         * There is no fill over the blurred background of the app, which has its own tint.
-         */
-        private boolean fillOverBlur;
-
-        private final ValueAnimator indicatorAnimator = ValueAnimator.ofFloat(0, 1);
-        private float animationFromLeft;
-        private float animationFromRight;
-        private boolean animationFromValid;
-
-        /**
-         * The horizontal edges of the selected tab indicator in the last frame.
-         */
-        private float lastIndicatorLeft;
-        private float lastIndicatorRight;
-        private boolean lastIndicatorValid;
 
         GlassDrawable(View host) {
+            super(host, new CapsuleHost(host), OPACITY_SCALE, false, getRimScale());
+        }
+    }
+
+    /** Retains the fork's capsule geometry, including slim-status-bar and system-button room. */
+    private static final class CapsuleHost implements
+            app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable.Host {
+        private final View host;
+
+        CapsuleHost(View host) {
             this.host = host;
-
-            fillPaint.setStyle(Paint.Style.FILL);
-            sheenPaint.setStyle(Paint.Style.FILL);
-            shadowPaint.setStyle(Paint.Style.FILL);
-            shadowPaint.setColor(Color.BLACK);
-            strokePaint.setStyle(Paint.Style.STROKE);
-            strokePaint.setStrokeWidth(STROKE_WIDTH);
-            rimPaint.setStyle(Paint.Style.STROKE);
-            rimPaint.setStrokeWidth(RIM_WIDTH);
-            bevelPaint.setStyle(Paint.Style.STROKE);
-            bevelPaint.setStrokeWidth(BEVEL_WIDTH);
-            indicatorPaint.setStyle(Paint.Style.FILL);
-
-            indicatorAnimator.setDuration(INDICATOR_ANIMATION_MILLISECONDS);
-            indicatorAnimator.setInterpolator(new DecelerateInterpolator());
-            indicatorAnimator.addUpdateListener(animation -> invalidateSelf());
-
-            updateStyle();
-        }
-
-        /**
-         * Updates the colors if the theme changed or the Shorts player was opened or closed.
-         */
-        void updateStyle() {
-            final int newStyle = RootView.isShortsActive()
-                    ? STYLE_SHORTS
-                    : ThemeUtils.isDarkModeEnabled() ? STYLE_DARK : STYLE_LIGHT;
-            if (newStyle == style) return;
-            style = newStyle;
-
-            switch (newStyle) {
-                case STYLE_SHORTS -> {
-                    // The Shorts player is always dark, whatever the app theme.
-                    fillColor = withAlpha(Color.BLACK, scaledAlpha(0.45f));
-                    sheenTopColor = withAlpha(Color.WHITE, 0.06f);
-                    strokeTopColor = withAlpha(Color.WHITE, 0.20f);
-                    strokeBottomColor = withAlpha(Color.WHITE, 0.05f);
-                    rimEndColor = withAlpha(Color.WHITE, 0.45f);
-                    rimMiddleColor = withAlpha(Color.WHITE, 0.10f);
-                    bevelPaint.setColor(withAlpha(Color.BLACK, 0.35f));
-                    indicatorPaint.setColor(withAlpha(Color.WHITE, 0.15f));
-                    shadowAlpha = Math.round(0.10f * 255);
-                }
-                case STYLE_DARK -> {
-                    final int background = ThemeUtils.getAppBackgroundColor();
-                    fillColor = withAlpha(blend(background, Color.WHITE, 0.14f), scaledAlpha(0.50f));
-                    sheenTopColor = withAlpha(Color.WHITE, 0.10f);
-                    strokeTopColor = withAlpha(Color.WHITE, 0.30f);
-                    strokeBottomColor = withAlpha(Color.WHITE, 0.06f);
-                    rimEndColor = withAlpha(Color.WHITE, 0.50f);
-                    rimMiddleColor = withAlpha(Color.WHITE, 0.12f);
-                    bevelPaint.setColor(withAlpha(Color.BLACK, 0.35f));
-                    indicatorPaint.setColor(withAlpha(Color.WHITE, 0.15f));
-                    shadowAlpha = Math.round(0.10f * 255);
-                }
-                default -> {
-                    final int background = ThemeUtils.getAppBackgroundColor();
-                    fillColor = withAlpha(blend(background, Color.WHITE, 0.6f), scaledAlpha(0.50f));
-                    sheenTopColor = withAlpha(Color.WHITE, 0.35f);
-                    strokeTopColor = withAlpha(Color.WHITE, 0.95f);
-                    strokeBottomColor = withAlpha(Color.BLACK, 0.07f);
-                    rimEndColor = withAlpha(Color.WHITE, 0.95f);
-                    rimMiddleColor = withAlpha(Color.WHITE, 0.50f);
-                    bevelPaint.setColor(withAlpha(Color.BLACK, 0.08f));
-                    indicatorPaint.setColor(withAlpha(Color.BLACK, 0.08f));
-                    shadowAlpha = Math.round(0.05f * 255);
-                }
-            }
-
-            fillPaint.setColor(fillOverBlur ? Color.TRANSPARENT : fillColor);
-
-            // The gradients are made again with the new colors.
-            shaderTop = Float.NaN;
-            invalidateSelf();
-        }
-
-        /**
-         * @param background The background the app gave the navigation bar.
-         */
-        void setAppBackground(@Nullable Drawable background) {
-            if (appBackground != null && appBackground != background) {
-                appBackground.setCallback(null);
-            }
-
-            // A plain color or an opaque background is the solid bar of the app, such as in
-            // the Shorts player, and is left out so the capsule stays translucent.
-            appBackground = background == null || appBackgroundFailed
-                    || background instanceof ColorDrawable
-                    || background.getOpacity() == PixelFormat.OPAQUE
-                    ? null
-                    : background;
-            if (appBackground != null) {
-                appBackground.setCallback(appBackgroundCallback);
-                appBackground.setVisible(true, false);
-                appBackground.setBounds(getBounds());
-            }
-            invalidateSelf();
         }
 
         @Override
-        protected void onBoundsChange(@NonNull Rect bounds) {
-            if (appBackground != null) {
-                appBackground.setBounds(bounds);
+        public void getCapsule(Rect bounds, RectF capsule) {
+            final int bottomRoom = host.getPaddingBottom();
+            float bottom = bounds.bottom - bottomRoom
+                    + Math.max(0, Math.min(bottomRoom - FLOATING_ROOM, Dim.dp4));
+
+            if (host.getBackground() instanceof GlassDrawable glass && glass.capsuleHeight > 0) {
+                bottom = bounds.top + glass.capsuleTop + glass.capsuleHeight;
             }
-        }
-
-        void onSelectedTabChanged() {
-            animationFromValid = lastIndicatorValid;
-            animationFromLeft = lastIndicatorLeft;
-            animationFromRight = lastIndicatorRight;
-
-            indicatorAnimator.cancel();
-            if (animationFromValid) {
-                indicatorAnimator.start();
-            } else {
-                invalidateSelf();
+            View slimStatusBar = host.getParent() instanceof ViewGroup container
+                    ? container.findViewById(NavigationButtonsPatch.SLIM_STATUS_BAR) : null;
+            if (slimStatusBar != null && slimStatusBar.getParent() == host.getParent()
+                    && slimStatusBar.getVisibility() == View.VISIBLE) {
+                final float top = bounds.top + slimStatusBar.getTop()
+                        + slimStatusBar.getTranslationY() - host.getTop();
+                bottom = Math.min(bottom, Math.max(bounds.bottom - bottomRoom, top));
             }
-        }
 
-        private void updateShaders() {
-            if (capsule.top == shaderTop && capsule.bottom == shaderBottom
-                    && capsule.left == shaderLeft && capsule.right == shaderRight) return;
-            shaderTop = capsule.top;
-            shaderBottom = capsule.bottom;
-            shaderLeft = capsule.left;
-            shaderRight = capsule.right;
-
-            final float radius = capsule.height() * CORNER_RADIUS_FRACTION;
-            capsulePath.reset();
-            capsulePath.addRoundRect(capsule, radius, radius, Path.Direction.CW);
-
-            // Only made again when the size of the capsule or the colors change, not on every frame.
-            sheenPaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
-                    sheenTopColor, Color.TRANSPARENT, Shader.TileMode.CLAMP));
-            strokePaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
-                    strokeTopColor, strokeBottomColor, Shader.TileMode.CLAMP));
-            final float end = Math.min(0.5f, radius / capsule.width());
-            rimPaint.setShader(new LinearGradient(capsule.left, 0, capsule.right, 0,
-                    new int[]{rimEndColor, rimMiddleColor, rimMiddleColor, rimEndColor},
-                    new float[]{0, end, 1 - end, 1}, Shader.TileMode.CLAMP));
+            getCapsuleHorizontalBounds(host, bounds.width(), capsule);
+            final int top = host.getBackground() instanceof GlassDrawable glass ? glass.capsuleTop : 0;
+            capsule.set(bounds.left + capsule.left, bounds.top + top, bounds.left + capsule.right, bottom);
         }
 
         @Override
-        public void draw(@NonNull Canvas canvas) {
-            try {
-                Rect bounds = getBounds();
-                // The bottom padding of the navigation bar is the room for the system navigation
-                // buttons or gesture handle. The capsule holds the whole height of the buttons
-                // and reaches only slightly into that room, so it floats above the gesture handle.
-                final int bottomRoom = host.getPaddingBottom();
-                final float top = bounds.top + capsuleTop;
-                float bottom = bounds.bottom - bottomRoom
-                        + Math.max(0, Math.min(bottomRoom - FLOATING_ROOM, MAX_MARGIN_BOTTOM));
-                // Preserve the configured capsule height before applying the upstream status-bar clamp.
-                if (capsuleHeight > 0) {
-                    bottom = top + capsuleHeight;
-                }
-                // Some accounts lay the slim status bar ("No connection", "You're incognito") out over the room
-                // below the buttons, and it is drawn over the bar. The capsule then does not reach into the room
-                // the slim status bar covers, or its edge is cut. The bar's own translation is left out,
-                // so the capsule keeps its size while the bar is moved behind the slim status bar to hide it.
-                View slimStatusBar = host.getParent() instanceof ViewGroup container
-                        ? container.findViewById(NavigationButtonsPatch.SLIM_STATUS_BAR)
-                        : null;
-                if (slimStatusBar != null && slimStatusBar.getParent() == host.getParent()
-                        && slimStatusBar.getVisibility() == View.VISIBLE) {
-                    final float slimStatusBarTop = bounds.top + slimStatusBar.getTop()
-                            + slimStatusBar.getTranslationY() - host.getTop();
-                    bottom = Math.min(bottom, Math.max(bounds.bottom - bottomRoom, slimStatusBarTop));
-                }
-                // The capsule ends at the edges of the buttons. The narrow buttons don't fill the bar,
-                // and are in the middle of it.
-                float left = bounds.left + host.getPaddingLeft();
-                float right = bounds.right - host.getPaddingRight();
-                View tab = getSelectedTabView();
-                if (tab != null && tab.getParent() instanceof View tabs && tabs.getParent() == host
-                        && tabs.getWidth() > 0) {
-                    left = Math.max(left, tabs.getLeft() + tabs.getTranslationX());
-                    right = Math.min(right, tabs.getRight() + tabs.getTranslationX());
-                }
-                capsule.set(left, top, right, bottom);
-                if (capsule.width() <= 0 || capsule.height() <= 0) return;
-
-                final float radius = capsule.height() * CORNER_RADIUS_FRACTION;
-                updateShaders();
-
-                // The Shorts player ends above the navigation bar, so the background of the window
-                // would show around the capsule, which is white with the light theme.
-                // Shorts uses the dark palette even when the rest of the app uses its light theme.
-                if (style == STYLE_SHORTS) {
-                    canvas.drawColor(BaseThemeUtils.getThemeDarkColor());
-                }
-
-                // Soft shadow below the capsule.
-                for (int i = SHADOW_LAYERS; i >= 1; i--) {
-                    scratch.set(capsule);
-                    scratch.inset(-i * 0.5f * STROKE_WIDTH, -i * 0.5f * STROKE_WIDTH);
-                    scratch.offset(0, i * STROKE_WIDTH);
-                    shadowPaint.setAlpha(shadowAlpha / i);
-                    final float shadowRadius = scratch.height() * CORNER_RADIUS_FRACTION;
-                    canvas.drawRoundRect(scratch, shadowRadius, shadowRadius, shadowPaint);
-                }
-
-                final boolean overBlur = appBackground != null && style != STYLE_SHORTS;
-                if (overBlur != fillOverBlur) {
-                    fillOverBlur = overBlur;
-                    fillPaint.setColor(overBlur ? Color.TRANSPARENT : fillColor);
-                }
-                if (overBlur) {
-                    // The blurred background of the app, only inside the capsule.
-                    final int saveCount = canvas.save();
-                    try {
-                        canvas.clipPath(capsulePath);
-                        appBackground.draw(canvas);
-                    } catch (Exception ex) {
-                        // The background of the app may expect to be drawn by the bar itself.
-                        Logger.printException(() -> "Glass navigation bar app background failure", ex);
-                        appBackgroundFailed = true;
-                        setAppBackground(null);
-                    } finally {
-                        canvas.restoreToCount(saveCount);
-                    }
-                }
-
-                if (Color.alpha(fillPaint.getColor()) != 0) {
-                    canvas.drawRoundRect(capsule, radius, radius, fillPaint);
-                }
-                canvas.drawRoundRect(capsule, radius, radius, sheenPaint);
-
-                drawIndicator(canvas);
-
-                // Match the upstream zero rim scale without changing the local capsule layout.
-                if (getRimScale() <= 0) return;
-
-                // The dark line inside the rim.
-                scratch.set(capsule);
-                scratch.inset(RIM_WIDTH + BEVEL_WIDTH / 2, RIM_WIDTH + BEVEL_WIDTH / 2);
-                final float bevelRadius = Math.max(0, radius - RIM_WIDTH - BEVEL_WIDTH / 2);
-                canvas.drawRoundRect(scratch, bevelRadius, bevelRadius, bevelPaint);
-
-                // The rim lit from outside, brighter at the top.
-                scratch.set(capsule);
-                scratch.inset(RIM_WIDTH / 2, RIM_WIDTH / 2);
-                final float rimRadius = Math.max(0, radius - RIM_WIDTH / 2);
-                canvas.drawRoundRect(scratch, rimRadius, rimRadius, rimPaint);
-                canvas.drawRoundRect(scratch, rimRadius, rimRadius, strokePaint);
-            } catch (Exception ex) {
-                Logger.printException(() -> "Glass navigation bar draw failure", ex);
-            }
+        public float getCornerRadius(RectF capsule) {
+            return capsule.height() * CORNER_RADIUS_FRACTION;
         }
 
-        private void drawIndicator(Canvas canvas) {
-            lastIndicatorValid = false;
-
-            View tab = getSelectedTabView();
-            if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) return;
-
-            // The position of the tab inside the navigation bar.
-            float tabLeft = 0;
-            View view = tab;
-            while (view != host) {
-                tabLeft += view.getLeft() + view.getTranslationX();
-                ViewParent parent = view.getParent();
-                if (!(parent instanceof View parentView) || view.getVisibility() != View.VISIBLE) {
-                    return;
-                }
-                view = parentView;
-            }
-
-            final float minLeft = capsule.left + INDICATOR_INSET;
-            final float maxRight = capsule.right - INDICATOR_INSET;
-            float targetLeft = tabLeft + INDICATOR_INSET;
-            float targetRight = tabLeft + tab.getWidth() - INDICATOR_INSET;
-            if (targetRight - targetLeft > INDICATOR_MAX_WIDTH) {
-                final float center = (targetLeft + targetRight) / 2;
-                targetLeft = center - INDICATOR_MAX_WIDTH / 2f;
-                targetRight = center + INDICATOR_MAX_WIDTH / 2f;
-            }
-            targetLeft = Math.max(targetLeft, minLeft);
-            targetRight = Math.min(targetRight, maxRight);
-
-            float left = targetLeft;
-            float right = targetRight;
-            if (animationFromValid && indicatorAnimator.isRunning()) {
-                final float fraction = (float) indicatorAnimator.getAnimatedValue();
-                left = animationFromLeft + (targetLeft - animationFromLeft) * fraction;
-                right = animationFromRight + (targetRight - animationFromRight) * fraction;
-            }
-            if (right - left <= 0) return;
-
-            scratch.set(left, capsule.top + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
-            if (scratch.height() <= 0) return;
-            final float radius = scratch.height() / 2;
-            canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);
-
-            lastIndicatorLeft = left;
-            lastIndicatorRight = right;
-            lastIndicatorValid = true;
+        @Nullable
+        @Override
+        public View getSelectedTabView() {
+            return GlassNavigationBar.getSelectedTabView();
         }
 
         @Override
-        public void setAlpha(int alpha) {
-            // The glass keeps its own translucency.
-        }
-
-        @Override
-        public void setColorFilter(@Nullable ColorFilter colorFilter) {
-            // The colors come from the theme.
-        }
-
-        @Override
-        public int getOpacity() {
-            return PixelFormat.TRANSLUCENT;
+        public boolean isOverDarkPlayer() {
+            return ShortsPlayerState.getCurrent().isOpen();
         }
     }
 

@@ -13,6 +13,8 @@ message PlayerResponse {
   optional StreamingData streamingData = 4;
   optional VideoDetails videoDetails = 11;
   optional PlayerConfig playerConfig = 15;
+
+  optional Captions captions = 10;
 }
 
 // Field numbers read off a real player response, since asking for "videoDetails"
@@ -59,6 +61,10 @@ message StreamingData {
   repeated Format formats = 2;
   repeated Format adaptiveFormats = 3;
   optional string serverAbrStreamingUrl = 15;
+
+  // Used to refresh download identities before their URLs expire.
+  optional int64 expiresInSeconds = 1;
+  optional string hlsManifestUrl = 5;
 }
 
 message Format {
@@ -77,6 +83,12 @@ message Format {
   optional int32 height = 8;
   optional int32 fps = 25;
   optional string qualityLabel = 26;
+
+  optional int64 lastModified = 11;
+  optional ByteRange initRange = 9;
+  optional ByteRange indexRange = 10;
+  // Preserve the selected original or dubbed recording.
+  optional DownloadAudioTrack audioTrack = 28;
 }
 
 message PlayerConfig {
@@ -150,4 +162,49 @@ message PlayerGestureConfig {
 message InlinePlaybackConfig {
   optional bool showScrubbingControls = 1;
   optional bool showAudioControls = 2;
+}
+
+message Captions {
+  optional CaptionTrackList playerCaptionsTracklistRenderer = 51621377;
+}
+
+message CaptionTrackList {
+  repeated CaptionTrack captionTracks = 1;
+  repeated CaptionTranslationLanguage translationLanguages = 3;
+  repeated int32 defaultTranslationSourceTrackIndices = 6;
+}
+
+message CaptionText {
+  repeated CaptionTextRun runs = 1;
+}
+
+message CaptionTextRun {
+  optional string text = 1;
+}
+
+message CaptionTrack {
+  optional string baseUrl = 1;
+  optional CaptionText name = 2;
+  optional string vssId = 3;
+  optional string languageCode = 4;
+  optional string kind = 5;
+  optional bool isTranslatable = 7;
+}
+
+message CaptionTranslationLanguage {
+  optional string languageCode = 1;
+  optional CaptionText languageName = 2;
+  repeated int32 translationSourceTrackIndices = 3;
+}
+
+message DownloadAudioTrack {
+  // The language name the app shows, such as "English (United States) original".
+  optional string displayName = 4;
+  optional string id = 5;
+  optional bool audioIsDefault = 6;
+}
+
+message ByteRange {
+  optional int64 start = 3;
+  optional int64 end = 4;
 }

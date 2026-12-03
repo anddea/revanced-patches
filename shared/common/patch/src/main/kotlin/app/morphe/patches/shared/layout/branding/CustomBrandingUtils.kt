@@ -53,6 +53,7 @@ import app.reseam.patch.patch
 import app.reseam.patch.resourceRef
 import app.reseam.patch.settings.Choice
 import app.reseam.patch.settings.Verbatim
+import java.io.File
 import java.io.StringWriter
 import java.util.ArrayDeque
 import javax.xml.parsers.DocumentBuilderFactory
@@ -247,8 +248,12 @@ data class CustomBrandingConfig(
  * supported app-name and project-icon combination to the in-app selectors.
  *
  * @param customIcon Folder of custom branding resources: Android resource folders such as
- * 'mipmap-xxhdpi' or 'drawable' at its root. Every resource is optional, and icon resources
- * accept XML or PNG files. A launcher icon is also used for the RVX settings entry when no
+ * 'mipmap-xxhdpi' or 'drawable' anywhere under the selected folder.
+ * Shallower resources take precedence over deeper resources with the same filename.
+ * Icon filenames are case-insensitive and accept repeated morphe/revanced/rvx prefixes
+ * and an optional custom suffix.
+ * Every resource is optional. Icon resources accept XML or PNG files.
+ * A launcher icon is also used for the RVX settings entry when no
  * dedicated settings icon is present. A complete 'drawable/avd_anim.xml' splash takes priority
  * over static splash images.
  */
@@ -441,6 +446,35 @@ private fun defaultNameIndex(config: CustomBrandingConfig, customName: String?) 
 /** A file of the custom branding folder, at `<directory>/<name>.<extension>`. */
 private class CustomIconSource(val directory: String, val name: String, val extension: String, val data: ByteArray)
 
+/** Reads recursively indexed resources using the path option's boundary checks. */
+private class CustomIconFolder(private val path: OptionPath) {
+    private val files = CustomIconFiles(File(path.path))
+    val resourceDirectories get() = files.resourceDirectories
+
+    fun readFile(relativePath: String): ByteArray? =
+        files.findFile(relativePath)?.let { path.readFile(it) }
+
+    fun readIcon(directory: String, names: List<String>): CustomIconSource? =
+        readSource(directory, files.findIcon(directory, names))
+
+    fun readArtwork(directory: String, targetName: String, sourceName: String, role: CustomIconRole): CustomIconSource? =
+        readSource(directory, files.findArtwork(directory, targetName, sourceName, role))
+
+    fun readLauncher(directory: String, names: List<String>): CustomIconSource? =
+        readSource(directory, files.findLauncher(directory, names))
+
+    fun readSplashAnimation(names: List<String>): CustomIconSource? =
+        readSource("drawable", files.findSplashAnimation("drawable", names))
+
+    private fun readSource(directory: String, relative: String?): CustomIconSource? =
+        relative?.let {
+            path.readFile(it)?.let { data ->
+                val source = File(it)
+                CustomIconSource(directory, source.nameWithoutExtension, source.extension.lowercase(), data)
+            }
+        }
+}
+
 /**
  * Copies every recognized resource from a user-provided custom branding folder.
  *
@@ -453,26 +487,15 @@ private fun PatchRuntime.copyCustomIcon(
     config: CustomBrandingConfig,
     customIcon: OptionPath?,
 ): BrandingIcon? {
-    val folder = customIcon ?: return null
-    val resourceDirectories = folder.listContents().filter(::isAndroidResourceDirectory).sorted()
-
-    fun findIconSource(directory: String, resourceNames: List<String>): CustomIconSource? {
-        resourceNames.distinct().forEach { resourceName ->
-            customIconFileExtensions.forEach { extension ->
-                folder.readFile("$directory/$resourceName.$extension")?.let {
-                    return CustomIconSource(directory, resourceName, extension, it)
-                }
-            }
-        }
-        return null
-    }
+    val folder = CustomIconFolder(customIcon ?: return null)
+    val resourceDirectories = folder.resourceDirectories
 
     fun copyIconResource(directory: String, targetResourceName: String, resourceNames: List<String>) =
-        findIconSource(directory, resourceNames)?.also { addResourceFile(directory, targetResourceName, it.extension, it.data) }
+        folder.readIcon(directory, resourceNames)?.also { addResourceFile(directory, targetResourceName, it.extension, it.data) }
 
-    fun copyResource(directory: String, targetName: String, sourceName: String): Boolean {
-        val data = folder.readFile("$directory/$sourceName.png") ?: return false
-        addResourceFile(directory, targetName, "png", data)
+    fun copyResource(directory: String, targetName: String, sourceName: String, role: CustomIconRole): Boolean {
+        val source = folder.readArtwork(directory, targetName, sourceName, role) ?: return false
+        addResourceFile(directory, targetName, source.extension, source.data)
         return true
     }
 
@@ -484,9 +507,8 @@ private fun PatchRuntime.copyCustomIcon(
     val customRvxSettings = IconResource.RVX_SETTINGS.named(CUSTOM_ICON_KEY)
     val customSplash = IconResource.SPLASH.named(CUSTOM_ICON_KEY)
 
-    val copiedAnimatedSplash = listOf(customSplash, "avd_anim").firstNotNullOfOrNull { name ->
-        folder.readFile("drawable/$name.xml")
-    }?.let { copyCustomAnimatedVectorSplash(folder, it.decodeToString()) } == true
+    val copiedAnimatedSplash = folder.readSplashAnimation(listOf(customSplash, "avd_anim"))
+        ?.let { copyCustomAnimatedVectorSplash(folder, it.data.decodeToString()) } == true
 
     var copiedAny = copiedAnimatedSplash
     var copiedAdaptiveBackground = false
@@ -520,7 +542,8 @@ private fun PatchRuntime.copyCustomIcon(
         copiedAdaptiveForeground =
             copyIconResource(directory, customAdaptiveForeground, adaptiveForegroundNames) != null ||
                 copiedAdaptiveForeground
-        copyIconResource(directory, customLauncher, launcherNames)?.let {
+        folder.readLauncher(directory, launcherNames)?.let {
+            addResourceFile(directory, customLauncher, it.extension, it.data)
             copiedLauncher = true
             launcherDirectories += directory
         }
@@ -565,6 +588,7 @@ private fun PatchRuntime.copyCustomIcon(
                         directory,
                         IconResource.HEADER.named("${CUSTOM_ICON_KEY}_${resourceName}_$theme"),
                         "${resourceName}_$theme",
+                        CustomIconRole.HEADER,
                     ) || copiedAny
                 }
             } else {
@@ -572,13 +596,14 @@ private fun PatchRuntime.copyCustomIcon(
                     directory,
                     IconResource.HEADER.named("${CUSTOM_ICON_KEY}_$resourceName"),
                     resourceName,
+                    CustomIconRole.HEADER,
                 ) || copiedAny
             }
         }
 
         if (!copiedAnimatedSplash) {
             config.dynamicSplashResourceName?.let { resourceName ->
-                copiedAny = copyResource(directory, customSplash, resourceName) || copiedAny
+                copiedAny = copyResource(directory, customSplash, resourceName, CustomIconRole.SPLASH) || copiedAny
             }
         }
     }
@@ -647,17 +672,13 @@ private fun PatchRuntime.addBrandingDrawableFallback(name: String, reference: St
         """.trimIndent().encodeToByteArray(),
     )
 
-private fun isAndroidResourceDirectory(name: String) =
-    name == "drawable" || name.startsWith("drawable-") ||
-        name == "mipmap" || name.startsWith("mipmap-")
-
 /**
  * Copies a complete custom animated-vector graph to stable names.
  *
  * A missing local companion makes the animation unusable, so the method skips the animation and
  * leaves the stock or static splash in place. References to drawables of the app remain unchanged.
  */
-private fun PatchRuntime.copyCustomAnimatedVectorSplash(folder: OptionPath, source: String): Boolean {
+private fun PatchRuntime.copyCustomAnimatedVectorSplash(folder: CustomIconFolder, source: String): Boolean {
     val companionSources = linkedMapOf<String, CustomIconSource>()
     val visitedResources = mutableSetOf<String>()
     val pendingResources = ArrayDeque<String>().apply {

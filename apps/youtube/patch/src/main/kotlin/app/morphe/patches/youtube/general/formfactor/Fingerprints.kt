@@ -6,6 +6,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.general.formfactor
@@ -13,6 +14,7 @@ package app.morphe.patches.youtube.general.formfactor
 import app.morphe.patches.shared.exactFlags
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.method
 import app.reseam.patch.point
 import app.reseam.patch.types.MethodRef
@@ -27,18 +29,18 @@ internal val formFactorEnumConstructorFingerprint = method("formFactorEnumConstr
     )
 }
 
-private val widthDpUIOpcodes = listOf(
-    Opcode.IF_NEZ, Opcode.CONST_4, Opcode.RETURN,
-    Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
-    Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
-    Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
-    Opcode.CONST_4, Opcode.RETURN,
-)
-
 internal val widthDpUIFingerprint = method("widthDpUIFingerprint") {
     returns("I")
     exactFlags(AccessFlags.PUBLIC or AccessFlags.STATIC)
-    opcodeSequence(*widthDpUIOpcodes.toTypedArray())
+    custom {
+        val shape = instructions.map { if (it.opcode == Opcode.GOTO) Opcode.RETURN else it.opcode }
+        val pattern = listOf(Opcode.IF_NEZ, Opcode.CONST_4, Opcode.RETURN,
+            Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
+            Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
+            Opcode.CONST_16, Opcode.IF_GE, Opcode.CONST_4, Opcode.RETURN,
+            Opcode.CONST_4, Opcode.RETURN)
+        shape.windowed(pattern.size).any { it == pattern }
+    }
     literals(480L, 600L, 720L)
 }
 

@@ -58,7 +58,13 @@ public final class SettingsNamePatch {
         String customName = getCustomSettingsName();
         return customName != null
                 ? customName
-                : SharedSettingsStrings.INSTANCE.getRevancedSettingsTitle();
+                : getDefaultSettingsName();
+    }
+
+    /** The settings label chosen while patching. */
+    @Export
+    public static String getDefaultSettingsName() {
+        return "RVX";
     }
 
     private SettingsNamePatch() {

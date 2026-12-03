@@ -44,6 +44,7 @@ package app.morphe.patches.youtube.general.downloads
 
 import app.morphe.extension.youtube.patches.general.bindings.DownloadActionsPatch
 import app.morphe.extension.youtube.patches.general.bindings.NavigationButtonsPatch
+import app.morphe.extension.youtube.patches.general.offline.bindings.OfflinePlayer
 import app.morphe.extension.youtube.patches.general.offline.bindings.OfflineScreens
 import app.morphe.extension.youtube.patches.general.offline.bindings.OfflineServiceHooks
 import app.morphe.extension.youtube.patches.utils.bindings.FlyoutUtils
@@ -57,6 +58,7 @@ import app.morphe.patches.shared.misc.fix.proto.ProtobufClassParseByteArrayFinge
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.morpheOrderPatch
 import app.morphe.patches.youtube.general.downloads.native.nativeDownloadsPatch
+import app.morphe.patches.youtube.utils.auth.authHookPatch
 import app.morphe.patches.youtube.utils.bottomsheet.bottomSheetFlyoutMenuPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.utils.litho.lithoFilterPatch
@@ -70,6 +72,8 @@ import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.utils.toolBarButtonFingerprint
 import app.morphe.patches.youtube.utils.toolbar.hookToolBar
 import app.morphe.patches.youtube.utils.toolbar.toolBarHookPatch
+import app.morphe.patches.youtube.video.information.hookPlayWhenReady
+import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.reseam.patch.CodeScope
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.PointMatch
@@ -124,6 +128,8 @@ val downloadActionsPatch = patch(HOOK_DOWNLOAD_ACTIONS.title) {
         morpheOrderPatch,
         morpheOrderPatch,
         nativeDownloadsPatch,
+        videoInformationPatch,
+        authHookPatch,
         lithoFilterPatch,
         sharedResourceIdPatch,
         versionCheckPatch,
@@ -138,6 +144,7 @@ val downloadActionsPatch = patch(HOOK_DOWNLOAD_ACTIONS.title) {
     settings(youtubeSettings) { rows.sections() }
 
     execute {
+        hookPlayWhenReady(OfflinePlayer.onMainPlayerPlayWhenReady)
         ShortsDownloadButton.isPatchIncluded.target.alwaysReturn(true)
 
         // Track the top-level player menu even when Hide player flyout menu is excluded.

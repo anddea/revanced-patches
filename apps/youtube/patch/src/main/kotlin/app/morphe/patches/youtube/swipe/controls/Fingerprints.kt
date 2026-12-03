@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.swipe.controls
@@ -78,18 +79,6 @@ internal val PlayerDragGestureInitFingerprint = method("PlayerDragGestureInitFin
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("I")
     params("I", "I", "I", "I")
-    opcodeSequence(
-        Opcode.IGET_OBJECT,
-        Opcode.IF_EQZ,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.IGET,
-        Opcode.IF_NE,
-        Opcode.IGET,
-        Opcode.IF_NE,
-        Opcode.CONST_4,
-        Opcode.RETURN,
-        Opcode.IGET_OBJECT,
-    )
     custom {
         instructions.any {
             it.opcode == Opcode.IGET_OBJECT && it.fieldRef?.fieldType?.endsWith("/NextGenWatchLayout;") == true
@@ -99,18 +88,7 @@ internal val PlayerDragGestureInitFingerprint = method("PlayerDragGestureInitFin
 
 internal val PlayerDragGestureInitFingerprintMatch9 = PlayerDragGestureInitFingerprint.point {
     opcode(Opcode.IGET_OBJECT)
-    then { opcode(Opcode.IF_EQZ) }
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
-    then { opcode(Opcode.IGET) }
-    then { opcode(Opcode.IF_NE) }
-    then { opcode(Opcode.IGET) }
-    then { opcode(Opcode.IF_NE) }
-    then { opcode(Opcode.CONST_4) }
-    then { opcode(Opcode.RETURN) }
-    then {
-        opcode(Opcode.IGET_OBJECT)
-        where { fieldRef?.fieldType?.endsWith("/NextGenWatchLayout;") == true }
-    }
+    where { fieldRef?.fieldType?.endsWith("/NextGenWatchLayout;") == true }
 }
 
 internal val playerGestureConfigSyntheticFingerprint = methods("playerGestureConfigSyntheticFingerprint") {

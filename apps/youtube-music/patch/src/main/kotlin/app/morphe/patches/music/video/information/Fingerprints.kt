@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.music.video.information
@@ -107,10 +108,8 @@ internal val ModernVideoIdFingerprint = method("ModernVideoIdFingerprint") {
 }
 
 internal val ModernPlayerControllerSetTimeReferenceFingerprint = method("ModernPlayerControllerSetTimeReferenceFingerprint") {
-    opcodeSequence(
-        Opcode.INVOKE_DIRECT_RANGE,
-        Opcode.IGET_OBJECT
-    )
+    // 9.45 dispatches progress directly to the player without reading a director field.
+    returns("V")
     stringsStartingWith("Media progress reported outside media playback: ")
 }
 

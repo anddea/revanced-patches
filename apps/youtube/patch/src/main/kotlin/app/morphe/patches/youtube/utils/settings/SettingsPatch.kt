@@ -42,11 +42,13 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.utils.settings
 
 import app.morphe.extension.shared.settings.BaseAppSettings
+import app.morphe.extension.shared.patches.bindings.SettingsNamePatch
 import app.morphe.extension.shared.settings.preference.bindings.OpenDefaultAppSettings
 import app.morphe.patches.shared.copyResourceFile
 import app.reseam.patch.appEntry
@@ -85,6 +87,7 @@ import app.morphe.patches.youtube.utils.patch.PatchList.SETTINGS_FOR_YOUTUBE
 import app.morphe.patches.youtube.utils.playservice.is_19_28_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_12_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.morphe.patches.youtube.utils.resourceid.settingsFragment
 import app.morphe.patches.youtube.utils.resourceid.settingsFragmentCairo
@@ -95,16 +98,19 @@ import app.reseam.patch.Type
 import app.reseam.patch.XmlElement
 import app.reseam.patch.addMethod
 import app.reseam.patch.after
+import app.reseam.patch.alwaysReturn
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.patch
+import app.reseam.patch.methods
 import app.reseam.patch.point
 import app.reseam.patch.points
 import app.reseam.patch.replace
 import app.reseam.patch.resourceRef
 import app.reseam.patch.settings.onAction
+import app.reseam.patch.settings.stored
 import app.reseam.patch.OptionPreset
 
 private val TRANSLATIONS = setOf(
@@ -164,7 +170,15 @@ val settingsBytecodePatch = patch {
     execute {
         // region fix cairo fragment
 
-        if (is_19_28_or_greater) {
+        if (is_21_41_or_greater) {
+            // Cairo is unconditional; apply the XML selector at each actual inflation site.
+            methods("Cairo settings inflation") { returns("V"); literals(settingsFragmentCairo) }
+                .points { literal(settingsFragmentCairo) }.forEach {
+                    captureAs("settingsFragment", Type.Int).after {
+                        capture("settingsFragment").assign(GeneralPatch.useLegacySettingsFragment(capture("settingsFragment")))
+                    }
+                }
+        } else if (is_19_28_or_greater) {
             listOf(
                 // Load cairo fragment xml.
                 settingsFragmentSyntheticFingerprint,
@@ -286,6 +300,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
     )
 
     settings(youtubeSettings) { rows.sections() }
+    settings(youtubeSettings, stored(BaseAppSettings.settingsSearchEntries))
 
     execute {
         appEntry { SettingsMigration.moveMorpheYouTubeSettings(application) }
@@ -318,10 +333,13 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
             "drawable" to listOf(
                 "morphe_settings_screen_02_dearrow",
                 "morphe_settings_screen_02_dearrow_bold",
-                // Icons of the built-in offline library and player.
+                "revanced_offline_aspect",
+                "revanced_offline_audio_track",
                 "revanced_offline_back",
                 "revanced_offline_check",
                 "revanced_offline_close",
+                "revanced_offline_closed_captions",
+                "revanced_offline_download",
                 "revanced_offline_next",
                 "revanced_offline_pause",
                 "revanced_offline_play",
@@ -330,6 +348,8 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
                 "revanced_offline_search",
                 "revanced_offline_sort",
                 "revanced_offline_speed",
+                "revanced_offline_sponsorblock",
+                "revanced_offline_voice_over",
                 "revanced_settings_icon",
                 "revanced_settings_toolbar_arrow_left",
             ),
@@ -347,6 +367,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
          * initialize ReVanced Extended Settings
          */
         addSettingsEntry(options[rvxSettingsLabel])
+        SettingsNamePatch.getDefaultSettingsName.target.alwaysReturn(options[rvxSettingsLabel])
 
         val generalExperimentalSettings = mutableListOf(
             "PREFERENCE_SCREEN: GENERAL",
@@ -383,7 +404,16 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
         listOf("Theme.YouTube.Settings", "Theme.YouTube.Settings.Dark").forEach { theme ->
             resources.style(theme) { this["android:listDivider"] = "@null" }
         }
+    }
+}
 
+@Suppress("unused")
+val offlineActivityManifestPatch = patch(YouTubePatchStrings.offlineActivityManifest) {
+    description(YouTubePatchStrings.offlineActivityManifestDescription)
+    compatibleWith(COMPATIBILITY_YOUTUBE)
+    dependsOn(settingsPatch)
+
+    execute {
         // Modify the manifest to enhance LicenseActivity behavior, which hosts the offline library and player:
         // 1. Add a data intent filter with MIME type "text/plain".
         //    Some devices crash if undeclared data is passed to an intent,

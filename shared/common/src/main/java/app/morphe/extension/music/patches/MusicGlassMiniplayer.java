@@ -713,6 +713,7 @@ public final class MusicGlassMiniplayer {
      */
     private static final class CardHost implements GlassCapsuleDrawable.Host {
         private final View miniplayer;
+        private final Rect backdropArea = new Rect();
         @Nullable
         private GlassBackdrop backdrop;
 
@@ -741,8 +742,10 @@ public final class MusicGlassMiniplayer {
         public void drawBackdrop(Canvas canvas) {
             // Only blur the underlying browse page when the miniplayer is at the bottom of the screen.
             if (styled && isAtBottom(miniplayer)) {
+                final int inset = getHorizontalInset(miniplayer);
+                backdropArea.set(inset, 0, miniplayer.getWidth() - inset, miniplayer.getHeight());
                 backdrop = MusicGlassNavigationBar.drawPageBehind(canvas, miniplayer, blurRadius, true, backdrop,
-                        "GlassMiniplayer");
+                        "GlassMiniplayer", backdropArea);
             }
         }
     }

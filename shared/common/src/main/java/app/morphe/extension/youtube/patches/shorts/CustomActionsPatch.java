@@ -74,7 +74,6 @@ import org.apache.commons.lang3.StringUtils;
 import java.lang.ref.WeakReference;
 import java.util.LinkedHashMap;
 import java.util.Map;
-import java.util.Objects;
 import java.util.function.Supplier;
 
 import app.morphe.extension.shared.utils.Logger;
@@ -206,6 +205,11 @@ public final class CustomActionsPatch {
 
     private static void addFlyoutMenu(Object bottomSheetMenuClass, Object bottomSheetMenuList, CustomAction customAction) {
         Object bottomSheetMenuObject = flyoutMenuMap.get(customAction);
+        // A menu may contain only element-transformer items, or no supported items at all.
+        // YouTube's native builder dereferences the template before returning its Optional.
+        if (bottomSheetMenuObject == null) {
+            return;
+        }
         CustomActionsActions.addFlyoutMenu(
                 bottomSheetMenuClass,
                 bottomSheetMenuList,
@@ -510,7 +514,7 @@ public final class CustomActionsPatch {
         @NonNull
         private final ToggleValue settings;
 
-        @NonNull
+        @Nullable
         private final Drawable drawable;
 
         private final int drawableId;
@@ -568,7 +572,9 @@ public final class CustomActionsPatch {
                 selectedIcon = icon;
                 drawable = ResourceUtils.getDrawable(selectedIcon);
             }
-            this.drawable = Objects.requireNonNull(drawable);
+            // Enum initialization also visits disabled actions. A missing resource must not
+            // prevent Shorts from loading, even when that action will never be displayed.
+            this.drawable = drawable;
             this.drawableId = ResourceUtils.getDrawableIdentifier(selectedIcon);
             this.label = label;
             this.settings = settings;
@@ -577,6 +583,9 @@ public final class CustomActionsPatch {
         }
 
         public boolean isAvailable() {
+            if (drawable == null) {
+                return false;
+            }
             if (this == GEMINI) {
                 return PatchStatus.Gemini() && settings.getValue();
             }
@@ -586,7 +595,7 @@ public final class CustomActionsPatch {
             return settings.getValue();
         }
 
-        @NonNull
+        @Nullable
         public Drawable getDrawable() {
             return drawable;
         }

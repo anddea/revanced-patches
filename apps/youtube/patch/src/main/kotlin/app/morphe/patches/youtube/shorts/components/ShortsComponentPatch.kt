@@ -39,6 +39,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.shorts.components
@@ -286,7 +287,17 @@ internal val shortsCustomActionsPatch = patch {
         val addToList = builder.point { invokeVirtual { name("add") } }
         val addReference = addToList.instruction.methodRef!!
         val listField = addToList.writer(0).field("bottom sheet menu list field")
-        val optionalType = addToList.previous { invokeVirtual { returns("Ljava/lang/Object;") } }.instruction.methodRef!!.definingClass
+        // Older targets use obfuscated Guava Optional (20.05: amty.h()/c()),
+        // while newer targets use j$.util.Optional.isPresent()/get(). Reuse the
+        // methods the native builder calls rather than assuming either API.
+        val optionalGet = addToList.previous {
+            invokeVirtual { params(); returns("Ljava/lang/Object;") }
+        }
+        val optionalGetReference = optionalGet.instruction.methodRef!!
+        val optionalType = optionalGetReference.definingClass
+        val optionalIsPresentReference = optionalGet.previous {
+            invokeVirtual { owner(optionalType); params(); returns("Z") }
+        }.instruction.methodRef!!
         val bottomSheetMenuObject = builder.point {
             invoke(Opcode.INVOKE_STATIC_RANGE) { returns("V") }
             where { methodRef?.parameterTypes?.getOrNull(1) == "Ljava/lang/Object;" }
@@ -322,7 +333,7 @@ internal val shortsCustomActionsPatch = patch {
         val itemBuilderMethod = bottomSheetMenuItemBuilderFingerprint
         val runnableField = itemBuilderMethod.point {
             opcode(Opcode.IPUT_OBJECT)
-            field { name("j"); type("Ljava/lang/Runnable;") }
+            field { type("Ljava/lang/Runnable;") }
         }.field("runnableField")
         val iconField = itemBuilderMethod.point {
             opcode(Opcode.IPUT_OBJECT)
@@ -334,8 +345,8 @@ internal val shortsCustomActionsPatch = patch {
         CustomActionsActions.addFlyoutMenu.implement {
             val item = param(0).cast(bottomSheetMenuClass)
                 .callVirtual(bottomSheetMenuClass, itemBuilder.name, itemBuilder.proto, param(2).cast(bottomSheetMenuObject))
-            whenTrue(item.callVirtual(optionalType, "isPresent", "()Z")) {
-                val menuItem = item.callVirtual(optionalType, "get", "()Ljava/lang/Object;").cast(runnableField.owner)
+            whenTrue(item.callVirtual(optionalType, optionalIsPresentReference.name, optionalIsPresentReference.proto)) {
+                val menuItem = item.callVirtual(optionalType, optionalGetReference.name, optionalGetReference.proto).cast(runnableField.owner)
                 menuItem.set(titleField, param(3))
                 menuItem.set(iconField, param(4))
                 menuItem.set(runnableField, param(5))

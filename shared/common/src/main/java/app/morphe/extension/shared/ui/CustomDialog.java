@@ -22,6 +22,8 @@
 
 package app.morphe.extension.shared.ui;
 
+import app.morphe.extension.shared.settings.RvxSettingsAccent;
+
 import static app.morphe.extension.shared.utils.BaseThemeUtils.getAppForegroundColor;
 import static app.morphe.extension.shared.utils.BaseThemeUtils.getCancelOrNeutralButtonBackgroundColor;
 import static app.morphe.extension.shared.utils.BaseThemeUtils.getDialogBackgroundColor;
@@ -120,6 +122,11 @@ public class CustomDialog {
         return new Pair<>(customDialog.dialog, customDialog.mainLayout);
     }
 
+    private static void styleInput(Context context, EditText input) {
+        input.setHintTextColor(RvxSettingsAccent.dialogColor(context, "hint", input.getCurrentHintTextColor()));
+        input.setHighlightColor(RvxSettingsAccent.dialogColor(context, "secondary", input.getHighlightColor()));
+    }
+
     /**
      * Creates an EditText styled like the one {@link #create} shows,
      * for dialogs that build their own content layout.
@@ -127,11 +134,12 @@ public class CustomDialog {
     public static EditText createEditText(Context context) {
         EditText editText = new EditText(context);
         editText.setTextSize(16);
-        editText.setTextColor(getAppForegroundColor());
+        styleInput(context, editText);
+        editText.setTextColor(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
 
         ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
                 Utils.createCornerRadii(10), null, null));
-        background.getPaint().setColor(getEditTextBackground());
+        background.getPaint().setColor(RvxSettingsAccent.dialogColor(context, "input", getEditTextBackground()));
         editText.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
         editText.setBackground(background);
         editText.setClipToOutline(true);
@@ -198,7 +206,7 @@ public class CustomDialog {
         ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
                 Utils.createCornerRadii(28), null, null));
         // Dialog background.
-        background.getPaint().setColor(getDialogBackgroundColor());
+        background.getPaint().setColor(RvxSettingsAccent.dialogColor(context, "background", getDialogBackgroundColor()));
         layout.setBackground(background);
 
         return layout;
@@ -216,7 +224,7 @@ public class CustomDialog {
         titleView.setText(title);
         titleView.setTypeface(Typeface.DEFAULT_BOLD);
         titleView.setTextSize(18);
-        titleView.setTextColor(getAppForegroundColor());
+        titleView.setTextColor(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
         titleView.setGravity(Gravity.CENTER);
 
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
@@ -251,7 +259,7 @@ public class CustomDialog {
         if (editText != null) {
             ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
                     Utils.createCornerRadii(10), null, null));
-            background.getPaint().setColor(getEditTextBackground());
+            background.getPaint().setColor(RvxSettingsAccent.dialogColor(context, "input", getEditTextBackground()));
             scrollView.setPadding(dip8, dip8, dip8, dip8);
             scrollView.setBackground(background);
             scrollView.setClipToOutline(true);
@@ -260,7 +268,8 @@ public class CustomDialog {
             ViewGroup parent = (ViewGroup) editText.getParent();
             if (parent != null) parent.removeView(editText);
             // Style the EditText to match the dialog theme.
-            editText.setTextColor(getAppForegroundColor());
+            styleInput(context, editText);
+            editText.setTextColor(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
             editText.setBackgroundColor(Color.TRANSPARENT);
             editText.setPadding(0, 0, 0, 0);
             contentContainer.addView(editText, new LinearLayout.LayoutParams(
@@ -272,7 +281,7 @@ public class CustomDialog {
             // Supports Spanned (HTML).
             messageView.setText(message);
             messageView.setTextSize(16);
-            messageView.setTextColor(getAppForegroundColor());
+            messageView.setTextColor(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
             // Enable HTML link clicking if the message contains links.
             if (message instanceof Spanned) {
                 messageView.setMovementMethod(LinkMovementMethod.getInstance());
@@ -373,13 +382,15 @@ public class CustomDialog {
         ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
                 Dim.roundedCorners(20), null, null));
         background.getPaint().setColor(isOkButton
-                ? getOkButtonBackgroundColor()
-                : getCancelOrNeutralButtonBackgroundColor());
+                ? RvxSettingsAccent.dialogColor(context, "primary", getOkButtonBackgroundColor())
+                : RvxSettingsAccent.dialogColor(context, "secondary", getCancelOrNeutralButtonBackgroundColor()));
         button.setBackground(background);
 
-        button.setTextColor(isDarkModeEnabled()
-                ? (isOkButton ? Color.BLACK : Color.WHITE)
-                : (isOkButton ? Color.WHITE : Color.BLACK));
+        button.setTextColor(RvxSettingsAccent.dialogColor(context,
+                isOkButton ? "onPrimary" : "onSecondary",
+                isDarkModeEnabled()
+                        ? (isOkButton ? Color.BLACK : Color.WHITE)
+                        : (isOkButton ? Color.WHITE : Color.BLACK)));
 
         button.setOnClickListener(v -> {
             if (onClick != null) onClick.run();
@@ -559,13 +570,14 @@ public class CustomDialog {
     public static EditText createSearchBar(Context context, String hint, Consumer<String> onQueryChanged) {
         EditText searchBar = new EditText(context);
         searchBar.setTextSize(16);
+        styleInput(context, searchBar);
         searchBar.setHint(hint);
         searchBar.setSingleLine(true);
-        searchBar.setTextColor(getAppForegroundColor());
+        searchBar.setTextColor(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
         searchBar.setHapticFeedbackEnabled(false);
         searchBar.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
         searchBar.setCompoundDrawablePadding(Dim.dp8);
-        searchBar.setBackground(createRoundedBackground(20, getEditTextBackground()));
+        searchBar.setBackground(createRoundedBackground(20, RvxSettingsAccent.dialogColor(context, "input", getEditTextBackground())));
 
         int searchIconResId = ResourceUtils.getDrawableIdentifier("revanced_settings_search_icon");
         int clearIconResId = ResourceUtils.getDrawableIdentifier("revanced_settings_search_remove");
@@ -573,13 +585,13 @@ public class CustomDialog {
         Drawable searchIcon = context.getDrawable(searchIconResId);
         if (searchIcon != null) {
             searchIcon.setBounds(0, 0, Dim.dp20, Dim.dp20);
-            searchIcon.setTint(getAppForegroundColor());
+            searchIcon.setTint(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
         }
 
         Drawable clearIcon = context.getDrawable(clearIconResId);
         if (clearIcon != null) {
             clearIcon.setBounds(0, 0, Dim.dp20, Dim.dp20);
-            clearIcon.setTint(getAppForegroundColor());
+            clearIcon.setTint(RvxSettingsAccent.dialogColor(context, "foreground", getAppForegroundColor()));
         }
 
         searchBar.setCompoundDrawables(searchIcon, null, null, null);

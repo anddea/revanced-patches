@@ -190,7 +190,7 @@ object GeneralSettings : SettingsGroup(MusicSettingsStrings) {
         toggle(default = false, key = "revanced_restore_old_style_library_shelf")
     val spoofAppVersion by toggle(default = false, key = "revanced_spoof_app_version")
     val spoofAppVersionTarget by
-        text(default = "6.42.55", key = "revanced_spoof_app_version_target")
+        text(default = "8.05.50", key = "revanced_spoof_app_version_target")
     val spoofAppVersionForLyrics by
         toggle(default = false, key = "revanced_spoof_app_version_for_lyrics")
     val spoofAppVersionForLyricsTarget by

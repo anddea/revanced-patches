@@ -432,6 +432,36 @@ def validate(value: ET.Element, entry: Entry) -> None:
             raise ValueError("invalid Android string escaping")
 
 
+def escape_apostrophes(value: ET.Element, entry: Entry) -> ET.Element:
+    """Encode plain editor apostrophes without changing existing Android escapes."""
+    if entry.catalog == "host":
+        return value
+    value = deepcopy(value)
+    quoted = False
+
+    def escape(text: str) -> str:
+        nonlocal quoted
+        parts = []
+        for match in re.finditer(r'\\(?:u[0-9a-fA-F]{4}|[^u])?|["\']|[^\\"\']+', text):
+            token = match[0]
+            if token == '"':
+                quoted = not quoted
+            parts.append(r"\'" if token == "'" and not quoted else token)
+        return "".join(parts)
+
+    def visit(node: ET.Element) -> None:
+        if node.text:
+            node.text = escape(node.text)
+        for child in node:
+            if child.tag is not ET.Comment:
+                visit(child)
+            if child.tail:
+                child.tail = escape(child.tail)
+
+    visit(value)
+    return value
+
+
 def restore_legacy_placeholders(value: ET.Element, entry: Entry) -> ET.Element:
     """Wrap plain printf tokens when they match the current XLIFF arguments."""
     if entry.catalog == "host" or value.tag != "string" or len(value) or not value.text:
@@ -564,7 +594,6 @@ def collect_sidecars(
     *, legacy: bool = False,
 ) -> None:
     locale = folder.name
-    rejected = 0
     for filename in QUEUES:
         relative = f"{locale}/{filename}"
         for key, element in read(folder / filename).items():
@@ -575,10 +604,10 @@ def collect_sidecars(
             if entry is not None and filename == "forced_strings.xml":
                 try:
                     element = restore_legacy_placeholders(element, entry)
+                    element = escape_apostrophes(element, entry)
                     validate(element, entry)
                 except ValueError as error:
-                    logger.debug("%s: kept forced entry %s in TRS only: %s", folder, key, error)
-                    rejected += 1
+                    logger.warning("%s: kept forced entry %s in TRS only: %s", folder, key, error)
                     entry = None
             if entry is None:
                 state.unmatched.setdefault(relative, {})[key] = original
@@ -586,8 +615,6 @@ def collect_sidecars(
             destination = locale_file(catalogs, entry.catalog, locale, filename)
             pending[destination].append((entry, element))
             state.imported.setdefault(relative, {})[key] = original
-    if rejected:
-        logger.warning("%s: kept %d incompatible forced entries in TRS. See the debug log for details.", folder, rejected)
 
     relative = f"{locale}/history.json"
     for key, timestamp in read_history(folder / "history.json").items():
@@ -653,6 +680,7 @@ def collect_legacy_edits(
             value = legacy_translation(value, entry)
             try:
                 value = restore_legacy_placeholders(value, entry)
+                value = escape_apostrophes(value, entry)
                 validate(value, entry)
             except ValueError as error:
                 logger.warning("%s: skipped legacy %s: %s", folder, name, error)
@@ -683,6 +711,7 @@ def collect_translations(
             entry = entries.get(key)
             if entry is None:
                 continue
+            element = escape_apostrophes(element, entry)
             destination = locale_file(catalogs, entry.catalog, folder.name, path.name)
             exported = exported_host.get(key)
             current = editor_element(key, entry, entry.value)
@@ -696,6 +725,7 @@ def collect_translations(
                     if local is None or signature(editor_element(key, entry, local)) != signature(element):
                         raise ValueError(f"{path}: {key} has a translation to review because its default changed.")
                 logger.warning("%s: skipped %s because the default changed since export.", path, key)
+                pending[destination.with_name("updated_strings.xml")].append((entry, current))
                 continue
             try:
                 validate(element, entry)

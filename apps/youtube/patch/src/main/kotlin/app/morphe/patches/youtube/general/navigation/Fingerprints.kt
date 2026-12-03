@@ -36,6 +36,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.general.navigation
@@ -170,7 +171,7 @@ internal val PivotBarIconOnlyRendererFingerprintMatch4 = PivotBarIconOnlyRendere
 internal val PivotBarRendererListFingerprint = method("PivotBarRendererListFingerprint") {
     paramsLike("L")
     returns("V")
-    literals(45633821L)
+    calls { owner("Ljava/lang/Class;"); name("isInstance"); params("Ljava/lang/Object;"); returns("Z") }
     callsMethod { parameterTypes.size == 1 && typeMatches(parameterTypes[0], "L") && typeMatches(returnType, "L") }
     custom {
         fun accessesOwnObjectField(opcode: Opcode) = instructions.any {

@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.music.player.components
@@ -325,6 +326,29 @@ internal val PlayerPageBehaviorFingerprint = method("PlayerPageBehaviorFingerpri
         Opcode.IPUT_BOOLEAN,
         Opcode.RETURN_VOID
     )
+}
+
+// 9.43+ inlines the old no-argument motion setter. Follow the flag at its readers.
+internal val PlayerPageBehaviorInterceptTouchEventFingerprint = method("PlayerPageBehaviorInterceptTouchEventFingerprint") {
+    inClass(klass("Lcom/google/android/apps/youtube/music/watchpage/ui/PlayerPageBehavior;"))
+    name("onInterceptTouchEvent")
+    returns("Z")
+    params("Landroidx/coordinatorlayout/widget/CoordinatorLayout;", "Landroid/view/View;", "Landroid/view/MotionEvent;")
+    opcodeSequence(Opcode.IGET_BOOLEAN, Opcode.IF_EQZ, Opcode.IGET_OBJECT, Opcode.INVOKE_VIRTUAL)
+}
+
+internal val PlayerPageBehaviorMotionFlag = PlayerPageBehaviorInterceptTouchEventFingerprint.point {
+    opcode(Opcode.IGET_BOOLEAN)
+    then { opcode(Opcode.IF_EQZ) }
+    then { opcode(Opcode.IGET_OBJECT) }
+    then { invokeVirtual { params("Landroid/view/MotionEvent;"); returns("V") } }
+}.previous { opcode(Opcode.IGET_BOOLEAN) }.field()
+
+internal val PlayerPageBehaviorTouchEventFingerprint = method("PlayerPageBehaviorTouchEventFingerprint") {
+    inClass(klass("Lcom/google/android/apps/youtube/music/watchpage/ui/PlayerPageBehavior;"))
+    name("onTouchEvent")
+    returns("Z")
+    params("Landroidx/coordinatorlayout/widget/CoordinatorLayout;", "Landroid/view/View;", "Landroid/view/MotionEvent;")
 }
 
 internal val miniPlayerConstructorFingerprint = method("miniPlayerConstructorFingerprint") {

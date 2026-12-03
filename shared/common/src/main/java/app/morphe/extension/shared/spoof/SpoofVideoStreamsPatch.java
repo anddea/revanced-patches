@@ -48,6 +48,7 @@ import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.patches.InAppDownloadsPatch;
 import app.reseam.runtime.Export;
+import app.morphe.extension.youtube.patches.general.offline.OfflineStreamSource;
 
 @SuppressWarnings("unused")
 public class SpoofVideoStreamsPatch {
@@ -356,7 +357,7 @@ public class SpoofVideoStreamsPatch {
      */
     @Export
     public static void setStreamingData(Object streamingDataHolder, @Nullable Object videoDetails, Object playerResponse) {
-        if (!isSpoofingEnabled()) return;
+        if (!isSpoofingEnabled() && !OfflineStreamSource.isActive()) return;
         String videoId = StreamingDataFields.videoId(videoDetails);
         if (videoId == null) return;
 
@@ -418,7 +419,7 @@ public class SpoofVideoStreamsPatch {
      * @return If SABR is turned off for the streams last given to the player.
      */
     public static boolean disableSABR() {
-        return SPOOF_VIDEO_STREAMS && !StreamOrDetailsDataRequest.getLastSpoofedClientUseSABR();
+        return OfflineStreamSource.isServingAny() || (SPOOF_VIDEO_STREAMS && !StreamOrDetailsDataRequest.getLastSpoofedClientUseSABR());
     }
 
     @Export
@@ -531,6 +532,8 @@ public class SpoofVideoStreamsPatch {
 
     @Nullable
     public static byte[] getStreamingData(String videoId, @Nullable Object playerProto) {
+        byte[] offline = OfflineStreamSource.streamingData(videoId);
+        if (offline != null) return offline;
         if (SPOOF_VIDEO_STREAMS) {
             if (Boolean.TRUE.equals(keepStreamsOnThread.get())) {
                 Logger.printDebug(() -> "Keeping the streams of the player response: " + videoId);
@@ -569,6 +572,7 @@ public class SpoofVideoStreamsPatch {
      */
     @Nullable
     public static byte[] getPlayerConfig(String videoId, @Nullable byte[] appPlayerConfig) {
+        if (OfflineStreamSource.isServing(videoId)) return appPlayerConfig;
         if (SPOOF_VIDEO_STREAMS) {
             try {
                 StreamOrDetailsDataRequest request = StreamOrDetailsDataRequest.getStreamRequestForVideoId(videoId);

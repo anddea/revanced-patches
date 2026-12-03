@@ -106,4 +106,9 @@ public abstract class Filter {
     public boolean useModernFilterDataInLegacyBridge() {
         return false;
     }
+
+    /** Use the current element's buffer instead of the last parser's buffer on legacy YouTube. */
+    public boolean useDirectBufferInLegacyBridge() {
+        return false;
+    }
 }

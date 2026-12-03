@@ -43,6 +43,7 @@
 
 package app.morphe.extension.youtube.utils;
 
+import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
 import app.reseam.runtime.ToggleValue;
 import app.reseam.runtime.ChoiceValue;
@@ -275,6 +276,10 @@ public class VideoUtils extends IntentUtils {
     }
 
     public static void launchPlaylistExternalDownloader(@NonNull String playlistId) {
+        if (!InAppDownloadsPatch.isEnabled() && GeneralOverrideButtonsSettings.inAppDownloader.getValue()) {
+            OfflineDownloader.downloadPlaylist(playlistId);
+            return;
+        }
         if (InAppDownloadsPatch.isEnabled()) {
             InAppDownloadsPatch.savePlaylist(playlistId);
             return;
@@ -805,6 +810,10 @@ public class VideoUtils extends IntentUtils {
                     }
                 }
             });
+
+            if (GlassMenusPatch.isPatchIncluded()) {
+                GlassMenusPatch.onSlideDialog(dialog, mainLayout, context);
+            }
 
             dialog.show();
             return;
@@ -1658,7 +1667,7 @@ public class VideoUtils extends IntentUtils {
      * @param marginEnd   The end margin in pixels (right for LTR, left for RTL).
      * @return A configured {@link Button} with the specified styling and layout parameters.
      */
-    private static Button createStyledButton(Context context, boolean isPlus, int marginStart, int marginEnd) {
+    static Button createStyledButton(Context context, boolean isPlus, int marginStart, int marginEnd) {
         Button button = new Button(context, null, 0); // Disable default theme style.
         button.setText(""); // No text on button.
         ShapeDrawable background = new ShapeDrawable(new RoundRectShape(
@@ -1687,6 +1696,13 @@ public class VideoUtils extends IntentUtils {
      * @param speed The playback speed value to format.
      * @return A string representation of the speed with 'x' (e.g. "1.25x" or "1.00x").
      */
+    static String formatSpeed(float speed, int minimumFractionDigits) {
+        synchronized (speedFormatter) {
+            speedFormatter.setMinimumFractionDigits(minimumFractionDigits);
+            return speedFormatter.format(speed);
+        }
+    }
+
     public static String formatSpeedStringX(float speed, int minimumFractionDigits) {
         synchronized (speedFormatter) {
             speedFormatter.setMinimumFractionDigits(minimumFractionDigits);

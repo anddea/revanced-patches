@@ -6,6 +6,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.utils.fix.litho
@@ -23,11 +24,10 @@ import app.reseam.patch.point
 internal val scrollPositionFingerprint = method("scrollPositionFingerprint") {
     returns("V")
     flags(AccessFlags.PROTECTED or AccessFlags.FINAL)
-    paramCount(1)
+    params("Landroid/os/Bundle;")
     opcodeSequence(
         Opcode.IF_NEZ,
-        Opcode.INVOKE_DIRECT,
-        Opcode.RETURN_VOID
+        Opcode.INVOKE_DIRECT
     )
     strings("scroll_position")
     custom {
@@ -39,7 +39,6 @@ internal val scrollPositionFingerprint = method("scrollPositionFingerprint") {
 internal val scrollPositionFingerprintMatch0 = scrollPositionFingerprint.point {
     opcode(Opcode.IF_NEZ)
     then { opcode(Opcode.INVOKE_DIRECT) }
-    then { opcode(Opcode.RETURN_VOID) }
 }.previous { opcode(Opcode.IF_NEZ) }
 
 // The patch resolves this against the class of scrollTopParentFingerprint.
@@ -91,19 +90,12 @@ internal val swipeRefreshLayoutFingerprint = method("swipeRefreshLayoutFingerpri
     returns("Z")
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     params()
-    opcodeSequence(
-        Opcode.RETURN,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.MOVE_RESULT,
-        Opcode.RETURN
-    )
+    calls { owner("Landroid/view/View;"); name("canScrollVertically"); params("I"); returns("Z") }
 }
 
 internal val swipeRefreshLayoutFingerprintMatch3 = swipeRefreshLayoutFingerprint.point {
-    opcode(Opcode.RETURN)
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
+    invokeVirtual { owner("Landroid/view/View;"); name("canScrollVertically"); params("I"); returns("Z") }
     then { opcode(Opcode.MOVE_RESULT) }
-    then { opcode(Opcode.RETURN) }
 }
 
 internal val backToRefreshFeatureFlagFingerprint = methods("backToRefreshFeatureFlagFingerprint") {

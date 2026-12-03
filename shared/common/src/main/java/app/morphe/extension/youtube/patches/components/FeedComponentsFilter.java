@@ -1,4 +1,7 @@
 /*
+ * Community post lockup handling adapted from lavinhoque33:
+ * Copyright (C) 2026 lavinhoque33, GPLv3 or later.
+ *
  * Portions of this file are ported from Morphe:
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
@@ -130,6 +133,10 @@ public final class FeedComponentsFilter extends Filter {
     private final StringFilterGroup compactChannelMusicBanner;
     private final ByteArrayFilterGroup youtubeMusicChannelLink;
     private final StringFilterGroup communityPosts;
+    private final StringFilterGroup communityPostLockup;
+    private final ByteArrayFilterGroup communityPostLockupBuffer;
+    private final StringFilterGroup communityPostsShelf;
+    private final ByteArrayFilterGroup communityPostsShelfBuffer;
     private final StringFilterGroup expandableCard;
     private final ByteArrayFilterGroup productCardBuffer;
     private final ByteArrayFilterGroup summaryCardBuffer;
@@ -214,6 +221,15 @@ public final class FeedComponentsFilter extends Filter {
                 "videos_post_responsive_root",
                 "videos_post_root"
         );
+
+        // New posts share their template with videos. Match the actual path because
+        // converted roots can retain a video_lockup_with_attachment identifier.
+        communityPostLockup = new StringFilterGroup(null, "lockup.e");
+        communityPostLockupBuffer = new ByteArrayFilterGroup(null, "FEpost_home");
+
+        // Remove the complete search shelf so its heading is not left behind.
+        communityPostsShelf = new StringFilterGroup(null, "horizontal_shelf.e");
+        communityPostsShelfBuffer = new ByteArrayFilterGroup(null, "post_base_wrapper_slim.e");
 
         final StringFilterGroup expandableShelf = new StringFilterGroup(
                 FeedSettings.hideExpandableShelf,
@@ -476,6 +492,8 @@ public final class FeedComponentsFilter extends Filter {
                 chipBar,
                 compactChannel,
                 compactChannelMusicBanner,
+                communityPostLockup,
+                communityPostsShelf,
                 expandableCard,
                 forYouShelf,
                 imageShelf,
@@ -657,6 +675,44 @@ public final class FeedComponentsFilter extends Filter {
         return StringUtils.endsWith(path, "|CellType|");
     }
 
+    private static boolean isPostLockupRoot(String path, int contentIndex) {
+        if (contentIndex != 0 || !isLockupRoot(path)) {
+            return false;
+        }
+
+        final int templateEnd = path.indexOf('|');
+        final int hashEnd = path.length() - "|CellType|".length();
+        return hashEnd > templateEnd + 1 && path.indexOf('|', templateEnd + 1) == hashEnd;
+    }
+
+    private boolean hideCommunityPosts(boolean postLockup) {
+        final String currentBrowseId = browseId;
+        if (PlayerType.getCurrent().isMaximizedOrFullscreen()) {
+            if (postLockup) {
+                // Related videos cover the page below the player, regardless of the selected tab.
+                return FeedCommunityPostsSettings.hideCommunityPostsHomeRelatedVideos.getValue();
+            }
+        } else {
+            // A standalone community or post page needs its body to load. Keep the legacy
+            // channel override for the old templates, but do not extend it to these lockups.
+            if (postLockup && (COMMUNITY_PAGE_BROWSE_ID.equals(currentBrowseId)
+                    || "FEpost_detail".equals(currentBrowseId))) {
+                return false;
+            }
+
+            if (currentBrowseId.startsWith("UC") || COMMUNITY_PAGE_BROWSE_ID.equals(currentBrowseId)) {
+                return FeedCommunityPostsSettings.hideCommunityPostsChannel.getValue();
+            }
+        }
+
+        if (BROWSE_ID_SUBSCRIPTION.equals(currentBrowseId)
+                || NavigationButton.getSelectedNavigationButton() == NavigationButton.SUBSCRIPTIONS) {
+            return FeedCommunityPostsSettings.hideCommunityPostsSubscriptions.getValue();
+        }
+
+        return FeedCommunityPostsSettings.hideCommunityPostsHomeRelatedVideos.getValue();
+    }
+
     @Override
     public boolean isFiltered(String path, String accessibility, String allValue, byte[] buffer,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
@@ -681,36 +737,21 @@ public final class FeedComponentsFilter extends Filter {
         }
 
         if (matchedGroup == communityPosts) {
-            // This fork also lets users hide posts on channel pages explicitly.
-            if (!PlayerType.getCurrent().isMaximizedOrFullscreen()
-                    && browseId.startsWith("UC")) {
-                return FeedCommunityPostsSettings.hideCommunityPostsChannel.getValue();
-            }
+            return hideCommunityPosts(false);
+        }
 
-            // YouTube now also shows community posts on a dedicated community page for channels,
-            // and hiding its posts prevents any posts from loading (the page shows a loading
-            // spinner forever) (https://github.com/MorpheApp/morphe-patches/issues/4101).
-            // The page is found by its browse id, as the back button it is navigated with is also
-            // visible on other pages, such as the search results, and on the page below the watch page.
-            // The watch page, with its related videos, comments and other panels, covers the page
-            // below it, also when the video is opened from the community page
-            // (https://github.com/MorpheApp/morphe-patches/issues/4170).
-            if (COMMUNITY_PAGE_BROWSE_ID.equals(browseId) && !PlayerType.getCurrent().isMaximizedOrFullscreen()) {
-                // Keep this fork's explicit channel override; the default leaves the page usable.
-                return FeedCommunityPostsSettings.hideCommunityPostsChannel.getValue();
-            }
+        if (matchedGroup == communityPostLockup) {
+            return isPostLockupRoot(path, contentIndex)
+                    && hideCommunityPosts(true)
+                    && communityPostLockupBuffer.check(buffer).isFiltered();
+        }
 
-            // Subscriptions Feed
-            NavigationButton navButton = NavigationButton.getSelectedNavigationButton();
-            boolean isSubscriptions = (navButton == NavigationButton.SUBSCRIPTIONS)
-                    || BROWSE_ID_SUBSCRIPTION.equals(browseId);
-
-            if (isSubscriptions) {
-                return FeedCommunityPostsSettings.hideCommunityPostsSubscriptions.getValue();
-            }
-
-            // If we are not in Channel or Subscriptions, we assume Home or Related Videos.
-            return FeedCommunityPostsSettings.hideCommunityPostsHomeRelatedVideos.getValue();
+        if (matchedGroup == communityPostsShelf) {
+            return FeedCommunityPostsSettings.hideCommunityPostsHomeRelatedVideos.getValue()
+                    && RootView.isSearchBarActive()
+                    && !PlayerType.getCurrent().isMaximizedOrFullscreen()
+                    && isPostLockupRoot(path, contentIndex)
+                    && communityPostsShelfBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == expandableCard) {
@@ -790,7 +831,8 @@ public final class FeedComponentsFilter extends Filter {
 
     private static final ByteArrayFilterGroup pageHeaderBuffer = new ByteArrayFilterGroup(
             null,
-            "page_header.e"
+            "page_header.e",
+            "page_header_slim.e"
     );
 
     /**

@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.shared.misc.audio.silence
@@ -14,6 +15,7 @@ import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.literal
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.stringValue
 import app.reseam.patch.method
 import app.reseam.patch.methods
@@ -56,6 +58,11 @@ internal val SetSkipSilenceEnabledFingerprint = method("SetSkipSilenceEnabledFin
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     params("Z")
+    // 9.45 adds another boolean setter; only this one writes the flag read by the processor.
+    custom {
+        val flag = ApplySkipSilenceFingerprintMatch1.field().ref
+        instructions.any { it.opcode == Opcode.IPUT_BOOLEAN && it.fieldRef == flag }
+    }
 }
 
 /**

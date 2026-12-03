@@ -19,10 +19,14 @@ import app.reseam.runtime.ui.ListItem
 import org.json.JSONObject
 import java.util.WeakHashMap
 import java.util.concurrent.TimeUnit
+import kotlin.math.ceil
 
 private const val KNOWN_KEYS = "known_keys"
 private const val FIRST_SEEN = "first_seen:"
 private const val DOT_COLOR = 0xFF1DA1F2.toInt()
+private const val DOT_RADIUS_DP = 5f
+private const val DOT_LABEL_GAP_DP = 10f
+private const val DOT_END_GAP_DP = 6f
 private const val FADE_DELAY_MS = 1_000L
 private const val FADE_DURATION_MS = 600L
 
@@ -238,7 +242,7 @@ object NewSettingsIndicator {
 
         override fun getSize(
             paint: Paint, text: CharSequence, start: Int, end: Int, fm: Paint.FontMetricsInt?,
-        ) = (12 * density).toInt()
+        ) = ceil((DOT_LABEL_GAP_DP + 2 * DOT_RADIUS_DP + DOT_END_GAP_DP) * density).toInt()
 
         override fun draw(
             canvas: Canvas, text: CharSequence, start: Int, end: Int, x: Float,
@@ -248,7 +252,12 @@ object NewSettingsIndicator {
                 row.post { row.title(title) }
                 return
             }
-            canvas.drawCircle(x + 6 * density, y + (paint.ascent() + paint.descent()) / 2, 3 * density, dotPaint)
+            canvas.drawCircle(
+                x + (DOT_LABEL_GAP_DP + DOT_RADIUS_DP) * density,
+                y + (paint.ascent() + paint.descent()) / 2,
+                DOT_RADIUS_DP * density,
+                dotPaint,
+            )
         }
     }
 }

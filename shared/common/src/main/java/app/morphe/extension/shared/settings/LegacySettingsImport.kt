@@ -25,6 +25,10 @@ object LegacySettingsImport {
 
         val schema = context.assets.open("reseam/${bundle.name}/settings.json")
             .bufferedReader().use { JSONObject(it.readText()) }
+        return JSONObject().put("bundle", bundle.name).put("settings", normalizeValues(schema, file))
+    }
+
+    internal fun normalizeValues(schema: JSONObject, file: JSONObject): JSONObject {
         val sections = schema.getJSONArray("sections")
         val definitions = mutableMapOf<String, JSONObject>()
         fun collect(rows: org.json.JSONArray) {
@@ -58,11 +62,16 @@ object LegacySettingsImport {
                     is String -> raw.lowercase().toBooleanStrictOrNull()
                     else -> null
                 }
-                "choice", "color", "text" -> raw as? String
+                "choice" -> when (raw) {
+                    is String -> raw
+                    is Number -> raw.toString()
+                    else -> null
+                }
+                "color", "text" -> raw as? String
                 else -> null
             }
             if (converted != null) values.put(key, converted)
         }
-        return JSONObject().put("bundle", bundle.name).put("settings", values)
+        return values
     }
 }

@@ -415,12 +415,6 @@ val overlayButtonsPatch = patch(OVERLAY_BUTTONS.title) {
                         id.endsWith("_button") && id != "@id/multiview_button"
                     }
 
-                    // Background circles belong only to the modern player layout.
-                    if (!isExploderLayout &&
-                        node.reference("android:background") == "@drawable/revanced_overlay_button_background") {
-                        node["android:background"] = "@null"
-                    }
-
                     // Adjust TimeBar and Chapter bottom padding
                     val timBarItem = mapOf(
                         "@id/time_bar_chapter_title" to "16.0dip",

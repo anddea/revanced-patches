@@ -42,10 +42,11 @@
 package app.morphe.patches.music.general.spoofappversion
 
 import app.morphe.extension.music.patches.general.bindings.GeneralPatch
-import app.morphe.extension.music.patches.utils.bindings.PatchStatus
+import app.morphe.extension.music.settings.GeneralSettings
 import app.morphe.patches.music.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.utils.extension.sharedExtensionPatch
 import app.morphe.patches.music.utils.patch.PatchList.SPOOF_APP_VERSION
+import app.morphe.patches.music.utils.playservice.is_7_17_or_greater
 import app.morphe.patches.music.utils.playservice.is_8_03_or_greater
 import app.morphe.patches.music.utils.playservice.versionCheckPatch
 import app.morphe.patches.music.utils.settings.CategoryType
@@ -57,12 +58,17 @@ import app.morphe.patches.shared.spoof.browse.addClientInfoHook
 import app.reseam.patch.CodeScope
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.ValueRef
-import app.reseam.patch.alwaysReturn
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.regA
 import app.reseam.patch.patch
 
 private val rows = SettingsRows()
+
+/**
+ * Music below 7.17 only gets a browse feed from the server when the client claims this version or a later one.
+ * Older native versions are answered with the "unsupported version" screen.
+ */
+private const val LEGACY_BROWSE_VERSION = "8.04.51"
 
 @Suppress("unused")
 val spoofAppVersionPatch = patch(SPOOF_APP_VERSION.title) {
@@ -73,6 +79,7 @@ val spoofAppVersionPatch = patch(SPOOF_APP_VERSION.title) {
         sharedExtensionPatch,
         settingsPatch,
         versionCheckPatch,
+        legacyInlineImagePatch,
     )
 
     settings(musicSettings) { rows.sections() }
@@ -83,20 +90,41 @@ val spoofAppVersionPatch = patch(SPOOF_APP_VERSION.title) {
             return@execute
         }
 
+        if (!is_7_17_or_greater) {
+            useLegacyBrowseVersion()
+            return@execute
+        }
+
         hookClientVersion { browseId -> GeneralPatch.getBrowseVersionOverride(browseId) }
 
-        PatchStatus.SpoofAppVersionDefaultString.target.alwaysReturn("8.05.50")
-        PatchStatus.SpoofAppVersionDefaultBoolean.target.alwaysReturn(true)
-
-        rows.addSwitchPreference(CategoryType.GENERAL, "revanced_spoof_app_version")
+        // The setting is declared off, but the patch spoofs the browse version of every version it supports.
+        rows.show(CategoryType.GENERAL, GeneralSettings.spoofAppVersion.copy(default = true))
         rows.addListPreference(CategoryType.GENERAL, "revanced_spoof_app_version_target")
 
         SPOOF_APP_VERSION.markIncluded()
     }
 }
 
+/**
+ * Makes every browse request claim [LEGACY_BROWSE_VERSION], whatever the settings say. A lyrics override still wins,
+ * and the native playback version stays unchanged.
+ */
+private fun PatchRuntime.useLegacyBrowseVersion() {
+    hookClientVersion { browseId ->
+        val version = GeneralPatch.getLyricsVersionOverride(browseId)
+        whenNull(version) { version.assign(string(LEGACY_BROWSE_VERSION)) }
+        version
+    }
+
+    log.warn(
+        "Music below 7.17 requires browse version $LEGACY_BROWSE_VERSION to avoid the server's update block. " +
+            "Keeping this compatibility override fixed; skipping general spoof controls."
+    )
+    SPOOF_APP_VERSION.markIncluded()
+}
+
 /** Overrides the client version of browse requests with the version [override] returns, when it returns one. */
-internal fun PatchRuntime.hookClientVersion(
+internal fun hookClientVersion(
     override: CodeScope.(browseId: ValueRef) -> ValueRef,
 ) {
     val dummyClientVersionRegister = clientTypeFingerprintStringMatch0.instruction.regA

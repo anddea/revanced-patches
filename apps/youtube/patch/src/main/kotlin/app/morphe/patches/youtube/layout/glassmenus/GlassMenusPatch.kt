@@ -41,6 +41,16 @@ private val popupWindowFlyouts = methods("Popup window flyouts") {
     calls { owner("Landroid/widget/PopupWindow;"); name("setOnDismissListener") }
 }
 
+// The shared player-sheet fragment builds this host for Gear, Quality, Speed and Captions.
+// The extension accepts only the stock rounded inner column in landscape.
+private val playerSheetContentViews = methods("Landscape player sheet content") {
+    returns("Landroid/view/View;")
+    params("Landroid/view/LayoutInflater;", "Landroid/view/ViewGroup;", "Landroid/os/Bundle;")
+    calls { owner("Landroid/widget/FrameLayout;"); name("<init>") }
+    calls { owner("Landroid/widget/FrameLayout;"); name("setOnApplyWindowInsetsListener") }
+    calls { owner("Landroid/widget/FrameLayout;"); name("addView"); params("Landroid/view/View;") }
+}
+
 private const val DRAWABLE = "Landroid/graphics/drawable/Drawable;"
 private const val LIST_POPUP = "Landroid/widget/ListPopupWindow;"
 private const val PROGRESS_DIALOG = "Landroid/app/ProgressDialog;"
@@ -79,13 +89,17 @@ val glassMenusPatch = patch(YouTubePatchStrings.glassMenus) {
 
     execute {
         installGlassMenusHooks()
+        playerSheetContentViews.all.forEach { sheet ->
+            sheet.after { GlassMenusPatch.markLandscapePlayerSheetView(result) }
+        }
         addToPlaylistView.after { GlassMenusPatch.onAddToPlaylistView(result) }
-        popupWindowFlyouts.all.forEach { method ->
-            method.points {
-                invokeVirtual { owner("Landroid/widget/PopupWindow;"); name("setOnDismissListener") }
-            }.all.last().captureArgumentAs("popup", 0).before {
-                GlassMenusPatch.onPopupWindow(capture("popup"))
+        popupWindowFlyouts.points {
+            invokeVirtual {
+                owner("Landroid/widget/PopupWindow;"); name("showAtLocation")
+                params("Landroid/view/View;", "I", "I", "I")
             }
+        }.forEach {
+            captureArgumentAs("popup", 0).after { GlassMenusPatch.onPopupWindow(capture("popup")) }
         }
         touchFeedbackConstructors.points {
             invoke(Opcode.INVOKE_DIRECT) { owner(DRAWABLE); name("<init>") }

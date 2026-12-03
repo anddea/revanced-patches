@@ -1,3 +1,5 @@
+/* Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03. */
+
 package app.morphe.patches.youtube.shorts.components
 
 import app.morphe.patches.shared.ANYWHERE
@@ -50,6 +52,7 @@ internal val ReelPlaybackRepeatFingerprint = method("ReelPlaybackRepeatFingerpri
     inClass(ReelPlaybackRepeatParentFingerprint)
     returns("V")
     paramsLike("L")
+    calls { returns(ReelEnumConstructorFingerprint.owner) }
     custom {
         instructions.any {
             val call = it.methodRef?.descriptor
@@ -61,10 +64,11 @@ internal val ReelPlaybackRepeatFingerprint = method("ReelPlaybackRepeatFingerpri
 
 private fun MethodRef.isUserActionInit() =
     name == "<init>" &&
-            parameterTypes.size == 3 &&
+            parameterTypes.size in 3..4 &&
             parameterTypes[0] == "I" &&
             parameterTypes[1].startsWith("L") &&
-            parameterTypes[2].startsWith("L")
+            parameterTypes[2].startsWith("L") &&
+            (parameterTypes.size == 3 || parameterTypes[3] == "Z")
 
 internal val ReelPlaybackFingerprint = method("ReelPlaybackFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)

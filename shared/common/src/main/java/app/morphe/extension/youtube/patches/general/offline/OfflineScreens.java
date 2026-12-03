@@ -5,26 +5,32 @@
  * https://github.com/anddea/revanced-patches
  *
  * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-24.
  * Written by lavinhoque33, 2026-10-10.
+ * Modified by lavinhoque33, 2026-10-24.
  */
 
 package app.morphe.extension.youtube.patches.general.offline;
 
 import app.reseam.runtime.Export;
+import app.morphe.extension.youtube.patches.InAppDownloadsPatch;
 
-import app.morphe.extension.youtube.settings.GeneralOverrideButtonsSettings;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.view.ViewConfiguration;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
 
+import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -34,7 +40,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
-import app.morphe.extension.youtube.patches.InAppDownloadsPatch;
+import app.morphe.extension.youtube.settings.*;
 
 /**
  * Hosts the offline library and player screens in the hijacked {@code LicenseActivity}, the
@@ -44,13 +50,15 @@ import app.morphe.extension.youtube.patches.InAppDownloadsPatch;
 public final class OfflineScreens {
     public static final String LIBRARY_INTENT = "rvx_offline_library_intent";
     public static final String PLAYER_INTENT = "rvx_offline_player_intent";
+    /** {@link OfflineVideo#key()} of a library entry, or {@link OfflineDownloader.Task#key} of a download. */
     static final String EXTRA_VIDEO_ID = "rvx_offline_video_id";
+    static final String EXTRA_PREFER_YOUTUBE = "rvx_offline_prefer_youtube_player";
 
     private static final String LICENSE_ACTIVITY = "com.google.android.libraries.social.licenses.LicenseActivity";
     private static final String DOWNLOADS_BROWSE_ID = "FEdownloads";
     private static final byte[] DOWNLOADS_BROWSE_ID_BYTES = DOWNLOADS_BROWSE_ID.getBytes(StandardCharsets.UTF_8);
 
-    // field numbers of the commands in YouTube's innertube
+    // modified by lavinhoque33, 2026-10-15: field numbers of the commands in YouTube's innertube
     // protocol. browseEndpoint carries the browse id as field 1; the Downloads page endpoint is the
     // command of the "Downloads" row in the You tab's library list.
     private static final int BROWSE_ENDPOINT_FIELD = 48687626;
@@ -74,6 +82,7 @@ public final class OfflineScreens {
     }
 
     private static final WeakHashMap<Activity, Screen> screens = new WeakHashMap<>();
+    private static final WeakHashMap<Activity, PendingPlayerOpen> pendingPlayerOpens = new WeakHashMap<>();
     private static boolean lifecycleCallbacksRegistered;
 
     private OfflineScreens() {
@@ -85,10 +94,15 @@ public final class OfflineScreens {
         return hostIntent(context, LIBRARY_INTENT);
     }
 
-    static Intent playerIntent(Context context, @Nullable String videoId) {
+    static Intent playerIntent(Context context, @Nullable String key) {
         Intent intent = hostIntent(context, PLAYER_INTENT);
-        if (videoId != null) intent.putExtra(EXTRA_VIDEO_ID, videoId);
+        if (key != null) intent.putExtra(EXTRA_VIDEO_ID, key);
         return intent;
+    }
+
+    /** A player intent that opens YouTube's player when it can play the video, else the built-in player. */
+    static Intent preferYouTubePlayerIntent(Context context, String key) {
+        return playerIntent(context, key).putExtra(EXTRA_PREFER_YOUTUBE, true);
     }
 
     private static Intent hostIntent(Context context, String key) {
@@ -115,9 +129,112 @@ public final class OfflineScreens {
         start(context, libraryIntent(base));
     }
 
-    static void openPlayer(@Nullable Context context, @Nullable String videoId) {
-        Context base = context != null ? context : Utils.getContext();
-        start(context, playerIntent(base, videoId));
+    /**
+     * Plays a download, in YouTube's player if the setting is on and it can play the file,
+     * otherwise in the built-in player.
+     */
+    static void openPlayer(Activity activity, String key) {
+        PendingPlayerOpen pending = pendingPlayerOpens.get(activity);
+        if (pending != null && key.equals(pending.key)) return;
+
+        OfflineVideo video = OfflineIndex.get(key);
+        queuePlayerOpen(activity, key, video, false);
+    }
+
+    static void openBuiltInPlayer(Activity activity, String key) {
+        cancelPendingOpen(activity);
+        start(activity, playerIntent(activity, key));
+    }
+
+    private static void queuePlayerOpen(Activity activity, @Nullable String key, @Nullable OfflineVideo video,
+                                        boolean inHost) {
+        cancelPendingOpen(activity);
+        PendingPlayerOpen request = new PendingPlayerOpen(activity, key, video, inHost);
+        pendingPlayerOpens.put(activity, request);
+        request.start();
+    }
+
+    private static void cancelPendingOpen(Activity activity) {
+        PendingPlayerOpen request = pendingPlayerOpens.remove(activity);
+        if (request != null) request.handler.removeCallbacksAndMessages(null);
+    }
+
+    /** Main-thread launch state. Replacing or leaving a row invalidates its worker result. */
+    private static final class PendingPlayerOpen {
+        private final Activity activity;
+        @Nullable
+        private final String key;
+        @Nullable
+        private final OfflineVideo video;
+        private final boolean inHost;
+        private final Handler handler = new Handler(Looper.getMainLooper());
+        private final Runnable timeout = () -> probeFinished(false);
+        private boolean resumed;
+        private boolean resolved;
+        private boolean useWatchPlayer;
+
+        private PendingPlayerOpen(Activity activity, @Nullable String key, @Nullable OfflineVideo video,
+                                  boolean inHost) {
+            this.activity = activity;
+            this.key = key;
+            this.video = video;
+            this.inHost = inHost;
+            // A library tap already has a resumed host. A notification opens a new activity.
+            resumed = !inHost;
+        }
+
+        private void start() {
+            if (video == null || !OfflineStreamSource.canTryWatchPlayer(video)) {
+                resolved = true;
+                openIfReady();
+                return;
+            }
+
+            // DNS resolution may outlive a socket timeout. Do not leave the user waiting for it.
+            handler.postDelayed(timeout, OfflineWatchProbe.TIMEOUT_MS);
+            WeakReference<PendingPlayerOpen> owner = new WeakReference<>(this);
+            Utils.runOnBackgroundThread(() -> {
+                boolean reachable = OfflineWatchProbe.isReachable();
+                PendingPlayerOpen request = owner.get();
+                if (request != null) request.handler.post(() -> request.probeFinished(reachable));
+            });
+        }
+
+        private void probeFinished(boolean reachable) {
+            if (pendingPlayerOpens.get(activity) != this || resolved) return;
+            handler.removeCallbacks(timeout);
+            resolved = true;
+            useWatchPlayer = reachable;
+            if (!reachable) {
+                Logger.printInfo(() -> "YouTube reachability probe failed or timed out; using the built-in player for "
+                        + key);
+            }
+            openIfReady();
+        }
+
+        private void openIfReady() {
+            if (!resumed || !resolved || activity.isFinishing() || activity.isDestroyed()) return;
+
+            boolean openedWatchPlayer = useWatchPlayer && video != null
+                    && OfflineStreamSource.openWatchPlayer(activity, video);
+            if (inHost) {
+                activity.getIntent().removeExtra(EXTRA_PREFER_YOUTUBE);
+                if (openedWatchPlayer) {
+                    activity.finish();
+                } else {
+                    Screen screen = showScreen(activity, false);
+                    if (screen != null) screen.onResume();
+                }
+                cancelPendingOpen(activity);
+            } else {
+                if (!openedWatchPlayer) OfflineScreens.start(activity, playerIntent(activity, key));
+
+                // Suppress a second tap while Android is bringing the next activity forward.
+                handler.postDelayed(() -> {
+                    if (pendingPlayerOpens.get(activity) == this) cancelPendingOpen(activity);
+                }, ViewConfiguration.getDoubleTapTimeout());
+            }
+        }
     }
 
     // endregion
@@ -136,15 +253,30 @@ public final class OfflineScreens {
         final boolean player = PLAYER_INTENT.equals(data);
         if (!library && !player) return false;
 
+        registerLifecycleCallbacks(activity);
+
+        if (player && activity.getIntent().getBooleanExtra(EXTRA_PREFER_YOUTUBE, false)) {
+            String key = activity.getIntent().getStringExtra(EXTRA_VIDEO_ID);
+            OfflineVideo video = key == null ? null : OfflineIndex.get(key);
+            queuePlayerOpen(activity, key, video, true);
+            return true;
+        }
+
+        showScreen(activity, library);
+        return true;
+    }
+
+    @Nullable
+    private static Screen showScreen(Activity activity, boolean library) {
         try {
-            registerLifecycleCallbacks(activity);
             Screen screen = library ? new OfflineLibraryScreen(activity) : new OfflinePlayerScreen(activity);
             screens.put(activity, screen);
             Logger.printInfo(() -> "Showing offline " + (library ? "library" : "player"));
+            return screen;
         } catch (Exception ex) {
             Logger.printException(() -> "Could not show the offline screen", ex);
         }
-        return true;
+        return null;
     }
 
     /**
@@ -163,7 +295,7 @@ public final class OfflineScreens {
      * settings search.
      */
     public static boolean hostsScreen(Activity activity) {
-        return screens.containsKey(activity);
+        return screens.containsKey(activity) || pendingPlayerOpens.containsKey(activity);
     }
 
     /**
@@ -178,7 +310,7 @@ public final class OfflineScreens {
         return DOWNLOADS_BROWSE_ID.equals(browseId) && openLibraryInsteadOfDownloadsPage();
     }
 
-    // the You tab library row opens the Downloads page with a
+    // modified by lavinhoque33, 2026-10-15: the You tab library row opens the Downloads page with a
     // dedicated endpoint, which never reaches the browse-endpoint handler. Every command is checked
     // where YouTube resolves it, so each entry to the Downloads page is replaced.
     /**
@@ -193,7 +325,8 @@ public final class OfflineScreens {
      */
     @Export
     public static boolean openLibraryInsteadOfCommand(@Nullable Object command) {
-        if (InAppDownloadsPatch.isEnabled() || !(command instanceof MessageLite message)
+        if (!(command instanceof MessageLite message)
+                || InAppDownloadsPatch.isEnabled()
                 || !GeneralOverrideButtonsSettings.inAppDownloader.getValue()
                 || !GeneralOverrideButtonsSettings.replaceDownloadsPage.getValue()) {
             return false;
@@ -299,11 +432,22 @@ public final class OfflineScreens {
             @Override
             public void onActivityResumed(@NonNull Activity activity) {
                 Screen screen = screens.get(activity);
+                PendingPlayerOpen pending = pendingPlayerOpens.get(activity);
+                if (screen == null && pending != null) {
+                    pending.resumed = true;
+                    pending.openIfReady();
+                    return;
+                }
                 if (screen != null) screen.onResume();
             }
 
             @Override
             public void onActivityPaused(@NonNull Activity activity) {
+                PendingPlayerOpen pending = pendingPlayerOpens.get(activity);
+                if (pending != null) {
+                    if (pending.inHost) pending.resumed = false;
+                    else cancelPendingOpen(activity);
+                }
                 Screen screen = screens.get(activity);
                 if (screen != null) screen.onPause();
             }
@@ -318,6 +462,7 @@ public final class OfflineScreens {
 
             @Override
             public void onActivityDestroyed(@NonNull Activity activity) {
+                cancelPendingOpen(activity);
                 Screen screen = screens.remove(activity);
                 if (screen != null) screen.onDestroy();
             }
@@ -342,9 +487,9 @@ public final class OfflineScreens {
     }
 
     static List<String> order() {
-        List<String> ids = new ArrayList<>();
-        for (OfflineVideo video : sorted(OfflineIndex.getAll())) ids.add(video.videoId);
-        return ids;
+        List<String> keys = new ArrayList<>();
+        for (OfflineVideo video : sorted(OfflineIndex.getAll())) keys.add(video.key());
+        return keys;
     }
 
     // endregion

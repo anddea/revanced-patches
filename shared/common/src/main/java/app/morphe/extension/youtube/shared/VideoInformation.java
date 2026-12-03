@@ -461,6 +461,7 @@ public final class VideoInformation {
      */
     @Export
     public static void setVideoId(@NonNull String newlyLoadedVideoId) {
+        app.morphe.extension.youtube.patches.general.offline.OfflineStreamSource.onVideoLoaded(newlyLoadedVideoId);
         videoIdSet = true;
         // The playlist ID hook is called after the video ID hook of the same player response,
         // and is skipped for Shorts.
@@ -971,6 +972,7 @@ public final class VideoInformation {
      */
     @Export
     public static void setVideoTime(final long time) {
+        app.morphe.extension.youtube.patches.general.offline.OfflineStreamSource.onVideoTime(videoId, time);
         videoTime = time;
         Logger.printDebug(() -> "setVideoTime: " + getFormattedTimeStamp(time));
     }

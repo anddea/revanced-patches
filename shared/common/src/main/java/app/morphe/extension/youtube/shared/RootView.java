@@ -115,7 +115,10 @@ public final class RootView {
     }
 
     public static boolean isShortsActive() {
-        return ShortsPlayerState.getCurrent().isOpen();
+        // Opening a video in the regular player can leave the Shorts player open behind it.
+        // Route playback controls to the player in front, rather than the hidden Shorts player.
+        return ShortsPlayerState.getCurrent().isOpen()
+                && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
     /**

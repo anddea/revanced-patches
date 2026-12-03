@@ -6,6 +6,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.feed.components
@@ -117,7 +118,11 @@ private fun MethodRef.selectsChannelTab() = returnType == "V" && parameterTypes 
 internal val channelTabRendererFingerprint = method("channelTabRendererFingerprint") {
     returns("V")
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
-    paramsLike("L", "Ljava/util/List;", "I")
+    custom {
+        parameterTypes.size in 3..4 && parameterTypes[0].startsWith("L") &&
+            parameterTypes[1] == "Ljava/util/List;" && parameterTypes[2] == "I" &&
+            (parameterTypes.size == 3 || parameterTypes[3].startsWith("L"))
+    }
     opcode(Opcode.IF_EQ, Opcode.RETURN_VOID)
     callsMethod { selectsChannelTab() }
     strings("TabRenderer.content contains SectionListRenderer but the tab does not have a section list controller.")
@@ -137,8 +142,6 @@ internal val channelTabRendererFingerprintMatch1 = channelTabRendererFingerprint
 
 internal val contentPillFingerprint = method("contentPillFingerprint") {
     returns("V")
-    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
-    paramsLike("L", "Z")
     literals(contentPill)
 }
 
@@ -240,3 +243,15 @@ internal val showMoreButtonFingerprint = method("showMoreButtonFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     params()
 }
+
+internal val ParseElementFromBufferModernFingerprint = method("ParseElementFromBufferModernFingerprint") {
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    paramsLike("L", "L", "[B", "L", "L")
+    stringsStartingWith("Failed to parse Element")
+    callsMethod { buildsElement() }
+}
+internal val ParseElementFromBufferModernEmpty = ParseElementFromBufferModernFingerprint.point {
+    where { stringValue?.startsWith("Failed to parse Element") == true }
+    then(within = ANYWHERE) { opcode(Opcode.INVOKE_STATIC); where { methodRef?.buildsElement() == true } }
+    then(within = 5) { opcode(Opcode.RETURN_OBJECT) }
+}.previous { opcode(Opcode.INVOKE_STATIC); where { methodRef?.buildsElement() == true } }

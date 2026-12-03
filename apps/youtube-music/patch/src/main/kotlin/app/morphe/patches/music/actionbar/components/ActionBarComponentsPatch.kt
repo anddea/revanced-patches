@@ -94,7 +94,6 @@ import app.reseam.patch.dex.typeRef
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.patch
-import app.reseam.patch.reserveLocal
 import app.reseam.patch.point
 import app.reseam.patch.points
 import app.reseam.patch.types.FieldRef
@@ -166,12 +165,11 @@ val actionBarComponentsPatch = patch(HIDE_ACTION_BAR_COMPONENTS.title) {
             // which code blocks cannot express yet.
 
             // set action button identifier
-            val buttonType = actionBarComponentFingerprintMatch5.previous { opcode(Opcode.SGET_OBJECT) }
-            val savedButtonType = buttonType.method.reserveLocal("action button type", "Ljava/lang/Object;")
-            buttonType.captureAs("buttonType").after { local(savedButtonType).assign(capture("buttonType")) }
-            buttonType.next { opcode(Opcode.SGET_OBJECT) }.after {
-                ActionBarPatch.setButtonType(local(savedButtonType))
-            }
+            // Capture the button type after both paths of the null/default-instance check merge.
+            actionBarComponentFingerprintMatch5
+                .next { invokeVirtual { returns("Z") } }
+                .captureArgumentAs("buttonType", 0)
+                .before { ActionBarPatch.setButtonType(capture("buttonType")) }
 
             actionBarComponentFingerprint.point { opcode(Opcode.AND_INT_LIT16); then { opcode(Opcode.IF_EQZ) } }
                 .previous { opcode(Opcode.AND_INT_LIT16) }
@@ -322,7 +320,7 @@ private fun PatchRuntime.hookLazilyConvertedElements() {
 private fun Instruction.storedField(register: Int) =
     if (opcode == Opcode.IPUT_OBJECT && regA == register) fieldRef else null
 
-/** The getter of the like button's lottie animation URL, which the like button animation reads. */
+/** The getter of the like button's Lottie animation URL, which the like button animation reads. */
 private fun PatchRuntime.lottieAnimationUrl(): MethodTarget {
     val method = lottieAnimationViewTagFingerprint.method
     val literalIndex = requireNotNull(method.indexOfFirstLiteral(elementsLottieAnimationViewTagId))

@@ -55,12 +55,36 @@ interface SwipeDetector {
 }
 
 /**
+ * Classifies a movement by its dominant axis.
+ *
+ * @param horizontalDominance how many times larger than the vertical movement the horizontal movement must be
+ * to count as [SwipeDetector.SwipeDirection.HORIZONTAL]. Movement between the two axes is ambiguous
+ * and is reported as [SwipeDetector.SwipeDirection.NONE]. The default of 1 never reports an ambiguous movement.
+ */
+fun classifySwipe(
+    deltaX: Float,
+    deltaY: Float,
+    horizontalDominance: Float = 1f,
+): SwipeDetector.SwipeDirection {
+    val absoluteX = abs(deltaX)
+    val absoluteY = abs(deltaY)
+
+    return when {
+        absoluteY > absoluteX -> SwipeDetector.SwipeDirection.VERTICAL
+        absoluteX >= absoluteY * horizontalDominance -> SwipeDetector.SwipeDirection.HORIZONTAL
+        else -> SwipeDetector.SwipeDirection.NONE
+    }
+}
+
+/**
  * detector that can detect swipes and their directionality
  *
  * @param swipeMagnitudeThreshold minimum magnitude before a swipe is detected as such
+ * @param horizontalDominance see [classifySwipe]. Read for every movement, because the Shorts surface differs.
  */
 class SwipeDetectorImpl(
     private val swipeMagnitudeThreshold: Double,
+    private val horizontalDominance: () -> Float = { 1f },
 ) : SwipeDetector {
     override var currentSwipe = SwipeDetector.SwipeDirection.NONE
 
@@ -70,20 +94,18 @@ class SwipeDetectorImpl(
         distanceX: Float,
         distanceY: Float,
     ) {
+        submitDisplacement(to.x - from.x, to.y - from.y)
+    }
+
+    internal fun submitDisplacement(x: Float, y: Float) {
         if (currentSwipe == SwipeDetector.SwipeDirection.NONE) {
             // no swipe direction was detected yet, try to detect one
             // if the user did not swipe far enough, we cannot detect what direction they swiped
             // so we wait until a greater distance was swiped
             // NOTE: sqrt() can be high- cost, so using squared magnitudes here
-            val deltaX = abs(to.x - from.x)
-            val deltaY = abs(to.y - from.y)
-            val swipeMagnitudeSquared = deltaX.pow(2) + deltaY.pow(2)
+            val swipeMagnitudeSquared = abs(x).pow(2) + abs(y).pow(2)
             if (swipeMagnitudeSquared > swipeMagnitudeThreshold.pow(2)) {
-                currentSwipe = if (deltaY > deltaX) {
-                    SwipeDetector.SwipeDirection.VERTICAL
-                } else {
-                    SwipeDetector.SwipeDirection.HORIZONTAL
-                }
+                currentSwipe = classifySwipe(x, y, horizontalDominance())
             }
         }
     }

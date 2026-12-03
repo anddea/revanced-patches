@@ -4,6 +4,7 @@
  * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 @file:Suppress("SpellCheckingInspection")
@@ -511,3 +512,23 @@ internal val ModernEndScreenPlayerResponseFingerprint = methods("ModernEndScreen
     then(within = ANYWHERE) { literal(8L) }
     then(within = ANYWHERE) { literal(9L) }
 }.single().method
+
+// 21.42+ moves Boolean unboxing to the speed controller.
+internal val nextGenWatchLayoutSpeedStateFingerprint = method("nextGenWatchLayoutSpeedStateFingerprint") {
+    inClass(klass("Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;"))
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("Z"); params()
+    literals(45798911L, 45783248L)
+    opcodeSequence(Opcode.IGET_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.IF_NEZ,
+        Opcode.IGET_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.IF_NEZ)
+}
+internal val nextGenWatchLayoutSpeedState = nextGenWatchLayoutSpeedStateFingerprint.point {
+    opcode(Opcode.IGET_OBJECT)
+    then { opcode(Opcode.INVOKE_VIRTUAL) }
+    then { opcode(Opcode.MOVE_RESULT) }
+    then { opcode(Opcode.IF_NEZ) }
+    then { opcode(Opcode.IGET_OBJECT) }
+    then { opcode(Opcode.INVOKE_VIRTUAL) }
+    then { opcode(Opcode.MOVE_RESULT) }
+    then { opcode(Opcode.IF_NEZ) }
+}.previous { opcode(Opcode.IGET_OBJECT) }.previous { opcode(Opcode.IGET_OBJECT) }

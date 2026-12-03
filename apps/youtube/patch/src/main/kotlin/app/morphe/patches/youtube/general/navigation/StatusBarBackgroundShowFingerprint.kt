@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3337
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.general.navigation
@@ -11,6 +12,7 @@ import app.morphe.patches.shared.ANYWHERE
 import app.morphe.patches.shared.exactFlags
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
+import app.reseam.patch.dex.methodRef
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.points
@@ -22,6 +24,9 @@ private val StatusBarBackgroundShowClassFingerprint = method("StatusBarBackgroun
     params()
     calls(MethodRef("Landroid/view/View;", "bringToFront", "()V"))
     calls(MethodRef("Landroid/view/View;", "getParent", "()Landroid/view/ViewParent;"))
+    custom {
+        instructions.count { it.methodRef == MethodRef("Landroid/view/View;", "bringToFront", "()V") } == 2
+    }
 }
 
 /**

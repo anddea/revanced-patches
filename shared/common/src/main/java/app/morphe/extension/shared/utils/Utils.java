@@ -1,4 +1,6 @@
 package app.morphe.extension.shared.utils;
+import android.net.NetworkCapabilities;
+import android.net.Network;
 
 import app.reseam.runtime.Export;
 
@@ -77,6 +79,27 @@ import app.reseam.runtime.ToggleValue;
 
 @SuppressWarnings("deprecation")
 public class Utils {
+    @SuppressLint("MissingPermission")
+    public static boolean isInternetReachable() {
+        try {
+            if (context == null || !(context.getSystemService(Context.CONNECTIVITY_SERVICE)
+                    instanceof ConnectivityManager manager)) {
+                return true;
+            }
+
+            Network active = manager.getActiveNetwork();
+            if (active == null) return false;
+
+            NetworkCapabilities capabilities = manager.getNetworkCapabilities(active);
+            if (capabilities == null) return false;
+
+            return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                    && capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED);
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Network state unknown, counted as reachable", ex);
+            return true;
+        }
+    }
 
     private static WeakReference<Activity> activityRef = new WeakReference<>(null);
     @SuppressLint("StaticFieldLeak")

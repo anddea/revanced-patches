@@ -1,8 +1,11 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/5107
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-25.
  */
 
 package app.morphe.extension.shared.patches.glassmenus;
@@ -17,79 +20,53 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.graphics.drawable.ShapeDrawable;
-import android.os.Build;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
-import java.util.List;
-
-/**
- * Finds the color of a drawable that fills its bounds with one color, such as the background of a menu,
- * from the state of the drawable. Nothing is drawn: drawing a drawable of the app on a software canvas
- * can crash the app (hardware bitmaps, drawables animated by the render thread).
- */
+/** Finds menu fills without trying to draw unknown app drawables on a software canvas. */
 final class SolidColors {
-
-    /**
-     * How many wrappers are unwrapped, such as an inset drawable or a Litho drawable around a color drawable.
-     */
-    private static final int MAX_DEPTH = 4;
-
-    /**
-     * @return The color the drawable fills its bounds with, or transparent if it is not one color.
-     */
-    @ColorInt
-    static int colorOf(@Nullable Drawable drawable) {
-        Integer color = resolve(drawable, 0, null);
-        return color == null ? Color.TRANSPARENT : color;
-    }
-
-    /**
-     * @param chain Gets the drawable and the drawables it wraps, down to the one with the color.
-     * @return The color the drawable fills its bounds with, or transparent if it is not one color.
-     */
-    @ColorInt
-    static int colorOf(@Nullable Drawable drawable, List<Drawable> chain) {
-        Integer color = resolve(drawable, 0, chain);
-        return color == null ? Color.TRANSPARENT : color;
-    }
-
     @Nullable
-    private static Integer resolve(@Nullable Drawable drawable, int depth, @Nullable List<Drawable> chain) {
-        if (drawable == null || depth > MAX_DEPTH) return null;
-        if (chain != null) chain.add(drawable);
+    static Drawable leafOf(@Nullable Drawable drawable) {
+        for (int depth = 0; drawable != null && depth <= 4; depth++) {
+            if (drawable.isStateful() || drawable instanceof RippleDrawable) return null;
 
-        if (drawable instanceof ColorDrawable color) {
-            return color.getColor();
+            if (drawable instanceof DrawableWrapper wrapper) {
+                drawable = wrapper.getDrawable();
+            } else if (drawable instanceof LayerDrawable layers) {
+                if (layers.getNumberOfLayers() != 1) return null;
+                drawable = layers.getDrawable(0);
+            } else {
+                return drawable;
+            }
         }
+        return null;
+    }
+
+    static int colorOf(@Nullable Drawable drawable) {
+        return leafColor(leafOf(drawable));
+    }
+
+    static boolean isTransparent(@Nullable Drawable drawable) {
+        return drawable == null || drawable instanceof ColorDrawable color && Color.alpha(color.getColor()) == 0;
+    }
+
+    static int leafColor(@Nullable Drawable drawable) {
+        if (drawable == null) return Color.TRANSPARENT;
+        if (drawable instanceof ColorDrawable color) return color.getColor();
         if (drawable instanceof ShapeDrawable shape) {
-            return shape.getPaint().getColor();
+            return shape.getPaint().getShader() == null ? shape.getPaint().getColor() : Color.TRANSPARENT;
         }
         if (drawable instanceof GradientDrawable gradient) {
-            return colorForState(gradient.getColor(), drawable);
+            return gradient.getColors() == null ? colorForState(gradient.getColor(), gradient) : Color.TRANSPARENT;
         }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && drawable instanceof ColorStateListDrawable list) {
-            return colorForState(list.getColorStateList(), drawable);
+        if (drawable instanceof ColorStateListDrawable list) {
+            return colorForState(list.getColorStateList(), list);
         }
-        if (drawable instanceof DrawableWrapper wrapper) {
-            return resolve(wrapper.getDrawable(), depth + 1, chain);
-        }
-        if (drawable instanceof LayerDrawable layers) {
-            // Ripples and drawables of more than one layer are not a fill of one color.
-            return layers.getNumberOfLayers() == 1 && !(drawable instanceof RippleDrawable)
-                    ? resolve(layers.getDrawable(0), depth + 1, chain)
-                    : null;
-        }
-
-        // A fill of Litho, such as the background of a bottom sheet.
         return LithoFills.colorOf(drawable);
     }
 
-    @Nullable
-    private static Integer colorForState(@Nullable ColorStateList colors, Drawable drawable) {
-        if (colors == null) return null;
-        return colors.getColorForState(drawable.getState(), colors.getDefaultColor());
+    private static int colorForState(@Nullable ColorStateList colors, Drawable drawable) {
+        return colors == null ? Color.TRANSPARENT : colors.getColorForState(drawable.getState(), colors.getDefaultColor());
     }
 
     private SolidColors() {

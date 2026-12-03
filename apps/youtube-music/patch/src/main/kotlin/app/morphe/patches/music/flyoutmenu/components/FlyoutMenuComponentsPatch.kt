@@ -39,6 +39,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.music.flyoutmenu.components
@@ -70,9 +71,11 @@ import app.morphe.patches.shared.copyResources
 import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.litho.addLithoFilter
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.morpheOrderPatch
 import app.morphe.patches.shared.overrideResult
 import app.morphe.patches.shared.paramsLike
+import app.morphe.patches.music.utils.playservice.is_9_43_or_greater
 import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
@@ -122,6 +125,7 @@ val flyoutMenuComponentsPatch = patch(FLYOUT_MENU_COMPONENTS.title) {
 
     dependsOn(
         morpheOrderPatch,
+        fixProtoLibraryPatch,
         actionBarComponentsPatch,
         settingsPatch,
         flyoutMenuComponentsResourcePatch,
@@ -155,6 +159,9 @@ val flyoutMenuComponentsPatch = patch(FLYOUT_MENU_COMPONENTS.title) {
                     ) { returnTrue() }
                 }
             }
+
+            // Replace the Premium download row before the adapter creates its views.
+            installDownloadItem()
         }
 
         // endregion
@@ -193,19 +200,45 @@ val flyoutMenuComponentsPatch = patch(FLYOUT_MENU_COMPONENTS.title) {
 
         // region patch for hide flyout menu components and replace menu
 
-        menuItemViews.captureAs("textView")
-            .next { opcode(Opcode.MOVE_RESULT_OBJECT) }
-            .captureAs("imageView")
-            .next {
-                invokeStatic { params("I") }
-                where { methodRef?.returnType?.startsWith("L") == true }
+        if (is_9_43_or_greater) {
+            // Ported from Lavin: hide at the builder, since returning from the new binder
+            // alone would still leave an empty row in the menu.
+            val enumCall = menuItemIconEnum.previous { opcode(Opcode.INVOKE_STATIC) }.callee()
+            val iconType = menuItemIconEnum.previous { opcode(Opcode.IGET) }.field()
+            val iconCall = menuItemIconEnum.previous { opcode(Opcode.IGET) }
+                .previous { opcode(Opcode.INVOKE_STATIC) }.callee()
+            val renderer = menuItemIconEnum.previous { opcode(Opcode.IGET_OBJECT) }.field()
+            menuItemFingerprint.point {
+                opcode(Opcode.IGET_OBJECT)
+                field { type("Landroid/widget/FrameLayout;") }
+            }.before {
+                val icon = call(iconCall, thisObject.field(renderer))
+                whenNotNull(icon) {
+                    whenTrue(FlyoutPatch.hideComponents(call(enumCall, icon.field(iconType)))) { returnVoid() }
+                }
             }
-            .next { resultOf() }
-            .captureAs("enum")
-            .after {
-                FlyoutPatch.replaceComponents(capture("enum"), capture("textView"), capture("imageView"))
-                whenTrue(FlyoutPatch.hideComponents(capture("enum"))) { returnVoid() }
-            }
+            menuItemIconFingerprint.point { checkCast("Landroid/widget/TextView;") }
+                .captureAs("textView")
+                .next { invokeDirect { returns("Landroid/widget/ImageView;") } }
+                .next { resultOf() }.captureAs("imageView")
+                .next { invokeStatic { params("I") } }
+                .next { resultOf() }.captureAs("enum")
+                .after { FlyoutPatch.replaceComponents(capture("enum"), capture("textView"), capture("imageView")) }
+        } else {
+            menuItemViews.captureAs("textView")
+                .next { opcode(Opcode.MOVE_RESULT_OBJECT) }
+                .captureAs("imageView")
+                .next {
+                    invokeStatic { params("I") }
+                    where { methodRef?.returnType?.startsWith("L") == true }
+                }
+                .next { resultOf() }
+                .captureAs("enum")
+                .after {
+                    FlyoutPatch.replaceComponents(capture("enum"), capture("textView"), capture("imageView"))
+                    whenTrue(FlyoutPatch.hideComponents(capture("enum"))) { returnVoid() }
+                }
+        }
 
         touchOutsideFingerprint.point { invokeVirtual { name("setOnClickListener") } }
             .captureArgumentAs("view", 0)

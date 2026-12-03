@@ -204,6 +204,7 @@ private val emptyTitles = setOf(
     "revanced_enable_zen_mode_podcast",
     "revanced_external_downloader_flyout_menu",
     "revanced_external_downloader_package_name_dialog",
+    "revanced_gms_show_dialog",
     "revanced_hide_fullscreen_ads_type",
     "revanced_remember_playback_speed_last_selected_toast",
     "revanced_remember_video_quality_last_selected_toast",

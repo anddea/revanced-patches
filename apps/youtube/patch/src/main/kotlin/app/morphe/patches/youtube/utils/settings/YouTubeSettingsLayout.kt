@@ -29,6 +29,7 @@ import app.morphe.extension.youtube.settings.GeminiSettings
 import app.morphe.extension.youtube.settings.GeneralAccountMenuSettings
 import app.morphe.extension.youtube.settings.GeneralCustomFilterSettings
 import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings
+import app.morphe.extension.youtube.settings.OfflineDownloadsSettings
 import app.morphe.extension.youtube.settings.GeneralOverrideButtonsSettings
 import app.morphe.extension.youtube.settings.GeneralSettings
 import app.morphe.extension.youtube.settings.GeneralSnackBarSettings
@@ -147,8 +148,13 @@ object YouTubeSettingsLayout {
         section(YouTubeSettingsPages.general, YouTubeSettingsStrings.sectionRevancedPreferenceScreenGeneralTitle, GeneralSettings.hideFloatingMicrophone, GeneralSettings.hideVisualSpacer, GeneralSettings.hideSyncButton),
         section(YouTubeSettingsPages.postButtonsScreen, YouTubeSettingsStrings.sectionMorphePostButtonsScreenTitle, FeedSettings.postButtonsLayout, FeedVideoActionsSettings.postImageDownload, FeedSettings.hidePostLikeDislikeButtons, FeedSettings.hidePostDislikeButton, FeedSettings.hidePostCommentButton, FeedSettings.hidePostCommentsPreview, FeedSettings.hidePostShareButton),
     )
-    val HOOK_DOWNLOAD_ACTIONS: Array<SettingsSection> = arrayOf(
-        section(YouTubeSettingsPages.hookButtons, YouTubeSettingsStrings.sectionRevancedPreferenceScreenHookButtonsTitle, GeneralOverrideButtonsSettings.overridePlaylistDownloadButton, GeneralOverrideButtonsSettings.externalDownloaderPackageNamePlaylistDialog, GeneralOverrideButtonsSettings.overrideVideoDownloadButton, GeneralOverrideButtonsSettings.externalDownloaderPackageNameVideoDialog, GeneralOverrideButtonsSettings.overrideVideoDownloadButtonQueueManager, GeneralOverrideButtonsSettings.feedDownloadFlyoutButton, GeneralOverrideButtonsSettings.nativeDownloads, GeneralOverrideButtonsSettings.downloadForce4k, GeneralOverrideButtonsSettings.inAppDownloader, GeneralOverrideButtonsSettings.replaceDownloadsPage, GeneralOverrideButtonsSettings.openOfflineLibrary),
+    val HOOK_DOWNLOAD_ACTIONS: Array<SettingsContribution> = arrayOf(
+        section(YouTubeSettingsPages.hookButtons, YouTubeSettingsStrings.sectionRevancedPreferenceScreenHookButtonsTitle, GeneralOverrideButtonsSettings.overridePlaylistDownloadButton, GeneralOverrideButtonsSettings.externalDownloaderPackageNamePlaylistDialog, GeneralOverrideButtonsSettings.overrideVideoDownloadButton, GeneralOverrideButtonsSettings.externalDownloaderPackageNameVideoDialog, GeneralOverrideButtonsSettings.overrideVideoDownloadButtonQueueManager, GeneralOverrideButtonsSettings.feedDownloadFlyoutButton, GeneralOverrideButtonsSettings.nativeDownloads, GeneralOverrideButtonsSettings.downloadForce4k, GeneralOverrideButtonsSettings.inAppDownloader, OfflineDownloadsSettings.offlineUseYoutubePlayer, OfflineDownloadsSettings.doubleTapSeekBackward, OfflineDownloadsSettings.doubleTapSeekForward, OfflineDownloadsSettings.offlineCodecH264, OfflineDownloadsSettings.offlineCodecVp9, OfflineDownloadsSettings.offlineCodecAv1, OfflineDownloadsSettings.offlineAudioOpus, OfflineDownloadsSettings.offlineAudioAac, OfflineDownloadsSettings.offlineMinHeight, OfflineDownloadsSettings.offlineMaxHeight, OfflineDownloadsSettings.offlineShowFormatIds, OfflineDownloadsSettings.offlineShowOptionIcons, OfflineDownloadsSettings.offlineVideoFolder, OfflineDownloadsSettings.offlineAudioFolder, OfflineDownloadsSettings.offlineThumbnailFolder, OfflineDownloadsSettings.offlineSaveThumbnail, OfflineDownloadsSettings.offlineFileNameVideoId, OfflineDownloadsSettings.markDownloadsAsWatched, GeneralOverrideButtonsSettings.replaceDownloadsPage, GeneralOverrideButtonsSettings.openOfflineLibrary),
+        stored(OfflineDownloadsSettings.offlineAspectMode, OfflineDownloadsSettings.offlineRemainingTime,
+            OfflineDownloadsSettings.offlineSubtitlesInclude, OfflineDownloadsSettings.offlineSubtitlesLanguages,
+            OfflineDownloadsSettings.offlineSubtitlesFormat, OfflineDownloadsSettings.offlineSubtitlesStyle,
+            OfflineDownloadsSettings.offlineSponsorblockInclude, OfflineDownloadsSettings.offlineVoiceOverInclude,
+            GeneralOverrideButtonsSettings.offlineLibrarySort),
     )
     val SHOW_OFFLINE_LIBRARY_BUTTON: Array<SettingsSection> = arrayOf(
         section(YouTubeSettingsPages.hookButtons, YouTubeSettingsStrings.sectionRevancedPreferenceScreenHookButtonsTitle, GeneralOverrideButtonsSettings.showOfflineLibraryButton),

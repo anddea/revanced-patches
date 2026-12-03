@@ -13,6 +13,7 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.feed.components
@@ -59,6 +60,7 @@ import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.reseam.patch.ExtMethod
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.after
+import app.morphe.patches.youtube.utils.playservice.is_21_41_or_greater
 import app.reseam.patch.before
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.methodRef
@@ -215,13 +217,16 @@ val feedComponentsPatch = patch(HIDE_FEED_COMPONENTS.title) {
 
         // region patch for hide mix playlists
 
-        val emptyComponent = ParseElementFromBufferFingerprintMatch4
+        val emptyComponent = if (is_21_41_or_greater) ParseElementFromBufferModernEmpty
+            else ParseElementFromBufferFingerprintMatch4
         val emptyComponentField = emptyComponent.next { opcode(Opcode.IGET_OBJECT) }.field()
-        ParseElementFromBufferFingerprintMatch0.before {
+        val filterMix: app.reseam.patch.CodeScope.() -> Unit = {
             whenTrue(FeedComponentsFilter.filterMixPlaylists(param(2))) {
                 returnValue(call(emptyComponent.callee(), param(0)).field(emptyComponentField))
             }
         }
+        if (is_21_41_or_greater) ParseElementFromBufferModernFingerprint.before(filterMix)
+        else ParseElementFromBufferFingerprintMatch0.before(filterMix)
 
         // endregion
 

@@ -43,7 +43,7 @@ import app.morphe.extension.shared.ui.Dim;
  * The selected button has a rounded indicator, which moves to the next selected button.
  */
 @SuppressWarnings("deprecation")
-public final class GlassCapsuleDrawable extends Drawable {
+public class GlassCapsuleDrawable extends Drawable {
 
     /**
      * What the app tells the drawable.
@@ -204,6 +204,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     private float shaderBottom = Float.NaN;
     private float shaderLeft = Float.NaN;
     private float shaderRight = Float.NaN;
+    private float shaderRadius = Float.NaN;
 
     @ColorInt
     private int fillColor;
@@ -455,6 +456,29 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
     }
 
+    private void updateShaders() {
+        final float radius = host.getCornerRadius(capsule);
+        if (capsule.top == shaderTop && capsule.bottom == shaderBottom
+                && capsule.left == shaderLeft && capsule.right == shaderRight && radius == shaderRadius) return;
+        shaderTop = capsule.top;
+        shaderBottom = capsule.bottom;
+        shaderLeft = capsule.left;
+        shaderRight = capsule.right;
+        shaderRadius = radius;
+        capsulePath.reset();
+        capsulePath.addRoundRect(capsule, radius, radius, Path.Direction.CW);
+
+        // Only made again when the size of the capsule or the colors change, not on every frame.
+        sheenPaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
+                sheenTopColor, Color.TRANSPARENT, Shader.TileMode.CLAMP));
+        strokePaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
+                strokeTopColor, strokeBottomColor, Shader.TileMode.CLAMP));
+        final float end = Math.min(0.5f, radius / capsule.width());
+        rimPaint.setShader(new LinearGradient(capsule.left, 0, capsule.right, 0,
+                new int[]{rimEndColor, rimMiddleColor, rimMiddleColor, rimEndColor},
+                new float[]{0, end, 1 - end, 1}, Shader.TileMode.CLAMP));
+    }
+
     private void updateFillPaint() {
         // The blurred background of the app is already tinted, unless the glass has a tint of its own.
         fillPaint.setColor(fillOverBlur && tintColor == 0 ? Color.TRANSPARENT : fillColor);
@@ -467,28 +491,7 @@ public final class GlassCapsuleDrawable extends Drawable {
             if (capsule.width() <= 0 || capsule.height() <= 0) return;
 
             final float radius = host.getCornerRadius(capsule);
-            updateShaders: {
-                if (capsule.top == shaderTop && capsule.bottom == shaderBottom
-                        && capsule.left == shaderLeft && capsule.right == shaderRight) break updateShaders;
-                shaderTop = capsule.top;
-                shaderBottom = capsule.bottom;
-                shaderLeft = capsule.left;
-                shaderRight = capsule.right;
-
-                final float shaderRadius = host.getCornerRadius(capsule);
-                capsulePath.reset();
-                capsulePath.addRoundRect(capsule, shaderRadius, shaderRadius, Path.Direction.CW);
-
-                // Only made again when the size of the capsule or the colors change, not on every frame.
-                sheenPaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
-                        sheenTopColor, Color.TRANSPARENT, Shader.TileMode.CLAMP));
-                strokePaint.setShader(new LinearGradient(0, capsule.top, 0, capsule.bottom,
-                        strokeTopColor, strokeBottomColor, Shader.TileMode.CLAMP));
-                final float end = Math.min(0.5f, shaderRadius / capsule.width());
-                rimPaint.setShader(new LinearGradient(capsule.left, 0, capsule.right, 0,
-                        new int[]{rimEndColor, rimMiddleColor, rimMiddleColor, rimEndColor},
-                        new float[]{0, end, 1 - end, 1}, Shader.TileMode.CLAMP));
-            }
+            updateShaders();
 
             // The dark player can end above the navigation bar, so the background of the window
             // would show around the capsule, which is white with the light theme.

@@ -6,15 +6,15 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.player.miniplayer.general
 
-import app.morphe.patches.shared.fallenInto
-import app.morphe.patches.youtube.utils.playservice.is_21_39_or_greater
-import app.morphe.extension.youtube.settings.PlayerMiniplayerSettings
 import app.morphe.extension.youtube.patches.player.bindings.MinimalMiniplayerPatch
 import app.morphe.extension.youtube.patches.player.bindings.MiniplayerPatch
+import app.morphe.extension.youtube.settings.PlayerMiniplayerSettings
+import app.morphe.patches.shared.fallenInto
 import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.overrideFeatureFlag
 import app.morphe.patches.shared.overrideResult
@@ -25,6 +25,8 @@ import app.morphe.patches.youtube.utils.playservice.is_20_37_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_04_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_29_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_32_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_39_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_45_or_greater
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.morphe.patches.youtube.utils.resourceid.sharedResourceIdPatch
 import app.morphe.patches.youtube.utils.seekbarOnDrawFingerprint
@@ -67,7 +69,7 @@ private fun MethodTarget.overrideReturns(override: app.reseam.patch.ExtMethod) =
 /** Replaces this number constant with the int [value], keeping its register. */
 private fun PointTarget.replaceConstant(value: Int) {
     val register = checkNotNull(instruction.regA) { "$this loads no register" }
-    method.method.replaceInstruction(index, buildInstructions { constInt(register.toInt(), value) }.single())
+    method.method.replaceInstruction(index, buildInstructions { constInt(register, value) }.single())
 }
 
 // YT uses "Miniplayer" without a space between 'mini' and 'player: https://support.google.com/youtube/answer/9162927.
@@ -137,7 +139,7 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
             overrideModernFlag(MINIPLAYER_DRAG_DROP_FEATURE_KEY, MiniplayerPatch.getMiniplayerDragAndDrop)
             settingArray += "SETTINGS: MINIPLAYER_DRAG_AND_DROP"
         } else {
-            // 21.39: the drag and drop flag is gone, the drag recogniser is always registered.
+            // 21.39: the drag and drop flag is gone, the drag recognizer is always registered.
             // Disable it by consuming no touch events at the start of its touch handler.
             val dragRecognizer = MiniplayerDragRecognizerFingerprint.all.firstOrNull()
             if (dragRecognizer == null) {
@@ -182,10 +184,24 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
                 log.warn("\"Initial size\" is not supported in this version. Use YouTube versions up to 21.39.")
             } else {
                 val minimum = sizeConstructor.modernMiniplayerMinimumSize()
-                minimum.next { opcode(Opcode.INVOKE_STATIC) }.next { opcode(Opcode.INVOKE_STATIC) }
-                    .captureArgumentAs("initialSize", 1)
-                    .before { capture("initialSize").assign(MiniplayerPatch.getMiniplayerDefaultSize(int(192))) }
-                minimum.replaceConstant(170)
+                if (is_21_45_or_greater) {
+                    // Both dp conversions are inlined and share a float constant on 21.45.
+                    val initial = minimum.next { opcode(Opcode.MUL_FLOAT_2ADDR) }
+                        .next { opcode(Opcode.MUL_FLOAT_2ADDR) }
+                    val register = requireNotNull(minimum.instruction.regA)
+                    initial.method.method.insertInstructions(initial.index, buildInstructions {
+                        constInt(register, 192)
+                        invokeRange(Opcode.INVOKE_STATIC_RANGE, MiniplayerPatch.getMiniplayerDefaultSize.ref, register, 1)
+                        moveResult(register, "I")
+                        reg2(Opcode.INT_TO_FLOAT, register, register)
+                    })
+                    minimum.replaceConstant(170.0f.toRawBits())
+                } else {
+                    minimum.next { opcode(Opcode.INVOKE_STATIC) }.next { opcode(Opcode.INVOKE_STATIC) }
+                        .captureArgumentAs("initialSize", 1)
+                        .before { capture("initialSize").assign(MiniplayerPatch.getMiniplayerDefaultSize(int(192))) }
+                    minimum.replaceConstant(170)
+                }
 
                 settingArray += "SETTINGS: MINIPLAYER_WIDTH_DIP"
             }
@@ -201,7 +217,8 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
         } else {
             // Skip YouTube's outline provider as upstream does: the glass bar owns its video outline.
             // Replacing the provider or disabling clipping here overrides the glass's rounded video.
-            val roundedCorners = MiniplayerRoundedCornersFingerprint.all.firstOrNull()
+            val roundedCorners = if (is_21_45_or_greater) MiniplayerRoundedCornersModernFingerprint.all.singleOrNull()
+                else MiniplayerRoundedCornersFingerprint.all.firstOrNull()
             if (roundedCorners == null) {
                 log.warn("\"Enable rounded corners\" is not supported in this version. Use YouTube versions up to 21.39.")
             } else {
@@ -250,7 +267,7 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
         }
 
         // the horizontal drag flag is gone in 21.39 and YouTube's
-        // built-in behaviour is on, so this hook is the only switch, and is always applied.
+        // built-in behavior is on, so this hook is the only switch, and is always applied.
         MiniplayerOffscreenHandlerFingerprintMatch1.after {
             whenTrue(MiniplayerPatch.getHorizontalDrag()) { returnVoid() }
         }

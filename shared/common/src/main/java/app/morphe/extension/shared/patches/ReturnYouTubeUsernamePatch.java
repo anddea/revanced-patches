@@ -61,8 +61,12 @@ public class ReturnYouTubeUsernamePatch {
                 return original;
             }
             String handle = original.toString();
+            if (!handle.startsWith("@") || handle.length() == 1) {
+                return original;
+            }
+            // Text without style runs does not pass through the prefetch hook.
+            ChannelRequest.fetchRequestIfNeeded(handle, YOUTUBE_API_KEY, RETURN_YOUTUBE_USERNAME_DISPLAY_FORMAT);
             if (fetchNeeded) {
-                ChannelRequest.fetchRequestIfNeeded(handle, YOUTUBE_API_KEY, RETURN_YOUTUBE_USERNAME_DISPLAY_FORMAT);
                 return original;
             }
             // If the username is not in the cache, put it in the cache.

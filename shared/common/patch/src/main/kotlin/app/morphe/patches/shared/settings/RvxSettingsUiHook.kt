@@ -42,9 +42,18 @@ fun PatchRuntime.installRvxSettingsUi(music: Boolean) {
     installSettingsSearch()
     installRvxSettingsAccent()
     val winterLogo = addWinterLogo()
-    AboutCard.aboutCard.target.after {
-        RvxSettingsUi.centerAbout(result, param(1), int(winterLogo))
+    val winterHat = addWinterHat()
+
+    SettingsScreen.settingsPage.target.point {
+        invokeVirtual { owner(UI); name("topBar") }
+    }.captureArgumentAs("title", 1).before {
+        capture("title").assign(RvxSettingsUi.settingsTitle(param(0), param(2), capture("title")))
     }
+
+    AboutCard.aboutCard.target.after {
+        RvxSettingsUi.centerAbout(result, param(1), int(winterLogo), int(winterHat))
+    }
+
     SettingsScreen.settingsPage.target.after {
         val page = result.callVirtual("Lapp/reseam/runtime/BuiltPage;", "getView", "()Landroid/view/View;")
         RvxWinterStyle.addSnow(page, param(0), param(1))

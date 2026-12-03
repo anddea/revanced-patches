@@ -9,6 +9,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.misc.backgroundplayback
@@ -32,6 +33,8 @@ import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.video.information.onCreateHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
+import app.morphe.patches.youtube.utils.playservice.is_21_41_or_greater
+import app.reseam.patch.classTarget
 import app.reseam.patch.after
 import app.reseam.patch.alwaysReturn
 import app.reseam.patch.dex.Opcode
@@ -39,6 +42,7 @@ import app.reseam.patch.dex.literal
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.returnType
 import app.reseam.patch.patch
+import app.reseam.patch.methods
 import app.reseam.patch.point
 import app.reseam.patch.points
 
@@ -69,9 +73,9 @@ val backgroundPlaybackPatch = patch(REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS.titl
         }
 
         // Enable background playback option in YouTube settings
-        BackgroundPlaybackSettingsFingerprint.points { where { methodRef?.returnType == "Z" } }.all[1]
-            .callee()
-            .alwaysReturn(true)
+        if (is_21_41_or_greater) BackgroundPlaybackSettingsModernGate.alwaysReturn(true)
+        else BackgroundPlaybackSettingsFingerprint.points { where { methodRef?.returnType == "Z" } }.all[1]
+            .callee().alwaysReturn(true)
 
         // Force allowing background play for Shorts.
         ShortsBackgroundPlaybackFeatureFlagFingerprint.point { literal(SHORTS_BACKGROUND_PLAYBACK_FEATURE_FLAG) }
@@ -83,7 +87,28 @@ val backgroundPlaybackPatch = patch(REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS.titl
             // Force the flag to false in each of them; otherwise use the legacy fingerprints.
             val inlinedFlagReads = BackgroundPlaybackManagerCairoFragmentInlinedFlagFingerprintMatch1.all
 
-            if (inlinedFlagReads.isNotEmpty()) {
+            if (is_21_41_or_greater) {
+                // The manager wiring is unconditional now. Remove only the two field operations,
+                // preserving the super calls and subscription cleanup in both lifecycle callbacks.
+                val managerField = BackgroundPlaybackCairoCloseStore.previous { opcode(Opcode.IGET_OBJECT) }.field()
+                val activeField = BackgroundPlaybackCairoCloseStore.field()
+                val lifecycle = classTarget("Cairo fragment lifecycle class") {
+                    BackgroundPlaybackManagerCairoFragmentParentFingerprint.method.classDef
+                }.methods("Cairo fragment lifecycle") { returns("V"); params() }
+                    .points {
+                        opcode(Opcode.INVOKE_SUPER)
+                        then { opcode(Opcode.IGET_OBJECT); field { owner(managerField.owner); name(managerField.name); type(managerField.type) } }
+                        then(within = 3) { opcode(Opcode.IPUT_OBJECT); field { owner(activeField.owner); name(activeField.name); type(activeField.type) } }
+                    }.all
+                check(lifecycle.size == 2) { "Expected both Cairo fragment lifecycle callbacks" }
+                lifecycle.forEach { store ->
+                    val method = store.method.method
+                    val storeIndex = store.index
+                    val managerIndex = store.previous { opcode(Opcode.IGET_OBJECT) }.index
+                    method.removeInstructions(storeIndex, 1)
+                    method.removeInstructions(managerIndex, 1)
+                }
+            } else if (inlinedFlagReads.isNotEmpty()) {
                 inlinedFlagReads.forEach { it.insertLiteralOverride(false) }
             } else {
                 arrayOf(

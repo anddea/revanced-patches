@@ -13,6 +13,7 @@ package app.morphe.extension.music.patches;
 
 import app.morphe.extension.music.settings.NavigationBarSettings;
 import android.graphics.Canvas;
+import android.graphics.Rect;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -34,6 +35,8 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.Map;
+import java.util.List;
+import java.util.ArrayList;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -119,6 +122,12 @@ public final class MusicGlassNavigationBar {
      * If the selected button has a rounded indicator.
      */
     private static boolean indicatorShown;
+    private static final int MINI_PLAYER = ResourceUtils.getIdentifier(ResourceType.ID, "mini_player");
+    private static final int NATIVE_MINIPLAYER_HEIGHT = ResourceUtils.getDimension("mini_player_height");
+    private static WeakReference<View> insetMiniplayer = new WeakReference<>(null);
+    private static final Map<View, FloatingButtonWatcher> watchedFloatingButtons = new WeakHashMap<>();
+    private static final Rect floatingButtonVisibleRect = new Rect();
+    private static final int[] layoutLocation = new int[2];
 
     /**
      * Height of the capsule, in percent of the height of the buttons the app lays out,
@@ -189,6 +198,8 @@ public final class MusicGlassNavigationBar {
      * recording it, such as the glass miniplayer, which then draws no backdrop of its own.
      */
     private static boolean recordingBackdrop;
+    private static final List<View> backdropSources = new ArrayList<>(1);
+    private static final RectF backdropArea = new RectF();
 
     private static final int PLAYER_PAGE = ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
 
@@ -330,7 +341,8 @@ public final class MusicGlassNavigationBar {
         try {
             if (currentContent.get() != content) {
                 currentContent = new WeakReference<>(content);
-                if (ENABLED) watchContent(content);
+                insetMiniplayer.clear();
+                watchContent(content);
             }
             // The glass miniplayer only blurs the page, which is not laid out behind it.
             if (!ENABLED) return height;
@@ -405,7 +417,12 @@ public final class MusicGlassNavigationBar {
                         content.getViewTreeObserver().removeOnGlobalLayoutListener(this);
                         return;
                     }
-                    final int room = isKeyboardShown(content) ? 0 : getContentRoom();
+                    View miniplayer = insetMiniplayer.get();
+                    if ((miniplayer == null || !miniplayer.isAttachedToWindow()) && MINI_PLAYER != 0) {
+                        View found = content.getRootView().findViewById(MINI_PLAYER);
+                        if (found != null) insetMiniplayer = new WeakReference<>(found);
+                    }
+                    final int room = !ENABLED || isKeyboardShown(content) ? 0 : getContentRoom();
                     updateListPadding(group, group, room, 0);
                 } catch (Exception ex) {
                     Logger.printException(() -> "Glass navigation bar list padding failure", ex);
@@ -414,19 +431,7 @@ public final class MusicGlassNavigationBar {
         };
         content.getViewTreeObserver().addOnGlobalLayoutListener(listener);
 
-        // The player can reset a floating button's margin during a touch. Restoring the extra
-        // room above requests another layout. Do not capture its old position into the glass
-        // backdrop before that layout completes, or the button briefly appears twice.
-        content.getViewTreeObserver().addOnPreDrawListener(new ViewTreeObserver.OnPreDrawListener() {
-            @Override
-            public boolean onPreDraw() {
-                if (currentContent.get() != content) {
-                    content.getViewTreeObserver().removeOnPreDrawListener(this);
-                    return true;
-                }
-                return !content.isLayoutRequested();
-            }
-        });
+
     }
 
     private static boolean isList(View view) {
@@ -452,7 +457,7 @@ public final class MusicGlassNavigationBar {
         if (id != View.NO_ID && (id == FLOATING_ACTION_BUTTON || id == EXTENDED_FLOATING_ACTION_BUTTON)) {
             // The floating button at the bottom of the page, such as New in the library
             // or Play in Liked music, is laid out above the miniplayer with its bottom margin.
-            setBottomRoom(view, room, true, true);
+            watchFloatingButton(content, view);
             return;
         }
         if (id != View.NO_ID && id == OVERLAY_ELEMENTS_CONTAINER) {
@@ -486,6 +491,143 @@ public final class MusicGlassNavigationBar {
         if (depth >= MAX_LIST_DEPTH || !(view instanceof ViewGroup group)) return;
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             updateListPadding(content, group.getChildAt(i), room, depth + 1);
+        }
+    }
+
+    /**
+     * Preserve native edge/snackbar margins and animations. Verify the laid-out rectangle too,
+     * including before the Library's asynchronous native miniplayer reserve arrives.
+     */
+    private static boolean insetFloatingButton(View content, View button,
+                                               MusicGlassFloatingButtonInsets.MarginState margins) {
+        if (!(button.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params)) return true;
+
+        int room = 0;
+        int minimumMargin = Integer.MIN_VALUE;
+        boolean violatesFloor = false;
+        if (!isKeyboardShown(content)) {
+            room = ENABLED ? getContentRoom(content) : 0;
+            content.getLocationInWindow(layoutLocation);
+            final int contentBottom = layoutLocation[1] + content.getHeight();
+            int obstacleTop = room > 0 ? contentBottom - room : Integer.MAX_VALUE;
+            View miniplayer = insetMiniplayer.get();
+            if (miniplayer != null && miniplayer.isAttachedToWindow() && miniplayer.isShown()
+                    && miniplayer.getAlpha() >= 0.85f && miniplayer.getHeight() > 0) {
+                miniplayer.getLocationInWindow(layoutLocation);
+                final int miniplayerTop = layoutLocation[1];
+                if (miniplayerTop > contentBottom / 2) {
+                    obstacleTop = Math.min(obstacleTop, miniplayerTop);
+                    room = MusicGlassFloatingButtonInsets.extraRoom(
+                            contentBottom, miniplayerTop, NATIVE_MINIPLAYER_HEIGHT, room);
+                }
+            }
+            if (obstacleTop != Integer.MAX_VALUE && button.getParent() instanceof View parent) {
+                // Exclude native show/hide translations and scale animations from the layout rectangle.
+                parent.getLocationInWindow(layoutLocation);
+                final int buttonBottom = layoutLocation[1] + button.getBottom() - parent.getScrollY();
+                final int edgeSpacing = Math.max(0, params.getMarginEnd());
+                violatesFloor = buttonBottom + edgeSpacing > obstacleTop
+                        && button.getGlobalVisibleRect(floatingButtonVisibleRect);
+                if (!button.isLayoutRequested()) {
+                    minimumMargin = MusicGlassFloatingButtonInsets.minimumMargin(
+                            params.bottomMargin, buttonBottom, obstacleTop, edgeSpacing);
+                }
+            }
+        }
+
+        final int target = margins.target(params.bottomMargin, room, minimumMargin);
+        final boolean changed = params.bottomMargin != target;
+        if (changed) {
+            params.bottomMargin = target;
+            button.setLayoutParams(params);
+        }
+        return margins.shouldDraw(changed, button.isLayoutRequested(), violatesFloor);
+    }
+
+    private static void watchFloatingButton(View content, View button) {
+        FloatingButtonWatcher existing = watchedFloatingButtons.get(button);
+        if (existing != null) {
+            if (existing.content.get() == content) {
+                existing.registerObserver();
+                return;
+            }
+            existing.dispose();
+        }
+
+        FloatingButtonWatcher watcher = new FloatingButtonWatcher(content, button);
+        watchedFloatingButtons.put(button, watcher);
+        button.addOnAttachStateChangeListener(watcher);
+        watcher.registerObserver();
+    }
+
+    private static final class FloatingButtonWatcher
+            implements ViewTreeObserver.OnPreDrawListener, View.OnAttachStateChangeListener {
+        private final WeakReference<View> content;
+        private final WeakReference<View> button;
+        private final MusicGlassFloatingButtonInsets.MarginState margins =
+                new MusicGlassFloatingButtonInsets.MarginState();
+        @Nullable
+        private ViewTreeObserver observer;
+
+        FloatingButtonWatcher(View content, View button) {
+            this.content = new WeakReference<>(content);
+            this.button = new WeakReference<>(button);
+        }
+
+        private void registerObserver() {
+            View current = button.get();
+            if (current == null || !current.isAttachedToWindow()) return;
+
+            ViewTreeObserver next = current.getViewTreeObserver();
+            if (observer == next) return;
+
+            removeObserver();
+            observer = next;
+            observer.addOnPreDrawListener(this);
+        }
+
+        private void removeObserver() {
+            if (observer != null) {
+                if (observer.isAlive()) observer.removeOnPreDrawListener(this);
+                observer = null;
+            }
+            margins.resetDrawCancellation();
+        }
+
+        private void dispose() {
+            removeObserver();
+            View current = button.get();
+            if (current != null) {
+                current.removeOnAttachStateChangeListener(this);
+                watchedFloatingButtons.remove(current);
+            }
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            registerObserver();
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            removeObserver();
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            View current = button.get();
+            View page = content.get();
+            if (current == null || page == null || currentContent.get() != page) {
+                dispose();
+                return true;
+            }
+            if (!current.isAttachedToWindow() || !current.isShown()) {
+                margins.resetDrawCancellation();
+                return true;
+            }
+
+            registerObserver();
+            return insetFloatingButton(page, current, margins);
         }
     }
 
@@ -928,7 +1070,7 @@ public final class MusicGlassNavigationBar {
         @Override
         public void drawBackdrop(Canvas canvas) {
             if (glassActive) {
-                backdrop = drawPageBehind(canvas, pivotBar, blurRadius, false, backdrop, "GlassNavigationBar");
+                backdrop = drawPageBehind(canvas, pivotBar, blurRadius, false, backdrop, "GlassNavigationBar", capsule);
             }
         }
     }
@@ -948,7 +1090,7 @@ public final class MusicGlassNavigationBar {
      */
     @Nullable
     static GlassBackdrop drawPageBehind(Canvas canvas, View target, float blurRadius, boolean pagesOnly,
-                                        @Nullable GlassBackdrop backdrop, String name) {
+                                        @Nullable GlassBackdrop backdrop, String name, Rect area) {
         if (blurRadius <= 0) return backdrop;
 
         View content = currentContent.get();
@@ -972,8 +1114,12 @@ public final class MusicGlassNavigationBar {
         }
         recordingBackdrop = true;
         try {
-            backdrop.draw(canvas, target, pagesOnly ? content : source, background);
+            backdropArea.set(area);
+            backdropArea.inset(-blurRadius, -blurRadius);
+            backdropSources.add(pagesOnly ? content : source);
+            backdrop.draw(canvas, target, backdropSources, backdropArea, background);
         } finally {
+            backdropSources.clear();
             recordingBackdrop = false;
         }
         return backdrop;

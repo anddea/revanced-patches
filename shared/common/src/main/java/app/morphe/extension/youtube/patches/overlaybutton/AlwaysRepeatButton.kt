@@ -120,4 +120,35 @@ object AlwaysRepeatButton {
         else imageView?.clearColorFilter()
     }
 
+
+    @JvmStatic
+    fun toggleRepeat() {
+        if (alwaysRepeatPause.value) {
+            showToastShort(YouTubeSettingsStrings.revancedOverlayButtonNotAllowedWarning)
+            return
+        }
+        alwaysRepeat.value = !alwaysRepeat.value
+        instance?.imageView()?.let(::updateRepeatState)
+    }
+
+    @JvmStatic
+    fun toggleRepeatPause() {
+        alwaysRepeat.value = true
+        alwaysRepeatPause.value = !alwaysRepeatPause.value
+        instance?.imageView()?.let(::updateRepeatState)
+    }
+
+    @JvmStatic
+    fun updateRepeatState(view: ImageView) {
+        view.isSelected = alwaysRepeat.value
+        view.colorFilter = if (alwaysRepeatPause.value) cf else null
+    }
+
+    @JvmStatic
+    fun activatedTint(view: View): Int? {
+        val attr = app.morphe.extension.shared.utils.ResourceUtils.getAttrIdentifier("ytCallToAction")
+        val value = android.util.TypedValue()
+        if (attr == 0 || !view.context.theme.resolveAttribute(attr, value, true)) return null
+        return if (value.type in android.util.TypedValue.TYPE_FIRST_COLOR_INT..android.util.TypedValue.TYPE_LAST_COLOR_INT) value.data else null
+    }
 }

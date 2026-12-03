@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.utils.pip
@@ -102,4 +103,18 @@ internal val pipPlaybackModernV2FingerprintMatch2 = pipPlaybackModernV2Fingerpri
     opcode(Opcode.INVOKE_VIRTUAL)
     then { opcode(Opcode.MOVE_RESULT) }
     then { opcode(Opcode.IF_NEZ) }
+}
+
+// 21.45 makes the eligibility helper private and branches on false.
+internal val pipPlaybackModernV3Fingerprint = method("pipPlaybackModernV3Fingerprint") {
+    returns("Z")
+    params("Landroid/view/View;")
+    stringsContaining("Error entering picture and picture")
+    opcodeSequence(Opcode.INVOKE_DIRECT, Opcode.MOVE_RESULT, Opcode.IF_EQZ)
+}
+
+internal val pipPlaybackModernV3FingerprintMatch2 = pipPlaybackModernV3Fingerprint.point {
+    opcode(Opcode.INVOKE_DIRECT)
+    then { opcode(Opcode.MOVE_RESULT) }
+    then { opcode(Opcode.IF_EQZ) }
 }

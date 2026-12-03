@@ -7,6 +7,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.extension.youtube.patches.player;
@@ -18,6 +19,7 @@ import static app.morphe.extension.shared.utils.Utils.hideViewUnderCondition;
 import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.GradientDrawable;
@@ -51,6 +53,8 @@ import java.lang.reflect.Array;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
@@ -1385,26 +1389,24 @@ public class PlayerPatch {
         );
     }
 
-    private static final int timestampClickListenerTag =
-            ResourceUtils.getStringIdentifier("revanced_replace_time_stamp_action_title");
-
     /**
      * Retains YouTube's remaining-time action before the timestamp menu replaces it.
      * Hooked at the native listener assignment, avoiding reflection into Android views.
      */
     @Export
     public static void setTimestampClickListener(View view, View.OnClickListener original) {
-        if (original == null
-                || !PlayerSeekbarSettings.appendTimeStampInformation.getValue()
-                || !PlayerSeekbarSettings.replaceTimeStampAction.getValue()) {
-            view.setTag(timestampClickListenerTag, null);
-            view.setOnClickListener(original);
-            return;
-        }
+        TimestampClickListener.bind(view, original, PlayerSeekbarSettings.appendTimeStampInformation.getValue()
+                && PlayerSeekbarSettings.replaceTimeStampAction.getValue());
+    }
 
-        TimestampClickListener listener = new TimestampClickListener(view, original);
-        view.setTag(timestampClickListenerTag, listener);
-        view.setOnClickListener(listener);
+    @Export
+    public static void onSeekbarTouch(MotionEvent event) {
+        TimestampClickListener.onSeekbarTouch(event.getActionMasked(), event.getRawY());
+    }
+
+    @Export
+    public static boolean performSeekbarClick(View view) {
+        return TimestampClickListener.performSeekbarClick(view);
     }
 
     @Export
@@ -1426,12 +1428,15 @@ public class PlayerPatch {
             // Some player layouts nest timestamps_inner_container inside the native
             // timestamps_container. Bind the tapped parent to the ancestor's action.
             View nativeContainer = containerView;
-            while (!(nativeContainer.getTag(timestampClickListenerTag) instanceof TimestampClickListener listener)) {
+            TimestampClickListener listener;
+            while ((listener = TimestampClickListener.find(nativeContainer)) == null) {
                 if (!(nativeContainer.getParent() instanceof View parent)) return;
                 nativeContainer = parent;
             }
 
-            listener.showMenu = true;
+            listener.setMenuText(view);
+            nativeContainer.setOnTouchListener(listener);
+            containerView.setOnTouchListener(listener);
             containerView.setOnClickListener(listener);
         }
     }
@@ -1441,15 +1446,69 @@ public class PlayerPatch {
      * and invokes YouTube's original action to toggle elapsed and remaining time.
      * The listener survives timestamp refreshes so they cannot reset a pending tap.
      */
-    private static final class TimestampClickListener implements View.OnClickListener {
+    static final class TimestampClickListener implements View.OnClickListener, View.OnTouchListener {
+        // Main-thread callbacks only. Weak values avoid retaining the native listener's view graph.
+        private static final Map<View, WeakReference<TimestampClickListener>> listeners = new WeakHashMap<>();
+        private static float seekbarDownY = Float.NaN;
+        private static float seekbarY = Float.NaN;
+
+        static void onSeekbarTouch(int action, float screenY) {
+            if (action == MotionEvent.ACTION_DOWN) seekbarDownY = screenY;
+            seekbarY = screenY;
+            if (action == MotionEvent.ACTION_CANCEL) seekbarDownY = Float.NaN;
+        }
+
+        static boolean performSeekbarClick(View view) {
+            TimestampClickListener listener = find(view);
+            View text = listener == null || listener.menuText == null ? null : listener.menuText.get();
+            if (text != null) {
+                // YouTube forwards taps from the time bar with performClick(), bypassing
+                // OnTouchListener. Its hit area includes padding over the progress line.
+                Rect bounds = new Rect();
+                if (!text.getGlobalVisibleRect(bounds, null)) return false;
+                // Global visible bounds use root coordinates; the motion event uses screen coordinates.
+                int[] rootLocation = new int[2];
+                text.getRootView().getLocationOnScreen(rootLocation);
+                int top = bounds.top + rootLocation[1];
+                int bottom = bounds.bottom + rootLocation[1];
+                if (!(top <= seekbarDownY && seekbarDownY < bottom
+                        && top <= seekbarY && seekbarY < bottom)) {
+                    return false;
+                }
+            }
+            return view.performClick();
+        }
+
+        static void bind(View view, View.OnClickListener original, boolean enabled) {
+            if (original == null || !enabled) {
+                listeners.remove(view);
+                view.setOnClickListener(original);
+                return;
+            }
+            TimestampClickListener listener = new TimestampClickListener(view, original);
+            listeners.put(view, new WeakReference<>(listener));
+            view.setOnClickListener(listener);
+        }
+
+        @Nullable
+        static TimestampClickListener find(View view) {
+            WeakReference<TimestampClickListener> listener = listeners.get(view);
+            return listener == null ? null : listener.get();
+        }
+
         private final View.OnClickListener original;
         private final WeakReference<View> nativeView;
         private Runnable pendingClick;
-        private boolean showMenu;
+        private WeakReference<View> menuText;
+        private boolean ignoreTouch;
 
         private TimestampClickListener(View view, View.OnClickListener original) {
             this.original = original;
             nativeView = new WeakReference<>(view);
+        }
+
+        void setMenuText(View text) {
+            menuText = new WeakReference<>(text);
         }
 
         private void invokeOriginal() {
@@ -1458,8 +1517,31 @@ public class PlayerPatch {
         }
 
         @Override
+        public boolean onTouch(View view, MotionEvent event) {
+            View text = menuText == null ? null : menuText.get();
+            if (text == null) return false;
+            int[] location = new int[2];
+            text.getLocationOnScreen(location);
+            return consumeTouch(event.getActionMasked(), event.getRawY(),
+                    location[1], location[1] + text.getHeight());
+        }
+
+        boolean consumeTouch(int action, float screenY, int textTop, int textBottom) {
+            if (action == MotionEvent.ACTION_DOWN) {
+                // The timestamp container's padding overlaps the progress line.
+                // A disabled seekbar lets those touches reach this container.
+                ignoreTouch = screenY < textTop || screenY >= textBottom;
+            }
+            boolean consumed = ignoreTouch;
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                ignoreTouch = false;
+            }
+            return consumed;
+        }
+
+        @Override
         public void onClick(View view) {
-            if (!showMenu) {
+            if (menuText == null || menuText.get() == null) {
                 invokeOriginal();
                 return;
             }

@@ -1,5 +1,6 @@
 package app.morphe.extension.youtube.utils;
 
+import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.reseam.runtime.SettingValue;
 
 import app.reseam.runtime.ToggleValue;
@@ -317,6 +318,10 @@ public class ExtendedUtils extends PackageUtils {
                 onDismissListener.onDismiss(d);
             }
         });
+
+        if (GlassMenusPatch.isPatchIncluded()) {
+            GlassMenusPatch.onSlideDialog(dialog, mainLayout, mContext);
+        }
 
         dialog.show(); // Display the dialog.
     }

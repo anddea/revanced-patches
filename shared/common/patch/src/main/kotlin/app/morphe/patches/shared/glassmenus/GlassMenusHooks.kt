@@ -9,6 +9,7 @@ package app.morphe.patches.shared.glassmenus
 
 import app.morphe.extension.shared.patches.glassmenus.bindings.GlassMenusPatch
 import app.morphe.extension.shared.settings.GlassMenusSettings
+import app.morphe.extension.shared.settings.SharedPreferenceIcons
 import app.morphe.extension.shared.settings.SharedSettingsStrings
 import app.morphe.patches.shared.drawable.addDrawableColorObserver
 import app.morphe.patches.shared.mapping.ResourceType
@@ -45,11 +46,14 @@ fun glassMenusSettings(parent: SettingsPage) = section(
         SharedSettingsStrings.morpheGlassMenusScreenTitle,
         parent = parent,
         order = 20,
+        icon = SharedPreferenceIcons.icon("morphe_glass_menus_screen"),
     ),
     GlassMenusSettings.glassMenus,
     GlassMenusSettings.glassMenusOpacity,
     GlassMenusSettings.glassMenusBlur,
     GlassMenusSettings.glassMenusDim,
+    GlassMenusSettings.glassMenusVideoTint,
+    GlassMenusSettings.glassMenusVideoRate,
 )
 
 fun PatchRuntime.installGlassMenusHooks() {
@@ -57,6 +61,8 @@ fun PatchRuntime.installGlassMenusHooks() {
         .method("onAttachedToWindow").before {
             GlassMenusPatch.onBottomSheetDialog(thisObject)
         }
+    classTarget("Material bottom sheet dialog") { bottomSheetLayout.method.classDef }
+        .method("onStart").before { GlassMenusPatch.onBottomSheetStarting(thisObject) }
     val dialogShown = fragmentDialogStart.points {
         invokeVirtual { owner("Landroid/app/Dialog;"); name("show") }
         then(within = 5) { invokeVirtual { owner("Landroid/app/Dialog;"); name("getWindow") } }
@@ -64,6 +70,9 @@ fun PatchRuntime.installGlassMenusHooks() {
     }.single()
         .previous { invokeVirtual { owner("Landroid/app/Dialog;"); name("getWindow") } }
         .previous { invokeVirtual { owner("Landroid/app/Dialog;"); name("show") } }
+    dialogShown.captureArgumentAs("dialog", 0).before {
+        GlassMenusPatch.onDialogBeforeShow(capture("dialog"))
+    }
     dialogShown.captureArgumentAs("dialog", 0).after {
         GlassMenusPatch.onDialogShown(capture("dialog"))
     }
@@ -72,6 +81,8 @@ fun PatchRuntime.installGlassMenusHooks() {
     enabledWhile(GlassMenusSettings.glassMenusOpacity, GlassMenusSettings.glassMenus)
     enabledWhile(GlassMenusSettings.glassMenusBlur, GlassMenusSettings.glassMenus)
     enabledWhile(GlassMenusSettings.glassMenusDim, GlassMenusSettings.glassMenus)
+    enabledWhile(GlassMenusSettings.glassMenusVideoTint, GlassMenusSettings.glassMenus)
+    enabledWhile(GlassMenusSettings.glassMenusVideoRate, GlassMenusSettings.glassMenus)
     addDrawableColorObserver(GlassMenusPatch.onLithoBackgroundColor)
     GlassMenusPatch.isPatchIncluded.target.alwaysReturn(true)
 }

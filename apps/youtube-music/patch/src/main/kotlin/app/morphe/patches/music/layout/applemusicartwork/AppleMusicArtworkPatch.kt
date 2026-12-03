@@ -58,7 +58,7 @@ val appleMusicArtworkPatch = patch(MusicPatchStrings.appleMusicAnimatedArtwork) 
     description(MusicPatchStrings.appleMusicAnimatedArtworkDescription)
     enabledByDefault(false)
     dependsOn(sharedExtensionPatch, settingsPatch, sharedResourceIdPatch, morpheOrderPatch)
-    compatibleWith(YOUTUBE_MUSIC_PACKAGE_NAME("9.40.51", "9.15.51"))
+    compatibleWith(YOUTUBE_MUSIC_PACKAGE_NAME("9.45.51", "9.40.51", "9.15.51"))
 
     settings(musicSettings) { rows.sections() }
 

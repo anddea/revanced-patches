@@ -3,6 +3,8 @@ package app.morphe.extension.shared.settings
 import android.content.ComponentName
 import android.content.Context
 import android.content.pm.PackageManager
+import android.graphics.Canvas
+import android.graphics.Paint
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.text.SpannableStringBuilder
@@ -52,12 +54,42 @@ object AppearancePreviews {
             } ?: return@Array title
             thumbnail.setBounds(0, 0, size, size)
             SpannableStringBuilder("   ").append(title).apply {
-                setSpan(ImageSpan(thumbnail, ImageSpan.ALIGN_CENTER), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(CenteredPreviewSpan(thumbnail), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
     }
 
-    private fun launcherIcon(context: Context, value: String): Drawable? {
+    /** Align previews with the font, independently of the extra line height they require. */
+    private class CenteredPreviewSpan(drawable: Drawable) : ImageSpan(drawable) {
+        override fun getSize(
+            paint: Paint, text: CharSequence, start: Int, end: Int, fm: Paint.FontMetricsInt?,
+        ): Int {
+            val bounds = drawable.bounds
+            if (fm != null) {
+                paint.getFontMetricsInt(fm)
+                val center = (fm.ascent + fm.descent) / 2f
+                fm.ascent = minOf(fm.ascent, kotlin.math.floor(center - bounds.height() / 2f).toInt())
+                fm.descent = maxOf(fm.descent, kotlin.math.ceil(center + bounds.height() / 2f).toInt())
+                fm.top = minOf(fm.top, fm.ascent)
+                fm.bottom = maxOf(fm.bottom, fm.descent)
+            }
+            return bounds.width()
+        }
+
+        override fun draw(
+            canvas: Canvas, text: CharSequence, start: Int, end: Int,
+            x: Float, top: Int, y: Int, bottom: Int, paint: Paint,
+        ) {
+            val metrics = paint.fontMetrics
+            val previewTop = y + (metrics.ascent + metrics.descent - drawable.bounds.height()) / 2f
+            val saveCount = canvas.save()
+            canvas.translate(x, previewTop)
+            drawable.draw(canvas)
+            canvas.restoreToCount(saveCount)
+        }
+    }
+
+    internal fun launcherIcon(context: Context, value: String): Drawable? {
         val pkg = context.packageName
         // Every icon has a numbered alias, including icons that are currently disabled.
         val alias = ComponentName(pkg, "$pkg.morphe_${value}_1")

@@ -7,7 +7,6 @@
 
 package app.morphe.patches.youtube.layout.playbackinfeeds
 
-import app.morphe.extension.youtube.settings.FeedSettings
 import app.morphe.extension.youtube.patches.bindings.PlaybackInFeedsControllerAccess
 import app.morphe.extension.youtube.patches.bindings.PlaybackInFeedsPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
@@ -17,9 +16,9 @@ import app.morphe.patches.youtube.utils.settings.SettingsRows
 import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.reseam.patch.after
+import app.reseam.patch.appEntry
 import app.reseam.patch.method
 import app.reseam.patch.patch
-import app.reseam.patch.settings.onChange
 
 private val rows = SettingsRows()
 
@@ -44,7 +43,7 @@ val playbackInFeedsPatch = patch(PLAYBACK_IN_FEEDS.title) {
         )
         PLAYBACK_IN_FEEDS.markIncluded()
 
-        onChange(FeedSettings.playbackInFeeds) { PlaybackInFeedsPatch.applySelectedMode() }
+        appEntry { PlaybackInFeedsPatch.initialize() }
 
         // The class is found using the setting of YouTube itself,
         // since the class and its methods are obfuscated.

@@ -102,6 +102,8 @@ val seekbarComponentsPatch = patch(SEEKBAR_COMPONENTS.title) {
 
     execute {
 
+        installBufferedSeekbar()
+
         var settingArray = arrayOf(
             "PREFERENCE_SCREEN: PLAYER",
             "SETTINGS: SEEKBAR_COMPONENTS"
@@ -113,10 +115,19 @@ val seekbarComponentsPatch = patch(SEEKBAR_COMPONENTS.title) {
         // that the same handler gets on 21.04+.
         val updatePointMethod = checkNotNull(SeekbarUpdatePointFingerprintMatch1.instruction.methodRef)
         SeekbarHandlerOnTouchFingerprint.before {
+            PlayerPatch.onSeekbarTouch(param(0))
             val point = newInstance("Landroid/graphics/Point;")
             thisObject.callInterface(updatePointMethod.definingClass, updatePointMethod.name, updatePointMethod.proto, point)
             SeekbarThumbnailPreviewPatch.updateThumbnailPreview(thisObject, param(0), point)
         }
+
+        // The time bar forwards non-scrubbing taps to overlay controls with performClick(),
+        // bypassing their touch listeners. Restrict timestamp clicks to the text row.
+        val forwardedClicks = SeekbarHandlerOnTouchFingerprint.points {
+            invokeVirtual { name("performClick"); params(); returns("Z") }
+        }.all
+        check(forwardedClicks.isNotEmpty()) { "Seekbar forwarded click not found" }
+        forwardedClicks.forEach { it.redirectTo(PlayerPatch.performSeekbarClick) }
 
         // region patch for enable seekbar tapping patch
 
@@ -204,6 +215,12 @@ val seekbarComponentsPatch = patch(SEEKBAR_COMPONENTS.title) {
         playerSeekbarColorFingerprint.overrideColorAfter(inlineTimeBarColorizedBarPlayedColorDark)
         playerSeekbarColorFingerprint.overrideColorAfter(inlineTimeBarPlayedNotHighlightedColor)
         ShortsSeekbarColorFingerprint.overrideColorAfter(reelTimeBarPlayedColor)
+
+        if (is_21_21_or_greater) {
+            ShortsWhiteSeekbarFeatureFlagFingerprint.forEach {
+                point { literal(SHORTS_WHITE_SEEKBAR_FEATURE_FLAG) }.insertLiteralOverride(false)
+            }
+        }
 
         ControlsOverlayStyleFingerprintMatch0.next { }.callee().before {
             param(0).assign(SeekbarColorPatch.getVideoPlayerSeekbarClickedColor(param(0)))

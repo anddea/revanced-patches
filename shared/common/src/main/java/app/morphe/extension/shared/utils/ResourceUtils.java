@@ -1,3 +1,5 @@
+/* Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03. */
+
 package app.morphe.extension.shared.utils;
 
 import android.app.Activity;
@@ -27,7 +29,8 @@ public class ResourceUtils extends Utils {
     public static Context getActivityOrContext() {
         if (useActivityContextIfAvailable) {
             Activity activity = getActivity();
-            if (activity != null) {
+            // Constructor hooks can publish the Activity before Android attaches its base context.
+            if (activity != null && activity.getBaseContext() != null) {
                 return activity;
             }
         }

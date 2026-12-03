@@ -8,6 +8,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import app.morphe.extension.shared.patches.SettingsNamePatch
 import app.reseam.runtime.Export
 import app.reseam.runtime.ReseamBundle
 import app.reseam.runtime.ui.SliderView
@@ -22,6 +23,11 @@ object RvxSettingsUi {
 
     @JvmStatic
     @Export
+    fun settingsTitle(bundle: ReseamBundle, pageId: String, title: CharSequence?): CharSequence? =
+        if (owns(bundle.name) && pageId.isEmpty()) SettingsNamePatch.getSettingsName() else title
+
+    @JvmStatic
+    @Export
     fun exportFileName(context: Context, bundle: ReseamBundle, defaultName: String): String {
         if (!owns(bundle.name)) return defaultName
         val app = context.applicationInfo.loadLabel(context.packageManager)
@@ -31,33 +37,54 @@ object RvxSettingsUi {
 
     @JvmStatic
     @Export
-    fun centerAbout(card: View, bundle: ReseamBundle, winterLogo: Int) {
+    fun centerAbout(card: View, bundle: ReseamBundle, winterLogo: Int, winterHat: Int) {
         if (!owns(bundle.name) || card !is LinearLayout) return
+
         val identity = card.getChildAt(0) as? LinearLayout ?: return
-        val labels = identity.getChildAt(identity.childCount - 1) as? LinearLayout ?: return
+        val brand = (identity.getChildAt(0) as? LinearLayout) ?: identity
+
+        // The brand row contains the optional logo followed by its title.
+        for (i in 0 until brand.childCount) {
+            val title = brand.getChildAt(i) as? TextView ?: continue
+            title.text = SettingsNamePatch.getSettingsName()
+            break
+        }
+
         identity.orientation = LinearLayout.VERTICAL
         identity.gravity = Gravity.CENTER_HORIZONTAL
         identity.layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
         )
-        (identity.getChildAt(0) as? ImageView)?.apply {
-            RvxWinterStyle.bindLogo(this, bundle, winterLogo)
+
+        brand.orientation = LinearLayout.VERTICAL
+        brand.gravity = Gravity.CENTER_HORIZONTAL
+        (brand.getChildAt(0) as? ImageView)?.apply {
+            RvxWinterStyle.bindLogo(this, bundle, winterLogo, winterHat)
             scaleType = ImageView.ScaleType.FIT_CENTER
             (layoutParams as? LinearLayout.LayoutParams)?.apply {
-                width = (width * 1.5f + 0.5f).toInt()
-                height = (height * 1.5f + 0.5f).toInt()
+                width = (72 * card.resources.displayMetrics.density + 0.5f).toInt()
+                height = width
+                gravity = Gravity.CENTER_HORIZONTAL
+                marginStart = 0
                 marginEnd = 0
                 bottomMargin = (8 * card.resources.displayMetrics.density + 0.5f).toInt()
             }
         }
-        labels.gravity = Gravity.CENTER_HORIZONTAL
-        for (i in 0 until labels.childCount) {
-            (labels.getChildAt(i) as? TextView)?.apply {
-                gravity = Gravity.CENTER
-                textAlignment = View.TEXT_ALIGNMENT_CENTER
+
+        fun centerLabels(group: LinearLayout) {
+            group.gravity = Gravity.CENTER_HORIZONTAL
+            for (i in 0 until group.childCount) {
+                val child = group.getChildAt(i)
+                if (child is LinearLayout) centerLabels(child)
+                (child as? TextView)?.apply {
+                    gravity = Gravity.CENTER
+                    textAlignment = View.TEXT_ALIGNMENT_CENTER
+                }
             }
         }
+        centerLabels(identity)
+
         // The RVX About card always has its social links immediately after the identity block.
         (card.getChildAt(1) as? LinearLayout)?.let { links ->
             links.gravity = Gravity.CENTER_HORIZONTAL

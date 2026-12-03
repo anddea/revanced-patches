@@ -330,7 +330,7 @@ public enum SegmentCategory {
      * <a href="https://github.com/ReVanced/revanced-patches/issues/5985">revanced-patches#5985</a>
      */
     public SpannableString getTitleWithColorDot() {
-        SpannableString dotSpan = new SpannableString(COLOR_DOT_STRING + " " + title);
+        SpannableString dotSpan = new SpannableString(COLOR_DOT_STRING + " " + title.get());
         dotSpan.setSpan(new ForegroundColorSpan(color), 0, 1,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE);
         return dotSpan;

@@ -11,6 +11,9 @@ fun sharedExtensionPatch(
     vararg hooks: ExtensionHook,
 ) = patch {
     execute {
+        // The shared extension is dexed for API 26. Legacy Music APKs still advertise API 21;
+        // keep installation requirements and APK v2 signature verification consistent with the code.
+        if ((manifest.minSdkVersion ?: 1u) < 26u) manifest.setMinSdk(26u)
         hooks.forEach { it.install() }
     }
 

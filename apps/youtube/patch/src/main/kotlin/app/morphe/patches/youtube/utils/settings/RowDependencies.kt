@@ -17,6 +17,7 @@ import app.morphe.extension.youtube.settings.GeminiSettings
 import app.morphe.extension.youtube.settings.GeneralAccountMenuSettings
 import app.morphe.extension.youtube.settings.GeneralCustomFilterSettings
 import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings
+import app.morphe.extension.youtube.settings.OfflineDownloadsSettings
 import app.morphe.extension.youtube.settings.GeneralOverrideButtonsSettings
 import app.morphe.extension.youtube.settings.GeneralSettings
 import app.morphe.extension.youtube.settings.GeneralToolbarSettings
@@ -131,6 +132,24 @@ internal fun enableRowsLikeRvx() {
     enabledWhile(VideoQualitySettings.rememberVideoQualityShortsLastSelectedToast, VideoQualitySettings.rememberVideoQualityShortsLastSelected)
     enabledWhile(PlayerActionButtonsSettings.remixButtonIndex, PlayerActionButtonsSettings.hideActionButtonIndex)
     enabledWhile(GeneralOverrideButtonsSettings.replaceDownloadsPage, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineUseYoutubePlayer, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineCodecH264, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineCodecVp9, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineCodecAv1, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineAudioOpus, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineAudioAac, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineMinHeight, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineMaxHeight, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineShowFormatIds, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineShowOptionIcons, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineVideoFolder, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineAudioFolder, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineThumbnailFolder, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineSaveThumbnail, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.offlineFileNameVideoId, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.markDownloadsAsWatched, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.doubleTapSeekBackward, GeneralOverrideButtonsSettings.inAppDownloader)
+    enabledWhile(OfflineDownloadsSettings.doubleTapSeekForward, GeneralOverrideButtonsSettings.inAppDownloader)
     enabledWhile(PlayerSeekbarSettings.replaceTimeStampAction, PlayerSeekbarSettings.appendTimeStampInformation)
     enabledWhile(BaseAppSettings.returnYoutubeUsernameDisplayFormat, BaseAppSettings.returnYoutubeUsernameEnabled)
     enabledWhile(BaseAppSettings.returnYoutubeUsernameYoutubeDataApiV3DeveloperKey, BaseAppSettings.returnYoutubeUsernameEnabled)

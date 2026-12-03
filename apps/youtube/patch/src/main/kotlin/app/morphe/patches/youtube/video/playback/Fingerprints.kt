@@ -7,6 +7,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.video.playback
@@ -301,27 +302,7 @@ internal val AudioOffloadEnabledFingerprint = methods("AudioOffloadEnabledFinger
 /**
  * Older audio offload checks merge the false result before returning instead of using three returns.
  */
-internal val LegacyAudioOffloadEnabledFingerprint = method("LegacyAudioOffloadEnabledFingerprint") {
-    inClass(AudioOffloadVariableRateSupportedFingerprint)
-    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
-    returns("Z")
-    params()
-    opcodeSequence(
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.MOVE_RESULT_OBJECT,
-        Opcode.IGET_BOOLEAN,
-        Opcode.CONST_4,
-        Opcode.IF_NEZ,
-        Opcode.IGET_BOOLEAN,
-        Opcode.CONST_4,
-        Opcode.IF_NEZ,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.MOVE_RESULT_OBJECT,
-        Opcode.IGET_BOOLEAN,
-        Opcode.IF_NEZ,
-        Opcode.GOTO,
-        Opcode.RETURN,
-        Opcode.MOVE,
-        Opcode.RETURN
-    )
-}
+internal val LegacyAudioOffloadEnabledFingerprint = method("audio offload variable-rate check") {
+        inClass(AudioOffloadVariableRateSupportedFingerprint)
+        returns("Z"); params(); strings("offloadVariableRateSupported")
+    }.point { invokeVirtual { params(); returns("Z") } }.callee()

@@ -498,7 +498,7 @@ public final class DownloadActionsPatch {
     @Export
     public static String inAppPlaylistDownloadButtonOnClick(String playlistId) {
         try {
-            if (!InAppDownloadsPatch.isEnabled() && OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON && StringUtils.isNotEmpty(playlistId)) {
+            if (!InAppDownloadsPatch.isEnabled() && (OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON || GeneralOverrideButtonsSettings.inAppDownloader.getValue()) && StringUtils.isNotEmpty(playlistId)) {
                 launchPlaylistExternalDownloader(playlistId);
                 return "";
             }
@@ -518,7 +518,7 @@ public final class DownloadActionsPatch {
     @Export
     public static boolean inAppPlaylistDownloadMenuOnClick(String playlistId) {
         try {
-            if (!InAppDownloadsPatch.isEnabled() && OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON && StringUtils.isNotEmpty(playlistId)) {
+            if (!InAppDownloadsPatch.isEnabled() && (OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON || GeneralOverrideButtonsSettings.inAppDownloader.getValue()) && StringUtils.isNotEmpty(playlistId)) {
                 launchPlaylistExternalDownloader(playlistId);
                 return true;
             }
@@ -533,7 +533,7 @@ public final class DownloadActionsPatch {
      */
     @Export
     public static boolean overridePlaylistDownloadButtonVisibility(boolean original) {
-        return OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON || original;
+        return OVERRIDE_PLAYLIST_DOWNLOAD_BUTTON || GeneralOverrideButtonsSettings.inAppDownloader.getValue() || original;
     }
 
 }

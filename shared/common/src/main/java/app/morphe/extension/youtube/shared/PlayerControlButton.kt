@@ -45,6 +45,9 @@ class PlayerControlButton(
     private val visibilityCheck: PlayerControlButtonVisibility
     private var isVisible: Boolean
     private var lastTimeSetVisible: Long = 0L
+    private val overlayRowRef: WeakReference<ScrollableOverlayButtonsContainer?>
+    private val overlaySync = OverlayButtonSync()
+    private var followingFullscreen = false
 
     init {
         val imageView =
@@ -66,6 +69,20 @@ class PlayerControlButton(
         visibilityCheck = buttonVisibility
         buttonRef = WeakReference<ImageView?>(imageView)
         isVisible = false
+        overlayRowRef = WeakReference(
+            generateSequence(imageView.parent as? View) { it.parent as? View }
+                .filterIsInstance<ScrollableOverlayButtonsContainer>().firstOrNull()
+        )
+        if (overlayRowRef.get() != null) {
+            imageView.viewTreeObserver.addOnPreDrawListener {
+                try {
+                    syncWithFullscreen()
+                } catch (ex: Exception) {
+                    Logger.printException({ "Could not synchronize overlay button" }, ex)
+                }
+                true
+            }
+        }
 
         // Update the visibility after the player type changes.
         // This ensures that button animations are cleared and their states are updated correctly
@@ -115,6 +132,7 @@ class PlayerControlButton(
     fun setVisibilityNegatedImmediate() {
         try {
             Utils.verifyOnMainThread()
+            if (syncWithFullscreen()) return
             if (PlayerControlsVisibility.current != PlayerControlsVisibility.PLAYER_CONTROLS_VISIBILITY_HIDDEN) {
                 return
             }
@@ -153,6 +171,7 @@ class PlayerControlButton(
     }
 
     fun setVisibilityImmediate(visible: Boolean) {
+        if (syncWithFullscreen()) return
         if (visible) {
             // Fix button flickering, by pushing this call to the back of
             // the main thread and letting other layout code run first.
@@ -163,6 +182,7 @@ class PlayerControlButton(
     }
 
     fun setVisibility(visible: Boolean, animated: Boolean) {
+        if (syncWithFullscreen()) return
         // Ignore this call, otherwise with full screen thumbnails the buttons are visible while seeking.
         if (visible && !animated) return
 
@@ -171,6 +191,7 @@ class PlayerControlButton(
 
     private fun privateSetVisibility(visible: Boolean, animated: Boolean) {
         try {
+            if (syncWithFullscreen()) return
             if (isVisible == visible) return
 
             isVisible = visible
@@ -233,6 +254,7 @@ class PlayerControlButton(
         }
 
         Utils.runOnMainThread {
+            if (syncWithFullscreen()) return@runOnMainThread
             val button = activeButton() ?: return@runOnMainThread
 
             button.animate().cancel()
@@ -294,6 +316,29 @@ class PlayerControlButton(
     private fun activeButton(): ImageView? = buttonRef.get()
 
     private fun activePlaceholder(): View? = placeHolderRef.get()
+
+    /** Modern controls follow the native fade; legacy controls retain their existing callbacks. */
+    private fun syncWithFullscreen(): Boolean {
+        val row = overlayRowRef.get() ?: return false
+        val container = row.parent as? View ?: return false
+        val source = container.findViewById<ImageView>(ResourceUtils.getIdIdentifier("fullscreen_button"))
+        if (source == null) {
+            followingFullscreen = false
+            return false
+        }
+        val button = activeButton() ?: return false
+        overlaySync.updateBackground(button, source)
+        if (row.tag != "morphe_modern_overlay") return false
+
+        if (!followingFullscreen) {
+            button.animate().cancel()
+            followingFullscreen = true
+        }
+        val enabled = visibilityCheck.shouldBeShown()
+        overlaySync.updateVisibility(button, activePlaceholder(), source, enabled)
+        isVisible = enabled && source.visibility == View.VISIBLE
+        return true
+    }
 
     private class ShadowedIconDrawable(icon: Drawable) : DrawableWrapper(icon) {
         private var shadow: Bitmap? = null

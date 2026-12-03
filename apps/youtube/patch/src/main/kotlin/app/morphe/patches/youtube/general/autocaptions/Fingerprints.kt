@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3566
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.general.autocaptions
@@ -465,8 +466,8 @@ internal val CaptionTracksManagerTranslationSourceFingerprintMatch12 =
             where { methodRef?.parameterTypes?.let { typeMatches(it[0], "L") } == true }
         }
         then { opcode(Opcode.MOVE_RESULT_OBJECT) }
-        // Indices of the general translation sources.
-        then(within = 2) { opcode(Opcode.IGET_OBJECT) }
+        // 21.45 inserts an additional branch before the general translation sources.
+        then(within = 3) { opcode(Opcode.IGET_OBJECT) }
         then { invoke { owner("Ljava/util/List;"); name("iterator"); params(); returns("Ljava/util/Iterator;") } }
         then(within = 8) { invoke { owner("Ljava/lang/Integer;"); name("intValue"); params(); returns("I") } }
         // Caption track indices of the current audio track.

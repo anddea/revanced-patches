@@ -1,13 +1,3 @@
-/*
- * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
- *
- * Original hard forked code:
- * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
- */
-
 package app.morphe.extension.shared.patches.components;
 
 import app.morphe.extension.shared.settings.BaseAppSettings;
@@ -191,7 +181,8 @@ public final class LegacyLithoFilterPatch {
                                         parameters.path,
                                         parameters.identifier,
                                         parameters.allValue,
-                                        parameters.buffer,
+                                        filter.useDirectBufferInLegacyBridge()
+                                                ? parameters.directBuffer : parameters.buffer,
                                         group,
                                         type,
                                         matchedStartIndex
@@ -306,7 +297,9 @@ public final class LegacyLithoFilterPatch {
      */
     @Export
     public static boolean isFiltered(StringBuilder pathBuilder, String identifier, @NonNull Object object) {
-        return isFiltered(pathBuilder, identifier, object, "", EMPTY_BYTE_ARRAY, false);
+        byte[] directBuffer = directBufferThreadLocal.get();
+        return isFiltered(pathBuilder, identifier, object, "",
+                directBuffer == null ? EMPTY_BYTE_ARRAY : directBuffer, false);
     }
 
     /**

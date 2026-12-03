@@ -5,6 +5,7 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.interaction.reload
@@ -14,6 +15,7 @@ import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.paramsLike
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
@@ -71,20 +73,18 @@ internal val MiniAppOpenYtContentCommandEndpointFingerprint2139Match8 = MiniAppO
     then(within = ANYWHERE) { invoke(Opcode.INVOKE_VIRTUAL) { params(); returns("V") } }
 }
 
+// Lavin's 21.45 port follows the descriptor policy instead of the inverted synthetic branch.
+private val AppWatchDescriptorToStringFingerprint = method("AppWatchDescriptorToStringFingerprint") {
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("Ljava/lang/String;")
+    params()
+    strings("AppWatchDescriptor{watchDescriptor=")
+}
+
 internal val BackButtonFinishActivityOnNewVideoIntentFingerprint = method("BackButtonFinishActivityOnNewVideoIntentFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     paramsLike("L")
-    opcodeSequence(
-        Opcode.IGET,
-        Opcode.IF_EQZ,
-        Opcode.RETURN_VOID,
-        Opcode.IGET_OBJECT,
-        Opcode.CHECK_CAST,
-        Opcode.IGET_OBJECT,
-        Opcode.INVOKE_INTERFACE,
-        Opcode.MOVE_RESULT_OBJECT,
-        Opcode.CHECK_CAST,
-        Opcode.IGET_OBJECT,
-    )
+    opcodeSequence(Opcode.IGET_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.IPUT_BOOLEAN)
+    custom { parameterTypes == listOf(AppWatchDescriptorToStringFingerprint.owner) }
 }

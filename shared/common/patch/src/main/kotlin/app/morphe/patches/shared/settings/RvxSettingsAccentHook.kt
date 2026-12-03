@@ -8,12 +8,9 @@ import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.field
 import app.reseam.patch.klass
 import app.reseam.patch.method
-import app.reseam.patch.point
 import app.reseam.patch.types.NewField
 
 private const val COLORS = "Lapp/reseam/runtime/ui/Colors;"
-private const val BUNDLE = "Lapp/reseam/runtime/ReseamBundle;"
-private const val UI = "Lapp/reseam/runtime/ui/Ui;"
 
 internal fun installRvxSettingsAccent() {
     val ui = klass("app.reseam.runtime.ui.Ui")
@@ -25,14 +22,13 @@ internal fun installRvxSettingsAccent() {
         whenNotNull(custom) { returnValue(custom) }
     }
     val session = klass("app.reseam.runtime.SettingsSession")
-    val bundle = session.field("bundle")
     val refresher = RvxSettingsAccent.Refresher.descriptor
     val theme = session.method("theme")
-    theme.point {
-        invokeVirtual { owner(BUNDLE); name("ui") }
-    }.next { resultOf() }.captureAs("ui", UI).after {
-        val settingsUi = capture("ui")
-        val custom = RvxSettingsAccent.palette(thisObject.field(bundle), settingsUi)
+    // Custom screens use the same bundle UI factory as settings. Apply the palette there
+    // so pickers and dialogs inherit the selected settings colors too.
+    klass("app.reseam.runtime.ReseamBundle").method("ui").after {
+        val settingsUi = result
+        val custom = RvxSettingsAccent.palette(thisObject, settingsUi)
         whenNotNull(custom) {
             settingsUi.set(colors, newInstance(COLORS, "(Lorg/json/JSONObject;)V", custom))
         }

@@ -19,6 +19,16 @@ import app.morphe.extension.youtube.shared.RootView;
 @SuppressWarnings("unused")
 public final class ExploreMenuFilter extends Filter {
 
+    @Override
+    public boolean useDirectBufferInLegacyBridge() {
+        return true;
+    }
+
+    @Override
+    public boolean useModernFilterDataInLegacyBridge() {
+        return true;
+    }
+
     private final StringFilterGroup divider;
     private final StringFilterGroup exploreMenu;
     private final StringFilterGroup moreTabItem;

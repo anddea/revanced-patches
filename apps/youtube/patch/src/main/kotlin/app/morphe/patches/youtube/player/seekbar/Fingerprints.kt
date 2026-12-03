@@ -6,6 +6,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  *
  * Modified by lavinhoque33, 2026-10-21.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.player.seekbar
@@ -44,6 +45,12 @@ internal val ShortsSeekbarColorFingerprint = method("ShortsSeekbarColorFingerpri
     returns("V")
     exactFlags(AccessFlags.PUBLIC or AccessFlags.CONSTRUCTOR)
     literals(reelTimeBarPlayedColor)
+}
+
+internal const val SHORTS_WHITE_SEEKBAR_FEATURE_FLAG = 45787913L
+
+internal val ShortsWhiteSeekbarFeatureFlagFingerprint = methods("ShortsWhiteSeekbarFeatureFlagFingerprint") {
+    literals(SHORTS_WHITE_SEEKBAR_FEATURE_FLAG)
 }
 
 internal val ControlsOverlayStyleFingerprint = method("ControlsOverlayStyleFingerprint") {
@@ -191,46 +198,36 @@ internal val ModernOnTouchEventHandlerFingerprint = method("ModernOnTouchEventHa
     name("onTouchEvent")
     exactFlags(AccessFlags.PUBLIC)
     returns("Z")
-    paramsLike("L")
-    opcodeSequence(
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.RETURN,
-        Opcode.IGET_OBJECT,
-        Opcode.IGET_BOOLEAN,
-        Opcode.IF_EQZ,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.RETURN,
-        Opcode.INT_TO_FLOAT,
-        Opcode.INT_TO_FLOAT,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.MOVE_RESULT,
-        Opcode.IF_EQZ,
-        Opcode.INVOKE_VIRTUAL,
-        Opcode.INVOKE_VIRTUAL,
-    )
+    params("Landroid/view/MotionEvent;")
+    calls { params("F", "F"); returns("Z") }
+    opcodeSequence(Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN, Opcode.IF_EQZ, Opcode.INVOKE_VIRTUAL)
+    opcodeSequence(Opcode.INT_TO_FLOAT, Opcode.INT_TO_FLOAT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT,
+        Opcode.IF_EQZ, Opcode.INVOKE_VIRTUAL, Opcode.INVOKE_VIRTUAL)
 }
 
+// 21.42 joins the move branch at a shared return label.
 internal val ModernOnTouchEventHandlerFingerprintMatch13 = ModernOnTouchEventHandlerFingerprint.point {
-    opcode(Opcode.INVOKE_VIRTUAL)
-    then { opcode(Opcode.RETURN) }
-    then { opcode(Opcode.IGET_OBJECT) }
+    invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params("I"); returns("V") }
+    then(within = 2) { opcode(Opcode.IGET_OBJECT); field { owner(ModernOnTouchEventHandlerFingerprint.owner) } }
     then { opcode(Opcode.IGET_BOOLEAN) }
     then { opcode(Opcode.IF_EQZ) }
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
-    then { opcode(Opcode.RETURN) }
+    then { invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params(); returns("V") } }
+    then(within = 2) { opcode(Opcode.INT_TO_FLOAT) }
     then { opcode(Opcode.INT_TO_FLOAT) }
-    then { opcode(Opcode.INT_TO_FLOAT) }
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
+    then { invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params("F", "F"); returns("Z") } }
     then { opcode(Opcode.MOVE_RESULT) }
     then { opcode(Opcode.IF_EQZ) }
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
-    then { opcode(Opcode.INVOKE_VIRTUAL) }
+    then { invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params(); returns("V") } }
+    then { invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params("I"); returns("V") } }
 }
 
-internal val ModernOnTouchEventHandlerFingerprintMatch0 = ModernOnTouchEventHandlerFingerprintMatch13
-    .previous { opcode(Opcode.RETURN) }
-    .previous { opcode(Opcode.RETURN) }
-    .previous { opcode(Opcode.INVOKE_VIRTUAL) }
+internal val ModernOnTouchEventHandlerFingerprintMatch0 = ModernOnTouchEventHandlerFingerprint.point {
+    invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params("I"); returns("V") }
+    then(within = 2) { opcode(Opcode.IGET_OBJECT); field { owner(ModernOnTouchEventHandlerFingerprint.owner) } }
+    then { opcode(Opcode.IGET_BOOLEAN) }
+    then { opcode(Opcode.IF_EQZ) }
+    then { invokeVirtual { owner(ModernOnTouchEventHandlerFingerprint.owner); params(); returns("V") } }
+}.previous { opcode(Opcode.IGET_OBJECT) }.previous { opcode(Opcode.INVOKE_VIRTUAL) }
 
 private const val POINT_INIT = "Landroid/graphics/Point;-><init>(II)V"
 
@@ -506,7 +503,7 @@ internal val SeekbarBigBoardsUpdateFingerprint = method("SeekbarBigBoardsUpdateF
     returns("Z")
     params()
     literals(1L)
-    opcodeSequence(Opcode.IF_NEZ, Opcode.RETURN)
+    opcodeSequence(Opcode.SGET_OBJECT, Opcode.IF_EQ, Opcode.SGET_OBJECT, Opcode.IF_EQ, Opcode.SGET_OBJECT)
 }
 
 /**

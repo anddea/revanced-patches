@@ -7,6 +7,7 @@
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.player.flyoutmenu.hide
@@ -45,18 +46,14 @@ internal val CaptionsOldBottomSheetLayoutInflaterFingerprint = methods("Captions
         "Landroid/os/Bundle;",
     )
     literals(
-        getResourceId(ResourceType.ID, "bottom_sheet_title"),
         getResourceId(ResourceType.STRING, "subtitle_menu_settings_footer_info"),
     )
     opcode(Opcode.INVOKE_VIRTUAL)
-    calls { name("findViewById") }
     calls { owner("Landroid/widget/ListView;"); name("addFooterView"); params("Landroid/view/View;", "Ljava/lang/Object;", "Z"); returns("V") }
 }
 
 internal val CaptionsOldBottomSheetLayoutInflaterFingerprintMatch3 = CaptionsOldBottomSheetLayoutInflaterFingerprint.points {
-    literal(getResourceId(ResourceType.ID, "bottom_sheet_title"))
-    then(within = 4) { invoke(Opcode.INVOKE_VIRTUAL) { name("findViewById") } }
-    then(within = ANYWHERE) { literal(getResourceId(ResourceType.STRING, "subtitle_menu_settings_footer_info")) }
+    literal(getResourceId(ResourceType.STRING, "subtitle_menu_settings_footer_info"))
     then(within = ANYWHERE) {
         opcode(Opcode.INVOKE_VIRTUAL)
         where { methodRef?.descriptor == ADD_FOOTER_VIEW }

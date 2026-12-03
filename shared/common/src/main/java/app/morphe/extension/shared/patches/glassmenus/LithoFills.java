@@ -1,109 +1,92 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/5107
+ * https://github.com/MorpheApp/morphe-patches/pull/5130
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-24.
+ * Modified by lavinhoque33, 2026-11-29.
  */
 
 package app.morphe.extension.shared.patches.glassmenus;
 
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.os.Looper;
 import android.view.View;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
 
-import java.lang.ref.WeakReference;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/**
- * The opaque fills Litho draws, such as the background of a bottom sheet. These are drawn by the Litho host view
- * they are mounted in, so they are not the background of a view. The Litho color hook passes on every Litho
- * background with the color it is drawn with, and the opaque ones are kept here until they are no longer used.
- */
+/** Records Litho's mounted backgrounds, which are not exposed by View.getBackground(). */
 final class LithoFills {
-
-    /**
-     * A fill and the view it is mounted in.
-     */
-    record Fill(Drawable drawable, @ColorInt int color, View host) {
+    interface Visitor {
+        void accept(Drawable drawable, int color, View host);
     }
 
     private static final Map<Drawable, Integer> colors = new WeakHashMap<>();
-
-    /**
-     * The drawables that wrap a drawable without being its callback, by the drawable they wrap.
-     * The wrapper holds the wrapped drawable, so it is only weakly referenced here.
-     */
-    private static final Map<Drawable, WeakReference<Drawable>> wrappers = new WeakHashMap<>();
-
-    /**
-     * Counts the opaque fills Litho has drawn, so a menu can hide a new fill before it is drawn.
-     */
+    private static final Map<Drawable, java.lang.ref.WeakReference<Drawable>> wrappers = new WeakHashMap<>();
+    static void onWrapped(Drawable wrapped, Drawable wrapper) {
+        synchronized (wrappers) {
+            wrappers.put(wrapped, new java.lang.ref.WeakReference<>(wrapper));
+        }
+    }
     private static volatile int changes;
 
-    static void onColor(Drawable drawable, @ColorInt int color) {
+    static void onColor(Drawable drawable, int color) {
+        boolean opaque = Color.alpha(color) >= 0xF0;
+        boolean changed;
         synchronized (colors) {
-            if (Color.alpha(color) >= 0xF0) {
-                colors.put(drawable, color);
-                changes++;
+            if (opaque) {
+                Integer previous = colors.get(drawable);
+                changed = previous == null || previous != color;
+                if (changed) colors.put(drawable, color);
             } else {
-                colors.remove(drawable);
+                changed = colors.remove(drawable) != null;
+            }
+        }
+        if ((!opaque && !changed) || !GlassSurface.hasOpenMenus()) return;
+
+        View host = Looper.myLooper() == Looper.getMainLooper() ? hostOf(drawable) : null;
+        if (host != null) {
+            GlassSurface.onLithoFillChanged(drawable, color, host);
+        } else {
+            GlassSurface.traceUnhostedFill(color);
+            if (changed) {
+                // A new fill can receive its bounds before it has a mounted callback.
+                synchronized (colors) {
+                    changes++;
+                }
             }
         }
     }
 
-    /**
-     * @return A number that changes when Litho draws an opaque fill.
-     */
     static int changes() {
         return changes;
     }
 
-    /**
-     * @param wrapper A drawable that draws {@code wrapped}, but is not its callback.
-     */
-    static void onWrapped(Drawable wrapped, Drawable wrapper) {
-        synchronized (wrappers) {
-            wrappers.put(wrapped, new WeakReference<>(wrapper));
-        }
-    }
-
-    /**
-     * @return The color the drawable is drawn with, if it is an opaque Litho fill.
-     */
-    @Nullable
-    static Integer colorOf(Drawable drawable) {
+    static int colorOf(Drawable drawable) {
         synchronized (colors) {
-            return colors.get(drawable);
+            return colors.getOrDefault(drawable, Color.TRANSPARENT);
         }
     }
 
-    /**
-     * @return The fills that are mounted in the view or in a view inside it.
-     */
-    static List<Fill> fillsInside(View view) {
-        List<Fill> fills = new ArrayList<>();
+    static void visitInside(View panel, Visitor visitor) {
         synchronized (colors) {
             for (Map.Entry<Drawable, Integer> entry : colors.entrySet()) {
                 Drawable drawable = entry.getKey();
                 if (drawable == null) continue;
+
                 View host = hostOf(drawable);
-                if (host != null && isInside(host, view)) {
-                    fills.add(new Fill(drawable, entry.getValue(), host));
-                }
+                if (host != null && isInside(host, panel)) visitor.accept(drawable, entry.getValue(), host);
             }
         }
-        return fills;
     }
 
-    /**
-     * @return The view that draws the drawable. Litho can mount it in a wrapper drawable.
-     */
     @Nullable
     static View hostOf(Drawable drawable) {
         Drawable current = drawable;
@@ -115,7 +98,7 @@ final class LithoFills {
                 // A wrapper that is not the callback of the drawable it draws.
                 Drawable wrapper;
                 synchronized (wrappers) {
-                    WeakReference<Drawable> ref = wrappers.get(current);
+                    java.lang.ref.WeakReference<Drawable> ref = wrappers.get(current);
                     wrapper = ref != null ? ref.get() : null;
                 }
                 if (wrapper == null) return null;
@@ -126,9 +109,9 @@ final class LithoFills {
         }
     }
 
-    static boolean isInside(View child, View view) {
-        for (Object current = child; current instanceof View currentView; current = currentView.getParent()) {
-            if (currentView == view) return true;
+    static boolean isInside(View child, View parent) {
+        for (Object current = child; current instanceof View view; current = view.getParent()) {
+            if (view == parent) return true;
         }
         return false;
     }

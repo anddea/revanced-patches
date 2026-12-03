@@ -6,6 +6,7 @@ import android.graphics.Color
 import app.morphe.extension.shared.settings.SeekBarRanges
 import app.morphe.extension.youtube.shared.LockModeState
 import app.morphe.extension.youtube.shared.PlayerType
+import app.morphe.extension.youtube.swipecontrols.controller.gesture.core.SwipeDetector.SwipeDirection
 
 /**
  * Provides configuration settings for edge-assigned swipe controls in the YouTube player.
@@ -13,6 +14,15 @@ import app.morphe.extension.youtube.shared.PlayerType
  * preferences.
  */
 class SwipeControlsConfigurationProvider {
+    internal fun hasAssignedZones(): Boolean =
+        leftZoneAction != SwipeZoneAction.OFF || rightZoneAction != SwipeZoneAction.OFF ||
+            topZoneAction != SwipeZoneAction.OFF || bottomZoneAction != SwipeZoneAction.OFF
+    // RVX currently assigns these gestures to fullscreen or the standalone offline viewport.
+    val usesInlineGestures: Boolean get() = false
+    val overlayBackgroundColor: Int get() = overlayBackgroundOpacity
+    val overlayForegroundColor: Int get() = Color.WHITE
+    // RVX has one feedback style for both gesture directions.
+    fun overlayStyle(@Suppress("UNUSED_PARAMETER") direction: SwipeDirection) = overlayStyle
 
     /** Action assigned to one of the four swipe zones. */
     enum class SwipeZoneAction {
@@ -269,7 +279,7 @@ class SwipeControlsConfigurationProvider {
     enum class SwipeOverlayStyle(
         val isLegacy: Boolean = false,
         val isMinimal: Boolean = false,
-        val isHorizontalMinimalCenter: Boolean = false,
+        val isHorizontalCenter: Boolean = false,
         val isCircular: Boolean = false,
         val isVertical: Boolean = false
     ) {
@@ -291,7 +301,7 @@ class SwipeControlsConfigurationProvider {
         /**
          * A minimal horizontal progress bar centered vertically.
          */
-        HORIZONTAL_MINIMAL_CENTER(isMinimal = true, isHorizontalMinimalCenter = true),
+        HORIZONTAL_MINIMAL_CENTER(isMinimal = true, isHorizontalCenter = true),
 
         /**
          * A full circular progress bar with detailed indicators.
@@ -311,7 +321,8 @@ class SwipeControlsConfigurationProvider {
         /**
          * A minimal vertical progress bar.
          */
-        VERTICAL_MINIMAL(isMinimal = true, isVertical = true)
+        VERTICAL_MINIMAL(isMinimal = true, isVertical = true);
+        val isHorizontalMinimalCenter: Boolean get() = isHorizontalCenter
     }
 
     /**

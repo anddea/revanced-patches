@@ -2,6 +2,7 @@ package app.morphe.patches.youtube.general.spoofappversion
 
 import app.morphe.extension.youtube.patches.general.bindings.GeneralPatch
 import app.morphe.extension.youtube.patches.spoof.bindings.SpoofAppVersionPatch
+import app.morphe.extension.youtube.settings.GeneralSettings
 import app.morphe.extension.youtube.patches.utils.bindings.PatchStatus
 import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.spoof.appversion.baseSpoofAppVersionPatch
@@ -34,10 +35,6 @@ internal val spoofAppVersionBytecodePatch = patch {
         }
 
         PatchStatus.SpoofAppVersion.target.alwaysReturn(true)
-
-        if (!is_20_00_or_greater) {
-            PatchStatus.SpoofAppVersionDefaultBoolean.target.alwaysReturn(true)
-        }
 
         /**
          * Older spoofed layouts can omit player controls. YouTube 21.39 registers their null
@@ -89,6 +86,10 @@ val spoofAppVersionPatch = patch(SPOOF_APP_VERSION.title) {
         if (!is_19_26_or_greater) {
             log.warn("\"Spoof app version\" is not supported in this version. Use YouTube 19.43.41 or later.")
             return@execute
+        }
+
+        if (!is_20_00_or_greater) {
+            rows.show(GeneralSettings.spoofAppVersion.copy(default = true))
         }
 
         rows.addPreference(

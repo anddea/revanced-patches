@@ -13,6 +13,40 @@ class TrsTests(TestCase):
         state = Path(self.enterContext(TemporaryDirectory()))
         self.enterContext(patch.object(trs, "import_state_path", side_effect=lambda app: state / f"{app}.json"))
 
+    def test_import_escapes_apostrophes_and_queues_changed_defaults(self) -> None:
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            default = root / "values/strings.xml"
+            localized = root / "values-tr/strings.xml"
+            trs.write(default, '<resources><string name="url">URL</string>'
+                      '<string name="footer">Old footer</string></resources>')
+            catalog = trs.Catalog(default, {}, root)
+            web = root / "trs"
+            with patch.object(trs, "catalogs_for", return_value={"patch": catalog}):
+                trs.export_project("youtube", web)
+                trs.write(web / "translations/tr/strings.xml",
+                          '<resources><string name="patch:url">URL\'yi aç</string>'
+                          '<string name="patch:footer">Eski</string></resources>')
+                trs.write(default, default.read_text().replace("Old footer", "New footer"))
+                with self.assertLogs("xml_tools", level="WARNING"):
+                    trs.import_project("youtube", web)
+            self.assertEqual(trs.read(localized)["url"].text, r"URL\'yi aç")
+            self.assertNotIn("footer", trs.read(localized))
+            self.assertEqual(trs.read(localized.with_name("updated_strings.xml"))["footer"].text,
+                             "New footer")
+
+    def test_apostrophe_encoding_preserves_quotes_escapes_and_markup(self) -> None:
+        element = trs.DefusedET.fromstring(
+            '<string name="test">plain\'s <b>bold\'s</b> tail\'s '
+            r'escaped\'s "quoted\'s" slash\\\'s</string>')
+        entry = trs.Entry("settings", "test", element, element)
+        encoded = trs.escape_apostrophes(element, entry)
+        self.assertEqual(encoded.text, r"plain\'s ")
+        self.assertEqual(encoded[0].text, r"bold\'s")
+        self.assertEqual(encoded[0].tail, r''' tail\'s escaped\'s "quoted\'s" slash\\\'s''')
+        trs.validate(encoded, entry)
+        self.assertEqual(trs.signature(trs.escape_apostrophes(encoded, entry)), trs.signature(encoded))
+
     def test_import_restores_legacy_xliff_arguments(self) -> None:
         with TemporaryDirectory() as directory:
             root = Path(directory)

@@ -61,6 +61,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.utils.BaseThemeUtils;
+import app.morphe.extension.shared.settings.RvxSettingsAccent;
 import app.morphe.extension.shared.utils.ResourceUtils;
 
 /**
@@ -131,13 +132,13 @@ public final class CustomListDialog {
 
             CharSequence itemText = getItem(position);
             holder.itemText.setText(itemText);
-            holder.itemText.setTextColor(BaseThemeUtils.getAppForegroundColor());
+            holder.itemText.setTextColor(RvxSettingsAccent.dialogColor(getContext(), "foreground", BaseThemeUtils.getAppForegroundColor()));
 
             // Show or hide checkmark and placeholder.
             String currentValue = entryValues[position].toString();
             boolean isSelected = currentValue.equals(selectedValue);
             holder.checkIcon.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-            holder.checkIcon.setColorFilter(BaseThemeUtils.getAppForegroundColor());
+            holder.checkIcon.setColorFilter(RvxSettingsAccent.dialogColor(getContext(), "primary", BaseThemeUtils.getAppForegroundColor()));
             holder.placeholder.setVisibility(isSelected ? View.GONE : View.VISIBLE);
 
             return view;

@@ -93,7 +93,7 @@ public class SheetBottomDialog {
         dialog.setAnimationDuration(animationDuration);
 
         if (GlassMenusPatch.isPatchIncluded()) {
-            GlassMenusPatch.onSlideDialog(dialog);
+            GlassMenusPatch.onSlideDialog(dialog, contentView, context);
         }
         return dialog;
     }
@@ -472,6 +472,17 @@ public class SheetBottomDialog {
      * dismiss calls. The dialog animates a specified view during show and dismiss operations.
      */
     public static class SlideDialog extends Dialog {
+        /** Activity teardown must not leave a dismiss animation attached to the old window. */
+        public void dismissWithoutAnimation() {
+            if (animView != null) {
+                animView.animate().setListener(null);
+                animView.animate().cancel();
+            }
+            isDismissing = false;
+            try { super.dismiss(); }
+            catch (IllegalArgumentException ex) { app.morphe.extension.shared.utils.Logger.printDebug(() -> "Dialog window was already removed", ex); }
+        }
+
         private View animView;
         private boolean isDismissing = false;
         private int duration;

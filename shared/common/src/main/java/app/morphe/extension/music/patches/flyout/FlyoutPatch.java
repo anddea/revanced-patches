@@ -74,6 +74,7 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
+import java.util.List;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.actionbar.ActionBarPatch;
@@ -93,6 +94,20 @@ public class FlyoutPatch {
      */
     public interface ProtocolBufferFieldInterface {
         byte[] toByteArray();
+    }
+
+    /** Implemented on the app's menu item protobuf by the patch. */
+    public interface ItemFactory {
+        Object rvxWithBytes(byte[] bytes);
+    }
+
+    @Export
+    public static List<?> withDownloadItem(List<?> items) {
+        return FlyoutDownloadEntry.withDownloadItem(items);
+    }
+
+    static boolean overridesDownloadItem() {
+        return DownloadsPatch.isEnabled() || isFlyoutMenuOverridden();
     }
 
     private static final ToggleValue DISABLE_TRIM_SILENCE =

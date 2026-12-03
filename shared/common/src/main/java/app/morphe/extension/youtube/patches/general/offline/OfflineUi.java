@@ -5,6 +5,8 @@
  * https://github.com/anddea/revanced-patches
  *
  * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-10.
+ * Modified by lavinhoque33, 2026-11-30.
  * Written by lavinhoque33, 2026-10-20.
  */
 
@@ -25,27 +27,49 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
+import android.widget.Switch;
 
 import androidx.annotation.Nullable;
 
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
+import app.morphe.extension.youtube.settings.*;
 
 /**
  * Icons and dialogs shared by the offline library and player, drawn like the rest of the RVX screens.
  */
 final class OfflineUi {
+    static Drawable styledDrawable(String name) {
+        int id = Utils.getResourceIdentifier(name, "drawable");
+        return id == 0 ? null : Utils.getContext().getDrawable(id);
+    }
+
     private OfflineUi() {
     }
+
+    /**
+     * Icons YouTube ships itself, so they match the rest of the app. The first one this version of the
+     * app has is used, otherwise the drawable of the same name that the patch ships.
+     */
+    private static final Map<String, String[]> STOCK_ICONS = Map.of(
+            "closed_captions", new String[]{
+                    "yt_outline_experimental_closed_captions_vd_theme_24",
+                    "yt_outline_closed_caption_vd_theme_24"});
 
     /**
      * @param name Name of a drawable shipped by the patch, without the {@code revanced_offline_} prefix.
      * @return The drawable tinted with {@code color}.
      */
     static Drawable icon(Context context, String name, int color) {
-        Drawable drawable = context.getDrawable(
-                Utils.getResourceIdentifierOrThrow(context, "revanced_offline_" + name, "drawable"));
+        Drawable drawable = stockIcon(context, name);
+        if (drawable == null) {
+            drawable = context.getDrawable(
+                    Utils.getResourceIdentifierOrThrow(context, "revanced_offline_" + name, "drawable"));
+        }
         if (drawable != null) {
             drawable = drawable.mutate();
             drawable.setTint(color);
@@ -53,13 +77,116 @@ final class OfflineUi {
         return drawable;
     }
 
+    @Nullable
+    private static Drawable stockIcon(Context context, String name) {
+        String[] candidates = STOCK_ICONS.get(name);
+        if (candidates == null) return null;
+
+        for (String candidate : candidates) {
+            int id = Utils.getResourceIdentifier(context, candidate, "drawable");
+            if (id == 0) continue;
+
+            try {
+                Drawable drawable = context.getDrawable(id);
+                if (drawable != null) return drawable;
+            } catch (RuntimeException ex) {
+                // The app's own themed icon could not be inflated here: use the bundled one.
+                Logger.printInfo(() -> "Could not load the stock icon " + candidate, ex);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * One option row: an icon if the setting asks for icons, the title, and an optional summary line.
+     *
+     * @param summary Null for no summary line.
+     * @return The row, ready for a control at its end; the summary view if there is one.
+     */
+    private static OptionRow optionRow(Context context, LinearLayout parent, String iconName, String title,
+                                       @Nullable String summary, int foreground, boolean enabled) {
+        int padding = Utils.dipToPixels(16);
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(padding, Utils.dipToPixels(10), padding, Utils.dipToPixels(10));
+        row.setAlpha(enabled ? 1f : 0.4f);
+
+        boolean showIcons = OfflineDownloadsSettings.offlineShowOptionIcons.getValue();
+        if (showIcons) {
+            ImageView image = new ImageView(context);
+            image.setImageDrawable(icon(context, iconName, foreground));
+            int iconSize = Utils.dipToPixels(24);
+            row.addView(image, new LinearLayout.LayoutParams(iconSize, iconSize));
+        }
+
+        LinearLayout labels = new LinearLayout(context);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        labels.setPadding(showIcons ? padding : 0, 0, padding, 0);
+        TextView heading = new TextView(context);
+        heading.setText(title);
+        heading.setTextSize(16);
+        heading.setTextColor(foreground);
+        labels.addView(heading);
+
+        TextView caption = null;
+        if (summary != null) {
+            caption = new TextView(context);
+            caption.setText(summary);
+            caption.setTextSize(13);
+            caption.setTextColor(foreground);
+            caption.setAlpha(0.7f);
+            labels.addView(caption);
+        }
+        row.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        parent.addView(row);
+        return new OptionRow(row, caption);
+    }
+
+    private record OptionRow(LinearLayout row, @Nullable TextView caption) {
+    }
+
+    /** Optional icon, wrapping title/summary and a textless switch, shared by download pickers. */
+    static Switch toggleRow(Context context, LinearLayout parent, String iconName, String title,
+                            String summary, int foreground, boolean enabled, boolean checked) {
+        OptionRow option = optionRow(context, parent, iconName, title,
+                summary.isEmpty() ? null : summary, foreground, enabled);
+
+        Switch toggle = new Switch(context);
+        toggle.setContentDescription(title);
+        toggle.setEnabled(enabled);
+        toggle.setChecked(enabled && checked);
+        option.row().addView(toggle);
+        option.row().setOnClickListener(view -> {
+            if (toggle.isEnabled()) toggle.toggle();
+        });
+        return toggle;
+    }
+
+    /**
+     * An option row that opens a choice when tapped, with the current choice as its summary line.
+     *
+     * @return The summary view, to show the choice once it changed.
+     */
+    static TextView choiceRow(Context context, LinearLayout parent, String iconName, String title,
+                              String choice, int foreground, Runnable onClick) {
+        OptionRow option = optionRow(context, parent, iconName, title, choice, foreground, true);
+        option.row().setOnClickListener(view -> onClick.run());
+        return option.caption();
+    }
+
     /**
      * Shows the choices as a list with a check mark behind the selected one.
      *
      * @param title Optional dialog title.
      */
-    static void showChoices(Activity activity, @Nullable String title, String[] labels, int selected,
-                            int foreground, IntConsumer onChosen) {
+    static AlertDialog showChoices(Activity activity, @Nullable String title, String[] labels, int selected,
+                                   int foreground, IntConsumer onChosen) {
+        return showChoices(activity, title, labels, selected, foreground, onChosen, null);
+    }
+
+    static AlertDialog showChoices(Activity activity, @Nullable String title, String[] labels, int selected,
+                                   int foreground, IntConsumer onChosen,
+                                   @Nullable BiConsumer<TextView, Integer> decorate) {
         final int padding = Utils.dipToPixels(24);
         final int checkSize = Utils.dipToPixels(24);
 
@@ -93,6 +220,7 @@ final class OfflineUi {
                 text.setText(labels[position]);
                 text.setTextColor(foreground);
                 text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+                if (decorate != null) decorate.accept(text, position);
                 row.addView(text, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
                 ImageView check = new ImageView(activity);
@@ -114,6 +242,7 @@ final class OfflineUi {
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawable(dialogBackground(foreground));
         }
+        return dialog;
     }
 
     private static Drawable dialogBackground(int foreground) {

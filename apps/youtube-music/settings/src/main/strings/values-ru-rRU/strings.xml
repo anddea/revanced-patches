@@ -4,6 +4,7 @@
     <string name="add_miniplayer_next_button_summary">Добавляет кнопку следующего трека в миниплеер</string>
     <string name="add_miniplayer_previous_button">Добавить кнопку предыдущее в миниплеер</string>
     <string name="add_miniplayer_previous_button_summary">Добавляет кнопку предыдущего трека в миниплеер</string>
+    <string name="always_shuffle">Всегда перемешивать</string>
     <string name="app_info">О приложении</string>
     <string name="app_info_summary">Нажмите для проверки названия, версии, патча и когда пропатчено</string>
     <string name="app_refresh_rate_default">По умолчанию</string>
@@ -111,6 +112,7 @@
 • Эта функция всё ещё находится в стадии разработки, поэтому может работать нестабильно"</string>
     <string name="downloads_mark">Помечать скачанные песни</string>
     <string name="downloads_mark_summary">Уже скачанные песни будут отмечены специальным знаком перед их данными в плейлистах, альбомах и результатах поиска</string>
+    <string name="downloads_sort">Порядок сортировки загрузок</string>
     <string name="enable_compact_dialog">Компактный вид окна</string>
     <string name="enable_compact_dialog_summary">"Включает компактное всплывающее меню на телефонах
 
@@ -282,6 +284,16 @@
     <string name="in_app_downloads">Скачать в приложении</string>
     <string name="in_app_downloads_summary">Скачивает аудио внутри YouTube Music вместо открытия внешнего приложения-загрузчика</string>
     <string name="lyrics_about">О стороннем тексте песен</string>
+    <string name="lyrics_ai_api_token">Токен API AI</string>
+    <string name="lyrics_ai_base_url">Базовый URL AI</string>
+    <string name="lyrics_ai_extra_body">Дополнительное тело запроса к AI</string>
+    <string name="lyrics_ai_extra_headers">Дополнительные заголовки запроса к AI</string>
+    <string name="lyrics_ai_model">AI модель</string>
+    <string name="lyrics_ai_reasoning_effort">Усилие рассуждения AI</string>
+    <string name="lyrics_ai_romanization_prompt">Промпт романизации AI</string>
+    <string name="lyrics_ai_ruby_prompt">Промпт руби AI</string>
+    <string name="lyrics_ai_section_prompt">Промпт секции AI</string>
+    <string name="lyrics_ai_translation_prompt">Промпт перевода ИИ</string>
     <string name="lyrics_allow_transliteration">Включить транслитерацию</string>
     <string name="lyrics_allow_transliteration_summary">Разрешить не латинские варианты произношения из источника текста песни; если отключено, оставляются только латинские буквы, буквы с диакритическими знаками и цифры тонов</string>
     <string name="lyrics_blur_inactive">Размытие неактивных строк</string>
@@ -321,11 +333,17 @@
     <string name="lyrics_keep_screen_on_summary">Предотвращает отключение экрана, пока открыта панель с текстами песен</string>
     <string name="lyrics_line_scale">Сжимать неактивные строки</string>
     <string name="lyrics_line_scale_summary">Рисует каждую строку, которая в данный момент не исполняется, чуть меньше, поверх затемнения</string>
+    <string name="lyrics_local_dictionaries">Локальные словари</string>
     <string name="lyrics_mediasession">Показывать текст MediaSession на экране блокировки</string>
+    <string name="lyrics_mini_artist_char_limit">Ограничение символов для исполнителя</string>
+    <string name="lyrics_mini_artist_max_ms">Максимальное время отображения исполнителя</string>
+    <string name="lyrics_mini_artist_min_ms">Минимальное время отображения исполнителя</string>
+    <string name="lyrics_mini_char_limit">Ограничение символов в строке</string>
     <string name="lyrics_mini_char_limit_dialog">Ограничения длины строки</string>
     <string name="lyrics_mini_char_limit_dialog_summary">Лимиты строк текста песни и исполнителя, а также вес полноширинных символов</string>
     <string name="lyrics_mini_encapsulation">Формат строки текста песни</string>
     <string name="lyrics_mini_encapsulation_summary">Формат строки текста песни в миниплеере и MediaSession. {lrc} — строка, а {n} — сколько раз подряд она поется. Текст между двоеточиями отображается только при повторе строки. Для двоеточия используйте \\:</string>
+    <string name="lyrics_mini_full_width_multiplier">Множитель ширины полноширинных символов</string>
     <string name="lyrics_mini_instrumental">Инструментальный проигрыш</string>
     <string name="lyrics_mini_instrumental_summary">Отображается в миниплеере и MediaSession во время инструментального проигрыша. Каждая строка — один кадр анимации. {t} — заголовок, {a} — исполнитель, а {lrc} — последняя строка текста песни</string>
     <string name="lyrics_mini_next_offset_ms">Смещение времени миниплеера и MediaSession</string>
@@ -339,9 +357,13 @@
     <string name="lyrics_offset_ms_summary">Синхронизированный текст следует за воспроизведением. Если он смещается, настройте смещение времени. Сдвигайте синхронизированный текст вперёд или назад. Используйте положительное значение, если текст опережает песню</string>
     <string name="lyrics_relax_scroll">Размеренный скроллинг</string>
     <string name="lyrics_relax_scroll_summary">Замедляет анимацию прокрутки текста песни и оставляет неактивные строки в полном размере</string>
+    <string name="lyrics_rime_builtin_selected">Встроенные таблицы слов Rime</string>
+    <string name="lyrics_rime_custom_dicts">Пользовательские таблицы слов Rime</string>
     <string name="lyrics_romanization_providers">Романизация или транслитерация</string>
     <string name="lyrics_romanization_providers_dialog">Романизация или транслитерация</string>
+    <string name="lyrics_romanize">Романизировать текст песни</string>
     <string name="lyrics_romanize_language">Язык романзации или транслитерации</string>
+    <string name="lyrics_romanize_only">Показывать только романизацию</string>
     <string name="lyrics_ruby_language">Целевой язык Ruby</string>
     <string name="lyrics_sb_matching">Использовать сегменты SponsorBlock для смещения тайминга текста песни</string>
     <string name="lyrics_sb_matching_summary">Сопоставлять без сегментов, которые пропускает SponsorBlock, и сдвигать текст песни на опубликованное аудио. В режиме «Выкл.» SponsorBlock полностью игнорируется</string>
@@ -371,11 +393,14 @@
     <string name="lyrics_text_size_summary">Размер текста песни</string>
     <string name="lyrics_transcribe_key">Ключ API QuickLRC</string>
     <string name="lyrics_transcribe_key_summary">QuickLRC транскрибирует или временнó выравнивает текст песни для текущего трека</string>
+    <string name="lyrics_translate">Переводить текст песни</string>
+    <string name="lyrics_translate_only">Показывать только перевод</string>
     <string name="lyrics_translation_language">Язык перевода</string>
     <string name="lyrics_translation_providers">Перевод</string>
     <string name="lyrics_translation_providers_dialog">Перевод</string>
     <string name="lyrics_use_ai_section">Обнаруживать секции с помощью ИИ</string>
     <string name="lyrics_use_ai_section_summary">Используется только когда у провайдера нет меток секций, таких как Припев или Куплет, которые тогда обнаруживает ваша модель, совместимая с OpenAI. Редактирование строки также открывает её подсказку</string>
+    <string name="lyrics_use_embedded">Использовать встроенный текст песни</string>
     <string name="lyrics_word_smooth_sweep">Плавная анимация синхронизированных слов</string>
     <string name="lyrics_word_smooth_sweep_summary">Подсвечивает каждое слово мягким переливом, сиянием и небольшим подъемом в момент исполнения. Выключите для экономии заряда батареи или для более резкого заполнения на медленных устройствах</string>
     <string name="lyrics_word_sync">Подсвечивать синхронизированные слова или слоги</string>
@@ -635,14 +660,18 @@
     <string name="navigation_bar_glass_blur_summary">Степень размытия страницы за стеклянной панелью навигации (Android 14 и новее). При значении 0 страница видна четко, а в версиях до Android 14 страница перекрыта</string>
     <string name="navigation_bar_glass_bottom_spacing">"Нижний отступ"</string>
     <string name="navigation_bar_glass_button_spacing">"Расстояние между кнопками"</string>
+    <string name="navigation_bar_glass_height">Высота стекла</string>
     <string name="navigation_bar_glass_hide_indicator">Скрыть индикатор выбранной кнопки</string>
     <string name="navigation_bar_glass_hide_indicator_summary">Скрывает скругленное выделение за выбранной кнопкой стеклянной панели навигации</string>
     <string name="navigation_bar_glass_light">"Светлое стекло"</string>
     <string name="navigation_bar_glass_light_summary">Придает стеклянной панели навигации белый оттенок вместо темного для более светлого и чистого вида</string>
+    <string name="navigation_bar_glass_opacity">Непрозрачность стеклянной панели навигации</string>
     <string name="navigation_bar_glass_opacity_summary">Настройте уровень прозрачности стеклянной панели навигации (0 — прозрачная, 100 — непрозрачная)</string>
+    <string name="navigation_bar_glass_rim">Кромка стекла</string>
     <string name="navigation_bar_glass_size">Размер и стиль стеклянной панели навигации</string>
     <string name="navigation_bar_glass_size_summary">Настройте высоту, ширину, расстояние между кнопками, прозрачность и яркость кромки стеклянной панели навигации с предварительным просмотром. Кнопки, которые не помещаются по ширине экрана, скрываются</string>
     <string name="navigation_bar_glass_summary">Отображает панель навигации в виде плавающей закругленной полупрозрачной капсулы</string>
+    <string name="navigation_bar_glass_width">Ширина стекла</string>
     <string name="notification_dot_color">Цвет точек уведомлений</string>
     <string name="notification_dot_color_summary">Меняет цвет точек уведомлений</string>
     <string name="page_morphe_music_crossfade_screen_summary">Плавное переключение между треками</string>
@@ -820,6 +849,7 @@
     <string name="ryd_estimated_like_summary">Показывает приблизительное количество лайков на видео, где автор отключил лайки</string>
     <string name="ryd_toast_on_connection_error">Показывать уведомления об ошибках подключения</string>
     <string name="ryd_toast_on_connection_error_summary">Показывает уведомление, когда сервер Return YouTube Dislike недоступен</string>
+    <string name="ryd_user_id">ID пользователя Return YouTube Dislike</string>
     <string name="sb_about_api_summary">Данные предоставлены SponsorBlock API. Нажмите здесь, чтобы узнать больше и увидеть опцию загрузки для других платформ</string>
     <string name="sb_api_url">Изменить адрес сервера API</string>
     <string name="sb_api_url_summary">Адрес, используемый для связи с сервером SponsorBlock. Не изменяйте его, если не знаете, что делаете</string>
@@ -861,6 +891,8 @@
     <string name="sb_category_sponsor_summary">Платные промоакции, платные рефералы и прямая реклама. Не для саморекламы или бесплатных рекомендаций о делах / создателях / веб-сайтах / продуктах, которые им нравятся</string>
     <string name="sb_enabled">Включить SponsorBlock</string>
     <string name="sb_enabled_summary">SponsorBlock - это реализованная с помощью участия сообщества система для пропуска раздражающих частей видео в YouTube</string>
+    <string name="sb_last_vip_check">Последняя проверка VIP</string>
+    <string name="sb_private_user_id">Приватный ID пользователя</string>
     <string name="sb_skip_automatically">Пропускать автоматически</string>
     <string name="sb_skip_automatically_once">Пропускать автоматически один раз</string>
     <string name="sb_skip_ignore">Отключить</string>
@@ -868,6 +900,7 @@
     <string name="sb_toast_on_connection_error_summary">Отображает всплывающее уведомление, когда SponsorBlock недоступен</string>
     <string name="sb_toast_on_skip">Показать тост когда пропущен сегмент автоматически</string>
     <string name="sb_toast_on_skip_summary">Отображает всплывающее уведомление при автоматическом пропуске сегмента</string>
+    <string name="sb_user_is_vip">Пользователь VIP</string>
     <string name="section_about_title">Информация</string>
     <string name="section_morphe_music_crossfade_about_title">Информация</string>
     <string name="section_morphe_music_lyrics_section_display_title">Отображение</string>
@@ -876,6 +909,7 @@
     <string name="section_morphe_music_lyrics_source_title">Сервис текстов песен</string>
     <string name="section_morphe_settings_music_lyrics_metadata_title">Фильтры</string>
     <string name="section_revanced_sb_diff_segments">Изменить поведение сегмента</string>
+    <string name="settings_menu_filter_discovered">Обнаруженные пункты меню настроек</string>
     <string name="settings_menu_filter_screen">Фильтр меню настроек</string>
     <string name="settings_menu_filter_screen_summary">Скрыть элементы на экране настроек приложения, основываясь на их видимом имени</string>
     <string name="settings_menu_filter_strings">"Фильтр меню настроек"</string>
@@ -892,6 +926,8 @@
     <string name="spoof_app_version_target">Подменить версию приложения на</string>
     <string name="spoof_app_version_target_summary">Выберите целевую версию приложения для подмены</string>
     <string name="spoof_video_streams_client_type">Клиент по умолчанию</string>
+    <string name="swipe_navigation">Смахнуть для переключения вкладок навигации</string>
+    <string name="swipe_navigation_summary">Смахивайте влево или вправо в любом месте экрана, чтобы переключаться между видимыми элементами навигации, включая пользовательские вкладки</string>
     <string name="theme_entry_amoled_black">Черная (Amoled)</string>
     <string name="theme_entry_classic_youtube">Классическая (Старый YouTube)</string>
     <string name="theme_entry_dark_blue">Темно-синяя</string>

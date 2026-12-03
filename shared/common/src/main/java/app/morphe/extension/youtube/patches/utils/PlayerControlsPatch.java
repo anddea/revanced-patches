@@ -12,6 +12,9 @@ package app.morphe.extension.youtube.patches.utils;
 
 import app.morphe.extension.youtube.settings.PlayerButtonsSettings;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -23,6 +26,7 @@ import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceUtils;
+import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.patches.player.MiniplayerPatch;
 import app.morphe.extension.youtube.patches.player.PlayerPatch;
 import app.morphe.extension.youtube.utils.ExtendedUtils;
@@ -49,11 +53,52 @@ public class PlayerControlsPatch {
         Drawable.ConstantState state = background.getConstantState();
         if (state != null && state == sourceButtonBackgroundSnapshot) return;
 
-        Drawable styled = PlayerPatch.applyControlButtonsBackgroundOpacity(background);
+        Drawable styled = background;
+        if (background instanceof InsetDrawable inset
+                && sourceButton.getParent() instanceof ViewGroup container) {
+            View row = container.findViewById(ResourceUtils.getIdIdentifier("revanced_overlay_buttons_scroll_view"));
+            if (isOverlayButtonsRow(row)) {
+                LayerDrawable circle = new LayerDrawable(new Drawable[]{inset.getDrawable()});
+                int diameter = Utils.dipToPixels(36);
+                circle.setLayerSize(0, diameter, diameter);
+                circle.setLayerGravity(0, Gravity.CENTER);
+                int horizontalOffset = sourceButton.getPaddingLeft() - sourceButton.getPaddingRight();
+                int verticalOffset = sourceButton.getPaddingTop() - sourceButton.getPaddingBottom();
+                circle.setLayerInset(0, Math.max(horizontalOffset, 0), Math.max(verticalOffset, 0),
+                        Math.max(-horizontalOffset, 0), Math.max(-verticalOffset, 0));
+                styled = circle;
+            }
+        }
+        styled = PlayerPatch.applyControlButtonsBackgroundOpacity(styled);
         if (styled != background) {
+            // Layer insets can supply drawable padding. Keep the native icon and touch slot.
+            int left = sourceButton.getPaddingLeft();
+            int top = sourceButton.getPaddingTop();
+            int right = sourceButton.getPaddingRight();
+            int bottom = sourceButton.getPaddingBottom();
             sourceButton.setBackground(styled);
+            sourceButton.setPadding(left, top, right, bottom);
         }
         sourceButtonBackgroundSnapshot = styled.getConstantState();
+    }
+
+    private static boolean isOverlayButtonsRow(@Nullable View row) {
+        return row != null && ("morphe_modern_overlay".equals(row.getTag())
+                || "morphe_legacy_overlay".equals(row.getTag()));
+    }
+
+    /** The optional overlay mute button replaces YouTube's differently sized native control. */
+    private static void hideNativeMuteButton(View fullscreenButton) {
+        if (!(fullscreenButton.getParent() instanceof ViewGroup container)) return;
+        View row = container.findViewById(ResourceUtils.getIdIdentifier("revanced_overlay_buttons_scroll_view"));
+        if (!isOverlayButtonsRow(row)) return;
+
+        int muteId = ResourceUtils.getIdIdentifier("mute_toggle_button");
+        if (muteId == 0) return; // Not present on older YouTube versions.
+        View muteButton = container.findViewById(muteId);
+        if (muteButton != null && muteButton.getVisibility() != View.GONE) {
+            muteButton.setVisibility(View.GONE);
+        }
     }
 
     /**
@@ -135,6 +180,7 @@ public class PlayerControlsPatch {
         imageButton.getViewTreeObserver().addOnPreDrawListener(() -> {
             try {
                 styleSourceButtonBackground(imageButton);
+                hideNativeMuteButton(imageButton);
                 centerModernOverlay(imageButton);
                 centerLegacyFullscreenButton(imageButton);
                 spaceOverlayButtons(imageButton);

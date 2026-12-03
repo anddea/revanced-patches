@@ -16,6 +16,7 @@ public class LinkSanitizer {
 
     private static final Collection<String> parametersToRemove = List.of(
             "si",
+            "drli",
             "is", // New (localized?) tracking parameter.
             "feature" // Old tracking parameter name, and may be obsolete.
     );

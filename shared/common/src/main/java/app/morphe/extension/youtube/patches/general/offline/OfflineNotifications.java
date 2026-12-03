@@ -5,12 +5,16 @@
  * https://github.com/anddea/revanced-patches
  *
  * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-30.
+ * Modified by lavinhoque33, 2026-11-25.
+ * Modified by lavinhoque33, 2026-11-24.
  * Written by lavinhoque33, 2026-10-10.
+ * Modified by lavinhoque33, 2026-10-24.
  */
 
 package app.morphe.extension.youtube.patches.general.offline;
 
-import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
+import static app.morphe.extension.youtube.patches.general.offline.OfflineStrings.str;
 
 import android.annotation.SuppressLint;
 import android.app.Notification;
@@ -42,6 +46,7 @@ final class OfflineNotifications {
     static final int PLAYBACK_ID = 0x52565802;
 
     private static final int FLAGS = PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT;
+    private static final int CANCEL_ALL_REQUEST_CODE = 14;
 
     private OfflineNotifications() {
     }
@@ -55,18 +60,24 @@ final class OfflineNotifications {
         NotificationManager manager = manager(context);
         if (manager == null) return;
         manager.createNotificationChannel(new NotificationChannel(DOWNLOAD_CHANNEL,
-                YouTubeSettingsStrings.INSTANCE.getRevancedOfflineNotificationChannelDownloads(), NotificationManager.IMPORTANCE_LOW));
+                str("revanced_offline_notification_channel_downloads"), NotificationManager.IMPORTANCE_LOW));
         NotificationChannel playback = new NotificationChannel(PLAYBACK_CHANNEL,
-                YouTubeSettingsStrings.INSTANCE.getRevancedOfflineNotificationChannelPlayback(), NotificationManager.IMPORTANCE_LOW);
+                str("revanced_offline_notification_channel_playback"), NotificationManager.IMPORTANCE_LOW);
         playback.setShowBadge(false);
         manager.createNotificationChannel(playback);
     }
 
     private static PendingIntent serviceIntent(Context context, String service, String action,
-                                               @Nullable String videoId, int requestCode) {
+                                               @Nullable String key, int requestCode) {
         Intent intent = new Intent(action).setClassName(context, service);
-        if (videoId != null) intent.putExtra(OfflineScreens.EXTRA_VIDEO_ID, videoId);
+        if (key != null) intent.putExtra(OfflineScreens.EXTRA_VIDEO_ID, key);
         return PendingIntent.getService(context, requestCode, intent, FLAGS);
+    }
+
+    private static PendingIntent downloadIntent(Context context, String action, int taskId) {
+        Intent intent = new Intent(action).setClassName(context, OfflineServiceHooks.KEEP_ALIVE_SERVICE)
+                .putExtra(OfflineServiceHooks.EXTRA_DOWNLOAD_ID, taskId);
+        return PendingIntent.getService(context, taskId, intent, FLAGS);
     }
 
     private static PendingIntent activityIntent(Context context, Intent intent, int requestCode) {
@@ -84,28 +95,39 @@ final class OfflineNotifications {
                 .setContentIntent(activityIntent(context, OfflineScreens.libraryIntent(context), 1));
 
         if (task == null) {
-            builder.setContentTitle(YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadPreparing())
+            builder.setContentTitle(str("revanced_offline_download_preparing"))
                     .setProgress(0, 0, true);
             return builder.build();
         }
 
         int percent = task.getPercent();
-        String text = switch (task.getState()) {
-            case MERGING -> YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadMerging();
-            case SAVING -> YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadSaving();
-            case QUEUED -> YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadQueued();
-            default -> percent < 0
-                    ? YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadStarting()
-                    : YouTubeSettingsStrings.INSTANCE.revancedOfflineDownloadProgress(percent);
-        };
-        if (queued > 0) text = text + " · " + YouTubeSettingsStrings.INSTANCE.revancedOfflineDownloadQueuedCount(queued);
+        OfflineDownloader.State phase = task.getState();
+        String text = task.extrasStatus != null ? task.extrasStatus : task.statusText(phase, percent);
+        final OfflineDownloader.Batch batch = task.batch;
+        if (batch != null) text = task.index + "/" + batch.total + " · " + text;
+        if (queued > 0) text = text + " · " + str("revanced_offline_download_queued_count", queued);
 
         builder.setContentTitle(task.title)
                 .setContentText(text)
-                .setProgress(100, Math.max(0, percent), percent < 0 || task.getState() != OfflineDownloader.State.DOWNLOADING)
-                .addAction(action(context, android.R.drawable.ic_menu_close_clear_cancel, YouTubeSettingsStrings.INSTANCE.getRevancedCancel(),
-                        serviceIntent(context, OfflineServiceHooks.KEEP_ALIVE_SERVICE,
-                                OfflineServiceHooks.ACTION_DOWNLOAD_CANCEL, task.videoId, task.videoId.hashCode())));
+                .setProgress(100, Math.max(0, percent), !phase.canPause()
+                        || phase == OfflineDownloader.State.DOWNLOADING && percent < 0);
+        if (phase.canPause()) {
+            boolean resume = phase.isPaused();
+            builder.addAction(action(context,
+                    resume ? android.R.drawable.ic_media_play : android.R.drawable.ic_media_pause,
+                    str(resume ? "revanced_offline_download_resume" : "revanced_offline_download_pause"),
+                    downloadIntent(context, resume ? OfflineServiceHooks.ACTION_DOWNLOAD_RESUME
+                            : OfflineServiceHooks.ACTION_DOWNLOAD_PAUSE, task.id)));
+        }
+        builder.addAction(action(context, android.R.drawable.ic_menu_close_clear_cancel, str("revanced_offline_cancel"),
+                downloadIntent(context, OfflineServiceHooks.ACTION_DOWNLOAD_CANCEL, task.id)));
+        if (batch != null) {
+            if (!batch.title.isEmpty()) builder.setSubText(batch.title);
+            builder.addAction(action(context, android.R.drawable.ic_menu_close_clear_cancel,
+                    str("revanced_offline_cancel_all"),
+                    serviceIntent(context, OfflineServiceHooks.KEEP_ALIVE_SERVICE,
+                            OfflineServiceHooks.ACTION_DOWNLOAD_CANCEL_ALL, null, CANCEL_ALL_REQUEST_CODE)));
+        }
         return builder.build();
     }
 
@@ -113,33 +135,52 @@ final class OfflineNotifications {
         return new Notification.Action.Builder(Icon.createWithResource(context, icon), title, intent).build();
     }
 
-    static void showDownloadFinished(Context context, String videoId, String title) {
+    /** @param key {@link OfflineVideo#key()} of the saved download. */
+    static void showDownloadFinished(Context context, String key, String title) {
         createChannels(context);
         NotificationManager manager = manager(context);
         if (manager == null) return;
         Notification notification = new Notification.Builder(context, DOWNLOAD_CHANNEL)
                 .setSmallIcon(android.R.drawable.stat_sys_download_done)
                 .setContentTitle(title)
-                .setContentText(YouTubeSettingsStrings.INSTANCE.getRevancedOfflineDownloadComplete())
+                .setContentText(str("revanced_offline_download_complete"))
                 .setAutoCancel(true)
-                .setContentIntent(activityIntent(context, OfflineScreens.playerIntent(context, videoId), videoId.hashCode()))
+                .setContentIntent(activityIntent(context, OfflineScreens.preferYouTubePlayerIntent(context, key),
+                        key.hashCode()))
                 .build();
-        manager.notify(resultId(videoId), notification);
+        manager.notify(resultId(key), notification);
     }
 
-    static void showDownloadFailed(Context context, String videoId, String title, String reason) {
+    static void showDownloadFailed(Context context, String key, String title, String reason) {
         createChannels(context);
         NotificationManager manager = manager(context);
         if (manager == null) return;
         Notification notification = new Notification.Builder(context, DOWNLOAD_CHANNEL)
                 .setSmallIcon(android.R.drawable.stat_notify_error)
                 .setContentTitle(title)
-                .setContentText(YouTubeSettingsStrings.INSTANCE.revancedOfflineDownloadFailed(reason))
-                .setStyle(new Notification.BigTextStyle().bigText(YouTubeSettingsStrings.INSTANCE.revancedOfflineDownloadFailed(reason)))
+                .setContentText(str("revanced_offline_download_failed", reason))
+                .setStyle(new Notification.BigTextStyle().bigText(str("revanced_offline_download_failed", reason)))
                 .setAutoCancel(true)
                 .setContentIntent(activityIntent(context, OfflineScreens.libraryIntent(context), 1))
                 .build();
-        manager.notify(resultId(videoId), notification);
+        manager.notify(resultId(key), notification);
+    }
+
+    /** The one notification of a finished playlist download. */
+    static void showBatchSummary(Context context, OfflineDownloader.Batch batch, String summary) {
+        createChannels(context);
+        NotificationManager manager = manager(context);
+        if (manager == null) return;
+        Notification notification = new Notification.Builder(context, DOWNLOAD_CHANNEL)
+                .setSmallIcon(batch.failed.get() > 0 ? android.R.drawable.stat_notify_error
+                        : android.R.drawable.stat_sys_download_done)
+                .setContentTitle(batch.title.isEmpty() ? str("revanced_offline_batch_title") : batch.title)
+                .setContentText(summary.replace('\n', ' '))
+                .setStyle(new Notification.BigTextStyle().bigText(summary))
+                .setAutoCancel(true)
+                .setContentIntent(activityIntent(context, OfflineScreens.libraryIntent(context), 1))
+                .build();
+        manager.notify(("rvx_offline_batch_" + batch.id).hashCode(), notification);
     }
 
     private static int resultId(String videoId) {
@@ -147,8 +188,7 @@ final class OfflineNotifications {
     }
 
     static Notification buildPlayback(Context context, MediaSession.Token token, String title,
-                                      String author, @Nullable Bitmap artwork, boolean playing,
-                                      @Nullable String videoId) {
+                                      String author, @Nullable Bitmap artwork, boolean playing) {
         createChannels(context);
         final String service = OfflineServiceHooks.BACKGROUND_SERVICE;
         Notification.Builder builder = new Notification.Builder(context, PLAYBACK_CHANNEL)
@@ -161,17 +201,17 @@ final class OfflineNotifications {
                 .setVisibility(Notification.VISIBILITY_PUBLIC)
                 .setOngoing(playing)
                 .setCategory(Notification.CATEGORY_TRANSPORT)
-                .setContentIntent(activityIntent(context, OfflineScreens.playerIntent(context, videoId), 2))
+                .setContentIntent(activityIntent(context, OfflineScreens.playerIntent(context, null), 2))
                 .setDeleteIntent(serviceIntent(context, service, OfflineServiceHooks.ACTION_PLAYBACK_CLOSE, null, 13))
-                .addAction(action(context, android.R.drawable.ic_media_previous, YouTubeSettingsStrings.INSTANCE.getRevancedOfflinePrevious(),
+                .addAction(action(context, android.R.drawable.ic_media_previous, str("revanced_offline_previous"),
                         serviceIntent(context, service, OfflineServiceHooks.ACTION_PLAYBACK_PREVIOUS, null, 10)))
                 .addAction(action(context,
                         playing ? android.R.drawable.ic_media_pause : android.R.drawable.ic_media_play,
-                        playing ? YouTubeSettingsStrings.INSTANCE.getRevancedOfflinePause() : YouTubeSettingsStrings.INSTANCE.getRevancedOfflinePlay(),
+                        playing ? str("revanced_offline_pause") : str("revanced_offline_play"),
                         serviceIntent(context, service, OfflineServiceHooks.ACTION_PLAYBACK_TOGGLE, null, 11)))
-                .addAction(action(context, android.R.drawable.ic_media_next, YouTubeSettingsStrings.INSTANCE.getRevancedOfflineNext(),
+                .addAction(action(context, android.R.drawable.ic_media_next, str("revanced_offline_next"),
                         serviceIntent(context, service, OfflineServiceHooks.ACTION_PLAYBACK_NEXT, null, 12)))
-                .addAction(action(context, android.R.drawable.ic_menu_close_clear_cancel, YouTubeSettingsStrings.INSTANCE.getRevancedOfflineClose(),
+                .addAction(action(context, android.R.drawable.ic_menu_close_clear_cancel, str("revanced_offline_close"),
                         serviceIntent(context, service, OfflineServiceHooks.ACTION_PLAYBACK_CLOSE, null, 13)))
                 .setStyle(new Notification.MediaStyle()
                         .setMediaSession(token)

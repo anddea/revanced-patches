@@ -2,9 +2,12 @@ package app.morphe.extension.shared.settings
 
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
+import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.os.SystemClock
 import android.view.View
@@ -19,11 +22,36 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 object RvxWinterStyle {
-    fun bindLogo(icon: ImageView, bundle: ReseamBundle, winterLogo: Int) {
+    fun bindLogo(icon: ImageView, bundle: ReseamBundle, winterLogo: Int, winterHat: Int) {
+        icon.imageTintList = null
+        icon.clearColorFilter()
         val standardLogo = icon.drawable
         val seasonalLogo = icon.context.getDrawable(winterLogo)
-        bind(icon, bundle) { winter ->
-            icon.setImageDrawable(if (winter) seasonalLogo else standardLogo)
+        val branding = YouTubeSharedSettings.customBrandingIcon
+        val applyBranding = YouTubeSharedSettings.customBrandingApplyToRvxSettings
+        bind(icon, bundle, setOf(branding.key, applyBranding.key)) { winter ->
+            val selected = if (bundle.settings.getBoolean(applyBranding.key, false)) {
+                AppearancePreviews.launcherIcon(icon.context, bundle.settings.getString(branding.key, "original"))
+            } else null
+            icon.setImageDrawable(when {
+                selected == null -> if (winter) seasonalLogo else standardLogo
+                !winter -> selected
+                else -> {
+                    // Reserve space above the icon so the hat is never clipped by the ImageView.
+                    val width = (192 * icon.resources.displayMetrics.density).toInt().coerceAtLeast(1)
+                    val height = (width * 224f / 192).toInt()
+                    val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                    val canvas = Canvas(bitmap)
+                    canvas.scale(width / 192f, height / 224f)
+                    selected.bounds = Rect(12, 44, 180, 212)
+                    selected.draw(canvas)
+                    icon.context.getDrawable(winterHat)?.apply {
+                        bounds = Rect(0, 0, 128, 112)
+                        draw(canvas)
+                    }
+                    BitmapDrawable(icon.resources, bitmap)
+                }
+            })
         }
     }
 
@@ -50,7 +78,10 @@ object RvxWinterStyle {
         }
     }
 
-    private fun bind(view: View, bundle: ReseamBundle, applyStyle: (Boolean) -> Unit) {
+    private fun bind(
+        view: View, bundle: ReseamBundle, extraKeys: Set<String> = emptySet(),
+        applyStyle: (Boolean) -> Unit,
+    ) {
         val setting = YouTubeSharedSettings.settingsWinterStyle
         fun refresh() {
             val month = Calendar.getInstance().get(Calendar.MONTH)
@@ -58,7 +89,7 @@ object RvxWinterStyle {
             applyStyle(winter && bundle.settings.getBoolean(setting.key, true))
         }
         val listener = Settings.OnChangeListener { key ->
-            if (key == null || key == setting.key) refresh()
+            if (key == null || key == setting.key || key in extraKeys) refresh()
         }
         view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(view: View) {

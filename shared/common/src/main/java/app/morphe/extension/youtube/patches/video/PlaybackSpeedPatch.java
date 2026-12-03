@@ -50,6 +50,7 @@ import app.reseam.runtime.Export;
 
 import app.morphe.extension.youtube.settings.VideoQualitySettings;
 import app.morphe.extension.youtube.settings.VideoPlaybackSpeedSettings;
+import app.morphe.extension.youtube.shared.PlayerType;
 import static app.morphe.extension.youtube.shared.RootView.isShortsActive;
 
 import androidx.annotation.GuardedBy;
@@ -256,10 +257,14 @@ public class PlaybackSpeedPatch {
      * initial rate here because opening them directly does not initialize the regular speed menu.
      * Use the opening player response rather than view attachment: on a cold start the Shorts
      * view may not be attached yet. Shelf prefetches do not change lastVideoIdIsShort().
-     * Regular videos retain the rate supplied by YouTube and the regular-video speed hooks.
+     * The regular player retains the rate supplied by YouTube and its speed hooks, including
+     * when it opens a Short while the Shorts player is still open behind it.
      */
     @Export
     public static float getShortsPlaybackSpeed(float playbackSpeed) {
+        if (PlayerType.getCurrent().isMaximizedOrFullscreen()) {
+            return playbackSpeed;
+        }
         // On 21.39 the player response of a played Short can arrive after this call or be marked
         // as not opening, so also check the Shorts player state.
         final boolean isShortsActive = isShortsActive();

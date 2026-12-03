@@ -38,6 +38,7 @@
  *    derived from this material must maintain a visible credit or
  *    acknowledgment to the original author(s) within the application's
  *    user interface (e.g., in an "About" or "Credits" section).
+ * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.music.navigation.components
@@ -54,6 +55,7 @@ import app.morphe.patches.music.general.startpage.changeStartPagePatch
 import app.morphe.patches.music.player.components.playerComponentsPatch
 import app.morphe.patches.music.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.utils.patch.PatchList.NAVIGATION_BAR_COMPONENTS
+import app.morphe.patches.music.utils.playservice.is_7_17_or_greater
 import app.morphe.patches.music.utils.playservice.is_8_51_or_greater
 import app.morphe.patches.music.utils.playservice.is_9_15_or_greater
 import app.morphe.patches.music.utils.playservice.is_9_39_or_greater
@@ -74,6 +76,7 @@ import app.morphe.patches.shared.misc.media.MediaSessionSetPlaybackStateFingerpr
 import app.morphe.patches.shared.misc.media.hookMediaSessionArgument
 import app.morphe.patches.shared.morpheOrderPatch
 import app.morphe.patches.shared.overrideResult
+import app.morphe.patches.shared.overrideResultInPlace
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.PointMatch
 import app.reseam.patch.PointTarget
@@ -150,11 +153,16 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
         /**
          * Hook theme class constructor to dynamically override mappings
          */
-        // 9.40: constructor no longer holds the drawable literals; fall back to the class of the helper that does.
-        val themeConstructor = ThemeMapConstructorFingerprint.all.singleOrNull()
-            ?: classTarget("ThemeMapHelperFingerprint class") { ThemeMapHelperFingerprint.method.classDef }
-                .method("<init>")
-        themeConstructor.point { opcode(Opcode.RETURN_VOID) }.before { NavigationPatch.onThemeClassInit(thisObject) }
+        if (is_7_17_or_greater) {
+            // 9.40: constructor no longer holds the drawable literals, fall back to the class of the helper that does.
+            val themeConstructor = ThemeMapConstructorFingerprint.all.singleOrNull()
+                ?: classTarget("ThemeMapHelperFingerprint class") { ThemeMapHelperFingerprint.method.classDef }
+                    .method("<init>")
+            themeConstructor.point { opcode(Opcode.RETURN_VOID) }.before { NavigationPatch.onThemeClassInit(thisObject) }
+        } else {
+            // Music 6.20's theme class lacks the e/f EnumMaps used by the reflective helper.
+            log.warn("Skipping navigation icon remapping: legacy Music lacks the required theme icon maps.")
+        }
 
         /**
          * Enable custom navigation bar color
@@ -331,7 +339,7 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                         opcode(Opcode.IGET)
                         field { owner(marginField.owner); name(marginField.name); type(marginField.type) }
                     }
-                    .forEach { overrideResult { MusicGlassMiniplayer.getBottomSpacing(it) } }
+                    .forEach { overrideResultInPlace(MusicGlassMiniplayer.getBottomSpacing) }
 
                 FloatingMiniplayerFeatureFlagFingerprint.forEach {
                     point { literal(FLOATING_MINIPLAYER_FEATURE_FLAG) }

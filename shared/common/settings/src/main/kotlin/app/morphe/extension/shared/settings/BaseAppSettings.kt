@@ -224,6 +224,7 @@ object BaseAppSettings : SettingsGroup(SharedSettingsStrings) {
         toggle(
             default = true,
             key = "revanced_settings_search_history",
+            takesEffect = TakesEffect.IMMEDIATELY,
             icon = SharedPreferenceIcons.icon("history_key"),
         )
     val showSliderSummaries by

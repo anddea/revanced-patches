@@ -8,6 +8,7 @@
  * - anddea (https://github.com/anddea)
  *
  * Licensed under the GNU General Public License v3.0.
+ * Theme palette fixes ported from lavinhoque33, 2026-12-04.
  *
  * ------------------------------------------------------------------------
  * GPLv3 Section 7 – Additional Terms & Attribution Requirements
@@ -131,6 +132,15 @@ private val stockDarkThemeColors = linkedMapOf(
     "yt_black_pure_opacity60" to "#99000000",
 )
 
+// Mainstage is a separate stock palette in 21.43+. Do not flatten it when the preset is Stock.
+private val stockMainstageThemeColors = linkedMapOf(
+    "yt_ref_color_constants_colors_mainstage_grey5" to "#FF141416",
+    "yt_ref_color_constants_colors_mainstage_grey20" to "#FF2D2D31",
+    "yt_ref_color_constants_colors_mainstage_grey25" to "#FF2A2A2D",
+)
+
+private val stockRuntimeDarkThemeColors = stockDarkThemeColors + stockMainstageThemeColors
+
 /**
  * YouTube 21.13 introduced baseline styles that bypass the legacy yt_* color aliases. Keep their
  * neutral references connected to the same aliases, but leave static black/player scrims stock.
@@ -141,6 +151,17 @@ private val youtube21_13DarkThemeColorAliases = linkedMapOf(
     "yt_ref_color_constants_baseline_black_black2" to "yt_black2",
     "yt_ref_color_constants_baseline_black_black3" to "yt_black3",
     "yt_ref_color_constants_baseline_black_black4" to "yt_black4",
+    "yt_ref_color_constants_default_baseline_black_black0" to "yt_black0",
+    "yt_ref_color_constants_default_baseline_black_black1" to "yt_black1",
+    "yt_ref_color_constants_default_baseline_black_black2" to "yt_black2",
+    "yt_ref_color_constants_default_baseline_black_black3" to "yt_black3",
+    "yt_ref_color_constants_default_baseline_black_black4" to "yt_black4",
+    "yt_ref_color_constants_default_grey25" to "yt_black0",
+    "yt_ref_color_constants_default_grey20" to "yt_black1",
+    "yt_ref_color_constants_default_grey10" to "yt_black2",
+    "yt_ref_color_constants_default_grey5" to "yt_black3",
+    "yt_ref_color_constants_default_grey1" to "yt_black4",
+    "yt_sys_color_baseline_dark_default_menu_background" to "yt_black0",
 )
 
 private val youtube21_13LightThemeColorAliases = linkedMapOf(
@@ -148,9 +169,17 @@ private val youtube21_13LightThemeColorAliases = linkedMapOf(
     "yt_ref_color_constants_baseline_white_white2" to "yt_white2",
     "yt_ref_color_constants_baseline_white_white3" to "yt_white3",
     "yt_ref_color_constants_baseline_white_white4" to "yt_white4",
+    "yt_ref_color_constants_default_baseline_white_white2" to "yt_white2",
+    "yt_ref_color_constants_default_baseline_white_white3" to "yt_white3",
+    "yt_ref_color_constants_default_baseline_white_white4" to "yt_white4",
+    "yt_ref_color_constants_default_grey99" to "yt_white2",
+    "yt_ref_color_constants_default_grey95" to "yt_white3",
+    "yt_ref_color_constants_default_grey90" to "yt_white4",
 )
 
-private val runtimeDarkThemeResources = stockDarkThemeColors.keys.associateWith { name -> "morphe_runtime_dark_theme_${name.removePrefix("yt_")}" }
+private val runtimeDarkThemeResources = stockRuntimeDarkThemeColors.keys.associateWith { name ->
+    "morphe_runtime_dark_theme_${name.removePrefix("yt_")}"
+}
 
 @Suppress("SameParameterValue")
 private fun lightThemeColorWithOpacity70(color: String): String {
@@ -172,10 +201,6 @@ private fun darkThemeColorWithStockAlpha(color: String, stockColor: String): Str
 }
 
 /**
- * Writes one precompiled palette variant. Foreground-disabled variants deliberately contain only
- * the active app background palette, so the opposite palette falls back to YouTube's stock
- * resources instead of inheriting a selected theme color.
- *//**
  * Writes one precompiled palette variant. Foreground-disabled variants deliberately contain only
  * the active app background palette, so the opposite palette falls back to YouTube's stock
  * resources instead of inheriting a selected theme color.
@@ -452,7 +477,7 @@ val themePatch = patch(THEME.title) {
         val youtube21_13DarkThemeResources = if (is_21_13_or_greater) {
             youtube21_13DarkThemeColorAliases
                 .filterKeys(::hasColor)
-                .mapValues { (_, stockName) -> stockDarkThemeColors.getValue(stockName) }
+                .mapValues { (_, stockName) -> stockRuntimeDarkThemeColors.getValue(stockName) }
         } else {
             emptyMap()
         }
@@ -462,7 +487,7 @@ val themePatch = patch(THEME.title) {
             emptySet()
         }
         val precompiledDarkThemeResources = (
-            stockDarkThemeColors.filterKeys { name ->
+            stockRuntimeDarkThemeColors.filterKeys { name ->
                 name !in stockPlayerColorNames && hasColor(name)
             } + setOf(
                 "yt_ref_color_constants_default_baseline_black_black1",
@@ -489,6 +514,9 @@ val themePatch = patch(THEME.title) {
             "yt_sys_color_baseline_light_base_background",
             "yt_sys_color_baseline_light_raised_background",
             "yt_sys_color_baseline_light_menu_background",
+            "yt_sys_color_baseline_mobile_light_default_base_background",
+            "yt_sys_color_baseline_mobile_light_default_raised_background",
+            "yt_sys_color_baseline_light_default_menu_background",
         ).filter(::hasColor) + youtube21_13LightThemeResources
         val youtube21_13RuntimeThemeAliases = if (is_21_13_or_greater) {
             youtube21_13DarkThemeColorAliases
@@ -498,6 +526,44 @@ val themePatch = patch(THEME.title) {
         } else {
             emptyMap()
         }
+        val modernLightThemeAliases = youtube21_13LightThemeColorAliases.keys.filter { name ->
+            (name.startsWith("yt_ref_color_constants_default_baseline_white_") ||
+                    name.startsWith("yt_ref_color_constants_default_grey")) &&
+                    name in youtube21_13RuntimeThemeAliases
+        }
+        // Save the original modern foreground before redirecting the shared white resources.
+        // The embedded runtime table overrides these slots only for MNC 1/3; MNC 2 falls
+        // back to these app entries. This also avoids MCC/MNC writes through ResourceScope.
+        fun originalColor(name: String): String {
+            var current = name
+            repeat(16) {
+                val value = requireNotNull(resources.getRaw("color", current)).toUInt()
+                val reference = resources.reference(value)
+                if (reference?.startsWith("@color/") == true) {
+                    current = reference.removePrefix("@color/")
+                } else {
+                    return "#${value.toString(16).padStart(8, '0')}"
+                }
+            }
+            error("Cyclic stock theme color: $name")
+        }
+        (2..4).forEach { shade ->
+            resources.addAt(0x7f062014u + (shade - 2).toUInt(), "color",
+                "morphe_runtime_modern_white$shade", originalColor("yt_white$shade"))
+        }
+        if (hasColor("yt_ref_color_constants_default_grey5")) {
+            val lightBackgroundAttributes = setOf(
+                "yt_sys_color_baseline_base_background", "yt_sys_color_baseline_raised_background",
+                "yt_sys_color_baseline_menu_background", "yt_sys_color_baseline_static_white_background",
+            )
+            resources.styleItems("yt.sys.color.baseline").orEmpty().keys
+                .filter { it in lightBackgroundAttributes }.forEach { attribute ->
+                    resources.styleIn("yt.sys.color.baseline", "") {
+                        this[attribute] = "@color/$STATIC_WHITE_COLOR_NAME"
+                    }
+                }
+        }
+
         // Android 8–10 have no public ResourcesLoader API. Precompile every dark/light pair under
         // one synthetic MCC and a pair-specific MNC, plus separate foreground-disabled MNCs for
         // the app's dark and light appearances. A day/night qualifier cannot be used here because
@@ -547,7 +613,9 @@ val themePatch = patch(THEME.title) {
         // definition outranks ResourcesLoader on Android 12+ and forces the fallback color.
         // The extension's prebuilt runtime color table refers to them by these ids.
         runtimeDarkThemeResources.entries.forEachIndexed { index, (stockName, runtimeName) ->
-            resources.addAt(RUNTIME_DARK_THEME_FIRST_COLOR_ID + index.toUInt(), "color", runtimeName, stockDarkThemeColors.getValue(stockName))
+            // Keep the existing light IDs at 0x200f/0x2010.
+            val offset = if (index < stockDarkThemeColors.size) index else index + 2
+            resources.addAt(RUNTIME_DARK_THEME_FIRST_COLOR_ID + offset.toUInt(), "color", runtimeName, stockRuntimeDarkThemeColors.getValue(stockName))
         }
         resources.addAt(RUNTIME_LIGHT_THEME_COLOR_ID, "color", RUNTIME_LIGHT_THEME_COLOR, DEFAULT_LIGHT_THEME_COLOR)
         resources.addAt(
@@ -579,13 +647,19 @@ val themePatch = patch(THEME.title) {
                     "yt_sys_color_baseline_light_base_background",
                     "yt_sys_color_baseline_light_raised_background",
                     "yt_sys_color_baseline_light_menu_background",
+                    "yt_sys_color_baseline_mobile_light_default_base_background",
+                    "yt_sys_color_baseline_mobile_light_default_raised_background",
+                    "yt_sys_color_baseline_light_default_menu_background",
                 ).associateWith { RUNTIME_LIGHT_THEME_COLOR } +
                 youtube21_13RuntimeThemeAliases
 
         // The stock colors the default and the Android 12 configuration define point at the runtime colors.
         runtimeThemeAliases.forEach { (name, runtimeName) ->
+            val target = if (name in modernLightThemeAliases) {
+                "morphe_runtime_modern_${youtube21_13LightThemeColorAliases.getValue(name).removePrefix("yt_")}"
+            } else runtimeName
             listOf("", "v31").filter { resources.exists("color", name, it) }.forEach { qualifiers ->
-                resources.add("color", name, "@color/$runtimeName", qualifiers)
+                resources.add("color", name, "@color/$target", qualifiers)
             }
         }
 

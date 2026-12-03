@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches;
 
 import app.reseam.runtime.Export;
+import app.reseam.runtime.Settings;
 
 import app.morphe.extension.youtube.settings.FeedSettings;
 import app.morphe.extension.shared.settings.SettingValues;
@@ -35,17 +36,44 @@ public final class PlaybackInFeedsPatch {
     @Nullable
     private static volatile Object controller;
 
+    private static boolean listening;
+    private static volatile int pendingMode = -1;
+    private static final Settings.OnChangeListener SETTING_LISTENER = key -> {
+        if (key == null || FeedSettings.playbackInFeeds.getKey().equals(key)) {
+            applySelectedMode();
+        }
+    };
+
     /**
      * Injection point.
      */
     @Export
-    public static void setController(Object instance) {
+    public static synchronized void setController(Object instance) {
         controller = instance;
+        initialize();
 
         // Refresh the copy on startup, otherwise exporting can save a stale mode
         // if the mode was changed using the settings of YouTube.
         // Must not run inline, since YouTube is still inside its own constructor.
-        Utils.runOnMainThread(PlaybackInFeedsPatch::updateSettingFromApp);
+        Utils.runOnMainThread(() -> {
+            int mode = pendingMode;
+            pendingMode = -1;
+            if (isValidMode(mode)) {
+                setMode(mode);
+            } else {
+                updateSettingFromApp();
+            }
+        });
+    }
+
+    /** Observe imports even if YouTube has not created its playback controller yet. */
+    @Export
+    public static synchronized void initialize() {
+        // Imports write settings directly and do not invoke the settings row's onChange hook.
+        if (!listening) {
+            SettingValues.settings().addOnChangeListener(SETTING_LISTENER);
+            listening = true;
+        }
     }
 
     /**
@@ -73,7 +101,13 @@ public final class PlaybackInFeedsPatch {
     /** Apply the RVX choice to YouTube, which owns the playback mode. */
     @Export
     public static void applySelectedMode() {
-        setMode(SettingValues.intValue(FeedSettings.playbackInFeeds));
+        int mode = SettingValues.intValue(FeedSettings.playbackInFeeds);
+        if (controller == null) {
+            pendingMode = mode;
+        } else {
+            pendingMode = -1;
+            setMode(mode);
+        }
     }
 
     private static void setMode(int mode) {
