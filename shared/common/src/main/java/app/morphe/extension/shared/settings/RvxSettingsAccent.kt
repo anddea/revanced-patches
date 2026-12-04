@@ -2,6 +2,7 @@ package app.morphe.extension.shared.settings
 
 import android.graphics.Color
 import android.view.View
+import app.morphe.extension.shared.utils.BaseThemeUtils
 import app.reseam.runtime.Export
 import app.reseam.runtime.ReseamBundle
 import app.reseam.runtime.Settings
@@ -11,6 +12,7 @@ import kotlin.math.pow
 import kotlin.math.roundToInt
 import org.json.JSONObject
 
+@Suppress("unused")
 object RvxSettingsAccent {
     private val linearSrgb = FloatArray(256) {
         val channel = it / 255f
@@ -19,6 +21,7 @@ object RvxSettingsAccent {
 
     @Export
     interface Refresher {
+        @Suppress("FunctionName")
         fun patch_refreshAccent()
     }
 
@@ -26,10 +29,13 @@ object RvxSettingsAccent {
     @Export
     fun watch(frame: View, bundle: ReseamBundle, refresher: Refresher) {
         if (!RvxSettingsUi.owns(bundle.name)) return
-        val key = YouTubeSharedSettings.settingsAccentColor.key
+        val keys = setOf(
+            YouTubeSharedSettings.settingsAccentColor.key,
+            YouTubeSharedSettings.settingsUseAppTheme.key,
+        )
         val refresh = Runnable(refresher::patch_refreshAccent)
         val listener = Settings.OnChangeListener { changed ->
-            if (changed == null || changed == key) {
+            if (changed == null || changed in keys) {
                 frame.removeCallbacks(refresh)
                 frame.post(refresh)
             }
@@ -52,7 +58,9 @@ object RvxSettingsAccent {
         if (!RvxSettingsUi.owns(bundle.name)) return null
         val accent = YouTubeSharedSettings.settingsAccentColor
         val seed = bundle.settings.getColor(accent.key, accent.default)
-        if (seed == accent.default) return null
+        val appTheme = YouTubeSharedSettings.settingsUseAppTheme
+        val useAppTheme = bundle.settings.getBoolean(appTheme.key, appTheme.default)
+        if (seed == accent.default && !useAppTheme) return null
 
         val dark = ui.theme.dark
         val original = ui.colors
@@ -82,6 +90,31 @@ object RvxSettingsAccent {
             tone("onSurfaceVariant", neutral, 0.07f, 0.54f)
             tone("outline", neutral, 0.18f, 0.30f)
             tone("outlineVariant", neutral, 0.54f, 0.075f)
+
+            // Keep the stock accents when only the background matching option is enabled.
+            if (seed == accent.default) {
+                color("primary", original.primary)
+                color("onPrimary", original.onPrimary)
+                color("primaryContainer", original.primaryContainer)
+                color("onPrimaryContainer", original.onPrimaryContainer)
+                color("secondaryContainer", original.secondaryContainer)
+                color("onSecondaryContainer", original.onSecondaryContainer)
+            }
+
+            if (useAppTheme) {
+                val background = BaseThemeUtils.getAppBackgroundColor()
+                val foreground = if (luminance(background) > 0.179f) Color.BLACK else Color.WHITE
+                color("surface", background)
+                color("surfaceContainerLow", mix(background, foreground, 0.04f))
+                color("surfaceContainer", mix(background, foreground, 0.07f))
+                color("surfaceContainerHigh", mix(background, foreground, 0.10f))
+                color("surfaceContainerHighest", mix(background, foreground, 0.13f))
+                color("onSurface", foreground)
+                color("onSurfaceVariant", mix(background, foreground, 0.75f))
+                color("outline", mix(background, foreground, 0.50f))
+                color("outlineVariant", mix(background, foreground, 0.25f))
+            }
+
             color("error", original.error)
             color("onError", original.onError)
             color("errorContainer", original.errorContainer)

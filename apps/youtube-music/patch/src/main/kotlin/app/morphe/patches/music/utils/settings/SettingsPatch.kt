@@ -230,6 +230,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE_MUSIC.title) {
         section(
             MusicSettingsPages.themeSettings,
             SharedSettingsStrings.sectionRvxSettingsTitle,
+            YouTubeSharedSettings.settingsUseAppTheme,
             YouTubeSharedSettings.settingsAccentColor,
             YouTubeSharedSettings.settingsWinterStyle,
         ),

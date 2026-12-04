@@ -21,6 +21,13 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = SharedPreferenceIcons.icon("morphe_settings_new_indicator_days"),
         )
+    val settingsUseAppTheme by
+        toggle(
+            default = false,
+            key = "rvx_settings_use_app_theme",
+            icon = SharedPreferenceIcons.icon("rvx_settings_accent_color"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
     val settingsAccentColor by
         color(
             default = 0xFF9BE40B,
