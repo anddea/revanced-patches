@@ -1,3 +1,10 @@
+# [5.0.0-dev.2](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.1...v5.0.0-dev.2) (2026-12-07)
+
+
+### Features
+
+* **YouTube & YouTube Music:** Add `Use app theme color` setting for RVX settings ([c809e0c](https://github.com/anddea/revanced-patches/commit/c809e0cde93398b80c35c199a1b8d7672d639535))
+
 # [5.0.0-dev.1](https://github.com/anddea/revanced-patches/compare/v4.4.0-dev.9...v5.0.0-dev.1) (2026-12-02)
 
 
