@@ -40,13 +40,13 @@ private val fragmentDialogStart = methods("Dialog fragment onStart") {
     calls { owner("Landroid/view/Window;"); name("getDecorView") }
 }
 
-fun glassMenusSettings(parent: SettingsPage) = section(
+fun glassMenusSettings(parent: SettingsPage, includeSnackbars: Boolean = false) = section(
     SettingsPage(
-        "morphe_glass_menus_screen",
-        SharedSettingsStrings.morpheGlassMenusScreenTitle,
+        "revanced_glass_menus_screen",
+        SharedSettingsStrings.revancedGlassMenusScreenTitle,
         parent = parent,
         order = 20,
-        icon = SharedPreferenceIcons.icon("morphe_glass_menus_screen"),
+        icon = SharedPreferenceIcons.icon("revanced_glass_menus_screen"),
     ),
     GlassMenusSettings.glassMenus,
     GlassMenusSettings.glassMenusOpacity,
@@ -54,7 +54,7 @@ fun glassMenusSettings(parent: SettingsPage) = section(
     GlassMenusSettings.glassMenusDim,
     GlassMenusSettings.glassMenusVideoTint,
     GlassMenusSettings.glassMenusVideoRate,
-)
+).let { if (includeSnackbars) it.copy(settings = it.settings + GlassMenusSettings.glassSnackbars) else it }
 
 fun PatchRuntime.installGlassMenusHooks() {
     classTarget("Material bottom sheet dialog") { bottomSheetLayout.method.classDef }
@@ -78,6 +78,7 @@ fun PatchRuntime.installGlassMenusHooks() {
     }
 
     onEnabled(GlassMenusSettings.glassMenus) { returnValue(GlassMenusPatch.isSupported()) }
+    enabledWhile(GlassMenusSettings.glassSnackbars, GlassMenusSettings.glassMenus)
     enabledWhile(GlassMenusSettings.glassMenusOpacity, GlassMenusSettings.glassMenus)
     enabledWhile(GlassMenusSettings.glassMenusBlur, GlassMenusSettings.glassMenus)
     enabledWhile(GlassMenusSettings.glassMenusDim, GlassMenusSettings.glassMenus)

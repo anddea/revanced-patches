@@ -89,3 +89,10 @@ internal val AccountHasCapabilitiesFingerprint = method("AccountHasCapabilitiesF
     params("Landroid/accounts/Account;", "[Ljava/lang/String;")
     strings("This call can involve network request. It is unsafe to call from main thread.")
 }
+
+// Morphe #5743. The SDK client initializes CastContext from its Context and Executor fields.
+internal val castSdkClient = method("Cast SDK client") { strings("Error fetching CastContext.") }
+internal val initializeCastSdkClient = method("Initialize Cast SDK client") {
+    inClass(app.reseam.patch.klass(castSdkClient.owner)); returns("V"); params()
+    calls { params("Landroid/content/Context;", "Ljava/util/concurrent/Executor;") }
+}

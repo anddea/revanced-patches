@@ -33,11 +33,11 @@ public final class SaveToWatchLaterPatch {
             return;
         }
         if (AuthUtils.isNotLoggedIn()) {
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheQueueManagerCheckFailedAuth());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedQueueManagerNotLoggedIn());
             return;
         }
         if (TextUtils.isEmpty(videoId)) {
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheQueueManagerCheckFailedVideoId());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedQueueManagerMissingVideoId());
             return;
         }
         try {
@@ -48,14 +48,14 @@ public final class SaveToWatchLaterPatch {
                 );
                 Boolean result = saveToWatchLaterRequest.getResult();
                 if (result != null) {
-                    Utils.showToastShort((result ? YouTubeSettingsStrings.INSTANCE.getMorpheSaveToWatchLaterSuccessToast() : YouTubeSettingsStrings.INSTANCE.getMorpheSaveToWatchLaterAlreadyExistsToast()));
+                    Utils.showToastShort((result ? YouTubeSettingsStrings.INSTANCE.getRevancedSaveToWatchLaterSuccessToast() : YouTubeSettingsStrings.INSTANCE.getRevancedSaveToWatchLaterAlreadyExistsToast()));
                 } else {
                     Logger.printDebug(() -> "Could not save video, save to Watch later results are null: " + videoId);
                 }
             });
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not fetch save to Watch later request", ex);
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheSaveToWatchLaterErrorToast());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedSaveToWatchLaterErrorToast());
         }
     }
 }

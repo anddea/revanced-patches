@@ -310,7 +310,7 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
             requireNotNull(bytecode.findClass(timeBarClass))
                 .addInterface($$"Lapp/morphe/extension/music/patches/MusicGlassMiniplayer$TimeBar;")
 
-            rows.addSwitchPreference(CategoryType.PLAYER, "morphe_music_miniplayer_glass")
+            rows.addSwitchPreference(CategoryType.PLAYER, "revanced_music_miniplayer_glass")
             rows.show(CategoryType.PLAYER, PlayerSettings.miniplayerGlassStyle)
             rows.store(
                 PlayerSettings.miniplayerGlassCornerRadius,
@@ -319,11 +319,11 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                 PlayerSettings.miniplayerGlassOpacity,
                 PlayerSettings.miniplayerGlassBottomSpacing,
             )
-            rows.add(CategoryType.PLAYER, "morphe_music_miniplayer_glass_blur")
-            rows.addSwitchPreference(CategoryType.PLAYER, "morphe_music_miniplayer_glass_light")
-            rows.addSwitchPreference(CategoryType.PLAYER, "morphe_music_miniplayer_glass_album_tint")
-            rows.addSwitchPreference(CategoryType.PLAYER, "morphe_music_miniplayer_glass_spinning_artwork")
-            rows.addSwitchPreference(CategoryType.PLAYER, "morphe_music_miniplayer_glass_hide_progress_bar")
+            rows.add(CategoryType.PLAYER, "revanced_music_miniplayer_glass_blur")
+            rows.addSwitchPreference(CategoryType.PLAYER, "revanced_music_miniplayer_glass_light")
+            rows.addSwitchPreference(CategoryType.PLAYER, "revanced_music_miniplayer_glass_album_tint")
+            rows.addSwitchPreference(CategoryType.PLAYER, "revanced_music_miniplayer_glass_spinning_artwork")
+            rows.addSwitchPreference(CategoryType.PLAYER, "revanced_music_miniplayer_glass_hide_progress_bar")
         }
 
         if (is_9_15_or_greater) {
@@ -356,11 +356,11 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                     capture("height").assign(MusicGlassNavigationBar.getContentHeight(capture("content"), capture("height")))
                 }
 
-            rows.addSwitchPreference(CategoryType.NAVIGATION, "morphe_music_navigation_bar_glass")
-            rows.addSwitchPreference(CategoryType.NAVIGATION, "morphe_music_navigation_bar_glass_light")
-            rows.add(CategoryType.NAVIGATION, "morphe_music_navigation_bar_glass_blur")
-            rows.addSwitchPreference(CategoryType.NAVIGATION, "morphe_music_navigation_bar_glass_album_tint")
-            rows.addSwitchPreference(CategoryType.NAVIGATION, "morphe_music_navigation_bar_glass_hide_indicator")
+            rows.addSwitchPreference(CategoryType.NAVIGATION, "revanced_music_navigation_bar_glass")
+            rows.addSwitchPreference(CategoryType.NAVIGATION, "revanced_music_navigation_bar_glass_light")
+            rows.add(CategoryType.NAVIGATION, "revanced_music_navigation_bar_glass_blur")
+            rows.addSwitchPreference(CategoryType.NAVIGATION, "revanced_music_navigation_bar_glass_album_tint")
+            rows.addSwitchPreference(CategoryType.NAVIGATION, "revanced_music_navigation_bar_glass_hide_indicator")
             rows.show(CategoryType.NAVIGATION, NavigationBarSettings.navigationBarGlassSize)
             rows.store(
                 NavigationBarSettings.navigationBarGlassHeight,

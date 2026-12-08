@@ -60,9 +60,9 @@ import app.morphe.extension.shared.ui.Dim;
 public final class LyricsProvidersList {
 
     private static final String KEY_TRANSLATION_PROVIDER =
-            "morphe_music_lyrics_translation_provider";
+            "revanced_music_lyrics_translation_provider";
     private static final String KEY_ROMANIZATION_PROVIDER =
-            "morphe_music_lyrics_romanization_provider";
+            "revanced_music_lyrics_romanization_provider";
 
     /** The fixed last row of the service list; it is not a lookup source and holds no order. */
     private static final String QUICKLRC = "QuickLRC";
@@ -185,10 +185,10 @@ public final class LyricsProvidersList {
                 case AiProviders.EMBEDDED -> AiProviders.EMBEDDED_LABEL;
                 case AiProviders.GOOGLE -> AiProviders.GOOGLE_LABEL;
                 case AiProviders.OPENAI_COMPATIBLE -> AiProviders.OPENAI_COMPATIBLE_LABEL;
-                case AiProviders.LOCAL -> MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizationProviderLocal();
-                case AiProviders.RIME -> MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizationProviderRime();
-                case AiProviders.ICU -> MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizationProviderIcu();
-                default -> "morphe_music_lyrics_romanization_provider_" + id;
+                case AiProviders.LOCAL -> MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizationProviderLocal();
+                case AiProviders.RIME -> MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizationProviderRime();
+                case AiProviders.ICU -> MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizationProviderIcu();
+                default -> "revanced_music_lyrics_romanization_provider_" + id;
             };
         };
         // The star tells the reader that the name opens a dialog, the same as the source list.
@@ -260,7 +260,7 @@ public final class LyricsProvidersList {
      */
     private void enableAfterValidation(Item item, SwitchView switchV, TextView name) {
         final int fg = BaseThemeUtils.getAppForegroundColor();
-        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusValidating());
+        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusValidating());
         LyricsProviderConfigDialog.validate(item.id, valid -> {
             // Only a failure has to undo the switch, which stayed on while the request ran.
             if (!valid) {
@@ -270,7 +270,7 @@ public final class LyricsProvidersList {
             name.setTextColor(valid ? fg : withAlpha(fg, 0x66));
             saveItems();
             if (!valid) {
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusInvalid());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusInvalid());
             }
         });
     }
@@ -361,7 +361,7 @@ public final class LyricsProvidersList {
                 item.enabled = false;
                 saveItems();
                 rebuildRows();
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictNoTable());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictNoTable());
                 return;
             }
         }
@@ -399,7 +399,7 @@ public final class LyricsProvidersList {
                 }
                 onRefused.run();
                 // Closed without a Save, or saved with nothing ticked for the language above.
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictNoTable());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictNoTable());
             });
             return;
         }
@@ -428,26 +428,26 @@ public final class LyricsProvidersList {
         final TextView hint = new TextView(context);
         hint.setTextSize(14);
         hint.setTextColor(fg);
-        hint.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationSummary());
+        hint.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationSummary());
         hint.setPadding(0, 0, 0, Dim.dp12);
 
         final CheckBox japanese = new CheckBox(context);
-        japanese.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDictJapanese());
+        japanese.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDictJapanese());
         japanese.setChecked(chosen[LyricsLocalRomanizationDownloads.SUDACHI]);
         styleCheckBox(japanese, fg);
 
         final CheckBox unidict = new CheckBox(context);
-        unidict.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDictUnidict());
+        unidict.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDictUnidict());
         unidict.setChecked(chosen[LyricsLocalRomanizationDownloads.UNIDICT]);
         styleCheckBox(unidict, fg);
 
         final CheckBox chinese = new CheckBox(context);
-        chinese.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDictChinese());
+        chinese.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDictChinese());
         chinese.setChecked(chosen[LyricsLocalRomanizationDownloads.PINYIN]);
         styleCheckBox(chinese, fg);
 
         final CheckBox cldr = new CheckBox(context);
-        cldr.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDictCldr());
+        cldr.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDictCldr());
         cldr.setChecked(chosen[LyricsLocalRomanizationDownloads.CLDR]);
         styleCheckBox(cldr, fg);
 
@@ -477,10 +477,10 @@ public final class LyricsProvidersList {
         final boolean[] accepted = {false};
 
         final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizationProviderLocal(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizationProviderLocal(),
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> { },
                 () -> { },
                 null,
@@ -500,7 +500,7 @@ public final class LyricsProvidersList {
         // Save writes the choice and closes; the download runs in the background and answers with
         // a toast. Cancel closes without changing anything, and the dismiss listener puts the row
         // back if the dialog went away without an agreed choice.
-        final Button ok = ThemedInput.findButton(mainLayout, MusicSettingsStrings.INSTANCE.getMorpheSettingsSave());
+        final Button ok = ThemedInput.findButton(mainLayout, MusicSettingsStrings.INSTANCE.getRevancedSettingsSave());
         ok.setOnClickListener(v -> {
             // Saving with nothing ticked is a choice of its own: the rules alone.
             LyricsLocalRomanizationDownloads.saveChoice(
@@ -596,8 +596,8 @@ public final class LyricsProvidersList {
         final Kind kind = kindOf(key);
         try {
             CustomDialog.create(context,
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSourceResetTitle(),
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSourceResetMessage(),
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSourceResetTitle(),
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSourceResetMessage(),
                     null,
                     null,
                     () -> {
@@ -921,7 +921,7 @@ public final class LyricsProvidersList {
                 // A service with nothing on has no way to translate or romanize, so the
                 // last provider cannot be turned off.
                 switchV.setChecked(true);
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsProvidersKeepOne());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsProvidersKeepOne());
                 return;
             }
             item.enabled = checked;
@@ -1104,7 +1104,7 @@ public final class LyricsProvidersList {
         }
         // Only a source list can be empty here: the other lists keep one provider on.
         return enabled.isEmpty()
-                ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSourceAllDisabled()
+                ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSourceAllDisabled()
                 : TextUtils.join(" > ", enabled);
     }
 }

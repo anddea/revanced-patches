@@ -1,5 +1,12 @@
+/*
+ * Album identity matching adapted from lavinhoque33's 2026 implementation.
+ * https://github.com/MorpheApp/morphe-patches/pull/4595
+ * See NOTICE for GPLv3 Section 7 terms. Modified for the Reseam runtime, 2026.
+ */
 package app.morphe.extension.music.patches.misc.requests
 
+import app.morphe.extension.music.patches.misc.AlbumMusicVideoPatch
+import app.morphe.extension.music.patches.misc.AlbumSongMatcher
 import androidx.annotation.GuardedBy
 import app.morphe.extension.shared.innertube.client.YouTubeClient
 import app.morphe.extension.shared.innertube.requests.InnerTubeRequestBody.createApplicationRequestBody
@@ -10,7 +17,6 @@ import app.morphe.extension.shared.settings.AppLanguage
 import app.morphe.extension.shared.utils.Logger
 import app.morphe.extension.shared.utils.Utils
 import app.morphe.extension.shared.utils.Utils.isSDKAbove
-import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
 import java.net.SocketTimeoutException
@@ -23,7 +29,6 @@ import java.util.concurrent.TimeoutException
 class PlaylistRequest private constructor(
     private val videoId: String,
     private val playlistId: String,
-    private val playlistIndex: Int,
 ) {
     /**
      * The song listed by the album for a video track.
@@ -43,11 +48,15 @@ class PlaylistRequest private constructor(
      */
     private val timeFetched = System.currentTimeMillis()
     private val future: Future<Song?> = Utils.submitOnBackgroundThread {
-        fetch(
-            videoId,
-            playlistId,
-            playlistIndex,
-        )
+        try {
+            fetch(videoId, playlistId).also { song ->
+                if (song != null) AlbumMusicVideoPatch.onSongResolved(videoId, song)
+                else Logger.printDebug { "No album recording resolved for: $videoId" }
+            }
+        } catch (ex: Exception) {
+            Logger.printInfo({ "Album recording lookup failed for: $videoId" }, ex)
+            null
+        }
     }
 
     fun isExpired(now: Long): Boolean {
@@ -118,7 +127,6 @@ class PlaylistRequest private constructor(
         fun fetchRequestIfNeeded(
             videoId: String,
             playlistId: String,
-            playlistIndex: Int,
         ) {
             Objects.requireNonNull(videoId)
             synchronized(cache) {
@@ -140,11 +148,10 @@ class PlaylistRequest private constructor(
                     }
                 }
 
-                if (!cache.containsKey(videoId)) {
+                if (cache[videoId]?.playlistId != playlistId) {
                     cache[videoId] = PlaylistRequest(
                         videoId,
                         playlistId,
-                        playlistIndex,
                     )
                 }
             }
@@ -163,7 +170,7 @@ class PlaylistRequest private constructor(
 
         private fun sendRequest(
             videoId: String,
-            playlistId: String,
+            playlistId: String?,
         ): JSONObject? {
             Objects.requireNonNull(videoId)
 
@@ -221,51 +228,69 @@ class PlaylistRequest private constructor(
             return null
         }
 
-        private fun parseResponse(playlistJson: JSONObject, playlistIndex: Int): Song? {
-            try {
-                val singleColumnWatchNextResultsJsonObject: JSONObject =
-                    playlistJson
-                        .getJSONObject("contents")
-                        .getJSONObject("singleColumnWatchNextResults")
-
-                if (singleColumnWatchNextResultsJsonObject.has("playlist")) {
-                    val playlistJsonObject: JSONObject? =
-                        singleColumnWatchNextResultsJsonObject
-                            .getJSONObject("playlist")
-                            .getJSONObject("playlist")
-
-                    val playlistTitle = playlistJsonObject
-                        ?.getString("title") + ""
-
-                    if (playlistTitle.startsWith("Album")) {
-                        val currentStreamJsonObject = playlistJsonObject
-                            ?.getJSONArray("contents")
-                            ?.get(playlistIndex)
-
-                        if (currentStreamJsonObject is JSONObject) {
-                            val renderer = currentStreamJsonObject.optJSONObject("playlistPanelVideoRenderer")
-                            val watchEndpointJsonObject = renderer
-                                ?.optJSONObject("navigationEndpoint")
-                                ?.optJSONObject("watchEndpoint")
-                            val songId = watchEndpointJsonObject?.optString("videoId", "").orEmpty()
-                            if (renderer != null && songId.isNotEmpty()) {
-                                return Song(
-                                    songId,
-                                    parseRuns(renderer, "title"),
-                                    parseRuns(renderer, "longBylineText"),
-                                    parseDuration(parseRuns(renderer, "lengthText")),
-                                )
-                            }
-                        }
-                    }
-                }
-            } catch (e: JSONException) {
-                Logger.printException(
-                    { "Fetch failed while processing response data for response: $playlistJson" },
-                    e
-                )
+        internal fun parseResponse(playlistJson: JSONObject, source: JSONObject?, videoId: String): Song? {
+            val playlist = playlistJson.optJSONObject("contents")
+                ?.optJSONObject("singleColumnWatchNextResults")
+                ?.optJSONObject("playlist")?.optJSONObject("playlist") ?: return null
+            if (!playlist.optString("title").startsWith("Album")) return null
+            val contents = playlist.optJSONArray("contents") ?: return null
+            val songs = (0 until contents.length()).mapNotNull { index ->
+                val renderer = contents.optJSONObject(index)
+                    ?.optJSONObject("playlistPanelVideoRenderer") ?: return@mapNotNull null
+                val id = renderer.optJSONObject("navigationEndpoint")
+                    ?.optJSONObject("watchEndpoint")?.optString("videoId").orEmpty()
+                if (id.isEmpty()) null else Song(id, parseRuns(renderer, "title"),
+                    parseRuns(renderer, "longBylineText"), parseDuration(parseRuns(renderer, "lengthText")))
             }
+            val endpoint = source?.optJSONObject("navigationEndpoint")?.optJSONObject("watchEndpoint")
+            if (source?.optString("videoId") == videoId &&
+                endpoint?.optString("playlistId") == playlist.optString("playlistId") &&
+                playlist.optString("playlistId").startsWith("OLAK")) {
+                // The server explicitly names the album recording, even when the video has a long intro.
+                val songId = AlbumSongMatcher.songVideoIdOfParams(endpoint.optString("params"))
+                songs.firstOrNull { it.videoId == songId && it.videoId != videoId }?.let { return it }
+            }
+            return AlbumSongMatcher.match(videoId, source, songs.toTypedArray())
+        }
 
+        /** Ported from lavin's WEB_REMIX video-identity lookup. */
+        private fun requestSource(videoId: String, playlistId: String): JSONObject? {
+            val format = java.text.SimpleDateFormat("yyyyMMdd", java.util.Locale.ROOT)
+            format.timeZone = java.util.TimeZone.getTimeZone("UTC")
+            val version = "1." + format.format(java.util.Date(System.currentTimeMillis() - 86_400_000L)) + ".01.00"
+            for (clientVersion in listOf(version, "1.20260914.01.00")) {
+                val country = Requester.getAppLocale().country.ifEmpty { "US" }
+                val body = JSONObject().put("videoId", videoId).put("playlistId", playlistId).put("isAudioOnly", true)
+                    .put("context", JSONObject().put("client", JSONObject()
+                        .put("clientName", "WEB_REMIX").put("clientVersion", clientVersion)
+                        .put("hl", "en").put("gl", country)))
+                    .toString().toByteArray(Charsets.UTF_8)
+                val connection = Requester.openConnection("https://music.youtube.com/youtubei/v1/next")
+                try {
+                    connection.connectTimeout = 5000
+                    connection.readTimeout = 8000
+                    connection.requestMethod = "POST"
+                    connection.doOutput = true
+                    connection.setRequestProperty("User-Agent", "Mozilla/5.0")
+                    connection.setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    connection.outputStream.use { it.write(body) }
+                    if (connection.responseCode == 200) return Requester.parseJSONObject(connection)
+                    if (connection.responseCode != 400) return null
+                } finally {
+                    connection.disconnect()
+                }
+            }
+            return null
+        }
+
+        private fun findSource(node: Any?, videoId: String): JSONObject? {
+            if (node is JSONObject) {
+                val renderer = node.optJSONObject("playlistPanelVideoRenderer")
+                if (renderer?.optString("videoId") == videoId) return renderer
+                for (key in node.keys()) findSource(node.opt(key), videoId)?.let { return it }
+            } else if (node is org.json.JSONArray) {
+                for (index in 0 until node.length()) findSource(node.opt(index), videoId)?.let { return it }
+            }
             return null
         }
 
@@ -290,14 +315,14 @@ class PlaylistRequest private constructor(
         private fun fetch(
             videoId: String,
             playlistId: String,
-            playlistIndex: Int,
         ): Song? {
             val playlistJson = sendRequest(
                 videoId,
                 playlistId,
             )
             if (playlistJson != null) {
-                return parseResponse(playlistJson, playlistIndex)
+                val source = findSource(requestSource(videoId, playlistId), videoId)
+                return parseResponse(playlistJson, source, videoId)
             }
 
             return null

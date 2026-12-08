@@ -430,10 +430,14 @@ val overlayButtonsPatch = patch(OVERLAY_BUTTONS.title) {
                     // the scroll container also preserves portrait/landscape button limits.
                     if (!isExploderLayout && id == "@id/revanced_overlay_buttons_scroll_view") {
                         node["android:layout_height"] = layoutHeightWidth
-                        node["android:tag"] = "morphe_legacy_overlay"
+                        node["android:tag"] = "revanced_legacy_overlay"
                     }
 
                     if (isButton) {
+                        // Only the modern player uses circles behind the bottom controls.
+                        if (isLegacyLayout && node.reference("android:background") == "@drawable/revanced_overlay_button_background") {
+                            node["android:background"] = "@null"
+                        }
                         node["android:paddingBottom"] = "12.0dip"
                         node["android:paddingTop"] = "12.0dip"
                         if (heightIsNotZero && widthIsNotZero) {
@@ -455,7 +459,7 @@ val overlayButtonsPatch = patch(OVERLAY_BUTTONS.title) {
                         node["android:layout_height"] = "0.0dip"
                         node["android:paddingTop"] = "0.0dip"
                         node["android:paddingBottom"] = "0.0dip"
-                        node["android:tag"] = "morphe_modern_overlay"
+                        node["android:tag"] = "revanced_modern_overlay"
                     }
 
                     if (isExploderLayout) {

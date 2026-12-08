@@ -46,7 +46,7 @@ public final class CaptionLanguageDialog {
     public static String summary(boolean preferred) {
         final Choices choices = choices(preferred);
         final int index = choices.values.indexOf(setting(preferred).getValue());
-        final String description = (preferred ? YouTubeSettingsStrings.INSTANCE.getMorphePreferredCaptionLanguageSummary() : YouTubeSettingsStrings.INSTANCE.getMorpheSecondaryCaptionLanguageSummary());
+        final String description = (preferred ? YouTubeSettingsStrings.INSTANCE.getRevancedPreferredCaptionLanguageSummary() : YouTubeSettingsStrings.INSTANCE.getRevancedSecondaryCaptionLanguageSummary());
         return index < 0 ? description : choices.labels.get(index) + "\n" + description;
     }
 
@@ -54,14 +54,14 @@ public final class CaptionLanguageDialog {
     public static void show(Context context, boolean preferred) {
         final Choices choices = choices(preferred);
         final CharSequence[] values = choices.values.toArray(new CharSequence[0]);
-        CustomListDialog.createListDialog(context, (preferred ? YouTubeSettingsStrings.INSTANCE.getMorphePreferredCaptionLanguageTitle() : YouTubeSettingsStrings.INSTANCE.getMorpheSecondaryCaptionLanguageTitle()),
+        CustomListDialog.createListDialog(context, (preferred ? YouTubeSettingsStrings.INSTANCE.getRevancedPreferredCaptionLanguageTitle() : YouTubeSettingsStrings.INSTANCE.getRevancedSecondaryCaptionLanguageTitle()),
                 choices.labels.toArray(new CharSequence[0]), values, setting(preferred).getValue(),
                 index -> setting(preferred).setValue(values[index].toString())).show();
     }
 
     private static Choices choices(boolean preferred) {
         final Choices choices = new Choices();
-        choices.add(YouTubeSettingsStrings.INSTANCE.getMorphePlaybackInFeedsEntryOff(), "off");
+        choices.add(YouTubeSettingsStrings.INSTANCE.getRevancedPlaybackInFeedsEntryOff(), "off");
         if (preferred) {
             choices.add(YouTubeSettingsStrings.INSTANCE.getRevancedLanguageDefault(), "default");
         }

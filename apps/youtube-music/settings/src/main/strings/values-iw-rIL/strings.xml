@@ -26,6 +26,8 @@
     <string name="custom_filter_strings_summary">רשימה של מחרוזות בונה נתיב רכיבים לסינון מופרדות על ידי שורות חדשות</string>
     <string name="custom_playback_speeds">מהירויות הפעלה מותאמות אישית</string>
     <string name="custom_playback_speeds_summary">הזן את אפשרות מהירות ההפעלה המועדפת עליך</string>
+    <string name="enabled">הקרנה</string>
+    <string name="enabled_summary">ניתן להשתמש בכפתור ה-Cast כדי להשמיע ללא פרסומות במכשירי Cast, ולהזרים ל-Sonos ולרמקולים אחרים התומכים ב-UPnP ברשת ה-Wi-Fi שלך</string>
     <string name="hide_account_menu">הפעל מסנן תפריט תחתון: ספרייה / שלך</string>
     <string name="hide_account_menu_filter_strings">מסנן תפריט תחתון: ספרייה / שלך</string>
     <string name="hide_account_menu_filter_strings_summary">הזן את שמות התפריטים התחתונים של הספרייה שעל פיהם תסנן, מופרדים בשורות חדשות</string>
@@ -40,17 +42,6 @@
     <string name="lyrics_caption_cookies">עוגיות כתוביות</string>
     <string name="lyrics_deepl_api_key">מפתח API של DeepL</string>
     <string name="lyrics_translation_language">שפת תרגום</string>
-    <string name="morphe_app_refresh_rate_default">"ברירת מחדל"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"נסה לסגור את MicroG בכפייה"</string>
-    <string name="morphe_music_navigation_bar_glass_preview_home">"בית"</string>
-    <string name="morphe_music_navigation_bar_glass_size_button_spacing">מרווח כפתורים</string>
-    <string name="morphe_music_navigation_bar_glass_size_height">"גובה"</string>
-    <string name="morphe_music_navigation_bar_glass_size_width">"רוחב מקסימלי"</string>
-    <string name="morphe_sb_new_segment_choose_category">"בחר את קטגוריית המקטע"</string>
-    <string name="morphe_sb_new_segment_confirm_submit">"שלח"</string>
-    <string name="morphe_sb_new_segment_start_is_before_end">"התחלה חייבת להיות לפני הסוף"</string>
-    <string name="morphe_sb_new_segment_title">"מקטע חדש של SponsorBlock"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"כיבוי הגדרה זו עלול לגרום לבעיות השמעה"</string>
     <string name="navigation_bar_glass">הפעל שורת ניווט מזכוכית</string>
     <string name="navigation_bar_glass_button_spacing">מרווח כפתורים</string>
     <string name="navigation_bar_glass_opacity_summary">כוונן את רמת השקיפות של שורת הניווט מזכוכית (0 הוא שקוף, 100 הוא אטום)</string>
@@ -60,14 +51,38 @@
     <string name="remember_video_quality_last_selected_toast">התראות על שינוי מהירות</string>
     <string name="remove_viewer_discretion_dialog">"הסר את תיבת הדו-שיח של \'שיקול דעת לצופה\'"</string>
     <string name="remove_viewer_discretion_dialog_summary">פעולה זו אינה עוקפת את הגבלת הגיל. היא רק מאשרת אותה באופן אוטומטי</string>
+    <string name="revanced_app_refresh_rate_default">"ברירת מחדל"</string>
     <string name="revanced_change_start_page_entry_explore">"גילוי"</string>
     <string name="revanced_change_start_page_entry_library">"ספרייה"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"מסנן מותאם אישית לא חוקי: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"מהירויות השמעה מותאמות אישית חייבות להיות קטנות מ-<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"מהירויות הפעלה מותאמות אישית לא חוקיות"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> אינו מותקן. נא להתקין אותו"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"נסה לסגור את MicroG בכפייה"</string>
+    <string name="revanced_music_casting_active">פעיל</string>
+    <string name="revanced_music_casting_cast_device">מכשיר להזרמה, ללא פרסומות</string>
+    <string name="revanced_music_casting_choose_speaker">בחר רמקול ברשת ה-Wi-Fi שלך</string>
+    <string name="revanced_music_casting_connected">מחובר</string>
+    <string name="revanced_music_casting_connection_failed">לא ניתן היה להתחבר ל-%s</string>
+    <string name="revanced_music_casting_disconnect">נתק</string>
+    <string name="revanced_music_casting_google_cast">Google Cast</string>
+    <string name="revanced_music_casting_google_cast_summary">מכשירי Chromecast, Nest ו-Google TV</string>
+    <string name="revanced_music_casting_searching">מחפש רמקולים ברשת ה-Wi-Fi שלך...</string>
+    <string name="revanced_music_casting_sheet_title">התחבר למכשיר</string>
+    <string name="revanced_music_casting_speakers_header">רמקולים ב-Wi-Fi</string>
+    <string name="revanced_music_casting_summary">ניתן להשתמש בכפתור ה-Cast כדי להשמיע ללא פרסומות במכשירי Cast, ולהזרים ל-Sonos ולרמקולים אחרים התומכים ב-UPnP ברשת ה-Wi-Fi שלך</string>
+    <string name="revanced_music_casting_title">הקרנה</string>
+    <string name="revanced_music_casting_to">משדר אל %s</string>
+    <string name="revanced_music_navigation_bar_glass_preview_home">"בית"</string>
+    <string name="revanced_music_navigation_bar_glass_size_button_spacing">מרווח כפתורים</string>
+    <string name="revanced_music_navigation_bar_glass_size_height">"גובה"</string>
+    <string name="revanced_music_navigation_bar_glass_size_width">"רוחב מקסימלי"</string>
     <string name="revanced_restart_first_run">"הפעל מחדש כדי לסיים את ההגדרות"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"מוסתר על ידי הבעלים"</string>
+    <string name="revanced_sb_new_segment_choose_category">"בחר את קטגוריית המקטע"</string>
+    <string name="revanced_sb_new_segment_confirm_submit">"שלח"</string>
+    <string name="revanced_sb_new_segment_start_is_before_end">"התחלה חייבת להיות לפני הסוף"</string>
+    <string name="revanced_sb_new_segment_title">"מקטע חדש של SponsorBlock"</string>
     <string name="revanced_sb_segments_filler_sum">"סצנות או בדיחות צדדיות שאינן נדרשות להבנת התוכן העיקרי של הסרטון. אינו כולל קטעים המספקים הקשר או פרטי רקע"</string>
     <string name="revanced_sb_segments_hook">"פתיח / ברכות"</string>
     <string name="revanced_sb_segments_hook_sum">"קדימונים מקריינים לסרטון הקרוב, ברכות ופרידות. אינו כולל קטעים המוסיפים תוכן נוסף"</string>
@@ -117,6 +132,7 @@
     <string name="revanced_settings_import_copy">"העתק"</string>
     <string name="revanced_settings_reset">"איפוס"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"גרסת היישום תזויף לגרסה ישנה יותר\n\nזה ישנה את המראה והתכונות של היישום, אך תופעות לוואי לא ידועות עלולות להתרחש\n\nאם נכבה מאוחר יותר, מומלץ לנקות את נתוני היישום כדי למנוע באגים של ממשק המשתמש"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"כיבוי הגדרה זו עלול לגרום לבעיות השמעה"</string>
     <string name="ryd_dislike_percentage">הצג דיסלייקים כאחוזים</string>
     <string name="ryd_estimated_like">הצג ספירת לייקים משוערת</string>
     <string name="ryd_toast_on_connection_error">הצג התראות שגיאת חיבור</string>

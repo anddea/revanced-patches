@@ -1,5 +1,6 @@
 package app.morphe.patches.shared
 
+import app.morphe.extension.music.patches.casting.bindings.CastingPatch
 import app.morphe.extension.music.patches.actionbar.bindings.ActionBarPatch
 import app.morphe.extension.music.patches.bindings.ForceOriginalAudioPatch as MusicForceOriginalAudioPatch
 import app.morphe.extension.music.patches.bindings.MusicGlassMiniplayer
@@ -29,7 +30,6 @@ import app.morphe.extension.youtube.patches.bindings.PostImageDownloadPatch
 import app.morphe.extension.youtube.patches.bindings.PreferredCaptionLanguagePatch
 import app.morphe.extension.youtube.patches.bindings.ReloadVideoPatch
 import app.morphe.extension.youtube.patches.components.bindings.CommentsFilter
-import app.morphe.extension.youtube.patches.components.bindings.CommentsSearchFilter
 import app.morphe.extension.youtube.patches.components.bindings.FeedComponentsFilter
 import app.morphe.extension.youtube.patches.general.bindings.DownloadActionsPatch
 import app.morphe.extension.youtube.patches.general.bindings.GeneralPatch
@@ -108,7 +108,6 @@ private val placedOrder = listOf(
     ActionBarPatch.inAppDownloadButtonOnClick,
     SponsorBlockViewController.initialize,
     AmbientLightController.initialize,
-    CommentsSearchFilter.onPanelSubheaderShown,
     CommentsFilter.hideInComments,
     CaptionMenu.onDialog,
     DownloadActionsPatch.setQueueBottomSheetFlyout,
@@ -131,6 +130,8 @@ private val placedOrder = listOf(
     NavigationButtonsPatch.hideNavigationBar,
     ShortsPatch.setNavigationBar,
     LocalDownloadManager.onSetMetadata,
+    CastingPatch.onSetMetadata,
+    CastingPatch.onSetPlaybackState,
     LyricsPatch.onSetMetadata,
     AppleMusicArtworkPatch.onSetMetadata,
     AppleMusicArtworkPatch.onSetPlaybackState,

@@ -21,8 +21,8 @@ public final class LyricsAbout {
     public static String summary() {
         String notices = notices();
         return notices.isEmpty()
-                ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAboutSummary()
-                : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAboutSummary() + "\n\n" + notices;
+                ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAboutSummary()
+                : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAboutSummary() + "\n\n" + notices;
     }
 
     private static String notices() {

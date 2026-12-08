@@ -43,6 +43,8 @@ internal fun reactLikeRvxRows() {
     }
     onChange(ReturnYouTubeDislikeSettings.rydDislikePercentage) { ReturnYouTubeDislike.clearAllUICaches() }
     onChange(ReturnYouTubeDislikeSettings.rydCompactLayout) { ReturnYouTubeDislike.clearAllUICaches() }
+    onChange(MiscellaneousSettings.playAlbumSongs) { ConfirmChanges.playAlbumSongs() }
+    onChange(MiscellaneousSettings.disableMusicVideoInAlbum) { ConfirmChanges.albumVideoRedirect() }
     onChange(MiscellaneousSettings.inAppDownloads) { ConfirmChanges.inAppDownloads(activity, previous) }
     onChange(YouTubeSharedSettings.potokenProvider) { ConfirmChanges.potokenProvider(activity, previous) }
     onChange(YouTubeSharedSettings.spoofVideoStreams) { ConfirmChanges.spoofVideoStreams(activity, previous) }
@@ -54,13 +56,13 @@ internal fun reactLikeRvxRows() {
     onAction(LyricsSettings.lyricsMiniTrackFormatDialog) { LyricsMiniDialogs.showTrackFormat(activity) }
     onAction(LyricsSettings.lyricsMiniCharLimitDialog) { LyricsMiniDialogs.showLineLimits(activity) }
     onAction(LyricsSettings.lyricsRomanizeLanguageDialog) { LyricsLanguageDialog.show(activity, bool(false)) }
-    onAction(LyricsSettings.lyricsSourceDialog) { LyricsProvidersList.confirmReset(activity, string("morphe_music_lyrics_source")) }
-    onSummary(LyricsSettings.lyricsSourceDialog) { returnValue(LyricsProvidersList.summary(string("morphe_music_lyrics_source"))) }
-    onView(LyricsSettings.lyricsSourceDialog) { returnValue(LyricsProvidersList.create(context, string("morphe_music_lyrics_source"))) }
-    onAction(LyricsSettings.lyricsTranslationProvidersDialog) { LyricsProvidersList.confirmReset(activity, string("morphe_music_lyrics_translation_provider")) }
-    onSummary(LyricsSettings.lyricsTranslationProvidersDialog) { returnValue(LyricsProvidersList.summary(string("morphe_music_lyrics_translation_provider"))) }
-    onView(LyricsSettings.lyricsTranslationProvidersDialog) { returnValue(LyricsProvidersList.create(context, string("morphe_music_lyrics_translation_provider"))) }
-    onAction(LyricsSettings.lyricsRomanizationProvidersDialog) { LyricsProvidersList.confirmReset(activity, string("morphe_music_lyrics_romanization_provider")) }
-    onSummary(LyricsSettings.lyricsRomanizationProvidersDialog) { returnValue(LyricsProvidersList.summary(string("morphe_music_lyrics_romanization_provider"))) }
-    onView(LyricsSettings.lyricsRomanizationProvidersDialog) { returnValue(LyricsProvidersList.create(context, string("morphe_music_lyrics_romanization_provider"))) }
+    onAction(LyricsSettings.lyricsSourceDialog) { LyricsProvidersList.confirmReset(activity, string("revanced_music_lyrics_source")) }
+    onSummary(LyricsSettings.lyricsSourceDialog) { returnValue(LyricsProvidersList.summary(string("revanced_music_lyrics_source"))) }
+    onView(LyricsSettings.lyricsSourceDialog) { returnValue(LyricsProvidersList.create(context, string("revanced_music_lyrics_source"))) }
+    onAction(LyricsSettings.lyricsTranslationProvidersDialog) { LyricsProvidersList.confirmReset(activity, string("revanced_music_lyrics_translation_provider")) }
+    onSummary(LyricsSettings.lyricsTranslationProvidersDialog) { returnValue(LyricsProvidersList.summary(string("revanced_music_lyrics_translation_provider"))) }
+    onView(LyricsSettings.lyricsTranslationProvidersDialog) { returnValue(LyricsProvidersList.create(context, string("revanced_music_lyrics_translation_provider"))) }
+    onAction(LyricsSettings.lyricsRomanizationProvidersDialog) { LyricsProvidersList.confirmReset(activity, string("revanced_music_lyrics_romanization_provider")) }
+    onSummary(LyricsSettings.lyricsRomanizationProvidersDialog) { returnValue(LyricsProvidersList.summary(string("revanced_music_lyrics_romanization_provider"))) }
+    onView(LyricsSettings.lyricsRomanizationProvidersDialog) { returnValue(LyricsProvidersList.create(context, string("revanced_music_lyrics_romanization_provider"))) }
 }

@@ -482,8 +482,8 @@ final class OfflinePlayerScreen implements OfflineScreens.Screen, OfflinePlayer.
 
     @Nullable
     private Drawable repeatIcon(ImageButton repeat) {
-        Drawable off = OfflineUi.styledDrawable("morphe_loop_video_button_off");
-        Drawable on = off == null ? null : OfflineUi.styledDrawable("morphe_loop_video_button_on");
+        Drawable off = OfflineUi.styledDrawable("revanced_loop_video_button_off");
+        Drawable on = off == null ? null : OfflineUi.styledDrawable("revanced_loop_video_button_on");
         if (on == null) {
             int selector = ResourceUtils.getDrawableIdentifier("revanced_repeat_button");
             if (selector != 0) return activity.getDrawable(selector);

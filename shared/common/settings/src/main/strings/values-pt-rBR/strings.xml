@@ -97,46 +97,7 @@ Limitações: Não se aplica a respostas de comentários"</string>
     <string name="icon_custom">Personalizado</string>
     <string name="livestream_dvr">Ativar o DVR em lives</string>
     <string name="livestream_dvr_summary">Permite navegar na barra de progresso em todas as lives, mesmo nas que normalmente restringem esse recurso</string>
-    <string name="morphe_app_refresh_rate_default">"Padrão"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
-    <string name="morphe_app_refresh_rate_title">"Taxa de atualização do aplicativo"</string>
-    <string name="morphe_glass_menus_screen_title">Menus de vidro</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"O menu \'Faixa de áudio\' está oculto\n\nPara mostrar o menu \'Faixa de áudio\', altere \'Simular streams de vídeo\' para qualquer cliente exceto \'Android Studio\' e \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Sem limite"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Não é possível fazer login no VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Não é possível entrar na VR, a autenticação do site não foi aprovada"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 temporariamente indisponível"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 está temporariamente indisponível (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">O login do Android VR expirou. Tente fazer login novamente no VR</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 está temporariamente indisponível (API expirou)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Token de login do VR inválido, tente fazer login no VR novamente"</string>
-    <string name="morphe_oauth2_toast_reset">"Deslogado do \'Android VR\'"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Desligado"</string>
-    <string name="morphe_potoken_provider_summary">"Corrige problemas de reprodução usando o provedor PoToken integrado (Experimental)\n\nSe você for assinante do YouTube Premium, essa configuração pode não ser necessária"</string>
-    <string name="morphe_potoken_provider_unavailable_summary">"Corrige problemas de reprodução usando o provedor PoToken integrado (Experimental)\n\nPara usar este recurso, desative \'Falsificar fluxos de vídeo\'"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Abra a tela de configurações do aplicativo padrão uma vez para preencher a lista"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Filtro do menu de configurações"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Não foi possível obter nenhum stream de cliente"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' requer um login separado. Toque aqui para continuar"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Para usar essa função, altere o \'Cliente padrão\' para Android VR</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Código de ativação: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Toque em \"Abrir site\" abaixo para abrir o site \"Conectar um dispositivo\"\n2. Cole o código de ativação exibido acima a partir da área de transferência (ou digite-o manualmente)\n3. Faça login no Google, se solicitado. Se você tiver várias contas, escolha esta conta do YouTube\n4. Toque em \"Permitir acesso ao YouTube VR\"\n5. Retorne a este aplicativo após chegar à mensagem \"Dispositivo conectado\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Instruções"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Fazer login no \'Android VR\' pode corrigir problemas de reprodução para alguns usuários\n\nPara fazer login, pressione continuar abaixo"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Sair"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Fazer login no \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autenticação salva\n\n• Suas configurações do RVX não vão importar/exportar a autenticação do Android VR\n• Se este app não for usado por 6 meses, o Google removerá esta autenticação\n• Você precisará fazer o login novamente se alterar sua senha do Google ou desregistrar este dispositivo das configurações do Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Login realizado com sucesso"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Falha ao emitir código de ativação"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Opcional: faça o login através do site do YouTube para reproduzir vídeos com sua conta. Toque aqui para continuar"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Para usar essa função, altere \"Cliente padrão\" para Web Mobile\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Atualmente logado via Web Mobile\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web Mobile reproduz vídeos enquanto não logado, ou faça o login através do site do YouTube \n\n• Logado, vídeos que precisam de uma conta podem ser reproduzidos, como vídeos com restrição de idade\n• A página de login so YouTube irá abrir no app\n• O login é usado apenas para obter os vídeos a reproduzir \n• O login é salvo apenas neste dispositivo \n\nPara logar-se, toque em continuar abaixo"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Logar ao Web Mobile"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Login salvo\n\n• Suas opções do RVX não serão importadas/exportadas com o login Web Mobile \n• Se o Google terminar o login, os vídeos serão reproduzidos de forma não logada até o próximo login\n• Terminar o login também desloga este dispositivo do site do YouTube "</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Login Web Mobile expirou, tente logar-se via Web Mobile novamente"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Deslogado do \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"Android System WebView não disponível. Instale-o ou habilite-o para logar-se"</string>
-    <string name="page_morphe_theme_settings_title">Configurações do tema</string>
+    <string name="page_revanced_theme_settings_title">Configurações do tema</string>
     <string name="potoken_provider">Provedor PoToken</string>
     <string name="potoken_provider_summary">"Corrige problemas de reprodução usando o provedor PoToken integrado (Experimental)
 
@@ -162,6 +123,9 @@ A cota diária para chaves de API no plano gratuito é de 10.000, e 1 cota é us
 Clique para ver como emitir uma chave de API"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">Chave API dos Dados do YouTube</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">A chave de desenvolvedor para usar a API de Dados do YouTube v3</string>
+    <string name="revanced_app_refresh_rate_default">"Padrão"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="revanced_app_refresh_rate_title">"Taxa de atualização do aplicativo"</string>
     <string name="revanced_confirm_user_dialog_title">"Tem certeza que deseja prosseguir?"</string>
     <string name="revanced_debug_logs_clear_toast">"Registros de depuração limpos"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Registros de depuração copiados"</string>
@@ -171,6 +135,8 @@ Clique para ver como emitir uma chave de API"</string>
     <string name="revanced_debug_logs_failed_to_export">"Falha ao exportar registros de depuração: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Nenhum registro de depuração encontrado"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Os anúncios em tela cheia são fechados"</string>
+    <string name="revanced_glass_menus_screen_title">Menus de vidro</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"O menu \'Faixa de áudio\' está oculto\n\nPara mostrar o menu \'Faixa de áudio\', altere \'Simular streams de vídeo\' para qualquer cliente exceto \'Android Studio\' e \'Android VR Downgraded\'"</string>
     <string name="revanced_language">Idioma do RVX</string>
     <string name="revanced_language_am">Amárico (አማርኛ)</string>
     <string name="revanced_language_ar">Árabe (العربية)</string>
@@ -230,6 +196,18 @@ Clique para ver como emitir uma chave de API"</string>
     <string name="revanced_language_ur">Urdu (اردو)</string>
     <string name="revanced_language_vi">Vietnamita (Tiếng Việt)</string>
     <string name="revanced_language_zh">Chinês (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Sem limite"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Não é possível fazer login no VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Não é possível entrar na VR, a autenticação do site não foi aprovada"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 temporariamente indisponível"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 está temporariamente indisponível (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">O login do Android VR expirou. Tente fazer login novamente no VR</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 está temporariamente indisponível (API expirou)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Token de login do VR inválido, tente fazer login no VR novamente"</string>
+    <string name="revanced_oauth2_toast_reset">"Deslogado do \'Android VR\'"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Desligado"</string>
+    <string name="revanced_potoken_provider_summary">"Corrige problemas de reprodução usando o provedor PoToken integrado (Experimental)\n\nSe você for assinante do YouTube Premium, essa configuração pode não ser necessária"</string>
+    <string name="revanced_potoken_provider_unavailable_summary">"Corrige problemas de reprodução usando o provedor PoToken integrado (Experimental)\n\nPara usar este recurso, desative \'Falsificar fluxos de vídeo\'"</string>
     <string name="revanced_queue_manager_queue">"Fila"</string>
     <string name="revanced_reset_to_default_toast">"Redefinir para os valores padrão"</string>
     <string name="revanced_restart">"Reiniciar"</string>
@@ -238,11 +216,38 @@ Clique para ver como emitir uma chave de API"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Vá para &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Criar um novo projeto&lt;/a&gt;.&lt;br&gt;2. Clique no botão &lt;b&gt;CRIAR&lt;/b&gt;.&lt;br&gt;3. Vá para &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;API de dados do YouTube v3&lt;/a&gt;.&lt;br&gt;4. Clique no botão &lt;b&gt;ATIVAR&lt;/b&gt;.&lt;br&gt;5. Clique no botão &lt;b&gt;CRIAR CREDENCIAIS&lt;/b&gt;.&lt;br&gt;6. Selecione a opção &lt;b&gt;Dados públicos&lt;/b&gt;.&lt;br&gt;7. Clique no botão &lt;b&gt;PRÓXIMO&lt;/b&gt;.&lt;br&gt;8. Copie a chave da API.&lt;br&gt;&lt;br&gt;※ A chave da API nunca deve ser compartilhada com outras pessoas, portanto, ela não é incluída nas configurações de Importação/Exportação"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Emitir chave de desenvolvedor da API de dados do YouTube v3"</string>
     <string name="revanced_settings_import_copy">"Copiar"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Abra a tela de configurações do aplicativo padrão uma vez para preencher a lista"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Filtro do menu de configurações"</string>
     <string name="revanced_settings_reset">"Resetar"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Código de ativação copiado para a área de transferência: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Falha ao emitir um token de autenticação"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Clique em Redefinir e tente novamente"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Token de autenticação e código de ativação redefinidos"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s não funcionou várias vezes seguidas, mas %2$s funcionou
+
+Definir %2$s como cliente padrão?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Mudar</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Cliente padrão não funciona</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Não foi possível obter nenhum stream de cliente"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' requer um login separado. Toque aqui para continuar"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Para usar essa função, altere o \'Cliente padrão\' para Android VR</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Código de ativação: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Toque em \"Abrir site\" abaixo para abrir o site \"Conectar um dispositivo\"\n2. Cole o código de ativação exibido acima a partir da área de transferência (ou digite-o manualmente)\n3. Faça login no Google, se solicitado. Se você tiver várias contas, escolha esta conta do YouTube\n4. Toque em \"Permitir acesso ao YouTube VR\"\n5. Retorne a este aplicativo após chegar à mensagem \"Dispositivo conectado\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Instruções"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Fazer login no \'Android VR\' pode corrigir problemas de reprodução para alguns usuários\n\nPara fazer login, pressione continuar abaixo"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Sair"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Fazer login no \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autenticação salva\n\n• Suas configurações do RVX não vão importar/exportar a autenticação do Android VR\n• Se este app não for usado por 6 meses, o Google removerá esta autenticação\n• Você precisará fazer o login novamente se alterar sua senha do Google ou desregistrar este dispositivo das configurações do Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Login realizado com sucesso"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Falha ao emitir código de ativação"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Opcional: faça o login através do site do YouTube para reproduzir vídeos com sua conta. Toque aqui para continuar"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Para usar essa função, altere \"Cliente padrão\" para Web Mobile\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Atualmente logado via Web Mobile\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Web Mobile reproduz vídeos enquanto não logado, ou faça o login através do site do YouTube \n\n• Logado, vídeos que precisam de uma conta podem ser reproduzidos, como vídeos com restrição de idade\n• A página de login so YouTube irá abrir no app\n• O login é usado apenas para obter os vídeos a reproduzir \n• O login é salvo apenas neste dispositivo \n\nPara logar-se, toque em continuar abaixo"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Logar ao Web Mobile"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Login salvo\n\n• Suas opções do RVX não serão importadas/exportadas com o login Web Mobile \n• Se o Google terminar o login, os vídeos serão reproduzidos de forma não logada até o próximo login\n• Terminar o login também desloga este dispositivo do site do YouTube "</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Login Web Mobile expirou, tente logar-se via Web Mobile novamente"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Deslogado do \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"Android System WebView não disponível. Instale-o ou habilite-o para logar-se"</string>
     <string name="revanced_webview_cookies">"Cookies"</string>
     <string name="revanced_webview_data_sync_id">"Id de Sincronização de Dados"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> copiado para a área de transferência"</string>

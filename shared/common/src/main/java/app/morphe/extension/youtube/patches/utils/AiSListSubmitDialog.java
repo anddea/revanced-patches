@@ -40,16 +40,16 @@ public final class AiSListSubmitDialog {
             if (username.isEmpty()) {
                 // The name appears on the public submitter leaderboard, so it is never
                 // filled in silently and the user sets it in the settings instead.
-                Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitNoUsername());
+                Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitNoUsername());
                 return;
             }
 
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitResolving());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitResolving());
 
             Utils.runOnBackgroundThread(() -> {
                 String handle = AiSListSubmitRequest.fetchChannelHandle(videoId);
                 if (handle == null) {
-                    Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailedChannel());
+                    Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailedChannel());
                     return;
                 }
 
@@ -58,7 +58,7 @@ public final class AiSListSubmitDialog {
                 if (listedIn != null) {
                     // Each list names itself in a whole sentence, because a language that
                     // inflects the list name cannot build one from a substituted noun.
-                    Utils.showToastShort((listedIn == AiSListFilter.ListedIn.BLOCKLIST ? YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitAlreadyBlocklisted() : YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitAlreadyWarnlisted()));
+                    Utils.showToastShort((listedIn == AiSListFilter.ListedIn.BLOCKLIST ? YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitAlreadyBlocklisted() : YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitAlreadyWarnlisted()));
                     return;
                 }
 
@@ -77,11 +77,11 @@ public final class AiSListSubmitDialog {
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 activity,
-                YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitTitle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitTitle(),
                 BulletPoints.format(
-                        YouTubeSettingsStrings.INSTANCE.morpheAislistSubmitDialogMessage(handle)),
+                        YouTubeSettingsStrings.INSTANCE.revancedAislistSubmitDialogMessage(handle)),
                 null,                                    // No EditText.
-                YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitDialogConfirm(), // OK button text.
+                YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitDialogConfirm(), // OK button text.
                 () -> submit(videoId, handle, username),         // OK button action.
                 () -> {},                                        // Cancel button action (dismiss only).
                 null,                                            // No Neutral button text.

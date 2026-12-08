@@ -151,7 +151,7 @@ object OfflineDownloadsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val markDownloadsAsWatched by
         toggle(
             default = false,
-            key = "morphe_mark_downloads_as_watched",
+            key = "revanced_mark_downloads_as_watched",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val doubleTapSeekForward by

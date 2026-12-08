@@ -111,8 +111,8 @@ public final class SwipeZonePreview {
         private final String volumeLabel = YouTubeSettingsStrings.INSTANCE.getRevancedSwipeZoneLabelVolume();
         private final String seekLabel = YouTubeSettingsStrings.INSTANCE.getRevancedSwipeZoneLabelSeek();
         private final String speedLabel = YouTubeSettingsStrings.INSTANCE.getRevancedSwipeZoneLabelSpeed();
-        private final String offLabel = YouTubeSettingsStrings.INSTANCE.getMorphePlaybackInFeedsEntryOff();
-        private final String defaultLabel = YouTubeSettingsStrings.INSTANCE.getMorpheAppRefreshRateDefault();
+        private final String offLabel = YouTubeSettingsStrings.INSTANCE.getRevancedPlaybackInFeedsEntryOff();
+        private final String defaultLabel = YouTubeSettingsStrings.INSTANCE.getRevancedAppRefreshRateDefault();
 
         ZoneView(Context context, boolean horizontal) {
             super(context);

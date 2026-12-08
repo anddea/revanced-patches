@@ -111,7 +111,7 @@ internal val navigationBarComponentsResourcePatch = patch {
     dependsOn(versionCheckPatch)
 
     execute {
-        resources.copyResources("youtube/navigationbuttons", "drawable", "morphe_watch_later_selected.xml")
+        resources.copyResources("youtube/navigationbuttons", "drawable", "revanced_watch_later_selected.xml")
 
         if (is_19_28_or_greater) {
             // Since I couldn't get the Cairo notification filled icon anywhere,
@@ -596,9 +596,12 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
         val searchListener = TopBarRendererPrimaryFilterFingerprintMatch3.method.reserveLocal(
             "search click listener", "Landroid/view/View\$OnClickListener;",
         )
-        TopBarRendererPrimaryFilterFingerprintMatch3.captureArgumentAs("onClickListener", 0).before {
-            local(searchListener).assign(capture("onClickListener"))
-        }
+        // The call returns the click listener, its receiver is only the factory.
+        // Preserve the result before subsequent renderer parsing reuses registers.
+        TopBarRendererPrimaryFilterFingerprintMatch3
+            .next { opcode(Opcode.MOVE_RESULT_OBJECT) }
+            .captureAs("onClickListener")
+            .after { local(searchListener).assign(capture("onClickListener")) }
         TopBarRendererPrimaryFilterFingerprintMatch3
             .next { opcode(Opcode.CHECK_CAST) }
             .captureAs("copiedButtonRenderer")

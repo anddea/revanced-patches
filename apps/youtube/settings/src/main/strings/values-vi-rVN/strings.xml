@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Hiển thị các thiết bị Truyền không quảng cáo trong menu Truyền</string>
+    <string name="ad_free_cast_menu_summary">Liệt kê các thiết bị Truyền của mạng này lần thứ hai trong menu Truyền, dưới dạng \"(không quảng cáo)\". Khi chọn một thiết bị sẽ phát video không quảng cáo thông qua điện thoại này</string>
     <string name="ads_channel_whitelist">Danh sách trắng quảng cáo cho kênh</string>
     <string name="advanced_video_quality_menu">Mở menu Chất lượng nâng cao</string>
     <string name="advanced_video_quality_menu_summary">Trình đơn chất lượng video nâng cao được hiển thị</string>
@@ -129,6 +131,8 @@ Hạn chế: Nút Quay lại trên thanh công cụ có thể không hoạt đ�
     <string name="change_youtube_header_summary">Tiêu đề Premium được áp dụng</string>
     <string name="change_youtube_header_summary_off">"Tiêu đề YouTube mặc định được áp dụng"</string>
     <string name="change_youtube_header_summary_on">"Tiêu đề Premium được áp dụng"</string>
+    <string name="codecs">Codec video</string>
+    <string name="codecs_summary">Các codec mới hơn mang lại chất lượng tốt hơn và độ phân giải cao hơn, nhưng các thiết bị Truyền cũ hơn có thể không phát được</string>
     <string name="copy_comments">Sao chép bình luận</string>
     <string name="copy_comments_summary">Chạm và giữ một bình luận để sao chép</string>
     <string name="copy_select_text">Chọn văn bản của mô tả và bài đăng</string>
@@ -1794,161 +1798,6 @@ Trình phát thu nhỏ có thể được kéo vào rìa bên trái hoặc phả
     <string name="miniplayer_type_tablet">Màn hình ô tô</string>
     <string name="miniplayer_width_dip">Kích thước mặc định</string>
     <string name="miniplayer_width_dip_summary">Đặt kích thước ban đầu của màn hình, tính bằng pixel</string>
-    <string name="morphe_ads_channel_whitelist_title">"Danh sách trắng quảng cáo cho kênh"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Kênh này đã có trong danh sách chặn của AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Kênh này đã có trong danh sách cảnh báo của AiSList"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Báo cáo"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Gửi <xliff:g id="arg1">%1$s</xliff:g> lên AiSList, dùng video này làm bằng chứng?\n\nChỉ báo cáo các kênh:\n• Sử dụng giọng nói, hình ảnh, kịch bản hoặc âm nhạc AI làm nội dung chính\n• Sản xuất hàng loạt nội dung bằng công cụ AI và ít công sức con người\n\nKhông báo cáo các kênh chỉ thảo luận về AI hoặc dùng AI cho một phần video của họ\n\nBáo cáo được công khai và được xem xét trước khi một kênh được thêm vào danh sách. Chỉ có thể gỡ kênh qua yêu cầu trên GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"Báo cáo thất bại, hãy kiểm tra kết nối của bạn"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Không thể tìm thấy kênh của video này"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList không thể lưu báo cáo, hãy thử lại sau"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Đã gửi quá nhiều báo cáo, hãy thử lại sau"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList đã từ chối báo cáo"</string>
-    <string name="morphe_aislist_submit_no_username">"Đặt tên người gửi trong cài đặt bộ lọc kênh AI để báo cáo kênh"</string>
-    <string name="morphe_aislist_submit_resolving">"Đang tìm kênh…"</string>
-    <string name="morphe_aislist_submit_success">"Kênh đã được báo cáo và đang chờ xem xét"</string>
-    <string name="morphe_aislist_submit_title">"Báo cáo kênh AI"</string>
-    <string name="morphe_app_refresh_rate_default">"Mặc định"</string>
-    <string name="morphe_caption_block_translation_failed">"Một số bản dịch phụ đề không khả dụng. Đang hiển thị các phụ đề có sẵn"</string>
-    <string name="morphe_caption_blocks_too_large">"Cả hai ngôn ngữ phụ đề đều không vừa với trình phát này. Đang hiển thị ngôn ngữ chính"</string>
-    <string name="morphe_copy_comments_success">"Đã sao chép bình luận vào bảng tạm"</string>
-    <string name="morphe_copy_select_text_copy_all">"Sao chép tất cả"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Chọn văn bản"</string>
-    <string name="morphe_copy_select_text_success">"Đã sao chép văn bản vào bảng nhớ tạm"</string>
-    <string name="morphe_copy_video_title_success">"Đã sao chép tiêu đề video vào bảng tạm"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Tệp đã chọn không phải là hình ảnh được hỗ trợ"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Không tìm thấy hình ảnh nút kéo thanh tiến trình tùy chỉnh"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Chọn một hình ảnh hoặc GIF động từ bộ nhớ thiết bị"</string>
-    <string name="morphe_dearrow_account_connection_failure">"Chi tiết tài khoản tạm thời không khả dụng"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Bạn đã gửi &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; hình thu nhỏ"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Chạm vào đây để xem các hình thu nhỏ của bạn"</string>
-    <string name="morphe_dearrow_account_titles">"Bạn đã gửi &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; tiêu đề"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Chạm vào đây để xem các tiêu đề của bạn"</string>
-    <string name="morphe_dearrow_account_username_change">"Nhấn vào đây để thay đổi tên người dùng của bạn. Tên người dùng này giống với tên trên SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"Không thay đổi được tên người dùng: Trạng thái: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow tạm thời không khả dụng (mã trạng thái: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow tạm thời không khả dụng"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Gửi khung hình tại <xliff:g id="arg1">%1$s</xliff:g> làm hình thu nhỏ?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Video đang phát. Để gửi khung hình bạn đang thấy, hãy tạm dừng video trước"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Đã gửi bình chọn không đồng ý lên DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Không thể gửi lượt bình chọn (mã trạng thái: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Không thể gửi lượt bình chọn. Vui lòng kiểm tra kết nối mạng và thử lại"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Nội dung này đã bị khóa và chỉ người dùng VIP mới có thể bình chọn không thích"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Một lượt bình chọn cho video này vẫn đang được xử lý. Vui lòng thử lại sau giây lát"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow không chấp nhận bình chọn: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Không thể tải tiêu đề và hình thu nhỏ của video này"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> giây"</string>
-    <string name="morphe_dearrow_vote_loading">"Đang tải…"</string>
-    <string name="morphe_dearrow_vote_locked">"Đã khóa"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Hình thu nhỏ mới"</string>
-    <string name="morphe_dearrow_vote_new_title">"Tiêu đề mới"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Nhập tiêu đề"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Chưa có tiêu đề nào. Hãy gửi tiêu đề để trở thành người đầu tiên"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Hình thu nhỏ gốc"</string>
-    <string name="morphe_dearrow_vote_original_title">"Tiêu đề gốc"</string>
-    <string name="morphe_dearrow_vote_score">"Điểm: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Gửi"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Khung hình tại <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Hình thu nhỏ"</string>
-    <string name="morphe_dearrow_vote_titles">"Tiêu đề"</string>
-    <string name="morphe_dearrow_vote_unverified">"Chưa xác minh"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Đã gửi bình chọn lên DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Đã xóa các thông báo đẩy đã lưu"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Số thông báo đẩy đã lưu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Xuất thông báo đẩy thất bại"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Đã xuất thông báo đẩy thành công"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Không tìm thấy thông báo đẩy nào được lưu"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Xuất các thông báo đẩy đã lưu"</string>
-    <string name="morphe_dual_captions_enabled_title">"Phụ đề song ngữ"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Mở rộng thời lượng DVR phát trực tiếp\' có thể không khả dụng\n\nĐể khắc phục, hãy bật \'Giả mạo luồng video\' và thay đổi \'Máy khách mặc định\' thành \'TV Simply\' hoặc \'visionOS\'"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Cho phép tua lại các buổi phát trực tiếp tối đa 7 ngày trước"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Nếu nó không hoạt động, hãy thử buộc đóng MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Bật bộ lọc để tải danh sách kênh"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Đang tải kênh…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Trang chủ: <xliff:g id="arg1">%1$s</xliff:g>\n• Tìm kiếm: <xliff:g id="arg2">%2$s</xliff:g>\n• Tổng cộng: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Đặt lại bộ đếm 24 giờ?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Đặt lại tất cả bộ đếm thời gian?"</string>
-    <string name="morphe_live_chat_translate_copied">"Đã sao chép tin nhắn vào bảng nhớ tạm"</string>
-    <string name="morphe_livestream_dvr_not_available">"Việc bật \'DVR phát trực tiếp\' có thể không khả dụng\n\nĐể khắc phục, hãy bật \'Giả mạo luồng video\' và thay đổi \'Máy khách mặc định\' thành \'TV Simply\' hoặc \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"Cho phép tua trên mọi buổi phát trực tiếp, kể cả khi bình thường không được phép"</string>
-    <string name="morphe_music_package_name">Tên gói ứng dụng âm nhạc</string>
-    <string name="morphe_music_package_name_summary">Tên gói của ứng dụng nhạc đã cài đặt của bạn</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Khoảng cách nút"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Số nút hiển thị: <xliff:g id="arg1">%1$d</xliff:g> trên <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Chiều cao"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Kích thước thanh điều hướng dạng kính"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Chiều rộng tối đa"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Kiểu này có thể không được thiết bị hoặc phiên bản YouTube của bạn hỗ trợ, và có thể gây ra sự cố bố cục hoặc treo ứng dụng"</string>
-    <string name="morphe_pip_button_flyout_name">"Chuyển sang Hình trong hình"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Tắt"</string>
-    <string name="morphe_post_image_download_failed">"Không thể tải hình ảnh"</string>
-    <string name="morphe_post_image_download_flyout">"Tải các hình ảnh"</string>
-    <string name="morphe_post_image_download_flyout_single">"Tải hình ảnh"</string>
-    <string name="morphe_post_image_download_not_found">"Không tìm thấy hình ảnh nào trong bài viết này"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> hình ảnh đã được lưu vào <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"Hình ảnh đã được lưu vào <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"Đang tải <xliff:g id="arg1">%1$s</xliff:g> hình ảnh…"</string>
-    <string name="morphe_post_image_download_started_single">"Đang tải hình ảnh…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Tự động chọn ngôn ngữ phụ đề cho mỗi video"</string>
-    <string name="morphe_preferred_caption_language_title">"Ngôn ngữ phụ đề ưa thích"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Chưa đăng nhập"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"Không có ID video"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Tính năng này không hoạt động với các luồng phát trực tiếp 24/7 và các luồng khác ở chế độ \'luôn bật\'"</string>
-    <string name="morphe_restore_original_titles_loading">"Đang tải tiêu đề…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Video này đã được lưu trong danh sách xem sau"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Không thể lưu video này vào danh sách xem sau"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Lưu vào Xem sau"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Video đã được lưu thành công vào danh sách xem sau"</string>
-    <string name="morphe_search_comments_applied">"Thay đổi thứ tự sắp xếp hoặc mở lại phần bình luận để tìm kiếm chúng"</string>
-    <string name="morphe_search_comments_clear">"Xóa"</string>
-    <string name="morphe_search_comments_cleared">"Đã xóa tìm kiếm. Thay đổi thứ tự sắp xếp hoặc mở lại phần bình luận để hiển thị tất cả bình luận"</string>
-    <string name="morphe_search_comments_hint">"Từ cần tìm kiếm"</string>
-    <string name="morphe_search_comments_title">"Tìm kiếm bình luận"</string>
-    <string name="morphe_secondary_caption_language_summary">"Hiển thị ngôn ngữ thứ hai cùng với phụ đề và thêm nút bật/tắt phụ đề song ngữ vào menu phụ đề"</string>
-    <string name="morphe_secondary_caption_language_title">"Ngôn ngữ phụ đề thứ hai"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Được phát lại nhiều nhất"</string>
-    <string name="morphe_shorts_download_flyout_title">"Tải về"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• Phát lại có thể kết thúc sớm 1 giây"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• Nếu giải mã thất bại, video có thể không phát được"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• Thiếu menu \"Bản âm thanh\""</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Không có codec video AV1"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Buộc âm thanh gốc không khả dụng"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Không hỗ trợ chế độ trải nhiệm VR 360°"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Âm lượng ổn định không khả dụng"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Yêu cầu đăng nhập vào Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bật cài đặt này có thể sử dụng giải mã AV1 bằng phần mềm\n\nPhát video bằng AV1 có thể bị giật hoặc tụt khung hình"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Hiện đang đăng nhập vào \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Đăng xuất"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Tắt cài đặt này có thể gây ra lỗi khi phát"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Hạn chế: Bố cục cổ điển sẽ quay lại kiểu lớp phủ \'Xem thêm video\' cũ"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Nếu tắt tính năng này, các video cũ có thể không hiển thị tùy chọn chất lượng video"</string>
-    <string name="morphe_vot_caption_language_title">"Ngôn ngữ"</string>
-    <string name="morphe_vot_cost_free">"Miễn phí"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> cho mỗi 100 giờ video"</string>
-    <string name="morphe_vot_enabled_title">"Dịch giọng nói"</string>
-    <string name="morphe_vot_export_api_key_warning">"Cài đặt của bạn đang chứa khóa API OpenRouter\n\nTuyệt đối không được chia sẻ khoá API. Bởi vì, bất kỳ ai có được nó đều có thể sử dụng số dư OpenRouter của bạn"</string>
-    <string name="morphe_vot_http_error_message">"Dịch vụ dịch trả về lỗi HTTP <xliff:g id="arg1">%1$s</xliff:g>. Có thể địa chỉ IP của bạn đã bị giới hạn tốc độ truy cập trong tối đa 24 giờ\n\nĐể tiếp tục sử dụng, hãy chọn một dịch vụ dịch khác trong phần Cài đặt hoặc dùng VPN"</string>
-    <string name="morphe_vot_http_error_title">"Bản dịch không khả dụng"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Tốc độ đọc tối đa"</string>
-    <string name="morphe_vot_mymemory_error">"Dịch qua MyMemory thất bại (trạng thái <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy thêm email MyMemory trong phần Cài đặt để nâng giới hạn hằng ngày lên 50.000 ký tự hoặc chuyển sang dịch vụ dịch khác"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy chuyển sang dịch vụ dịch khác hoặc thử lại vào ngày mai"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Có thể thử lại vào lúc <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"Đã đạt giới hạn dịch hàng ngày của MyMemory"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Đã đạt giới hạn sử dụng OpenRouter. Hãy nạp thêm số dư hoặc tăng giới hạn chi tiêu của khóa tại OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Đã đạt giới hạn số dư OpenRouter"</string>
-    <string name="morphe_vot_openrouter_error">"Dịch qua OpenRouter thất bại (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"Mô hình OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Nhập khóa API OpenRouter trong cài đặt trước khi chọn dịch vụ này"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter chưa được cấu hình"</string>
-    <string name="morphe_vot_openrouter_open_website">"Truy cập OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"Dịch vụ dịch thuật"</string>
-    <string name="morphe_vot_tts_system">"Hệ thống"</string>
-    <string name="morphe_vot_tts_voice_type">"Giọng đọc"</string>
-    <string name="morphe_vot_voice_gender_female">"Nữ"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Giọng nữ đa ngôn ngữ"</string>
-    <string name="morphe_vot_voice_gender_male">"Nam"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Giọng nam đa ngôn ngữ"</string>
     <string name="navigation_bar_animations">Bật hiệu ứng thanh điều hướng</string>
     <string name="navigation_bar_animations_summary">Tạo hoạt ảnh khi chuyển tab</string>
     <string name="navigation_bar_glass">Bật thanh điều hướng dạng kính</string>
@@ -2072,22 +1921,19 @@ Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string
     <string name="override_video_download_button_summary_on">"Khi tương tác với nút tải xuống video sẽ mở trình tải xuống bên ngoài của bạn"</string>
     <string name="override_youtube_music_buttons">Ghi đè chức năng nút YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">Mở ứng dụng nhạc đã chọn thay cho YouTube Music mặc định</string>
-    <string name="page_morphe_captions_screen_summary">Quản lý phụ đề tự động và cookie phụ đề</string>
-    <string name="page_morphe_captions_screen_title">Phụ đề</string>
-    <string name="page_morphe_explore_menu_screen_summary">Chọn các thành phần sẽ hiển thị trong menu Khám phá</string>
-    <string name="page_morphe_explore_menu_screen_title">Menu khám phá</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Ẩn các video từ các kênh được cộng đồng AiSList đánh dấu là sử dụng nội dung AI</string>
-    <string name="page_morphe_hide_aislist_screen_title">Bộ lọc kênh AI</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Dịch các tin nhắn trò chuyện trực tiếp và phát lại trò chuyện trực tiếp</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Dịch trò chuyện trực tiếp</string>
-    <string name="page_morphe_post_buttons_screen_summary">Chọn bố cục của các nút bên dưới bài đăng cộng đồng và chọn nút nào cần ẩn</string>
-    <string name="page_morphe_post_buttons_screen_title">Các nút bài viết</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Cấu hình giả mạo client nhằm tránh lỗi khi phát</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Giả mạo luồng phát video</string>
-    <string name="page_morphe_theme_settings_summary">Tùy chỉnh chủ đề, giao diện và nhận diện thương hiệu của ứng dụng</string>
+    <string name="page_revanced_captions_screen_summary">Quản lý phụ đề tự động và cookie phụ đề</string>
+    <string name="page_revanced_captions_screen_title">Phụ đề</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Bộ lọc tùy chỉnh</string>
+    <string name="page_revanced_explore_menu_screen_summary">Chọn các thành phần sẽ hiển thị trong menu Khám phá</string>
+    <string name="page_revanced_explore_menu_screen_title">Menu khám phá</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Ẩn các video từ các kênh được cộng đồng AiSList đánh dấu là sử dụng nội dung AI</string>
+    <string name="page_revanced_hide_aislist_screen_title">Bộ lọc kênh AI</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Dịch các tin nhắn trò chuyện trực tiếp và phát lại trò chuyện trực tiếp</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Dịch trò chuyện trực tiếp</string>
     <string name="page_revanced_overlay_button_vot_title">Dịch Lồng tiếng</string>
+    <string name="page_revanced_post_buttons_screen_summary">Chọn bố cục của các nút bên dưới bài đăng cộng đồng và chọn nút nào cần ẩn</string>
+    <string name="page_revanced_post_buttons_screen_title">Các nút bài viết</string>
     <string name="page_revanced_preference_category_action_buttons">Nút thao tác</string>
     <string name="page_revanced_preference_category_patch_information">Thông tin bản vá</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Ẩn hoặc hiển thị các thành phần của trình đơn Tài khoản và thẻ Bạn</string>
@@ -2151,6 +1997,9 @@ Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Thay đổi cài đặt liên quan đến nhật ký xem</string>
     <string name="page_revanced_preference_screen_watch_history_title">Nhật ký xem</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Cấu hình giả mạo client nhằm tránh lỗi khi phát</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Giả mạo luồng phát video</string>
+    <string name="page_revanced_theme_settings_summary">Tùy chỉnh chủ đề, giao diện và nhận diện thương hiệu của ứng dụng</string>
     <string name="patch_information_custom_branding">Thương hiệu tùy chỉnh</string>
     <string name="patch_information_settings">"Cài đặt thay đổi trang khởi động trong revanced"</string>
     <string name="patch_information_translations">"Bản dịch"</string>
@@ -2186,7 +2035,9 @@ Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string
     <string name="preferred_caption_language">Ngôn ngữ phụ đề ưa thích</string>
     <string name="preferred_caption_language_dialog">Ngôn ngữ phụ đề ưa thích</string>
     <string name="preferred_caption_language_summary">Tự động chọn ngôn ngữ phụ đề cho mỗi video</string>
+    <string name="quality">Chất lượng video</string>
     <string name="quality_auto">"Tự động"</string>
+    <string name="quality_summary">Chất lượng cao nhất được gửi đến thiết bị Cast. Video sẽ phát ở chất lượng thấp hơn khi mạng chậm</string>
     <string name="quick_actions_top_margin">Lề trên bảng nút thao tác nhanh</string>
     <string name="quick_actions_top_margin_summary">Đặt lề trên của bảng nút thao tác nhanh (0-32 dp)</string>
     <string name="reload_video">Hiện nút tải lại video</string>
@@ -2246,6 +2097,8 @@ Chi tiết:
     <string name="replace_time_stamp_action_summary">Nhấn để mở mục Tốc độ phát hoặc Chất lượng video</string>
     <string name="replace_time_stamp_action_summary_off">"Nhấn để hiển thị thời gian còn lại"</string>
     <string name="replace_time_stamp_action_summary_on">"Nhấn để mở mục Tốc độ phát hoặc Chất lượng video"</string>
+    <string name="restore_old_behavior">Khôi phục hành vi Cast cũ</string>
+    <string name="restore_old_behavior_summary">Phiên Cast vẫn duy trì kết nối khi chọn video khác hoặc đóng trình phát, nhờ đó các video tiếp tục phát trên TV</string>
     <string name="restore_old_player_buttons">Khôi phục kiểu nút trình phát cũ</string>
     <string name="restore_old_player_buttons_summary">Khôi phục giao diện điều khiển trình phát kiểu cũ, mỏng hơn</string>
     <string name="restore_old_settings_menus">Khôi phục màn hình cài đặt YouTube cũ</string>
@@ -2256,7 +2109,43 @@ Chi tiết:
 Không còn lề trên và dưới trong trình phát"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"Bố cục trình phát kiểu cũ không được sử dụng"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"Bố cục trình phát kiểu cũ được sử dụng\nKhông còn lề trên và dưới trong trình phát"</string>
+    <string name="revanced_ads_channel_whitelist_title">"Danh sách trắng quảng cáo cho kênh"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Kênh này đã có trong danh sách chặn của AiSList"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Kênh này đã có trong danh sách cảnh báo của AiSList"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Báo cáo"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Gửi <xliff:g id="arg1">%1$s</xliff:g> lên AiSList, dùng video này làm bằng chứng?\n\nChỉ báo cáo các kênh:\n• Sử dụng giọng nói, hình ảnh, kịch bản hoặc âm nhạc AI làm nội dung chính\n• Sản xuất hàng loạt nội dung bằng công cụ AI và ít công sức con người\n\nKhông báo cáo các kênh chỉ thảo luận về AI hoặc dùng AI cho một phần video của họ\n\nBáo cáo được công khai và được xem xét trước khi một kênh được thêm vào danh sách. Chỉ có thể gỡ kênh qua yêu cầu trên GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"Báo cáo thất bại, hãy kiểm tra kết nối của bạn"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Không thể tìm thấy kênh của video này"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList không thể lưu báo cáo, hãy thử lại sau"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Đã gửi quá nhiều báo cáo, hãy thử lại sau"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList đã từ chối báo cáo"</string>
+    <string name="revanced_aislist_submit_no_username">"Đặt tên người gửi trong cài đặt bộ lọc kênh AI để báo cáo kênh"</string>
+    <string name="revanced_aislist_submit_resolving">"Đang tìm kênh…"</string>
+    <string name="revanced_aislist_submit_success">"Kênh đã được báo cáo và đang chờ xem xét"</string>
+    <string name="revanced_aislist_submit_title">"Báo cáo kênh AI"</string>
+    <string name="revanced_app_refresh_rate_default">"Mặc định"</string>
     <string name="revanced_cancel">"Huỷ"</string>
+    <string name="revanced_caption_block_translation_failed">"Một số bản dịch phụ đề không khả dụng. Đang hiển thị các phụ đề có sẵn"</string>
+    <string name="revanced_caption_blocks_too_large">"Cả hai ngôn ngữ phụ đề đều không vừa với trình phát này. Đang hiển thị ngôn ngữ chính"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Liệt kê các thiết bị Truyền của mạng này lần thứ hai trong menu Truyền, dưới dạng \"(không quảng cáo)\". Khi chọn một thiết bị sẽ phát video không quảng cáo thông qua điện thoại này</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Hiển thị các thiết bị Truyền không quảng cáo trong menu Truyền</string>
+    <string name="revanced_cast_ad_free_casting">Đang truyền đến %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 và AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (tất cả thiết bị, lên đến 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 và VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">Các codec mới hơn mang lại chất lượng tốt hơn và độ phân giải cao hơn, nhưng các thiết bị Truyền cũ hơn có thể không phát được</string>
+    <string name="revanced_cast_ad_free_codecs_title">Codec video</string>
+    <string name="revanced_cast_ad_free_failed">Không thể truyền đến %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Video này không thể truyền mà không có quảng cáo. Các luồng trực tiếp không được hỗ trợ</string>
+    <string name="revanced_cast_ad_free_notification_channel">Truyền không quảng cáo</string>
+    <string name="revanced_cast_ad_free_pause">Tạm dừng</string>
+    <string name="revanced_cast_ad_free_play">Phát</string>
+    <string name="revanced_cast_ad_free_preparing">Đang chuẩn bị video cho %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">Chất lượng cao nhất được gửi đến thiết bị Cast. Video sẽ phát ở chất lượng thấp hơn khi mạng chậm</string>
+    <string name="revanced_cast_ad_free_quality_title">Chất lượng video</string>
+    <string name="revanced_cast_ad_free_stop">Dừng truyền</string>
+    <string name="revanced_cast_screen_summary">Giữ kết nối phiên Truyền và truyền không quảng cáo</string>
+    <string name="revanced_cast_screen_title">Truyền</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Các thay đổi bao gồm:\n\nGiao diện máy tính bảng\n• Bài đăng cộng đồng bị ẩn\n• Không có tùy chọn phát trong bảng tin\n• Nút Phối lại và nút Âm thanh không khả dụng trong Shorts\n• Lớp phủ \'Thêm video\' có thể không khả dụng\n• Thanh hành động video cũ không thu gọn được hiển thị\n• Các mục menu flyout có thể không hoạt động chính xác\n\nGiao diện ô tô\n• Bảng tin được tổ chức theo chủ đề và kênh\n• Không có tùy chọn phát trong bảng tin\n• Nút Phối lại và nút Âm thanh không khả dụng trong Shorts\n• Lớp phủ \'Thêm video\' có thể không khả dụng\n• Shorts mở bằng trình phát thông thường\n• Thanh hành động video cũ không thu gọn được hiển thị"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Một số thanh thông báo nhanh lấy chủ đề từ phía máy chủ, chứ không phải chủ đề của ứng dụng\n\nBạn có thể đổi màu nền cho chúng, nhưng nếu phía máy chủ thay đổi, màu nền có thể sẽ không cập nhật theo được"</string>
     <string name="revanced_change_start_page_entry_create">Kannada English</string>
@@ -2269,28 +2158,80 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Kênh đăng ký"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Xem sau"</string>
+    <string name="revanced_copy_comments_success">"Đã sao chép bình luận vào bảng tạm"</string>
     <string name="revanced_copy_error">"Không thể sao chép văn bản"</string>
+    <string name="revanced_copy_select_text_copy_all">"Sao chép tất cả"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Chọn văn bản"</string>
+    <string name="revanced_copy_select_text_success">"Đã sao chép văn bản vào bảng nhớ tạm"</string>
+    <string name="revanced_copy_video_title_success">"Đã sao chép tiêu đề video vào bảng tạm"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Bộ lọc tuỳ chỉnh không hợp lệ: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_audio_pitches_invalid">"Các mức cao độ âm thanh tùy chỉnh phải nằm trong khoảng từ <xliff:g id="arg1">%1$s</xliff:g>x đến <xliff:g id="arg2">%2$s</xliff:g>x"</string>
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Các cao độ âm thanh tùy chỉnh không hợp lệ"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Tốc độ phát tùy chỉnh phải nhỏ hơn <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Tốc độ phát tùy chỉnh không hợp lệ"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Mã hex mà bạn đã nhập không hợp lệ"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Tệp đã chọn không phải là hình ảnh được hỗ trợ"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Không tìm thấy hình ảnh nút kéo thanh tiến trình tùy chỉnh"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Chọn một hình ảnh hoặc GIF động từ bộ nhớ thiết bị"</string>
+    <string name="revanced_dearrow_account_connection_failure">"Chi tiết tài khoản tạm thời không khả dụng"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Bạn đã gửi &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; hình thu nhỏ"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Chạm vào đây để xem các hình thu nhỏ của bạn"</string>
+    <string name="revanced_dearrow_account_titles">"Bạn đã gửi &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; tiêu đề"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Chạm vào đây để xem các tiêu đề của bạn"</string>
+    <string name="revanced_dearrow_account_username_change">"Nhấn vào đây để thay đổi tên người dùng của bạn. Tên người dùng này giống với tên trên SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"Không thay đổi được tên người dùng: Trạng thái: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow tạm thời không khả dụng (mã trạng thái: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow tạm thời không khả dụng"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Gửi khung hình tại <xliff:g id="arg1">%1$s</xliff:g> làm hình thu nhỏ?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Video đang phát. Để gửi khung hình bạn đang thấy, hãy tạm dừng video trước"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Đã gửi bình chọn không đồng ý lên DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Không thể gửi lượt bình chọn (mã trạng thái: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Không thể gửi lượt bình chọn. Vui lòng kiểm tra kết nối mạng và thử lại"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Nội dung này đã bị khóa và chỉ người dùng VIP mới có thể bình chọn không thích"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Một lượt bình chọn cho video này vẫn đang được xử lý. Vui lòng thử lại sau giây lát"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow không chấp nhận bình chọn: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Không thể tải tiêu đề và hình thu nhỏ của video này"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> giây"</string>
+    <string name="revanced_dearrow_vote_loading">"Đang tải…"</string>
+    <string name="revanced_dearrow_vote_locked">"Đã khóa"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Hình thu nhỏ mới"</string>
+    <string name="revanced_dearrow_vote_new_title">"Tiêu đề mới"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Nhập tiêu đề"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Chưa có tiêu đề nào. Hãy gửi tiêu đề để trở thành người đầu tiên"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Hình thu nhỏ gốc"</string>
+    <string name="revanced_dearrow_vote_original_title">"Tiêu đề gốc"</string>
+    <string name="revanced_dearrow_vote_score">"Điểm: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Gửi"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Khung hình tại <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Hình thu nhỏ"</string>
+    <string name="revanced_dearrow_vote_titles">"Tiêu đề"</string>
+    <string name="revanced_dearrow_vote_unverified">"Chưa xác minh"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Đã gửi bình chọn lên DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Xóa nhật ký gỡ lỗi"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Đã xóa các thông báo đẩy đã lưu"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Số thông báo đẩy đã lưu: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Xuất thông báo đẩy thất bại"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Đã xuất thông báo đẩy thành công"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Không tìm thấy thông báo đẩy nào được lưu"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Xuất các thông báo đẩy đã lưu"</string>
     <string name="revanced_default_playback_audio_pitch_title">"Cao độ âm thanh phát lại mặc định"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Tốc độ phát mặc định trên Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Tốc độ phát mặc định"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Bật tính năng này sẽ tắt việc tự động chuyển sang YouTube Mix khi phát nhạc trong khi chế độ phát tự động cũng đang bật"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Giao diện ứng dụng sẽ trở về như lúc mới cài đặt\n\nMột số bố cục phía máy chủ có thể không được hoàn tác\n\nCác thay đổi bao gồm:\n• Gợi ý video toàn màn hình có thể bị lỗi\n• Các thành phần trong menu tùy chọn của trình phát (hoặc các cài đặt liên quan) có thể không hoạt động\n• Phần âm nhạc trong mô tả video có thể không hoạt động\n• Không thể ẩn các mục trong menu tùy chọn của trình phát\n• Không có hiệu ứng số cuộn\n• Nút chuyển đổi tài khoản có thể không xuất hiện trong thẻ Thư viện"</string>
     <string name="revanced_dismiss_player_not_available_toast">"ID video không khả dụng. Vui lòng tự mở lại video"</string>
+    <string name="revanced_dual_captions_enabled_title">"Phụ đề song ngữ"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Cài đặt này thêm một khoảng trễ trước khi giao diện trình phát được tải\n\nCó thể sử dụng để thử nghiệm gì đó trên MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Bật cài đặt này sẽ làm ẩn nút Cài đặt trong thẻ Bạn\n\nTrong trường hợp đó, bạn cần thao tác theo đường dẫn sau để vào Cài đặt:\nThẻ Bạn → Xem kênh → Trình đơn → Cài đặt"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\'Mở rộng thời lượng DVR phát trực tiếp\' có thể không khả dụng\n\nĐể khắc phục, hãy bật \'Giả mạo luồng video\' và thay đổi \'Máy khách mặc định\' thành \'TV Simply\' hoặc \'visionOS\'"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Cho phép tua lại các buổi phát trực tiếp tối đa 7 ngày trước"</string>
     <string name="revanced_external_downloader_empty_warning">"Không được để trống tên gói"</string>
     <string name="revanced_external_downloader_not_found_title">"Ứng dụng chưa được cài đặt"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> chưa được cài đặt. Vui lòng cài đặt"</string>
     <string name="revanced_external_downloader_other_item">"Khác"</string>
     <string name="revanced_external_downloader_other_item_hint">"Nhập tên gói"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Không tìm thấy ứng dụng đã cài đặt với tên gói: <xliff:g id="arg1">%1$s</xliff:g>\n\nKiểm tra xem tên gói có chính xác không và ứng dụng đã được cài đặt chưa"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Nếu nó không hoạt động, hãy thử buộc đóng MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"Trên YouTube 19.25.39 trở xuống, biểu tượng Khuấy động bị ẩn trong bảng nút thao tác và bảng mô tả video\n\nĐể khắc phục, ứng dụng sẽ giả lập phiên bản 19.26.42 ở các endpoint \'/get_watch\' và \'/next\'\n\nNếu tắt cài đặt này, biểu tượng Khuấy động có thể không hiển thị trong bảng nút thao tác và bảng mô tả video\n\n※ Ngay cả khi tắt, nút Khuấy động đôi khi vẫn không bị ẩn"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Dùng tính năng này nếu giải mã HDR hoạt động nhưng YouTube không cung cấp HDR, chẳng hạn như một số thiết bị HyperOS ẩn HLG\n\nHạn chế:\n• Màu sắc có thể hiển thị sai nếu màn hình không thực sự hỗ trợ HDR\n• Phát lại có thể thất bại nếu bộ giải mã không xử lý được HDR\n• HDR vẫn phụ thuộc vào ứng dụng khách giả lập luồng video"</string>
     <string name="revanced_gemini_cancelled">"Đã huỷ"</string>
@@ -2316,16 +2257,32 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_gemini_transcription_parse_button">"Phụ đề"</string>
     <string name="revanced_gemini_transcription_parse_success">"Đã xử lý phụ đề thành công"</string>
     <string name="revanced_gemini_transcription_result_title">"Chép lời video bằng Gemini"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Bật bộ lọc để tải danh sách kênh"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Đang tải kênh…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Trang chủ: <xliff:g id="arg1">%1$s</xliff:g>\n• Tìm kiếm: <xliff:g id="arg2">%2$s</xliff:g>\n• Tổng cộng: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Lưu ý:\n• Hãy nhập chính xác tên mục (ví dụ như: Đặt câu hỏi, Khuấy động video này, Nghe trên Youtube Music, v.v...)\n• Ẩn các mục cũng có thể khiến giao diện bị lỗi\n• Nếu ẩn hết các mục, thì toàn bộ bình luận cũng ẩn theo"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Từ khóa sẽ ẩn tất cả video: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Từ khóa quá ngắn và cần phải có dấu ngoặc kép: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Đặt lại bộ đếm 24 giờ?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Đặt lại tất cả bộ đếm thời gian?"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"N -&gt; 1 000\nTr -&gt; 1 000 000\nT -&gt; 1 000 000 000\nlượt xem -&gt; lượt xem"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Tiêu đề tùy chỉnh có thể không xuất hiện khi YouTube Doodles được bật"</string>
     <string name="revanced_icon_custom">"Tùy chỉnh"</string>
     <string name="revanced_language_default">"Ngôn ngữ ứng dụng"</string>
+    <string name="revanced_live_chat_translate_copied">"Đã sao chép tin nhắn vào bảng nhớ tạm"</string>
+    <string name="revanced_livestream_dvr_not_available">"Việc bật \'DVR phát trực tiếp\' có thể không khả dụng\n\nĐể khắc phục, hãy bật \'Giả mạo luồng video\' và thay đổi \'Máy khách mặc định\' thành \'TV Simply\' hoặc \'visionOS\'"</string>
+    <string name="revanced_livestream_dvr_summary">"Cho phép tua trên mọi buổi phát trực tiếp, kể cả khi bình thường không được phép"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Pixel phải nằm giữa <xliff:g id="arg1">%1$s</xliff:g> và <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">Tên gói ứng dụng âm nhạc</string>
+    <string name="revanced_music_package_name_summary">Tên gói của ứng dụng nhạc đã cài đặt của bạn</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Khoảng cách nút"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Số nút hiển thị: <xliff:g id="arg1">%1$d</xliff:g> trên <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Chiều cao"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Kích thước thanh điều hướng dạng kính"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Chiều rộng tối đa"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Kéo để sắp xếp lại"</string>
     <string name="revanced_navigation_bar_order_title">"Thứ tự thanh điều hướng"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Kiểu này có thể không được thiết bị hoặc phiên bản YouTube của bạn hỗ trợ, và có thể gây ra sự cố bố cục hoặc treo ứng dụng"</string>
     <string name="revanced_offline_action_delete">"Xóa"</string>
     <string name="revanced_offline_action_open_youtube">"Mở trong YouTube"</string>
     <string name="revanced_offline_action_play_background">"Phát nền"</string>
@@ -2372,11 +2329,23 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"Nhấn và giữ để thay đổi trạng thái nút"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Không thể tạo danh sách phát do ID kênh không trùng khớp"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Đã đặt lại Tốc độ phát: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
+    <string name="revanced_pip_button_flyout_name">"Chuyển sang Hình trong hình"</string>
     <string name="revanced_playback_audio_pitch_title">"Cao độ âm thanh"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Tắt"</string>
     <string name="revanced_playback_speed_normal">"Bình thường"</string>
+    <string name="revanced_post_image_download_failed">"Không thể tải hình ảnh"</string>
+    <string name="revanced_post_image_download_flyout">"Tải các hình ảnh"</string>
+    <string name="revanced_post_image_download_flyout_single">"Tải hình ảnh"</string>
+    <string name="revanced_post_image_download_not_found">"Không tìm thấy hình ảnh nào trong bài viết này"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> hình ảnh đã được lưu vào <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"Hình ảnh đã được lưu vào <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"Đang tải <xliff:g id="arg1">%1$s</xliff:g> hình ảnh…"</string>
+    <string name="revanced_post_image_download_started_single">"Đang tải hình ảnh…"</string>
     <string name="revanced_preference_category_playback_speed">"Tốc độ phát"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Toàn màn hình"</string>
     <string name="revanced_preference_screen_import_export_title">"Nhập/Xuất cài đặt"</string>
+    <string name="revanced_preferred_caption_language_summary">"Tự động chọn ngôn ngữ phụ đề cho mỗi video"</string>
+    <string name="revanced_preferred_caption_language_title">"Ngôn ngữ phụ đề ưa thích"</string>
     <string name="revanced_queue_manager_add_to_queue">"Thêm vào hàng chờ"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Thêm vào hàng chờ và mở"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Thêm vào hàng chờ và phát"</string>
@@ -2397,6 +2366,8 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Xoá hàng chờ thành công"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Đã xóa khỏi hàng chờ"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Đã lưu hàng chờ vào <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"Không có ID video"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Chưa đăng nhập"</string>
     <string name="revanced_queue_manager_open_queue">"Mở hàng chờ"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Xóa khỏi hàng chờ"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Xóa và mở hàng chờ"</string>
@@ -2408,6 +2379,7 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_queue_manager_video_information">"Thông tin video"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Kênh\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTiêu đề\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Kênh\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTiêu đề\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nMô tả\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Tính năng này không hoạt động với các luồng phát trực tiếp 24/7 và các luồng khác ở chế độ \'luôn bật\'"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Đã đặt cao độ mặc định thành: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"Đã đổi tốc độ phát mặc định thành: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"Đã thay đổi tốc độ phát mặc định trên Shorts thành: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2417,11 +2389,18 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_remember_video_quality_wifi">"wifi"</string>
     <string name="revanced_reset_to_default_toast">"Đã đặt lại giá trị về mặc định"</string>
     <string name="revanced_restart_first_run">"Khởi động lại để hoàn tất thiết lập"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">Phiên Cast vẫn duy trì kết nối khi chọn video khác hoặc đóng trình phát, nhờ đó các video tiếp tục phát trên TV</string>
+    <string name="revanced_restore_old_cast_behavior_title">Khôi phục hành vi Cast cũ</string>
+    <string name="revanced_restore_original_titles_loading">"Đang tải tiêu đề…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Không thể tải số lượt không thích (đạt giới hạn API ứng dụng)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Không thể tải số lượt không thích (mã trạng thái <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Tạm thời không thể tải số lượt không thích (hết thời gian chờ API)"</string>
     <string name="revanced_ryd_failure_generic">"Không thể hiện số lượt không thích (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Đã bị chủ sở hữu ẩn"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Video này đã được lưu trong danh sách xem sau"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"Không thể lưu video này vào danh sách xem sau"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Lưu vào Xem sau"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"Video đã được lưu thành công vào danh sách xem sau"</string>
     <string name="revanced_sb_api_url_invalid">"URL API không hợp lệ"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Giá trị phải là một số dương"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Thời lượng không hợp lệ"</string>
@@ -2547,12 +2526,20 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_sb_vote_no_segments">"Không có phân đoạn nào để bỏ phiếu"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> đến <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Ủng hộ"</string>
+    <string name="revanced_search_comments_applied">"Thay đổi thứ tự sắp xếp hoặc mở lại phần bình luận để tìm kiếm chúng"</string>
+    <string name="revanced_search_comments_clear">"Xóa"</string>
+    <string name="revanced_search_comments_cleared">"Đã xóa tìm kiếm. Thay đổi thứ tự sắp xếp hoặc mở lại phần bình luận để hiển thị tất cả bình luận"</string>
+    <string name="revanced_search_comments_hint">"Từ cần tìm kiếm"</string>
+    <string name="revanced_search_comments_title">"Tìm kiếm bình luận"</string>
     <string name="revanced_search_in_channel_no_results">"Không tìm thấy video nào trong kết quả tìm kiếm"</string>
     <string name="revanced_search_in_channel_query_hint">"Tìm kiếm kênh này"</string>
     <string name="revanced_search_in_channel_scroll_tip">"Cuộn xuống để xem thêm video trước khi tạo danh sách phát"</string>
     <string name="revanced_search_in_channel_search_youtube">"Tìm kiếm trong YouTube"</string>
     <string name="revanced_search_in_channel_title">"Tìm kiếm kênh"</string>
     <string name="revanced_search_in_channel_webview_unavailable">"WebView không khả dụng. Hãy sử dụng nút tìm kiếm gốc của YT"</string>
+    <string name="revanced_secondary_caption_language_summary">"Hiển thị ngôn ngữ thứ hai cùng với phụ đề và thêm nút bật/tắt phụ đề song ngữ vào menu phụ đề"</string>
+    <string name="revanced_secondary_caption_language_title">"Ngôn ngữ phụ đề thứ hai"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Được phát lại nhiều nhất"</string>
     <string name="revanced_send">"Gửi"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Hiện tại YouTube đang gặp lỗi khiến dịch phụ đề tự động không khả dụng\n\nNguyên nhân nằm ở YouTube Transcript API, và cần Google sửa\n\nTạm thời, bạn có thể thiết lập Cookie để giải quyết vấn đề này\n\n[Miễn trừ trách nhiệm]\n\nLưu ý: Cookie không phải giải pháp tuyệt đối. Nó có thể không hoạt động nếu:\n\n• Cookie đã hết hạn\n• Cookie không hợp lệ\n• YouTube Transcript API ngừng chấp nhận Cookie"</string>
     <string name="revanced_settings_export_title">"Xuất cài đặt"</string>
@@ -2574,9 +2561,22 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Trạng thái lặp lại"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Hộp thoại tốc độ phát"</string>
     <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Bản dịch lồng tiếng"</string>
+    <string name="revanced_shorts_download_flyout_title">"Tải về"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Phiên bản ứng dụng đã chọn không hợp lệ: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Phiên bản ứng dụng sẽ được giả mạo thành một phiên bản cũ hơn\n\nThao tác này sẽ thay đổi giao diện và tính năng của ứng dụng, nhưng đồng thời cũng có thể xảy ra một số lỗi không xác định\n\nNếu muốn tắt tính năng này sau đó, bạn nên xóa dữ liệu ứng dụng để tránh vỡ giao diện"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Các ứng dụng khách JavaScript có thể bị trễ khi bắt đầu phát video do phải giải mã mẫu n-sig. Thỉnh thoảng quá trình giải mã thất bại, khiến video khởi động chậm hoặc giật lag trong khi phát\n\nCách khắc phục: nhấn nút Tải lại video trong trình phát để phát lại\n(Điều kiện tiên quyết: phải bật cả “Nút tải lại video” và “Luôn hiện nút tải lại video”)\n\nTrong số các ứng dụng khách JavaScript, lựa chọn khuyên dùng là TV Simply"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• Phát lại có thể kết thúc sớm 1 giây"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• Nếu giải mã thất bại, video có thể không phát được"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• Thiếu menu \"Bản âm thanh\""</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• Không có codec video AV1"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Buộc âm thanh gốc không khả dụng"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• Không hỗ trợ chế độ trải nhiệm VR 360°"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Âm lượng ổn định không khả dụng"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Yêu cầu đăng nhập vào Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Bật cài đặt này có thể sử dụng giải mã AV1 bằng phần mềm\n\nPhát video bằng AV1 có thể bị giật hoặc tụt khung hình"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Hiện đang đăng nhập vào \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Đăng xuất"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Tắt cài đặt này có thể gây ra lỗi khi phát"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Tự động"</string>
     <string name="revanced_swipe_zone_label_brightness">"Độ sáng"</string>
     <string name="revanced_swipe_zone_label_seek">"Tìm kiếm"</string>
@@ -2587,10 +2587,25 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_transcript_cookies_dialog_message">"Xác thực\n══════════════\n1. Chọn \"Xác thực\" để mở trang đăng nhập trong WebView\n2. Đăng nhập bằng tài khoản Google\n3. Phát một video có hỗ trợ dịch phụ đề tự động\n4. Bật dịch phụ đề tự động và kiểm tra xem có hoạt động không. Nếu không, hãy chuyển sang một video khác có hỗ trợ và thử lại\n5. Nhấn vào dấu ba chấm trên thanh công cụ\n6. Chọn \"Lấy Cookie\"\n7. Chọn \"Sao chép\"\n8. Đóng WebView và dán Cookie vừa sao chép vào mục \"Cookie cho Transcript\" trong cài đặt\n\n\nKhông xác thực\n══════════════\n1. Chọn \"Không xác thực\" để mở video trong WebView\n2. Phát video ít nhất 3 giây\n3. Nhấn vào dấu ba chấm trên thanh công cụ\n4. Chọn \"Lấy Cookie\"\n5. Chọn\"Sao chép\"\n6. Đóng WebView và dán Cookie vừa sao chép vào mục \"Cookie cho Transcript\" trong cài đặt\n\nMiễn trừ trách nhiệm: Cookie tạo ra khi không đăng nhập có thể không hợp lệ hoặc cần thời gian mới được API của Transcript chấp nhận"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Không xác thực"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Xuất Cookie cho Transcript"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Hạn chế: Bố cục cổ điển sẽ quay lại kiểu lớp phủ \'Xem thêm video\' cũ"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Nếu tắt tính năng này, các video cũ có thể không hiển thị tùy chọn chất lượng video"</string>
     <string name="revanced_vot_audio_proxy_title">"Luồng âm thanh Proxy"</string>
     <string name="revanced_vot_auth_required">"Cần xác thực. Thêm mã thông báo Yandex OAuth trong cài đặt"</string>
+    <string name="revanced_vot_caption_language_title">"Ngôn ngữ"</string>
+    <string name="revanced_vot_cost_free">"Miễn phí"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> cho mỗi 100 giờ video"</string>
+    <string name="revanced_vot_dialog_title">"Dịch giọng nói"</string>
     <string name="revanced_vot_enabled_title">"Dịch giọng nói"</string>
+    <string name="revanced_vot_export_api_key_warning">"Cài đặt của bạn đang chứa khóa API OpenRouter\n\nTuyệt đối không được chia sẻ khoá API. Bởi vì, bất kỳ ai có được nó đều có thể sử dụng số dư OpenRouter của bạn"</string>
+    <string name="revanced_vot_http_error_message">"Dịch vụ dịch trả về lỗi HTTP <xliff:g id="arg1">%1$s</xliff:g>. Có thể địa chỉ IP của bạn đã bị giới hạn tốc độ truy cập trong tối đa 24 giờ\n\nĐể tiếp tục sử dụng, hãy chọn một dịch vụ dịch khác trong phần Cài đặt hoặc dùng VPN"</string>
+    <string name="revanced_vot_http_error_title">"Bản dịch không khả dụng"</string>
     <string name="revanced_vot_live_voices_unavailable">"Hiện không có giọng nói trực tiếp, sử dụng tiêu chuẩn"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Tốc độ đọc tối đa"</string>
+    <string name="revanced_vot_mymemory_error">"Dịch qua MyMemory thất bại (trạng thái <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy thêm email MyMemory trong phần Cài đặt để nâng giới hạn hằng ngày lên 50.000 ký tự hoặc chuyển sang dịch vụ dịch khác"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Bạn đã dùng hết hạn mức dịch miễn phí của MyMemory cho hôm nay (5.000 ký tự). Hãy chuyển sang dịch vụ dịch khác hoặc thử lại vào ngày mai"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Có thể thử lại vào lúc <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"Đã đạt giới hạn dịch hàng ngày của MyMemory"</string>
     <string name="revanced_vot_oauth_account_management_title">"Mã thông báo OAuth của Yandex"</string>
     <string name="revanced_vot_oauth_auth_method_message">"Chọn phương thức xác thực"</string>
     <string name="revanced_vot_oauth_auth_method_title">"Xác thực của Yandex"</string>
@@ -2603,6 +2618,13 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_vot_oauth_signed_in_expires">"Đăng nhập bằng <xliff:g id="arg1">%1$s</xliff:g> (hết hạn trong <xliff:g id="arg2">%2$d</xliff:g> ngày)"</string>
     <string name="revanced_vot_oauth_signed_in_summary">"Đăng nhập bằng <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_oauth_switch_token_button">"Hãy nhập mã xác thực khác"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Đã đạt giới hạn sử dụng OpenRouter. Hãy nạp thêm số dư hoặc tăng giới hạn chi tiêu của khóa tại OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Đã đạt giới hạn số dư OpenRouter"</string>
+    <string name="revanced_vot_openrouter_error">"Dịch qua OpenRouter thất bại (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"Mô hình OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Nhập khóa API OpenRouter trong cài đặt trước khi chọn dịch vụ này"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter chưa được cấu hình"</string>
+    <string name="revanced_vot_openrouter_open_website">"Truy cập OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Âm lượng âm thanh gốc"</string>
     <string name="revanced_vot_playback_error">"Không thể phát âm thanh bản dịch"</string>
     <string name="revanced_vot_started">"Quá trình dịch bắt đầu"</string>
@@ -2612,10 +2634,17 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_vot_stream_requesting">"Đang yêu cầu dịch thuật cho luồng phát trực tiếp…"</string>
     <string name="revanced_vot_stream_waiting">"Đang chờ… ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> giây"</string>
+    <string name="revanced_vot_translation_service_title">"Dịch vụ dịch thuật"</string>
     <string name="revanced_vot_translation_volume_title">"Âm lượng bản dịch"</string>
+    <string name="revanced_vot_tts_system">"Hệ thống"</string>
+    <string name="revanced_vot_tts_voice_type">"Giọng đọc"</string>
     <string name="revanced_vot_unavailable_live">"Tính năng dịch hiện không khả dụng cho các buổi trực tiếp"</string>
     <string name="revanced_vot_unavailable_same_language">"Âm thanh video đã được định dạng bằng ngôn ngữ mục tiêu"</string>
     <string name="revanced_vot_unavailable_too_long">"Video quá dài để dịch (tối đa 4 giờ)"</string>
+    <string name="revanced_vot_voice_gender_female">"Nữ"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Giọng nữ đa ngôn ngữ"</string>
+    <string name="revanced_vot_voice_gender_male">"Nam"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Giọng nam đa ngôn ngữ"</string>
     <string name="revanced_vot_voice_style_live">"Giọng nói trực tiếp"</string>
     <string name="revanced_vot_voice_style_standard">"Giọng nói tiêu chuẩn"</string>
     <string name="revanced_vot_voice_style_title">"Phong cách lồng tiếng"</string>
@@ -2823,18 +2852,17 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="secondary_caption_language_dialog">Ngôn ngữ phụ đề thứ hai</string>
     <string name="secondary_caption_language_summary">Hiển thị ngôn ngữ thứ hai cùng với phụ đề và thêm nút bật/tắt phụ đề song ngữ vào menu phụ đề</string>
     <string name="section_about_title">Giới thiệu</string>
-    <string name="section_morphe_aislist_submit_category_title">Báo cáo các kênh AI</string>
-    <string name="section_morphe_captions_screen_title">Phụ đề</string>
-    <string name="section_morphe_dearrow_submitting_title">Đang gửi tiêu đề và hình thu nhỏ</string>
-    <string name="section_morphe_explore_menu_screen_title">Menu khám phá</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Danh sách chặn: Độ tin cậy cao</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Danh sách cảnh báo: Độ tin cậy trung bình</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Dịch trò chuyện trực tiếp</string>
-    <string name="section_morphe_post_buttons_screen_title">Các nút bài viết</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Giả mạo luồng phát video</string>
+    <string name="section_revanced_aislist_submit_category_title">Báo cáo các kênh AI</string>
+    <string name="section_revanced_captions_screen_title">Phụ đề</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Bộ lọc tùy chỉnh</string>
+    <string name="section_revanced_dearrow_submitting_title">Đang gửi tiêu đề và hình thu nhỏ</string>
+    <string name="section_revanced_explore_menu_screen_title">Menu khám phá</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Danh sách chặn: Độ tin cậy cao</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Danh sách cảnh báo: Độ tin cậy trung bình</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Dịch trò chuyện trực tiếp</string>
     <string name="section_revanced_overlay_button">Nút trên lớp phủ trình phát</string>
+    <string name="section_revanced_post_buttons_screen_title">Các nút bài viết</string>
     <string name="section_revanced_preference_category_action_buttons">Nút thao tác</string>
     <string name="section_revanced_preference_category_additional_settings">Chế độ cài đặt khác</string>
     <string name="section_revanced_preference_category_animation_feedback">Hoạt ảnh/Phản hồi</string>
@@ -2884,6 +2912,7 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="section_revanced_preference_screen_watch_history_title">Nhật ký xem</string>
     <string name="section_revanced_sb_stats">Thống kê</string>
     <string name="section_revanced_search_settings_category_title">Cài đặt tìm kiếm</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Giả mạo luồng phát video</string>
     <string name="section_sb_appearance_title">Giao diện</string>
     <string name="section_sb_create_segment_title">Tạo phân đoạn mới</string>
     <string name="section_sb_diff_segments_title">Thay đổi hành vi phân đoạn</string>

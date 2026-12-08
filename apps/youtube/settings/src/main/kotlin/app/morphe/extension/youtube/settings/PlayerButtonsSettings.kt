@@ -21,7 +21,7 @@ object PlayerButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
         )
     val hidePlayerCastButton by
         toggle(
-            default = true,
+            default = false,
             key = "revanced_hide_player_cast_button",
             icon = PreferenceIcons.icon("revanced_hide_player_cast_button"),
         )
@@ -52,7 +52,7 @@ object PlayerButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val playerControlButtonsBackgroundOpacity by
         number(
             default = 30.0,
-            key = "morphe_player_control_buttons_background_opacity",
+            key = "revanced_player_control_buttons_background_opacity",
             slider = Slider(0.0, 100.0, 1.0, "%"),
         )
     val hidePlayerYoutubeMusicButton by
@@ -65,7 +65,7 @@ object PlayerButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val restoreOldPlayerButtons by
         toggle(
             default = false,
-            key = "morphe_restore_old_player_buttons",
+            key = "revanced_restore_old_player_buttons",
             icon = PreferenceIcons.icon("revanced_restore_old_video_action_bar"),
         )
     val alwaysRepeat by
@@ -83,22 +83,22 @@ object PlayerButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val copyVideoTitle by
         toggle(
             default = true,
-            key = "morphe_copy_video_title",
+            key = "revanced_copy_video_title",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_overlay_button_copy_video_url"),
         )
     val copyComments by
-        toggle(default = true, key = "morphe_copy_comments", takesEffect = TakesEffect.IMMEDIATELY)
+        toggle(default = true, key = "revanced_copy_comments", takesEffect = TakesEffect.IMMEDIATELY)
     val copySelectText by
         toggle(
             default = true,
-            key = "morphe_copy_select_text",
+            key = "revanced_copy_select_text",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val searchComments by
         toggle(
             default = true,
-            key = "morphe_search_comments",
+            key = "revanced_search_comments",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_hide_shorts_shelf_search"),
         )

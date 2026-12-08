@@ -63,9 +63,9 @@ public final class VotOpenRouterModelDialog {
 
     private static String[] entries() {
         return new String[]{
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterModelMistralNemo(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterModelDeepseekFlashV4(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterModelGemma426bA4b(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterModelMistralNemo(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterModelDeepseekFlashV4(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterModelGemma426bA4b(),
                 YouTubeSettingsStrings.INSTANCE.getRevancedIconCustom()
         };
     }
@@ -190,7 +190,7 @@ public final class VotOpenRouterModelDialog {
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterModelTitle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterModelTitle(),
                 null, null, null,
                 () -> {
                     final String newValue = editText.getText().toString().trim();
@@ -219,7 +219,7 @@ public final class VotOpenRouterModelDialog {
         EditText editText = new EditText(context);
         editText.setText(initialValue);
         editText.setSelection(initialValue.length());
-        editText.setHint(YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterModelHint());
+        editText.setHint(YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterModelHint());
         editText.setSingleLine(true);
         editText.setTextSize(16);
         editText.setEnabled(isCustom);

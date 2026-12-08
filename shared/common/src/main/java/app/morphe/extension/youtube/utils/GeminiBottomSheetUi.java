@@ -84,6 +84,7 @@ import androidx.annotation.RequiresApi;
 import java.util.ArrayList;
 import java.util.List;
 
+import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.shared.ui.ShimmerTextView;
 import app.morphe.extension.shared.utils.Utils;
@@ -1327,6 +1328,7 @@ final class GeminiBottomSheetUi {
     @NonNull
     private static Button createActionButton(@NonNull Context context, @NonNull String text, boolean primary) {
         Button button = new Button(context, null, 0);
+        GlassMenusPatch.preserveBackground(button);
         button.setText(text);
         button.setAllCaps(false);
         button.setSingleLine(true);

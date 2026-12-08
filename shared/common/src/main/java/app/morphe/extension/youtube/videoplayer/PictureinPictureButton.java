@@ -29,7 +29,7 @@ import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 @SuppressWarnings("unused")
 public class PictureinPictureButton {
 
-    private static final String pipButtonName = YouTubeSettingsStrings.INSTANCE.getMorphePipButtonFlyoutName();
+    private static final String pipButtonName = YouTubeSettingsStrings.INSTANCE.getRevancedPipButtonFlyoutName();
 
     private static PlayerControlButton instance;
 
@@ -41,13 +41,13 @@ public class PictureinPictureButton {
         try {
             instance = new PlayerControlButton(
                     controlsView,
-                    "morphe_pip_button",
+                    "revanced_pip_button",
                     false,
                     () -> FeedVideoActionsSettings.pipOverlayButton.getValue() && PictureinPictureButtonPatch.isPipSupported(),
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),
                     null
             );
-            instance.setIcon("morphe_pip_button");
+            instance.setIcon("revanced_pip_button");
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }
@@ -75,8 +75,8 @@ public class PictureinPictureButton {
         if (FeedVideoActionsSettings.pipFlyoutButton.getValue() && (isTopFlyout || isShortFlyout)) {
 
             Drawable icon = ResourceUtils.getDrawable(USE_BOLD_ICONS
-                    ? "morphe_pip_button_bold"
-                    : "morphe_pip_button");
+                    ? "revanced_pip_button_bold"
+                    : "revanced_pip_button");
 
             nextButtonIndex = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,

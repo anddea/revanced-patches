@@ -6,7 +6,6 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
  *
  * Modified by lavinhoque33, 2026-10-21.
- * Compatibility adaptations from lavinhoque33; modified for Reseam, 2026-12-03.
  */
 
 package app.morphe.patches.youtube.player.miniplayer.general
@@ -19,6 +18,14 @@ import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.overrideFeatureFlag
 import app.morphe.patches.shared.overrideResult
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.extension.youtube.patches.player.bindings.GlassMinimalMiniplayer
+import app.reseam.patch.dex.fieldRef
+import app.reseam.patch.dex.methodRef
+import app.reseam.patch.classTarget
+import app.reseam.patch.methods
+import app.reseam.patch.method
+import app.morphe.patches.youtube.utils.playservice.is_20_05_or_greater
+import app.reseam.patch.alwaysReturn
 import app.morphe.patches.youtube.utils.patch.PatchList.MINIPLAYER
 import app.morphe.patches.youtube.utils.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_37_or_greater
@@ -27,12 +34,15 @@ import app.morphe.patches.youtube.utils.playservice.is_21_29_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_32_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_39_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.utils.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.morphe.patches.youtube.utils.resourceid.sharedResourceIdPatch
 import app.morphe.patches.youtube.utils.seekbarOnDrawFingerprint
 import app.morphe.patches.youtube.utils.settings.SettingsRows
 import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
+import app.morphe.patches.youtube.video.information.videoInformationPatch
+import app.reseam.patch.PatchRuntime
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.PointTarget
 import app.reseam.patch.addMethod
@@ -42,12 +52,9 @@ import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.buildInstructions
 import app.reseam.patch.dex.isSet
-import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.regA
 import app.reseam.patch.field
 import app.reseam.patch.klass
-import app.reseam.patch.method
-import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.point
 import app.reseam.patch.points
@@ -72,6 +79,59 @@ private fun PointTarget.replaceConstant(value: Int) {
     method.method.replaceInstruction(index, buildInstructions { constInt(register, value) }.single())
 }
 
+/** The old stock bar must keep its buttons in the layout for native sizing and lookups. */
+private fun PatchRuntime.installLegacyOverlayButtons(): Boolean {
+    if (!resources.exists("layout", "floaty_bar_controls")) return false
+    return resources.editXml("layout", "floaty_bar_controls") {
+        val buttons = listOf("floaty_close_button", "floaty_play_pause_button").map { id ->
+            val resourceId = resources.id("id", id) ?: return@editXml false
+            findByTag("ImageView").singleOrNull {
+                it["android:id"] == "@0x${resourceId.toString(16).padStart(8, '0')}"
+            } ?: return@editXml false
+        }
+        // XmlElement has no rename operation. Recreate the two leaf ImageViews with the
+        // native bar's attributes, leaving their parents, order, ids and dimensions intact.
+        val attributes = listOf(
+            "id", "background", "visibility", "layout_width", "layout_height", "src",
+            "scaleType", "tint", "contentDescription", "layout_centerVertical",
+            "layout_alignParentEnd", "layout_alignParentStart", "layout_toStartOf",
+            "layout_toEndOf", "layout_gravity", "padding", "paddingStart", "paddingEnd",
+            "paddingTop", "paddingBottom", "clickable", "focusable", "importantForAccessibility",
+        ).map { "android:$it" } + "style"
+        buttons.forEach { button ->
+            val replacement = createElement(
+                "app.morphe.extension.youtube.patches.player.LegacyMiniplayerOverlayButton"
+            )
+            attributes.forEach { attr -> button[attr]?.let { replacement[attr] = it } }
+            check(button.children.isEmpty()) { "Unexpected children in stock miniplayer button" }
+            button.parent!!.insertBefore(replacement, button)
+            button.remove()
+        }
+        true
+    }
+}
+
+/** Observe dispatch, so native interception cannot cut off the dismissal gesture's event stream. */
+private fun PatchRuntime.installDefaultMiniplayerTouchObserver(): Boolean {
+    val watchLayout = klass(NextGenWatchLayoutOnInterceptTouchEventFingerprint.method.classDef.descriptor)
+    val parent = watchLayout.classDef.superclass ?: return false
+    val dispatch = methods("defaultMiniplayerDispatchTouchEvent") {
+        inClass(watchLayout)
+        name("dispatchTouchEvent")
+        params("Landroid/view/MotionEvent;")
+        returns("Z")
+    }.all.singleOrNull()
+    if (dispatch != null) {
+        dispatch.before { MiniplayerPatch.onDefaultMiniplayerTouch(thisObject, param(0)) }
+    } else {
+        watchLayout.addMethod("dispatchTouchEvent", "(Landroid/view/MotionEvent;)Z", AccessFlags.PUBLIC) {
+            MiniplayerPatch.onDefaultMiniplayerTouch(thisObject, param(0))
+            returnValue(thisObject.callSuper(parent, "dispatchTouchEvent", "(Landroid/view/MotionEvent;)Z", param(0)))
+        }
+    }
+    return true
+}
+
 // YT uses "Miniplayer" without a space between 'mini' and 'player: https://support.google.com/youtube/answer/9162927.
 @Suppress("unused")
 val miniplayerPatch = patch(MINIPLAYER.title) {
@@ -82,6 +142,8 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
         sharedResourceIdPatch,
         settingsPatch,
         versionCheckPatch,
+        playerTypeHookPatch,
+        videoInformationPatch,
     )
 
     settings(youtubeSettings) { rows.sections() }
@@ -302,8 +364,8 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
         // region Add hooks to hide modern miniplayer buttons.
 
         val buttons = mutableListOf(
-            MiniplayerModernExpandButtonFingerprintMatch1 to MiniplayerPatch.hideMiniplayerExpandClose,
-            MiniplayerModernCloseButtonFingerprintMatch1 to MiniplayerPatch.hideMiniplayerExpandClose,
+            MiniplayerModernExpandButtonFingerprintMatch1 to MiniplayerPatch.hideMiniplayerExpandButton,
+            MiniplayerModernCloseButtonFingerprintMatch1 to MiniplayerPatch.hideMiniplayerCloseButton,
             MiniplayerModernActionButtonFingerprintMatch1 to MiniplayerPatch.hideMiniplayerActionButton,
         )
         if (!is_21_29_or_greater) {
@@ -311,6 +373,19 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
         }
         buttons.forEach { (view, hook) ->
             view.captureAs("view").after { call(hook, capture("view")) }
+        }
+
+        val hasDefaultOverlayHooks = is_21_29_or_greater ||
+            (is_20_05_or_greater && installLegacyOverlayButtons())
+        if (hasDefaultOverlayHooks && installDefaultMiniplayerTouchObserver()) {
+            method("defaultMiniplayerOverlayCapability") {
+                inClass(klass("Lapp/morphe/extension/youtube/patches/player/MiniplayerPatch;"))
+                name("supportsDefaultOverlayButtons")
+                params()
+                returns("Z")
+            }.alwaysReturn(true)
+        } else if (is_20_05_or_greater) {
+            log.warn("\"Hide overlay buttons\" for Default is unavailable: missing native miniplayer controls.")
         }
 
         // 21.39: the lazily created miniplayer views are wrapped by the controls class, and the (View)V
@@ -347,7 +422,47 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
 
         // region Minimal miniplayer.
 
-        if (is_20_37_or_greater) {
+        val canBuildGlass = is_20_37_or_greater || (is_20_05_or_greater &&
+                runCatching {
+                    MiniplayerLegacyControlsFingerprintMatch1.index
+                    MiniplayerLegacyControlsVisibilityFingerprintMatch1.index
+                    MiniplayerSetIconsFingerprintMatch0.index
+                    MiniplayerOffscreenHandlerFingerprint.method
+                    MiniplayerHorizontalRepositionFingerprintMatch0.index
+                }.isSuccess)
+        if (canBuildGlass) {
+            if (is_21_39_or_greater) {
+                val measure = method("Minimal bar container measure") {
+                    name("onMeasure")
+                    custom { classDef.descriptor == "Lcom/google/android/apps/youtube/app/watch/nextgenwatch/ui/NextGenWatchLayout;" }
+                }
+                runCatching {
+                    val containerField = measure.points {
+                        invokeVirtual { params(); returns("Z") }
+                        then { opcode(Opcode.MOVE_RESULT) }
+                        then { opcode(Opcode.IF_EQZ) }
+                        then { invokeInterface { returns("Landroid/graphics/Rect;") } }
+                        then { opcode(Opcode.MOVE_RESULT_OBJECT) }
+                        then { invokeInterface { returns("Landroid/graphics/Rect;") } }
+                        then { opcode(Opcode.MOVE_RESULT_OBJECT) }
+                        then { opcode(Opcode.IGET_OBJECT) }
+                        then { opcode(Opcode.IGET_OBJECT); field { type("Landroid/view/View;") } }
+                    }.single().previous { opcode(Opcode.IGET_OBJECT) }.instruction.fieldRef!!
+                    val visibility = methods("Minimal bar container visibility") {
+                        inClass(classTarget("Minimal watch layout") { measure.method.classDef })
+                        params(); returns("V")
+                        custom { instructions.any { it.fieldRef == containerField } }
+                    }.points {
+                        opcode(Opcode.IGET_OBJECT); where { fieldRef == containerField }
+                        then { opcode(Opcode.IGET_OBJECT); field { type("Landroid/view/View;") } }
+                        then(within = 10) { invokeStatic { params("Landroid/view/View;", "Z"); returns("V") } }
+                    }.single()
+                    visibility.captureArgumentAs("view", 0).captureArgumentAs("shown", 1).before {
+                        capture("shown").assign(MinimalMiniplayerPatch.showBarContainer(capture("view"), capture("shown")))
+                    }
+                    MinimalMiniplayerPatch.isBarContainerVisibilityHooked.target.alwaysReturn(true)
+                }.onFailure { log.warn("Glass miniplayer: container visibility hook unavailable; retaining stock slide visibility: ${it.message}") }
+            }
             MiniplayerLegacyControlsFingerprintMatch1.captureAs("controls").after {
                 MinimalMiniplayerPatch.setLegacyControls(capture("controls"))
             }
@@ -385,6 +500,7 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
 
         // The progress bar under the glass bar is cut to the straight bottom edge of the glass.
         seekbarOnDrawFingerprint.before { MinimalMiniplayerPatch.clipSeekbar(thisObject, param(0)) }
+        if (canBuildGlass) GlassMinimalMiniplayer.isSupported.target.alwaysReturn(true)
 
         // endregion
 

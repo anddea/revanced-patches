@@ -178,7 +178,7 @@ final class DeArrowVoteRequest {
             return postBranding(videoId, "title", titleJson, downvote, videoLength);
         } catch (Exception ex) {
             Logger.printException(() -> "voteTitle failure", ex);
-            return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedConnection();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedConnection();
         }
     }
 
@@ -207,7 +207,7 @@ final class DeArrowVoteRequest {
             return postBranding(videoId, "thumbnail", thumbnailJson, downvote, videoLength);
         } catch (Exception ex) {
             Logger.printException(() -> "voteThumbnail failure", ex);
-            return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedConnection();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedConnection();
         }
     }
 
@@ -258,23 +258,23 @@ final class DeArrowVoteRequest {
             // The server explains why the vote was rejected, such as a title that is too long.
             String reason = Requester.parseErrorStringAndDisconnect(connection).trim();
             if (responseCode == Requester.HTTP_STATUS_CODE_TOO_MANY_REQUESTS) {
-                return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedRateLimit();
+                return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedRateLimit();
             }
             if (!reason.isEmpty() && (responseCode == Requester.HTTP_STATUS_CODE_BAD_REQUEST
                     || responseCode == Requester.HTTP_STATUS_CODE_FORBIDDEN)) {
-                return YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteFailedReason(reason);
+                return YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteFailedReason(reason);
             }
             // Only VIP users can downvote locked submissions, and the server sends no reason then.
             if (downvote && responseCode == Requester.HTTP_STATUS_CODE_FORBIDDEN) {
-                return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedLocked();
+                return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedLocked();
             }
-            return YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteFailedCode(String.valueOf(responseCode));
+            return YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteFailedCode(String.valueOf(responseCode));
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not vote on DeArrow " + type + " of: " + videoId, ex);
-            return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedConnection();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedConnection();
         } catch (Exception ex) {
             Logger.printException(() -> "postBranding failure", ex);
-            return YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFailedConnection();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFailedConnection();
         }
     }
 }

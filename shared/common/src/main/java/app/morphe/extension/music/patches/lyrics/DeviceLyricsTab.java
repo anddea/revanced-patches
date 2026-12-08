@@ -48,7 +48,7 @@ public final class DeviceLyricsTab {
     private static final int TAB_IDENTIFIER_FIELD = 11;
 
     /** Identifier of the added tab, which no tab of the app has. */
-    private static final String TAB_IDENTIFIER = "morphe_device_lyrics";
+    private static final String TAB_IDENTIFIER = "revanced_device_lyrics";
 
     /**
      * Tab controllers showing the added tab, with the tab model of it.
@@ -134,7 +134,7 @@ public final class DeviceLyricsTab {
         page.setId(LyricsPanelInstaller.TAB_CONTENT_ID);
 
         TextView unavailable = new TextView(context);
-        unavailable.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsDeviceUnavailable());
+        unavailable.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsDeviceUnavailable());
         unavailable.setTextColor(Color.WHITE);
         unavailable.setGravity(Gravity.CENTER);
         page.addView(unavailable, new FrameLayout.LayoutParams(

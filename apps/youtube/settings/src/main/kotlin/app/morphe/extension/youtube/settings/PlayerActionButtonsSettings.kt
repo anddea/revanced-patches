@@ -147,7 +147,7 @@ object PlayerActionButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("CLASSIC_TWO_ROWS", YouTubeSettingsStrings.videoActionBarLayoutClassicTwoRows),
                     Choice("MINIMAL", YouTubeSettingsStrings.videoActionBarLayoutMinimal),
                 ),
-            key = "morphe_video_action_bar_layout",
+            key = "revanced_video_action_bar_layout",
             icon = PreferenceIcons.icon("revanced_preference_screen_action_buttons"),
         )
     val innertubeColdConfigData by

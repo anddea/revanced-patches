@@ -31,6 +31,8 @@
     <string name="default_playback_speed">Προεπιλεγμένη ταχύτητα αναπαραγωγής</string>
     <string name="default_video_quality_mobile">Προεπιλεγμένη ποιότητα βίντεο σε δίκτυο κινητής τηλεφωνίας</string>
     <string name="default_video_quality_wifi">Προεπιλεγμένη ποιότητα βίντεο σε δίκτυο Wi-Fi</string>
+    <string name="enabled">Μετάδοση</string>
+    <string name="enabled_summary">Το κουμπί Cast μπορεί επίσης να μεταδίδει χωρίς διαφημίσεις σε συσκευές Cast, καθώς και σε ηχεία Sonos και άλλα ηχεία UPnP στο δίκτυο Wi-Fi σας</string>
     <string name="hide_account_menu">Ενεργοποίηση Βιβλιοθήκης / Φίλτρο στο κάτω μενού σας</string>
     <string name="hide_account_menu_filter_strings">Φίλτρο κάτω μενού Βιβλιοθήκη / Εσείς</string>
     <string name="hide_account_menu_filter_strings_summary">Εισαγάγετε τα ονόματα των βιβλιοθηκών / Φίλτρο στο κάτω μενού για φιλτράρισμα, χωρισμένα με νέες γραμμές</string>
@@ -62,21 +64,10 @@
     <string name="lyrics_caption_cookies">Cookies υποτίτλων</string>
     <string name="lyrics_deepl_api_key">Κλειδί API DeepL</string>
     <string name="lyrics_translation_language">Γλώσσα μετάφρασης</string>
-    <string name="morphe_app_refresh_rate_default">"Προεπιλογή"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Εάν δεν λειτουργεί, προσπαθήστε να κλείσετε αναγκαστικά το MicroG"</string>
-    <string name="morphe_music_crossfade_about_title">Σχετικά με</string>
-    <string name="morphe_music_navigation_bar_glass_size_button_spacing">Απόσταση κουμπιών</string>
-    <string name="morphe_music_navigation_bar_glass_size_height">"Ύψος"</string>
-    <string name="morphe_music_navigation_bar_glass_size_width">"Μέγιστο πλάτος"</string>
-    <string name="morphe_sb_new_segment_choose_category">"Επιλέξτε την κατηγορία του τμήματος"</string>
-    <string name="morphe_sb_new_segment_confirm_submit">"Υποβολή"</string>
-    <string name="morphe_sb_new_segment_start_is_before_end">"Η αρχή πρέπει να είναι πριν από το τέλος"</string>
-    <string name="morphe_sb_new_segment_title">"Νέο τμήμα SponsorBlock"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Η απενεργοποίηση αυτής της ρύθμισης ενδέχεται να προκαλέσει προβλήματα αναπαραγωγής"</string>
     <string name="navigation_bar_glass">Ενεργοποίηση γυάλινης γραμμής πλοήγησης</string>
     <string name="navigation_bar_glass_button_spacing">Απόσταση κουμπιών</string>
     <string name="navigation_bar_glass_opacity_summary">Προσαρμόστε το επίπεδο διαφάνειας της γυάλινης γραμμής πλοήγησης (0 είναι διαφανές, 100 είναι αδιαφανές)</string>
-    <string name="page_morphe_music_miniplayer_screen_title">"Ελαχιστοποιημένη οθόνη αναπαραγωγής"</string>
+    <string name="page_revanced_music_miniplayer_screen_title">"Ελαχιστοποιημένη οθόνη αναπαραγωγής"</string>
     <string name="page_revanced_preference_screen_ads_title">Διαφημίσεις</string>
     <string name="page_revanced_preference_screen_flyout_title">Αναδυόμενο μενού ρυθμίσεων</string>
     <string name="page_revanced_preference_screen_general_title">Γενικά</string>
@@ -91,6 +82,7 @@
     <string name="remove_viewer_discretion_dialog">"Αφαίρεση διαλόγου προειδοποίησης περιεχομένου"</string>
     <string name="remove_viewer_discretion_dialog_summary">Αυτό δεν παρακάμπτει τον περιορισμό ηλικίας. Απλώς τον αποδέχεται αυτόματα</string>
     <string name="restore_old_player_layout">Επαναφορά παλιάς εμφάνισης της οθόνης αναπαραγωγής</string>
+    <string name="revanced_app_refresh_rate_default">"Προεπιλογή"</string>
     <string name="revanced_change_start_page_entry_explore">"Εξερεύνηση"</string>
     <string name="revanced_change_start_page_entry_library">"Βιβλιοθήκη"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Μη έγκυρο προσαρμοσμένο φίλτρο: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -98,9 +90,32 @@
     <string name="revanced_custom_playback_speeds_parse_exception">"Μη έγκυρες προσαρμοσμένες ταχύτητες αναπαραγωγής"</string>
     <string name="revanced_external_downloader_dialog_title">"Εξωτερική εφαρμογή λήψης"</string>
     <string name="revanced_external_downloader_not_installed_warning">"Το <xliff:g id="arg1">%1$s</xliff:g> δεν είναι εγκατεστημένο. Παρακαλώ εγκαταστήστε το"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Εάν δεν λειτουργεί, προσπαθήστε να κλείσετε αναγκαστικά το MicroG"</string>
+    <string name="revanced_music_casting_active">Ενεργό</string>
+    <string name="revanced_music_casting_cast_device">Συσκευή Cast, χωρίς διαφημίσεις</string>
+    <string name="revanced_music_casting_choose_speaker">Επιλέξτε ένα ηχείο στο δίκτυο Wi-Fi σας</string>
+    <string name="revanced_music_casting_connected">Συνδεδεμένο</string>
+    <string name="revanced_music_casting_connection_failed">Δεν ήταν δυνατή η σύνδεση στο %s</string>
+    <string name="revanced_music_casting_disconnect">Αποσύνδεση</string>
+    <string name="revanced_music_casting_google_cast">Google Cast</string>
+    <string name="revanced_music_casting_google_cast_summary">Συσκευές Chromecast, Nest και Google TV</string>
+    <string name="revanced_music_casting_searching">Αναζήτηση ηχεία στο δίκτυο Wi-Fi σας…</string>
+    <string name="revanced_music_casting_sheet_title">Σύνδεση σε συσκευή</string>
+    <string name="revanced_music_casting_speakers_header">Ηχεία σε Wi-Fi</string>
+    <string name="revanced_music_casting_summary">Το κουμπί Cast μπορεί επίσης να μεταδίδει χωρίς διαφημίσεις σε συσκευές Cast, καθώς και σε ηχεία Sonos και άλλα ηχεία UPnP στο δίκτυο Wi-Fi σας</string>
+    <string name="revanced_music_casting_title">Μετάδοση</string>
+    <string name="revanced_music_casting_to">Μετάδοση στο %s</string>
+    <string name="revanced_music_crossfade_about_title">Σχετικά με</string>
+    <string name="revanced_music_navigation_bar_glass_size_button_spacing">Απόσταση κουμπιών</string>
+    <string name="revanced_music_navigation_bar_glass_size_height">"Ύψος"</string>
+    <string name="revanced_music_navigation_bar_glass_size_width">"Μέγιστο πλάτος"</string>
     <string name="revanced_reset_to_default_toast">"Έγινε επαναφορά στις προεπιλεγμένες τιμές"</string>
     <string name="revanced_restart_first_run">"Επανεκκινήστε για να ολοκληρωθεί η διαδικασία"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Κρυμμένα από τον ιδιοκτήτη"</string>
+    <string name="revanced_sb_new_segment_choose_category">"Επιλέξτε την κατηγορία του τμήματος"</string>
+    <string name="revanced_sb_new_segment_confirm_submit">"Υποβολή"</string>
+    <string name="revanced_sb_new_segment_start_is_before_end">"Η αρχή πρέπει να είναι πριν από το τέλος"</string>
+    <string name="revanced_sb_new_segment_title">"Νέο τμήμα SponsorBlock"</string>
     <string name="revanced_sb_segments_filler_sum">"Παρεμβατικές σκηνές ή αστεία που δεν είναι απαραίτητα για την κατανόηση του κύριου περιεχομένου του βίντεο. Δεν περιλαμβάνει τμήματα που παρέχουν πλαίσιο ή λεπτομέρειες υποβάθρου"</string>
     <string name="revanced_sb_segments_hook">"Έναρξη / Χαιρετισμοί"</string>
     <string name="revanced_sb_segments_hook_sum">"Αφηγηματικά τρέιλερ για το επερχόμενο βίντεο, χαιρετισμοί και αποχαιρετισμοί. Δεν περιλαμβάνει τμήματα που προσθέτουν επιπλέον περιεχόμενο"</string>
@@ -152,6 +167,7 @@
     <string name="revanced_spoof_app_version_target_invalid_toast">"Μη έγκυρη έκδοση για παραποίηση: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Η έκδοση της εφαρμογής θα πλαστογραφηθεί σε παλαιότερη\n\nΑυτό θα αλλάξει την εμφάνιση και τα χαρακτηριστικά της εφαρμογής, αλλά ενδέχεται να εμφανιστούν άγνωστες παρενέργειες\n\nΕάν απενεργοποιηθεί αργότερα, συνιστάται η εκκαθάριση των δεδομένων της εφαρμογής για την αποφυγή σφαλμάτων UI"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Τα προγράμματα πελάτη τύπου JavaScript ενδέχεται να αντιμετωπίσουν μια μικρή καθυστέρηση στην έναρξη του βίντεο λόγω της ανάγκης αποκωδικοποίησης του μοτίβου n-sig\n\nΣτις περιπτώσεις που το μοτίβο n-sig δεν αποκωδικοποιείται σωστά, το βίντεο ενδέχεται να ξεκινήσει αργότερα ή να εμφανίσει διακοπές στη ροή\n\nΑυτό μπορεί να επιλυθεί εύκολα πατώντας το κουμπί επαναφόρτωσης βίντεο στην οθόνη αναπαραγωγής για να επαναφορτωθεί το βίντεο\n\n(Προαπαιτούμενα: Οι ρυθμίσεις «Εμφάνιση κουμπιού επαναφόρτωσης βίντεο» και «Να εμφανίζεται πάντα το κουμπί επαναφόρτωσης βίντεο» πρέπει να είναι ενεργοποιημένες)\n\nΜεταξύ των προγραμμάτων πελάτη JavaScript, το προτεινόμενο είναι το TV Simply"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Η απενεργοποίηση αυτής της ρύθμισης ενδέχεται να προκαλέσει προβλήματα αναπαραγωγής"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_dislike_percentage">Εμφάνιση των Dislike ως ποσοστό</string>
     <string name="ryd_enabled">Επιστροφή του «Δεν μου αρέσει» στο YouTube</string>
@@ -192,7 +208,7 @@
     <string name="sb_skip_ignore">Απενεργοποίηση</string>
     <string name="sb_toast_on_connection_error">Εμφάνιση ειδοποιήσεων σφάλματος σύνδεσης</string>
     <string name="section_about_title">Σχετικά με</string>
-    <string name="section_morphe_music_crossfade_about_title">Σχετικά με</string>
+    <string name="section_revanced_music_crossfade_about_title">Σχετικά με</string>
     <string name="section_revanced_sb_diff_segments">Αλλαγή συμπεριφοράς τμημάτων</string>
     <string name="settings_menu_filter_screen">"Φίλτρο μενού ρυθμίσεων"</string>
     <string name="settings_menu_filter_screen_summary">Απόκρυψη στοιχείων στην οθόνη ρυθμίσεων της εφαρμογής βάσει του ορατού ονόματός τους</string>

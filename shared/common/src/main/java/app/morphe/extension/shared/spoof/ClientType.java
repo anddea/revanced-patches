@@ -5,6 +5,7 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to Morphe contributions.
  *
  * Modified by lavinhoque33, 2026-10-13.
+ * Modified by lavinhoque33, 2026-11-19.
  */
 
 package app.morphe.extension.shared.spoof;
@@ -352,7 +353,7 @@ public enum ClientType {
      * The user agent is of the Chrome version of the WebView, which opens the website (see {@link #getUserAgent()}).
      * Uses the web sign in if there is one (see {@link MwebSignIn}), and is used signed out otherwise.
      * Its SABR media requests use the PoToken and the streaming session that the website makes for the video
-     * (see {@link MwebStream}), so the player request has no PoToken.
+     * (see {@link MwebStream}), so the player request has no PoToken and no player JavaScript runs.
      */
     MWEB(
             2,
@@ -369,7 +370,7 @@ public enum ClientType {
             false,
             true,
             false,
-            true,
+            false,
             false,
             true,
             "Mobile Web"

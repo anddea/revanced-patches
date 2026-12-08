@@ -61,6 +61,8 @@
     <string name="default_video_quality_wifi">Standard-Videoqualität im Wlan</string>
     <string name="downloads_mark">Heruntergeladene Songs markieren</string>
     <string name="downloads_mark_summary">Bereits heruntergeladene Songs zeigen in Playlists, Alben und Suchergebnissen eine Markierung vor ihren Details an</string>
+    <string name="enabled">Übertragen</string>
+    <string name="enabled_summary">Über die Cast-Schaltfläche kann ohne Werbung an Cast-Geräte übertragen sowie an Sonos und andere UPnP-Lautsprecher in Ihrem WLAN-Netzwerk gestreamt werden</string>
     <string name="external_downloader_flyout_menu">Download-Menü überschreiben</string>
     <string name="external_downloader_flyout_menu_summary">Verwendet den von dir gewählten externen Downloader anstelle des standardmäßigen Download-Flyout-Menüs</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG hat keine Berechtigung, im Hintergrund zu laufen\n\nBefolge die Anleitung \"Don\'t kill my app\" für dein Telefon und wende die Anweisungen auf deine MicroG-Installation an\n\nDies ist erforderlich, damit die App funktioniert"</string>
@@ -214,227 +216,6 @@
     <string name="miniplayer_glass_style">Stil des Glas-Miniplayers</string>
     <string name="miniplayer_glass_style_summary">Passe den Eckenradius, den Artwork-Abstand, die Randhelligkeit und die Opazität des Glas-Miniplayers mithilfe einer Vorschau an</string>
     <string name="miniplayer_glass_summary">Zeigt den schwebenden Miniplayer als abgerundete, transluzente Glaskarte an</string>
-    <string name="morphe_app_refresh_rate_default">"Standard"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Wenn es nicht funktioniert, versuche, MicroG zwangsweise zu beenden"</string>
-    <string name="morphe_music_apple_music_token_dialog_instruction">"Füge den media-user-token-Cookie von music.apple.com ein\n\nSchritte:\n1. Melde dich bei music.apple.com als Benutzer an\n2. Öffne DevTools → Application → Cookies → music.apple.com\n3. Kopiere den Wert von „media-user-token“"</string>
-    <string name="morphe_music_apple_music_token_toast_cleared">"Apple Music: media-user-token gelöscht"</string>
-    <string name="morphe_music_apple_music_token_toast_invalid">"Apple Music: ungültiges media-user-token – bitte überprüfen und erneut versuchen"</string>
-    <string name="morphe_music_apple_music_token_toast_saved">"Apple Music: media-user-token gespeichert"</string>
-    <string name="morphe_music_apple_token_optional_hint">"Apple Music-Token ist optional. Ohne Token wird Lyrically als Fallback verwendet"</string>
-    <string name="morphe_music_crossfade_about_best_summary">"Normale Song-zu-Song-Wiedergabe und automatischer Titelwechsel, Wiederholung eines Songs (dabei blendet der Song in sich selbst über) und lokale Audioausgabe über Smartphone-Lautsprecher, kabelgebundene Kopfhörer, Bluetooth oder USB"</string>
-    <string name="morphe_music_crossfade_about_best_title">"Was am besten funktioniert"</string>
-    <string name="morphe_music_crossfade_about_credit_summary">"Crossfade-Funktion von VazerOG"</string>
-    <string name="morphe_music_crossfade_about_credit_title">"Credits"</string>
-    <string name="morphe_music_crossfade_about_how_summary">"Crossfade überlappt das Ende eines Songs mit dem Anfang des nächsten, unter Verwendung deiner Dauer und Kurve\n\nEs läuft bei automatischem Weiterspringen und bei manuellem Überspringen, jeweils mit eigenem Schalter. Beim automatischen Weiterspringen beginnt die Überblendung einige Sekunden vor dem Ende des Songs.‚"</string>
-    <string name="morphe_music_crossfade_about_how_title">"Wie es funktioniert"</string>
-    <string name="morphe_music_crossfade_about_known_summary">"Ist der erste Titel einer Wiedergabe (oder außerhalb der aktuellen Warteschlange gestartet) ein Musikvideo, kann dieses kurz als Video angezeigt werden, bevor der Audio-only-Modus aktiviert wird\n\nDas Anhalten der nahtlosen Wiedergabe zum Ansehen eines Musikvideos kann dazu führen, dass einige Videos schwarz bleiben (solche, deren Audio aus dem Video selbst stammt). Dies lässt sich vermeiden, indem die nahtlose Wiedergabe pausiert wird, bevor ein Song ausgewählt wird"</string>
-    <string name="morphe_music_crossfade_about_known_title">"Bekannte Probleme"</string>
-    <string name="morphe_music_crossfade_about_quirks_summary">"Bei aktivem Crossfade werden Musikvideos nur als Audio abgespielt. Halte die Zufallswiedergabe lange gedrückt, um Crossfade zu pausieren und das Video anzusehen\n\nStartet die Wiedergabe mit einem Musikvideo, bleibt es bis zum nächsten Song im Videomodus\n\nSongs, die kürzer als die Überblendungsdauer sind, werden nicht überblendet\n\nDer Sperrbildschirm oder die Benachrichtigung kann mitten im Übergang kurzzeitig einen veralteten Zustand anzeigen\n\nWenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen, dass einige Videos schwarz bleiben. Wenn du Crossfade pausierst, bevor du den Song auswählst, vermeidest du das"</string>
-    <string name="morphe_music_crossfade_about_quirks_title">"Einschränkungen"</string>
-    <string name="morphe_music_crossfade_about_title">"Über"</string>
-    <string name="morphe_music_crossfade_about_unsupported_summary">"Übertragen oder Spiegeln von Audio (Chromecast, Bildschirm- oder Audio-Spiegelung)"</string>
-    <string name="morphe_music_crossfade_about_unsupported_title">"Nicht unterstützt"</string>
-    <string name="morphe_music_crossfade_cast_unstable_toast">"Beim Casten ist Crossfade deaktiviert"</string>
-    <string name="morphe_music_crossfade_curve_entry_ease_out_cubic">"Sanftes Halten"</string>
-    <string name="morphe_music_crossfade_curve_entry_ease_out_quad">"Sanfter Übergang"</string>
-    <string name="morphe_music_crossfade_curve_entry_equal_power">"Gleiche Lautstärke"</string>
-    <string name="morphe_music_crossfade_curve_entry_smoothstep">"Glatte S-Kurve"</string>
-    <string name="morphe_music_crossfade_curve_preview_incoming">"Eingehend"</string>
-    <string name="morphe_music_crossfade_curve_preview_outgoing">"Ausgehend"</string>
-    <string name="morphe_music_crossfade_paused_toast">"Nahtloser Übergang für diese Sitzung pausiert"</string>
-    <string name="morphe_music_crossfade_resumed_toast">"Nahtlose Wiedergabe fortgesetzt"</string>
-    <string name="morphe_music_crossfade_video_mode_disabled_toast">"Der Videomodus ist nicht verfügbar, während die nahtlose Wiedergabe aktiviert ist"</string>
-    <string name="morphe_music_deezer_arl_dialog_instruction">"Füge das arl-Cookie von Deezer ein\n\nSchritte:\n1. Melde dich bei deezer.com an\n2. Öffne DevTools → Anwendungen → Cookies → deezer.com\n3. Kopiere den Wert von „arl“"</string>
-    <string name="morphe_music_deezer_arl_toast_cleared">"Deezer: arl gelöscht"</string>
-    <string name="morphe_music_deezer_arl_toast_invalid">"Deezer: ungültiges arl – bitte überprüfen und erneut versuchen"</string>
-    <string name="morphe_music_deezer_arl_toast_saved">"Deezer: arl gespeichert"</string>
-    <string name="morphe_music_downloads_already_running">"Download läuft bereits"</string>
-    <string name="morphe_music_downloads_already_saved">"Bereits heruntergeladen"</string>
-    <string name="morphe_music_downloads_complete">"Download abgeschlossen"</string>
-    <string name="morphe_music_downloads_failed">"Download fehlgeschlagen"</string>
-    <string name="morphe_music_downloads_notification_channel">"Audio-Downloads"</string>
-    <string name="morphe_music_downloads_progress">"Wird heruntergeladen: <xliff:g id="arg1">%1$s</xliff:g>%%"</string>
-    <string name="morphe_music_downloads_started">"Download gestartet"</string>
-    <string name="morphe_music_downloads_starting">"Download wird gestartet…"</string>
-    <string name="morphe_music_downloads_storage_permission">"Erlaube der App Speicherzugriff, dann tippe Download erneut"</string>
-    <string name="morphe_music_downloads_unknown_track">"Der Titel zum Herunterladen konnte nicht identifiziert werden"</string>
-    <string name="morphe_music_lyrics_about_summary">"Songtexte werden nach Titel und Künstler abgeglichen, ungewöhnliche Metadaten finden möglicherweise nichts oder die falsche Version. Verwende Aktualisieren, um zwischen Versionen zu wechseln. Anbieter mit * benötigen ein Token. Nicht alle aktivierten Anbieter werden immer in deiner Reihenfolge angefordert, sondern antworten basierend auf ihrer Geschwindigkeit\n\nSongtexte stammen von Drittanbieterdiensten, die keine Verbindung zu RVX haben, nicht von RVX gesponsert oder von RVX unterstützt werden. Jeder wird so verwendet, wie er ist: Die Songtexte, ihre Verfügbarkeit und ihre Lizenzierung verbleiben bei diesen Diensten und ihren Lizenzgebern, und deren Nutzung kann ihren Nutzungsbedingungen unterliegen. Was einen aktivierten Dienst erreicht, ist nur die Abfrage, die du angefordert hast - der Titel, der Künstler und, wo der Dienst es benötigt, die Video-ID. Der optionale KI-Endpunkt und die QuickLRC-Transkription laufen erst nach deiner Konfiguration und erhalten den Songtext oder die Video-URL des Tracks"</string>
-    <string name="morphe_music_lyrics_ai_config_api_token_label">"API-Schlüssel (optional)"</string>
-    <string name="morphe_music_lyrics_ai_config_base_url_hint">"API-Endpunkt-URL (z. B. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)"</string>
-    <string name="morphe_music_lyrics_ai_config_base_url_label">"Basis-URL"</string>
-    <string name="morphe_music_lyrics_ai_config_base_url_presets_title">"Dienst auswählen"</string>
-    <string name="morphe_music_lyrics_ai_config_deepl_key_label">"Authentifizierungsschlüssel (Free oder Pro)"</string>
-    <string name="morphe_music_lyrics_ai_config_extra_body_hint">"Namen und Werte in Anführungszeichen setzen, z. B. {\"temperature\": 0.3}. Ein Wert ohne Anführungszeichen, der / oder : enthält, wird abgelehnt. Modell und Nachrichten können hier nicht eingestellt werden"</string>
-    <string name="morphe_music_lyrics_ai_config_extra_body_label">"Zusätzlicher Request-Body (optionales JSON)"</string>
-    <string name="morphe_music_lyrics_ai_config_extra_headers_hint">"Namen und Werte in Anführungszeichen setzen, z. B. {\"api-key\": \"abc\"}. Ein Wert ohne Anführungszeichen, der / : oder eine Zahl enthält, wird abgelehnt. Ein leerer Wert entfernt einen Header"</string>
-    <string name="morphe_music_lyrics_ai_config_extra_headers_label">"Zusätzliche Anforderungs-Header (optionales JSON)"</string>
-    <string name="morphe_music_lyrics_ai_config_fetch_models">"Modelle abrufen"</string>
-    <string name="morphe_music_lyrics_ai_config_fetch_models_failed">"Modelle konnten nicht abgerufen werden. Überprüfe den API-Schlüssel oder die Verbindung"</string>
-    <string name="morphe_music_lyrics_ai_config_fetch_models_success">"Modell auswählen"</string>
-    <string name="morphe_music_lyrics_ai_config_fetching_models">"Modelle werden abgerufen…"</string>
-    <string name="morphe_music_lyrics_ai_config_model_label">"Modell"</string>
-    <string name="morphe_music_lyrics_ai_config_prompt_label">"Prompt"</string>
-    <string name="morphe_music_lyrics_ai_config_reasoning_effort">"Reasoning-Aufwand"</string>
-    <string name="morphe_music_lyrics_ai_config_ruby_prompt_label">"Ruby-Prompt (Kana)"</string>
-    <string name="morphe_music_lyrics_ai_config_status_connected">"<xliff:g id="arg1">%1$s</xliff:g>: Verbunden! (<xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="morphe_music_lyrics_ai_config_status_failed">"<xliff:g id="arg1">%1$s</xliff:g>: Verbindung fehlgeschlagen. Überprüfe die Einstellungen"</string>
-    <string name="morphe_music_lyrics_ai_config_status_invalid">"Einstellungen unvollständig oder vom Anbieter abgelehnt"</string>
-    <string name="morphe_music_lyrics_ai_config_status_invalid_url">"Basis-URL muss mit http:// oder https:// beginnen"</string>
-    <string name="morphe_music_lyrics_ai_config_status_validating">"Verbindung wird überprüft…"</string>
-    <string name="morphe_music_lyrics_ai_config_test_connection">"Verbindung testen"</string>
-    <string name="morphe_music_lyrics_ai_config_toast_saved">"Einstellungen gespeichert"</string>
-    <string name="morphe_music_lyrics_ai_prompt_dialog_hint">"Platzhalter: {task}, {language}, {title}, {artist}, {count}, {lines}. Unbekannte bleiben wie eingegeben"</string>
-    <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">"Einstellungen gespeichert, aber der KI-Endpunkt ist noch nicht nutzbar"</string>
-    <string name="morphe_music_lyrics_ai_section_apply">"Abschnitte übernehmen"</string>
-    <string name="morphe_music_lyrics_ai_section_detecting">"Erkennung läuft"</string>
-    <string name="morphe_music_lyrics_ai_section_failed">"KI konnte keine Abschnitte für diesen Titel erkennen"</string>
-    <string name="morphe_music_lyrics_ai_section_no_text">"Keine Songtexte zur Erkennung von Abschnitten vorhanden"</string>
-    <string name="morphe_music_lyrics_clear_cache_done">"<xliff:g id="arg1">%1$s</xliff:g> MB gelöscht"</string>
-    <string name="morphe_music_lyrics_clear_cache_summary">"Die <xliff:g id="arg1">%1$s</xliff:g> MB an Songtexten, die auf diesem Gerät gespeichert sind, löschen"</string>
-    <string name="morphe_music_lyrics_clear_cache_title">"Gespeicherte Liedtexte löschen"</string>
-    <string name="morphe_music_lyrics_contribute_credit">"Halte die Kopier-Schaltfläche lange gedrückt, um diese LRC-Datei zu speichern. Wenn du die Timings optimierst und sie den Community-Anbietern zur Verfügung stellst, wären wir sehr dankbar"</string>
-    <string name="morphe_music_lyrics_copied">"In Zwischenablage kopiert"</string>
-    <string name="morphe_music_lyrics_current">"Aktuell"</string>
-    <string name="morphe_music_lyrics_device_unavailable">"Songtexte sind für diese Gerätedatei nicht verfügbar"</string>
-    <string name="morphe_music_lyrics_dual_only">"Dual-Modus"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_building">"Lese <xliff:g id="arg1">%1$s</xliff:g>: <xliff:g id="arg2">%2$d</xliff:g>%%"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_chinese">"Chinesische Wörter (pinyin-pro, ~17 MB)"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_cldr">"Griechisch, slawisches Kyrillisch (inkl. Russisch, Ukrainisch, Bulgarisch, Serbisch, Belarussisch, Mazedonisch), Georgisch, Armenisch, Hebräisch, Arabisch, Amharisch und Syrisch Transliteration (CLDR, ~0,5 MB)"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_failed">"Download fehlgeschlagen - schalte dies aus und wieder ein, um es erneut zu versuchen"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_japanese">"Japanisch (SudachiDict, ~75 MB)"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_ready">"Aussprachen bereit (<xliff:g id="arg1">%1$d</xliff:g> Einträge)"</string>
-    <string name="morphe_music_lyrics_local_romanization_dict_unidict">"Chinesische und kantonesische Zeichen (UniDict, ~8 MB)"</string>
-    <string name="morphe_music_lyrics_local_romanization_download_started">"Aussprachewörterbücher werden heruntergeladen…"</string>
-    <string name="morphe_music_lyrics_local_romanization_summary">"Liest jedes Wort eines zeitgesteuerten Liedtexts (Wortsynchronisierung aktiv); Koreanisch erfordert keinen Download; vierzehn Skripten teilen sich einen CLDR-Download; Han-Zeichen werden von der Rime-Wortliste gelesen, wenn ihre Wassertabelle die Sprache abdeckt"</string>
-    <string name="morphe_music_lyrics_mini_artist_max_label">"Maximale Bildschirmzeit (ms)"</string>
-    <string name="morphe_music_lyrics_mini_artist_min_label">"Minimale Bildschirmzeit (ms)"</string>
-    <string name="morphe_music_lyrics_mini_artist_timing_explanation">"Nur für mehrzeilige Animationen. Behalte jeden Frame für mindestens die Mindestzeit bei. Beim Maximum rückt die Künstlerzeile weiter, selbst wenn der Songtext gleich bleibt"</string>
-    <string name="morphe_music_lyrics_mini_artist_timing_invalid">"Das Minimum muss 0 oder größer sein. Das Maximum muss größer als 0 und mindestens so groß wie das Minimum sein"</string>
-    <string name="morphe_music_lyrics_mini_line_limits_artist">"Zeilenlimit für Künstler\nTeilt das ausgefüllte Track-Format in zyklische Frames auf. 0 deaktiviert die Aufteilung"</string>
-    <string name="morphe_music_lyrics_mini_line_limits_invalid">"Gib ganzzahlige Limits von 0 bis 10000 und eine Zeichengewichtung größer als 0 ein"</string>
-    <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Limit für Songtextzeile\nLängere Songtexte in ausgeglichene Hälften aufteilen. 0 deaktiviert die Aufteilung"</string>
-    <string name="morphe_music_lyrics_mini_line_limits_title">"Zeilenlängenbeschränkungen"</string>
-    <string name="morphe_music_lyrics_mini_line_limits_weight">"Gewichtung von Vollbreite-Zeichen\nÜberträgt sich auf beide Limits. Bei 1,75 zählen vier Vollbreite-Zeichen als 7"</string>
-    <string name="morphe_music_lyrics_mini_track_format_summary">"Format des Titels, der zusammen mit dem Songtext im Miniplayer und in der MediaSession angezeigt wird. {t} ist der Titel, {a} ist der Künstler und {v} ist die Version, z. B. Acoustic, sofern die Songtextquelle eine bereitstellt. Text zwischen zwei Doppelpunkten wird nur angezeigt, wenn jede darin enthaltene Variable einen Wert hat; schreibe \\: für einen einfachen Doppelpunkt. Jede Zeile wird nacheinander angezeigt und wechselt, sobald sich der Songtext ändert"</string>
-    <string name="morphe_music_lyrics_mini_track_format_title">"Format für Songtitel/Künstler"</string>
-    <string name="morphe_music_lyrics_providers_keep_one">"Mindestens ein Anbieter muss aktiviert bleiben"</string>
-    <string name="morphe_music_lyrics_refreshed">"Aktualisiert"</string>
-    <string name="morphe_music_lyrics_refreshing">"Wird aktualisiert"</string>
-    <string name="morphe_music_lyrics_rime_dict_add">"Hinzufügen"</string>
-    <string name="morphe_music_lyrics_rime_dict_add_hint">"Eine .dict.yaml-Datei oder ein Zip-Archiv mit einer solchen Datei, mit Zeilen wie 字 ham und 典 din2. Die Liste wird abgerufen, wenn du sie aktivierst und auf Speichern tippst, und ihre Lizenz kannst du selbst prüfen"</string>
-    <string name="morphe_music_lyrics_rime_dict_add_title">"Eine Rime-Wortliste hinzufügen"</string>
-    <string name="morphe_music_lyrics_rime_dict_added">"<xliff:g id="arg1">%1$s</xliff:g> hinzugefügt – markiere es und tippe auf Speichern, um es herunterzuladen"</string>
-    <string name="morphe_music_lyrics_rime_dict_bad_code">"Der Code muss zwei oder drei Buchstaben lang sein, z. B. hak"</string>
-    <string name="morphe_music_lyrics_rime_dict_bad_field">"Der Name und die Adresse dürfen kein vertikales Trennzeichen enthalten"</string>
-    <string name="morphe_music_lyrics_rime_dict_bad_url">"Die Adresse muss mit https:// beginnen"</string>
-    <string name="morphe_music_lyrics_rime_dict_building">"Wortliste wird gelesen: <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
-    <string name="morphe_music_lyrics_rime_dict_duplicate">"<xliff:g id="arg1">%1$s</xliff:g> hat bereits eine Worttabelle"</string>
-    <string name="morphe_music_lyrics_rime_dict_empty">"Die Rime-Wortliste benötigt ebenfalls UniDict: Lass im Offline-Wörterbuch-Anbieter \"Chinesische und Kantonesische Zeichen (UniDict)\" aktiviert und warte, bis der Download abgeschlossen ist. Ohne UniDict liefert eine Liste, die Zeichen liest, keine Aussprache\n\nAktiviere die Listen, die die Rime-Wortliste lesen soll, und tippe dann auf Speichern, um sie herunterzuladen. Eine hinzugefügte Liste wird entfernt, wenn du sie deaktivierst\n\nJede Liste ist deine eigene Wort-zu-Aussprache-Tabelle, eine .dict.yaml mit Zeilen wie:\n字 ham\n典 din2\nDie erste Spalte ist das Wort, die zweite seine Aussprache; zusätzliche Spalten und Zeilen ohne Tabulator werden ignoriert"</string>
-    <string name="morphe_music_lyrics_rime_dict_failed">"Herunterladen der Wortliste fehlgeschlagen - tippe erneut auf Speichern, um es zu wiederholen"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_char_source">"Zeichen in einem Wort nicht enthalten"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_code">"Sprachcode"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_code_hint">"Zwei oder drei Buchstaben, z. B. hak oder wuu"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_label">"Name"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_label_hint">"Wird unter der Aussprache angezeigt, z. B. Hakka (Meixian)"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_url">"Adresse der Wortliste"</string>
-    <string name="morphe_music_lyrics_rime_dict_field_url_hint">"https://-Adresse der .dict.yaml-Datei oder ihres ZIP-Archivs"</string>
-    <string name="morphe_music_lyrics_rime_dict_incomplete">"Gib den Code, den Namen und die Adresse ein"</string>
-    <string name="morphe_music_lyrics_rime_dict_no_table">"Für die obige Sprache ist keine Rime-Wortliste aktiviert. Tippe auf diesen Namen, um eine zu aktivieren, oder wähle eine Sprache mit einer Liste"</string>
-    <string name="morphe_music_lyrics_rime_dict_ready">"Wortlisten bereit"</string>
-    <string name="morphe_music_lyrics_rime_dict_ready_toast">"Wortlisten bereit (<xliff:g id="arg1">%1$d</xliff:g> Einträge)"</string>
-    <string name="morphe_music_lyrics_rime_dict_reserved">"<xliff:g id="arg1">%1$s</xliff:g> wird vom integrierten Romanisierer gelesen und kann keine Wortliste aufnehmen"</string>
-    <string name="morphe_music_lyrics_rime_dict_reserved_row">"Nicht verwendet: Diese Sprache verfügt bereits über eine eigene Aussprache. Deaktiviere sie, um sie zu entfernen"</string>
-    <string name="morphe_music_lyrics_rime_dict_title">"Rime-Wortliste"</string>
-    <string name="morphe_music_lyrics_romanization_provider_icu">"ICU-Transliterator"</string>
-    <string name="morphe_music_lyrics_romanization_provider_local">"Offline-Wörterbuch"</string>
-    <string name="morphe_music_lyrics_romanization_provider_rime">"Rime-Wortliste"</string>
-    <string name="morphe_music_lyrics_romanization_target_language">"Zielsprache für Romanisierung oder Transliteration:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_romanize_failed">"Songtexte konnten nicht romanisiert werden"</string>
-    <string name="morphe_music_lyrics_romanize_hide">"Romanisiert"</string>
-    <string name="morphe_music_lyrics_romanize_language_none">"Keine"</string>
-    <string name="morphe_music_lyrics_romanize_language_title">"Sprache für Romanisierung oder Transliteration"</string>
-    <string name="morphe_music_lyrics_romanize_only">"Nur romanisiert"</string>
-    <string name="morphe_music_lyrics_romanized_by_google">"Romanisiert von Google"</string>
-    <string name="morphe_music_lyrics_romanized_by_local">"Romanisiert von <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_romanizing">"Romanisiere …"</string>
-    <string name="morphe_music_lyrics_ruby_language_title">"Ruby-Zielsprache"</string>
-    <string name="morphe_music_lyrics_saved">"Gespeichert"</string>
-    <string name="morphe_music_lyrics_sb_no_video">"Dieser Titel hat keine Video-ID zum Übermitteln"</string>
-    <string name="morphe_music_lyrics_search_artist_hint">"Interpret"</string>
-    <string name="morphe_music_lyrics_search_dialog_title">"Songtexte suchen"</string>
-    <string name="morphe_music_lyrics_search_empty">"Songtitel und Interpret eingeben"</string>
-    <string name="morphe_music_lyrics_search_google">"Mit Google suchen"</string>
-    <string name="morphe_music_lyrics_search_no_providers">"Keiner der aktivierten Anbieter kann nach anderen Songs suchen"</string>
-    <string name="morphe_music_lyrics_search_title_hint">"Songtitel"</string>
-    <string name="morphe_music_lyrics_source_all_disabled">"Alle Anbieter deaktiviert - integrierte und eingebettete Liedtexte"</string>
-    <string name="morphe_music_lyrics_source_label">"Quelle: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_source_reset_message">"Anbieter auf die Standard-Prioritätsreihenfolge zurücksetzen"</string>
-    <string name="morphe_music_lyrics_source_reset_title">"Anbieterreihenfolge zurücksetzen?"</string>
-    <string name="morphe_music_lyrics_transcribe_align">"QuickLRC-Alignment anfordern"</string>
-    <string name="morphe_music_lyrics_transcribe_aligning">"Ausrichten"</string>
-    <string name="morphe_music_lyrics_transcribe_apply_align">"Alignment anwenden"</string>
-    <string name="morphe_music_lyrics_transcribe_cancelled">"Transkription abgebrochen"</string>
-    <string name="morphe_music_lyrics_transcribe_failed">"QuickLRC konnte diesen Titel nicht verarbeiten"</string>
-    <string name="morphe_music_lyrics_transcribe_key_cleared">"QuickLRC-API-Schlüssel gelöscht"</string>
-    <string name="morphe_music_lyrics_transcribe_key_dialog_instruction">"QuickLRC erstellt Timings für Lyrics ohne welche oder transkribiert sie aus dem Track, gegen Kosten in Form von Credits. Mit gesetztem Schlüssel bieten Tracks ohne Lyrics Transkription und der Suchdialog erhält eine Align-Schaltfläche"</string>
-    <string name="morphe_music_lyrics_transcribe_key_rejected">"QuickLRC hat diesen Schlüssel nicht akzeptiert"</string>
-    <string name="morphe_music_lyrics_transcribe_key_saved">"QuickLRC-API-Schlüssel gespeichert"</string>
-    <string name="morphe_music_lyrics_transcribe_key_title">"QuickLRC-API-Schlüssel"</string>
-    <string name="morphe_music_lyrics_transcribe_local_unsupported">"Nur Titel, die von YouTube abgespielt werden, können transkribiert werden"</string>
-    <string name="morphe_music_lyrics_transcribe_no_text">"Keine Lyrics zum Alignen - stattdessen transkribieren"</string>
-    <string name="morphe_music_lyrics_transcribe_out_of_credits">"QuickLRC-Credits sind für diesen Titel aufgebraucht"</string>
-    <string name="morphe_music_lyrics_transcribe_prompt">"QuickLRC-Transkription anfordern"</string>
-    <string name="morphe_music_lyrics_transcribe_working">"Transkribieren"</string>
-    <string name="morphe_music_lyrics_translate_failed">"Die Liedtexte konnten nicht übersetzt werden"</string>
-    <string name="morphe_music_lyrics_translate_hide">"Übersetzt"</string>
-    <string name="morphe_music_lyrics_translate_only">"Nur Übersetzung"</string>
-    <string name="morphe_music_lyrics_translated_by_ai">"Übersetzt von <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_translated_by_google">"Übersetzt von Google"</string>
-    <string name="morphe_music_lyrics_translating">"Wird übersetzt…"</string>
-    <string name="morphe_music_lyrics_translation_language_title">"Übersetzungssprache"</string>
-    <string name="morphe_music_lyrics_translation_target_language">"Zielsprache für Übersetzungen:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_lyrics_use_ai_section_title">"Abschnitte mit KI erkennen"</string>
-    <string name="morphe_music_lyrics_with_ruby_provider">"<xliff:g id="arg1">%1$s</xliff:g> (mit <xliff:g id="arg2">%2$s</xliff:g>)"</string>
-    <string name="morphe_music_lyrics_written_by">"Geschrieben von: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_music_miniplayer_glass_artwork_padding_title">"Artwork-Abstand"</string>
-    <string name="morphe_music_miniplayer_glass_corner_radius_title">"Eckenradius"</string>
-    <string name="morphe_music_miniplayer_glass_opacity_title">"Deckkraft"</string>
-    <string name="morphe_music_miniplayer_glass_rim_title">"Randhelligkeit"</string>
-    <string name="morphe_music_miniplayer_glass_style_title">"Stil des Glas-Miniplayers"</string>
-    <string name="morphe_music_musixmatch_token_dialog_hint">"Benutzer-Token"</string>
-    <string name="morphe_music_musixmatch_token_dialog_instruction">"Füge ein Token nur hinzu, um dein eigenes Konto zu verwenden. Es muss aus der Musixmatch-Android-App stammen: Tokens, die von musixmatch.com kopiert wurden, gehören zum eingestellten Desktop-Client, und die API lehnt sie ab"</string>
-    <string name="morphe_music_musixmatch_token_optional_hint">"Musixmatch funktioniert ohne Token, daher kann dieses Feld leer bleiben"</string>
-    <string name="morphe_music_musixmatch_token_title">"Musixmatch Token"</string>
-    <string name="morphe_music_musixmatch_token_toast_cleared">"Musixmatch: Benutzertoken gelöscht"</string>
-    <string name="morphe_music_musixmatch_token_toast_invalid">"Musixmatch: ungültiger Benutzertoken – bitte überprüfen und erneut versuchen"</string>
-    <string name="morphe_music_musixmatch_token_toast_saved">"Musixmatch: Benutzertoken gespeichert"</string>
-    <string name="morphe_music_navigation_bar_glass_preview_home">"Startseite"</string>
-    <string name="morphe_music_navigation_bar_glass_size_button_spacing">"Button-Abstand"</string>
-    <string name="morphe_music_navigation_bar_glass_size_buttons_shown">"Angezeigte Schaltflächen: <xliff:g id="arg1">%1$s</xliff:g> von <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_music_navigation_bar_glass_size_height">"Höhe"</string>
-    <string name="morphe_music_navigation_bar_glass_size_title">"Größe und Stil der Glas-Navigationsleiste"</string>
-    <string name="morphe_music_navigation_bar_glass_size_width">"Maximale Breite"</string>
-    <string name="morphe_music_playlist_download_progress">"Läd track <xliff:g id="arg1">%1$s</xliff:g> von <xliff:g id="arg2">%2$s</xliff:g> herunter"</string>
-    <string name="morphe_music_playlist_download_started">"Playlist download gestartet"</string>
-    <string name="morphe_music_scrobbling_log_out">"Abmelden"</string>
-    <string name="morphe_music_spotify_token_dialog_instruction">"Füge das sp_dc-Cookie von Spotify ein\n\nSchritte:\n1. Melde dich bei open.spotify.com an\n2. Öffne DevTools → Anwendungen → Cookies → open.spotify.com\n3. Kopiere den Wert von „sp_dc“"</string>
-    <string name="morphe_music_spotify_token_toast_cleared">"Spotify: sp_dc gelöscht"</string>
-    <string name="morphe_music_spotify_token_toast_invalid">"Spotify: ungültiges sp_dc – bitte überprüfen und erneut versuchen"</string>
-    <string name="morphe_music_spotify_token_toast_saved">"Spotify: sp_dc gespeichert"</string>
-    <string name="morphe_music_token_dialog_get_token">"Token abrufen"</string>
-    <string name="morphe_music_youtube_cookies_dialog_instruction">"Füge deine YouTube-Cookies ein, um Untertitel und Timetext von YouTube abzufragen\n\nSchritte:\n1. Öffne youtube.com in einem Browser und melde dich an\n2. Öffne DevTools (F12) → Anwendungen → Cookies → youtube.com\n3. Kopiere die vollständige Cookie-Zeichenfolge (Schlüssel=Wert-Paare, getrennt durch Semikolons)\n\nErforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO "</string>
-    <string name="morphe_music_youtube_cookies_title">"YouTube-Cookies"</string>
-    <string name="morphe_music_youtube_cookies_toast_cleared">"YouTube: Cookies gelöscht"</string>
-    <string name="morphe_music_youtube_cookies_toast_invalid">"YouTube: ungültige Cookies – bitte überprüfen und erneut versuchen"</string>
-    <string name="morphe_music_youtube_cookies_toast_saved">"YouTube: Cookies gespeichert"</string>
-    <string name="morphe_romanize_language_default">"Automatisch"</string>
-    <string name="morphe_sb_new_segment_choose_category">"Wähle die Segmentkategorie"</string>
-    <string name="morphe_sb_new_segment_confirm_submit">"Absenden"</string>
-    <string name="morphe_sb_new_segment_start_is_before_end">"Start muss vor dem Ende sein"</string>
-    <string name="morphe_sb_new_segment_title">"Neues SponsorBlock Segment"</string>
-    <string name="morphe_settings_save">"Speichern"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Derzeit bei \'Android VR\' angemeldet"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Das Deaktivieren dieser Einstellung kann Wiedergabeprobleme verursachen"</string>
     <string name="musixmatch_token">Musixmatch Token</string>
     <string name="navigation_bar_glass">Glas-Navigationsleiste aktivieren</string>
     <string name="navigation_bar_glass_album_tint">Albumcover-Tönung</string>
@@ -450,10 +231,10 @@
     <string name="navigation_bar_glass_size">Größe und Stil der Glas-Navigationsleiste</string>
     <string name="navigation_bar_glass_size_summary">Passe die Höhe, die Breite, den Schaltflächenabstand, die Opazität und die Randhelligkeit der Glas-Navigationsleiste mithilfe einer Vorschau an. Schaltflächen, die nicht in die Bildschirmbreite passen, werden ausgeblendet</string>
     <string name="navigation_bar_glass_summary">Zeigt die Navigationsleiste als schwebende, abgerundete, halbtransparente Kapsel an</string>
-    <string name="page_morphe_music_crossfade_screen_summary">Titel ineinander überblenden</string>
-    <string name="page_morphe_music_crossfade_screen_title">Nahtlose Wiedergabe</string>
-    <string name="page_morphe_music_miniplayer_screen_summary">Ändere den Stil, die Schaltflächen und die Gesten des Miniplayers</string>
-    <string name="page_morphe_music_miniplayer_screen_title">Miniplayer</string>
+    <string name="page_revanced_music_crossfade_screen_summary">Titel ineinander überblenden</string>
+    <string name="page_revanced_music_crossfade_screen_title">Nahtlose Wiedergabe</string>
+    <string name="page_revanced_music_miniplayer_screen_summary">Ändere den Stil, die Schaltflächen und die Gesten des Miniplayers</string>
+    <string name="page_revanced_music_miniplayer_screen_title">Miniplayer</string>
     <string name="page_revanced_preference_screen_ads_title">Werbeanzeigen</string>
     <string name="page_revanced_preference_screen_flyout_title">Flyout Menü</string>
     <string name="page_revanced_preference_screen_general_title">Allgemein</string>
@@ -472,6 +253,7 @@
     <string name="remove_viewer_discretion_dialog_summary">Dies umgeht die Altersbeschränkung nicht. Es akzeptiert sie nur automatisch</string>
     <string name="restore_old_player_layout">Altes Player-Layout wiederherstellen</string>
     <string name="revanced_app_info_title">"App Info"</string>
+    <string name="revanced_app_refresh_rate_default">"Standard"</string>
     <string name="revanced_change_start_page_entry_explore">"Entdecken"</string>
     <string name="revanced_change_start_page_entry_library">"Bibliothek"</string>
     <string name="revanced_change_start_page_entry_samples">"Samples"</string>
@@ -480,13 +262,244 @@
     <string name="revanced_custom_playback_speeds_parse_exception">"Ungültige benutzerdefinierte Wiedergabegeschwindigkeiten"</string>
     <string name="revanced_external_downloader_dialog_title">"Externer Downloader"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> ist nicht installiert. Bitte installiere es"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Wenn es nicht funktioniert, versuche, MicroG zwangsweise zu beenden"</string>
+    <string name="revanced_music_apple_music_token_dialog_instruction">"Füge den media-user-token-Cookie von music.apple.com ein\n\nSchritte:\n1. Melde dich bei music.apple.com als Benutzer an\n2. Öffne DevTools → Application → Cookies → music.apple.com\n3. Kopiere den Wert von „media-user-token“"</string>
+    <string name="revanced_music_apple_music_token_toast_cleared">"Apple Music: media-user-token gelöscht"</string>
+    <string name="revanced_music_apple_music_token_toast_invalid">"Apple Music: ungültiges media-user-token – bitte überprüfen und erneut versuchen"</string>
+    <string name="revanced_music_apple_music_token_toast_saved">"Apple Music: media-user-token gespeichert"</string>
+    <string name="revanced_music_apple_token_optional_hint">"Apple Music-Token ist optional. Ohne Token wird Lyrically als Fallback verwendet"</string>
+    <string name="revanced_music_casting_active">Aktiv</string>
+    <string name="revanced_music_casting_cast_device">Cast-Gerät, keine Werbung</string>
+    <string name="revanced_music_casting_choose_speaker">Wählen Sie einen Lautsprecher in Ihrem WLAN-Netzwerk aus</string>
+    <string name="revanced_music_casting_connected">Verbunden</string>
+    <string name="revanced_music_casting_connection_failed">Verbindung zu %s konnte nicht hergestellt werden</string>
+    <string name="revanced_music_casting_disconnect">Trennen</string>
+    <string name="revanced_music_casting_google_cast">Google Cast</string>
+    <string name="revanced_music_casting_google_cast_summary">Chromecast-, Nest- und Google TV-Geräte</string>
+    <string name="revanced_music_casting_searching">Suche nach Lautsprechern in Ihrem WLAN-Netzwerk…</string>
+    <string name="revanced_music_casting_sheet_title">Mit einem Gerät verbinden</string>
+    <string name="revanced_music_casting_speakers_header">Lautsprecher im WLAN</string>
+    <string name="revanced_music_casting_summary">Über die Cast-Schaltfläche kann ohne Werbung an Cast-Geräte übertragen sowie an Sonos und andere UPnP-Lautsprecher in Ihrem WLAN-Netzwerk gestreamt werden</string>
+    <string name="revanced_music_casting_title">Übertragen</string>
+    <string name="revanced_music_casting_to">Übertragung an %s</string>
+    <string name="revanced_music_crossfade_about_best_summary">"Normale Song-zu-Song-Wiedergabe und automatischer Titelwechsel, Wiederholung eines Songs (dabei blendet der Song in sich selbst über) und lokale Audioausgabe über Smartphone-Lautsprecher, kabelgebundene Kopfhörer, Bluetooth oder USB"</string>
+    <string name="revanced_music_crossfade_about_best_title">"Was am besten funktioniert"</string>
+    <string name="revanced_music_crossfade_about_credit_summary">"Crossfade-Funktion von VazerOG"</string>
+    <string name="revanced_music_crossfade_about_credit_title">"Credits"</string>
+    <string name="revanced_music_crossfade_about_how_summary">"Crossfade überlappt das Ende eines Songs mit dem Anfang des nächsten, unter Verwendung deiner Dauer und Kurve\n\nEs läuft bei automatischem Weiterspringen und bei manuellem Überspringen, jeweils mit eigenem Schalter. Beim automatischen Weiterspringen beginnt die Überblendung einige Sekunden vor dem Ende des Songs.‚"</string>
+    <string name="revanced_music_crossfade_about_how_title">"Wie es funktioniert"</string>
+    <string name="revanced_music_crossfade_about_known_summary">"Ist der erste Titel einer Wiedergabe (oder außerhalb der aktuellen Warteschlange gestartet) ein Musikvideo, kann dieses kurz als Video angezeigt werden, bevor der Audio-only-Modus aktiviert wird\n\nDas Anhalten der nahtlosen Wiedergabe zum Ansehen eines Musikvideos kann dazu führen, dass einige Videos schwarz bleiben (solche, deren Audio aus dem Video selbst stammt). Dies lässt sich vermeiden, indem die nahtlose Wiedergabe pausiert wird, bevor ein Song ausgewählt wird"</string>
+    <string name="revanced_music_crossfade_about_known_title">"Bekannte Probleme"</string>
+    <string name="revanced_music_crossfade_about_quirks_summary">"Bei aktivem Crossfade werden Musikvideos nur als Audio abgespielt. Halte die Zufallswiedergabe lange gedrückt, um Crossfade zu pausieren und das Video anzusehen\n\nStartet die Wiedergabe mit einem Musikvideo, bleibt es bis zum nächsten Song im Videomodus\n\nSongs, die kürzer als die Überblendungsdauer sind, werden nicht überblendet\n\nDer Sperrbildschirm oder die Benachrichtigung kann mitten im Übergang kurzzeitig einen veralteten Zustand anzeigen\n\nWenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen, dass einige Videos schwarz bleiben. Wenn du Crossfade pausierst, bevor du den Song auswählst, vermeidest du das"</string>
+    <string name="revanced_music_crossfade_about_quirks_title">"Einschränkungen"</string>
+    <string name="revanced_music_crossfade_about_title">"Über"</string>
+    <string name="revanced_music_crossfade_about_unsupported_summary">"Übertragen oder Spiegeln von Audio (Chromecast, Bildschirm- oder Audio-Spiegelung)"</string>
+    <string name="revanced_music_crossfade_about_unsupported_title">"Nicht unterstützt"</string>
+    <string name="revanced_music_crossfade_cast_unstable_toast">"Beim Casten ist Crossfade deaktiviert"</string>
+    <string name="revanced_music_crossfade_curve_entry_ease_out_cubic">"Sanftes Halten"</string>
+    <string name="revanced_music_crossfade_curve_entry_ease_out_quad">"Sanfter Übergang"</string>
+    <string name="revanced_music_crossfade_curve_entry_equal_power">"Gleiche Lautstärke"</string>
+    <string name="revanced_music_crossfade_curve_entry_smoothstep">"Glatte S-Kurve"</string>
+    <string name="revanced_music_crossfade_curve_preview_incoming">"Eingehend"</string>
+    <string name="revanced_music_crossfade_curve_preview_outgoing">"Ausgehend"</string>
+    <string name="revanced_music_crossfade_paused_toast">"Nahtloser Übergang für diese Sitzung pausiert"</string>
+    <string name="revanced_music_crossfade_resumed_toast">"Nahtlose Wiedergabe fortgesetzt"</string>
+    <string name="revanced_music_crossfade_video_mode_disabled_toast">"Der Videomodus ist nicht verfügbar, während die nahtlose Wiedergabe aktiviert ist"</string>
+    <string name="revanced_music_deezer_arl_dialog_instruction">"Füge das arl-Cookie von Deezer ein\n\nSchritte:\n1. Melde dich bei deezer.com an\n2. Öffne DevTools → Anwendungen → Cookies → deezer.com\n3. Kopiere den Wert von „arl“"</string>
+    <string name="revanced_music_deezer_arl_toast_cleared">"Deezer: arl gelöscht"</string>
+    <string name="revanced_music_deezer_arl_toast_invalid">"Deezer: ungültiges arl – bitte überprüfen und erneut versuchen"</string>
+    <string name="revanced_music_deezer_arl_toast_saved">"Deezer: arl gespeichert"</string>
+    <string name="revanced_music_downloads_already_running">"Download läuft bereits"</string>
+    <string name="revanced_music_downloads_already_saved">"Bereits heruntergeladen"</string>
+    <string name="revanced_music_downloads_complete">"Download abgeschlossen"</string>
+    <string name="revanced_music_downloads_failed">"Download fehlgeschlagen"</string>
+    <string name="revanced_music_downloads_notification_channel">"Audio-Downloads"</string>
+    <string name="revanced_music_downloads_progress">"Wird heruntergeladen: <xliff:g id="arg1">%1$s</xliff:g>%%"</string>
+    <string name="revanced_music_downloads_started">"Download gestartet"</string>
+    <string name="revanced_music_downloads_starting">"Download wird gestartet…"</string>
+    <string name="revanced_music_downloads_storage_permission">"Erlaube der App Speicherzugriff, dann tippe Download erneut"</string>
+    <string name="revanced_music_downloads_unknown_track">"Der Titel zum Herunterladen konnte nicht identifiziert werden"</string>
+    <string name="revanced_music_lyrics_about_summary">"Songtexte werden nach Titel und Künstler abgeglichen, ungewöhnliche Metadaten finden möglicherweise nichts oder die falsche Version. Verwende Aktualisieren, um zwischen Versionen zu wechseln. Anbieter mit * benötigen ein Token. Nicht alle aktivierten Anbieter werden immer in deiner Reihenfolge angefordert, sondern antworten basierend auf ihrer Geschwindigkeit\n\nSongtexte stammen von Drittanbieterdiensten, die keine Verbindung zu RVX haben, nicht von RVX gesponsert oder von RVX unterstützt werden. Jeder wird so verwendet, wie er ist: Die Songtexte, ihre Verfügbarkeit und ihre Lizenzierung verbleiben bei diesen Diensten und ihren Lizenzgebern, und deren Nutzung kann ihren Nutzungsbedingungen unterliegen. Was einen aktivierten Dienst erreicht, ist nur die Abfrage, die du angefordert hast - der Titel, der Künstler und, wo der Dienst es benötigt, die Video-ID. Der optionale KI-Endpunkt und die QuickLRC-Transkription laufen erst nach deiner Konfiguration und erhalten den Songtext oder die Video-URL des Tracks"</string>
+    <string name="revanced_music_lyrics_ai_config_api_token_label">"API-Schlüssel (optional)"</string>
+    <string name="revanced_music_lyrics_ai_config_base_url_hint">"API-Endpunkt-URL (z. B. https://api.openai.com/v1/chat/completions, https://api.anthropic.com/v1/chat/completions, https://generativelanguage.googleapis.com/v1beta/openai/chat/completions)"</string>
+    <string name="revanced_music_lyrics_ai_config_base_url_label">"Basis-URL"</string>
+    <string name="revanced_music_lyrics_ai_config_base_url_presets_title">"Dienst auswählen"</string>
+    <string name="revanced_music_lyrics_ai_config_deepl_key_label">"Authentifizierungsschlüssel (Free oder Pro)"</string>
+    <string name="revanced_music_lyrics_ai_config_extra_body_hint">"Namen und Werte in Anführungszeichen setzen, z. B. {\"temperature\": 0.3}. Ein Wert ohne Anführungszeichen, der / oder : enthält, wird abgelehnt. Modell und Nachrichten können hier nicht eingestellt werden"</string>
+    <string name="revanced_music_lyrics_ai_config_extra_body_label">"Zusätzlicher Request-Body (optionales JSON)"</string>
+    <string name="revanced_music_lyrics_ai_config_extra_headers_hint">"Namen und Werte in Anführungszeichen setzen, z. B. {\"api-key\": \"abc\"}. Ein Wert ohne Anführungszeichen, der / : oder eine Zahl enthält, wird abgelehnt. Ein leerer Wert entfernt einen Header"</string>
+    <string name="revanced_music_lyrics_ai_config_extra_headers_label">"Zusätzliche Anforderungs-Header (optionales JSON)"</string>
+    <string name="revanced_music_lyrics_ai_config_fetch_models">"Modelle abrufen"</string>
+    <string name="revanced_music_lyrics_ai_config_fetch_models_failed">"Modelle konnten nicht abgerufen werden. Überprüfe den API-Schlüssel oder die Verbindung"</string>
+    <string name="revanced_music_lyrics_ai_config_fetch_models_success">"Modell auswählen"</string>
+    <string name="revanced_music_lyrics_ai_config_fetching_models">"Modelle werden abgerufen…"</string>
+    <string name="revanced_music_lyrics_ai_config_model_label">"Modell"</string>
+    <string name="revanced_music_lyrics_ai_config_prompt_label">"Prompt"</string>
+    <string name="revanced_music_lyrics_ai_config_reasoning_effort">"Reasoning-Aufwand"</string>
+    <string name="revanced_music_lyrics_ai_config_ruby_prompt_label">"Ruby-Prompt (Kana)"</string>
+    <string name="revanced_music_lyrics_ai_config_status_connected">"<xliff:g id="arg1">%1$s</xliff:g>: Verbunden! (<xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_music_lyrics_ai_config_status_failed">"<xliff:g id="arg1">%1$s</xliff:g>: Verbindung fehlgeschlagen. Überprüfe die Einstellungen"</string>
+    <string name="revanced_music_lyrics_ai_config_status_invalid">"Einstellungen unvollständig oder vom Anbieter abgelehnt"</string>
+    <string name="revanced_music_lyrics_ai_config_status_invalid_url">"Basis-URL muss mit http:// oder https:// beginnen"</string>
+    <string name="revanced_music_lyrics_ai_config_status_validating">"Verbindung wird überprüft…"</string>
+    <string name="revanced_music_lyrics_ai_config_test_connection">"Verbindung testen"</string>
+    <string name="revanced_music_lyrics_ai_config_toast_saved">"Einstellungen gespeichert"</string>
+    <string name="revanced_music_lyrics_ai_prompt_dialog_hint">"Platzhalter: {task}, {language}, {title}, {artist}, {count}, {lines}. Unbekannte bleiben wie eingegeben"</string>
+    <string name="revanced_music_lyrics_ai_prompt_toast_endpoint_invalid">"Einstellungen gespeichert, aber der KI-Endpunkt ist noch nicht nutzbar"</string>
+    <string name="revanced_music_lyrics_ai_section_apply">"Abschnitte übernehmen"</string>
+    <string name="revanced_music_lyrics_ai_section_detecting">"Erkennung läuft"</string>
+    <string name="revanced_music_lyrics_ai_section_failed">"KI konnte keine Abschnitte für diesen Titel erkennen"</string>
+    <string name="revanced_music_lyrics_ai_section_no_text">"Keine Songtexte zur Erkennung von Abschnitten vorhanden"</string>
+    <string name="revanced_music_lyrics_clear_cache_done">"<xliff:g id="arg1">%1$s</xliff:g> MB gelöscht"</string>
+    <string name="revanced_music_lyrics_clear_cache_summary">"Die <xliff:g id="arg1">%1$s</xliff:g> MB an Songtexten, die auf diesem Gerät gespeichert sind, löschen"</string>
+    <string name="revanced_music_lyrics_clear_cache_title">"Gespeicherte Liedtexte löschen"</string>
+    <string name="revanced_music_lyrics_contribute_credit">"Halte die Kopier-Schaltfläche lange gedrückt, um diese LRC-Datei zu speichern. Wenn du die Timings optimierst und sie den Community-Anbietern zur Verfügung stellst, wären wir sehr dankbar"</string>
+    <string name="revanced_music_lyrics_copied">"In Zwischenablage kopiert"</string>
+    <string name="revanced_music_lyrics_current">"Aktuell"</string>
+    <string name="revanced_music_lyrics_device_unavailable">"Songtexte sind für diese Gerätedatei nicht verfügbar"</string>
+    <string name="revanced_music_lyrics_dual_only">"Dual-Modus"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_building">"Lese <xliff:g id="arg1">%1$s</xliff:g>: <xliff:g id="arg2">%2$d</xliff:g>%%"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_chinese">"Chinesische Wörter (pinyin-pro, ~17 MB)"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_cldr">"Griechisch, slawisches Kyrillisch (inkl. Russisch, Ukrainisch, Bulgarisch, Serbisch, Belarussisch, Mazedonisch), Georgisch, Armenisch, Hebräisch, Arabisch, Amharisch und Syrisch Transliteration (CLDR, ~0,5 MB)"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_failed">"Download fehlgeschlagen - schalte dies aus und wieder ein, um es erneut zu versuchen"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_japanese">"Japanisch (SudachiDict, ~75 MB)"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_ready">"Aussprachen bereit (<xliff:g id="arg1">%1$d</xliff:g> Einträge)"</string>
+    <string name="revanced_music_lyrics_local_romanization_dict_unidict">"Chinesische und kantonesische Zeichen (UniDict, ~8 MB)"</string>
+    <string name="revanced_music_lyrics_local_romanization_download_started">"Aussprachewörterbücher werden heruntergeladen…"</string>
+    <string name="revanced_music_lyrics_local_romanization_summary">"Liest jedes Wort eines zeitgesteuerten Liedtexts (Wortsynchronisierung aktiv); Koreanisch erfordert keinen Download; vierzehn Skripten teilen sich einen CLDR-Download; Han-Zeichen werden von der Rime-Wortliste gelesen, wenn ihre Wassertabelle die Sprache abdeckt"</string>
+    <string name="revanced_music_lyrics_mini_artist_max_label">"Maximale Bildschirmzeit (ms)"</string>
+    <string name="revanced_music_lyrics_mini_artist_min_label">"Minimale Bildschirmzeit (ms)"</string>
+    <string name="revanced_music_lyrics_mini_artist_timing_explanation">"Nur für mehrzeilige Animationen. Behalte jeden Frame für mindestens die Mindestzeit bei. Beim Maximum rückt die Künstlerzeile weiter, selbst wenn der Songtext gleich bleibt"</string>
+    <string name="revanced_music_lyrics_mini_artist_timing_invalid">"Das Minimum muss 0 oder größer sein. Das Maximum muss größer als 0 und mindestens so groß wie das Minimum sein"</string>
+    <string name="revanced_music_lyrics_mini_line_limits_artist">"Zeilenlimit für Künstler\nTeilt das ausgefüllte Track-Format in zyklische Frames auf. 0 deaktiviert die Aufteilung"</string>
+    <string name="revanced_music_lyrics_mini_line_limits_invalid">"Gib ganzzahlige Limits von 0 bis 10000 und eine Zeichengewichtung größer als 0 ein"</string>
+    <string name="revanced_music_lyrics_mini_line_limits_lyrics">"Limit für Songtextzeile\nLängere Songtexte in ausgeglichene Hälften aufteilen. 0 deaktiviert die Aufteilung"</string>
+    <string name="revanced_music_lyrics_mini_line_limits_title">"Zeilenlängenbeschränkungen"</string>
+    <string name="revanced_music_lyrics_mini_line_limits_weight">"Gewichtung von Vollbreite-Zeichen\nÜberträgt sich auf beide Limits. Bei 1,75 zählen vier Vollbreite-Zeichen als 7"</string>
+    <string name="revanced_music_lyrics_mini_track_format_summary">"Format des Titels, der zusammen mit dem Songtext im Miniplayer und in der MediaSession angezeigt wird. {t} ist der Titel, {a} ist der Künstler und {v} ist die Version, z. B. Acoustic, sofern die Songtextquelle eine bereitstellt. Text zwischen zwei Doppelpunkten wird nur angezeigt, wenn jede darin enthaltene Variable einen Wert hat; schreibe \\: für einen einfachen Doppelpunkt. Jede Zeile wird nacheinander angezeigt und wechselt, sobald sich der Songtext ändert"</string>
+    <string name="revanced_music_lyrics_mini_track_format_title">"Format für Songtitel/Künstler"</string>
+    <string name="revanced_music_lyrics_providers_keep_one">"Mindestens ein Anbieter muss aktiviert bleiben"</string>
+    <string name="revanced_music_lyrics_refreshed">"Aktualisiert"</string>
+    <string name="revanced_music_lyrics_refreshing">"Wird aktualisiert"</string>
+    <string name="revanced_music_lyrics_rime_dict_add">"Hinzufügen"</string>
+    <string name="revanced_music_lyrics_rime_dict_add_hint">"Eine .dict.yaml-Datei oder ein Zip-Archiv mit einer solchen Datei, mit Zeilen wie 字 ham und 典 din2. Die Liste wird abgerufen, wenn du sie aktivierst und auf Speichern tippst, und ihre Lizenz kannst du selbst prüfen"</string>
+    <string name="revanced_music_lyrics_rime_dict_add_title">"Eine Rime-Wortliste hinzufügen"</string>
+    <string name="revanced_music_lyrics_rime_dict_added">"<xliff:g id="arg1">%1$s</xliff:g> hinzugefügt – markiere es und tippe auf Speichern, um es herunterzuladen"</string>
+    <string name="revanced_music_lyrics_rime_dict_bad_code">"Der Code muss zwei oder drei Buchstaben lang sein, z. B. hak"</string>
+    <string name="revanced_music_lyrics_rime_dict_bad_field">"Der Name und die Adresse dürfen kein vertikales Trennzeichen enthalten"</string>
+    <string name="revanced_music_lyrics_rime_dict_bad_url">"Die Adresse muss mit https:// beginnen"</string>
+    <string name="revanced_music_lyrics_rime_dict_building">"Wortliste wird gelesen: <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_music_lyrics_rime_dict_duplicate">"<xliff:g id="arg1">%1$s</xliff:g> hat bereits eine Worttabelle"</string>
+    <string name="revanced_music_lyrics_rime_dict_empty">"Die Rime-Wortliste benötigt ebenfalls UniDict: Lass im Offline-Wörterbuch-Anbieter \"Chinesische und Kantonesische Zeichen (UniDict)\" aktiviert und warte, bis der Download abgeschlossen ist. Ohne UniDict liefert eine Liste, die Zeichen liest, keine Aussprache\n\nAktiviere die Listen, die die Rime-Wortliste lesen soll, und tippe dann auf Speichern, um sie herunterzuladen. Eine hinzugefügte Liste wird entfernt, wenn du sie deaktivierst\n\nJede Liste ist deine eigene Wort-zu-Aussprache-Tabelle, eine .dict.yaml mit Zeilen wie:\n字 ham\n典 din2\nDie erste Spalte ist das Wort, die zweite seine Aussprache; zusätzliche Spalten und Zeilen ohne Tabulator werden ignoriert"</string>
+    <string name="revanced_music_lyrics_rime_dict_failed">"Herunterladen der Wortliste fehlgeschlagen - tippe erneut auf Speichern, um es zu wiederholen"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_char_source">"Zeichen in einem Wort nicht enthalten"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_code">"Sprachcode"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_code_hint">"Zwei oder drei Buchstaben, z. B. hak oder wuu"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_label">"Name"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_label_hint">"Wird unter der Aussprache angezeigt, z. B. Hakka (Meixian)"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_url">"Adresse der Wortliste"</string>
+    <string name="revanced_music_lyrics_rime_dict_field_url_hint">"https://-Adresse der .dict.yaml-Datei oder ihres ZIP-Archivs"</string>
+    <string name="revanced_music_lyrics_rime_dict_incomplete">"Gib den Code, den Namen und die Adresse ein"</string>
+    <string name="revanced_music_lyrics_rime_dict_no_table">"Für die obige Sprache ist keine Rime-Wortliste aktiviert. Tippe auf diesen Namen, um eine zu aktivieren, oder wähle eine Sprache mit einer Liste"</string>
+    <string name="revanced_music_lyrics_rime_dict_ready">"Wortlisten bereit"</string>
+    <string name="revanced_music_lyrics_rime_dict_ready_toast">"Wortlisten bereit (<xliff:g id="arg1">%1$d</xliff:g> Einträge)"</string>
+    <string name="revanced_music_lyrics_rime_dict_reserved">"<xliff:g id="arg1">%1$s</xliff:g> wird vom integrierten Romanisierer gelesen und kann keine Wortliste aufnehmen"</string>
+    <string name="revanced_music_lyrics_rime_dict_reserved_row">"Nicht verwendet: Diese Sprache verfügt bereits über eine eigene Aussprache. Deaktiviere sie, um sie zu entfernen"</string>
+    <string name="revanced_music_lyrics_rime_dict_title">"Rime-Wortliste"</string>
+    <string name="revanced_music_lyrics_romanization_provider_icu">"ICU-Transliterator"</string>
+    <string name="revanced_music_lyrics_romanization_provider_local">"Offline-Wörterbuch"</string>
+    <string name="revanced_music_lyrics_romanization_provider_rime">"Rime-Wortliste"</string>
+    <string name="revanced_music_lyrics_romanization_target_language">"Zielsprache für Romanisierung oder Transliteration:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_lyrics_romanize_failed">"Songtexte konnten nicht romanisiert werden"</string>
+    <string name="revanced_music_lyrics_romanize_hide">"Romanisiert"</string>
+    <string name="revanced_music_lyrics_romanize_language_none">"Keine"</string>
+    <string name="revanced_music_lyrics_romanize_language_title">"Sprache für Romanisierung oder Transliteration"</string>
+    <string name="revanced_music_lyrics_romanize_only">"Nur romanisiert"</string>
+    <string name="revanced_music_lyrics_romanized_by_google">"Romanisiert von Google"</string>
+    <string name="revanced_music_lyrics_romanized_by_local">"Romanisiert von <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_lyrics_romanizing">"Romanisiere …"</string>
+    <string name="revanced_music_lyrics_ruby_language_title">"Ruby-Zielsprache"</string>
+    <string name="revanced_music_lyrics_saved">"Gespeichert"</string>
+    <string name="revanced_music_lyrics_sb_no_video">"Dieser Titel hat keine Video-ID zum Übermitteln"</string>
+    <string name="revanced_music_lyrics_search_artist_hint">"Interpret"</string>
+    <string name="revanced_music_lyrics_search_dialog_title">"Songtexte suchen"</string>
+    <string name="revanced_music_lyrics_search_empty">"Songtitel und Interpret eingeben"</string>
+    <string name="revanced_music_lyrics_search_google">"Mit Google suchen"</string>
+    <string name="revanced_music_lyrics_search_no_providers">"Keiner der aktivierten Anbieter kann nach anderen Songs suchen"</string>
+    <string name="revanced_music_lyrics_search_title_hint">"Songtitel"</string>
+    <string name="revanced_music_lyrics_source_all_disabled">"Alle Anbieter deaktiviert - integrierte und eingebettete Liedtexte"</string>
+    <string name="revanced_music_lyrics_source_label">"Quelle: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_lyrics_source_reset_message">"Anbieter auf die Standard-Prioritätsreihenfolge zurücksetzen"</string>
+    <string name="revanced_music_lyrics_source_reset_title">"Anbieterreihenfolge zurücksetzen?"</string>
+    <string name="revanced_music_lyrics_transcribe_align">"QuickLRC-Alignment anfordern"</string>
+    <string name="revanced_music_lyrics_transcribe_aligning">"Ausrichten"</string>
+    <string name="revanced_music_lyrics_transcribe_apply_align">"Alignment anwenden"</string>
+    <string name="revanced_music_lyrics_transcribe_cancelled">"Transkription abgebrochen"</string>
+    <string name="revanced_music_lyrics_transcribe_failed">"QuickLRC konnte diesen Titel nicht verarbeiten"</string>
+    <string name="revanced_music_lyrics_transcribe_key_cleared">"QuickLRC-API-Schlüssel gelöscht"</string>
+    <string name="revanced_music_lyrics_transcribe_key_dialog_instruction">"QuickLRC erstellt Timings für Lyrics ohne welche oder transkribiert sie aus dem Track, gegen Kosten in Form von Credits. Mit gesetztem Schlüssel bieten Tracks ohne Lyrics Transkription und der Suchdialog erhält eine Align-Schaltfläche"</string>
+    <string name="revanced_music_lyrics_transcribe_key_rejected">"QuickLRC hat diesen Schlüssel nicht akzeptiert"</string>
+    <string name="revanced_music_lyrics_transcribe_key_saved">"QuickLRC-API-Schlüssel gespeichert"</string>
+    <string name="revanced_music_lyrics_transcribe_key_title">"QuickLRC-API-Schlüssel"</string>
+    <string name="revanced_music_lyrics_transcribe_local_unsupported">"Nur Titel, die von YouTube abgespielt werden, können transkribiert werden"</string>
+    <string name="revanced_music_lyrics_transcribe_no_text">"Keine Lyrics zum Alignen - stattdessen transkribieren"</string>
+    <string name="revanced_music_lyrics_transcribe_out_of_credits">"QuickLRC-Credits sind für diesen Titel aufgebraucht"</string>
+    <string name="revanced_music_lyrics_transcribe_prompt">"QuickLRC-Transkription anfordern"</string>
+    <string name="revanced_music_lyrics_transcribe_working">"Transkribieren"</string>
+    <string name="revanced_music_lyrics_translate_failed">"Die Liedtexte konnten nicht übersetzt werden"</string>
+    <string name="revanced_music_lyrics_translate_hide">"Übersetzt"</string>
+    <string name="revanced_music_lyrics_translate_only">"Nur Übersetzung"</string>
+    <string name="revanced_music_lyrics_translated_by_ai">"Übersetzt von <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_lyrics_translated_by_google">"Übersetzt von Google"</string>
+    <string name="revanced_music_lyrics_translating">"Wird übersetzt…"</string>
+    <string name="revanced_music_lyrics_translation_language_title">"Übersetzungssprache"</string>
+    <string name="revanced_music_lyrics_translation_target_language">"Zielsprache für Übersetzungen:\n<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_lyrics_use_ai_section_title">"Abschnitte mit KI erkennen"</string>
+    <string name="revanced_music_lyrics_with_ruby_provider">"<xliff:g id="arg1">%1$s</xliff:g> (mit <xliff:g id="arg2">%2$s</xliff:g>)"</string>
+    <string name="revanced_music_lyrics_written_by">"Geschrieben von: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_music_miniplayer_glass_artwork_padding_title">"Artwork-Abstand"</string>
+    <string name="revanced_music_miniplayer_glass_corner_radius_title">"Eckenradius"</string>
+    <string name="revanced_music_miniplayer_glass_opacity_title">"Deckkraft"</string>
+    <string name="revanced_music_miniplayer_glass_rim_title">"Randhelligkeit"</string>
+    <string name="revanced_music_miniplayer_glass_style_title">"Stil des Glas-Miniplayers"</string>
+    <string name="revanced_music_musixmatch_token_dialog_hint">"Benutzer-Token"</string>
+    <string name="revanced_music_musixmatch_token_dialog_instruction">"Füge ein Token nur hinzu, um dein eigenes Konto zu verwenden. Es muss aus der Musixmatch-Android-App stammen: Tokens, die von musixmatch.com kopiert wurden, gehören zum eingestellten Desktop-Client, und die API lehnt sie ab"</string>
+    <string name="revanced_music_musixmatch_token_optional_hint">"Musixmatch funktioniert ohne Token, daher kann dieses Feld leer bleiben"</string>
+    <string name="revanced_music_musixmatch_token_title">"Musixmatch Token"</string>
+    <string name="revanced_music_musixmatch_token_toast_cleared">"Musixmatch: Benutzertoken gelöscht"</string>
+    <string name="revanced_music_musixmatch_token_toast_invalid">"Musixmatch: ungültiger Benutzertoken – bitte überprüfen und erneut versuchen"</string>
+    <string name="revanced_music_musixmatch_token_toast_saved">"Musixmatch: Benutzertoken gespeichert"</string>
+    <string name="revanced_music_navigation_bar_glass_preview_home">"Startseite"</string>
+    <string name="revanced_music_navigation_bar_glass_size_button_spacing">"Button-Abstand"</string>
+    <string name="revanced_music_navigation_bar_glass_size_buttons_shown">"Angezeigte Schaltflächen: <xliff:g id="arg1">%1$s</xliff:g> von <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_navigation_bar_glass_size_height">"Höhe"</string>
+    <string name="revanced_music_navigation_bar_glass_size_title">"Größe und Stil der Glas-Navigationsleiste"</string>
+    <string name="revanced_music_navigation_bar_glass_size_width">"Maximale Breite"</string>
+    <string name="revanced_music_playlist_download_progress">"Läd track <xliff:g id="arg1">%1$s</xliff:g> von <xliff:g id="arg2">%2$s</xliff:g> herunter"</string>
+    <string name="revanced_music_playlist_download_started">"Playlist download gestartet"</string>
+    <string name="revanced_music_scrobbling_log_out">"Abmelden"</string>
+    <string name="revanced_music_spotify_token_dialog_instruction">"Füge das sp_dc-Cookie von Spotify ein\n\nSchritte:\n1. Melde dich bei open.spotify.com an\n2. Öffne DevTools → Anwendungen → Cookies → open.spotify.com\n3. Kopiere den Wert von „sp_dc“"</string>
+    <string name="revanced_music_spotify_token_toast_cleared">"Spotify: sp_dc gelöscht"</string>
+    <string name="revanced_music_spotify_token_toast_invalid">"Spotify: ungültiges sp_dc – bitte überprüfen und erneut versuchen"</string>
+    <string name="revanced_music_spotify_token_toast_saved">"Spotify: sp_dc gespeichert"</string>
+    <string name="revanced_music_token_dialog_get_token">"Token abrufen"</string>
+    <string name="revanced_music_youtube_cookies_dialog_instruction">"Füge deine YouTube-Cookies ein, um Untertitel und Timetext von YouTube abzufragen\n\nSchritte:\n1. Öffne youtube.com in einem Browser und melde dich an\n2. Öffne DevTools (F12) → Anwendungen → Cookies → youtube.com\n3. Kopiere die vollständige Cookie-Zeichenfolge (Schlüssel=Wert-Paare, getrennt durch Semikolons)\n\nErforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID, LOGIN_INFO "</string>
+    <string name="revanced_music_youtube_cookies_title">"YouTube-Cookies"</string>
+    <string name="revanced_music_youtube_cookies_toast_cleared">"YouTube: Cookies gelöscht"</string>
+    <string name="revanced_music_youtube_cookies_toast_invalid">"YouTube: ungültige Cookies – bitte überprüfen und erneut versuchen"</string>
+    <string name="revanced_music_youtube_cookies_toast_saved">"YouTube: Cookies gespeichert"</string>
     <string name="revanced_reset_to_default_toast">"Auf Standardwerte zurücksetzen"</string>
     <string name="revanced_restart_first_run">"Starte die App neu, um die Einrichtung abzuschließen"</string>
+    <string name="revanced_romanize_language_default">"Automatisch"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Dislikes sind nicht verfügbar (Limit der Client-API)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Dislikes sind nicht verfügbar (Status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Dislikes sind vorübergehend nicht verfügbar (API Timeout)"</string>
     <string name="revanced_ryd_failure_generic">"Dislikes sind nicht verfügbar (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Vom Ersteller deaktiviert"</string>
+    <string name="revanced_sb_new_segment_choose_category">"Wähle die Segmentkategorie"</string>
+    <string name="revanced_sb_new_segment_confirm_submit">"Absenden"</string>
+    <string name="revanced_sb_new_segment_start_is_before_end">"Start muss vor dem Ende sein"</string>
+    <string name="revanced_sb_new_segment_title">"Neues SponsorBlock Segment"</string>
     <string name="revanced_sb_segments_filler">"Abschweifung / Witze"</string>
     <string name="revanced_sb_segments_filler_sum">"Tangentiale Szenen oder Witze, die nicht erforderlich sind, um den Hauptinhalt des Videos zu verstehen. Enthält keine Segmente, die Kontext oder Hintergrunddetails liefern"</string>
     <string name="revanced_sb_segments_hook">"Hook / Begrüßungen"</string>
@@ -543,9 +556,12 @@
     <string name="revanced_settings_import_copy">"Kopieren"</string>
     <string name="revanced_settings_import_reset">"RVX-Einstellungen auf Standardwerte zurückgesetzt"</string>
     <string name="revanced_settings_reset">"Zurücksetzen"</string>
+    <string name="revanced_settings_save">"Speichern"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Ungültige Spoof App Version: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Die App-Version wird als ältere Version vorgetäuscht\n\nDadurch ändern sich das Erscheinungsbild und die Funktionen der App, es können jedoch unbekannte Nebeneffekte auftreten\n\nSollte die Funktion später deaktiviert werden, wird empfohlen, die App-Daten zu löschen, um Fehler in der Benutzeroberfläche zu vermeiden"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"JavaScript clients may experience a slight delay in starting the video due to the requirement to decode the n-sig pattern\n\nOccasionally, the n-sig pattern fails to be decoded, causing the video to start late or the video stream to stutter\n\nThis can be easily resolved by clicking the \'Reload video button\' in the player to reload the video\n\n(Prerequisites: Both \'Show reload video button\' and \'Always show reload video button\' are enabled)\n\nAmong JavaScript clients, the recommended client is TV"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Derzeit bei \'Android VR\' angemeldet"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Das Deaktivieren dieser Einstellung kann Wiedergabeprobleme verursachen"</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike stellt die Anzahl der Dislikes wieder her, die YouTube im Jahr 2021 versteckt hat. Die Zahlen stammen aus Daten, die vor der Entfernung archiviert wurden, und werden für neuere Videos aus den Stimmen seiner Nutzer geschätzt, sind also ungefähr und werden alle paar Tage aktualisiert
 
@@ -602,13 +618,13 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
     <string name="sb_skip_ignore">Deaktivieren</string>
     <string name="sb_toast_on_connection_error">Verbindungsfehler-Benachrichtigungen anzeigen</string>
     <string name="section_about_title">Über</string>
-    <string name="section_morphe_music_crossfade_about_title">Über</string>
-    <string name="section_morphe_music_lyrics_section_display_title">Anzeige</string>
-    <string name="section_morphe_music_lyrics_section_panel_title">Leiste</string>
-    <string name="section_morphe_music_lyrics_section_sync_title">Synchronisation</string>
-    <string name="section_morphe_music_lyrics_source_title">Textdienst</string>
-    <string name="section_morphe_settings_music_lyrics_metadata_title">Filter</string>
+    <string name="section_revanced_music_crossfade_about_title">Über</string>
+    <string name="section_revanced_music_lyrics_section_display_title">Anzeige</string>
+    <string name="section_revanced_music_lyrics_section_panel_title">Leiste</string>
+    <string name="section_revanced_music_lyrics_section_sync_title">Synchronisation</string>
+    <string name="section_revanced_music_lyrics_source_title">Textdienst</string>
     <string name="section_revanced_sb_diff_segments">Segmentverhalten ändern</string>
+    <string name="section_revanced_settings_music_lyrics_metadata_title">Filter</string>
     <string name="settings_menu_filter_screen">Filter für das Einstellungsmenü</string>
     <string name="settings_menu_filter_screen_summary">Elemente auf dem Bildschirm der Standard-App-Einstellungen anhand ihres sichtbaren Namens ausblenden</string>
     <string name="settings_menu_filter_strings">"Filter für das Einstellungsmenü"</string>

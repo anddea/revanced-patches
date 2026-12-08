@@ -15,8 +15,8 @@ class DuplicateStringTests(TestCase):
     def test_only_exact_blacklisted_group_is_allowed(self) -> None:
         """Report ordinary duplicates and additions to an otherwise allowed group."""
         allowed = {
-            "morphe_music_lyrics_rime_dict_title": "Rime Wordlist",
-            "morphe_music_lyrics_romanization_provider_rime": "Rime Wordlist",
+            "revanced_music_lyrics_rime_dict_title": "Rime Wordlist",
+            "revanced_music_lyrics_romanization_provider_rime": "Rime Wordlist",
         }
         cases: tuple[tuple[dict[str, str], dict[str, list[str]]], ...] = (
             (allowed, {}),

@@ -108,13 +108,13 @@ public final class DeArrowAccountRequest {
             if (responseCode == Requester.HTTP_STATUS_CODE_SUCCESS) {
                 return null;
             }
-            return YouTubeSettingsStrings.INSTANCE.morpheDearrowAccountUsernameChangeError(String.valueOf(responseCode), responseMessage);
+            return YouTubeSettingsStrings.INSTANCE.revancedDearrowAccountUsernameChangeError(String.valueOf(responseCode), responseMessage);
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not change DeArrow username", ex);
-            return YouTubeSettingsStrings.INSTANCE.morpheDearrowAccountUsernameChangeError(String.valueOf(0), ex.getMessage());
+            return YouTubeSettingsStrings.INSTANCE.revancedDearrowAccountUsernameChangeError(String.valueOf(0), ex.getMessage());
         } catch (Exception ex) {
             Logger.printException(() -> "setUsername failure", ex);
-            return YouTubeSettingsStrings.INSTANCE.morpheDearrowAccountUsernameChangeError(String.valueOf(0), ex.getMessage());
+            return YouTubeSettingsStrings.INSTANCE.revancedDearrowAccountUsernameChangeError(String.valueOf(0), ex.getMessage());
         }
     }
 

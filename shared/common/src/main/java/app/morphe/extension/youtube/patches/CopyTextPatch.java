@@ -319,7 +319,7 @@ public final class CopyTextPatch {
                         : isShownText(itemText, title) ? title
                         : null;
                 if (fullTitle != null) {
-                    setTouchedText(fullTitle, YouTubeSettingsStrings.INSTANCE::getMorpheCopyVideoTitleSuccess, false);
+                    setTouchedText(fullTitle, YouTubeSettingsStrings.INSTANCE::getRevancedCopyVideoTitleSuccess, false);
                     return true;
                 }
             }
@@ -330,7 +330,7 @@ public final class CopyTextPatch {
                     comment = findShownText(itemText, commentTexts.keySet());
                 }
                 if (comment != null) {
-                    setTouchedText(comment, YouTubeSettingsStrings.INSTANCE::getMorpheCopyCommentsSuccess, false);
+                    setTouchedText(comment, YouTubeSettingsStrings.INSTANCE::getRevancedCopyCommentsSuccess, false);
                     return true;
                 }
             }
@@ -370,13 +370,13 @@ public final class CopyTextPatch {
         try {
             Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                     context,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheCopySelectTextDialogTitle(), // Title.
+                    YouTubeSettingsStrings.INSTANCE.getRevancedCopySelectTextDialogTitle(), // Title.
                     text, // Message.
                     null, // No EditText.
-                    YouTubeSettingsStrings.INSTANCE.getMorpheCopySelectTextCopyAll(), // OK button text.
+                    YouTubeSettingsStrings.INSTANCE.getRevancedCopySelectTextCopyAll(), // OK button text.
                     () -> {
                         Utils.setClipboard(text);
-                        Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheCopySelectTextSuccess());
+                        Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedCopySelectTextSuccess());
                     },
                     () -> {}, // Cancel button action (dismiss only).
                     null, // No neutral button.

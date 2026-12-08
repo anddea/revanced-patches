@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger("xml_tools")
 
 BLACKLIST: set[frozenset[str]] = {
-    frozenset({"morphe_music_lyrics_rime_dict_title", "morphe_music_lyrics_romanization_provider_rime"}),
+    frozenset({"revanced_music_lyrics_rime_dict_title", "revanced_music_lyrics_romanization_provider_rime"}),
 }
 
 

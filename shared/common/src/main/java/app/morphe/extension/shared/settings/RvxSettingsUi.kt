@@ -4,7 +4,6 @@ import android.content.Context
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -100,23 +99,10 @@ object RvxSettingsUi {
         }
     }
 
-    /** Step the currently selected thumb through the slider's existing save and range logic. */
+    /** Hold a slider's thumb still to move it one step per finger width. */
     @JvmStatic
     @Export
-    fun addSliderSteps(ui: Ui, bundle: String, content: LinearLayout, slider: SliderView) {
-        if (!owns(bundle)) return
-        PreciseSlider.install(slider, ui)
-        val value = content.getChildAt(content.childCount - 1) as? TextView ?: return
-        content.removeView(value)
-        content.addView(LinearLayout(content.context).apply {
-            gravity = Gravity.CENTER
-            addView(ui.button("−") {
-                slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_BACKWARD, null)
-            })
-            addView(value, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            addView(ui.button("+") {
-                slider.performAccessibilityAction(AccessibilityNodeInfo.ACTION_SCROLL_FORWARD, null)
-            })
-        })
+    fun installPreciseSlider(ui: Ui, bundle: String, slider: SliderView) {
+        if (owns(bundle)) PreciseSlider.install(slider, ui)
     }
 }

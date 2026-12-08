@@ -32,7 +32,7 @@ import app.morphe.extension.shared.utils.Utils;
 
 /** Microsoft's voice list plus the last successfully downloaded disk copy. */
 final class EdgeTtsVoiceRepository {
-    private static final String PREFS = "morphe_vot_edge_voices";
+    private static final String PREFS = "revanced_vot_edge_voices";
     private static final String KEY_CATALOG = "catalog";
     private static final String KEY_FETCHED_AT = "fetched_at";
     private static final long CACHE_TTL_MS = 24L * 60 * 60 * 1_000;

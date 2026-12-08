@@ -68,6 +68,7 @@ import app.reseam.patch.before
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.DexClass
 import app.reseam.patch.dex.Method
+import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.isSet
 import app.reseam.patch.dex.methodRef
@@ -92,6 +93,7 @@ private data class FlatBufferElementReferences(
     val elementClass: String,
     val elementField: FieldRef,
     val byteBufferField: FieldRef,
+    val tablePositionField: FieldRef,
 )
 
 private data class EmptyComponent(
@@ -175,7 +177,7 @@ private fun PatchRuntime.hookLitho(isYouTubeMusic: Boolean) {
                 check(elements.size < 2) { "Found multiple FlatBuffer implementations" }
                 checkNotNull(elements.singleOrNull()) { "Could not find the FlatBuffer implementation" }
             }
-            flatBufferElement(elementClass, elementFields.single(), flatBufferBaseClass)
+            flatBufferElement(elementClass, elementFields.single(), flatBufferBaseClass, protobufBufferLegacy)
         } else {
             null
         },
@@ -396,11 +398,15 @@ private fun flatBufferElement(
     elementClass: DexClass,
     elementField: FieldRef,
     bufferClass: DexClass,
+    reset: MethodTarget = byteBufferFingerprint,
 ): FlatBufferElementReferences {
     val byteBufferField = bufferClass.fields.single { it.fieldType == "Ljava/nio/ByteBuffer;" }.ref
     elementClass.makePublic(elementField)
     bufferClass.makePublic(byteBufferField)
-    return FlatBufferElementReferences(elementClass.descriptor, elementField, byteBufferField)
+    // The first int store in __reset(int, ByteBuffer) is the current table position.
+    val tablePositionField = reset.method.instructions.first { it.opcode == Opcode.IPUT }.fieldRef!!
+    bufferClass.makePublic(tablePositionField)
+    return FlatBufferElementReferences(elementClass.descriptor, elementField, byteBufferField, tablePositionField)
 }
 
 private fun DexClass.makePublic(field: FieldRef) {
@@ -417,6 +423,14 @@ private fun implementElementBuffers(encode: MethodTarget?, flat: FlatBufferEleme
             }
         }
         returnNull()
+    }
+    LithoBridge.flatBufferPosition.implement {
+        if (flat != null) {
+            whenInstanceOf(param(0), flat.elementClass) {
+                returnValue(param(0).cast(flat.elementClass).field(flat.elementField).field(flat.tablePositionField))
+            }
+        }
+        returnValue(int(-1))
     }
     LithoBridge.flatBuffer.implement {
         if (flat != null) {

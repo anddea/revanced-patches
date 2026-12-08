@@ -34,10 +34,10 @@ public final class SettingsMenuFilterPicker {
     @Export
     public static void show(Context context) {
         Ui ui = BrandUi.of(context);
-        ListScreen screen = ui.listScreen(SharedSettingsStrings.INSTANCE.getMorpheSettingsMenuFilterScreenTitle(), null);
+        ListScreen screen = ui.listScreen(SharedSettingsStrings.INSTANCE.getRevancedSettingsMenuFilterScreenTitle(), null);
         List<BaseSettingsMenuFilter.DiscoveredNode> tree = BaseSettingsMenuFilter.discoveredTree();
         if (tree.isEmpty()) {
-            screen.group(null, List.of(ui.listItem(SharedSettingsStrings.INSTANCE.getMorpheSettingsMenuFilterPickerEmpty()))).show();
+            screen.group(null, List.of(ui.listItem(SharedSettingsStrings.INSTANCE.getRevancedSettingsMenuFilterPickerEmpty()))).show();
             return;
         }
 

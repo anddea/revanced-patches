@@ -306,3 +306,21 @@ internal val LegacyAudioOffloadEnabledFingerprint = method("audio offload variab
         inClass(AudioOffloadVariableRateSupportedFingerprint)
         returns("Z"); params(); strings("offloadVariableRateSupported")
     }.point { invokeVirtual { params(); returns("Z") } }.callee()
+
+// Ported from Morphe's Disable video codecs patch (Copyright 2026 Morphe).
+// See NOTICE for GPLv3 Section 7 terms.
+internal val CodecSupportCheckFingerprint = method("CodecSupportCheckFingerprint") {
+    inClass(classTarget("VP9 capability class") { Vp9CapabilityFingerprint.method.classDef })
+    returns("Z")
+    param(0, "Ljava/lang/String;")
+    param(1, "Ljava/lang/String;")
+    param(2, "Z")
+    param(3, "Ljava/util/Set;")
+    param(4, "Ljava/util/Set;")
+    custom {
+        // Older YouTube versions omit the codec capability object before the final flags.
+        val types = parameterTypes
+        (types.size == 6 && types[5] == "I") ||
+            (types.size == 7 && types[5].startsWith("L") && types[6] == "I")
+    }
+}

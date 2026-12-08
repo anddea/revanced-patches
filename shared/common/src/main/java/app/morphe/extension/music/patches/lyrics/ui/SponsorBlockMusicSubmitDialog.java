@@ -166,7 +166,7 @@ final class SponsorBlockMusicSubmitDialog {
                 categoryTitles[selected[0]], null, false, false);
         categoryButton.setOnClickListener(v -> {
             final Dialog picker = CustomListDialog.createListDialog(
-                    context, MusicSettingsStrings.INSTANCE.getMorpheSbNewSegmentChooseCategory(),
+                    context, MusicSettingsStrings.INSTANCE.getRevancedSbNewSegmentChooseCategory(),
                     categoryTitles, categoryKeys, categoryKeys[selected[0]],
                     index -> {
                         selected[0] = index;
@@ -178,16 +178,16 @@ final class SponsorBlockMusicSubmitDialog {
 
         final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                MusicSettingsStrings.INSTANCE.getMorpheSbNewSegmentTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedSbNewSegmentTitle(),
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSbNewSegmentConfirmSubmit(),
+                MusicSettingsStrings.INSTANCE.getRevancedSbNewSegmentConfirmSubmit(),
                 () -> {
                     final long start = times[0];
                     final long end = times[1];
                     if (start >= end) {
                         Utils.showToastShort(
-                                MusicSettingsStrings.INSTANCE.getMorpheSbNewSegmentStartIsBeforeEnd());
+                                MusicSettingsStrings.INSTANCE.getRevancedSbNewSegmentStartIsBeforeEnd());
                         return;
                     }
                     final SegmentCategory category = CATEGORIES[selected[0]];
@@ -257,7 +257,7 @@ final class SponsorBlockMusicSubmitDialog {
                 context.getSystemService(Context.CLIPBOARD_SERVICE);
         if (clipboard != null) {
             clipboard.setPrimaryClip(ClipData.newPlainText("sponsorblock", text));
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCopied());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCopied());
         }
     }
 

@@ -84,45 +84,6 @@
     <string name="icon_custom">Tùy chỉnh</string>
     <string name="livestream_dvr">Bật DVR phát trực tiếp</string>
     <string name="livestream_dvr_summary">Cho phép tua trên mọi buổi phát trực tiếp, kể cả khi bình thường không được phép</string>
-    <string name="morphe_app_refresh_rate_default">"Mặc định"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> khung hình/giây"</string>
-    <string name="morphe_app_refresh_rate_title">"Tần số quét của ứng dụng"</string>
-    <string name="morphe_glass_menus_screen_title">Menu kính</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"Menu \'Bản âm thanh\' đã bị ẩn\n\nĐể hiển thị menu \'Bản âm thanh\', hãy thay đổi \'Giả mạo luồng phát video\' sang bất kỳ máy khách nào trừ \'Android Studio\' và \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Không giới hạn"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Không thể đăng nhập vào VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Không thể đăng nhập vào VR vì xác thực qua trang web không được chấp thuận"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 tạm thời không khả dụng"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 tạm thời không khả dụng (trạng thái <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"\'Phiên đăng nhập Android VR đã hết hạn, hãy thử đăng nhập lại vào VR"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 tạm thời không khả dụng (API đã hết thời gian chờ)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Mã đăng nhập VR không hợp lệ, hãy thử đăng nhập lại vào VR"</string>
-    <string name="morphe_oauth2_toast_reset">"Đã đăng xuất khỏi \'Android VR\'"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Tắt"</string>
-    <string name="morphe_potoken_provider_summary">"Khắc phục các sự cố phát lại bằng cách sử dụng trình cung cấp PoToken tích hợp (Thử nghiệm)\n\nNếu bạn là người dùng YouTube Premium, thì có thể không cần đến cài đặt này"</string>
-    <string name="morphe_potoken_provider_unavailable_summary">"Khắc phục các vấn đề phát lại khi sử dụng trình cung cấp PoToken tích hợp (Thử nghiệm)\n\nĐể sử dụng tính năng này, hãy tắt tùy chọn \'Giả lập luồng video\' (Spoof video streams)"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Hãy mở màn hình cài đặt mặc định của ứng dụng ít nhất một lần để tạo danh sách"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Bộ lọc menu Cài đặt"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Không thể lấy bất kỳ luồng phát nào"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' yêu cầu đăng nhập riêng. Nhấn vào đây để tiếp tục"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Để sử dụng tính năng này, hãy thay đổi \'Client mặc định\' thành \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Mã kích hoạt: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Bấm \"Mở trang web\" dưới đây để mở trang web \"Kết nối thiết bị\"\n2. Dán từ bảng nhớ tạm (hoặc gõ trực tiếp) mã kích hoạt được hiển thị ở trên\n3. Đăng nhập vào Google nếu được yêu cầu. Nếu bạn có nhiều tài khoản thì chọn tài khoản YouTube này\n4. Bấm \"Cho phép\" YouTube VR truy cập\n5. Quay lại ứng dụng sau khi nhận được thông báo \"Kết nối thiết bị thành công\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Hướng dẫn"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Đăng nhập vào \'Android VR\' có thể khắc phục sự cố phát cho một số người dùng\n\nĐể đăng nhập, hãy nhấn tiếp tục bên dưới"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Đăng xuất"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Đăng nhập vào \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Đã lưu xác thực\n\n• Các cài đặt RVX của bạn sẽ không nhập/xuất xác thực Android VR\n• Nếu ứng dụng này không được sử dụng trong 6 tháng thì Google sẽ xóa xác thực này\n• Nếu bạn thay đổi mật khẩu Google hoặc xóa bỏ cài đặt thiết bị này khỏi cài đặt Google thì cần đăng nhập lại"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Đã đăng nhập thành công"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Thất bại khi cấp mã kích hoạt"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Tùy chọn: đăng nhập vào trang web YouTube để phát video bằng tài khoản của bạn. Nhấn vào đây để tiếp tục"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Để sử dụng tính năng này, hãy thay đổi \'Client mặc định\' thành \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Hiện đang đăng nhập vào \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web cho di động\' phát các video khi chưa đăng nhập hoặc đã đăng nhập vào trang web YouTube\n\n• Khi đã đăng nhập, các video yêu cầu tài khoản có thể được phát, chẳng hạn như các video bị hạn chế độ tuổi\n• Trang đăng nhập Google sẽ mở trong ứng dụng này\n• Việc đăng nhập chỉ được sử dụng để lấy các video bạn phát\n• Việc đăng nhập chỉ được lưu trên thiết bị này\n\nĐể đăng nhập, hãy nhấn tiếp tục bên dưới"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Đăng nhập vào \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Đã lưu đăng nhập\n\n• Cài đặt RVX của bạn sẽ không nhập/xuất đăng nhập \'Web cho di động\'\n• Nếu Google kết thúc phiên đăng nhập, các video sẽ được phát ở chế độ chưa đăng nhập cho đến khi bạn đăng nhập lại\n• Đăng xuất cũng sẽ đăng xuất thiết bị này khỏi trang web YouTube"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Phiên đăng nhập Web cho di động đã hết hạn, hãy thử đăng nhập lại vào \'Web cho di động\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Đã đăng xuất khỏi \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' không khả dụng. Hãy cài đặt hoặc bật nó để đăng nhập"</string>
     <string name="potoken_provider_summary">"Khắc phục các sự cố phát lại bằng cách sử dụng trình cung cấp PoToken tích hợp (Thử nghiệm)
 
 Nếu bạn là người dùng YouTube Premium, thì có thể không cần đến cài đặt này"</string>
@@ -144,6 +105,9 @@ Giới hạn truy cập hàng ngày cho các khoá API trên gói miễn phí l�
 Nhấn vào đây để xem các bước tạo khóa API"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">Khoá YouTube Data API</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">Khoá nhà phát triển để sử dụng YouTube Data API v3</string>
+    <string name="revanced_app_refresh_rate_default">"Mặc định"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> khung hình/giây"</string>
+    <string name="revanced_app_refresh_rate_title">"Tần số quét của ứng dụng"</string>
     <string name="revanced_confirm_user_dialog_title">"Bạn có chắc chắn muốn tiếp tục không?"</string>
     <string name="revanced_debug_logs_clear_toast">"Đã xóa nhật ký gỡ lỗi"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Đã sao chép nhật ký gỡ lỗi"</string>
@@ -153,6 +117,8 @@ Nhấn vào đây để xem các bước tạo khóa API"</string>
     <string name="revanced_debug_logs_failed_to_export">"Không thể xuất nhật ký gỡ lỗi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Không tìm thấy nhật ký gỡ lỗi"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Quảng cáo toàn màn hình đã đóng"</string>
+    <string name="revanced_glass_menus_screen_title">Menu kính</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"Menu \'Bản âm thanh\' đã bị ẩn\n\nĐể hiển thị menu \'Bản âm thanh\', hãy thay đổi \'Giả mạo luồng phát video\' sang bất kỳ máy khách nào trừ \'Android Studio\' và \'Android VR Downgraded\'"</string>
     <string name="revanced_language">Ngôn ngữ thiết lập RVX</string>
     <string name="revanced_language_am">Tiếng Amharic (አማርኛ)</string>
     <string name="revanced_language_ar">Tiếng Ả Rập (العربية)</string>
@@ -212,6 +178,18 @@ Nhấn vào đây để xem các bước tạo khóa API"</string>
     <string name="revanced_language_ur">Tiếng Urdu (اردو)</string>
     <string name="revanced_language_vi">Tiếng Việt (Tiếng Việt)</string>
     <string name="revanced_language_zh">Tiếng Trung (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Không giới hạn"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Không thể đăng nhập vào VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Không thể đăng nhập vào VR vì xác thực qua trang web không được chấp thuận"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 tạm thời không khả dụng"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 tạm thời không khả dụng (trạng thái <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"\'Phiên đăng nhập Android VR đã hết hạn, hãy thử đăng nhập lại vào VR"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 tạm thời không khả dụng (API đã hết thời gian chờ)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Mã đăng nhập VR không hợp lệ, hãy thử đăng nhập lại vào VR"</string>
+    <string name="revanced_oauth2_toast_reset">"Đã đăng xuất khỏi \'Android VR\'"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Tắt"</string>
+    <string name="revanced_potoken_provider_summary">"Khắc phục các sự cố phát lại bằng cách sử dụng trình cung cấp PoToken tích hợp (Thử nghiệm)\n\nNếu bạn là người dùng YouTube Premium, thì có thể không cần đến cài đặt này"</string>
+    <string name="revanced_potoken_provider_unavailable_summary">"Khắc phục các vấn đề phát lại khi sử dụng trình cung cấp PoToken tích hợp (Thử nghiệm)\n\nĐể sử dụng tính năng này, hãy tắt tùy chọn \'Giả lập luồng video\' (Spoof video streams)"</string>
     <string name="revanced_queue_manager_queue">"Hàng chờ"</string>
     <string name="revanced_reset_to_default_toast">"Đã đặt lại giá trị về mặc định"</string>
     <string name="revanced_restart">"Khởi động lại"</string>
@@ -220,11 +198,38 @@ Nhấn vào đây để xem các bước tạo khóa API"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Tạo dự án mới&lt;/a&gt;.&lt;br&gt;2. Ấn vào &lt;b&gt;CREATE&lt;/b&gt;.&lt;br&gt;3. Đi tới &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt;.&lt;br&gt;4. Ấn vào &lt;b&gt;ENABLE&lt;/b&gt;.&lt;br&gt;5. Ấn vào &lt;b&gt;CREATE CREDENTIALS&lt;/b&gt;.&lt;br&gt;6. Chọn &lt;b&gt;Public data&lt;/b&gt;.&lt;br&gt;7. Ấn vào &lt;b&gt;NEXT&lt;/b&gt;.&lt;br&gt;8. Sao chép mã khoá API.&lt;br&gt;&lt;br&gt;※ Không nên chia sẻ mã khoá API với người khác, vì vậy chúng cũng không có mặt trong mục Nhập/Xuất cài đặt"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Tạo mã khoá"</string>
     <string name="revanced_settings_import_copy">"Sao chép"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Hãy mở màn hình cài đặt mặc định của ứng dụng ít nhất một lần để tạo danh sách"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Bộ lọc menu Cài đặt"</string>
     <string name="revanced_settings_reset">"Đặt lại"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Đã sao chép mã kích hoạt vào bảng nhớ tạm: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Không thể tạo mã xác thực"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Nhấn Đặt lại và thử lại"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Đặt lại mã xác thực và mã kích hoạt"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s đã không hoạt động vài lần liên tiếp, nhưng %2$s thì hoạt động
+
+Đặt %2$s làm máy khách mặc định?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Chuyển</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Máy khách mặc định không hoạt động</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Không thể lấy bất kỳ luồng phát nào"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' yêu cầu đăng nhập riêng. Nhấn vào đây để tiếp tục"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Để sử dụng tính năng này, hãy thay đổi \'Client mặc định\' thành \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Mã kích hoạt: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Bấm \"Mở trang web\" dưới đây để mở trang web \"Kết nối thiết bị\"\n2. Dán từ bảng nhớ tạm (hoặc gõ trực tiếp) mã kích hoạt được hiển thị ở trên\n3. Đăng nhập vào Google nếu được yêu cầu. Nếu bạn có nhiều tài khoản thì chọn tài khoản YouTube này\n4. Bấm \"Cho phép\" YouTube VR truy cập\n5. Quay lại ứng dụng sau khi nhận được thông báo \"Kết nối thiết bị thành công\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Hướng dẫn"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Đăng nhập vào \'Android VR\' có thể khắc phục sự cố phát cho một số người dùng\n\nĐể đăng nhập, hãy nhấn tiếp tục bên dưới"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Đăng xuất"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Đăng nhập vào \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Đã lưu xác thực\n\n• Các cài đặt RVX của bạn sẽ không nhập/xuất xác thực Android VR\n• Nếu ứng dụng này không được sử dụng trong 6 tháng thì Google sẽ xóa xác thực này\n• Nếu bạn thay đổi mật khẩu Google hoặc xóa bỏ cài đặt thiết bị này khỏi cài đặt Google thì cần đăng nhập lại"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Đã đăng nhập thành công"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Thất bại khi cấp mã kích hoạt"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Tùy chọn: đăng nhập vào trang web YouTube để phát video bằng tài khoản của bạn. Nhấn vào đây để tiếp tục"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Để sử dụng tính năng này, hãy thay đổi \'Client mặc định\' thành \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Hiện đang đăng nhập vào \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web cho di động\' phát các video khi chưa đăng nhập hoặc đã đăng nhập vào trang web YouTube\n\n• Khi đã đăng nhập, các video yêu cầu tài khoản có thể được phát, chẳng hạn như các video bị hạn chế độ tuổi\n• Trang đăng nhập Google sẽ mở trong ứng dụng này\n• Việc đăng nhập chỉ được sử dụng để lấy các video bạn phát\n• Việc đăng nhập chỉ được lưu trên thiết bị này\n\nĐể đăng nhập, hãy nhấn tiếp tục bên dưới"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Đăng nhập vào \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Đã lưu đăng nhập\n\n• Cài đặt RVX của bạn sẽ không nhập/xuất đăng nhập \'Web cho di động\'\n• Nếu Google kết thúc phiên đăng nhập, các video sẽ được phát ở chế độ chưa đăng nhập cho đến khi bạn đăng nhập lại\n• Đăng xuất cũng sẽ đăng xuất thiết bị này khỏi trang web YouTube"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Phiên đăng nhập Web cho di động đã hết hạn, hãy thử đăng nhập lại vào \'Web cho di động\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Đã đăng xuất khỏi \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' không khả dụng. Hãy cài đặt hoặc bật nó để đăng nhập"</string>
     <string name="revanced_webview_cookies">"Cookie"</string>
     <string name="revanced_webview_data_sync_id">"ID đồng bộ dữ liệu"</string>
     <string name="revanced_webview_toast_copy_success">"Đã sao chép <xliff:g id="arg1">%1$s</xliff:g> vào bảng nhớ tạm"</string>

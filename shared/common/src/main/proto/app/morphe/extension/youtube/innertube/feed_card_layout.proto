@@ -675,4 +675,6 @@ message CardLayoutExperiments {
     bool enableColorSampledBackground = 491718;
     // Background below the title and the metadata.
     bool enableMetadataBackground = 489259;
+    // Blurred image behind the bottom of newer server-side feed cards.
+    bool enableBlurredBottomBackground = 500561;
 }

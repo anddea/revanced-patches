@@ -81,7 +81,7 @@ def process(app: str, base_dir: Path) -> None:
     local_keys = set()
     for path, _locales in settings.string_catalogs(app, include_shared=True).values():
         for key in extract_keys(path):
-            local_keys.update((key, f"morphe_{key}", f"revanced_{key}"))
+            local_keys.update((key, f"revanced_{key}"))
 
     upstream_keys = set().union(*(extract_keys(path) for path in upstream_paths))
     missing_keys = upstream_keys - local_keys - BLACKLIST

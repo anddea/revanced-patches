@@ -48,6 +48,8 @@
 package app.morphe.patches.youtube.utils.settings
 
 import app.morphe.extension.shared.settings.BaseAppSettings
+import app.morphe.extension.shared.settings.YouTubeSharedSettings
+import app.morphe.extension.youtube.settings.GeneralSettings
 import app.morphe.extension.shared.patches.bindings.SettingsNamePatch
 import app.morphe.extension.shared.settings.preference.bindings.OpenDefaultAppSettings
 import app.morphe.patches.shared.copyResourceFile
@@ -57,6 +59,7 @@ import app.morphe.extension.shared.utils.bindings.BaseThemeUtils
 import app.morphe.extension.shared.utils.bindings.Utils
 import app.morphe.extension.youtube.patches.general.bindings.GeneralPatch
 import app.morphe.extension.youtube.patches.general.offline.bindings.OfflineScreens
+import app.morphe.extension.youtube.patches.utils.bindings.StartupCachePatch
 import app.morphe.extension.youtube.patches.utils.bindings.InitializationPatch
 import app.morphe.extension.youtube.settings.bindings.YouTubeActivityHook
 import app.morphe.patches.shared.BOLD_ICONS_FEATURE_FLAG
@@ -69,6 +72,7 @@ import app.morphe.patches.shared.settings.addSharedSettingsResources
 import app.morphe.patches.shared.settings.addTranslations
 import app.morphe.patches.shared.settings.addValues
 import app.morphe.patches.shared.settings.baseSettingsPatch
+import app.morphe.patches.shared.settings.previewAppearanceOptions
 import app.morphe.patches.youtube.YouTubePatchStrings
 import app.morphe.patches.youtube.utils.CAIRO_FRAGMENT_FEATURE_FLAG
 import app.morphe.patches.youtube.utils.cairoFragmentConfigFingerprint
@@ -303,13 +307,19 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
     settings(youtubeSettings, stored(BaseAppSettings.settingsSearchEntries))
 
     execute {
-        appEntry { SettingsMigration.moveMorpheYouTubeSettings(application) }
+        appEntry {
+            SettingsMigration.moveMorpheYouTubeSettings(application)
+            StartupCachePatch.initialize(application)
+        }
         // Settings icons come with the visual preferences icons patch, which shows them again.
         youtubeSettings.showIconsOf(emptySet())
         onAction(BaseAppSettings.defaultAppSettings) { OpenDefaultAppSettings.open(activity) }
         enableRowsLikeRvx()
         summariseRowsLikeRvx()
         reactLikeRvxRows()
+        previewAppearanceOptions(
+            YouTubeSharedSettings.customBrandingIcon, GeneralSettings.darkTheme, GeneralSettings.lightTheme, music = false,
+        )
 
         /**
          * YouTube 21.39 no longer ships the flat (non-Cairo) res/xml/settings_fragment.xml.
@@ -331,8 +341,8 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE.title) {
         resources.addSharedSettingsResources()
         mapOf(
             "drawable" to listOf(
-                "morphe_settings_screen_02_dearrow",
-                "morphe_settings_screen_02_dearrow_bold",
+                "revanced_settings_screen_02_dearrow",
+                "revanced_settings_screen_02_dearrow_bold",
                 "revanced_offline_aspect",
                 "revanced_offline_audio_track",
                 "revanced_offline_back",

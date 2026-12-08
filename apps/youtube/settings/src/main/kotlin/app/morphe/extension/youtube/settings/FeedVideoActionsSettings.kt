@@ -11,31 +11,31 @@ import app.reseam.patch.settings.text
 import app.reseam.patch.settings.toggle
 
 object FeedVideoActionsSettings : SettingsGroup(YouTubeSettingsStrings) {
-    val feedLongPressMenu by toggle(default = false, key = "morphe_feed_long_press_menu")
-    val feedWatchLaterButton by toggle(default = false, key = "morphe_feed_watch_later_button")
+    val feedLongPressMenu by toggle(default = false, key = "revanced_feed_long_press_menu")
+    val feedWatchLaterButton by toggle(default = false, key = "revanced_feed_watch_later_button")
     val feedMenuButtonDescription by
         text(
             default = "",
-            key = "morphe_feed_menu_button_description",
+            key = "revanced_feed_menu_button_description",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val postImageDownload by
         toggle(
             default = true,
-            key = "morphe_post_image_download",
+            key = "revanced_post_image_download",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val pipOverlayButton by
         toggle(
             default = false,
-            key = "morphe_pip_button_overlay",
+            key = "revanced_pip_button_overlay",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("offline_key"),
         )
     val pipFlyoutButton by
         toggle(
             default = false,
-            key = "morphe_pip_button_flyout",
+            key = "revanced_pip_button_flyout",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("offline_key"),
         )
@@ -99,13 +99,13 @@ object FeedVideoActionsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val fullscreenVideoScaleButton by
         toggle(
             default = false,
-            key = "morphe_fullscreen_video_scale_button",
+            key = "revanced_fullscreen_video_scale_button",
             icon = PreferenceIcons.icon("revanced_preference_screen_fullscreen"),
         )
     val fullscreenVideoScaleButtonFullscreenOnly by
         toggle(
             default = false,
-            key = "morphe_fullscreen_video_scale_button_fullscreen_only",
+            key = "revanced_fullscreen_video_scale_button_fullscreen_only",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val fullscreenVideoScale by
@@ -117,7 +117,7 @@ object FeedVideoActionsSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("STRETCH", YouTubeSettingsStrings.fullscreenVideoScaleStretch),
                     Choice("ZOOM", YouTubeSettingsStrings.fullscreenVideoScaleZoom),
                 ),
-            key = "morphe_fullscreen_video_scale",
+            key = "revanced_fullscreen_video_scale",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val overlayButtonSpeedDialog by

@@ -21,6 +21,7 @@ package app.morphe.patches.youtube.feed.components
 import app.morphe.extension.shared.settings.preference.bindings.UrlLink
 import app.morphe.extension.youtube.patches.components.bindings.FeedComponentsFilter
 import app.morphe.extension.youtube.patches.feed.bindings.ChannelTabs
+import app.morphe.extension.youtube.patches.feed.bindings.FeedCardBackgroundPatch
 import app.morphe.extension.youtube.patches.feed.bindings.FeedPatch
 import app.morphe.extension.youtube.settings.AisListSettings
 import app.morphe.extension.youtube.settings.FeedCarouselShelfSettings
@@ -113,6 +114,7 @@ val feedComponentsPatch = patch(HIDE_FEED_COMPONENTS.title) {
 
     execute {
         hookElement(FeedComponentsFilter.hidePageHeaderButtons)
+        hookElement(FeedCardBackgroundPatch.normalizeCardBackground)
 
 
         // region patch for hide carousel shelf, subscriptions channel section, latest videos button

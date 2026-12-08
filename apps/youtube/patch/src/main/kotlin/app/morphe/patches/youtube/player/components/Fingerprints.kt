@@ -34,7 +34,10 @@ import app.morphe.patches.youtube.utils.resourceid.videoZoomSnapIndicator
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.descriptor
 import app.reseam.patch.dex.isSet
+import app.reseam.patch.dex.methodRef
+import app.reseam.patch.dex.stringValue
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.methods
@@ -532,3 +535,33 @@ internal val nextGenWatchLayoutSpeedState = nextGenWatchLayoutSpeedStateFingerpr
     then { opcode(Opcode.MOVE_RESULT) }
     then { opcode(Opcode.IF_NEZ) }
 }.previous { opcode(Opcode.IGET_OBJECT) }.previous { opcode(Opcode.IGET_OBJECT) }
+
+/** Morphe's UI-ready dispatcher hook, including the Boolean.TRUE load in newer YouTube. */
+internal val playerPopupPanelsFingerprint = method("PlayerPopupPanelsFingerprint") {
+    flags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("V")
+    paramsLike("L", "Ljava/util/Map;", "L")
+    strings("triggered_on_ui_ready")
+    custom {
+        val readyIndex = instructions.indexOfFirst { it.stringValue == "triggered_on_ui_ready" }
+        val putIndex = (readyIndex + 1..readyIndex + 3).firstOrNull {
+            instructions.getOrNull(it)?.methodRef?.descriptor ==
+                    "Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;"
+        }
+        readyIndex in 0..6 && putIndex != null && (putIndex + 1..putIndex + 4).any {
+            instructions.getOrNull(it)?.methodRef?.descriptor == "Ljava/util/Iterator;->hasNext()Z"
+        }
+    }
+}
+
+/** 19.28 can dispatch the same startup endpoint without going through the new dispatcher. */
+internal val legacyPlayerPopupPanelsFingerprint = method("LegacyPlayerPopupPanelsFingerprint") {
+    flags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("V")
+    params("Lcom/google/android/libraries/youtube/innertube/model/WatchNextResponseModel;")
+    strings(
+        "com.google.android.libraries.youtube.innertube.endpoint.tag",
+        "sectionListController",
+        "triggered_on_ui_ready",
+    )
+}

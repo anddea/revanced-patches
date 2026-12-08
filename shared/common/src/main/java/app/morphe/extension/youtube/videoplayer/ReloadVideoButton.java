@@ -25,13 +25,13 @@ public class ReloadVideoButton {
         try {
             instance = new PlayerControlButton(
                     controlsView,
-                    "morphe_reload_video_button",
+                    "revanced_reload_video_button",
                     false,
                     () -> PlayerMoreButtonsSettings.reloadVideo.getValue() && !RootView.isAdProgressTextVisible(),
                     v -> ReloadVideoPatch.reloadVideo(),
                     null
             );
-            instance.setIcon("morphe_reload_video");
+            instance.setIcon("revanced_reload_video");
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
         }

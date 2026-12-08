@@ -47,7 +47,7 @@ public final class NativeDownloads {
                 Manifest.permission.WRITE_EXTERNAL_STORAGE) == PackageManager.PERMISSION_GRANTED) return true;
         Activity activity = Utils.getActivity();
         if (activity != null) activity.requestPermissions(new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE}, 20842);
-        Utils.showToastLong(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsStoragePermission());
+        Utils.showToastLong(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsStoragePermission());
         return false;
     }
 

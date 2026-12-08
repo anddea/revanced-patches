@@ -26,6 +26,8 @@
     <string name="custom_playback_speeds">سرعت‌های پخش سفارشی</string>
     <string name="custom_playback_speeds_summary">گزینهٔ سرعت پخش دلخواه خود را وارد کنید</string>
     <string name="dark_theme_custom_color_summary">زمانی استفاده می‌شود که گزینه «سفارشی» (Custom) انتخاب شده باشد</string>
+    <string name="enabled">پخش</string>
+    <string name="enabled_summary">دکمه Cast همچنین می‌تواند بدون تبلیغات به دستگاه‌های Cast ارسال کند و در Sonos و سایر بلندگوهای UPnP در شبکه Wi-Fi شما پخش نماید</string>
     <string name="hide_account_menu">فعال‌کردن فیلتر منوی پایین کتابخانه / شما</string>
     <string name="hide_account_menu_filter_strings">فیلتر منوی پایین کتابخانه / شما</string>
     <string name="hide_account_menu_filter_strings_summary">نام‌های منوی پایین کتابخانه / شما را که باید بر اساس آن‌ها فیلتر شود، هرکدام در یک خط وارد کنید</string>
@@ -39,16 +41,6 @@
     <string name="lyrics_caption_cookies">کوکی‌های زیرنویس</string>
     <string name="lyrics_deepl_api_key">کلید API DeepL</string>
     <string name="lyrics_translation_language">زبان ترجمه</string>
-    <string name="morphe_app_refresh_rate_default">"پیش‌فرض"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"اگر کار نکرد، MicroG را به‌اجبار ببندید"</string>
-    <string name="morphe_music_navigation_bar_glass_size_button_spacing">فاصله‌ی دکمه‌ها</string>
-    <string name="morphe_music_navigation_bar_glass_size_height">"ارتفاع"</string>
-    <string name="morphe_music_navigation_bar_glass_size_width">"حداکثر عرض"</string>
-    <string name="morphe_sb_new_segment_choose_category">"دستهٔ بخش را انتخاب کنید"</string>
-    <string name="morphe_sb_new_segment_confirm_submit">"ارسال"</string>
-    <string name="morphe_sb_new_segment_start_is_before_end">"آغاز باید پیش از پایان باشد"</string>
-    <string name="morphe_sb_new_segment_title">"بخش جدید SponsorBlock"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"خاموش‌کردن این تنظیم ممکن است باعث مشکلات پخش شود"</string>
     <string name="navigation_bar_glass">فعال‌سازی نوار پیمایش شیشه‌ای</string>
     <string name="navigation_bar_glass_button_spacing">فاصله‌ی دکمه‌ها</string>
     <string name="navigation_bar_glass_opacity_summary">سطح شفافیت نوار پیمایش شیشه‌ای را تنظیم کنید (۰ شفاف و ۱۰۰ کدر است)</string>
@@ -60,14 +52,37 @@
     <string name="remember_video_quality_last_selected_toast">اعلان‌های تغییر سرعت</string>
     <string name="remove_viewer_discretion_dialog">"حذف گفت‌وگوی هشدار بیننده"</string>
     <string name="remove_viewer_discretion_dialog_summary">این کار محدودیت سنی را دور نمی‌زند؛ فقط آن را به‌طور خودکار می‌پذیرد</string>
+    <string name="revanced_app_refresh_rate_default">"پیش‌فرض"</string>
     <string name="revanced_change_start_page_entry_explore">"کاوش"</string>
     <string name="revanced_change_start_page_entry_library">"کتابخانه"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"فیلتر سفارشی نامعتبر است: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"سرعت‌های پخش سفارشی باید کمتر از <xliff:g id="arg1">%1$s</xliff:g> باشند"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"سرعت‌های پخش سفارشی نامعتبرند"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> نصب نیست. لطفاً آن را نصب کنید"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"اگر کار نکرد، MicroG را به‌اجبار ببندید"</string>
+    <string name="revanced_music_casting_active">فعال</string>
+    <string name="revanced_music_casting_cast_device">دستگاه Cast، بدون تبلیغات</string>
+    <string name="revanced_music_casting_choose_speaker">یک بلندگو در شبکه Wi-Fi خود انتخاب کنید</string>
+    <string name="revanced_music_casting_connected">متصل شد</string>
+    <string name="revanced_music_casting_connection_failed">امکان اتصال به %s وجود ندارد</string>
+    <string name="revanced_music_casting_disconnect">قطع اتصال</string>
+    <string name="revanced_music_casting_google_cast">Google Cast</string>
+    <string name="revanced_music_casting_google_cast_summary">دستگاه‌های Chromecast، Nest و Google TV</string>
+    <string name="revanced_music_casting_searching">در حال جستجوی بلندگوها در شبکه Wi-Fi شما...</string>
+    <string name="revanced_music_casting_sheet_title">اتصال به یک دستگاه</string>
+    <string name="revanced_music_casting_speakers_header">بلندگوهای Wi-Fi</string>
+    <string name="revanced_music_casting_summary">دکمه Cast همچنین می‌تواند بدون تبلیغات به دستگاه‌های Cast ارسال کند و در Sonos و سایر بلندگوهای UPnP در شبکه Wi-Fi شما پخش نماید</string>
+    <string name="revanced_music_casting_title">پخش</string>
+    <string name="revanced_music_casting_to">در حال ارسال به %s</string>
+    <string name="revanced_music_navigation_bar_glass_size_button_spacing">فاصله‌ی دکمه‌ها</string>
+    <string name="revanced_music_navigation_bar_glass_size_height">"ارتفاع"</string>
+    <string name="revanced_music_navigation_bar_glass_size_width">"حداکثر عرض"</string>
     <string name="revanced_restart_first_run">"برای پایان راه‌اندازی، مجدداً راه‌اندازی کنید"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"توسط مالک پنهان شده است"</string>
+    <string name="revanced_sb_new_segment_choose_category">"دستهٔ بخش را انتخاب کنید"</string>
+    <string name="revanced_sb_new_segment_confirm_submit">"ارسال"</string>
+    <string name="revanced_sb_new_segment_start_is_before_end">"آغاز باید پیش از پایان باشد"</string>
+    <string name="revanced_sb_new_segment_title">"بخش جدید SponsorBlock"</string>
     <string name="revanced_sb_segments_hook">"قلاب / خوشامدگویی"</string>
     <string name="revanced_sb_segments_interaction">"یادآوری تعامل (عضویت)"</string>
     <string name="revanced_sb_segments_nomusic">"موسیقی: بخش بدون موسیقی"</string>
@@ -110,6 +125,7 @@
     <string name="revanced_settings_import_copy">"کپی"</string>
     <string name="revanced_settings_reset">"بازنشانی"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"نسخهٔ برنامه به نسخه‌ای قدیمی‌تر جعل می‌شود\n\nاین کار ظاهر و قابلیت‌های برنامه را تغییر می‌دهد، اما ممکن است عوارض جانبی ناشناخته‌ای رخ دهد\n\nاگر بعداً خاموش شد، برای جلوگیری از باگ‌های رابط کاربری توصیه می‌شود داده‌های برنامه را پاک کنید"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"خاموش‌کردن این تنظیم ممکن است باعث مشکلات پخش شود"</string>
     <string name="ryd_dislike_percentage">نمایش نپسندیدن‌ها به‌صورت درصد</string>
     <string name="ryd_estimated_like">نمایش پسندیدن‌های تخمینی</string>
     <string name="sb_category_hook">قلاب / خوشامدگویی</string>

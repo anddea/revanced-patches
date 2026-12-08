@@ -50,72 +50,72 @@ object NavigationBarSettings : SettingsGroup(MusicSettingsStrings) {
         )
     val hideNavigationBar by toggle(default = false, key = "revanced_hide_navigation_bar")
     val hideNavigationLabel by toggle(default = false, key = "revanced_hide_navigation_label")
-    val navigationBarGlass by toggle(default = false, key = "morphe_music_navigation_bar_glass")
+    val navigationBarGlass by toggle(default = false, key = "revanced_music_navigation_bar_glass")
     val navigationBarGlassOpacity by
         number(
             default = 20.0,
-            key = "morphe_music_navigation_bar_glass_opacity",
+            key = "revanced_music_navigation_bar_glass_opacity",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 100.0, 1.0, "%"),
         )
     val navigationBarGlassLight by
         toggle(
             default = false,
-            key = "morphe_music_navigation_bar_glass_light",
+            key = "revanced_music_navigation_bar_glass_light",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val navigationBarGlassHeight by
         number(
             default = 100.0,
-            key = "morphe_music_navigation_bar_glass_height",
+            key = "revanced_music_navigation_bar_glass_height",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(60.0, 160.0, 5.0, "%"),
         )
     val navigationBarGlassWidth by
         number(
             default = 100.0,
-            key = "morphe_music_navigation_bar_glass_width",
+            key = "revanced_music_navigation_bar_glass_width",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(50.0, 100.0, 5.0, "%"),
         )
     val navigationBarGlassButtonSpacing by
         number(
             default = 48.0,
-            key = "morphe_music_navigation_bar_glass_button_spacing",
+            key = "revanced_music_navigation_bar_glass_button_spacing",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(8.0, 96.0, 4.0, "dp"),
         )
     val navigationBarGlassBottomSpacing by
         number(
             default = 14.0,
-            key = "morphe_music_navigation_bar_glass_bottom_spacing",
+            key = "revanced_music_navigation_bar_glass_bottom_spacing",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 96.0, 2.0, "dp"),
         )
     val navigationBarGlassBlur by
         number(
             default = 20.0,
-            key = "morphe_music_navigation_bar_glass_blur",
+            key = "revanced_music_navigation_bar_glass_blur",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 40.0, 1.0, "dp", dialog = true),
         )
     val navigationBarGlassRim by
         number(
             default = 50.0,
-            key = "morphe_music_navigation_bar_glass_rim",
+            key = "revanced_music_navigation_bar_glass_rim",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 100.0, 5.0, "%"),
         )
     val navigationBarGlassAlbumTint by
         toggle(
             default = false,
-            key = "morphe_music_navigation_bar_glass_album_tint",
+            key = "revanced_music_navigation_bar_glass_album_tint",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val navigationBarGlassHideIndicator by
         toggle(
             default = false,
-            key = "morphe_music_navigation_bar_glass_hide_indicator",
+            key = "revanced_music_navigation_bar_glass_hide_indicator",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val replaceNavigationSamplesButton by
@@ -131,5 +131,5 @@ object NavigationBarSettings : SettingsGroup(MusicSettingsStrings) {
             icon = PreferenceIcons.icon("revanced_preference_screen_settings"),
         )
     val replaceNavigationButtonAbout by action(key = "revanced_replace_navigation_button_about")
-    val navigationBarGlassSize by action(key = "morphe_music_navigation_bar_glass_height_dialog")
+    val navigationBarGlassSize by action(key = "revanced_music_navigation_bar_glass_height_dialog")
 }

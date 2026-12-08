@@ -1,8 +1,12 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/4621
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-18.
+ * Written by lavinhoque33, 2026-11-13.
  */
 
 package app.morphe.extension.shared.ui.glass;
@@ -12,8 +16,8 @@ import android.graphics.ColorMatrix;
 import android.graphics.ColorMatrixColorFilter;
 import android.graphics.RecordingCanvas;
 import android.graphics.RenderEffect;
-import android.graphics.RenderNode;
 import android.graphics.RectF;
+import android.graphics.RenderNode;
 import android.graphics.Shader;
 import android.os.Build;
 import android.view.View;
@@ -102,40 +106,12 @@ public final class GlassBackdrop {
         canvas.drawRenderNode(node);
     }
 
-    /**
-     * Draws the sources blurred, over a background color, where they are behind the target.
-     *
-     * @param sources The views behind the target, in the order they are drawn. None may hold the target.
-     */
-    public void draw(Canvas canvas, View target, List<View> sources, @ColorInt int background) {
-        final int width = target.getWidth();
-        final int height = target.getHeight();
-        if (width <= 0 || height <= 0) return;
-
-        target.getLocationInWindow(targetLocation);
-        node.setPosition(0, 0, width, height);
-        RecordingCanvas recording = node.beginRecording(width, height);
-        try {
-            recording.drawColor(background);
-            for (View source : sources) {
-                source.getLocationInWindow(sourceLocation);
-                final int saveCount = recording.save();
-                recording.translate(sourceLocation[0] - targetLocation[0], sourceLocation[1] - targetLocation[1]);
-                source.draw(recording);
-                recording.restoreToCount(saveCount);
-            }
-        } finally {
-            node.endRecording();
-        }
-        canvas.drawRenderNode(node);
-    }
     /** Draws only the region needed for the capsule, with room to sample beyond its edges. */
     public void draw(Canvas canvas, View target, List<View> sources, RectF area, @ColorInt int background) {
         final int left = (int) Math.floor(area.left);
         final int top = (int) Math.floor(area.top);
         final int right = (int) Math.ceil(area.right);
         final int bottom = (int) Math.ceil(area.bottom);
-        if (right <= left || bottom <= top) return;
 
         target.getLocationInWindow(targetLocation);
         node.setPosition(left, top, right, bottom);

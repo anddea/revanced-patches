@@ -12,18 +12,32 @@ import app.reseam.runtime.Export;
 public final class ConfirmChanges {
 
     @Export
+    public static void playAlbumSongs() {
+        if (MiscellaneousSettings.playAlbumSongs.getValue()) {
+            MiscellaneousSettings.disableMusicVideoInAlbum.setValue(false);
+        }
+    }
+
+    @Export
+    public static void albumVideoRedirect() {
+        if (MiscellaneousSettings.disableMusicVideoInAlbum.getValue()) {
+            MiscellaneousSettings.playAlbumSongs.setValue(false);
+        }
+    }
+
+    @Export
     public static void inAppDownloads(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, MiscellaneousSettings.inAppDownloads, previous, MusicSettingsStrings.INSTANCE.getMorpheMusicInAppDownloadsUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, MiscellaneousSettings.inAppDownloads, previous, MusicSettingsStrings.INSTANCE.getRevancedMusicInAppDownloadsUserDialogMessage());
     }
 
     @Export
     public static void potokenProvider(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.potokenProvider, previous, MusicSettingsStrings.INSTANCE.getMorpheExternalPotokenProviderUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.potokenProvider, previous, MusicSettingsStrings.INSTANCE.getRevancedExternalPotokenProviderUserDialogMessage());
     }
 
     @Export
     public static void spoofVideoStreams(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.spoofVideoStreams, previous, MusicSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.spoofVideoStreams, previous, MusicSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsUserDialogMessage());
     }
 
     @Export
@@ -33,7 +47,7 @@ public final class ConfirmChanges {
 
     @Export
     public static void spoofStreamingData(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, BaseAppSettings.spoofStreamingData, previous, MusicSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, BaseAppSettings.spoofStreamingData, previous, MusicSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsUserDialogMessage());
     }
 
     @Export

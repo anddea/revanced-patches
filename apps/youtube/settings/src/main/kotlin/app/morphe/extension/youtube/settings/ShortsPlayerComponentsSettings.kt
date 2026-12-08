@@ -60,6 +60,13 @@ object ShortsPlayerComponentsSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_hide_shorts_paused_header",
             icon = PreferenceIcons.icon("revanced_disable_resuming_miniplayer"),
         )
+    val hideShortsLensButton by
+        toggle(
+            default = false,
+            key = "revanced_hide_shorts_lens_button",
+            takesEffect = TakesEffect.IMMEDIATELY,
+            icon = PreferenceIcons.icon("revanced_hide_shorts_lens_button"),
+        )
     val hideShortsPausedOverlayButtons by
         toggle(
             default = false,

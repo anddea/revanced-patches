@@ -35,7 +35,7 @@ val poTokenProviderPatch = poTokenProviderPatch(
         settings(musicSettings) { rows.sections() }
     },
     executeBlock = {
-        rows.add(CategoryType.MISC, "morphe_potoken_provider")
+        rows.add(CategoryType.MISC, "revanced_potoken_provider")
         POTOKEN_PROVIDER.markIncluded()
     }
 )

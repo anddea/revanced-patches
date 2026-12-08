@@ -200,7 +200,7 @@ public final class VotOAuthDialog {
                 YouTubeSettingsStrings.INSTANCE.getRevancedVotOauthAccountManagementTitle(),
                 null,
                 null,
-                YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrDialogReset(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrDialogReset(),
                 this::signOut,
                 () -> { /* Cancel — do nothing */ },
                 YouTubeSettingsStrings.INSTANCE.getRevancedVotOauthSwitchTokenButton(),

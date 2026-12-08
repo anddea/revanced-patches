@@ -72,6 +72,13 @@
     <string name="glass_menus_opacity">Прозрачность стекла</string>
     <string name="glass_menus_opacity_summary">Насколько сильно меню перекрывает размытый контент (0 — прозрачно, 100 — непрозрачно)</string>
     <string name="glass_menus_summary">Отображает меню и нижние панели в виде матового стекла с размытием контента за ними. Размытие доступно на Android 12 и новее. Меню остаются почти непрозрачными, если размытие недоступно ни в системе, ни в приложении</string>
+    <string name="glass_menus_video_rate">Частота обновления видеоизображения</string>
+    <string name="glass_menus_video_rate_battery_saver">Режим экономии заряда батареи</string>
+    <string name="glass_menus_video_rate_real_time">В режиме реального времени (потребляет больше заряда аккумулятора)</string>
+    <string name="glass_menus_video_rate_smooth">Плавный</string>
+    <string name="glass_menus_video_rate_static">Статические</string>
+    <string name="glass_menus_video_tint">Цветовой оттенок видео</string>
+    <string name="glass_menus_video_tint_summary">Окрашивание меню, наложенных на видео, в цвета самого видео с сохранением читаемости текста</string>
     <string name="gms_core_dialog_continue_text">"Продолжить"</string>
     <string name="gms_core_dialog_dismiss_text">"Больше не показывать"</string>
     <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"Оптимизация батареи MicroG должна быть отключена во избежание проблем\n\nОтключение оптимизации батареи для MicroG не повлияет на расход заряда\n\nНажмите кнопку «Продолжить» и разрешите изменения оптимизации"</string>
@@ -97,46 +104,8 @@
     <string name="icon_custom">Пользовательский</string>
     <string name="livestream_dvr">Включить прямую трансляцию DVR</string>
     <string name="livestream_dvr_summary">Разрешает перемотку на всех прямых трансляциях, даже на тех, которые обычно это ограничивают</string>
-    <string name="morphe_app_refresh_rate_default">"По умолчанию"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> кадр/с"</string>
-    <string name="morphe_app_refresh_rate_title">"Частота обновления приложения"</string>
-    <string name="morphe_glass_menus_screen_title">Стеклянные меню</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"Меню аудио дорожек скрыто\n\nЧтобы отобразить меню аудио дорожек, измените «Поддельные видео потоки» на любой клиент, кроме «Android Studio» и «Android VR Downgraded»"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Без ограничений"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Не удается войти в VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Невозможно войти в VR, веб-авторизация не была одобрена"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 временно недоступна"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 временно недоступен (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"Срок действия входа в \"Android VR\" истек, попробуйте войти в VR снова"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 временно недоступен (время ожидания API истекло)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Недействительный токен входа в VR, попробуйте войти в VR еще раз"</string>
-    <string name="morphe_oauth2_toast_reset">"Выход из \"Android VR\" выполнен"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Выкл"</string>
-    <string name="morphe_potoken_provider_summary">"Исправляет проблемы с воспроизведением при использовании встроенного провайдера PoToken (экспериментальная функция)\n\nЕсли у вас YouTube Premium, эта настройка может не понадобиться"</string>
-    <string name="morphe_potoken_provider_unavailable_summary">"\"Исправляет проблемы с воспроизведением с помощью встроенного поставщика PoToken (экспериментально)"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Откройте экран стандартных настроек приложения один раз, чтобы заполнить список"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Фильтр меню настроек"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Не удалось получить никаких клиентских потоков"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"Для \"Android VR\" требуется отдельный вход. Нажмите здесь, чтобы продолжить"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Чтобы использовать эту функцию, измените \"Клиент по умолчанию\" на \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код активации: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Нажмите \"Открыть вебсайт\" ниже, чтобы открыть вебсайт \"Подключить устройство\"\n2. Вставьте из буфера обмена (или введите) код активации, показанный выше\n3. Войдите в Google при необходимости. Если у вас есть несколько аккаунтов, выберите этот аккаунт YouTube\n4. Нажмите \"Разрешить доступ к YouTube VR\"\n5. Вернитесь в приложение после того, как вы увидите сообщение \"Устройство подключено\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Инструкции"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вход в \"Android VR\" может решить проблемы с воспроизведением для некоторых пользователей\n\nЧтобы войти, нажмите кнопку \"Продолжить\" ниже"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Выйти"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Войти в \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Аутентификация сохранена\n\n• В настройках RVX не будет импортироваться/экспортироваться аутентификация Android VR\n• Если это приложение не будет использоваться в течение 6 месяцев, Google удалит эту аутентификацию\n• Вам нужно будет снова войти, если вы измените пароль Google или отмените регистрацию этого устройства в настройках Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Вход выполнен успешно"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Не удалось выдать код активации"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Необязательно: войдите в свою учетную запись на сайте YouTube, чтобы воспроизводить видео. Нажмите здесь, чтобы продолжить"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Чтобы использовать эту функцию, измените «Клиент по умолчанию» на «Mobile Web»"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"В данный момент выполнен вход в \"Мобильную версию веб-сайта\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"«Mobile Web» воспроизводит видео без авторизации или с авторизацией на сайте YouTube\n\n• При авторизации можно смотреть видео, требующие наличия аккаунта, например, видео с возрастными ограничениями\n• Страница входа в Google открывается в этом приложении\n• Авторизация используется только для получения воспроизводимых видео\n• Данные авторизации сохраняются только на этом устройстве\n\nЧтобы войти, нажмите «Продолжить» ниже"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Войти в «Mobile Web»"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Вход сохранен\n\n• Настройки RVX не будут импортировать/экспортировать данные входа в «Мобильную веб-версию»\n• Если сессия Google завершится, видео будут воспроизводиться без авторизации, пока вы не войдете снова\n• Выход из системы также приведет к выходу из учетной записи на сайте YouTube на этом устройстве"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Срок действия входа в «Мобильную веб-версию» истек. Попробуйте войти в «Мобильную веб-версию» снова"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Выход из «Мобильной веб-версии» выполнен"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"«Android System WebView» недоступен. Установите или включите его, чтобы войти в систему"</string>
-    <string name="page_morphe_theme_settings_title">Настройки темы</string>
+    <string name="oauth2_refresh_token">Токен обновления OAuth2</string>
+    <string name="page_revanced_theme_settings_title">Настройки темы</string>
     <string name="potoken_provider">PoToken провайдер</string>
     <string name="potoken_provider_summary">"Исправляет проблемы с воспроизведением при использовании встроенного провайдера PoToken (экспериментальная функция)
 
@@ -162,6 +131,9 @@
 Нажмите, чтобы увидеть, как выпустить API ключ"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">Ключ \"RYU\" Data API</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">Ключ разработчика для \"RYU\" Data API v3</string>
+    <string name="revanced_app_refresh_rate_default">"По умолчанию"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> кадр/с"</string>
+    <string name="revanced_app_refresh_rate_title">"Частота обновления приложения"</string>
     <string name="revanced_confirm_user_dialog_title">"Вы, точно, хотите продолжить?"</string>
     <string name="revanced_debug_logs_clear_toast">"Журналы отладки очищены"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Журналы отладки скопированы"</string>
@@ -171,13 +143,18 @@
     <string name="revanced_debug_logs_failed_to_export">"Не удалось экспортировать журналы отладки: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Журналы отладки не найдены"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Полноэкранная реклама закрыта"</string>
+    <string name="revanced_glass_menus_screen_title">Стеклянные меню</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"Меню аудио дорожек скрыто\n\nЧтобы отобразить меню аудио дорожек, измените «Поддельные видео потоки» на любой клиент, кроме «Android Studio» и «Android VR Downgraded»"</string>
     <string name="revanced_language">Язык настроек RVX</string>
+    <string name="revanced_language_af">Африкаанс</string>
     <string name="revanced_language_am">Амхарский (አማርኛ)</string>
     <string name="revanced_language_ar">Арабский (العربية)</string>
+    <string name="revanced_language_as">Асомия</string>
     <string name="revanced_language_az">Азербайджанский (Azərbaycan)</string>
     <string name="revanced_language_be">Белорусский (беларуская)</string>
     <string name="revanced_language_bg">Болгарский (Български)</string>
     <string name="revanced_language_bn">Бенгальский (বাংলা)</string>
+    <string name="revanced_language_bs">Боснийский</string>
     <string name="revanced_language_ca">Каталонский (Català)</string>
     <string name="revanced_language_cs">Чешский (Čeština)</string>
     <string name="revanced_language_da">Датский (Dansk)</string>
@@ -187,27 +164,39 @@
     <string name="revanced_language_en">Английский (English)</string>
     <string name="revanced_language_es">Испанский (Español)</string>
     <string name="revanced_language_et">Эстонский (Eesti)</string>
+    <string name="revanced_language_eu">Баскский язык</string>
     <string name="revanced_language_fa">Персидский (فارسی)</string>
     <string name="revanced_language_fi">Финский (Suomi)</string>
     <string name="revanced_language_fr">Французский (Français)</string>
     <string name="revanced_language_ga">Ирландский (Ирландский)</string>
+    <string name="revanced_language_gl">Галисийский</string>
     <string name="revanced_language_gu">Гуджаратский (ગુજરાતી)</string>
     <string name="revanced_language_he">Ивритский (עברי)</string>
     <string name="revanced_language_hi">Хинди (हिन्दी)</string>
     <string name="revanced_language_hr">Хорватский (Hrvatski)</string>
     <string name="revanced_language_hu">Венгерский (Magyar)</string>
+    <string name="revanced_language_hy">Армянский</string>
     <string name="revanced_language_id">Индонезийский (Indonesia)</string>
+    <string name="revanced_language_is">Исландский</string>
     <string name="revanced_language_it">Итальянский (Italiano)</string>
     <string name="revanced_language_ja">Японский (日本語)</string>
+    <string name="revanced_language_ka">грузинский</string>
     <string name="revanced_language_kk">Казахский (Қазақ тілі)</string>
+    <string name="revanced_language_km">кхмерский</string>
+    <string name="revanced_language_kn">дравидийский</string>
     <string name="revanced_language_ko">Корейский (한국어)</string>
+    <string name="revanced_language_ky">Кыргызский</string>
+    <string name="revanced_language_lo">Лаосский</string>
     <string name="revanced_language_lt">Литовский (Lietuvių)</string>
     <string name="revanced_language_lv">Латышский (Latviešu)</string>
     <string name="revanced_language_mk">Македонский (Македонски)</string>
+    <string name="revanced_language_ml">малаялам</string>
     <string name="revanced_language_mn">Монгольский (Монгол)</string>
     <string name="revanced_language_mr">Маратхский (मराठी)</string>
     <string name="revanced_language_ms">Малайский (Melayu)</string>
     <string name="revanced_language_my">Бирманский (ဗမာ)</string>
+    <string name="revanced_language_nb">Норвежский (букмол)</string>
+    <string name="revanced_language_ne">непальский</string>
     <string name="revanced_language_nl">Голландский (Nederlands)</string>
     <string name="revanced_language_or">Ория (ଓଡ଼ିଆ)</string>
     <string name="revanced_language_pa">Панджабский (ਪੰਜਾਬੀ)</string>
@@ -215,6 +204,7 @@
     <string name="revanced_language_pt">Португальский (Português)</string>
     <string name="revanced_language_ro">Румынский (Română)</string>
     <string name="revanced_language_ru">Русский (Русский)</string>
+    <string name="revanced_language_si">Сингальский</string>
     <string name="revanced_language_sk">Словацкий (Slovenčina)</string>
     <string name="revanced_language_sl">Словенский (Slovenščina)</string>
     <string name="revanced_language_sq">Албанский (Shqip)</string>
@@ -228,8 +218,22 @@
     <string name="revanced_language_tr">Турецкий (Türkçe)</string>
     <string name="revanced_language_uk">Украинский (Українська)</string>
     <string name="revanced_language_ur">Урдуский (اردو)</string>
+    <string name="revanced_language_uz">На узбекском языке</string>
     <string name="revanced_language_vi">Вьетнамский (Tiếng Việt)</string>
     <string name="revanced_language_zh">Китайский (中文)</string>
+    <string name="revanced_language_zu">зулу</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Без ограничений"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Не удается войти в VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Невозможно войти в VR, веб-авторизация не была одобрена"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 временно недоступна"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 временно недоступен (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"Срок действия входа в \"Android VR\" истек, попробуйте войти в VR снова"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 временно недоступен (время ожидания API истекло)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Недействительный токен входа в VR, попробуйте войти в VR еще раз"</string>
+    <string name="revanced_oauth2_toast_reset">"Выход из \"Android VR\" выполнен"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Выкл"</string>
+    <string name="revanced_potoken_provider_summary">"Исправляет проблемы с воспроизведением при использовании встроенного провайдера PoToken (экспериментальная функция)\n\nЕсли у вас YouTube Premium, эта настройка может не понадобиться"</string>
+    <string name="revanced_potoken_provider_unavailable_summary">"\"Исправляет проблемы с воспроизведением с помощью встроенного поставщика PoToken (экспериментально)"</string>
     <string name="revanced_queue_manager_queue">"Очередь"</string>
     <string name="revanced_reset_to_default_toast">"К значениям по умолчанию"</string>
     <string name="revanced_restart">"Перезапуск"</string>
@@ -238,11 +242,41 @@
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Перейдите &lt;a href=\"<xliff:g id="arg1">%1$s</xliff:g>\"&gt;Новый проект&lt;/a&gt;.&lt;br&gt;2. Нажмите &lt;b&gt;Создать&lt;/b&gt;.&lt;br&gt;3. Перейдите &lt;a href=\"<xliff:g id="arg2">%2$s</xliff:g>\"&gt;YouTube Data API v3&lt;/a&gt;.&lt;br&gt;4. Нажмите &lt;b&gt;Включить&lt;/b&gt;.&lt;br&gt;5. Нажмите &lt;b&gt;Создать учетные данные&lt;/b&gt;.&lt;br&gt;6. Выберите &lt;b&gt;Публичные данные&lt;/b&gt;.&lt;br&gt;7. Нажмите &lt;b&gt;Далее&lt;/b&gt;.&lt;br&gt;8. Скопируйте ключ API.&lt;br&gt;&lt;br&gt;※ Ключом API нельзя поделиться, поэтому он не доступен в настройках Импорт/Экспорт"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Проблема с ключом разработчика \"RYU\" Data API v3"</string>
     <string name="revanced_settings_import_copy">"Копировать"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Откройте экран стандартных настроек приложения один раз, чтобы заполнить список"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Фильтр меню настроек"</string>
     <string name="revanced_settings_reset">"Сбросить"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_success_dialog_message">«Токен аутентификации сохранен\n\n — Токен аутентификации, выданный в ходе этого процесса, можно использовать только в YouTube (в RVX он используется для получения потоковых данных из YouTube)\n— Токен аутентификации, не используемый более 6 месяцев, будет аннулирован серверами Google\n— Если вы измените пароль, отпишете устройство в настройках аккаунта или удалите приложение, вам потребуется заново получить токен аутентификации»</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_success_dialog_title">«Вошел»</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_toast_reset">«Сброс токена аутентификации»</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Код активации скопирован в буфер обмена: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Не удалось присвоить токен аутентификации"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Нажмите Сброс и попробуйте еще раз"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Токен аутентификации и код активации сброшены"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s не сработал несколько раз подряд, а %2$s сработал
+
+Сделать %2$s клиентом по умолчанию?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Переключить</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Клиент по умолчанию не работает</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Не удалось получить никаких клиентских потоков"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"Для \"Android VR\" требуется отдельный вход. Нажмите здесь, чтобы продолжить"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Чтобы использовать эту функцию, измените \"Клиент по умолчанию\" на \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код активации: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Нажмите \"Открыть вебсайт\" ниже, чтобы открыть вебсайт \"Подключить устройство\"\n2. Вставьте из буфера обмена (или введите) код активации, показанный выше\n3. Войдите в Google при необходимости. Если у вас есть несколько аккаунтов, выберите этот аккаунт YouTube\n4. Нажмите \"Разрешить доступ к YouTube VR\"\n5. Вернитесь в приложение после того, как вы увидите сообщение \"Устройство подключено\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Инструкции"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вход в \"Android VR\" может решить проблемы с воспроизведением для некоторых пользователей\n\nЧтобы войти, нажмите кнопку \"Продолжить\" ниже"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Выйти"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Войти в \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Аутентификация сохранена\n\n• В настройках RVX не будет импортироваться/экспортироваться аутентификация Android VR\n• Если это приложение не будет использоваться в течение 6 месяцев, Google удалит эту аутентификацию\n• Вам нужно будет снова войти, если вы измените пароль Google или отмените регистрацию этого устройства в настройках Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Вход выполнен успешно"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Не удалось выдать код активации"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Необязательно: войдите в свою учетную запись на сайте YouTube, чтобы воспроизводить видео. Нажмите здесь, чтобы продолжить"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Чтобы использовать эту функцию, измените «Клиент по умолчанию» на «Mobile Web»"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"В данный момент выполнен вход в \"Мобильную версию веб-сайта\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"«Mobile Web» воспроизводит видео без авторизации или с авторизацией на сайте YouTube\n\n• При авторизации можно смотреть видео, требующие наличия аккаунта, например, видео с возрастными ограничениями\n• Страница входа в Google открывается в этом приложении\n• Авторизация используется только для получения воспроизводимых видео\n• Данные авторизации сохраняются только на этом устройстве\n\nЧтобы войти, нажмите «Продолжить» ниже"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Войти в «Mobile Web»"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Вход сохранен\n\n• Настройки RVX не будут импортировать/экспортировать данные входа в «Мобильную веб-версию»\n• Если сессия Google завершится, видео будут воспроизводиться без авторизации, пока вы не войдете снова\n• Выход из системы также приведет к выходу из учетной записи на сайте YouTube на этом устройстве"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Срок действия входа в «Мобильную веб-версию» истек. Попробуйте войти в «Мобильную веб-версию» снова"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Выход из «Мобильной веб-версии» выполнен"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"«Android System WebView» недоступен. Установите или включите его, чтобы войти в систему"</string>
     <string name="revanced_webview_cookies">"Куки"</string>
     <string name="revanced_webview_data_sync_id">"ID синхр. данных"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> в буфер обмена"</string>
@@ -253,20 +287,30 @@
     <string name="sanitize_sharing_links_summary">Удаляет параметры отслеживания запросов из общих ссылок</string>
     <string name="sanitize_sharing_links_summary_off">"Параметр отслеживания запросов не удален из ссылок для обмена"</string>
     <string name="sanitize_sharing_links_summary_on">"Параметр отслеживания запросов удален из ссылок для обмена"</string>
+    <string name="section_app_theme_title">Тема приложения</string>
+    <string name="section_rvx_settings_title">RVX Настройки</string>
+    <string name="settings_accent_color">Цвет выделения в настройках</string>
+    <string name="settings_accent_color_summary">Выберите цвет для акцентов и поверхностей в настройках RVX</string>
     <string name="settings_disable_bold_icons">Отключить жирные значки</string>
     <string name="settings_disable_bold_icons_summary">Значки не жирные</string>
     <string name="settings_disable_bold_icons_summary_off">"Значки жирные"</string>
     <string name="settings_disable_bold_icons_summary_on">"Значки не жирные"</string>
+    <string name="settings_initialized">Настройки инициализированы</string>
     <string name="settings_name">Настройки RVX</string>
     <string name="settings_new_indicator_days">Подсвечивать новые настройки</string>
     <string name="settings_new_indicator_days_off">Выкл</string>
     <string name="settings_new_indicator_days_summary">Количество дней, в течение которых точка отображается рядом с настройками и опциями, добавленными в обновлении</string>
+    <string name="settings_search_entries">Записи поиска в настройках</string>
     <string name="settings_search_history">Показать историю поиска настроек</string>
     <string name="settings_search_history_clear_all">Очистить все</string>
     <string name="settings_search_history_remove">Удалить из истории поиска</string>
     <string name="settings_search_history_summary">Сохранение недавних поисковых запросов, чтобы отображать их, когда строка поиска пуста</string>
     <string name="settings_search_history_summary_off">"История поиска настроек скрыта"</string>
     <string name="settings_search_history_summary_on">"История поиска настроек показана"</string>
+    <string name="settings_use_app_theme">Использовать цвет темы приложения</string>
+    <string name="settings_use_app_theme_summary">Подгоните цвет фона страницы настроек RVX под цвет темы приложения</string>
+    <string name="settings_winter_style">Зимний стиль</string>
+    <string name="settings_winter_style_summary">Отображать зимний логотип и падающий снег в настройках RVX в декабре и январе</string>
     <string name="show_slider_summaries">Показать сводные данные для настроек ползунка</string>
     <string name="show_slider_summaries_summary">Показывать/скрывать описания под параметрами с ползунком</string>
     <string name="show_slider_summaries_summary_off">"Сводные данные под настройками ползунка скрыты"</string>
@@ -275,11 +319,18 @@
     <string name="skip_silence_minimum_pause">Минимальная длительность паузы</string>
     <string name="skip_silence_minimum_pause_summary">Сокращаются только паузы длительностью не менее этого значения. Вступает в силу при запуске следующего видео</string>
     <string name="skip_silence_summary">Автоматически пропускает паузы тишины в аудиодорожке видео</string>
+    <string name="spoof_streaming_data">Подделка данных потоковой передачи</string>
     <string name="spoof_streaming_data_use_js">Использовать клиент JavaScript</string>
     <string name="spoof_streaming_data_use_js_summary">Клиент JavaScript используется</string>
     <string name="spoof_video_streams">Поддельные видео потоки</string>
+    <string name="spoof_video_streams_client_ids">Подделка идентификаторов клиентов видеопотоков</string>
+    <string name="spoof_video_streams_player_js_hash_value">Хеш JavaScript-кода проигрывателя</string>
+    <string name="spoof_video_streams_player_js_saved_milliseconds">Время, сохраненное с помощью JavaScript-кода проигрывателя</string>
     <string name="spoof_video_streams_player_js_variant">Вариант JavaScript плеера</string>
+    <string name="spoof_video_streams_player_js_variant_house_brand">Собственная торговая марка</string>
     <string name="spoof_video_streams_player_js_variant_phone">Телефонный</string>
+    <string name="spoof_video_streams_player_js_variant_web">Веб</string>
+    <string name="spoof_video_streams_player_js_variant_web_embed">Встраивание в веб-страницу</string>
     <string name="spoof_video_streams_sign_in_android_vr_about">Вход в \"Android VR\"</string>
     <string name="spoof_video_streams_sign_in_android_vr_about_summary">Для \"Android VR\" требуется отдельный вход. Нажмите здесь, чтобы продолжить</string>
     <string name="spoof_video_streams_sign_in_mweb_about">Вход через мобильную версию сайта</string>

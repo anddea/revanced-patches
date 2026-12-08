@@ -25,6 +25,8 @@
     <string name="custom_filter_strings_summary">Yeni cərgələrlə ayrılan, filtr üçün element yol qurucusu sətirlərinin siyahısı</string>
     <string name="custom_playback_speeds">Fərdi oynatma sürətləri</string>
     <string name="custom_playback_speeds_summary">Üstünlük verdiyiniz oynatma sürəti seçimini qeyd edin</string>
+    <string name="enabled">Yayımlama</string>
+    <string name="enabled_summary">Yayımla düyməsi həmçinin Yayımla cihazlarına reklamsız yayımlaya, həmçinin Wi-Fi şəbəkənizdəki Sonos və digər UPnP dinamiklərə axın ötürə bilər</string>
     <string name="hide_account_menu">Kitabxananı / Aşağı menyu filtrinizi aktivləşdirin</string>
     <string name="hide_account_menu_filter_strings">Kitabxana / Aşağı menyu filtriniz</string>
     <string name="hide_account_menu_filter_strings_summary">Filtrləmək üçün Kitabxana / Siz alt menyu adlarını yeni sətirlərlə ayrılmış şəkildə qeyd et</string>
@@ -39,16 +41,6 @@
     <string name="lyrics_caption_cookies">Titr bazaları</string>
     <string name="lyrics_deepl_api_key">DeepL API açarı</string>
     <string name="lyrics_translation_language">Tərcümə dili</string>
-    <string name="morphe_app_refresh_rate_default">"İlkin"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Əgər bu işləmirsə, MicroG-ni məcburi qapatmağa çalışın"</string>
-    <string name="morphe_music_navigation_bar_glass_size_button_spacing">Düymə boşluğu</string>
-    <string name="morphe_music_navigation_bar_glass_size_height">"Hündürlük"</string>
-    <string name="morphe_music_navigation_bar_glass_size_width">"Ən yüksək en"</string>
-    <string name="morphe_sb_new_segment_choose_category">"Bölüm kateqoriyasını seç"</string>
-    <string name="morphe_sb_new_segment_confirm_submit">"Təqdim et"</string>
-    <string name="morphe_sb_new_segment_start_is_before_end">"Başlanğıc sondan əvvəl olmalıdır"</string>
-    <string name="morphe_sb_new_segment_title">"Yeni SponsorBlock bölümü"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər"</string>
     <string name="navigation_bar_glass">Şüşə fəaliyyət cərgəsini aktivləşdir</string>
     <string name="navigation_bar_glass_button_spacing">Düymə boşluğu</string>
     <string name="navigation_bar_glass_opacity_summary">Şüşə fəaliyyət cərgəsinin şəffaflıq dərəcəsini tənzimlə (0 şəffaf, 100 qeyri-şəffaf)</string>
@@ -58,14 +50,37 @@
     <string name="remember_video_quality_last_selected_toast">Sürət dəyişikliyi bildirişləri</string>
     <string name="remove_viewer_discretion_dialog">"İzləyici ehtiyat pəncərəsin çıxart"</string>
     <string name="remove_viewer_discretion_dialog_summary">Bu, yaş məhdudiyyətini ötürmür. Sadəcə bunu birbaşa qəbul edir</string>
+    <string name="revanced_app_refresh_rate_default">"İlkin"</string>
     <string name="revanced_change_start_page_entry_explore">"Kəşf et"</string>
     <string name="revanced_change_start_page_entry_library">"Kitabxana"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Etibarsız fərdi filtr: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Fərdi oynatma sürətləri <xliff:g id="arg1">%1$s</xliff:g> dəyərindən az olmalıdır"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Etibarsız fərdi oynatma sürətləri"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> quraşdırılmayıb. Xahiş olunur, onu quraşdır"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Əgər bu işləmirsə, MicroG-ni məcburi qapatmağa çalışın"</string>
+    <string name="revanced_music_casting_active">İşlək</string>
+    <string name="revanced_music_casting_cast_device">Yayımla cihazı, reklamsız</string>
+    <string name="revanced_music_casting_choose_speaker">Wi-Fi şəbəkənizdəki dinamiki seç</string>
+    <string name="revanced_music_casting_connected">Qoşuldu</string>
+    <string name="revanced_music_casting_connection_failed">%s ilə əlaqə qurmaq olmadı</string>
+    <string name="revanced_music_casting_disconnect">Bağlantını kəs</string>
+    <string name="revanced_music_casting_google_cast">Google Cast</string>
+    <string name="revanced_music_casting_google_cast_summary">Chromecast, Nest və Google TV cihazları</string>
+    <string name="revanced_music_casting_searching">Wi-Fi şəbəkənizdəki dinamikləri axtarır...</string>
+    <string name="revanced_music_casting_sheet_title">Cihaza qoşul</string>
+    <string name="revanced_music_casting_speakers_header">Wi-Fi-dəki Dinamiklər</string>
+    <string name="revanced_music_casting_summary">Yayımla düyməsi həmçinin Yayımla cihazlarına reklamsız yayımlaya, həmçinin Wi-Fi şəbəkənizdəki Sonos və digər UPnP dinamiklərə axın ötürə bilər</string>
+    <string name="revanced_music_casting_title">Yayımlama</string>
+    <string name="revanced_music_casting_to">%s \'ə yayımlanır</string>
+    <string name="revanced_music_navigation_bar_glass_size_button_spacing">Düymə boşluğu</string>
+    <string name="revanced_music_navigation_bar_glass_size_height">"Hündürlük"</string>
+    <string name="revanced_music_navigation_bar_glass_size_width">"Ən yüksək en"</string>
     <string name="revanced_restart_first_run">"Tənzimləməni bitirmək üçün yenidən başlat"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Sahibi tərəfindən gizlədilib"</string>
+    <string name="revanced_sb_new_segment_choose_category">"Bölüm kateqoriyasını seç"</string>
+    <string name="revanced_sb_new_segment_confirm_submit">"Təqdim et"</string>
+    <string name="revanced_sb_new_segment_start_is_before_end">"Başlanğıc sondan əvvəl olmalıdır"</string>
+    <string name="revanced_sb_new_segment_title">"Yeni SponsorBlock bölümü"</string>
     <string name="revanced_sb_segments_filler_sum">"Videonun əsas məzmunun başa düşmək tələb olunmayan əlaqəsiz səhnələr və ya zarafatlar. Məzmun və ya arxa plan təfərrüatlarını təmin edən bölmələr daxil deyil"</string>
     <string name="revanced_sb_segments_hook">"Giriş / Salamlar"</string>
     <string name="revanced_sb_segments_hook_sum">"Yaxınlaşan video üçün danışılan kadrlar, salamlama və sağollaşma. Əlavə məzmun əlavə edən bölmələr daxil deyil"</string>
@@ -115,6 +130,7 @@
     <string name="revanced_settings_import_copy">"Köçür"</string>
     <string name="revanced_settings_reset">"Sıfırla"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Tətbiq versiyası köhnə versiyaya saxtalaşdırılacaq\n\nBu tətbiqin görünüşün və xüsusiyyətlərin dəyişdirəcək, lakin bilinməyən yan təsirlər ola bilər\n\nSonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların silmək tövsiyə olunur"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər"</string>
     <string name="ryd_dislike_percentage">Bəyənməmələri faiz nisbəti olaraq göstər</string>
     <string name="ryd_estimated_like">Təxmini bəyənmələri göstər</string>
     <string name="ryd_toast_on_connection_error">API əlçatan deyilsə ani bildirişi göstər</string>
@@ -157,4 +173,5 @@
     <string name="settings_menu_filter_strings">"Ayarlar menyusu filtri"</string>
     <string name="spoof_app_version">"Tətbiq versiyasını saxtalaşdır"</string>
     <string name="spoof_video_streams_client_type">İlkin qəbuledici</string>
+    <string name="change_share_sheet">Paylaş sətirini dəyiş</string>
 </resources>

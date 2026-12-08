@@ -12,6 +12,8 @@ package app.morphe.extension.shared.requests;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import java.util.concurrent.Callable;
 import java.util.Locale;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
@@ -39,7 +41,44 @@ public class Requester {
     public static final int HTTP_STATUS_CODE_CONFLICT = 409;
     public static final int HTTP_STATUS_CODE_TOO_MANY_REQUESTS = 429;
 
+    /**
+     * Opens connections for a scoped request, including work passed to another executor.
+     * Without an override, the existing dual-stack transport is used.
+     */
+    public interface ConnectionProvider {
+        HttpURLConnection openConnection(URL url) throws IOException;
+
+        /** In-flight readers may stop without making a network or binder call. */
+        default boolean cancelled() { return false; }
+    }
+
+    private static final ThreadLocal<ConnectionProvider> scopedConnection = new ThreadLocal<>();
+
     private Requester() {
+    }
+
+    /** Captures a request's route for work it dispatches to a different executor. */
+    @Nullable
+    public static ConnectionProvider scopedConnection() {
+        return scopedConnection.get();
+    }
+
+    public static <T> T withConnection(@Nullable ConnectionProvider provider, Callable<T> work) throws Exception {
+        if (provider == null) return work.call();
+        ConnectionProvider previous = scopedConnection.get();
+        scopedConnection.set(provider);
+        try {
+            return work.call();
+        } finally {
+            if (previous == null) scopedConnection.remove();
+            else scopedConnection.set(previous);
+        }
+    }
+
+    /** Preserves a caller's direct transport unless the request has an explicitly scoped route. */
+    public static HttpURLConnection openDirectConnection(URL url) throws IOException {
+        ConnectionProvider provider = scopedConnection.get();
+        return provider == null ? openHttpConnectionUnscoped(url) : provider.openConnection(url);
     }
 
     /**
@@ -68,6 +107,11 @@ public class Requester {
      * @see OkHttpURLConnection
      */
     public static HttpURLConnection openHttpConnection(URL url) throws IOException {
+        ConnectionProvider provider = scopedConnection.get();
+        return provider == null ? openHttpConnectionUnscoped(url) : provider.openConnection(url);
+    }
+
+    private static HttpURLConnection openHttpConnectionUnscoped(URL url) throws IOException {
         String protocol = url.getProtocol();
         if ("https".equalsIgnoreCase(protocol) || "http".equalsIgnoreCase(protocol)) {
             return new OkHttpURLConnection(url);
@@ -80,6 +124,10 @@ public class Requester {
      */
     public static HttpURLConnection openHttpConnection(String url) throws IOException {
         return openHttpConnection(new URL(url));
+    }
+
+    public static HttpURLConnection openConnection(URL url) throws IOException {
+        return openHttpConnection(url);
     }
 
     public static HttpURLConnection openConnection(String url) throws IOException {

@@ -41,8 +41,8 @@ val hideSettingsMenuFilterPatch = patch(SETTINGS_MENU_FILTER.title) {
     settings(musicSettings) { rows.sections() }
 
     execute {
-        rows.add(CategoryType.GENERAL, "morphe_settings_menu_filter_screen")
-        rows.addTextPreference(CategoryType.GENERAL, "morphe_settings_menu_filter_strings")
+        rows.add(CategoryType.GENERAL, "revanced_settings_menu_filter_screen")
+        rows.addTextPreference(CategoryType.GENERAL, "revanced_settings_menu_filter_strings")
         onAction(GeneralSettings.settingsMenuFilterScreen) { SettingsMenuFilterPicker.show(activity) }
 
         SETTINGS_MENU_FILTER.markIncluded()

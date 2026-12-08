@@ -8,6 +8,15 @@
 package app.morphe.extension.youtube.patches.components;
 
 import app.morphe.extension.youtube.settings.GeneralToolbarSettings;
+import app.morphe.extension.youtube.innertube.BrowseResponseOuterClass.BrowseTab;
+import app.morphe.extension.youtube.innertube.BrowseResponseOuterClass.TabRenderer;
+import app.morphe.extension.shared.utils.Logger;
+import app.reseam.runtime.Export;
+import app.reseam.runtime.ToggleValue;
+import com.google.protobuf.MessageLite;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import app.morphe.extension.youtube.settings.ExploreMenuComponentsSettings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -20,6 +29,12 @@ import app.morphe.extension.youtube.shared.RootView;
 public final class ExploreMenuFilter extends Filter {
 
     @Override
+    public boolean useScopedFlatBufferInLegacyBridge(String path) {
+        return path.startsWith("more_drawer.e")
+                || path.startsWith("list_item.e");
+    }
+
+    @Override
     public boolean useDirectBufferInLegacyBridge() {
         return true;
     }
@@ -27,6 +42,48 @@ public final class ExploreMenuFilter extends Filter {
     @Override
     public boolean useModernFilterDataInLegacyBridge() {
         return true;
+    }
+
+    // Ported from Morphe 92e6ea679: the Home tabs are Explore destinations too.
+    private static final Map<String, ToggleValue> EXPLORE_TABS = Map.of(
+            "ATTRIBUTE_FILTER_TYPE_MUSIC_BROAD", ExploreMenuComponentsSettings.hideMusicMenu,
+            "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_LIVE", ExploreMenuComponentsSettings.hideLiveMenu,
+            "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_PODCASTS", ExploreMenuComponentsSettings.hidePodcastsMenu,
+            "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_POSTS", ExploreMenuComponentsSettings.hidePostsMenu,
+            "ATTRIBUTE_FILTER_TYPE_BROWSE_FEED_MORE", ExploreMenuComponentsSettings.hideExploreButton);
+
+    @Export
+    public static List<Object> filterBrowseTabs(List<Object> tabs) {
+        if (tabs == null || tabs.size() <= 1) return tabs;
+        boolean hideExplore = ExploreMenuComponentsSettings.hideExploreButton.getValue();
+        if (!hideExplore && EXPLORE_TABS.values().stream().noneMatch(ToggleValue::getValue)) return tabs;
+        try {
+            List<Object> filtered = new ArrayList<>(tabs.size());
+            for (Object tab : tabs) {
+                TabRenderer renderer = BrowseTab.parseFrom(((MessageLite) tab).toByteArray()).getTabRenderer();
+                ToggleValue setting = EXPLORE_TABS.get(renderer.getTabIdentifier());
+                if (setting != null && !renderer.getSelected() && (hideExplore || setting.getValue())) continue;
+                filtered.add(tab);
+            }
+            return filtered;
+        } catch (Exception ex) {
+            Logger.printException(() -> "filterBrowseTabs failure", ex);
+            return tabs;
+        }
+    }
+
+    private record RowMatch(ByteArrayFilterGroup identity, ByteArrayFilterGroup setting) { }
+    private final List<RowMatch> drawerRows = new ArrayList<>();
+
+    private boolean isSelectedRow(byte[] buffer) {
+        RowMatch found = null;
+        for (RowMatch row : drawerRows) {
+            if (!row.identity.check(buffer).isFiltered()) continue;
+            // A parent/shared buffer identifies multiple menu entries. It cannot identify this row.
+            if (found != null) return false;
+            found = row;
+        }
+        return found != null && found.setting.isEnabled();
     }
 
     private final StringFilterGroup divider;
@@ -151,6 +208,10 @@ public final class ExploreMenuFilter extends Filter {
                 )
         );
 
+        for (ByteArrayFilterGroup group : exploreMenuGroupList) {
+            drawerRows.add(new RowMatch(new ByteArrayFilterGroup(null, group.filters), group));
+        }
+
         // The A/B layout with tabs at the top of Home has the items of the explore menu in its "More" tab.
         // Each item is an element of its own, with the icon and the destination of the item.
         moreTabItem = new StringFilterGroup(
@@ -214,13 +275,14 @@ public final class ExploreMenuFilter extends Filter {
         }
 
         if (matchedGroup == exploreMenu) {
-            return path.startsWith("more_drawer.e") && exploreMenuGroupList.check(buffer).isFiltered();
+            return path.startsWith("more_drawer.e")
+                    && isSelectedRow(buffer);
         }
 
         if (matchedGroup == moreTabItem) {
             return path.startsWith("list_item.e")
                     && ClassicSubscriptionsLayoutPatch.HOME_BROWSE_ID.equals(RootView.getBrowseId())
-                    && exploreMenuGroupList.check(buffer).isFiltered();
+                    && isSelectedRow(buffer);
         }
 
         if (matchedGroup == incognitoExploreButton) {

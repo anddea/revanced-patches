@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">הצג מכשירי שידור ללא פרסומות בתפריט השידור</string>
+    <string name="ad_free_cast_menu_summary">מציג את מכשירי השידור של רשת זו פעם שנייה בתפריט השידור, כ\"(ללא פרסומות)\". בחירה באחד מהם תפעיל את הסרטון ללא פרסומות, דרך טלפון זה</string>
     <string name="ads_channel_whitelist">רשימת היתרים למודעות בערוץ</string>
     <string name="advanced_video_quality_menu">פתח תפריט איכות מתקדם</string>
     <string name="advanced_video_quality_menu_summary">תפריט איכות סרטון מתקדם מוצג</string>
@@ -115,6 +117,8 @@
     <string name="change_youtube_header_summary">כותרת פרימיום מופעלת</string>
     <string name="change_youtube_header_summary_off">"כותרת גנרית מופעלת"</string>
     <string name="change_youtube_header_summary_on">"כותרת פרימיום מופעלת"</string>
+    <string name="codecs">מקודדי וידאו</string>
+    <string name="codecs_summary">מקודדים חדישים יותר מספקים איכות טובה יותר ורזולוציות גבוהות יותר, אך ייתכן שמכשירי שידור ישנים לא יסוגו אותם</string>
     <string name="copy_comments">העתקת תגובות</string>
     <string name="copy_comments_summary">הקש והחזק תגובה כדי להעתיק אותה</string>
     <string name="copy_select_text">בחירת טקסט מתיאורים ופוסטים</string>
@@ -915,161 +919,6 @@
     <string name="miniplayer_type_tablet">רכב</string>
     <string name="miniplayer_width_dip">גודל ברירת מחדל</string>
     <string name="miniplayer_width_dip_summary">הגדר את הגודל הראשוני על המסך, בפיקסלים</string>
-    <string name="morphe_ads_channel_whitelist_title">"רשימת היתרים למודעות בערוץ"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"הערוץ הזה כבר נמצא ברשימת החסימה של AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"הערוץ הזה כבר נמצא ברשימת האזהרות של AiSList"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"דווח"</string>
-    <string name="morphe_aislist_submit_dialog_message">"האם להגיש את <xliff:g id="arg1">%1$s</xliff:g> ל-AiSList, באמצעות הסרטון הזה כהוכחה?\n\nיש לדווח רק על ערוצים ש:\n• משתמשים בקולות AI, בוויזואליה AI, בתסריטי AI או במוזיקת AI כתוכן העיקרי שלהם\n• מייצרים תוכן בכמויות המוניות עם כלי AI ומעט עבודה אנושית\n\nאל תדווח על ערוצים שרק דנים ב-AI, או משתמשים ב-AI בחלקים מסוימים של הסרטונים שלהם\n\nהדיווחים הם ציבוריים והם נבדקים לפני שערוץ מתווסף לרשימה. הסרה אפשרית רק באמצעות בקשה ב-GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"הדיווח נכשל, בדוק את החיבור"</string>
-    <string name="morphe_aislist_submit_failed_channel">"לא ניתן למצוא את הערוץ של הסרטון הזה"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList לא הצליחה לשמור את הדיווח, נסה שוב מאוחר יותר"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"נשלחו יותר מדי דיווחים, נסה שוב מאוחר יותר"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList דחתה את הדיווח"</string>
-    <string name="morphe_aislist_submit_no_username">"הגדר שם מגיש בהגדרות מסנן ערוצי ה-AI כדי לדווח על ערוצים"</string>
-    <string name="morphe_aislist_submit_resolving">"מחפש את הערוץ…"</string>
-    <string name="morphe_aislist_submit_success">"הערוץ דווח וממתין לבדיקה"</string>
-    <string name="morphe_aislist_submit_title">"דווח על ערוץ AI"</string>
-    <string name="morphe_app_refresh_rate_default">"ברירת מחדל"</string>
-    <string name="morphe_caption_block_translation_failed">"חלק מתרגומי הכתוביות אינם זמינים. מציג כתוביות זמינות"</string>
-    <string name="morphe_caption_blocks_too_large">"שתי שפות הכתוביות אינן נכנסות בנגן זה. מציג את השפה הראשית"</string>
-    <string name="morphe_copy_comments_success">"התגובה הועתקה ללוח"</string>
-    <string name="morphe_copy_select_text_copy_all">"העתק הכל"</string>
-    <string name="morphe_copy_select_text_dialog_title">"בחר טקסט"</string>
-    <string name="morphe_copy_select_text_success">"הטקסט הועתק אל הלוח"</string>
-    <string name="morphe_copy_video_title_success">"כותרת הסרטון הועתקה ללוח"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"הקובץ שנבחר אינו תמונה נתמכת"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"תמונת סמן סרגל דילוג מותאמת אישית לא נמצאה"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"בחר תמונה או GIF מונפש מאחסון המכשיר"</string>
-    <string name="morphe_dearrow_account_connection_failure">"פרטי החשבון אינם זמינים באופן זמני"</string>
-    <string name="morphe_dearrow_account_thumbnails">"שלחת &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; תמונות ממוזערות"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"הקש כאן כדי להציג את התמונות הממוזערות שלך"</string>
-    <string name="morphe_dearrow_account_titles">"שלחת &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; כותרות"</string>
-    <string name="morphe_dearrow_account_titles_summary">"הקש כאן כדי להציג את הכותרות שלך"</string>
-    <string name="morphe_dearrow_account_username_change">"הקש כאן כדי לשנות את שם המשתמש שלך. שם המשתמש הוא זהה לזה שב-SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"לא ניתן לשנות את שם המשתמש: סטטוס: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"השירות DeArrow אינו זמין באופן זמני (קוד מצב: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"השירות DeArrow אינו זמין באופן זמני"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"האם לשלוח את הפריים ב-<xliff:g id="arg1">%1$s</xliff:g> כתמונה ממוזערת?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"הסרטון פועל. כדי לשלוח את הפריים שאתה רואה, השהה תחילה את הסרטון"</string>
-    <string name="morphe_dearrow_vote_downvoted">"הורדת הדירוג נשלחה ל-DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"לא ניתן היה לשלוח את ההצבעה (קוד סטטוס: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"לא ניתן היה לשלוח את ההצבעה. בדוק את החיבור שלך ונסה שוב"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"זה נעול, וניתן להצביע נגד רק על ידי משתמשי VIP"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"הצבעה עבור סרטון זה עדיין בתהליך. נסה שוב בעוד רגע"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow לא קיבלה את ההצבעה: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"לא ניתן היה לטעון את הכותרות והתמונות הממוזערות של סרטון זה"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> שניות"</string>
-    <string name="morphe_dearrow_vote_loading">"טוען…"</string>
-    <string name="morphe_dearrow_vote_locked">"נעול"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"תמונה ממוזערת חדשה"</string>
-    <string name="morphe_dearrow_vote_new_title">"כותרת חדשה"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"הקלד כותרת"</string>
-    <string name="morphe_dearrow_vote_no_titles">"אין עדיין כותרות. הגש כותרת כדי להיות הראשון"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"תמונה ממוזערת מקורית"</string>
-    <string name="morphe_dearrow_vote_original_title">"כותרת מקורית"</string>
-    <string name="morphe_dearrow_vote_score">"ניקוד: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"שלח"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"פריים ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"תמונות ממוזערות"</string>
-    <string name="morphe_dearrow_vote_titles">"כותרות"</string>
-    <string name="morphe_dearrow_vote_unverified">"לא מאומת"</string>
-    <string name="morphe_dearrow_vote_upvoted">"ההצבעה נשלחה ל-DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"הודעות הפוש שנשמרו נמחקו"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"הודעות פוש שנשמרו: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"ייצוא הודעות הפוש נכשל"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"הודעות הפוש יוצאו בהצלחה"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"לא נמצאו הודעות פוש שנשמרו"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"ייצוא הודעות פוש שנשמרו"</string>
-    <string name="morphe_dual_captions_enabled_title">"כתוביות דו-לשוניות"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'הרחבת משך ה-DVR לשידורים חיים\' אולי לא תהיה זמינה\n\nכדי לתקן זאת, הפעל את \'זיוף הזרמות וידאו\' ושנה את \'הלקוח המוגדר כברירת מחדל\' ל-\'TV Simply\' או \'visionOS\'"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"מאפשר לך להריץ לאחור שידורים חיים עד 7 ימים אחורה"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"נסה לסגור את MicroG בכפייה"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"הפעל מסנן לטעינת ערוצים"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"טעינת ערוצים…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• דף הבית: <xliff:g id="arg1">%1$s</xliff:g>\n• חיפוש: <xliff:g id="arg2">%2$s</xliff:g>\n• סה\"כ: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"לאפס את מונה 24 השעות האחרונות?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"לאפס את מונה הזמן הכולל?"</string>
-    <string name="morphe_live_chat_translate_copied">"ההודעה הועתקה ללוח"</string>
-    <string name="morphe_livestream_dvr_not_available">"\'הפעלת ה-DVR לשידורים חיים\' אולי לא תהיה זמינה\n\nכדי לתקן זאת, הפעל את \'זיוף הזרמות וידאו\' ושנה את \'הלקוח המוגדר כברירת מחדל\' ל-\'TV Simply\' או \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"מאפשר חיפוש בכל הזרמות החיות, גם באלו שמגבילות זאת בדרך כלל"</string>
-    <string name="morphe_music_package_name">שם החבילה של אפליקציית המוזיקה</string>
-    <string name="morphe_music_package_name_summary">שם החבילה של אפליקציית המוזיקה המותקנת שלך</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"מרווח כפתורים"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"כפתורים מוצגים: <xliff:g id="arg1">%1$d</xliff:g> מתוך <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"גובה"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"גודל סרגל ניווט מזכוכית"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"רוחב מקסימלי"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"סגנון זה עשוי שלא להיות נתמך על ידי המכשיר שלך או גרסת ה-YouTube, ועלול לגרום לבעיות פריסה או לקריסות"</string>
-    <string name="morphe_pip_button_flyout_name">"עבור לתמונה בתוך תמונה"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"כבוי"</string>
-    <string name="morphe_post_image_download_failed">"לא ניתן להוריד את התמונה"</string>
-    <string name="morphe_post_image_download_flyout">"הורדת תמונות"</string>
-    <string name="morphe_post_image_download_flyout_single">"הורדת תמונה"</string>
-    <string name="morphe_post_image_download_not_found">"לא נמצאה תמונה בפוסט זה"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> תמונות נשמרו ב-<xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"התמונה נשמרה ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"מוריד <xliff:g id="arg1">%1$s</xliff:g> תמונות…"</string>
-    <string name="morphe_post_image_download_started_single">"מוריד תמונה…"</string>
-    <string name="morphe_preferred_caption_language_summary">"בוחר אוטומטית שפת כתוביות עבור כל סרטון"</string>
-    <string name="morphe_preferred_caption_language_title">"שפת כתוביות מועדפת"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"לא מחובר"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"מזהה וידאו לא נמצא"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"תכונה זו אינה פועלת עם שידורים חיים 24/7 ושידורים אחרים שהם \'תמיד פעילים\'"</string>
-    <string name="morphe_restore_original_titles_loading">"טוען כותרת…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"הסרטון הזה כבר שמור בפלייליסט \'צפייה בהמשך\'"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"לא ניתן לשמור סרטון זה בפלייליסט \'צפייה בהמשך\'"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"שמור לצפייה מאוחרת"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"הסרטון נשמר בהצלחה בפלייליסט \'צפייה בהמשך\'"</string>
-    <string name="morphe_search_comments_applied">"שנו את סדר המיון או פתחו שוב את התגובות כדי לחפש בהן"</string>
-    <string name="morphe_search_comments_clear">"נקה"</string>
-    <string name="morphe_search_comments_cleared">"החיפוש נוקה. שנו את סדר המיון או פתחו שוב את התגובות כדי להציג את כל התגובות"</string>
-    <string name="morphe_search_comments_hint">"מילים לחיפוש"</string>
-    <string name="morphe_search_comments_title">"חיפוש תגובות"</string>
-    <string name="morphe_secondary_caption_language_summary">"מציג שפה שנייה לצד הכתוביות, ומוסיף מתג לכתוביות דו-לשוניות בתפריט הכתוביות"</string>
-    <string name="morphe_secondary_caption_language_title">"שפת כתוביות משנית"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"הכי הרבה השמעות חוזרות"</string>
-    <string name="morphe_shorts_download_flyout_title">"הורד"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• ההשמעה עשויה להסתיים שנייה אחת מוקדם"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• אם ביטול ההסתרה ייכשל, ההשמעה עלולה להיכשל"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"תפריט \'מסלול שמע\' חסר"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• אין קודק וידאו מסוג AV1"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• כפיית שמע מקורי אינה זמינה"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• מצב 360° VR אינו זמין"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• עוצמת קול יציבה אינה זמינה"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• נדרשת כניסה ל-Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"הפעלת הגדרה זו עשויה להשתמש בפענוח תוכנה של AV1\n\nהפעלת וידאו עם AV1 עלולה לגרום לגמגום או לדלוג על פריימים"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"כרגע מחובר ל-\"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"התנתק"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"כיבוי הגדרה זו עלול לגרום לבעיות השמעה"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"מגבלה: פריסות קלאסיות חוזרות לסגנון הישן של שכבת \'סרטונים נוספים\'"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"אם ההגדרה הזו כבויה, ייתכן שסרטונים ישנים לא יציגו אפשרויות איכות וידאו"</string>
-    <string name="morphe_vot_caption_language_title">"שפה"</string>
-    <string name="morphe_vot_cost_free">"חינם"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> לכל 100 שעות וידאו"</string>
-    <string name="morphe_vot_enabled_title">"תרגום דיבוב"</string>
-    <string name="morphe_vot_export_api_key_warning">"ההגדרות שלך מכילות מפתח API של OpenRouter\n\nלעולם אסור לשתף את מפתח ה-API שלך. כל מי שיש לו גישה אליו יכול להשתמש בזכויות שלך ב-OpenRouter"</string>
-    <string name="morphe_vot_http_error_message">"שירות התרגום החזיר שגיאת HTTP <xliff:g id="arg1">%1$s</xliff:g>. כתובת ה-IP שלך כנראה הוגבלה לתעבורה עד 24 שעות\n\nכדי להמשיך להשתמש בתרגומים, החלף לספק תרגום אחר בהגדרות או השתמש ב-VPN"</string>
-    <string name="morphe_vot_http_error_title">"תרגום לא זמין"</string>
-    <string name="morphe_vot_max_speech_rate_title">"קצב דיבור מקסימלי"</string>
-    <string name="morphe_vot_mymemory_error">"תרגום MyMemory נכשל (סטטוס <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"השתמשת במכסת התרגום החינמית של MyMemory להיום (5,000 תווים). הוסף דוא\"ל MyMemory בהגדרות כדי להעלות את המגבלה היומית ל-50,000 תווים, או החלף לשירות תרגום אחר"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"השתמשת במכסת התרגום של MyMemory להיום (50,000 תווים). החלף לשירות תרגום אחר או נסה שוב מחר"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"הזמן הבא זמין ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"הגיעה המגבלה היומית של MyMemory"</string>
-    <string name="morphe_vot_openrouter_credits_message">"הגיעה מגבלת האשראי שלך ב-OpenRouter. טען את היתרה שלך או הגדל את מגבלת ההוצאות של המפתח שלך ב-OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"הגיעה מגבלת האשראי של OpenRouter"</string>
-    <string name="morphe_vot_openrouter_error">"תרגום OpenRouter נכשל (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"מודל OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"הזן את מפתח ה-API של OpenRouter בהגדרות לפני בחירת ספק זה"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter לא מוגדר"</string>
-    <string name="morphe_vot_openrouter_open_website">"פתח את OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"ספק תרגום"</string>
-    <string name="morphe_vot_tts_system">"מערכת"</string>
-    <string name="morphe_vot_tts_voice_type">"קול"</string>
-    <string name="morphe_vot_voice_gender_female">"אישה"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"אישה רב לשונית"</string>
-    <string name="morphe_vot_voice_gender_male">"גבר"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"גבר רב לשוני"</string>
     <string name="navigation_bar_animations">הפעלת אנימציות של שורת הניווט</string>
     <string name="navigation_bar_animations_summary">מבצע אנימציות מעברים בעת מעבר בין כרטיסיות</string>
     <string name="navigation_bar_glass">הפעל שורת ניווט מזכוכית</string>
@@ -1101,21 +950,21 @@
     <string name="overlay_button_speed_dialog_type_custom_no_theme">מותאם אישית (ללא נושא)</string>
     <string name="override_youtube_music_buttons">עקוף את לחצני YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">פותח את אפליקציית המוזיקה המועדפת עליך במקום אפליקציית YouTube Music הרגילה</string>
-    <string name="page_morphe_captions_screen_summary">ניהול כתוביות אוטומטיות ועוגיות כתוביות</string>
-    <string name="page_morphe_captions_screen_title">כתוביות</string>
-    <string name="page_morphe_explore_menu_screen_summary">בחר אילו רכיבים יופיעו בתפריט החקירה</string>
-    <string name="page_morphe_explore_menu_screen_title">תפריט חקירה</string>
-    <string name="page_morphe_hide_aislist_screen_summary">הסתר סרטונים מערוצים שסומנו כתוכן שנוצר בבינה מלאכותית ברשימת AiSList</string>
-    <string name="page_morphe_hide_aislist_screen_title">מסנן ערוצי בינה מלאכותית</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">תרגום הודעות בצ\'אט חי ובניגון חוזר של צ\'אט חי</string>
-    <string name="page_morphe_live_chat_translate_screen_title">תרגום צ\'אט חי</string>
-    <string name="page_morphe_post_buttons_screen_summary">בחר את פריסת הכפתורים מתחת לפוסטים של הקהילה ואילו כפתורים להסתיר</string>
-    <string name="page_morphe_post_buttons_screen_title">כפתורי פוסט</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">הגדר זיוף לקוח כדי למנוע בעיות השמעה</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">זיוף זרמי וידאו</string>
+    <string name="page_revanced_captions_screen_summary">ניהול כתוביות אוטומטיות ועוגיות כתוביות</string>
+    <string name="page_revanced_captions_screen_title">כתוביות</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">מסנן מותאם אישית</string>
+    <string name="page_revanced_explore_menu_screen_summary">בחר אילו רכיבים יופיעו בתפריט החקירה</string>
+    <string name="page_revanced_explore_menu_screen_title">תפריט חקירה</string>
+    <string name="page_revanced_hide_aislist_screen_summary">הסתר סרטונים מערוצים שסומנו כתוכן שנוצר בבינה מלאכותית ברשימת AiSList</string>
+    <string name="page_revanced_hide_aislist_screen_title">מסנן ערוצי בינה מלאכותית</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">תרגום הודעות בצ\'אט חי ובניגון חוזר של צ\'אט חי</string>
+    <string name="page_revanced_live_chat_translate_screen_title">תרגום צ\'אט חי</string>
     <string name="page_revanced_overlay_button_vot_title">"תרגום דיבוב"</string>
+    <string name="page_revanced_post_buttons_screen_summary">בחר את פריסת הכפתורים מתחת לפוסטים של הקהילה ואילו כפתורים להסתיר</string>
+    <string name="page_revanced_post_buttons_screen_title">כפתורי פוסט</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">הגדר זיוף לקוח כדי למנוע בעיות השמעה</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">זיוף זרמי וידאו</string>
     <string name="patch_information_settings">"הגדרות"</string>
     <string name="pip_flyout_button">הצג תפריט תמונה בתוך תמונה</string>
     <string name="pip_overlay_button">הצג כפתור תמונה בתוך תמונה</string>
@@ -1146,7 +995,9 @@
     <string name="preferred_caption_language">שפת כתוביות מועדפת</string>
     <string name="preferred_caption_language_dialog">שפת כתוביות מועדפת</string>
     <string name="preferred_caption_language_summary">בוחר אוטומטית שפת כתוביות עבור כל סרטון</string>
+    <string name="quality">איכות וידאו</string>
     <string name="quality_auto">"אוטומטי"</string>
+    <string name="quality_summary">האיכות הגבוהה ביותר נשלחת למכשיר ה-Cast. במקרים של רשת איטית, יופעלו איכויות נמוכות יותר</string>
     <string name="quick_actions_top_margin">שוליים עליונים לפעולות מהירות</string>
     <string name="quick_actions_top_margin_summary">הגדר את השוליים העליונים של סרגל הפעולות המהירות (0-32 dp)</string>
     <string name="reload_video">הצג לחצן טעינת סרטון</string>
@@ -1175,12 +1026,50 @@
     <string name="remember_video_quality_shorts_last_selected_toast">התראות על שינוי מהירות</string>
     <string name="remove_viewer_discretion_dialog">הסר את תיבת הדו-שיח של \'שיקול דעת לצופה\'</string>
     <string name="remove_viewer_discretion_dialog_summary">פעולה זו אינה עוקפת את הגבלת הגיל. היא רק מאשרת אותה באופן אוטומטי</string>
+    <string name="restore_old_behavior">שחזור התנהגות Cast ישנה</string>
+    <string name="restore_old_behavior_summary">סשן ה-Cast נשאר מחובר בעת בחירת סרטון אחר או סגירת הנגן, כך שסרטונים ממשיכים להתנגן בטלוויזיה</string>
     <string name="restore_old_player_buttons">שחזר את סגנון כפתורי הנגן הישנים</string>
     <string name="restore_old_player_buttons_summary">מחזיר את כפתורי הנגן של הסרטון לסגנון הוויזואלי הישן והדק יותר</string>
     <string name="restore_old_settings_menus">שחזר את מסך הגדרות YouTube הישן</string>
     <string name="restore_original_titles">שחזור כותרות מקוריות</string>
     <string name="restore_original_titles_summary">מציג את כותרות הסרטונים המקוריות, את תיאורי הסרטונים ואת תיאורי הערוצים במקום אלה המתורגמים אוטומטית</string>
+    <string name="revanced_ads_channel_whitelist_title">"רשימת היתרים למודעות בערוץ"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"הערוץ הזה כבר נמצא ברשימת החסימה של AiSList"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"הערוץ הזה כבר נמצא ברשימת האזהרות של AiSList"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"דווח"</string>
+    <string name="revanced_aislist_submit_dialog_message">"האם להגיש את <xliff:g id="arg1">%1$s</xliff:g> ל-AiSList, באמצעות הסרטון הזה כהוכחה?\n\nיש לדווח רק על ערוצים ש:\n• משתמשים בקולות AI, בוויזואליה AI, בתסריטי AI או במוזיקת AI כתוכן העיקרי שלהם\n• מייצרים תוכן בכמויות המוניות עם כלי AI ומעט עבודה אנושית\n\nאל תדווח על ערוצים שרק דנים ב-AI, או משתמשים ב-AI בחלקים מסוימים של הסרטונים שלהם\n\nהדיווחים הם ציבוריים והם נבדקים לפני שערוץ מתווסף לרשימה. הסרה אפשרית רק באמצעות בקשה ב-GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"הדיווח נכשל, בדוק את החיבור"</string>
+    <string name="revanced_aislist_submit_failed_channel">"לא ניתן למצוא את הערוץ של הסרטון הזה"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList לא הצליחה לשמור את הדיווח, נסה שוב מאוחר יותר"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"נשלחו יותר מדי דיווחים, נסה שוב מאוחר יותר"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList דחתה את הדיווח"</string>
+    <string name="revanced_aislist_submit_no_username">"הגדר שם מגיש בהגדרות מסנן ערוצי ה-AI כדי לדווח על ערוצים"</string>
+    <string name="revanced_aislist_submit_resolving">"מחפש את הערוץ…"</string>
+    <string name="revanced_aislist_submit_success">"הערוץ דווח וממתין לבדיקה"</string>
+    <string name="revanced_aislist_submit_title">"דווח על ערוץ AI"</string>
+    <string name="revanced_app_refresh_rate_default">"ברירת מחדל"</string>
     <string name="revanced_cancel">"לבטל"</string>
+    <string name="revanced_caption_block_translation_failed">"חלק מתרגומי הכתוביות אינם זמינים. מציג כתוביות זמינות"</string>
+    <string name="revanced_caption_blocks_too_large">"שתי שפות הכתוביות אינן נכנסות בנגן זה. מציג את השפה הראשית"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">מציג את מכשירי השידור של רשת זו פעם שנייה בתפריט השידור, כ\"(ללא פרסומות)\". בחירה באחד מהם תפעיל את הסרטון ללא פרסומות, דרך טלפון זה</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">הצג מכשירי שידור ללא פרסומות בתפריט השידור</string>
+    <string name="revanced_cast_ad_free_casting">שידור ל-%s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 ו-AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (כל המכשירים, עד 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 ו-VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">מקודדים חדישים יותר מספקים איכות טובה יותר ורזולוציות גבוהות יותר, אך ייתכן שמכשירי שידור ישנים לא יסוגו אותם</string>
+    <string name="revanced_cast_ad_free_codecs_title">מקודדי וידאו</string>
+    <string name="revanced_cast_ad_free_failed">לא ניתן היה לשדר ל-%s</string>
+    <string name="revanced_cast_ad_free_no_streams">לא ניתן לשדר וידאו זה ללא פרסומות. שידורים חיים אינם נתמכים</string>
+    <string name="revanced_cast_ad_free_notification_channel">שידור ללא פרסומות</string>
+    <string name="revanced_cast_ad_free_pause">השהה</string>
+    <string name="revanced_cast_ad_free_play">נגן</string>
+    <string name="revanced_cast_ad_free_preparing">מכין וידאו עבור %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">האיכות הגבוהה ביותר נשלחת למכשיר ה-Cast. במקרים של רשת איטית, יופעלו איכויות נמוכות יותר</string>
+    <string name="revanced_cast_ad_free_quality_title">איכות וידאו</string>
+    <string name="revanced_cast_ad_free_stop">הפסק שידור</string>
+    <string name="revanced_cast_screen_summary">שמור על חיבור סשן השידור ושדר ללא פרסומות</string>
+    <string name="revanced_cast_screen_title">שידור</string>
     <string name="revanced_change_form_factor_user_dialog_message">"השינויים כוללים:\n\nפריסת טאבלט\n• פוסטים בקהילה מוסתרים\n• הגדרת ההשמעה בפיד אינה זמינה\n• כפתורי הרמיקס וצליל אינם זמינים בסרטונים קצרים\n• ייתכן ששכבת העל \'סרטונים נוספים\' לא תהיה זמינה\n• שורת הפעולות הישנה והלא מכווצת של הסרטון מוצגת\n• פריטים בתפריט הנשלף עשויים לא לעבוד כראוי\n\nפריסת רכב\n• הפיד מסודר לפי נושאים וערוצים\n• הגדרת ההשמעה בפיד אינה זמינה\n• כפתורי הרמיקס וצליל אינם זמינים בסרטונים קצרים\n• ייתכן ששכבת העל \'סרטונים נוספים\' לא תהיה זמינה\n• סרטונים קצרים נפתחים בנגן הרגיל\n• שורת הפעולות הישנה והלא מכווצת של הסרטון מוצגת"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"חלק מהסנאקבארים משתמשים בערכת נושא שמוגדרת בצד השרת ולא בערכת הנושא של האפליקציה\n\nשנה את צבע הרקע של הסאקבארים האלה\n\nאם יש שינויים בצד השרת, ייתכן שצבע הרק של הסנאקבר לא ישתנה"</string>
     <string name="revanced_change_start_page_entry_create">"יצירה"</string>
@@ -1193,26 +1082,106 @@
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"מינויים"</string>
     <string name="revanced_change_start_page_entry_watch_later">"לצפייה בהמשך"</string>
+    <string name="revanced_copy_comments_success">"התגובה הועתקה ללוח"</string>
     <string name="revanced_copy_error">"העתקת הטקסט נכשלה"</string>
+    <string name="revanced_copy_select_text_copy_all">"העתק הכל"</string>
+    <string name="revanced_copy_select_text_dialog_title">"בחר טקסט"</string>
+    <string name="revanced_copy_select_text_success">"הטקסט הועתק אל הלוח"</string>
+    <string name="revanced_copy_video_title_success">"כותרת הסרטון הועתקה ללוח"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"מסנן מותאם אישית לא חוקי: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"מהירויות השמעה מותאמות אישית חייבות להיות קטנות מ-<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"מהירויות הפעלה מותאמות אישית לא חוקיות"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"הקובץ שנבחר אינו תמונה נתמכת"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"תמונת סמן סרגל דילוג מותאמת אישית לא נמצאה"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"בחר תמונה או GIF מונפש מאחסון המכשיר"</string>
+    <string name="revanced_dearrow_account_connection_failure">"פרטי החשבון אינם זמינים באופן זמני"</string>
+    <string name="revanced_dearrow_account_thumbnails">"שלחת &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; תמונות ממוזערות"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"הקש כאן כדי להציג את התמונות הממוזערות שלך"</string>
+    <string name="revanced_dearrow_account_titles">"שלחת &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; כותרות"</string>
+    <string name="revanced_dearrow_account_titles_summary">"הקש כאן כדי להציג את הכותרות שלך"</string>
+    <string name="revanced_dearrow_account_username_change">"הקש כאן כדי לשנות את שם המשתמש שלך. שם המשתמש הוא זהה לזה שב-SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"לא ניתן לשנות את שם המשתמש: סטטוס: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"השירות DeArrow אינו זמין באופן זמני (קוד מצב: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"השירות DeArrow אינו זמין באופן זמני"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"האם לשלוח את הפריים ב-<xliff:g id="arg1">%1$s</xliff:g> כתמונה ממוזערת?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"הסרטון פועל. כדי לשלוח את הפריים שאתה רואה, השהה תחילה את הסרטון"</string>
+    <string name="revanced_dearrow_vote_downvoted">"הורדת הדירוג נשלחה ל-DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"לא ניתן היה לשלוח את ההצבעה (קוד סטטוס: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"לא ניתן היה לשלוח את ההצבעה. בדוק את החיבור שלך ונסה שוב"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"זה נעול, וניתן להצביע נגד רק על ידי משתמשי VIP"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"הצבעה עבור סרטון זה עדיין בתהליך. נסה שוב בעוד רגע"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow לא קיבלה את ההצבעה: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"לא ניתן היה לטעון את הכותרות והתמונות הממוזערות של סרטון זה"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> שניות"</string>
+    <string name="revanced_dearrow_vote_loading">"טוען…"</string>
+    <string name="revanced_dearrow_vote_locked">"נעול"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"תמונה ממוזערת חדשה"</string>
+    <string name="revanced_dearrow_vote_new_title">"כותרת חדשה"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"הקלד כותרת"</string>
+    <string name="revanced_dearrow_vote_no_titles">"אין עדיין כותרות. הגש כותרת כדי להיות הראשון"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"תמונה ממוזערת מקורית"</string>
+    <string name="revanced_dearrow_vote_original_title">"כותרת מקורית"</string>
+    <string name="revanced_dearrow_vote_score">"ניקוד: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"שלח"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"פריים ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"תמונות ממוזערות"</string>
+    <string name="revanced_dearrow_vote_titles">"כותרות"</string>
+    <string name="revanced_dearrow_vote_unverified">"לא מאומת"</string>
+    <string name="revanced_dearrow_vote_upvoted">"ההצבעה נשלחה ל-DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"נקה יומני איתור באגים"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"הודעות הפוש שנשמרו נמחקו"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"הודעות פוש שנשמרו: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"ייצוא הודעות הפוש נכשל"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"הודעות הפוש יוצאו בהצלחה"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"לא נמצאו הודעות פוש שנשמרו"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"ייצוא הודעות פוש שנשמרו"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"פריסת האפליקציה חוזרת לפריסה שהייתה בשימוש בעת ההתקנה הראשונה\n\nייתכן שחלק מהפריסות בצד השרת לא יחזרו\n\nהשינויים כוללים:\n• ייתכן שהצעות לסרטונים במסך מלא ישתבשו\n• רכיבים בתפריט הצף של הנגן (או הגדרות קשורות) עלולים שלא לעבוד\n• ייתכן שסעיף המוזיקה בתיאור הסרטון לא יעבוד\n• לא ניתן להסתיר פריטים בתפריט הצף של הנגן\n• מספרים רצים אינם מונפשים\n• כפתור החלפת החשבון עלול שלא להופיע בלשונית הספרייה"</string>
     <string name="revanced_dismiss_player_not_available_toast">"מזהה הסרטון אינו זמין. נא לטעון מחדש את הסרטון באופן ידני"</string>
+    <string name="revanced_dual_captions_enabled_title">"כתוביות דו-לשוניות"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\'הרחבת משך ה-DVR לשידורים חיים\' אולי לא תהיה זמינה\n\nכדי לתקן זאת, הפעל את \'זיוף הזרמות וידאו\' ושנה את \'הלקוח המוגדר כברירת מחדל\' ל-\'TV Simply\' או \'visionOS\'"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"מאפשר לך להריץ לאחור שידורים חיים עד 7 ימים אחורה"</string>
     <string name="revanced_external_downloader_empty_warning">"שם החבילה לא יכול להיות ריק"</string>
     <string name="revanced_external_downloader_not_found_title">"אפליקציה לא מותקנת"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> אינו מותקן. נא להתקין אותו"</string>
     <string name="revanced_external_downloader_other_item">"אחר"</string>
     <string name="revanced_external_downloader_other_item_hint">"הזן שם חבילה"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"לא נמצאה אפליקציה מותקנת עם שם החבילה: <xliff:g id="arg1">%1$s</xliff:g>\n\nודא ששם החבילה נכון והאפליקציה מותקנת"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"נסה לסגור את MicroG בכפייה"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"השתמש בזה אם פענוח HDR עובד אך YouTube אינו מציע HDR, כמו חלק ממכשירי HyperOS שמסתירים HLG\n\nמגבלות:\n• צבעים עשויים להיראות לא נכונים אם התצוגה אינה יכולה להציג HDR בפועל\n• הפעלה עלולה להיכשל אם המפענח אינו יכול להתמודד עם HDR\n• HDR עדיין תלוי בלקוח שמזייף זרמי וידאו"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"הפעל מסנן לטעינת ערוצים"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"טעינת ערוצים…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• דף הבית: <xliff:g id="arg1">%1$s</xliff:g>\n• חיפוש: <xliff:g id="arg2">%2$s</xliff:g>\n• סה\"כ: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"שימו לב:\n• הקפידו להזין את השם המדויק של הפריט בסבוב הקרוסלה (לדוגמה, שאל, הצבע על סרטון זה, האזן ב-YouTube Music וכו\')\n• הסתרת פריטים בסבוב הקרוסלה עלולה לגרום לתופעות לוואי בלתי צפויות\n• אם כל הפריטים בסבוב הקרוסלה מוסתרים, גם כל סעיף התגובות יוסתר"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"מילת מפתח תסתיר את כל הסרטונים: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"מילת מפתח קצרה מדי ודורשת מרכאות: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"לאפס את מונה 24 השעות האחרונות?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"לאפס את מונה הזמן הכולל?"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"הצגת דודלים של YouTube עלולה למנוע את הצגת הכותרות המותאמות אישית"</string>
     <string name="revanced_language_default">"שפת היישום"</string>
+    <string name="revanced_live_chat_translate_copied">"ההודעה הועתקה ללוח"</string>
+    <string name="revanced_livestream_dvr_not_available">"\'הפעלת ה-DVR לשידורים חיים\' אולי לא תהיה זמינה\n\nכדי לתקן זאת, הפעל את \'זיוף הזרמות וידאו\' ושנה את \'הלקוח המוגדר כברירת מחדל\' ל-\'TV Simply\' או \'visionOS\'"</string>
+    <string name="revanced_livestream_dvr_summary">"מאפשר חיפוש בכל הזרמות החיות, גם באלו שמגבילות זאת בדרך כלל"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"גודל פיקסל חייב להיות בין <xliff:g id="arg1">%1$s</xliff:g> ו-<xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">שם החבילה של אפליקציית המוזיקה</string>
+    <string name="revanced_music_package_name_summary">שם החבילה של אפליקציית המוזיקה המותקנת שלך</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"מרווח כפתורים"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"כפתורים מוצגים: <xliff:g id="arg1">%1$d</xliff:g> מתוך <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"גובה"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"גודל סרגל ניווט מזכוכית"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"רוחב מקסימלי"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"סגנון זה עשוי שלא להיות נתמך על ידי המכשיר שלך או גרסת ה-YouTube, ועלול לגרום לבעיות פריסה או לקריסות"</string>
+    <string name="revanced_pip_button_flyout_name">"עבור לתמונה בתוך תמונה"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"כבוי"</string>
+    <string name="revanced_post_image_download_failed">"לא ניתן להוריד את התמונה"</string>
+    <string name="revanced_post_image_download_flyout">"הורדת תמונות"</string>
+    <string name="revanced_post_image_download_flyout_single">"הורדת תמונה"</string>
+    <string name="revanced_post_image_download_not_found">"לא נמצאה תמונה בפוסט זה"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> תמונות נשמרו ב-<xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"התמונה נשמרה ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"מוריד <xliff:g id="arg1">%1$s</xliff:g> תמונות…"</string>
+    <string name="revanced_post_image_download_started_single">"מוריד תמונה…"</string>
+    <string name="revanced_preferred_caption_language_summary">"בוחר אוטומטית שפת כתוביות עבור כל סרטון"</string>
+    <string name="revanced_preferred_caption_language_title">"שפת כתוביות מועדפת"</string>
     <string name="revanced_queue_manager_add_to_queue">"הוסף לתור"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"הוסף לתור ופתח"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"הוסף לתור והפעל וידאו"</string>
@@ -1230,11 +1199,14 @@
     <string name="revanced_queue_manager_fetch_succeeded_create">"תור נוצר"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"הוסר מהתור"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"התור נשמר ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"מזהה וידאו לא נמצא"</string>
+    <string name="revanced_queue_manager_not_logged_in">"לא מחובר"</string>
     <string name="revanced_queue_manager_open_queue">"פתח תור"</string>
     <string name="revanced_queue_manager_remove_from_queue">"הסר מהתור"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"הסר ופתח תור"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_reload_video">"הסר וטען מחדש וידאו"</string>
     <string name="revanced_queue_manager_save_queue">"שמור תור לרשימת השמעה"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"תכונה זו אינה פועלת עם שידורים חיים 24/7 ושידורים אחרים שהם \'תמיד פעילים\'"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"גובה הצליל (Pitch) ברירת המחדל שונה ל: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"מהירות ההשמעה המוגדרת כברירת מחדל שונתה ל: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_video_quality_mobile">"סלולרית"</string>
@@ -1242,11 +1214,18 @@
     <string name="revanced_remember_video_quality_toast_shorts">"איכות <xliff:g id="arg1">%1$s</xliff:g> Shorts שונתה ל: <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_remember_video_quality_wifi">"אלחוטית"</string>
     <string name="revanced_restart_first_run">"הפעל מחדש כדי לסיים את ההגדרות"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">סשן ה-Cast נשאר מחובר בעת בחירת סרטון אחר או סגירת הנגן, כך שסרטונים ממשיכים להתנגן בטלוויזיה</string>
+    <string name="revanced_restore_old_cast_behavior_title">שחזור התנהגות Cast ישנה</string>
+    <string name="revanced_restore_original_titles_loading">"טוען כותרת…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"דיסלייקים אינם זמינים (מגבלה של לקוח API)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"דיסלייקים אינם זמינים (מצב <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"דיסלייקים אינם זמינים באופן זמני (תם פסק הזמן של ה-API)"</string>
     <string name="revanced_ryd_failure_generic">"דיסלייקים אינם זמינים (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"מוסתר על ידי הבעלים"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"הסרטון הזה כבר שמור בפלייליסט \'צפייה בהמשך\'"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"לא ניתן לשמור סרטון זה בפלייליסט \'צפייה בהמשך\'"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"שמור לצפייה מאוחרת"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"הסרטון נשמר בהצלחה בפלייליסט \'צפייה בהמשך\'"</string>
     <string name="revanced_sb_api_url_invalid">"כתובת ה-URL של ה-API אינה חוקית"</string>
     <string name="revanced_sb_general_adjusting_invalid">"ערך חייב להיות מספר חיובי"</string>
     <string name="revanced_sb_general_min_duration_invalid">"משך זמן לא חוקי"</string>
@@ -1370,21 +1349,71 @@
     <string name="revanced_sb_vote_no_segments">"אין מקטעים להצביע עבורם"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> עד <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"הצבע בעד"</string>
+    <string name="revanced_search_comments_applied">"שנו את סדר המיון או פתחו שוב את התגובות כדי לחפש בהן"</string>
+    <string name="revanced_search_comments_clear">"נקה"</string>
+    <string name="revanced_search_comments_cleared">"החיפוש נוקה. שנו את סדר המיון או פתחו שוב את התגובות כדי להציג את כל התגובות"</string>
+    <string name="revanced_search_comments_hint">"מילים לחיפוש"</string>
+    <string name="revanced_search_comments_title">"חיפוש תגובות"</string>
+    <string name="revanced_secondary_caption_language_summary">"מציג שפה שנייה לצד הכתוביות, ומוסיף מתג לכתוביות דו-לשוניות בתפריט הכתוביות"</string>
+    <string name="revanced_secondary_caption_language_title">"שפת כתוביות משנית"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"הכי הרבה השמעות חוזרות"</string>
     <string name="revanced_settings_import">"ייבוא"</string>
     <string name="revanced_settings_import_copy">"העתק"</string>
     <string name="revanced_settings_navigate_up">"ניווט למעלה"</string>
     <string name="revanced_settings_reset">"איפוס"</string>
     <string name="revanced_share_copy_url_success">"כתובת URL הועתקה אל הלוח"</string>
     <string name="revanced_share_copy_url_timestamp_success">"כתובת URL עם חותמת זמן הועתקה"</string>
+    <string name="revanced_shorts_download_flyout_title">"הורד"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"גרסת היישום תזויף לגרסה ישנה יותר\n\nזה ישנה את המראה והתכונות של היישום, אך תופעות לוואי לא ידועות עלולות להתרחש\n\nאם נכבה מאוחר יותר, מומלץ לנקות את נתוני היישום כדי למנוע באגים של ממשק המשתמש"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• ההשמעה עשויה להסתיים שנייה אחת מוקדם"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• אם ביטול ההסתרה ייכשל, ההשמעה עלולה להיכשל"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"תפריט \'מסלול שמע\' חסר"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• אין קודק וידאו מסוג AV1"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• כפיית שמע מקורי אינה זמינה"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• מצב 360° VR אינו זמין"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• עוצמת קול יציבה אינה זמינה"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• נדרשת כניסה ל-Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"הפעלת הגדרה זו עשויה להשתמש בפענוח תוכנה של AV1\n\nהפעלת וידאו עם AV1 עלולה לגרום לגמגום או לדלוג על פריימים"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"כרגע מחובר ל-\"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"התנתק"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"כיבוי הגדרה זו עלול לגרום לבעיות השמעה"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"אוטומטי"</string>
     <string name="revanced_swipe_zone_label_brightness">"בהירות"</string>
     <string name="revanced_swipe_zone_label_speed">"מהירות"</string>
     <string name="revanced_swipe_zone_label_volume">"עוצמת קול"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"אם שינוי הגדרה זו אינו נכנס לתוקף, נסה לעבור למצב פרטי"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"מגבלה: פריסות קלאסיות חוזרות לסגנון הישן של שכבת \'סרטונים נוספים\'"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"אם ההגדרה הזו כבויה, ייתכן שסרטונים ישנים לא יציגו אפשרויות איכות וידאו"</string>
+    <string name="revanced_vot_caption_language_title">"שפה"</string>
+    <string name="revanced_vot_cost_free">"חינם"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> לכל 100 שעות וידאו"</string>
+    <string name="revanced_vot_dialog_title">"תרגום דיבוב"</string>
     <string name="revanced_vot_enabled_title">"תרגום דיבוב"</string>
+    <string name="revanced_vot_export_api_key_warning">"ההגדרות שלך מכילות מפתח API של OpenRouter\n\nלעולם אסור לשתף את מפתח ה-API שלך. כל מי שיש לו גישה אליו יכול להשתמש בזכויות שלך ב-OpenRouter"</string>
+    <string name="revanced_vot_http_error_message">"שירות התרגום החזיר שגיאת HTTP <xliff:g id="arg1">%1$s</xliff:g>. כתובת ה-IP שלך כנראה הוגבלה לתעבורה עד 24 שעות\n\nכדי להמשיך להשתמש בתרגומים, החלף לספק תרגום אחר בהגדרות או השתמש ב-VPN"</string>
+    <string name="revanced_vot_http_error_title">"תרגום לא זמין"</string>
+    <string name="revanced_vot_max_speech_rate_title">"קצב דיבור מקסימלי"</string>
+    <string name="revanced_vot_mymemory_error">"תרגום MyMemory נכשל (סטטוס <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"השתמשת במכסת התרגום החינמית של MyMemory להיום (5,000 תווים). הוסף דוא\"ל MyMemory בהגדרות כדי להעלות את המגבלה היומית ל-50,000 תווים, או החלף לשירות תרגום אחר"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"השתמשת במכסת התרגום של MyMemory להיום (50,000 תווים). החלף לשירות תרגום אחר או נסה שוב מחר"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"הזמן הבא זמין ב-<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"הגיעה המגבלה היומית של MyMemory"</string>
+    <string name="revanced_vot_openrouter_credits_message">"הגיעה מגבלת האשראי שלך ב-OpenRouter. טען את היתרה שלך או הגדל את מגבלת ההוצאות של המפתח שלך ב-OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"הגיעה מגבלת האשראי של OpenRouter"</string>
+    <string name="revanced_vot_openrouter_error">"תרגום OpenRouter נכשל (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"מודל OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"הזן את מפתח ה-API של OpenRouter בהגדרות לפני בחירת ספק זה"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter לא מוגדר"</string>
+    <string name="revanced_vot_openrouter_open_website">"פתח את OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"עוצמת שמע מקורית"</string>
+    <string name="revanced_vot_translation_service_title">"ספק תרגום"</string>
     <string name="revanced_vot_translation_volume_title">"עוצמת תרגום"</string>
+    <string name="revanced_vot_tts_system">"מערכת"</string>
+    <string name="revanced_vot_tts_voice_type">"קול"</string>
+    <string name="revanced_vot_voice_gender_female">"אישה"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"אישה רב לשונית"</string>
+    <string name="revanced_vot_voice_gender_male">"גבר"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"גבר רב לשוני"</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike משחזר את מספרי הדיסלייקים ש-YouTube הסתיר ב-2021. המספרים מגיעים מנתונים שנשמרו בארכיון לפני ההסרה והם מוערכים עבור סרטונים חדשים יותר מההצבעות של משתמשיה, לכן הם מקורבים ומתעדכנים כל כמה ימים
 
 מזהה הסרטון שאתה צופה בו נשלח ל-API של Return YouTube Dislike, והלייקים והדיסלייקים שלך נשלחים באופן אנונימי כדי לשפר את ההערכות"</string>
@@ -1535,18 +1564,18 @@
     <string name="secondary_caption_language">שפת כתוביות משנית</string>
     <string name="secondary_caption_language_dialog">שפת כתוביות משנית</string>
     <string name="secondary_caption_language_summary">מציג שפה שנייה לצד הכתוביות, ומוסיף מתג לכתוביות דו-לשוניות בתפריט הכתוביות</string>
-    <string name="section_morphe_aislist_submit_category_title">דווח על ערוצי AI</string>
-    <string name="section_morphe_captions_screen_title">כתוביות</string>
-    <string name="section_morphe_dearrow_submitting_title">שולח כותרות ותמונות ממוזערות</string>
-    <string name="section_morphe_explore_menu_screen_title">תפריט חקירה</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">רשימה חסומה: ביטחון גבוה</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">רשימת אזהרה: ביטחון בינוני</string>
-    <string name="section_morphe_live_chat_translate_screen_title">תרגום צ\'אט חי</string>
-    <string name="section_morphe_post_buttons_screen_title">כפתורי פוסט</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">זיוף זרמי וידאו</string>
+    <string name="section_revanced_aislist_submit_category_title">דווח על ערוצי AI</string>
+    <string name="section_revanced_captions_screen_title">כתוביות</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">מסנן מותאם אישית</string>
+    <string name="section_revanced_dearrow_submitting_title">שולח כותרות ותמונות ממוזערות</string>
+    <string name="section_revanced_explore_menu_screen_title">תפריט חקירה</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">רשימה חסומה: ביטחון גבוה</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">רשימת אזהרה: ביטחון בינוני</string>
+    <string name="section_revanced_live_chat_translate_screen_title">תרגום צ\'אט חי</string>
+    <string name="section_revanced_post_buttons_screen_title">כפתורי פוסט</string>
     <string name="section_revanced_sb_stats">שולח כותרות ותמונות ממוזערות</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">זיוף זרמי וידאו</string>
     <string name="section_sb_appearance_title">מראה</string>
     <string name="section_sb_create_segment_title">יוצר מקטעים חדשים</string>
     <string name="section_sb_diff_segments_title">שנה התנהגות מקטע</string>

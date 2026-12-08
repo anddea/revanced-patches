@@ -4,6 +4,8 @@
  * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
+ *
+ * Modified by lavinhoque33.
  */
 
 package app.morphe.extension.youtube.patches.player;
@@ -26,6 +28,7 @@ import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_19_26_OR_GREAT
 import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_19_29_OR_GREATER;
 import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_19_34_OR_GREATER;
 import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_21_17_OR_GREATER;
+import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_21_29_OR_GREATER;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -36,6 +39,7 @@ import android.util.DisplayMetrics;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -186,7 +190,13 @@ public final class MiniplayerPatch {
             = ResourceUtils.getIdIdentifier("modern_miniplayer_subtitle_text");
 
 
-    private static final MiniplayerType CURRENT_TYPE = SettingValues.enumValue(PlayerMiniplayerSettings.miniplayerType, MiniplayerType.class);
+    private static final MiniplayerType SELECTED_TYPE = SettingValues.enumValue(PlayerMiniplayerSettings.miniplayerType, MiniplayerType.class);
+    private static final boolean GLASS_MINIPLAYER_ENABLED = PlayerMiniplayerSettings.miniplayerGlass.getValue()
+            && GlassMinimalMiniplayer.isAvailable(SELECTED_TYPE, GlassMinimalMiniplayer.isSupported(),
+                    app.morphe.extension.youtube.patches.general.GlassNavigationBar.isEnabled());
+    private static final MiniplayerType CURRENT_TYPE = GlassMinimalMiniplayer.resolveType(SELECTED_TYPE, GLASS_MINIPLAYER_ENABLED);
+
+    static boolean isGlassMiniplayerEnabled() { return GLASS_MINIPLAYER_ENABLED; }
 
     /**
      * Current miniplayer type captured for this app process.
@@ -263,11 +273,23 @@ public final class MiniplayerPatch {
         return type.isModern() && type != MINIMAL_BAR && type != MINIMAL_BAR_2;
     }
 
-    /**
-     * The miniplayer types whose overlay buttons can be hidden.
-     */
+    /** Patch-time capability gate for the stock controls. */
+    @Export
+    public static boolean supportsDefaultOverlayButtons() {
+        // Enabled by the patch only when the native controls and touch observer are hooked.
+        return false;
+    }
+
+    private static boolean isDefaultMiniplayerType(MiniplayerType type) {
+        return type == DEFAULT || (IS_21_29_OR_GREATER && type == MODERN_4);
+    }
+
+    /** The miniplayer types whose overlay buttons can be hidden. */
     public static boolean isHideOverlayButtonsAvailable() {
         MiniplayerType type = SettingValues.enumValue(PlayerMiniplayerSettings.miniplayerType, MiniplayerType.class);
+        if (isDefaultMiniplayerType(type)) {
+            return supportsDefaultOverlayButtons();
+        }
         return type == MODERN_4
                 || (!IS_19_20_OR_GREATER && (type == MODERN_1 || type == MODERN_3))
                 || (!IS_19_26_OR_GREATER && type == MODERN_1
@@ -409,7 +431,7 @@ public final class MiniplayerPatch {
      */
     private static boolean roundedCornersEnabled() {
         return MINIPLAYER_ROUNDED_CORNERS_ENABLED
-                && !(MINIMAL_BAR_SELECTED && MinimalMiniplayerPatch.isGlass());
+                && !GLASS_MINIPLAYER_ENABLED;
     }
 
     /**
@@ -561,9 +583,16 @@ public final class MiniplayerPatch {
      * Injection point.
      */
     @Export
-    public static void hideMiniplayerExpandClose(View view) {
-        MinimalMiniplayerPatch.setModernOverlayButton(view);
-        Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
+    public static void hideMiniplayerExpandButton(View view) {
+        hideModernOverlayButton(view, true, false);
+    }
+
+    /**
+     * Injection point.
+     */
+    @Export
+    public static void hideMiniplayerCloseButton(View view) {
+        hideModernOverlayButton(view, true, true);
     }
 
     /**
@@ -571,9 +600,40 @@ public final class MiniplayerPatch {
      */
     @Export
     public static void hideMiniplayerActionButton(View view) {
+        hideModernOverlayButton(view, CURRENT_TYPE == MODERN_4, false);
+    }
+
+    private static void hideModernOverlayButton(View view, boolean hideInExplicitMode, boolean closeButton) {
         MinimalMiniplayerPatch.setModernOverlayButton(view);
-        if (CURRENT_TYPE == MODERN_4) {
-            Utils.hideViewByRemovingFromParentUnderCondition(HIDE_OVERLAY_BUTTONS_ENABLED, view);
+
+        boolean defaultType = isDefaultMiniplayerType(CURRENT_TYPE);
+        boolean hide = defaultType
+                ? view != null && shouldHideDefaultOverlayButton(view.getContext())
+                : hideInExplicitMode && HIDE_OVERLAY_BUTTONS_ENABLED;
+        if (defaultType && hide && closeButton) {
+            DefaultMiniplayerDismissGesture.setModernClose(view);
+        }
+
+        Utils.hideViewByRemovingFromParentUnderCondition(hide, view);
+    }
+
+    static boolean shouldHideDefaultOverlayButton(Context context) {
+        if (!HIDE_OVERLAY_BUTTONS_ENABLED || !isDefaultMiniplayerType(CURRENT_TYPE)) {
+            return false;
+        }
+
+        // Screen readers need a reachable button; background automation services do not.
+        AccessibilityManager accessibility = context.getSystemService(AccessibilityManager.class);
+        return accessibility == null || !accessibility.isTouchExplorationEnabled();
+    }
+
+    /**
+     * Observes the native watch layout's touch dispatch without intercepting it.
+     */
+    @Export
+    public static void onDefaultMiniplayerTouch(View watchLayout, MotionEvent event) {
+        if (HIDE_OVERLAY_BUTTONS_ENABLED && isDefaultMiniplayerType(CURRENT_TYPE)) {
+            DefaultMiniplayerDismissGesture.observe(watchLayout, event);
         }
     }
 

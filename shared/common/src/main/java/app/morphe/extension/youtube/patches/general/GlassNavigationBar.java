@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
- * Glass renderer consolidation ported from lavinhoque33, 2026-12-04.
+ * Modified by lavinhoque33, 2026-12-04.
+ * Modified by lavinhoque33, 2026-11-18.
  * https://github.com/MorpheApp/morphe-patches/pull/4338
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
@@ -8,9 +9,11 @@
 
 package app.morphe.extension.youtube.patches.general;
 
-import app.morphe.extension.youtube.settings.PlayerMiniplayerSettings;
-import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings;
 import app.morphe.extension.shared.settings.SettingValues;
+import app.morphe.extension.youtube.settings.GeneralNavigationBarSettings;
+import app.morphe.extension.youtube.utils.ExtendedUtils;
+
+import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -18,12 +21,16 @@ import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.widget.TextView;
 
 import androidx.annotation.ColorInt;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.List;
@@ -36,11 +43,12 @@ import app.morphe.extension.shared.utils.ResourceType;
 import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.shared.settings.SeekBarRanges;
-import app.morphe.extension.youtube.utils.ThemeUtils;
+import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
-import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
+import app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry;
 import app.morphe.extension.youtube.patches.general.NavigationButtonsPatch.NavigationBarStyle;
-import app.morphe.extension.youtube.patches.player.MinimalMiniplayerPatch;
+import app.morphe.extension.youtube.settings.PlayerMiniplayerSettings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.NavigationBar.NavigationButton;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
@@ -58,17 +66,16 @@ import app.morphe.extension.youtube.shared.ShortsPlayerState;
 @SuppressWarnings("unused")
 public final class GlassNavigationBar {
 
-    public static final int MARGIN_HORIZONTAL = Dim.dp12;
-
     private static final int PIVOT_BAR = NavigationButtonsPatch.PIVOT_BAR;
 
     /**
      * The opaque style wins if both are turned on.
      */
-    private static final boolean ENABLED = GeneralNavigationBarSettings.navigationBarGlass.getValue()
-            && SettingValues.enumValue(GeneralNavigationBarSettings.navigationBarStyle, NavigationBarStyle.class) != NavigationBarStyle.OPAQUE
-            && !GeneralNavigationBarSettings.hideNavigationBar.getValue()
-            && PIVOT_BAR != 0;
+    private static final boolean ENABLED = isEnabledInSettings();
+
+    public static final int MARGIN_HORIZONTAL = Dim.dp12;
+    private static final RectF capsuleSpan = new RectF();
+    private static final int[] capsuleLocation = new int[2];
 
     /**
      * The views of the navigation buttons, by button.
@@ -108,30 +115,52 @@ public final class GlassNavigationBar {
         return ENABLED;
     }
 
-    /**
-     * The corner radius of the capsule, in parts of its height: less round by default, with corners like the
-     * glass miniplayer, or with round ends. Also used by the preview in the settings.
-     */
-    public static float getCornerRadiusFraction() {
-        return PlayerMiniplayerSettings.navigationBarGlassRound.getValue() ? 0.5f : 0.3f;
+    /** Reads the live settings for dependent preference availability, not the process-wide snapshot. */
+    public static boolean isEnabledInSettings() {
+        return PIVOT_BAR != 0 && NavigationBarRoom.isEnabled(GeneralNavigationBarSettings.navigationBarGlass.getValue(),
+                SettingValues.enumValue(GeneralNavigationBarSettings.navigationBarStyle, NavigationBarStyle.class) == NavigationBarStyle.OPAQUE, GeneralNavigationBarSettings.hideNavigationBar.getValue());
     }
 
-    private static final float CORNER_RADIUS_FRACTION = getCornerRadiusFraction();
+    public static float getOpacityScale() {
+        return OPACITY / 50f;
+    }
 
     /**
-     * How bright the edge of the capsule is: 1 draws its light edge, 0 draws none.
-     * Also used by the preview in the settings.
+     * The navigation bar that has the glass as its background in this window, or null when no such bar is shown there,
+     * as when only a rail or no bar is drawn.
      */
-    public static float getRimScale() {
-        return PlayerMiniplayerSettings.navigationBarGlassEdge.getValue() ? 1 : 0;
+    @Nullable
+    public static View getBar(View root) {
+        View pivotBar = currentPivotBar.get();
+        if (pivotBar == null || !pivotBar.isShown() || !pivotBar.isAttachedToWindow()
+                || pivotBar.getRootView() != root || !(pivotBar.getBackground() instanceof GlassDrawable)
+                || !isHorizontalBottomBar(pivotBar)) {
+            return null;
+        }
+        return pivotBar;
+    }
+
+    /** The actual capsule edges in this window, or false when only a rail or no bar is drawn. */
+    public static boolean getCapsuleSpanInWindow(View root, int[] out) {
+        View pivotBar = getBar(root);
+        if (pivotBar == null) return false;
+
+        getCapsuleHorizontalBounds(pivotBar, pivotBar.getWidth(), capsuleSpan);
+        if (capsuleSpan.right <= capsuleSpan.left) return false;
+
+        pivotBar.getLocationInWindow(capsuleLocation);
+        out[0] = capsuleLocation[0] + Math.round(capsuleSpan.left);
+        out[1] = capsuleLocation[0] + Math.round(capsuleSpan.right);
+        return out[1] > out[0];
     }
 
     /**
      * The least room between the bottom of the capsule and the bottom of the bar,
-     * so the capsule floats above the bottom of the screen. System navigation space is preserved
-     * when it is larger than the configured spacing.
+     * so the capsule floats above the bottom of the screen, from the bottom spacing slider.
+     * The room for the system navigation buttons is kept when it is larger than this room.
      */
-    private static final int FLOATING_ROOM = Dim.dp(SeekBarRanges.clampToRange(GeneralNavigationBarSettings.navigationBarGlassBottomSpacing));
+    private static final int FLOATING_ROOM =
+            Dim.dp(SeekBarRanges.clampToRange(GeneralNavigationBarSettings.navigationBarGlassBottomSpacing));
 
     /**
      * The most alpha of the tint the app draws over its blurred background.
@@ -140,10 +169,10 @@ public final class GlassNavigationBar {
     private static final float DARK_BLUR_TINT_ALPHA = 0.40f;
 
     /**
-     * How opaque the glass is, from the opacity slider. Every alpha is scaled by it: 50 keeps the
-     * default alphas, 0 is fully clear and 100 doubles them. The slider is at 20 by default, a clear glass.
+     * How opaque the glass is, from the opacity slider. The slider is at 50 by default, which
+     * keeps the default alphas, and every alpha is scaled by it: 0 is fully clear, 100 doubles them.
      */
-    private static final float OPACITY_SCALE = SeekBarRanges.clampToRange(GeneralNavigationBarSettings.navigationBarGlassOpacity) / 50f;
+    private static final int OPACITY = SeekBarRanges.clampToRange(GeneralNavigationBarSettings.navigationBarGlassOpacity);
 
     /**
      * Height of the capsule, in percent of the height the app gives the bar
@@ -180,12 +209,12 @@ public final class GlassNavigationBar {
     /**
      * Views of a button that hold its content, the icon and the label. Other views of the button,
      * such as the badge of the new content count, are left out. Also used by the preview in the settings.
-     * The buttons without a label hold their icon in an image view, except the You button.
      */
-    public static final int[] BUTTON_ICONS = {
-            ResourceUtils.getIdentifier(ResourceType.ID, "thumbnail_layout"),
-            ResourceUtils.getIdentifier(ResourceType.ID, "image")
-    };
+    public static float getCornerRadiusFraction() { return PlayerMiniplayerSettings.navigationBarGlassRound.getValue() ? 0.5f : 0.3f; }
+    public static float getRimScale() { return PlayerMiniplayerSettings.navigationBarGlassEdge.getValue() ? 1f : 0f; }
+    public static final int[] BUTTON_ICONS = { ResourceUtils.getIdIdentifier("thumbnail_layout"), ResourceUtils.getIdIdentifier("image") };
+
+    public static final int BUTTON_ICON = ResourceUtils.getIdentifier(ResourceType.ID, "thumbnail_layout");
     public static final int BUTTON_LABEL = ResourceUtils.getIdentifier(ResourceType.ID, "text");
 
     /**
@@ -214,16 +243,47 @@ public final class GlassNavigationBar {
     public static volatile int lastMinButtonWidth;
 
     /**
-     * The buttons of the last bar, also the buttons hidden because they do not fit, so the preview in the settings
-     * shows their icons and labels.
+     * Most recently registered tab. Captured even when glass is off so the first-enable preview
+     * can use the existing bar before the restart. Neither this reference nor the map owns a view.
      */
-    public static volatile List<WeakReference<View>> lastButtons = Collections.emptyList();
+    private static WeakReference<View> previewTab = new WeakReference<>(null);
+
+    public static List<WeakReference<View>> getPreviewButtons() {
+        synchronized (tabViews) {
+            List<WeakReference<View>> buttons = snapshotPreviewTabs(previewTab.get());
+            if (!buttons.isEmpty()) return buttons;
+
+            // A tab can be removed independently of the rest of its bar.
+            for (WeakReference<View> reference : tabViews.values()) {
+                buttons = snapshotPreviewTabs(reference.get());
+                if (!buttons.isEmpty()) return buttons;
+            }
+        }
+        return Collections.emptyList();
+    }
+
+    private static List<WeakReference<View>> snapshotPreviewTabs(@Nullable View button) {
+        // An old Activity can still be awaiting collection after its window has detached.
+        if (button == null || !button.isAttachedToWindow()
+                || !(button.getParent() instanceof ViewGroup tabs)) {
+            return Collections.emptyList();
+        }
+
+        List<WeakReference<View>> buttons = new ArrayList<>(tabs.getChildCount());
+        for (int index = 0; index < tabs.getChildCount(); index++) {
+            View tab = tabs.getChildAt(index);
+            if (tab.getVisibility() == View.VISIBLE || hiddenButtons.contains(tab)) {
+                buttons.add(new WeakReference<>(tab));
+            }
+        }
+        return buttons;
+    }
 
     /**
      * @return The alpha scaled by the opacity slider, at most fully opaque.
      */
     private static float scaledAlpha(float alpha) {
-        return Math.max(0, Math.min(1, alpha * OPACITY_SCALE));
+        return GlassCapsuleGeometry.scaledAlpha(alpha, OPACITY);
     }
 
     private static boolean floatingRoomLogged;
@@ -347,6 +407,22 @@ public final class GlassNavigationBar {
     }
 
     /**
+     * Called from {@link SnackBarPatch}. The app lays the snackbars out above the height it
+     * gives the navigation bar, so they would overlap the room added to it.
+     *
+     * @return The room added to the height of the navigation bar on screen.
+     */
+    static int getAddedRoomOnScreen() {
+        if (!ENABLED) return 0;
+
+        View pivotBar = currentPivotBar.get();
+        if (pivotBar == null || !pivotBar.isShown()) return 0;
+
+        ViewGroup.LayoutParams params = pivotBar.getLayoutParams();
+        return params != null && params.height > 0 ? getAddedRoom(pivotBar, params.height) : 0;
+    }
+
+    /**
      * @param height The height the app gives the bar.
      * @return The room below the buttons that the app did not add to the height of the bar, and the
      *         height the capsule adds to the bar (less than zero if the capsule is lower), in proportion
@@ -363,22 +439,6 @@ public final class GlassNavigationBar {
         }
 
         return height >= base ? extra : Math.round(extra * (float) height / base);
-    }
-
-    /**
-     * Called from {@link SnackBarPatch}. The app lays the snackbars out above the height it
-     * gives the navigation bar, so they would overlap the room added to it.
-     *
-     * @return The room added to the height of the navigation bar on screen.
-     */
-    static int getAddedRoomOnScreen() {
-        if (!ENABLED) return 0;
-
-        View pivotBar = currentPivotBar.get();
-        if (pivotBar == null || !pivotBar.isShown()) return 0;
-
-        ViewGroup.LayoutParams params = pivotBar.getLayoutParams();
-        return params != null && params.height > 0 ? getAddedRoom(pivotBar, params.height) : 0;
     }
 
     /**
@@ -424,55 +484,20 @@ public final class GlassNavigationBar {
         if (alpha <= 0 || alpha >= 255) return;
 
         final int newAlpha = Math.round(255 * scaledAlpha(
-                ThemeUtils.isDarkModeEnabled() ? DARK_BLUR_TINT_ALPHA : LIGHT_BLUR_TINT_ALPHA));
+                BaseThemeUtils.isDarkModeEnabled() ? DARK_BLUR_TINT_ALPHA : LIGHT_BLUR_TINT_ALPHA));
         if (alpha != newAlpha) {
             Logger.printDebug(() -> "Glass navigation bar blur tint alpha: " + alpha + " -> " + newAlpha);
             tint.setAlpha(newAlpha);
         }
     }
 
-    private static final int[] capsuleLocation = new int[2];
-
-    /**
-     * Called from {@link MinimalMiniplayerPatch}, which keeps the minimal miniplayer as wide as the capsule
-     * in landscape.
-     *
-     * @param out Set to the left and the right of the capsule in the window.
-     * @return If the navigation bar is drawn as a capsule. It still is while the app slides the bar away.
-     */
-    public static boolean getCapsuleSpanInWindow(int[] out) {
-        if (!ENABLED) return false;
-
-        View pivotBar = currentPivotBar.get();
-        if (pivotBar == null || !pivotBar.isAttachedToWindow() || pivotBar.getWidth() <= 0
-                || pivotBar.getVisibility() != View.VISIBLE
-                || !(pivotBar.getBackground() instanceof GlassDrawable) || !isHorizontalBottomBar(pivotBar)) {
-            return false;
-        }
-
-        // The same edges as the capsule host.
-        float left = pivotBar.getPaddingLeft();
-        float right = pivotBar.getWidth() - pivotBar.getPaddingRight();
-        if (pivotBar instanceof ViewGroup bar && bar.getChildCount() > 0
-                && bar.getChildAt(0) instanceof ViewGroup tabs && tabs.getWidth() > 0) {
-            left = Math.max(left, tabs.getLeft() + tabs.getTranslationX());
-            right = Math.min(right, tabs.getRight() + tabs.getTranslationX());
-        }
-        if (right <= left) return false;
-
-        pivotBar.getLocationInWindow(capsuleLocation);
-        out[0] = capsuleLocation[0] + Math.round(left);
-        out[1] = capsuleLocation[0] + Math.round(right);
-        return true;
-    }
 
     static void navigationTabCreated(NavigationButton button, View tabView) {
-        if (!ENABLED) return;
-
         synchronized (tabViews) {
-            tabViews.put(button, new WeakReference<>(tabView));
+            WeakReference<View> reference = new WeakReference<>(tabView);
+            tabViews.put(button, reference);
+            previewTab = reference;
         }
-
     }
 
     @Nullable
@@ -493,6 +518,7 @@ public final class GlassNavigationBar {
         currentPivotBar = new WeakReference<>(pivotBar);
 
         GlassDrawable glass = new GlassDrawable(pivotBar);
+        final boolean centerLegacyTabs = ExtendedUtils.IS_19_28_OR_GREATER && !ExtendedUtils.IS_19_29_OR_GREATER;
         currentDrawable = new WeakReference<>(glass);
 
         // The height the app gives the bar, without the room below the buttons.
@@ -531,12 +557,25 @@ public final class GlassNavigationBar {
                                 int[] location = new int[2];
                                 pivotBar.getLocationInWindow(location);
                                 View parent = (View) pivotBar.getParent();
+                                View rootLayout = pivotBar.getRootView().findViewById(ResourceUtils.getIdentifier(
+                                        ResourceType.ID, "navigation_bar_divider_frame"));
+                                int rootBottomMargin = rootLayout != null
+                                        && rootLayout.getLayoutParams() instanceof ViewGroup.MarginLayoutParams margins
+                                        ? margins.bottomMargin : -1;
                                 return "Glass navigation bar applied, height: " + pivotBar.getHeight()
                                         + " bottom padding: " + pivotBar.getPaddingBottom()
-                                        + " room below: " + (pivotBar.getRootView().getHeight() - location[1] - pivotBar.getHeight())
+                                        + " room below: "
+                                        + (pivotBar.getRootView().getHeight() - location[1] - pivotBar.getHeight())
+                                        + " root height: " + pivotBar.getRootView().getHeight()
+                                        + " bar top: " + location[1]
+                                        + " bar bottom: " + (location[1] + pivotBar.getHeight())
+                                        + " root bottom margin: " + rootBottomMargin
+                                        + " covers system buttons: "
+                                        + NavigationButtonsPatch.isNavigationBarCoveringSystemButtons()
                                         + " container height: " + parent.getHeight()
                                         + " container bottom padding: " + parent.getPaddingBottom()
-                                        + " app background: " + (background == null ? null : background.getClass().getName());
+                                        + " app background: "
+                                        + (background == null ? null : background.getClass().getName());
                             });
                         }
                     }
@@ -565,12 +604,45 @@ public final class GlassNavigationBar {
                             && bar.getChildAt(0) instanceof ViewGroup tabs) {
                         // The content of every button, also of the buttons hidden because they do not fit,
                         // so hiding them does not change how many buttons fit.
-                        GlassNavigationBarLayout.Buttons measuredButtons = GlassNavigationBarLayout.measureButtons(
-                                tabs, BUTTON_ICONS, BUTTON_LABEL, hiddenButtons);
-                        List<View> buttons = measuredButtons.views;
-                        final int contentWidth = measuredButtons.contentWidth;
-                        final int contentTop = measuredButtons.contentTop;
-                        final int contentBottom = measuredButtons.contentBottom;
+                        List<View> buttons = glass.buttons;
+                        buttons.clear();
+                        if (glass.contentWidths.length < tabs.getChildCount()) {
+                            glass.contentWidths = new int[tabs.getChildCount()];
+                        }
+                        int[] contentWidths = glass.contentWidths;
+                        int contentTop = Integer.MAX_VALUE;
+                        int contentBottom = 0;
+                        for (int i = 0, count = tabs.getChildCount(); i < count; i++) {
+                            View button = tabs.getChildAt(i);
+                            if (button.getVisibility() == View.GONE && !hiddenButtons.contains(button)) continue;
+                            if (!(button instanceof ViewGroup content)) continue;
+
+                            final boolean laidOut = button.getVisibility() == View.VISIBLE;
+                            int buttonContentWidth = 0;
+                            for (int j = 0, contentCount = content.getChildCount(); j < contentCount; j++) {
+                                View child = content.getChildAt(j);
+                                final int id = child.getId();
+                                if (child.getVisibility() != View.VISIBLE
+                                        || (BUTTON_ICON != 0 && BUTTON_LABEL != 0 && id != BUTTON_ICON && id != BUTTON_ICONS[1] && id != BUTTON_LABEL)) {
+                                    continue;
+                                }
+                                // The whole label, also if the button is narrower and the label is cut.
+                                buttonContentWidth = Math.max(buttonContentWidth, child instanceof TextView label
+                                        ? (int) Math.ceil(label.getPaint().measureText(label.getText().toString()))
+                                                + label.getPaddingLeft() + label.getPaddingRight()
+                                        : child.getWidth());
+                                if (laidOut && child.getHeight() > 0) {
+                                    contentTop = Math.min(contentTop, child.getTop());
+                                    contentBottom = Math.max(contentBottom, child.getBottom());
+                                }
+                            }
+                            contentWidths[buttons.size()] = buttonContentWidth;
+                            buttons.add(button);
+                        }
+
+                        // A long label, which the app cuts, does not make every button wider.
+                        Arrays.sort(contentWidths, 0, buttons.size());
+                        final int contentWidth = buttons.isEmpty() ? 0 : contentWidths[buttons.size() / 2];
 
                         if (contentWidth > 0 && contentBottom > contentTop) {
                             // The buttons are never narrower than the app allows, or they are wider than
@@ -579,17 +651,16 @@ public final class GlassNavigationBar {
                             for (View button : buttons) {
                                 minButtonWidth = Math.max(minButtonWidth, button.getMinimumWidth());
                             }
-                            final int[] layout = getButtonsLayout(pivotBar.getWidth(), buttons.size(),
+                            final long layout = getButtonsLayout(pivotBar.getWidth(), buttons.size(),
                                     contentWidth, minButtonWidth, WIDTH_PERCENT, BUTTON_SPACING);
-                            final int shown = layout[0];
+                            final int shown = GlassCapsuleGeometry.shownButtons(layout);
 
                             // The buttons that do not fit are hidden from the end, but never the selected one.
                             View selected = getSelectedTabView();
                             final int selectedIndex = buttons.indexOf(selected);
-                            final int lastShown = selectedIndex >= shown ? shown - 2 : shown - 1;
                             for (int i = 0, count = buttons.size(); i < count; i++) {
                                 View button = buttons.get(i);
-                                if (i <= lastShown || i == selectedIndex) {
+                                if (GlassCapsuleGeometry.isButtonShown(i, shown, selectedIndex)) {
                                     if (hiddenButtons.remove(button)) {
                                         button.setVisibility(View.VISIBLE);
                                         layoutChanged = true;
@@ -612,7 +683,6 @@ public final class GlassNavigationBar {
                             final int shift = (capsuleHeight - contentHeight) / 2 - contentTop;
                             final int paddingTop = Math.max(0, shift);
                             glass.capsuleTop = Math.max(0, -shift);
-                            glass.capsuleHeight = capsuleHeight;
                             final int delta = baseHeight > 0 ? capsuleHeight + glass.capsuleTop - baseHeight : 0;
                             if (delta != heightDelta) {
                                 heightDelta = delta;
@@ -620,8 +690,8 @@ public final class GlassNavigationBar {
                                 layoutChanged = true;
                             }
 
-                            final int horizontalPadding = Math.max(GlassDrawable.MARGIN_HORIZONTAL,
-                                    (pivotBar.getWidth() - shown * layout[1]) / 2);
+                            final int horizontalPadding = Math.max(MARGIN_HORIZONTAL,
+                                    (pivotBar.getWidth() - shown * GlassCapsuleGeometry.buttonWidth(layout)) / 2);
                             if (pivotBar.getPaddingLeft() != horizontalPadding || pivotBar.getPaddingRight() != horizontalPadding
                                     || pivotBar.getPaddingTop() != paddingTop) {
                                 if (pivotBar.getPaddingLeft() != horizontalPadding) appPadding[0] = pivotBar.getPaddingLeft();
@@ -632,25 +702,26 @@ public final class GlassNavigationBar {
                                 layoutChanged = true;
                             }
 
+                            // On 19.28 the laid-out tab row can sit above the capsule center.
+                            // Use layout coordinates so the previous translation never feeds back.
+                            if (centerLegacyTabs && !layoutChanged) {
+                                final float bottom = CapsuleHost.getCapsuleBottom(pivotBar, 0, pivotBar.getHeight());
+                                if (bottom - glass.capsuleTop >= contentHeight) {
+                                    tabs.setTranslationY((glass.capsuleTop + bottom - contentTop - contentBottom)
+                                            / 2f - tabs.getTop());
+                                }
+                            }
+
                             lastContentWidth = contentWidth;
                             lastMinButtonWidth = minButtonWidth;
                             lastContentHeight = contentHeight;
                             lastBaseHeight = baseHeight;
-                            List<WeakReference<View>> seenButtons = lastButtons;
-                            boolean buttonsChanged = seenButtons.size() != buttons.size();
-                            for (int i = 0, count = buttons.size(); i < count && !buttonsChanged; i++) {
-                                buttonsChanged = seenButtons.get(i).get() != buttons.get(i);
-                            }
-                            if (buttonsChanged) {
-                                List<WeakReference<View>> references = new ArrayList<>(buttons.size());
-                                for (View button : buttons) {
-                                    references.add(new WeakReference<>(button));
-                                }
-                                lastButtons = references;
-                            }
                         }
                     }
                 } else if (background == glass) {
+                    if (centerLegacyTabs && pivotBar instanceof ViewGroup bar && bar.getChildCount() > 0) {
+                        bar.getChildAt(0).setTranslationY(0);
+                    }
                     glass.setAppBackground(null);
                     pivotBar.setBackground(appBackground[0]);
                     pivotBar.setPadding(appPadding[0], appPadding[1],
@@ -661,7 +732,6 @@ public final class GlassNavigationBar {
                     hiddenButtons.clear();
                     heightDelta = 0;
                     glass.capsuleTop = 0;
-                    glass.capsuleHeight = 0;
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "Glass navigation bar pre draw failure", ex);
@@ -690,15 +760,10 @@ public final class GlassNavigationBar {
      * @param spacing      The room between the content of two buttons.
      * @return The number of buttons shown, and the width of each button.
      */
-    public static int[] getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
-                                         int widthPercent, int spacing) {
-        final int maxWidth = Math.max(0, (barWidth - 2 * GlassDrawable.MARGIN_HORIZONTAL) * widthPercent / 100);
-        final int minWidth = Math.max(MIN_BUTTON_WIDTH, appMinWidth);
-        final int minButtonWidth = Math.max(minWidth, contentWidth + MIN_BUTTON_SPACING);
-        final int shown = Math.max(1, Math.min(buttons, maxWidth / minButtonWidth));
-        // With less room, the buttons share the most width of the capsule, but never less than the app allows.
-        final int buttonWidth = Math.min(Math.max(minWidth, contentWidth + spacing), maxWidth / shown);
-        return new int[]{shown, buttonWidth};
+    public static long getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
+                                        int widthPercent, int spacing) {
+        return GlassCapsuleGeometry.getButtonsLayout(barWidth, buttons, contentWidth, appMinWidth,
+                widthPercent, spacing, MARGIN_HORIZONTAL, MIN_BUTTON_WIDTH, MIN_BUTTON_SPACING);
     }
 
     /**
@@ -710,8 +775,8 @@ public final class GlassNavigationBar {
      *                      or of the height the buttons need if they need more, such as with a larger font.
      */
     public static int getCapsuleHeight(int baseHeight, int contentHeight, int heightPercent) {
-        final int minHeight = contentHeight + 2 * MIN_VERTICAL_PADDING;
-        return Math.max(minHeight, Math.round(Math.max(baseHeight, minHeight) * heightPercent / 100f));
+        return GlassCapsuleGeometry.getCapsuleHeight(
+                baseHeight, contentHeight, heightPercent, MIN_VERTICAL_PADDING);
     }
 
     /**
@@ -722,21 +787,6 @@ public final class GlassNavigationBar {
         final int width = pivotBar.getWidth();
         final int height = pivotBar.getHeight();
         return width > 0 && height > 0 && width > 2 * height;
-    }
-
-    @ColorInt
-    private static int withAlpha(@ColorInt int color, float alpha) {
-        return (color & 0x00FFFFFF) | (Math.round(alpha * 255) << 24);
-    }
-
-    @ColorInt
-    private static int blend(@ColorInt int from, @ColorInt int to, float fraction) {
-        final float inverse = 1 - fraction;
-        return Color.rgb(
-                Math.round(Color.red(from) * inverse + Color.red(to) * fraction),
-                Math.round(Color.green(from) * inverse + Color.green(to) * fraction),
-                Math.round(Color.blue(from) * inverse + Color.blue(to) * fraction)
-        );
     }
 
     private static void getCapsuleHorizontalBounds(View host, int width, RectF out) {
@@ -755,12 +805,12 @@ public final class GlassNavigationBar {
 
     private static final class GlassDrawable extends
             app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable {
+        private final List<View> buttons = new ArrayList<>();
+        private int[] contentWidths = new int[0];
         private int capsuleTop;
-        private int capsuleHeight;
-        static final int MARGIN_HORIZONTAL = Dim.dp12;
 
         GlassDrawable(View host) {
-            super(host, new CapsuleHost(host), OPACITY_SCALE, false, getRimScale());
+            super(host, new CapsuleHost(host), getOpacityScale(), false, getRimScale());
         }
     }
 
@@ -775,30 +825,27 @@ public final class GlassNavigationBar {
 
         @Override
         public void getCapsule(Rect bounds, RectF capsule) {
-            final int bottomRoom = host.getPaddingBottom();
-            float bottom = bounds.bottom - bottomRoom
-                    + Math.max(0, Math.min(bottomRoom - FLOATING_ROOM, Dim.dp4));
-
-            if (host.getBackground() instanceof GlassDrawable glass && glass.capsuleHeight > 0) {
-                bottom = bounds.top + glass.capsuleTop + glass.capsuleHeight;
-            }
-            View slimStatusBar = host.getParent() instanceof ViewGroup container
-                    ? container.findViewById(NavigationButtonsPatch.SLIM_STATUS_BAR) : null;
-            if (slimStatusBar != null && slimStatusBar.getParent() == host.getParent()
-                    && slimStatusBar.getVisibility() == View.VISIBLE) {
-                final float top = bounds.top + slimStatusBar.getTop()
-                        + slimStatusBar.getTranslationY() - host.getTop();
-                bottom = Math.min(bottom, Math.max(bounds.bottom - bottomRoom, top));
-            }
-
+            final float bottom = getCapsuleBottom(host, bounds.top, bounds.bottom);
             getCapsuleHorizontalBounds(host, bounds.width(), capsule);
             final int top = host.getBackground() instanceof GlassDrawable glass ? glass.capsuleTop : 0;
             capsule.set(bounds.left + capsule.left, bounds.top + top, bounds.left + capsule.right, bottom);
         }
 
-        @Override
-        public float getCornerRadius(RectF capsule) {
-            return capsule.height() * CORNER_RADIUS_FRACTION;
+        private static float getCapsuleBottom(View host, int boundsTop, int boundsBottom) {
+            final int bottomRoom = host.getPaddingBottom();
+            float bottom = boundsBottom - bottomRoom
+                    + Math.max(0, Math.min(bottomRoom - FLOATING_ROOM, Dim.dp4));
+
+            View slimStatusBar = host.getParent() instanceof ViewGroup container
+                    ? container.findViewById(NavigationButtonsPatch.SLIM_STATUS_BAR) : null;
+            if (slimStatusBar != null && slimStatusBar.getParent() == host.getParent()
+                    && slimStatusBar.getVisibility() == View.VISIBLE) {
+                final float top = boundsTop + slimStatusBar.getTop()
+                        + slimStatusBar.getTranslationY() - host.getTop();
+                bottom = Math.min(bottom, Math.max(boundsBottom - bottomRoom, top));
+            }
+
+            return bottom;
         }
 
         @Nullable
@@ -808,8 +855,17 @@ public final class GlassNavigationBar {
         }
 
         @Override
+        public float getCornerRadius(RectF capsule) { return capsule.height() * getCornerRadiusFraction(); }
+
+        @Override
         public boolean isOverDarkPlayer() {
             return ShortsPlayerState.getCurrent().isOpen();
+        }
+
+        @Override
+        public void drawDarkPlayerBar(Canvas canvas, Rect bounds) {
+            GlassCapsuleDrawable.Host.super.drawDarkPlayerBar(canvas, bounds);
+
         }
     }
 

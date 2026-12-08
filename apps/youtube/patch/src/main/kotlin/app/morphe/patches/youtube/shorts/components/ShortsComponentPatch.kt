@@ -67,7 +67,12 @@ import app.morphe.patches.shared.mainactivity.injectOnCreateMethodCall
 import app.morphe.patches.shared.mapping.ResourceType
 import app.morphe.patches.shared.mapping.getResourceId
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
-import app.morphe.patches.shared.textcomponent.hookSpannableString
+import app.morphe.extension.youtube.patches.components.bindings.ReturnYouTubeChannelNameFilterPatch
+import app.morphe.patches.youtube.utils.proto.elementProtoParserHookPatch
+import app.morphe.patches.youtube.utils.proto.hookElement
+import app.morphe.patches.shared.textcomponent.hookSpannableStringResult
+import app.morphe.patches.shared.textcomponent.hookTextComponent
+import app.morphe.patches.shared.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.textcomponent.textComponentPatch
 import app.morphe.patches.youtube.player.fullscreen.openVideosFullscreenHookPatch
 import app.morphe.patches.youtube.player.overlaybuttons.geminiButton
@@ -611,6 +616,8 @@ val shortsComponentPatch = patch(SHORTS_COMPONENTS.title) {
         playerTypeHookPatch,
         sharedResourceIdPatch,
         textComponentPatch,
+        lithoRelayoutPatch,
+        elementProtoParserHookPatch,
         versionCheckPatch,
         videoInformationPatch,
     )
@@ -713,7 +720,11 @@ val shortsComponentPatch = patch(SHORTS_COMPONENTS.title) {
 
         // region patch for return shorts channel name
 
-        hookSpannableString(ReturnYouTubeChannelNamePatch.onCharSequenceLoaded)
+        // Run after cached text lookup too; relayout must resolve previously prefetched handles.
+        hookElement(ReturnYouTubeChannelNameFilterPatch.onElementLoaded)
+        hookSpannableStringResult(ReturnYouTubeChannelNamePatch.onCharSequenceLoaded)
+        hookTextComponent(ReturnYouTubeChannelNamePatch.onCharSequenceLoaded)
+        hookShortsChannelNameTextView()
 
         hookShortsVideoInformation(ReturnYouTubeChannelNamePatch.newShortsVideoStarted)
 

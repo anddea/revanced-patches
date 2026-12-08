@@ -1,19 +1,22 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/4542
  *
- * Portions of this file are modified by anddea:
- * Copyright (C) 2026 anddea
- * https://github.com/anddea/revanced-patches
- *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-25.
+ * Modified by lavinhoque33, 2026-12-04.
+ * Written by lavinhoque33, 2026-11-13.
  */
 
 package app.morphe.extension.music.patches;
 
 import app.morphe.extension.music.settings.NavigationBarSettings;
+import app.reseam.runtime.Export;
+
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
-import android.graphics.Rect;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
@@ -28,19 +31,22 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
-import java.util.Collections;
-import java.util.Map;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceType;
 import app.morphe.extension.shared.utils.ResourceUtils;
@@ -51,7 +57,6 @@ import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.shared.ui.glass.GlassNavigationBarLayout;
-import app.reseam.runtime.Export;
 
 /**
  * Draws the bottom navigation bar of YouTube Music as a floating, rounded, translucent capsule,
@@ -81,7 +86,8 @@ public final class MusicGlassNavigationBar {
     /**
      * Views of a button that hold its content, the icon and the label. Also used by the preview in the settings.
      */
-    public static final int[] BUTTON_ICONS = {ResourceUtils.getIdentifier(ResourceType.ID, "icon")};
+    public static final int[] BUTTON_ICONS = { ResourceUtils.getIdIdentifier("icon") };
+    public static final int BUTTON_ICON = ResourceUtils.getIdentifier(ResourceType.ID, "icon");
     public static final int BUTTON_LABEL = ResourceUtils.getIdentifier(ResourceType.ID, "text1");
 
     private static final boolean ENABLED = NavigationBarSettings.navigationBarGlass.getValue()
@@ -106,7 +112,7 @@ public final class MusicGlassNavigationBar {
      * How much the page behind the capsule is blurred, on Android 14 and later. 0 shows the page sharp
      * through the glass.
      */
-    private static float blurRadius;
+    static float blurRadius;
 
     /**
      * If the glass is tinted white, a lighter and clearer glass.
@@ -116,18 +122,12 @@ public final class MusicGlassNavigationBar {
     /**
      * If the glass is tinted with the color of the album art.
      */
-    private static boolean albumTint;
+    static boolean albumTint;
 
     /**
      * If the selected button has a rounded indicator.
      */
     private static boolean indicatorShown;
-    private static final int MINI_PLAYER = ResourceUtils.getIdentifier(ResourceType.ID, "mini_player");
-    private static final int NATIVE_MINIPLAYER_HEIGHT = ResourceUtils.getDimension("mini_player_height");
-    private static WeakReference<View> insetMiniplayer = new WeakReference<>(null);
-    private static final Map<View, FloatingButtonWatcher> watchedFloatingButtons = new WeakHashMap<>();
-    private static final Rect floatingButtonVisibleRect = new Rect();
-    private static final int[] layoutLocation = new int[2];
 
     /**
      * Height of the capsule, in percent of the height of the buttons the app lays out,
@@ -150,6 +150,7 @@ public final class MusicGlassNavigationBar {
     }
 
     private static void readSettings() {
+        floatingRoom = Dim.dp(SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassBottomSpacing));
         opacityScale = SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassOpacity) / 50f;
         rimScale = SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassRim) / 50f;
         blurRadius = Dim.dp(SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassBlur));
@@ -159,7 +160,6 @@ public final class MusicGlassNavigationBar {
         heightPercent = SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassHeight);
         widthPercent = SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassWidth);
         buttonSpacing = Dim.dp(SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassButtonSpacing));
-        floatingRoom = Dim.dp(SeekBarRanges.clampToRange(NavigationBarSettings.navigationBarGlassBottomSpacing));
     }
 
     /**
@@ -167,6 +167,11 @@ public final class MusicGlassNavigationBar {
      * so the capsule floats above it.
      */
     private static int floatingRoom;
+
+    /**
+     * How far the capsule may reach into the room for the system navigation buttons or gesture handle.
+     */
+    private static final int MAX_SYSTEM_ROOM_OVERLAP = Dim.dp4;
 
     /**
      * Room between the top of the bar and the top of the capsule. The floating miniplayer
@@ -192,14 +197,14 @@ public final class MusicGlassNavigationBar {
      */
     private static WeakReference<View> currentPivotBar = new WeakReference<>(null);
     private static WeakReference<GlassCapsuleDrawable> currentGlass = new WeakReference<>(null);
+    private static WeakReference<LightPivotChrome> lightPivotChrome = new WeakReference<>(null);
+    private static int lightGlassSurface = 0xFFF8F9FA;
 
     /**
      * If the page is being recorded for a blurred backdrop. The page can hold the glass that is
      * recording it, such as the glass miniplayer, which then draws no backdrop of its own.
      */
     private static boolean recordingBackdrop;
-    private static final List<View> backdropSources = new ArrayList<>(1);
-    private static final RectF backdropArea = new RectF();
 
     private static final int PLAYER_PAGE = ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
 
@@ -223,28 +228,39 @@ public final class MusicGlassNavigationBar {
      */
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
     private static final Rect playerClip = new Rect();
+    private static final int[] layoutLocation = new int[2];
 
     /**
-     * The views at the bottom of the page, with the bottom padding or margin the app gave them
-     * and the bottom padding or margin they were given here.
+     * The capsule of the bar in the coordinates of the bar, empty if the bar has none.
+     */
+    private static final Rect capsuleInBar = new Rect();
+    private static final List<View> backdropSources = new ArrayList<>(1);
+
+    /**
+     * The views at the bottom of the page, with the bottom padding the app gave them
+     * and the bottom padding they were given here.
      */
     private static final Map<View, int[]> bottomRoom = new WeakHashMap<>();
 
     /**
      * The floating button at the bottom of a page, such as New in the library.
      */
-    private static final int FLOATING_ACTION_BUTTON = ResourceUtils.getIdentifier(ResourceType.ID, "floating_action_button");
-
-    /**
-     * The floating Play button of some playlists, such as Liked music, that shrinks to a round button
-     * when the list is scrolled.
-     */
-    private static final int EXTENDED_FLOATING_ACTION_BUTTON = ResourceUtils.getIdentifier(ResourceType.ID, "extended_floating_action_button");
+    private static final int FLOATING_ACTION_BUTTON =
+            ResourceUtils.getIdentifier(ResourceType.ID, "floating_action_button");
+    private static final int EXTENDED_FLOATING_ACTION_BUTTON =
+            ResourceUtils.getIdentifier(ResourceType.ID, "extended_floating_action_button");
+    private static final int MINI_PLAYER = ResourceUtils.getIdentifier(ResourceType.ID, "mini_player");
+    private static final int NATIVE_MINIPLAYER_HEIGHT = ResourceUtils.getDimension("mini_player_height");
+    private static WeakReference<View> insetMiniplayer = new WeakReference<>(null);
+    private static final Map<View, FloatingButtonWatcher> watchedFloatingButtons = new WeakHashMap<>();
+    private static final Rect floatingButtonVisibleRect = new Rect();
 
     /**
      * The title and the buttons at the bottom of a video of Samples.
      */
-    private static final int OVERLAY_ELEMENTS_CONTAINER = ResourceUtils.getIdentifier(ResourceType.ID, "overlay_elements_container");
+    private static final int OVERLAY_ELEMENTS_CONTAINER =
+            ResourceUtils.getIdentifier(ResourceType.ID, "overlay_elements_container");
+    private static boolean samplesOverlayVisible;
 
     /**
      * If the class of a view is a RecyclerView, by class.
@@ -278,24 +294,163 @@ public final class MusicGlassNavigationBar {
     }
 
     /**
+     * @return The navigation bar the glass was last applied to, or null if none.
+     */
+    @Nullable
+    static View getPivotBar() {
+        return currentPivotBar.get();
+    }
+
+    /**
+     * @return The view the pages are in, or null if it is not known yet.
+     */
+    @Nullable
+    static View getContent() {
+        return currentContent.get();
+    }
+
+    /**
+     * @param out Set to the capsule in the coordinates of the bar.
+     * @return If the bar is laid out with a capsule.
+     */
+    static boolean getCapsuleInBar(Rect out) {
+        out.set(capsuleInBar);
+        return !out.isEmpty();
+    }
+
+    /**
+     * @return The selected button, or null if none is or the indicator is hidden.
+     */
+    @Nullable
+    static View getSelectedTabForIndicator() {
+        return indicatorShown && currentPivotBar.get() instanceof ViewGroup bar ? getSelectedTab(getTabs(bar)) : null;
+    }
+
+    /**
      * Called when the color of the album art changes, or the player is closed.
      */
     public static void onAlbumColorChanged() {
         GlassCapsuleDrawable glass = currentGlass.get();
         if (glass != null) {
-            Utils.runOnMainThread(() -> glass.setTintColor(getTintColor()));
+            Utils.runOnMainThread(() -> updateGlassTint(glass));
         }
+        MusicGlassMergedDock.onAlbumColorChanged();
     }
 
     private static int getTintColor() {
         return albumTint ? getAlbumColor() : 0;
     }
 
+    private static void updateGlassTint(GlassCapsuleDrawable glass) {
+        final int tint = getTintColor();
+        glass.setTintColor(tint);
+        if ((!BaseThemeUtils.isDarkModeEnabled())) {
+            lightGlassSurface = MusicChromeColors.glassSurface(tint, opacityScale, lightTint);
+        }
+    }
+
+    /** Injection point in the visible branch of the stock pivot background setter. */
+    public static void onLightPivotBarPainted(View view) {
+        if (!(!BaseThemeUtils.isDarkModeEnabled()) || !(view instanceof ViewGroup pivotBar) || view.getId() != PIVOT_BAR) {
+            return;
+        }
+
+        LightPivotChrome chrome = lightPivotChrome.get();
+        if (chrome == null || chrome.pivotBar != pivotBar) {
+            chrome = new LightPivotChrome(pivotBar);
+            lightPivotChrome = new WeakReference<>(chrome);
+        }
+        chrome.onGlobalLayout();
+    }
+
+    private static final class LightPivotChrome implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnGlobalLayoutListener, ViewTreeObserver.OnPreDrawListener {
+        private final ViewGroup pivotBar;
+        @Nullable
+        private ViewTreeObserver observer;
+        private int surface;
+        private int selectedColor;
+        private int unselectedColor;
+        @Nullable
+        private ColorStateList tint;
+
+        LightPivotChrome(ViewGroup pivotBar) {
+            this.pivotBar = pivotBar;
+            pivotBar.addOnAttachStateChangeListener(this);
+            if (pivotBar.isAttachedToWindow()) onViewAttachedToWindow(pivotBar);
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            observer = view.getViewTreeObserver();
+            observer.addOnGlobalLayoutListener(this);
+            observer.addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            if (observer != null && observer.isAlive()) {
+                observer.removeOnGlobalLayoutListener(this);
+                observer.removeOnPreDrawListener(this);
+            }
+            observer = null;
+        }
+
+        @Override
+        public void onGlobalLayout() {
+            updateTint();
+            tintTabs();
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            if (updateTint()) tintTabs();
+            return true;
+        }
+
+        private boolean updateTint() {
+            Drawable background = pivotBar.getBackground();
+            final int nextSurface;
+            if (background instanceof GlassCapsuleDrawable) {
+                nextSurface = samplesOverlayVisible ? Color.BLACK
+                        : MusicGlassMergedDock.isMerged() ? MusicGlassMergedDock.getLightSurface() : lightGlassSurface;
+            } else {
+                nextSurface = MusicChromeColors.drawableSurface(background, 0xFFF8F9FA);
+            }
+            if (tint != null && surface == nextSurface) return false;
+
+            surface = nextSurface;
+            final int selected = MusicChromeColors.foreground(surface);
+            final int unselected = MusicChromeColors.secondary(surface, selected);
+            if (tint != null && selectedColor == selected && unselectedColor == unselected) return false;
+
+            selectedColor = selected;
+            unselectedColor = unselected;
+            tint = MusicChromeColors.pivotTint(selected, unselected);
+            return true;
+        }
+
+        private void tintTabs() {
+            ViewGroup tabs = getTabs(pivotBar);
+            if (tabs == null) return;
+
+            for (int i = 0, count = tabs.getChildCount(); i < count; i++) {
+                View tab = tabs.getChildAt(i);
+                if (tab.findViewById(BUTTON_ICON) instanceof ImageView icon && icon.getImageTintList() != tint) {
+                    icon.setImageTintList(tint);
+                }
+                if (tab.findViewById(BUTTON_LABEL) instanceof TextView label && label.getTextColors() != tint) {
+                    label.setTextColor(tint);
+                }
+            }
+        }
+    }
+
     /**
      * @return The color of the album art of the song that plays, or 0 if none.
      */
     public static int getAlbumColor() {
-        Integer color = ChangeMiniplayerColorPatch.getLastMiniplayerColor();
+        Integer color = app.morphe.extension.music.patches.ChangeMiniplayerColorPatch.getLastMiniplayerColor();
         return color == null ? 0 : color;
     }
 
@@ -423,6 +578,7 @@ public final class MusicGlassNavigationBar {
                         if (found != null) insetMiniplayer = new WeakReference<>(found);
                     }
                     final int room = !ENABLED || isKeyboardShown(content) ? 0 : getContentRoom();
+                    samplesOverlayVisible = false;
                     updateListPadding(group, group, room, 0);
                 } catch (Exception ex) {
                     Logger.printException(() -> "Glass navigation bar list padding failure", ex);
@@ -430,8 +586,6 @@ public final class MusicGlassNavigationBar {
             }
         };
         content.getViewTreeObserver().addOnGlobalLayoutListener(listener);
-
-
     }
 
     private static boolean isList(View view) {
@@ -455,15 +609,18 @@ public final class MusicGlassNavigationBar {
 
         final int id = view.getId();
         if (id != View.NO_ID && (id == FLOATING_ACTION_BUTTON || id == EXTENDED_FLOATING_ACTION_BUTTON)) {
-            // The floating button at the bottom of the page, such as New in the library
-            // or Play in Liked music, is laid out above the miniplayer with its bottom margin.
             watchFloatingButton(content, view);
             return;
         }
         if (id != View.NO_ID && id == OVERLAY_ELEMENTS_CONTAINER) {
+            if ((!BaseThemeUtils.isDarkModeEnabled()) && view.isShown() && view.getAlpha() > 0
+                    && view.getGlobalVisibleRect(floatingButtonVisibleRect)) {
+                samplesOverlayVisible = true;
+            }
+
             // The title and the buttons at the bottom of a video of Samples. Their layer shades the video
             // and ends below them, so the shade is continued below them, behind the bar.
-            setBottomRoom(view, room, true, false);
+            setBottomRoom(view, room, true);
             final int shadeHeight = bottomRoom.containsKey(view) ? view.getPaddingBottom()
                     - Objects.requireNonNull(bottomRoom.get(view))[0] : 0;
             if (view.getBackground() instanceof BottomShadeDrawable shade) {
@@ -484,7 +641,7 @@ public final class MusicGlassNavigationBar {
             // Its items are looked into instead, as the room is left inside each item.
             View first = list.getChildCount() > 0 ? list.getChildAt(0) : null;
             final boolean pager = first != null && first.getHeight() >= view.getHeight() * 9 / 10;
-            setBottomRoom(view, room, atBottom && !pager && !list.getClipToPadding(), false);
+            setBottomRoom(view, room, atBottom && !pager && !list.getClipToPadding());
             if (!pager || depth >= MAX_LIST_DEPTH) return;
         }
 
@@ -676,19 +833,13 @@ public final class MusicGlassNavigationBar {
     }
 
     /**
-     * Adds the room behind the bar to the bottom padding or the bottom margin of a view, or takes it away.
-     * The padding or the margin the app gave the view is kept, also if the app sets it again.
+     * Adds the room behind the bar to the bottom padding of a view, or takes it away.
+     * The padding the app gave the view is kept, also if the app sets it again.
      *
      * @param applies If the view gets the room.
-     * @param margin  If the room is added to the bottom margin instead of the bottom padding.
      */
-    private static void setBottomRoom(View view, int room, boolean applies, boolean margin) {
-        ViewGroup.MarginLayoutParams params = null;
-        if (margin) {
-            if (!(view.getLayoutParams() instanceof ViewGroup.MarginLayoutParams marginParams)) return;
-            params = marginParams;
-        }
-        final int current = margin ? params.bottomMargin : view.getPaddingBottom();
+    private static void setBottomRoom(View view, int room, boolean applies) {
+        final int current = view.getPaddingBottom();
 
         int[] state = bottomRoom.get(view);
         if (state == null) {
@@ -696,19 +847,14 @@ public final class MusicGlassNavigationBar {
             state = new int[]{current, current};
             bottomRoom.put(view, state);
         } else if (current != state[1]) {
-            // The app set the padding or the margin again.
+            // The app set the padding again.
             state[0] = current;
         }
 
         final int target = state[0] + (applies ? room : 0);
         state[1] = target;
         if (current == target) return;
-        if (margin) {
-            params.bottomMargin = target;
-            view.setLayoutParams(params);
-        } else {
-            view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), target);
-        }
+        view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), target);
     }
 
     /**
@@ -739,12 +885,16 @@ public final class MusicGlassNavigationBar {
             currentPlayerPage = new WeakReference<>(playerPage);
         }
 
-        int[] location = new int[2];
+        int[] location = layoutLocation;
         pivotBar.getLocationInWindow(location);
         final int barTop = location[1];
         playerPage.getLocationInWindow(location);
         // The glass miniplayer is a card with room below it, where the page shows as well.
-        final int bottom = Math.min(barTop - location[1], MusicGlassMiniplayer.getCollapsedBottom(playerPage));
+        final int collapsedBottom = MusicGlassMiniplayer.getCollapsedBottom(playerPage);
+        final int bottom = MusicGlassMergedDock.isMerged() && collapsedBottom != Integer.MAX_VALUE
+                // The merged miniplayer is moved down onto the capsule, past the top of the bar.
+                ? MusicGlassMergedDockGeometry.getPlayerBottom(collapsedBottom, true, MusicGlassMergedDock.PLAYER_ROOM)
+                : Math.min(barTop - location[1], collapsedBottom);
 
         if (bottom >= playerPage.getHeight() || pivotBar.getVisibility() != View.VISIBLE) {
             if (playerPage.getClipBounds() != null) playerPage.setClipBounds(null);
@@ -763,6 +913,8 @@ public final class MusicGlassNavigationBar {
      * @return The opaque background color of the layout the page is in, or of the app theme.
      */
     private static int getPageBackgroundColor(View source) {
+        if ((!BaseThemeUtils.isDarkModeEnabled()) && !samplesOverlayVisible) return 0xFFF8F9FA;
+
         for (ViewParent parent = source.getParent(); parent instanceof View view; parent = view.getParent()) {
             if (view.getBackground() instanceof ColorDrawable color && Color.alpha(color.getColor()) == 255) {
                 return color.getColor();
@@ -834,7 +986,7 @@ public final class MusicGlassNavigationBar {
      *         without the translation the app animates the bar with.
      */
     private static int getRoomBelow(View pivotBar) {
-        int[] location = new int[2];
+        int[] location = layoutLocation;
         pivotBar.getLocationInWindow(location);
         final int bottom = Math.round(location[1] - pivotBar.getTranslationY()) + pivotBar.getHeight();
         return Math.max(0, pivotBar.getRootView().getHeight() - bottom);
@@ -843,10 +995,11 @@ public final class MusicGlassNavigationBar {
     private static void apply(ViewGroup pivotBar) {
         if (pivotBar == currentPivotBar.get()) return;
         currentPivotBar = new WeakReference<>(pivotBar);
+        capsuleInBar.setEmpty();
 
         CapsuleHost capsuleHost = new CapsuleHost(pivotBar);
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(pivotBar, capsuleHost, opacityScale, lightTint, rimScale);
-        glass.setTintColor(getTintColor());
+        updateGlassTint(glass);
         currentGlass = new WeakReference<>(glass);
 
         // The background and the padding the app gave the navigation bar and its buttons,
@@ -864,6 +1017,7 @@ public final class MusicGlassNavigationBar {
         pivotBar.getViewTreeObserver().addOnScrollChangedListener(() -> {
             if (glassActive && currentPivotBar.get() == pivotBar && pivotBar.getBackground() == glass) {
                 pivotBar.invalidate();
+                MusicGlassMergedDock.invalidateDock();
             }
         });
 
@@ -872,7 +1026,7 @@ public final class MusicGlassNavigationBar {
             if (!hasFocus || currentPivotBar.get() != pivotBar) return;
             readSettings();
             glass.setStyle(opacityScale, lightTint, rimScale);
-            glass.setTintColor(getTintColor());
+            updateGlassTint(glass);
             pivotBar.requestLayout();
         });
 
@@ -907,10 +1061,11 @@ public final class MusicGlassNavigationBar {
                     if (selected != lastSelected[0]) {
                         lastSelected[0] = selected;
                         glass.onSelectedTabChanged();
+                        MusicGlassMergedDock.onSelectedTabChanged();
                     }
 
                     GlassNavigationBarLayout.Buttons buttons = GlassNavigationBarLayout.measureButtons(
-                            tabs, BUTTON_ICONS, BUTTON_LABEL, hiddenButtons);
+                            tabs, BUTTON_ICON, BUTTON_LABEL, hiddenButtons, capsuleHost.buttons);
                     View laidOutButton = null;
                     for (View button : buttons.views) {
                         if (button.getVisibility() == View.VISIBLE && button.getHeight() > 0) {
@@ -922,10 +1077,14 @@ public final class MusicGlassNavigationBar {
                     if (buttons.isValid() && laidOutButton != null) {
                         // The width of the buttons comes from their content, and the buttons that do not fit
                         // in the width of the bar are hidden from the end, but never the selected one.
-                        final int[] layout = GlassNavigationBarLayout.getButtonsLayout(pivotBar.getWidth(),
-                                buttons.views.size(), buttons.contentWidth, buttons.minWidth, widthPercent, buttonSpacing,
+                        // The merged card is as wide as the miniplayer.
+                        final boolean merged = MusicGlassMergedDock.isMerged();
+                        final long layout = GlassNavigationBarLayout.getButtonsLayout(pivotBar.getWidth(),
+                                buttons.views.size(), buttons.contentWidth, buttons.minWidth,
+                                merged ? 100 : widthPercent, buttonSpacing,
                                 MARGIN_HORIZONTAL);
-                        final int shown = layout[0];
+                        final int shown =
+                                app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.shownButtons(layout);
                         if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selected, hiddenButtons)) {
                             layoutChanged = true;
                         }
@@ -938,8 +1097,10 @@ public final class MusicGlassNavigationBar {
                         // The buttons share the width between the padding of their parent, so the capsule
                         // is as wide as the buttons, and the indicator of the first and the last button
                         // has the same room from the ends of the capsule as from its top and bottom.
-                        final int horizontalPadding = Math.max(MARGIN_HORIZONTAL,
-                                (pivotBar.getWidth() - shown * layout[1]) / 2);
+                        final int horizontalPadding = merged ? MARGIN_HORIZONTAL : Math.max(MARGIN_HORIZONTAL,
+                                (pivotBar.getWidth() - shown *
+                                        app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.buttonWidth(layout))
+                                        / 2);
                         if (tabs.getPaddingLeft() != horizontalPadding || tabs.getPaddingRight() != horizontalPadding) {
                             if (appTabsPadding[0] < 0 || tabs.getPaddingLeft() != horizontalPadding) {
                                 appTabsPadding[0] = tabs.getPaddingLeft();
@@ -961,18 +1122,16 @@ public final class MusicGlassNavigationBar {
                         final int capsuleHeight = GlassNavigationBarLayout.getCapsuleHeight(
                                 buttonsHeight, contentHeight, heightPercent);
                         final int capsuleTopInButtons = contentTop - (capsuleHeight - contentHeight) / 2;
-                        // Negative padding removes the unused room inside the app's fixed-height tabs,
-                        // so a smaller capsule also shrinks the bar and keeps the miniplayer above it.
-                        final int paddingTop = TOP_ROOM - capsuleTopInButtons;
+                        final int paddingTop = Math.max(0, TOP_ROOM - capsuleTopInButtons);
                         final int capsuleTop = paddingTop + capsuleTopInButtons;
                         final int capsuleBottom = capsuleTop + capsuleHeight;
 
                         // The room needed between the bottom of the capsule and the bottom of the screen.
-                        // The chosen spacing may place the glass in the system navigation area.
-                        final int neededRoom = floatingRoom;
+                        final int neededRoom = Math.max(floatingRoom,
+                                getSystemBottomRoom(pivotBar) - MAX_SYSTEM_ROOM_OVERLAP);
                         final int roomBelowButtons = paddingTop + buttonsHeight - capsuleBottom;
                         final int roomBelowBar = getRoomBelow(pivotBar);
-                        final int paddingBottom = neededRoom - roomBelowButtons - roomBelowBar;
+                        final int paddingBottom = Math.max(0, neededRoom - roomBelowButtons - roomBelowBar);
 
                         capsuleHost.set(tabs.getLeft() + horizontalPadding, capsuleTop,
                                 tabs.getRight() - horizontalPadding, capsuleBottom);
@@ -992,6 +1151,7 @@ public final class MusicGlassNavigationBar {
                         GlassNavigationBarLayout.lastBaseHeight = buttonsHeight;
                         GlassNavigationBarLayout.setLastButtons(buttons.views);
                     }
+                    MusicGlassMergedDock.refresh();
                     clipPlayer(pivotBar);
                     hideMiniplayerScrim(pivotBar);
 
@@ -999,11 +1159,13 @@ public final class MusicGlassNavigationBar {
                     // player is opened or closed, or the glass keeps the blurred player behind it.
                     View playerPage = currentPlayerPage.get();
                     final float barPosition = pivotBar.getTranslationY();
-                    final float playerPosition = playerPage == null ? 0 : playerPage.getTop() + playerPage.getTranslationY();
+                    final float playerPosition = playerPage == null
+                            ? 0 : playerPage.getTop() + playerPage.getTranslationY();
                     if (barPosition != lastPositions[0] || playerPosition != lastPositions[1]) {
                         lastPositions[0] = barPosition;
                         lastPositions[1] = playerPosition;
                         pivotBar.invalidate();
+                        MusicGlassMergedDock.invalidateDock();
                     }
                 } else if (background == glass) {
                     glass.setAppBackground(null);
@@ -1017,6 +1179,7 @@ public final class MusicGlassNavigationBar {
                     GlassNavigationBarLayout.showHiddenButtons(hiddenButtons);
                     capsuleHost.set(0, 0, 0, 0);
                     setGlassActive(false);
+                    MusicGlassMergedDock.refresh();
                     layoutChanged = true;
                 }
             } catch (Exception ex) {
@@ -1040,6 +1203,7 @@ public final class MusicGlassNavigationBar {
     private static final class CapsuleHost implements GlassCapsuleDrawable.Host {
         private final ViewGroup pivotBar;
         private final Rect capsule = new Rect();
+        private final GlassNavigationBarLayout.Buttons buttons = new GlassNavigationBarLayout.Buttons();
 
         CapsuleHost(ViewGroup pivotBar) {
             this.pivotBar = pivotBar;
@@ -1048,12 +1212,18 @@ public final class MusicGlassNavigationBar {
         void set(int left, int top, int right, int bottom) {
             if (capsule.left != left || capsule.top != top || capsule.right != right || capsule.bottom != bottom) {
                 capsule.set(left, top, right, bottom);
+                capsuleInBar.set(left, top, right, bottom);
                 pivotBar.invalidate();
             }
         }
 
         @Override
         public void getCapsule(Rect bounds, RectF out) {
+            if (MusicGlassMergedDock.isMerged()) {
+                // The card is drawn by the dock the miniplayer and this bar share.
+                out.setEmpty();
+                return;
+            }
             out.set(bounds.left + capsule.left, bounds.top + capsule.top,
                     bounds.left + capsule.right, bounds.top + capsule.bottom);
         }
@@ -1070,7 +1240,7 @@ public final class MusicGlassNavigationBar {
         @Override
         public void drawBackdrop(Canvas canvas) {
             if (glassActive) {
-                backdrop = drawPageBehind(canvas, pivotBar, blurRadius, false, backdrop, "GlassNavigationBar", capsule);
+                backdrop = drawPageBehind(canvas, pivotBar, blurRadius, false, backdrop, "GlassNavigationBar");
             }
         }
     }
@@ -1090,7 +1260,7 @@ public final class MusicGlassNavigationBar {
      */
     @Nullable
     static GlassBackdrop drawPageBehind(Canvas canvas, View target, float blurRadius, boolean pagesOnly,
-                                        @Nullable GlassBackdrop backdrop, String name, Rect area) {
+                                        @Nullable GlassBackdrop backdrop, String name) {
         if (blurRadius <= 0) return backdrop;
 
         View content = currentContent.get();
@@ -1114,13 +1284,48 @@ public final class MusicGlassNavigationBar {
         }
         recordingBackdrop = true;
         try {
-            backdropArea.set(area);
-            backdropArea.inset(-blurRadius, -blurRadius);
-            backdropSources.add(pagesOnly ? content : source);
-            backdrop.draw(canvas, target, backdropSources, backdropArea, background);
+            backdrop.draw(canvas, target, pagesOnly ? content : source, background);
         } finally {
-            backdropSources.clear();
             recordingBackdrop = false;
+        }
+        return backdrop;
+    }
+
+    /**
+     * Like {@link #drawPageBehind} for glass that covers only a part of its view, such as the card the
+     * miniplayer and the bar share: only the pages around the area are recorded and blurred.
+     *
+     * @param area The area of the target to draw the blurred pages in, with room around the glass for the
+     *             blur to sample beyond its edges.
+     */
+    @Nullable
+    static GlassBackdrop drawPageRegionBehind(Canvas canvas, View target, float blurRadius, RectF area,
+                                              @Nullable GlassBackdrop backdrop, String name) {
+        if (blurRadius <= 0) return backdrop;
+
+        View content = currentContent.get();
+        if (recordingBackdrop || content == null
+                || !(content.getParent() instanceof View source) || source.getWidth() <= 0) return backdrop;
+
+        final int background = getPageBackgroundColor(source);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE
+                || !canvas.isHardwareAccelerated()) {
+            canvas.drawColor(background);
+            return backdrop;
+        }
+
+        if (backdrop == null) {
+            backdrop = new GlassBackdrop(name, blurRadius);
+        } else {
+            backdrop.setBlurRadius(blurRadius);
+        }
+        backdropSources.add(content);
+        recordingBackdrop = true;
+        try {
+            backdrop.draw(canvas, target, backdropSources, area, background);
+        } finally {
+            recordingBackdrop = false;
+            backdropSources.clear();
         }
         return backdrop;
     }

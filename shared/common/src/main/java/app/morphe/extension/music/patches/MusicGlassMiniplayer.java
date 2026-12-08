@@ -1,31 +1,43 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches
  *
- * Portions of this file are modified by anddea:
- * Copyright (C) 2026 anddea
- * https://github.com/anddea/revanced-patches
- *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-25.
+ * Modified by lavinhoque33, 2026-12-04.
+ * Modified by lavinhoque33, 2026-12-08.
+ * Written by lavinhoque33, 2026-11-13.
  */
 
 package app.morphe.extension.music.patches;
 
 import app.morphe.extension.music.settings.PlayerSettings;
+import app.reseam.runtime.Export;
+
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
+import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Canvas;
+import android.view.MotionEvent;
 import android.graphics.Outline;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.media.session.PlaybackState;
-import android.view.MotionEvent;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.TextAppearanceSpan;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.view.animation.LinearInterpolator;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -33,6 +45,8 @@ import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.music.patches.player.PlayerPatch;
+import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceType;
 import app.morphe.extension.shared.utils.ResourceUtils;
@@ -41,7 +55,6 @@ import app.morphe.extension.shared.settings.SeekBarRanges;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
-import app.reseam.runtime.Export;
 
 /**
  * Draws the floating miniplayer of YouTube Music (9.39+) as a rounded, translucent glass card
@@ -59,6 +72,7 @@ public final class MusicGlassMiniplayer {
     private static final int MINI_PLAYER = getId("mini_player");
     private static final int PLAYER_PAGE = getId("player_page");
     private static final int MINIPLAYER_SCRIM = getId("mini_player_scrim");
+    private static final int SWIPE_PAGER = getId("mini_player_view_pager_container");
 
     /**
      * The artwork (the player) and the artwork of the songs that can be swiped to.
@@ -74,6 +88,8 @@ public final class MusicGlassMiniplayer {
             getId("mini_player_next_button")
     };
 
+    private static int lightGlassSurface = 0xFFF8F9FA;
+
     /**
      * Added during patching to the class of the time bars, of which the miniplayer has one next to it
      * that has no id.
@@ -88,20 +104,19 @@ public final class MusicGlassMiniplayer {
      */
     private static final int BUTTONS_END_ROOM = Dim.dp8;
     private static final int MIN_ARTWORK_RADIUS = Dim.dp(6);
-    private static final float COLLAPSED_ALPHA = 0.85f;
     private static final long SPIN_MILLISECONDS = 10_000;
 
     /**
      * The style of the glass, read again when the app comes back from the settings.
      */
-    private static float opacityScale;
-    private static float rimScale;
-    private static float blurRadius;
-    private static boolean lightTint;
-    private static boolean albumTint;
+    static float opacityScale;
+    static float rimScale;
+    static float blurRadius;
+    static boolean lightTint;
+    static boolean albumTint;
     private static boolean spinningArtwork;
     private static boolean progressBarShown;
-    private static int cornerRadius;
+    static int cornerRadius;
     private static int artworkPadding;
 
     static {
@@ -123,26 +138,30 @@ public final class MusicGlassMiniplayer {
      * Outline and clip of the artworks before they were rounded.
      */
     private static final Map<View, ViewOutlineProvider> artworkOutlines = new WeakHashMap<>();
-    private static final Map<View, Float> artworkTranslationZ = new WeakHashMap<>();
     private static final Map<View, Boolean> artworkClips = new WeakHashMap<>();
     private static final Map<View, ObjectAnimator> spinAnimators = new WeakHashMap<>();
     private static final Map<Drawable, Integer> fadedBackgrounds = new WeakHashMap<>();
     private static WeakReference<View> clippedTimeBar = new WeakReference<>(null);
     private static final Map<View, Boolean> movedArtworks = new WeakHashMap<>();
-    private static final Map<ViewGroup, boolean[]> artworkContainerClips = new WeakHashMap<>();
     private static WeakReference<View> currentPlayerPage = new WeakReference<>(null);
     private static final Rect playerClip = new Rect();
     private static final int[] location = new int[2];
     private static final int[] miniplayerLocation = new int[2];
-    private static final Map<View, Boolean> ignoredPlayerGestures = new WeakHashMap<>();
-    private static final Rect touchBounds = new Rect();
 
     /**
-     * Injection point for both touch handlers of PlayerPageBehavior. Drawing clips do not limit
-     * BottomSheetBehavior's interception area. Decide on DOWN and keep the decision through UP or
-     * CANCEL, including when a playlist swipe crosses the card or the player starts moving.
-     * Expanded players and the separate queue sheet retain their native touch handling.
+     * Parents of the merged miniplayer that clipped their children, which it overflows while it is moved down.
      */
+    private static final Map<ViewGroup, Boolean> unclippedParents = new WeakHashMap<>();
+    private static final int MAX_UNCLIPPED_PARENTS = 4;
+
+    /**
+     * Moves the merged miniplayer, with the section of views it is in, and the artwork down onto the navigation bar.
+     */
+    private static final MusicGlassDockShift dockShift = new MusicGlassDockShift();
+
+    private static final java.util.Map<View, Boolean> ignoredPlayerGestures = new java.util.WeakHashMap<>();
+    private static final android.graphics.Rect touchBounds = new android.graphics.Rect();
+
     @Export
     public static boolean ignorePlayerTouch(View playerPage, MotionEvent event) {
         if (!ENABLED) return false;
@@ -162,6 +181,11 @@ public final class MusicGlassMiniplayer {
             ignoredPlayerGestures.put(playerPage, ignore);
         }
         return Boolean.TRUE.equals(ignoredPlayerGestures.get(playerPage));
+    }
+
+    @Export
+    public static int getBottomSpacing(int original) {
+        return ENABLED ? Dim.dp(SeekBarRanges.clampToRange(PlayerSettings.miniplayerGlassBottomSpacing)) : original;
     }
 
     private MusicGlassMiniplayer() {
@@ -184,26 +208,18 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
-     * Injection point for the native floating miniplayer margin and collapsed player height.
-     * Keeping both in sync reserves space for the whole card, including artwork outside its view.
-     */
-    @Export
-    public static int getBottomSpacing(int original) {
-        return ENABLED ? Dim.dp(SeekBarRanges.clampToRange(PlayerSettings.miniplayerGlassBottomSpacing)) : original;
-    }
-
-    /**
      * @return The corner radius of a card with this height, at most half of it.
      */
     public static float getCornerRadius(float cornerRadius, float height) {
-        return Math.min(cornerRadius, height / 2);
+        return app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.cornerRadius(cornerRadius, height);
     }
 
     /**
      * @return The corner radius of the artwork, so its corners follow the corners of the card.
      */
     public static float getArtworkRadius(float cardRadius, float padding) {
-        return Math.max(MIN_ARTWORK_RADIUS, cardRadius - padding);
+        return app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.artworkRadius(
+                cardRadius, padding, MIN_ARTWORK_RADIUS);
     }
 
     /**
@@ -223,15 +239,209 @@ public final class MusicGlassMiniplayer {
     /**
      * Called when the color of the album art changes, or the player is closed.
      */
-    static void onAlbumColorChanged() {
+    public static void onAlbumColorChanged() {
         GlassCapsuleDrawable glass = currentGlass.get();
         if (glass != null) {
-            Utils.runOnMainThread(() -> glass.setTintColor(getTintColor()));
+            Utils.runOnMainThread(() -> updateGlassTint(glass));
         }
     }
 
     private static int getTintColor() {
         return albumTint ? MusicGlassNavigationBar.getAlbumColor() : 0;
+    }
+
+    private static void updateGlassTint(GlassCapsuleDrawable glass) {
+        final int tint = getTintColor();
+        glass.setTintColor(tint);
+        if ((!BaseThemeUtils.isDarkModeEnabled())) {
+            lightGlassSurface = MusicChromeColors.glassSurface(tint, opacityScale, lightTint);
+        }
+    }
+
+    /** Injection point in the native watch-while layout, including when the player inflates later. */
+    public static void onLightWatchLayoutInflated(View layout) {
+        if ((!BaseThemeUtils.isDarkModeEnabled()) && MINI_PLAYER != 0) {
+            new LightMiniplayerChrome(layout);
+        }
+    }
+
+    /** Injection point for both stock and swipeable miniplayer title binds. */
+    @Nullable
+    public static CharSequence useLightMiniplayerTitleColor(View view, @Nullable CharSequence title) {
+        if (!(!BaseThemeUtils.isDarkModeEnabled()) || !(title instanceof Spanned styledTitle)) return title;
+
+        return LightMiniplayerChrome.useTitleViewColor(view.getContext(), styledTitle);
+    }
+
+    private static final class LightMiniplayerChrome implements View.OnAttachStateChangeListener,
+            ViewTreeObserver.OnGlobalLayoutListener, ViewTreeObserver.OnPreDrawListener {
+        private static final int[] LEGACY_SKIP_BUTTONS = {getId("TOP_START"), getId("TOP_END")};
+        private static final int TITLE = getId("mini_player_title");
+        private static final int SUBTITLE = getId("mini_player_subtitle");
+        private static final int SWIPE_TITLE = getId("swipeable_mini_player_title");
+        private static final int SWIPE_SUBTITLE = getId("swipeable_mini_player_subtitle");
+        private static final int TITLE_WHITE = ResourceUtils.getIdentifier(ResourceType.COLOR, "ytm_color_white");
+        private static final int TITLE_MUTED =
+                ResourceUtils.getIdentifier(ResourceType.COLOR, "ytm_text_color_secondary_translucent");
+
+        private final View layout;
+        @Nullable
+        private ViewTreeObserver observer;
+        @Nullable
+        private View miniplayer;
+        @Nullable
+        private View swipePager;
+        @Nullable
+        private TextView title;
+        @Nullable
+        private TextView subtitle;
+        private final ImageView[] controls = new ImageView[BUTTONS.length + LEGACY_SKIP_BUTTONS.length];
+        private int surface;
+        private int primary;
+        private int secondary;
+        @Nullable
+        private ColorStateList controlTint;
+
+        LightMiniplayerChrome(View layout) {
+            this.layout = layout;
+            layout.addOnAttachStateChangeListener(this);
+            if (layout.isAttachedToWindow()) onViewAttachedToWindow(layout);
+        }
+
+        @Override
+        public void onViewAttachedToWindow(View view) {
+            observer = view.getViewTreeObserver();
+            observer.addOnGlobalLayoutListener(this);
+            observer.addOnPreDrawListener(this);
+        }
+
+        @Override
+        public void onViewDetachedFromWindow(View view) {
+            if (observer != null && observer.isAlive()) {
+                observer.removeOnGlobalLayoutListener(this);
+                observer.removeOnPreDrawListener(this);
+            }
+            observer = null;
+        }
+
+        @Override
+        public void onGlobalLayout() {
+            if (miniplayer == null) {
+                View found = layout.findViewById(MINI_PLAYER);
+                if (found == null) return;
+                bind(found);
+            }
+
+            updatePalette();
+            tintControls();
+        }
+
+        @Override
+        public boolean onPreDraw() {
+            if (miniplayer != null && miniplayer.isShown() && updatePalette()) tintControls();
+            return true;
+        }
+
+        private void bind(View view) {
+            miniplayer = view;
+            swipePager = SWIPE_PAGER == 0 ? null : layout.findViewById(SWIPE_PAGER);
+            title = TITLE != 0 && view.findViewById(TITLE) instanceof TextView text ? text : null;
+            subtitle = SUBTITLE != 0 && view.findViewById(SUBTITLE) instanceof TextView text ? text : null;
+            bindButtons(view, BUTTONS, 0);
+            bindButtons(view, LEGACY_SKIP_BUTTONS, BUTTONS.length);
+        }
+
+        private void bindButtons(View view, int[] ids, int start) {
+            for (int i = 0; i < ids.length; i++) {
+                if (ids[i] != 0 && view.findViewById(ids[i]) instanceof ImageView image) {
+                    controls[start + i] = image;
+                }
+            }
+        }
+
+        private boolean updatePalette() {
+            final int nextSurface = getSurface();
+            if (surface == nextSurface) return false;
+
+            surface = nextSurface;
+            final int nextPrimary = MusicChromeColors.foreground(surface);
+            final int nextSecondary = MusicChromeColors.secondary(surface, nextPrimary);
+            if (controlTint != null && primary == nextPrimary && secondary == nextSecondary) return false;
+            if (controlTint == null || primary != nextPrimary) {
+                controlTint = MusicChromeColors.controlTint(nextPrimary);
+            }
+
+            primary = nextPrimary;
+            secondary = nextSecondary;
+            return true;
+        }
+
+        private int getSurface() {
+            Drawable background = miniplayer.getBackground();
+            if (background instanceof GlassCapsuleDrawable) {
+                return MusicGlassMergedDock.isMerged() ? MusicGlassMergedDock.getLightSurface() : lightGlassSurface;
+            }
+
+            Integer album = PlayerSettings.changeMiniplayerColor.getValue() ? ChangeMiniplayerColorPatch.getLastMiniplayerColor() : null;
+            final int defaultSurface = album == null ? 0xFFF8F9FA : album | 0xFF000000;
+            return MusicChromeColors.drawableSurface(background, defaultSurface);
+        }
+
+        private void tintControls() {
+            tintText(title, primary);
+            tintText(subtitle, secondary);
+
+            for (ImageView control : controls) {
+                if (control != null && control.getImageTintList() != controlTint) {
+                    control.setImageTintList(controlTint);
+                }
+            }
+            if (swipePager != null) tintSwipeMetadata(swipePager);
+        }
+
+        private void tintSwipeMetadata(View view) {
+            if (view instanceof TextView text) {
+                if (view.getId() == SWIPE_TITLE) tintText(text, primary);
+                if (view.getId() == SWIPE_SUBTITLE) tintText(text, secondary);
+            } else if (view instanceof ViewGroup group) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    tintSwipeMetadata(group.getChildAt(i));
+                }
+            }
+        }
+
+        private static void tintText(@Nullable TextView view, int color) {
+            if (view != null && view.getCurrentTextColor() != color) view.setTextColor(color);
+        }
+
+        private static Spanned useTitleViewColor(Context context, Spanned title) {
+            final TextAppearanceSpan[] spans = title.getSpans(0, title.length(), TextAppearanceSpan.class);
+            if (spans.length == 0) return title;
+
+            final int white = TITLE_WHITE == 0 ? 0 : context.getColor(TITLE_WHITE);
+            final int muted = TITLE_MUTED == 0 ? 0 : context.getColor(TITLE_MUTED);
+            SpannableString tintedTitle = null;
+            for (TextAppearanceSpan span : spans) {
+                if (!isStockTitleColor(span, white, muted)) continue;
+
+                // Keep all other spans and leave the native metadata object untouched. The title's
+                // surface-dependent TextView color now also covers stock color runs on this line.
+                if (tintedTitle == null) tintedTitle = new SpannableString(title);
+                tintedTitle.removeSpan(span);
+            }
+            return tintedTitle == null ? title : tintedTitle;
+        }
+
+        private static boolean isStockTitleColor(TextAppearanceSpan span, int white, int muted) {
+            final ColorStateList colors = span.getTextColor();
+            if (colors == null || colors.isStateful() || span.getLinkTextColor() != null
+                    || span.getFamily() != null || span.getTextSize() != 0 || span.getTextStyle() != 0) {
+                return false;
+            }
+
+            final int color = colors.getDefaultColor();
+            return color != 0 && (color == white || color == muted);
+        }
     }
 
     /**
@@ -257,6 +467,23 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
+     * @return The miniplayer the glass was last applied to, or null if none.
+     */
+    @Nullable
+    static View getMiniplayer() {
+        return currentMiniplayer.get();
+    }
+
+    /**
+     * @return The bottom of the miniplayer in the window where the app lays it out, without the move down
+     *         onto the merged navigation bar.
+     */
+    static float getStockBottom(View miniplayer) {
+        miniplayer.getLocationInWindow(miniplayerLocation);
+        return miniplayerLocation[1] - dockShift.getApplied(miniplayer) + miniplayer.getHeight();
+    }
+
+    /**
      * @return The bottom of the collapsed miniplayer in the coordinates of the player page,
      *         or {@link Integer#MAX_VALUE} if the player is not collapsed into a glass miniplayer
      *         at the bottom of the screen.
@@ -274,12 +501,11 @@ public final class MusicGlassMiniplayer {
     private static void apply(View miniplayer) {
         if (miniplayer == currentMiniplayer.get()) return;
         restore();
-        restoreArtwork();
         currentMiniplayer = new WeakReference<>(miniplayer);
 
         CardHost host = new CardHost(miniplayer);
         GlassCapsuleDrawable glass = new GlassCapsuleDrawable(miniplayer, host, opacityScale, lightTint, rimScale);
-        glass.setTintColor(getTintColor());
+        updateGlassTint(glass);
         currentGlass = new WeakReference<>(glass);
         miniplayer.setBackground(glass);
 
@@ -291,6 +517,7 @@ public final class MusicGlassMiniplayer {
         miniplayer.getViewTreeObserver().addOnScrollChangedListener(() -> {
             if (styled && currentMiniplayer.get() == miniplayer) {
                 miniplayer.invalidate();
+                MusicGlassMergedDock.invalidateDock();
             }
         });
 
@@ -299,11 +526,12 @@ public final class MusicGlassMiniplayer {
             if (!hasFocus || currentMiniplayer.get() != miniplayer) return;
             readSettings();
             glass.setStyle(opacityScale, lightTint, rimScale);
-            glass.setTintColor(getTintColor());
+            updateGlassTint(glass);
             if (styled) {
                 style(miniplayer, getPlayerPage(miniplayer));
             }
             miniplayer.invalidate();
+            MusicGlassMergedDock.invalidateDock();
         });
 
         miniplayer.getViewTreeObserver().addOnPreDrawListener(() -> {
@@ -313,18 +541,13 @@ public final class MusicGlassMiniplayer {
                     miniplayer.setBackground(glass);
                 }
 
+                MusicGlassMergedDock.refresh();
+
                 View playerPage = getPlayerPage(miniplayer);
                 if (isCollapsed(miniplayer)) {
                     style(miniplayer, playerPage);
                 } else {
                     restore();
-                }
-
-                // Artwork follows the whole native expansion, independently of the card styling.
-                if (miniplayer.isShown() && miniplayer.getAlpha() > 0 && miniplayer.getHeight() > 0) {
-                    styleArtwork(miniplayer, playerPage);
-                } else {
-                    restoreArtwork();
                 }
 
                 fadePlayerBackground(miniplayer, playerPage);
@@ -336,6 +559,7 @@ public final class MusicGlassMiniplayer {
                 if (playerPosition != lastPlayerPosition[0]) {
                     lastPlayerPosition[0] = playerPosition;
                     miniplayer.invalidate();
+                    MusicGlassMergedDock.invalidateDock();
                 }
             } catch (Exception ex) {
                 Logger.printException(() -> "Glass miniplayer pre draw failure", ex);
@@ -364,8 +588,9 @@ public final class MusicGlassMiniplayer {
      *         Keeping the miniplayer styled while pinned at the top prevents the artwork from
      *         reverting to its unscaled square layout and overflowing the top glass capsule.
      */
-    private static boolean isCollapsed(View miniplayer) {
-        return miniplayer.isShown() && miniplayer.getAlpha() >= COLLAPSED_ALPHA && miniplayer.getHeight() > 0;
+    static boolean isCollapsed(View miniplayer) {
+        return MusicGlassMergedDockGeometry.isCollapsedMiniplayer(
+                miniplayer.isShown(), miniplayer.getAlpha(), miniplayer.getHeight());
     }
 
     /**
@@ -413,9 +638,10 @@ public final class MusicGlassMiniplayer {
         }
     }
 
-    private static boolean isAtBottom(View miniplayer) {
+    static boolean isAtBottom(View miniplayer) {
         miniplayer.getLocationInWindow(miniplayerLocation);
-        return miniplayerLocation[1] > miniplayer.getRootView().getHeight() / 2;
+        // Without the move down onto the merged navigation bar.
+        return miniplayerLocation[1] - dockShift.getApplied(miniplayer) > miniplayer.getRootView().getHeight() / 2;
     }
 
     private static boolean isRtl(View view) {
@@ -427,22 +653,40 @@ public final class MusicGlassMiniplayer {
      */
     private static void style(View miniplayer, @Nullable View playerPage) {
         styled = true;
-        hideScrim(miniplayer);
-
-        // Apply changes made in settings before the next native player state transition.
-        if (isAtBottom(miniplayer) && miniplayer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
+        if (!MusicGlassMergedDock.isMerged() && isAtBottom(miniplayer)
+                && miniplayer.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
             final int spacing = getBottomSpacing(params.bottomMargin);
             if (params.bottomMargin != spacing) {
                 params.bottomMargin = spacing;
                 miniplayer.setLayoutParams(params);
-                miniplayer.getRootView().requestLayout();
+            }
+        }
+        hideScrim(miniplayer);
+
+        final boolean merged = MusicGlassMergedDock.isMerged();
+        final int height = miniplayer.getHeight();
+        final float cardRadius = merged
+                ? MusicGlassMergedDock.getCornerRadius() : getCornerRadius(cornerRadius, height);
+        final int horizontalInset = getHorizontalInset(miniplayer);
+        final boolean rtl = isRtl(miniplayer);
+
+        // The moved section of the miniplayer overflows the views it is in, which then draw it outside their bounds.
+        if (merged) {
+            unclipParents(miniplayer, playerPage);
+        } else {
+            restoreParentClipping();
+        }
+
+        View root = playerPage != null ? playerPage : miniplayer.getRootView();
+        for (int id : ARTWORKS) {
+            View artwork = id == 0 ? null : root.findViewById(id);
+            if (artwork != null && artwork.getWidth() > 0) {
+                fitArtwork(miniplayer, artwork, horizontalInset, rtl);
+                roundArtwork(artwork, getArtworkRadius(cardRadius, artworkPadding));
             }
         }
 
-        final int height = miniplayer.getHeight();
-        final float cardRadius = getCornerRadius(cornerRadius, height);
-        final int horizontalInset = getHorizontalInset(miniplayer);
-        final boolean rtl = isRtl(miniplayer);
+        updateSpinning();
 
         // The buttons stay away from the rounded end of the card (right in LTR, left in RTL).
         final float shift = (rtl ? 1f : -1f) * (horizontalInset + BUTTONS_END_ROOM);
@@ -453,44 +697,34 @@ public final class MusicGlassMiniplayer {
             }
         }
 
+        View cover = ARTWORKS[0] == 0 ? null : root.findViewById(ARTWORKS[0]);
+        dockShift.apply(miniplayer, cover, MusicGlassMergedDock.getOffset());
+
         View timeBar = getTimeBar(miniplayer);
         if (timeBar != null) {
-            clipTimeBar(miniplayer, timeBar, horizontalInset + cardRadius);
+            clipTimeBar(miniplayer, timeBar, MusicGlassMergedDockGeometry.getProgressInset(
+                    horizontalInset, cardRadius, merged, MusicGlassMergedDock.PROGRESS_BAR_INSET));
         }
     }
 
-    /**
-     * Transforms the contents, leaving the native container's setX()/setY() animation untouched.
-     * Keep the adjustment until the miniplayer has completely faded, including reversed drags.
-     */
-    private static void styleArtwork(View miniplayer, @Nullable View playerPage) {
-        final float fraction = Math.max(0, Math.min(1, miniplayer.getAlpha()));
-        final float cardRadius = getCornerRadius(cornerRadius, miniplayer.getHeight());
-        final int horizontalInset = getHorizontalInset(miniplayer);
-        final boolean rtl = isRtl(miniplayer);
-        View root = playerPage != null ? playerPage : miniplayer.getRootView();
-        for (int id : ARTWORKS) {
-            View container = id == 0 ? null : root.findViewById(id);
-            if (container instanceof ViewGroup group && group.getChildCount() > 0) {
-                View artwork = group.getChildAt(0);
-                if (artwork.getWidth() <= 0 || artwork.getHeight() <= 0) continue;
-                if (!artworkContainerClips.containsKey(group)) {
-                    // The glass inset can move the contents beyond the native thumbnail bounds.
-                    artworkContainerClips.put(group, new boolean[]{
-                            group.getClipChildren(), group.getClipToPadding(), group.getClipToOutline()});
-                    group.setClipChildren(false);
-                    group.setClipToPadding(false);
-                    group.setClipToOutline(false);
-                }
-                fitArtwork(miniplayer, artwork, horizontalInset, rtl);
-                roundArtwork(artwork, getArtworkRadius(cardRadius, artworkPadding) * fraction);
-                // Keep the thumbnail above the glass while preserving the original child order.
-                artworkTranslationZ.putIfAbsent(artwork, artwork.getTranslationZ());
-                artwork.setTranslationZ(Math.max(artworkTranslationZ.get(artwork),
-                        miniplayer.getZ() - artwork.getElevation() + Dim.dp(1)));
+    private static void unclipParents(View miniplayer, @Nullable View playerPage) {
+        int count = 0;
+        for (ViewParent parent = miniplayer.getParent();
+             parent instanceof ViewGroup group && count < MAX_UNCLIPPED_PARENTS; parent = group.getParent()) {
+            count++;
+            if (group.getClipChildren()) {
+                unclippedParents.put(group, true);
+                group.setClipChildren(false);
             }
+            if (group == playerPage) break;
         }
-        updateSpinning();
+    }
+
+    private static void restoreParentClipping() {
+        for (ViewGroup group : unclippedParents.keySet()) {
+            group.setClipChildren(true);
+        }
+        unclippedParents.clear();
     }
 
     /**
@@ -516,47 +750,32 @@ public final class MusicGlassMiniplayer {
     /**
      * The artwork is made as tall as the card without the padding, and is moved to the padding from the start
      * of the card (left in LTR, right in RTL). It is scaled around its middle, which it also spins around.
-     * The native miniplayer fade blends these adjustments back to the native bounds over the whole
-     * transition. The parent carries the native position, including its translation, so expansion
-     * grows toward the native artwork rather than toward a fixed point at the edge of the card.
-     * Both axes must follow the card: scaling around the growing container's center without a
-     * vertical correction lets the thumbnail drift below the card during an upward drag.
      */
     private static void fitArtwork(View miniplayer, View artwork, int horizontalInset, boolean rtl) {
         final int width = artwork.getWidth();
-        final int height = artwork.getHeight();
-        final float collapsedScale = Math.min(1, Math.max(Dim.dp(24), miniplayer.getHeight() - 2f * artworkPadding)
-                / height);
-        final float collapsedFraction = Math.max(0, Math.min(1, miniplayer.getAlpha()));
-        final float scale = 1 + (collapsedScale - 1) * collapsedFraction;
+        final float scale = Math.min(1, Math.max(Dim.dp(24), miniplayer.getHeight() - 2f * artworkPadding)
+                / artwork.getHeight());
 
         // Where the start of the artwork is without the move, the scale and the spin.
         if (!(artwork.getParent() instanceof View parent)) return;
         parent.getLocationInWindow(location);
         final float unscaledLeft = location[0] + artwork.getLeft();
-        final float unscaledTop = location[1] + artwork.getTop();
         miniplayer.getLocationInWindow(miniplayerLocation);
 
         final float targetScaledLeft = rtl
-                ? miniplayerLocation[0] + miniplayer.getWidth() - horizontalInset - artworkPadding - width * collapsedScale
+                ? miniplayerLocation[0] + miniplayer.getWidth() - horizontalInset - artworkPadding - width * scale
                 : miniplayerLocation[0] + horizontalInset + artworkPadding;
-        final float currentScaledLeftWithoutTranslation = unscaledLeft + width * (1 - collapsedScale) / 2f;
-        final float translation = (targetScaledLeft - currentScaledLeftWithoutTranslation) * collapsedFraction;
-        final float targetScaledTop = miniplayerLocation[1]
-                + (miniplayer.getHeight() - height * collapsedScale) / 2f;
-        final float currentScaledTopWithoutTranslation = unscaledTop + height * (1 - collapsedScale) / 2f;
-        final float translationY = (targetScaledTop - currentScaledTopWithoutTranslation) * collapsedFraction;
+        final float currentScaledLeftWithoutTranslation = unscaledLeft + width * (1 - scale) / 2f;
+        final float translation = targetScaledLeft - currentScaledLeftWithoutTranslation;
 
-        if (artwork.getScaleX() == scale && Math.abs(artwork.getTranslationX() - translation) < 0.5f
-                && Math.abs(artwork.getTranslationY() - translationY) < 0.5f) return;
+        if (artwork.getScaleX() == scale && Math.abs(artwork.getTranslationX() - translation) < 0.5f) return;
 
         movedArtworks.put(artwork, true);
         artwork.setPivotX(width / 2f);
-        artwork.setPivotY(height / 2f);
+        artwork.setPivotY(artwork.getHeight() / 2f);
         artwork.setScaleX(scale);
         artwork.setScaleY(scale);
         artwork.setTranslationX(translation);
-        artwork.setTranslationY(translationY);
     }
 
     private static void roundArtwork(View artwork, float radius) {
@@ -573,10 +792,9 @@ public final class MusicGlassMiniplayer {
 
     private static void updateSpinning() {
         View miniplayer = currentMiniplayer.get();
-        View container = miniplayer == null || ARTWORKS[0] == 0 ? null
-                : miniplayer.getRootView().findViewById(ARTWORKS[0]);
-        if (!(container instanceof ViewGroup group) || group.getChildCount() == 0) return;
-        View artwork = group.getChildAt(0);
+        View artwork = miniplayer == null || ARTWORKS[0] == 0
+                ? null : miniplayer.getRootView().findViewById(ARTWORKS[0]);
+        if (artwork == null) return;
 
         ObjectAnimator animator = spinAnimators.get(artwork);
         if (styled && spinningArtwork && playing) {
@@ -625,12 +843,28 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
-     * Puts back the buttons and the progress bar, such as when the player opens.
-     * Artwork is restored separately after the native miniplayer fade finishes.
+     * Puts back the artwork, the buttons and the progress bar, such as when the player opens.
      */
     private static void restore() {
         if (!styled) return;
         styled = false;
+
+        for (Map.Entry<View, ViewOutlineProvider> entry : artworkOutlines.entrySet()) {
+            View artwork = entry.getKey();
+            artwork.setOutlineProvider(entry.getValue());
+            artwork.setClipToOutline(Boolean.TRUE.equals(artworkClips.get(artwork)));
+        }
+        artworkOutlines.clear();
+        artworkClips.clear();
+
+        for (View artwork : movedArtworks.keySet()) {
+            artwork.setScaleX(1);
+            artwork.setScaleY(1);
+            artwork.setTranslationX(0);
+        }
+        movedArtworks.clear();
+
+        updateSpinning();
 
         View miniplayer = currentMiniplayer.get();
         if (miniplayer != null) {
@@ -642,41 +876,9 @@ public final class MusicGlassMiniplayer {
 
         View timeBar = clippedTimeBar.get();
         if (timeBar != null) timeBar.setClipBounds(null);
-    }
 
-    /** Restores content transforms and native container clipping after the miniplayer fades out. */
-    private static void restoreArtwork() {
-        for (Map.Entry<View, ViewOutlineProvider> entry : artworkOutlines.entrySet()) {
-            View artwork = entry.getKey();
-            artwork.setOutlineProvider(entry.getValue());
-            artwork.setClipToOutline(Boolean.TRUE.equals(artworkClips.get(artwork)));
-        }
-        artworkOutlines.clear();
-        artworkClips.clear();
-
-        for (Map.Entry<View, Float> entry : artworkTranslationZ.entrySet()) {
-            entry.getKey().setTranslationZ(entry.getValue());
-        }
-        artworkTranslationZ.clear();
-
-        for (View artwork : movedArtworks.keySet()) {
-            artwork.setScaleX(1);
-            artwork.setScaleY(1);
-            artwork.setTranslationX(0);
-            artwork.setTranslationY(0);
-        }
-        movedArtworks.clear();
-
-        updateSpinning();
-
-        for (Map.Entry<ViewGroup, boolean[]> entry : artworkContainerClips.entrySet()) {
-            ViewGroup group = entry.getKey();
-            boolean[] clips = entry.getValue();
-            group.setClipChildren(clips[0]);
-            group.setClipToPadding(clips[1]);
-            group.setClipToOutline(clips[2]);
-        }
-        artworkContainerClips.clear();
+        dockShift.restore();
+        restoreParentClipping();
     }
 
     private static void hideScrim(View miniplayer) {
@@ -713,7 +915,6 @@ public final class MusicGlassMiniplayer {
      */
     private static final class CardHost implements GlassCapsuleDrawable.Host {
         private final View miniplayer;
-        private final Rect backdropArea = new Rect();
         @Nullable
         private GlassBackdrop backdrop;
 
@@ -723,6 +924,12 @@ public final class MusicGlassMiniplayer {
 
         @Override
         public void getCapsule(Rect bounds, RectF capsule) {
+            if (MusicGlassMergedDock.isMerged()) {
+                // The card is drawn by the dock the miniplayer and the navigation bar share.
+                capsule.setEmpty();
+                return;
+            }
+
             final int inset = getHorizontalInset(miniplayer);
             capsule.set(bounds.left + inset, bounds.top, bounds.right - inset, bounds.bottom);
         }
@@ -742,10 +949,8 @@ public final class MusicGlassMiniplayer {
         public void drawBackdrop(Canvas canvas) {
             // Only blur the underlying browse page when the miniplayer is at the bottom of the screen.
             if (styled && isAtBottom(miniplayer)) {
-                final int inset = getHorizontalInset(miniplayer);
-                backdropArea.set(inset, 0, miniplayer.getWidth() - inset, miniplayer.getHeight());
                 backdrop = MusicGlassNavigationBar.drawPageBehind(canvas, miniplayer, blurRadius, true, backdrop,
-                        "GlassMiniplayer", backdropArea);
+                        "GlassMiniplayer");
             }
         }
     }

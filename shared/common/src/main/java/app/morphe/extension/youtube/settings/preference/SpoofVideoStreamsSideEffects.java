@@ -24,15 +24,15 @@ public final class SpoofVideoStreamsSideEffects {
     @Export
     public static String livestreamDvrSummary() {
         return SpoofVideoStreamsPatch.spoofingToClientWithSABROrSpoofingDisabled()
-                ? YouTubeSettingsStrings.INSTANCE.getMorpheLivestreamDvrNotAvailable()
-                : YouTubeSettingsStrings.INSTANCE.getMorpheLivestreamDvrSummary();
+                ? YouTubeSettingsStrings.INSTANCE.getRevancedLivestreamDvrNotAvailable()
+                : YouTubeSettingsStrings.INSTANCE.getRevancedLivestreamDvrSummary();
     }
 
     @Export
     public static String expandLivestreamDvrDurationSummary() {
         return SpoofVideoStreamsPatch.spoofingToClientWithSABROrSpoofingDisabled()
-                ? YouTubeSettingsStrings.INSTANCE.getMorpheExpandLivestreamDvrDurationNotAvailable()
-                : YouTubeSettingsStrings.INSTANCE.getMorpheExpandLivestreamDvrDurationSummary();
+                ? YouTubeSettingsStrings.INSTANCE.getRevancedExpandLivestreamDvrDurationNotAvailable()
+                : YouTubeSettingsStrings.INSTANCE.getRevancedExpandLivestreamDvrDurationSummary();
     }
 
     @Export
@@ -40,23 +40,23 @@ public final class SpoofVideoStreamsSideEffects {
         final ClientType client = SettingValues.enumValue(
                 LiveChatTranslationSettings.spoofVideoStreamsClientType, ClientType.class);
         final String effects = switch (client) {
-            case ANDROID_CREATOR -> String.join("\n", YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoAudioTracks(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoStableVolume(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoAv1(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoForceOriginalAudio());
-            case ANDROID_VR_DASH, ANDROID_XR_DASH -> String.join("\n", YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoAudioTracks(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoStableVolume(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutSignInToVrRequired());
+            case ANDROID_CREATOR -> String.join("\n", YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoAudioTracks(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoStableVolume(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoAv1(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoForceOriginalAudio());
+            case ANDROID_VR_DASH, ANDROID_XR_DASH -> String.join("\n", YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoAudioTracks(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoStableVolume(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutSignInToVrRequired());
             case ANDROID_VR_SABR, ANDROID_VR_EXPERIMENTAL, ANDROID_XR_SABR, ANDROID_XR_EXPERIMENTAL ->
-                    String.join("\n", YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoStableVolume(),
-                            YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutSignInToVrRequired());
+                    String.join("\n", YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoStableVolume(),
+                            YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutSignInToVrRequired());
             case VISIONOS_1_02, VISIONOS_1_03, VISIONOS_1_06, VISIONOS_1_06_AV1 ->
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutEndEarly();
-            case TV_SABR, TV_SABR_WII_U, TV_DASH, TV_SIMPLY, MWEB -> YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutJs();
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutEndEarly();
+            case TV_SABR, TV_SABR_WII_U, TV_DASH, TV_SIMPLY, MWEB -> YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutJs();
             default -> "";
         };
         final String immersive = client.supportsVRImmersiveMode
-                ? "" : YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAboutNoImmersiveMode();
+                ? "" : YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAboutNoImmersiveMode();
         return effects.isEmpty() || immersive.isEmpty() ? effects + immersive : effects + '\n' + immersive;
     }
 }

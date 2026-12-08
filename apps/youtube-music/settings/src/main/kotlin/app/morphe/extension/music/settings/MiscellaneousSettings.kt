@@ -3,6 +3,7 @@ package app.morphe.extension.music.settings
 import app.reseam.patch.settings.Choice
 import app.reseam.patch.settings.SettingsGroup
 import app.reseam.patch.settings.TakesEffect
+import app.reseam.patch.settings.Verbatim
 import app.reseam.patch.settings.action
 import app.reseam.patch.settings.choice
 import app.reseam.patch.settings.text
@@ -12,7 +13,7 @@ object MiscellaneousSettings : SettingsGroup(MusicSettingsStrings) {
     val spoofVideoStreamsClientType by
         choice(
             default = "VISIONOS_1_02",
-            key = "morphe_spoof_video_streams_client_type",
+            key = "revanced_spoof_video_streams_client_type",
             choices =
                 listOf(
                     Choice(
@@ -92,6 +93,12 @@ object MiscellaneousSettings : SettingsGroup(MusicSettingsStrings) {
             key = "revanced_change_share_sheet",
             icon = PreferenceIcons.icon("revanced_hide_action_button_share"),
         )
+    val playAlbumSongs by
+        toggle(
+            default = false,
+            key = "revanced_music_play_album_songs",
+            icon = PreferenceIcons.icon("revanced_music_play_album_songs"),
+        )
     val disableMusicVideoInAlbum by
         toggle(
             default = false,
@@ -135,25 +142,38 @@ object MiscellaneousSettings : SettingsGroup(MusicSettingsStrings) {
     val nativeDownloads by
         toggle(
             default = true,
-            key = "morphe_music_native_downloads",
+            key = "revanced_music_native_downloads",
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val smartDownloadsListened by
+        toggle(
+            default = true,
+            key = "revanced_smart_downloads_listened",
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val smartDownloadsLimit by
+        choice(
+            default = "100",
+            key = "revanced_smart_downloads_limit",
+            choices = listOf("25", "50", "100", "250").map { Choice(it, Verbatim(it)) },
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val inAppDownloads by
         toggle(
             default = true,
-            key = "morphe_music_in_app_downloads",
+            key = "revanced_music_in_app_downloads",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val downloadsMark by
         toggle(
             default = true,
-            key = "morphe_music_downloads_mark",
+            key = "revanced_music_downloads_mark",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val downloadsSort by
         text(
             default = "ARTIST",
-            key = "morphe_music_downloads_sort",
+            key = "revanced_music_downloads_sort",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val appInfo by action(key = "revanced_app_info")

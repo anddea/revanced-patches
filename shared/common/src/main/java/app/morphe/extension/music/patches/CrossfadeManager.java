@@ -2862,6 +2862,7 @@ public class CrossfadeManager {
      * monitor tick).
      */
     private static boolean isAudioRoutedToCast() {
+        if (app.morphe.extension.music.patches.casting.CastingPatch.isStreamingToSpeaker()) return true;
         if (Build.VERSION.SDK_INT < 28) return false;
 
         long now = System.currentTimeMillis();
@@ -2962,7 +2963,7 @@ public class CrossfadeManager {
             if (casting && !castUnstableToastShown) {
                 castUnstableToastShown = true;
                 try {
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCastUnstableToast());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCastUnstableToast());
                 } catch (Exception ignored) {}
             }
         }
@@ -3011,7 +3012,7 @@ public class CrossfadeManager {
                 }
             } catch (Exception ignored) {}
 
-            Utils.showToastShort((isCrossfadePaused ? MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadePausedToast() : MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeResumedToast()));
+            Utils.showToastShort((isCrossfadePaused ? MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadePausedToast() : MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeResumedToast()));
         }
     }
 
@@ -3081,7 +3082,7 @@ public class CrossfadeManager {
             // Active crossfade: block audio→video, allow video→audio.
             if (isAudioMode) {
                 logDebug(() -> "videoToggle → BLOCK (audio→video while crossfade active)");
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeVideoModeDisabledToast());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeVideoModeDisabledToast());
                 return true;
             }
 

@@ -103,7 +103,7 @@ val spoofStreamingDataPatch = spoofVideoStreamsPatch(
         settings(musicSettings) { rows.sections() }
     },
     executeBlock = {
-        rows.addSwitchPreference(CategoryType.MISC, "morphe_spoof_video_streams")
+        rows.addSwitchPreference(CategoryType.MISC, "revanced_spoof_video_streams")
         rows.show(
             CategoryType.MISC,
             MiscellaneousSettings.spoofVideoStreamsClientType.listing(
@@ -111,8 +111,8 @@ val spoofStreamingDataPatch = spoofVideoStreamsPatch(
                 "ANDROID_VR_EXPERIMENTAL", "MWEB", "TV_SABR", "TV_SIMPLY", "VISIONOS_1_02", "VISIONOS_1_06",
             ),
         )
-        rows.add(CategoryType.MISC, "morphe_spoof_video_streams_sign_in_android_vr_about")
-        rows.add(CategoryType.MISC, "morphe_spoof_video_streams_sign_in_mweb_about")
+        rows.add(CategoryType.MISC, "revanced_spoof_video_streams_sign_in_android_vr_about")
+        rows.add(CategoryType.MISC, "revanced_spoof_video_streams_sign_in_mweb_about")
         onAction(YouTubeSharedSettings.spoofVideoStreamsSignInAndroidVrAbout) { OAuth2SignInDialog.show(activity) }
         onAction(YouTubeSharedSettings.spoofVideoStreamsSignInMwebAbout) { MwebSignInDialog.show(activity) }
     },

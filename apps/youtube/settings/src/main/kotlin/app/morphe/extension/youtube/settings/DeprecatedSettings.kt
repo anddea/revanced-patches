@@ -6,8 +6,6 @@ import app.reseam.patch.settings.text
 import app.reseam.patch.settings.toggle
 
 object DeprecatedSettings : SettingsGroup(YouTubeSettingsStrings) {
-    val deprecatedMorpheOverrideYoutubeMusicButton by
-        toggle(default = false, key = "morphe_override_youtube_music_button")
     val deprecatedRevancedOverrideYoutubeMusicButton by
         toggle(default = false, key = "revanced_override_youtube_music_button")
     val deprecatedRevancedThirdPartyYoutubeMusicPackageName by

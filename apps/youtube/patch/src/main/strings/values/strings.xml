@@ -10,6 +10,8 @@
     <string name="bypass_url_redirects_description">Adds an option to bypass URL redirects and open the original URL directly</string>
     <string name="captions">Captions</string>
     <string name="captions_description">Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, and show captions in stable blocks. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer</string>
+    <string name="casting">Casting</string>
+    <string name="casting_description">Keep Cast sessions connected and cast without ads. Ad-free video casting requires YouTube 21.23 or newer</string>
     <string name="change_form_factor">Change form factor</string>
     <string name="change_form_factor_description">Adds an option to change the UI appearance to a phone, tablet, or automotive device</string>
     <string name="change_player_flyout_menu_toggles">Change player flyout menu toggles</string>
@@ -297,7 +299,7 @@
     <string name="theme_dark_theme_color_material_you_tertiary">Material You - Tertiary</string>
     <string name="theme_dark_theme_color_modern_youtube">Modern Youtube</string>
     <string name="theme_dark_theme_color_stock">Stock</string>
-    <string name="theme_description">Adds options to change the app\'s themes and splash screen style</string>
+    <string name="theme_description">Adds options to change the app\'s themes and splash screen style. Does not work on Android 8–10</string>
     <string name="theme_light_theme_color">Custom light theme color</string>
     <string name="theme_light_theme_color_catppuccin_latte" translatable="false">Catppuccin Latte</string>
     <string name="theme_light_theme_color_description">Color for the in-app Patch option and its system splash theme. Can be a hex color (#AARRGGBB) or a color resource reference</string>
@@ -315,8 +317,6 @@
     <string name="theme_light_theme_color_pale_green">Pale Green</string>
     <string name="theme_light_theme_color_pale_yellow">Pale Yellow</string>
     <string name="theme_light_theme_color_white">White</string>
-    <string name="theme_precompile_legacy_themes">Precompile legacy themes (Android 8–10)</string>
-    <string name="theme_precompile_legacy_themes_description">Precompile all 768 theme permutations into resources for Android 8–10 devices. Required for theme presets on Android 8–10. On Android 11+, leave this disabled to significantly speed up patching and reduce APK size</string>
     <string name="toolbar_components">Toolbar components</string>
     <string name="toolbar_components_description">Adds options to hide or change components located on the toolbar, such as the search bar, header, and toolbar buttons</string>
     <string name="translate_live_chat">Translate live chat</string>

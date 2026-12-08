@@ -133,7 +133,7 @@ final class LyricsProviderConfigDialog {
         LinearLayout content = createContent(context);
         // The URL row is added last so the preset it triggers can fill the boxes above.
         EditText tokenInput = addInput(content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigApiTokenLabel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigApiTokenLabel(),
                 LyricsSettings.lyricsAiApiToken.getValue(), true);
         final EditText[] urlBox = new EditText[1];
         EditText modelInput = addModelInput(content, LyricsSettings.lyricsAiModel.getValue(),
@@ -141,15 +141,15 @@ final class LyricsProviderConfigDialog {
                         : OpenAIClient.fetchModels(urlBox[0].getText().toString().trim(),
                                 tokenInput.getText().toString().trim()));
         EditText extraHeadersInput = addInput(content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigExtraHeadersLabel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigExtraHeadersLabel(),
                 LyricsSettings.lyricsAiExtraHeaders.getValue(), false);
         makeMultiLine(extraHeadersInput, 2, 5);
-        setHint(extraHeadersInput, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigExtraHeadersHint());
+        setHint(extraHeadersInput, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigExtraHeadersHint());
         EditText extraBodyInput = addInput(content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigExtraBodyLabel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigExtraBodyLabel(),
                 LyricsSettings.lyricsAiExtraBody.getValue(), false);
         makeMultiLine(extraBodyInput, 2, 5);
-        setHint(extraBodyInput, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigExtraBodyHint());
+        setHint(extraBodyInput, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigExtraBodyHint());
         urlBox[0] = addBaseUrlInput(content, LyricsSettings.lyricsAiBaseUrl.getValue(), preset -> {
             modelInput.setText(preset.model());
         });
@@ -157,7 +157,7 @@ final class LyricsProviderConfigDialog {
         addTestButton(context, content, () -> {
             final String url = urlInput.getText().toString().trim();
             if (url.isEmpty()) {
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusInvalidUrl());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusInvalidUrl());
                 return;
             }
             test(context, () -> OpenAIClient.validateConfig(url,
@@ -167,9 +167,9 @@ final class LyricsProviderConfigDialog {
         });
         addReasoningRow(content);
         final PromptField promptField = addPromptSection(content, prompt,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigPromptLabel());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigPromptLabel());
         final PromptField rubyPromptField = addPromptSection(content, rubyPrompt,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigRubyPromptLabel());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigRubyPromptLabel());
 
         return createDialog(context,
                 AiProviders.OPENAI_COMPATIBLE_LABEL,
@@ -215,11 +215,11 @@ final class LyricsProviderConfigDialog {
     private static Dialog deepLDialog(Activity context, Runnable onSaved) {
         LinearLayout content = createContent(context);
         EditText keyInput = addInput(content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigDeeplKeyLabel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigDeeplKeyLabel(),
                 LyricsSettings.lyricsDeeplApiKey.getValue(), true);
 
         final Button getKeyButton = CustomDialog.createButton(context, null,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicTokenDialogGetToken(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicTokenDialogGetToken(),
                 () -> ThemedInput.openInBrowser(context, DEEPL_DASHBOARD_URL, "DeepL dashboard button"),
                 false, false);
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
@@ -287,7 +287,7 @@ final class LyricsProviderConfigDialog {
         final EditText input = addInput(content, label, prompt.getValue(), false);
         makeMultiLine(input, 4, 8);
         content.addView(createHint(content.getContext(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiPromptDialogHint()));
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiPromptDialogHint()));
         return new PromptField(prompt, input);
     }
 
@@ -316,18 +316,18 @@ final class LyricsProviderConfigDialog {
                 title,
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> {
                     if (validators != null) {
                         for (Validator validator : validators) {
                             if (validator.invalid()) {
-                                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusInvalid());
+                                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusInvalid());
                                 return;
                             }
                         }
                     }
                     save.run();
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigToastSaved());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigToastSaved());
                 },
                 null,
                 MusicSettingsStrings.INSTANCE.getRevancedSettingsReset(),
@@ -357,7 +357,7 @@ final class LyricsProviderConfigDialog {
     }
 
     private static void test(Activity context, Supplier<List<String>> request, String label) {
-        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusValidating());
+        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusValidating());
         Utils.runOnBackgroundThread(() -> {
             List<String> result;
             try {
@@ -369,9 +369,9 @@ final class LyricsProviderConfigDialog {
             final List<String> response = result;
             Utils.runOnMainThread(() -> {
                 if (response != null && !response.isEmpty()) {
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsAiConfigStatusConnected(label, response.get(0)));
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsAiConfigStatusConnected(label, response.get(0)));
                 } else {
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsAiConfigStatusFailed(label));
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsAiConfigStatusFailed(label));
                 }
             });
         });
@@ -383,9 +383,9 @@ final class LyricsProviderConfigDialog {
         final Context context = section.getContext();
         EditText input = ThemedInput.create(context);
         input.setText(value);
-        input.setHint(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigBaseUrlHint());
+        input.setHint(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigBaseUrlHint());
         Button presets = Glyph.DOWN.create(context);
-        presets.setContentDescription(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigBaseUrlPresetsTitle());
+        presets.setContentDescription(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigBaseUrlPresetsTitle());
         presets.setOnClickListener(v -> {
             final List<AiProviders.EndpointPreset> items =
                     new ArrayList<>(AiProviders.ENDPOINT_PRESETS);
@@ -395,7 +395,7 @@ final class LyricsProviderConfigDialog {
                     .map(AiProviders.EndpointPreset::label)
                     .toArray(String[]::new);
             CustomListDialog.createListDialog(context,
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigBaseUrlPresetsTitle(),
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigBaseUrlPresetsTitle(),
                     labels, labels, null, index -> {
                         final AiProviders.EndpointPreset preset = items.get(index);
                         input.setText(preset.baseUrl());
@@ -411,7 +411,7 @@ final class LyricsProviderConfigDialog {
         buttonParams.leftMargin = Dim.dp8;
         row.addView(presets, buttonParams);
         section.addView(row, 0);
-        section.addView(createLabel(context, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigBaseUrlLabel()), 0);
+        section.addView(createLabel(context, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigBaseUrlLabel()), 0);
         return input;
     }
 
@@ -432,7 +432,7 @@ final class LyricsProviderConfigDialog {
         row.setVisibility(View.GONE);
 
         TextView label = new TextView(context);
-        label.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigReasoningEffort());
+        label.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigReasoningEffort());
         label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         label.setTextColor(fg);
         row.addView(label, new LinearLayout.LayoutParams(0,
@@ -464,7 +464,7 @@ final class LyricsProviderConfigDialog {
                 }
                 row.setVisibility(View.VISIBLE);
                 row.setOnClickListener(v -> CustomListDialog.createListDialog(context,
-                        MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigReasoningEffort(), labels, efforts,
+                        MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigReasoningEffort(), labels, efforts,
                         LyricsSettings.lyricsAiReasoningEffort.getValue(), index -> {
                             final String chosen = efforts[index];
                             LyricsSettings.lyricsAiReasoningEffort.setValue(chosen);
@@ -476,7 +476,7 @@ final class LyricsProviderConfigDialog {
 
     private static String reasoningEffortLabel(String effort) {
         if (effort.isEmpty()) {
-            return MusicSettingsStrings.INSTANCE.getMorpheAppRefreshRateDefault();
+            return MusicSettingsStrings.INSTANCE.getRevancedAppRefreshRateDefault();
         }
         return Character.toUpperCase(effort.charAt(0)) + effort.substring(1);
     }
@@ -565,14 +565,14 @@ final class LyricsProviderConfigDialog {
     static EditText addModelInput(LinearLayout section, String value,
                                   Supplier<List<String>> fetchModels) {
         final Context context = section.getContext();
-        section.addView(createLabel(context, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigModelLabel()));
+        section.addView(createLabel(context, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigModelLabel()));
 
         EditText input = ThemedInput.create(context);
         input.setText(value);
         Button fetch = Glyph.DOWN.create(context);
-        fetch.setContentDescription(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigFetchModels());
+        fetch.setContentDescription(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigFetchModels());
         fetch.setOnClickListener(v -> {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigFetchingModels());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigFetchingModels());
             Utils.runOnBackgroundThread(() -> {
                 List<String> models;
                 try {
@@ -598,12 +598,12 @@ final class LyricsProviderConfigDialog {
 
     private static void showModelPicker(Context context, @Nullable List<String> models, EditText target) {
         if (models == null || models.isEmpty()) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigFetchModelsFailed());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigFetchModelsFailed());
             return;
         }
         String[] items = models.toArray(new String[0]);
         CustomListDialog.createListDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigFetchModelsSuccess(), items, items,
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigFetchModelsSuccess(), items, items,
                 target.getText().toString().trim(), index -> {
                     target.setText(items[index]);
                     target.setSelection(items[index].length());
@@ -612,7 +612,7 @@ final class LyricsProviderConfigDialog {
 
     private static void addTestButton(Context context, LinearLayout section, Runnable onTest) {
         Button testButton = Glyph.PLAY.create(context);
-        testButton.setContentDescription(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigTestConnection());
+        testButton.setContentDescription(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigTestConnection());
         testButton.setOnClickListener(v -> onTest.run());
         LinearLayout.LayoutParams params = Glyph.PLAY.params();
         params.topMargin = Dim.dp8;

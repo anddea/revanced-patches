@@ -29,7 +29,6 @@ import app.morphe.patches.youtube.shared.WatchNextResponseParserFingerprintMatch
 import app.morphe.patches.youtube.utils.bottomsheet.bottomSheetHookPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.utils.dismiss.dismissPlayerHookPatch
-import app.morphe.patches.youtube.utils.engagement.addEngagementPanelIdHook
 import app.morphe.patches.youtube.utils.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.utils.extension.Constants.COMPONENTS_PATH
 import app.morphe.patches.youtube.utils.extension.Constants.SPANS_PATH
@@ -212,8 +211,15 @@ val playerComponentsPatch = patch(PLAYER_COMPONENTS.title) {
 
         // region patch for disable auto player popup panels
 
-        addEngagementPanelIdHook(PlayerPatch.disableAutoPlayerPopupPanel) { panelId -> PlayerPatch.disableAutoPlayerPopupPanel(param(3), panelId) }
-        hookVideoInformation(PlayerPatch.disableAutoPlayerPopupPanels)
+        playerPopupPanelsFingerprint.before {
+            whenTrue(PlayerPatch.disableAutoPlayerPopupPanels()) { returnVoid() }
+        }
+        if (!is_20_05_or_greater) {
+            // 19.28 has a config-controlled legacy route around the dispatcher.
+            legacyPlayerPopupPanelsFingerprint.before {
+                whenTrue(PlayerPatch.disableAutoPlayerPopupPanels()) { returnVoid() }
+            }
+        }
 
         // endregion
 

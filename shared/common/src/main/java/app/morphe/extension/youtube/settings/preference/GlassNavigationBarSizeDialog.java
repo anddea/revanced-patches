@@ -71,7 +71,7 @@ public final class GlassNavigationBarSizeDialog {
         List<Picture> icons = new ArrayList<>();
         int selected = 0;
         boolean showLabels = false;
-        for (WeakReference<View> reference : GlassNavigationBar.lastButtons) {
+        for (WeakReference<View> reference : GlassNavigationBar.getPreviewButtons()) {
             if (!(reference.get() instanceof ViewGroup button)) continue;
 
             View icon = null;
@@ -113,8 +113,8 @@ public final class GlassNavigationBarSizeDialog {
         final int screenWidth = context.getResources().getDisplayMetrics().widthPixels;
         Runnable update = () -> {
             preview.invalidate();
-            shownButtons.setText(YouTubeSettingsStrings.INSTANCE.morpheNavigationBarGlassSizeButtonsShown(GlassNavigationBar.getButtonsLayout(screenWidth, labels.size(), preview.getContentWidth(),
-                            GlassNavigationBar.lastMinButtonWidth, pending[1], Dim.dp(pending[2]))[0], labels.size()));
+            shownButtons.setText(YouTubeSettingsStrings.INSTANCE.revancedNavigationBarGlassSizeButtonsShown(app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.shownButtons(GlassNavigationBar.getButtonsLayout(screenWidth, labels.size(), preview.getContentWidth(),
+                            GlassNavigationBar.lastMinButtonWidth, pending[1], Dim.dp(pending[2]))), labels.size()));
         };
 
         LinearLayout content = new LinearLayout(context);
@@ -128,10 +128,10 @@ public final class GlassNavigationBarSizeDialog {
         content.addView(shownButtons, shownParams);
 
         String[] titles = {
-                YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarGlassSizeHeight(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarGlassSizeWidth(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarGlassSizeButtonSpacing(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarGlassSizeBottomSpacing(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarGlassSizeHeight(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarGlassSizeWidth(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarGlassSizeButtonSpacing(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarGlassSizeBottomSpacing(),
         };
         SeekBar[] seekBars = new SeekBar[SIZES.length];
         for (int i = 0; i < SIZES.length; i++) {
@@ -180,7 +180,7 @@ public final class GlassNavigationBarSizeDialog {
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarGlassSizeTitle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarGlassSizeTitle(),
                 null,
                 null,
                 null,
@@ -291,10 +291,10 @@ public final class GlassNavigationBarSizeDialog {
                     ? GlassNavigationBar.lastContentHeight
                     : ICON_SIZE + (showLabels ? Dim.dp4 + Math.round(labelPaint.getTextSize() * 1.25f) : 0);
             final int baseHeight = GlassNavigationBar.lastBaseHeight > 0 ? GlassNavigationBar.lastBaseHeight : Dim.dp48;
-            final int[] layout = GlassNavigationBar.getButtonsLayout(screenWidth, buttons, contentWidth,
+            final long layout = GlassNavigationBar.getButtonsLayout(screenWidth, buttons, contentWidth,
                     GlassNavigationBar.lastMinButtonWidth, values[1], Dim.dp(values[2]));
-            final int shownButtons = layout[0];
-            final float buttonWidth = layout[1] * scale;
+            final int shownButtons = app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.shownButtons(layout);
+            final float buttonWidth = app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.buttonWidth(layout) * scale;
             final float capsuleHeight = GlassNavigationBar.getCapsuleHeight(baseHeight, contentHeight, values[0]) * scale;
             final float capsuleWidth = shownButtons * buttonWidth;
             final float left = (width - capsuleWidth) / 2;

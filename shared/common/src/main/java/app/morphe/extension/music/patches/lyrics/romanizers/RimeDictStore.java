@@ -808,7 +808,7 @@ public final class RimeDictStore {
         try {
             final Set<String> read = new HashSet<>();
             for (String value : ResourceUtils.getStringArray(
-                    "morphe_music_lyrics_romanize_language_entry_values")) {
+                    "revanced_music_lyrics_romanize_language_entry_values")) {
                 if (value != null && !value.isBlank()) {
                     read.add(value.trim().toLowerCase(Locale.ROOT));
                 }

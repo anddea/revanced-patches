@@ -158,7 +158,7 @@ public final class CaptionMenu {
 
     private static Switch createToggle(Context context) {
         Switch toggle = new Switch(context);
-        toggle.setText(YouTubeSettingsStrings.INSTANCE.getMorpheDualCaptionsEnabledTitle());
+        toggle.setText(YouTubeSettingsStrings.INSTANCE.getRevancedDualCaptionsEnabledTitle());
 
         final int textStyle = ResourceUtils.getIdentifier(ResourceType.ATTR, "yt_sys_typography_typestack_body_l_heavy");
         ThemeUtils.setThemeTextStyle(toggle, textStyle != 0 ? textStyle : android.R.attr.textAppearanceListItem,

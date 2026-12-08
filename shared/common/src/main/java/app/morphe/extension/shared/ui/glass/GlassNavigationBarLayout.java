@@ -1,8 +1,11 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/4338
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Written by lavinhoque33, 2026-11-13.
  */
 
 package app.morphe.extension.shared.ui.glass;
@@ -98,15 +101,10 @@ public final class GlassNavigationBarLayout {
      * @param margin       The least room between the ends of the capsule and the edges of the screen.
      * @return The number of buttons shown, and the width of each button.
      */
-    public static int[] getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
-                                         int widthPercent, int spacing, int margin) {
-        final int maxWidth = Math.max(0, (barWidth - 2 * margin) * widthPercent / 100);
-        final int minWidth = Math.max(MIN_BUTTON_WIDTH, appMinWidth);
-        final int minButtonWidth = Math.max(minWidth, contentWidth + MIN_BUTTON_SPACING);
-        final int shown = Math.max(1, Math.min(buttons, maxWidth / minButtonWidth));
-        // With less room, the buttons share the most width of the capsule, but never less than the app allows.
-        final int buttonWidth = Math.min(Math.max(minWidth, contentWidth + spacing), maxWidth / shown);
-        return new int[]{shown, buttonWidth};
+    public static long getButtonsLayout(int barWidth, int buttons, int contentWidth, int appMinWidth,
+                                        int widthPercent, int spacing, int margin) {
+        return GlassCapsuleGeometry.getButtonsLayout(barWidth, buttons, contentWidth, appMinWidth,
+                widthPercent, spacing, margin, MIN_BUTTON_WIDTH, MIN_BUTTON_SPACING);
     }
 
     /**
@@ -118,8 +116,7 @@ public final class GlassNavigationBarLayout {
      *                      or of the height the buttons need if they need more, such as with a larger font.
      */
     public static int getCapsuleHeight(int baseHeight, int contentHeight, int heightPercent) {
-        final int minHeight = contentHeight + 2 * MIN_VERTICAL_PADDING;
-        return Math.max(minHeight, Math.round(Math.max(baseHeight, minHeight) * heightPercent / 100f));
+        return GlassCapsuleGeometry.getCapsuleHeight(baseHeight, contentHeight, heightPercent, MIN_VERTICAL_PADDING);
     }
 
     /**
@@ -136,34 +133,13 @@ public final class GlassNavigationBarLayout {
      * The content of the buttons of a navigation bar.
      */
     public static final class Buttons {
-        /**
-         * Every button, also the buttons hidden because they do not fit,
-         * so hiding them does not change how many buttons fit.
-         */
-        public final List<View> views;
-        /**
-         * The usual content width of the buttons, the median.
-         */
-        public final int contentWidth;
-        /**
-         * The width the app gives each button at least. The buttons are never narrower than the app allows,
-         * or they are wider than the capsule, which then cuts the first and the last button.
-         */
-        public final int minWidth;
-        /**
-         * The top and the bottom of the content of the buttons shown, in the coordinates of the buttons.
-         * The bottom is not more than the top if no button is laid out.
-         */
-        public final int contentTop;
-        public final int contentBottom;
-
-        Buttons(List<View> views, int contentWidth, int minWidth, int contentTop, int contentBottom) {
-            this.views = views;
-            this.contentWidth = contentWidth;
-            this.minWidth = minWidth;
-            this.contentTop = contentTop;
-            this.contentBottom = contentBottom;
-        }
+        public final List<View> views = new ArrayList<>();
+        private final List<View> contents = new ArrayList<>(2);
+        private int[] widths = new int[0];
+        public int contentWidth;
+        public int minWidth;
+        public int contentTop;
+        public int contentBottom;
 
         public int contentHeight() {
             return contentBottom - contentTop;
@@ -174,23 +150,16 @@ public final class GlassNavigationBarLayout {
         }
     }
 
-    /**
-     * Measures the content (the icon and the label) of the buttons. The size of the buttons comes from their
-     * content, so it follows the density, the font size and the language.
-     *
-     * @param tabs        The parent of the buttons.
-     * @param iconIds     The ids of the view that holds the icon of a button, the first one or 0 if not known,
-     *                    then the ids of the icon of other kinds of buttons, such as buttons without a label.
-     * @param labelId     The id of the label of a button, or 0 if not known.
-     * @param hidden      The buttons hidden because they do not fit.
-     */
-    public static Buttons measureButtons(ViewGroup tabs, int[] iconIds, int labelId, Set<View> hidden) {
+    /** Reuses measurement storage during pre-draw; only grows it when tabs are added. */
+    public static Buttons measureButtons(ViewGroup tabs, int iconId, int labelId, Set<View> hidden,
+                                         Buttons result) {
         final int count = tabs.getChildCount();
-        List<View> buttons = new ArrayList<>(count);
-        int[] contentWidths = new int[count];
-        int contentTop = Integer.MAX_VALUE;
-        int contentBottom = 0;
-        final boolean idsKnown = iconIds[0] != 0 && labelId != 0;
+        result.views.clear();
+        if (result.widths.length < count) result.widths = new int[count];
+        result.contentTop = Integer.MAX_VALUE;
+        result.contentBottom = 0;
+        result.minWidth = 0;
+        final boolean idsKnown = iconId != 0 && labelId != 0;
 
         for (int i = 0; i < count; i++) {
             View button = tabs.getChildAt(i);
@@ -198,84 +167,41 @@ public final class GlassNavigationBarLayout {
             if (!(button instanceof ViewGroup group)) continue;
 
             final boolean laidOut = button.getVisibility() == View.VISIBLE;
-            int buttonContentWidth = 0;
-            // The icon and the label are children of the button, or are inside a layout the button holds.
-            List<View> contents = new ArrayList<>(2);
-            for (int j = 0, contentCount = group.getChildCount(); j < contentCount; j++) {
+            int contentWidth = 0;
+            List<View> contents = result.contents;
+            contents.clear();
+            for (int j = 0; j < group.getChildCount(); j++) {
                 View child = group.getChildAt(j);
                 final int id = child.getId();
-                boolean isContent = !idsKnown || id == labelId;
-                for (int iconId : iconIds) {
-                    isContent |= iconId != 0 && id == iconId;
-                }
-                if (isContent) {
-                    contents.add(child);
-                }
+                if (!idsKnown || id == iconId || id == labelId) contents.add(child);
             }
             if (idsKnown && contents.isEmpty()) {
-                View icon = null;
-                for (int iconId : iconIds) {
-                    if (icon == null && iconId != 0) {
-                        icon = group.findViewById(iconId);
-                    }
-                }
+                View icon = group.findViewById(iconId);
                 View label = group.findViewById(labelId);
                 if (icon != null) contents.add(icon);
                 if (label != null) contents.add(label);
             }
+            for (int j = 0; j < contents.size(); j++) {
+                View child = contents.get(j);
+                if (!isShownIn(child, button)) continue;
 
-            for (View child : contents) {
-                // If the view and its parents up to the ancestor are visible.
-                boolean isShownIn;
-                isShownIn: {
-                    View view = child;
-                    while (view != button) {
-                        if (view.getVisibility() != View.VISIBLE) {
-                            isShownIn = false;
-                            break isShownIn;
-                        }
-                        ViewParent parent = view.getParent();
-                        if (!(parent instanceof View parentView)) {
-                            isShownIn = false;
-                            break isShownIn;
-                        }
-                        view = parentView;
-                    }
-                    isShownIn = true;
-                }
-                if (!isShownIn) continue;
-
-                // The whole label, also if the button is narrower and the label is cut.
-                buttonContentWidth = Math.max(buttonContentWidth, child instanceof TextView label
-                        ? (int) Math.ceil(label.getPaint().measureText(label.getText().toString()))
+                contentWidth = Math.max(contentWidth, child instanceof TextView label
+                        ? (int) Math.ceil(label.getPaint().measureText(label.getText(), 0, label.length()))
                                 + label.getPaddingLeft() + label.getPaddingRight()
                         : child.getWidth());
                 if (laidOut && child.getHeight() > 0) {
-                    // The top of the view in the coordinates of the ancestor.
-                    View topView = child;
-                    int top = 0;
-                    while (topView != button) {
-                        top += topView.getTop();
-                        ViewParent parent = topView.getParent();
-                        if (!(parent instanceof View parentView)) break;
-                        topView = parentView;
-                    }
-                    contentTop = Math.min(contentTop, top);
-                    contentBottom = Math.max(contentBottom, top + child.getHeight());
+                    final int top = getTopIn(child, button);
+                    result.contentTop = Math.min(result.contentTop, top);
+                    result.contentBottom = Math.max(result.contentBottom, top + child.getHeight());
                 }
             }
-            contentWidths[buttons.size()] = buttonContentWidth;
-            buttons.add(button);
+            result.widths[result.views.size()] = contentWidth;
+            result.views.add(button);
+            result.minWidth = Math.max(result.minWidth, button.getMinimumWidth());
         }
-
-        // A long label, which the app cuts, does not make every button wider.
-        Arrays.sort(contentWidths, 0, buttons.size());
-        final int contentWidth = buttons.isEmpty() ? 0 : contentWidths[buttons.size() / 2];
-        int minWidth = 0;
-        for (View button : buttons) {
-            minWidth = Math.max(minWidth, button.getMinimumWidth());
-        }
-        return new Buttons(buttons, contentWidth, minWidth, contentTop, contentBottom);
+        Arrays.sort(result.widths, 0, result.views.size());
+        result.contentWidth = result.views.isEmpty() ? 0 : result.widths[result.views.size() / 2];
+        return result;
     }
 
     /**
@@ -311,6 +237,33 @@ public final class GlassNavigationBarLayout {
             button.setVisibility(View.VISIBLE);
         }
         hidden.clear();
+    }
+
+    /**
+     * @return If the view and its parents up to the ancestor are visible.
+     */
+    private static boolean isShownIn(View view, View ancestor) {
+        while (view != ancestor) {
+            if (view.getVisibility() != View.VISIBLE) return false;
+            ViewParent parent = view.getParent();
+            if (!(parent instanceof View parentView)) return false;
+            view = parentView;
+        }
+        return true;
+    }
+
+    /**
+     * @return The top of the view in the coordinates of the ancestor.
+     */
+    private static int getTopIn(View view, View ancestor) {
+        int top = 0;
+        while (view != ancestor) {
+            top += view.getTop();
+            ViewParent parent = view.getParent();
+            if (!(parent instanceof View parentView)) break;
+            view = parentView;
+        }
+        return top;
     }
 
     /**

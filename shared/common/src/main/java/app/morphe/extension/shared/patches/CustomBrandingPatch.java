@@ -96,35 +96,35 @@ import app.morphe.extension.shared.utils.Utils;
  */
 @SuppressWarnings({"deprecation", "unused"})
 public final class CustomBrandingPatch {
-    private static final String ICON_VALUES_RESOURCE = "morphe_custom_branding_icon_entry_values";
-    private static final String NAME_ENTRIES_RESOURCE = "morphe_custom_branding_name_entries";
-    private static final String NAME_VALUES_RESOURCE = "morphe_custom_branding_name_entry_values";
-    private static final String DEFAULT_ICON_RESOURCE = "morphe_custom_branding_default_icon";
-    private static final String DEFAULT_NAME_INDEX_RESOURCE = "morphe_custom_branding_default_name_index";
-    private static final String MAIN_ACTIVITY_RESOURCE = "morphe_custom_branding_main_activity";
-    private static final String ORIGINAL_LAUNCHER_RESOURCE = "morphe_custom_branding_original_launcher";
-    private static final String NOTIFICATION_ICON_PREFIX = "morphe_notification_icon_";
-    private static final String HEADER_RESOURCE_PREFIX = "morphe_custom_branding_header_";
-    private static final String SPLASH_RESOURCE_PREFIX = "morphe_custom_branding_splash_";
+    private static final String ICON_VALUES_RESOURCE = "revanced_custom_branding_icon_entry_values";
+    private static final String NAME_ENTRIES_RESOURCE = "revanced_custom_branding_name_entries";
+    private static final String NAME_VALUES_RESOURCE = "revanced_custom_branding_name_entry_values";
+    private static final String DEFAULT_ICON_RESOURCE = "revanced_custom_branding_default_icon";
+    private static final String DEFAULT_NAME_INDEX_RESOURCE = "revanced_custom_branding_default_name_index";
+    private static final String MAIN_ACTIVITY_RESOURCE = "revanced_custom_branding_main_activity";
+    private static final String ORIGINAL_LAUNCHER_RESOURCE = "revanced_custom_branding_original_launcher";
+    private static final String NOTIFICATION_ICON_PREFIX = "revanced_notification_icon_";
+    private static final String HEADER_RESOURCE_PREFIX = "revanced_custom_branding_header_";
+    private static final String SPLASH_RESOURCE_PREFIX = "revanced_custom_branding_splash_";
     private static final String SYSTEM_SPLASH_STYLE_PREFIX =
-            "morphe_custom_branding_system_splash_";
+            "revanced_custom_branding_system_splash_";
     private static final String SYSTEM_SPLASH_THEME_KEY =
-            "morphe_custom_branding_system_splash_theme_icon";
+            "revanced_custom_branding_system_splash_theme_icon";
     private static final String SYSTEM_SPLASH_THEME_SEPARATOR = "__";
     private static final String YOUTUBE_DARK_SPLASH_THEME_PREFIX =
-            "morphe_theme_splash_dark_";
+            "revanced_theme_splash_dark_";
     private static final String YOUTUBE_LIGHT_SPLASH_THEME_PREFIX =
-            "morphe_theme_splash_light_";
-    private static final String MUSIC_SPLASH_THEME_PREFIX = "morphe_theme_splash_";
-    private static final String DARK_THEME_KEY = "morphe_dark_theme";
-    private static final String LIGHT_THEME_KEY = "morphe_light_theme";
-    private static final String LAST_USED_DARK_THEME_KEY = "morphe_theme_last_used_dark_mode";
+            "revanced_theme_splash_light_";
+    private static final String MUSIC_SPLASH_THEME_PREFIX = "revanced_theme_splash_";
+    private static final String DARK_THEME_KEY = "revanced_dark_theme";
+    private static final String LIGHT_THEME_KEY = "revanced_light_theme";
+    private static final String LAST_USED_DARK_THEME_KEY = "revanced_theme_last_used_dark_mode";
     private static final String SYSTEM_SPLASH_ALIAS_SUFFIX = "_system";
-    private static final String SPLASH_OVERLAY_TAG = "morphe_custom_branding_splash_overlay";
+    private static final String SPLASH_OVERLAY_TAG = "revanced_custom_branding_splash_overlay";
     private static final String SPLASH_SCREEN_STYLE_OPTION =
             "android.activity.splashScreenStyle";
     private static final int SPLASH_SCREEN_STYLE_SOLID_COLOR = 0;
-    private static final String SPLASH_ANIMATION_STYLE_KEY = "morphe_splash_screen_animation_style";
+    private static final String SPLASH_ANIMATION_STYLE_KEY = "revanced_splash_screen_animation_style";
     private static final String SPLASH_ANIMATION_STYLE_DEFAULT = "FPS_60_ONE_SECOND";
     private static final String SPLASH_ANIMATION_STYLE_DISABLED = "DISABLED";
     private static final String DISABLE_CAIRO_SPLASH_ANIMATION_KEY =
@@ -132,7 +132,7 @@ public final class CustomBrandingPatch {
     private static final String SPLASH_ANIMATION_STYLE_60_BLACK_AND_WHITE = "FPS_60_BLACK_AND_WHITE";
     private static final String SPLASH_ANIMATION_STYLE_30_BLACK_AND_WHITE = "FPS_30_BLACK_AND_WHITE";
     private static final String CUSTOM_ICON_ALIAS = "custom";
-    private static final String LAUNCHER_RESOURCE_PREFIX = "morphe_launcher_";
+    private static final String LAUNCHER_RESOURCE_PREFIX = "revanced_launcher_";
     private static final float RVX_SETTINGS_ICON_SCALE = 0.6f;
     private static final float MUSIC_CUSTOM_RVX_SETTINGS_ICON_HORIZONTAL_OFFSET_DP = -3.0f;
     private static final int NAME_ALIAS_COUNT = 5;
@@ -271,7 +271,7 @@ public final class CustomBrandingPatch {
                 for (int nameIndex = 1; nameIndex <= NAME_ALIAS_COUNT; nameIndex++) {
                     ComponentName component = new ComponentName(
                             packageName,
-                            packageName + ".morphe_" + iconValue + "_" + nameIndex);
+                            packageName + ".revanced_" + iconValue + "_" + nameIndex);
                     aliases.add(component);
                     if (iconValue.equals(selectedIcon)
                             && nameIndex == selectedNameIndex
@@ -281,7 +281,7 @@ public final class CustomBrandingPatch {
                     if (!"original".equals(iconValue)) {
                         ComponentName systemComponent = new ComponentName(
                                 packageName,
-                                packageName + ".morphe_" + iconValue + "_" + nameIndex
+                                packageName + ".revanced_" + iconValue + "_" + nameIndex
                                         + SYSTEM_SPLASH_ALIAS_SUFFIX);
                         aliases.add(systemComponent);
                         if (iconValue.equals(selectedIcon) && nameIndex == selectedNameIndex) {
@@ -450,7 +450,7 @@ public final class CustomBrandingPatch {
 
     private static void applyApplicationLabel(Context context, int selectedNameIndex) {
         String fallback = getString(
-                context, "morphe_custom_branding_original_app_name", "YouTube");
+                context, "revanced_custom_branding_original_app_name", "YouTube");
         String[] nameEntries = getStringArray(context, NAME_ENTRIES_RESOURCE);
         String label = selectedNameIndex >= 1 && selectedNameIndex <= nameEntries.length
                 ? nameEntries[selectedNameIndex - 1]
@@ -525,19 +525,19 @@ public final class CustomBrandingPatch {
     }
 
     private static int getRvxSettingsIconDrawableId(Context context) {
-        String resourceName = "morphe_rvx_settings_icon_fallback";
+        String resourceName = "revanced_rvx_settings_icon_fallback";
         if (YouTubeSharedSettings.customBrandingApplyToRvxSettings.getValue()) {
             String selectedIcon = YouTubeSharedSettings.customBrandingIcon.getValue();
             if (!selectedIcon.isEmpty()) {
-                resourceName = "morphe_rvx_settings_icon_" + selectedIcon;
+                resourceName = "revanced_rvx_settings_icon_" + selectedIcon;
             }
         }
 
         int identifier = ResourceUtils.getIdentifier(
                 resourceName, ResourceType.DRAWABLE, context);
-        if (identifier == 0 && !"morphe_rvx_settings_icon_fallback".equals(resourceName)) {
+        if (identifier == 0 && !"revanced_rvx_settings_icon_fallback".equals(resourceName)) {
             identifier = ResourceUtils.getIdentifier(
-                    "morphe_rvx_settings_icon_fallback", ResourceType.DRAWABLE, context);
+                    "revanced_rvx_settings_icon_fallback", ResourceType.DRAWABLE, context);
         }
         return identifier;
     }

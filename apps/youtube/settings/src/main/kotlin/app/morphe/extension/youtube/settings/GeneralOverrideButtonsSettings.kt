@@ -30,19 +30,19 @@ object GeneralOverrideButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val feedDownloadFlyoutButton by
         toggle(
             default = true,
-            key = "morphe_feed_download_flyout_button",
+            key = "revanced_feed_download_flyout_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val nativeDownloads by
         toggle(
             default = true,
-            key = "morphe_native_downloads",
+            key = "revanced_native_downloads",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val downloadForce4k by
         toggle(
             default = false,
-            key = "morphe_download_force_4k",
+            key = "revanced_download_force_4k",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val inAppDownloader by
@@ -86,13 +86,13 @@ object GeneralOverrideButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val overrideYoutubeMusicButtons by
         toggle(
             default = false,
-            key = "morphe_override_youtube_music_buttons",
+            key = "revanced_override_youtube_music_buttons",
             icon = PreferenceIcons.icon("revanced_hide_player_youtube_music_button"),
         )
-    val morpheMusicPackageName by
+    val revancedMusicPackageName by
         text(
             default = "anddea.youtube.music",
-            key = "morphe_music_package_name",
+            key = "revanced_music_package_name",
             showValue = false,
         )
     val openOfflineLibrary by action(key = "revanced_open_offline_library")

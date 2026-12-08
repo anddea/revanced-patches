@@ -38,7 +38,7 @@ public class CustomIconFilesTest {
         file(settings);
         file(foreground);
         var files = index();
-        assertEquals(settings, files.findIcon("drawable", List.of("morphe_rvx_settings_icon_custom")));
+        assertEquals(settings, files.findIcon("drawable", List.of("revanced_rvx_settings_icon_custom")));
         assertEquals(foreground, files.findIcon("mipmap-mdpi", List.of("adaptive_foreground")));
     }
 
@@ -68,13 +68,13 @@ public class CustomIconFilesTest {
             String directory = "drawable-" + density;
             for (String header : List.of("yt_wordmark_header", "yt_premium_wordmark_header")) {
                 for (String theme : List.of("light", "dark")) {
-                    String target = "morphe_custom_branding_header_custom_" + header + "_" + theme;
+                    String target = "revanced_custom_branding_header_custom_" + header + "_" + theme;
                     String path = directory + "/" + target + ".png";
                     file(path);
                     assertEquals(path, index().findArtwork(directory, target, header + "_" + theme, CustomIconRole.HEADER));
                 }
             }
-            String splash = "morphe_custom_branding_splash_custom";
+            String splash = "revanced_custom_branding_splash_custom";
             String path = directory + "/" + splash + ".png";
             file(path);
             assertEquals(path, index().findArtwork(directory, splash, "product_logo_youtube_color_144", CustomIconRole.SPLASH));
@@ -82,9 +82,9 @@ public class CustomIconFilesTest {
     }
 
     @Test public void generatedHeaderWinsOverStockAndLegacyAlias() throws Exception {
-        String target = "morphe_custom_branding_header_custom_yt_wordmark_header_light";
+        String target = "revanced_custom_branding_header_custom_yt_wordmark_header_light";
         String stock = "yt_wordmark_header_light";
-        String legacy = "morphe_custom_branding_header_ccustom_yt_wordmark_header_light";
+        String legacy = "revanced_custom_branding_header_ccustom_yt_wordmark_header_light";
         file("drawable/" + legacy + ".png");
         assertEquals("drawable/" + legacy + ".png", index().findArtwork("drawable", target, stock, CustomIconRole.HEADER));
         file("drawable/" + stock + ".png");
@@ -99,13 +99,13 @@ public class CustomIconFilesTest {
         file(header);
         file(splash);
         assertEquals(header, index().findArtwork("drawable",
-            "morphe_custom_branding_header_custom_action_bar_logo", "action_bar_logo", CustomIconRole.HEADER));
+            "revanced_custom_branding_header_custom_action_bar_logo", "action_bar_logo", CustomIconRole.HEADER));
         assertEquals(splash, index().findArtwork("drawable",
-            "morphe_custom_branding_splash_custom", "product_logo_youtube_music_color_144", CustomIconRole.SPLASH));
+            "revanced_custom_branding_splash_custom", "product_logo_youtube_music_color_144", CustomIconRole.SPLASH));
     }
 
     @Test public void artworkLookupDoesNotBypassAnimatedSplashValidation() throws Exception {
-        String target = "morphe_custom_branding_splash_custom";
+        String target = "revanced_custom_branding_splash_custom";
         file("drawable/" + target + ".xml");
         assertNull(index().findArtwork("drawable", target, "product_logo_youtube_color_144", CustomIconRole.SPLASH));
         file("drawable/" + target + ".png");
@@ -172,10 +172,10 @@ public class CustomIconFilesTest {
     @Test public void findsRenamedSplashXmlForValidatedAnimationCopying() throws Exception {
         file("drawable/brand_SPLASH_release.XML");
         assertEquals("drawable/brand_SPLASH_release.XML",
-            index().findSplashAnimation("drawable", List.of("morphe_custom_branding_splash_custom", "avd_anim")));
+            index().findSplashAnimation("drawable", List.of("revanced_custom_branding_splash_custom", "avd_anim")));
         file("drawable/avd_anim.xml");
         assertEquals("drawable/avd_anim.xml",
-            index().findSplashAnimation("drawable", List.of("morphe_custom_branding_splash_custom", "avd_anim")));
+            index().findSplashAnimation("drawable", List.of("revanced_custom_branding_splash_custom", "avd_anim")));
     }
 
 }

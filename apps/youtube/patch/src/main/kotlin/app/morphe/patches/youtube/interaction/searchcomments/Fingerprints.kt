@@ -41,6 +41,10 @@ internal val PanelSubheaderFingerprint = method("PanelSubheaderFingerprint") {
     calls { name("removeAllViews") }
 }
 
+// Match the close-button lookup rather than the optional subheader setup.
+internal val PanelSubheaderCloseButtonLookup = PanelSubheaderFingerprint.point { literal(closeButton) }
+    .next { invokeVirtual { name("findViewById") } }
+
 /**
  * A method of the controller of a section list, such as the list of the comments panel.
  */

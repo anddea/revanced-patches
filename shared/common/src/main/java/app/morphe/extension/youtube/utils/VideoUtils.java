@@ -858,7 +858,7 @@ public class VideoUtils extends IntentUtils {
 
             if (isPitchEnabled) {
                 // Display current playback speed header (icon, title aligned start, value aligned end).
-                Drawable speedIcon = getDrawable("morphe_ic_slow_motion_video");
+                Drawable speedIcon = getDrawable("revanced_ic_slow_motion_video");
                 LinearLayout speedHeader = createSectionHeader(
                         context,
                         speedIcon,
@@ -1043,7 +1043,7 @@ public class VideoUtils extends IntentUtils {
             if (isPitchEnabled) {
                 Consumer<Float> userSelectedPitch = VideoInformation::setAudioPitch;
 
-                Drawable musicIcon = getDrawable("morphe_ic_music_note");
+                Drawable musicIcon = getDrawable("revanced_ic_music_note");
                 TextView currentPitchText = new TextView(context);
                 float currentPitch = VideoInformation.getPlaybackAudioPitch();
                 currentPitchText.setText(VideoInformation.formatAudioPitchStringX(currentPitch));
@@ -1815,7 +1815,7 @@ public class VideoUtils extends IntentUtils {
     }
 
     private static void updateSyncButtonVisuals(Button syncButton, boolean isSynced, int drawablePadding) {
-        Drawable syncIcon = getDrawable(isSynced ? "morphe_ic_sync" : "morphe_ic_sync_off");
+        Drawable syncIcon = getDrawable(isSynced ? "revanced_ic_sync" : "revanced_ic_sync_off");
         if (syncIcon != null) {
             syncIcon = syncIcon.mutate();
             syncIcon.setColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN);

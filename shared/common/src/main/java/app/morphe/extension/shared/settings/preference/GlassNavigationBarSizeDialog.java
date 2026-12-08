@@ -210,8 +210,8 @@ public abstract class GlassNavigationBarSizeDialog extends SeekBarsPreviewDialog
         final int screenWidth = view.getResources().getDisplayMetrics().widthPixels;
         final int buttons = preview.labels.size();
         shownButtons.setText(buttonsShown(
-                GlassNavigationBarLayout.getButtonsLayout(screenWidth, buttons, preview.getContentWidth(),
-                        GlassNavigationBarLayout.lastMinButtonWidth, values[1], Dim.dp(values[2]), getHorizontalMargin())[0],
+                app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.shownButtons(GlassNavigationBarLayout.getButtonsLayout(screenWidth, buttons, preview.getContentWidth(),
+                        GlassNavigationBarLayout.lastMinButtonWidth, values[1], Dim.dp(values[2]), getHorizontalMargin())),
                 buttons));
     }
 
@@ -339,10 +339,10 @@ public abstract class GlassNavigationBarSizeDialog extends SeekBarsPreviewDialog
                     ? GlassNavigationBarLayout.lastContentHeight
                     : ICON_SIZE + (showLabels ? Dim.dp4 + Math.round(labelPaint.getTextSize() * 1.25f) : 0);
             final int baseHeight = GlassNavigationBarLayout.lastBaseHeight > 0 ? GlassNavigationBarLayout.lastBaseHeight : Dim.dp48;
-            final int[] layout = GlassNavigationBarLayout.getButtonsLayout(screenWidth, buttons, contentWidth,
+            final long layout = GlassNavigationBarLayout.getButtonsLayout(screenWidth, buttons, contentWidth,
                     GlassNavigationBarLayout.lastMinButtonWidth, values[1], Dim.dp(values[2]), margin);
-            final int shownButtons = layout[0];
-            final float buttonWidth = layout[1] * scale;
+            final int shownButtons = app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.shownButtons(layout);
+            final float buttonWidth = app.morphe.extension.shared.ui.glass.GlassCapsuleGeometry.buttonWidth(layout) * scale;
             final float capsuleHeight = GlassNavigationBarLayout.getCapsuleHeight(baseHeight, contentHeight, values[0]) * scale;
             final float capsuleWidth = shownButtons * buttonWidth;
             final float left = (width - capsuleWidth) / 2;

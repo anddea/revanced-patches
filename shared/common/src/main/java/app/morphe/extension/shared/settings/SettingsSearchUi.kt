@@ -1,9 +1,5 @@
 package app.morphe.extension.shared.settings
 
-import android.animation.Animator
-import android.animation.AnimatorListenerAdapter
-import android.animation.ValueAnimator
-import android.graphics.Rect
 import android.graphics.drawable.GradientDrawable
 import android.os.Build
 import android.text.Editable
@@ -19,33 +15,26 @@ import android.widget.ScrollView
 import app.reseam.runtime.Export
 import app.reseam.runtime.ReseamBundle
 import app.reseam.runtime.Settings
+import app.reseam.runtime.ui.SearchBar
 import app.reseam.runtime.ui.Icons
-import app.reseam.runtime.ui.ListItem
 import app.reseam.runtime.ui.Tokens
 import app.reseam.runtime.ui.Ui
-import org.json.JSONObject
 
 @Suppress("unused", "FunctionName")
 object SettingsSearchUi {
-    @Export
-    interface Navigator {
-        fun patch_openPage(page: String)
-    }
-
     private const val MAX_HISTORY_SIZE = 50
 
-    private class Search(val field: EditText, val ui: Ui) {
-        var active = false
+    private class Search(val field: EditText) {
+        var active = field.text.isNotBlank()
         var history: View? = null
         var content: View? = null
     }
-    private data class Destination(val bundle: String, val page: String, val key: String, val color: Int)
-    private var destination: Destination? = null
-
     @JvmStatic
     @Export
-    fun install(search: LinearLayout, bundle: ReseamBundle, ui: Ui) {
+    fun install(scroll: ScrollView, bundle: ReseamBundle, ui: Ui) {
         if (!RvxSettingsUi.owns(bundle.name)) return
+        val body = scroll.getChildAt(0) as? LinearLayout ?: return
+        val search = body.children().filterIsInstance<SearchBar>().firstOrNull() ?: return
         val field = search.children().filterIsInstance<EditText>().firstOrNull() ?: return
 
         // Use the settings palette for the caret and let Android blink it while the editor has focus.
@@ -57,7 +46,7 @@ object SettingsSearchUi {
         }
 
         field.isCursorVisible = field.hasFocus()
-        val state = Search(field, ui)
+        val state = Search(field)
         search.tag = state
         if (!BaseAppSettings.settingsSearchHistory.value) BaseAppSettings.settingsSearchEntries.value = ""
 
@@ -115,6 +104,9 @@ object SettingsSearchUi {
         val listener = Settings.OnChangeListener { key ->
             if (key == null || key == BaseAppSettings.settingsSearchHistory.key ||
                 key == BaseAppSettings.settingsSearchEntries.key) {
+                if (!BaseAppSettings.settingsSearchHistory.value && historyEntries().isNotEmpty()) {
+                    BaseAppSettings.settingsSearchEntries.value = ""
+                }
                 search.removeCallbacks(refreshHistory)
                 search.post(refreshHistory)
             }
@@ -134,16 +126,22 @@ object SettingsSearchUi {
         // Reseam clears focus on touch-down outside the box, including taps on history.
         field.setOnFocusChangeListener { _, focused ->
             field.isCursorVisible = focused
-            if (focused && !state.active) {
+            // PageLayout dismisses the editor on touch-down outside the search bar.
+            // Keep history attached until the row receives touch-up and handles the tap.
+            if (focused) {
                 state.active = true
-                showHistory()
-                (search.parent?.parent as? ScrollView)?.scrollTo(0, 0)
+                search.removeCallbacks(refreshHistory)
+                search.post(refreshHistory)
+                scroll.scrollTo(0, 0)
             }
         }
         field.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence, start: Int, count: Int, after: Int) = Unit
             override fun onTextChanged(s: CharSequence, start: Int, before: Int, count: Int) = Unit
-            override fun afterTextChanged(s: Editable) = showHistory()
+            override fun afterTextChanged(s: Editable) {
+                state.active = field.hasFocus() || s.isNotBlank()
+                showHistory()
+            }
         })
         field.setOnEditorActionListener { _, action, event ->
             val enter = event?.keyCode == KeyEvent.KEYCODE_ENTER || event?.keyCode == KeyEvent.KEYCODE_NUMPAD_ENTER
@@ -155,6 +153,7 @@ object SettingsSearchUi {
             }
             true
         }
+        showHistory()
     }
 
     /** Back leaves search mode before the panel navigates away from the current page. */
@@ -171,55 +170,6 @@ object SettingsSearchUi {
         return true
     }
 
-    @JvmStatic
-    @Export
-    fun tagRow(row: ListItem, key: String) {
-        row.tag = key
-    }
-
-    @JvmStatic
-    @Export
-    fun bindResults(results: LinearLayout, bundle: ReseamBundle) {
-        if (!RvxSettingsUi.owns(bundle.name)) return
-        val parent = results.parent as? LinearLayout ?: return
-        val search = parent.children().firstOrNull { it.tag is Search } ?: return
-        val state = search.tag as Search
-        val navigator = search as? Navigator ?: return
-        val pages by lazy { pageByKey(search, bundle.name) }
-        results.rows().forEach { row ->
-            val key = row.tag as? String ?: return@forEach
-            row.setOnLongClickListener {
-                val page = pages[key] ?: return@setOnLongClickListener false
-                state.field.dismiss()
-                // The native navigation callback constructs the destination synchronously.
-                destination = Destination(bundle.name, page, key, state.ui.colors.primary)
-                try {
-                    navigator.patch_openPage(page)
-                } finally {
-                    destination = null
-                }
-                true
-            }
-        }
-    }
-
-    /** Scroll once the destination has been added and measured by the settings panel. */
-    @JvmStatic
-    @Export
-    fun reveal(scroll: ScrollView, bundle: ReseamBundle, page: String) {
-        val target = destination?.takeIf { it.bundle == bundle.name && it.page == page } ?: return
-        val row = scroll.rows().firstOrNull { it.tag == target.key } ?: return
-        scroll.addOnLayoutChangeListener(object : View.OnLayoutChangeListener {
-            override fun onLayoutChange(v: View, l: Int, t: Int, r: Int, b: Int, ol: Int, ot: Int, or: Int, ob: Int) {
-                scroll.removeOnLayoutChangeListener(this)
-                val rect = Rect(0, 0, row.width, row.height)
-                scroll.offsetDescendantRectToMyCoords(row, rect)
-                scroll.scrollTo(0, (rect.centerY() - scroll.height / 2).coerceAtLeast(0))
-                row.highlight(target.color)
-            }
-        })
-    }
-
     private fun recordSearch(query: String) {
         if (query.isBlank() || !BaseAppSettings.settingsSearchHistory.value) return
         val entries = historyEntries().filterNot { it.equals(query, ignoreCase = true) }
@@ -232,51 +182,9 @@ object SettingsSearchUi {
 
     private fun ViewGroup.children() = (0 until childCount).asSequence().map(::getChildAt)
 
-    private fun ViewGroup.rows(): Sequence<ListItem> = children().flatMap {
-        when (it) {
-            is ListItem -> sequenceOf(it)
-            is ViewGroup -> it.rows()
-            else -> emptySequence()
-        }
-    }
-
     private fun EditText.dismiss() {
         clearFocus()
         context.getSystemService(InputMethodManager::class.java)?.hideSoftInputFromWindow(windowToken, 0)
     }
 
-    private fun pageByKey(view: View, bundle: String): Map<String, String> {
-        val sections = view.context.assets.open("reseam/$bundle/settings.json")
-            .bufferedReader().use { JSONObject(it.readText()).getJSONArray("sections") }
-        return buildMap {
-            for (i in 0 until sections.length()) {
-                val section = sections.getJSONObject(i)
-                val page = if (section.isNull("page")) "" else section.getString("page")
-                val settings = section.getJSONArray("settings")
-                // Reseam moves duplicate results to their last matching section.
-                for (j in 0 until settings.length()) put(settings.getJSONObject(j).getString("key"), page)
-            }
-        }
-    }
-
-    private fun View.highlight(color: Int) {
-        val highlight = GradientDrawable().apply {
-            setColor(color)
-            cornerRadius = 12 * resources.displayMetrics.density
-            alpha = 95
-            setBounds(0, 0, width, height)
-        }
-        overlay.add(highlight)
-        ValueAnimator.ofInt(95, 0).apply {
-            startDelay = 300
-            duration = 1000
-            addUpdateListener { highlight.alpha = it.animatedValue as Int }
-            addListener(object : AnimatorListenerAdapter() {
-                override fun onAnimationEnd(animation: Animator) {
-                    overlay.remove(highlight)
-                }
-            })
-            start()
-        }
-    }
 }

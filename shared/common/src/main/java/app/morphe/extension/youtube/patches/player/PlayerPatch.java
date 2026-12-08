@@ -56,7 +56,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.Objects;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.settings.BaseAppSettings;
@@ -858,58 +857,10 @@ public class PlayerPatch {
         }
     }
 
-    /**
-     * Used in YouTube 18.29.38 ~ 20.04.46.
-     */
-    private static boolean isAutoPopupPanel;
-
-    /**
-     * Used in YouTube 18.29.38 ~ 20.04.46.
-     */
-    public static boolean disableAutoPlayerPopupPanels(boolean isLiveChatOrPlaylistPanel) {
-        if (!PlayerSettings.disableAutoPlayerPopupPanels.getValue()) {
-            return false;
-        }
-        if (isLiveChatOrPlaylistPanel) {
-            return true;
-        }
-        return isAutoPopupPanel && !RootView.isShortsActive();
-    }
-
-    /**
-     * Used in YouTube 18.29.38 ~ 20.04.46.
-     */
-    public static void setInitVideoPanel(boolean initVideoPanel) {
-        isAutoPopupPanel = initVideoPanel;
-    }
-
-    /**
-     * Used in YouTube 20.05.46+.
-     */
-    @NonNull
-    private static final AtomicBoolean newVideoStarted = new AtomicBoolean(false);
-
-    /**
-     * Used in YouTube 20.05.46+.
-     */
-    @Export(name = "disableAutoPlayerPopupPanel")
-    public static boolean disableAutoPlayerPopupPanels(boolean isLiveChatOrPlaylistPanel, String panelId) {
-        if (PlayerSettings.disableAutoPlayerPopupPanels.getValue()) {
-            return isLiveChatOrPlaylistPanel || (panelId.equals("PAproduct_list") && newVideoStarted.get());
-        }
-        return false;
-    }
-
-    /**
-     * Used in YouTube 20.05.46+.
-     */
-    @Export(name = "disableAutoPlayerPopupPanels")
-    public static void disableAutoPlayerPopupPanels(@NonNull String newlyLoadedChannelId, @NonNull String newlyLoadedChannelName,
-                                                    @NonNull String newlyLoadedVideoId, @NonNull String newlyLoadedVideoTitle,
-                                                    final long newlyLoadedVideoLength, boolean newlyLoadedLiveStreamValue) {
-        if (PlayerSettings.disableAutoPlayerPopupPanels.getValue() && newVideoStarted.compareAndSet(false, true)) {
-            Utils.runOnMainThreadDelayed(() -> newVideoStarted.compareAndSet(true, false), 3000L);
-        }
+    /** Blocks commands dispatched automatically when the watch UI becomes ready. */
+    @Export
+    public static boolean disableAutoPlayerPopupPanels() {
+        return PlayerSettings.disableAutoPlayerPopupPanels.getValue();
     }
 
     @NonNull

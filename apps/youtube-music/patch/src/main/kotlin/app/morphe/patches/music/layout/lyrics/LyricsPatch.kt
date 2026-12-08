@@ -81,9 +81,9 @@ val lyricsPatch = patch(THIRD_PARTY_LYRICS.title) {
         resources.copyResources(
             "music/lyrics",
             "drawable",
-            "morphe_yt_copy_bold.xml",
-            "morphe_yt_romanize.xml",
-            "morphe_yt_crosshair.xml",
+            "revanced_yt_copy_bold.xml",
+            "revanced_yt_romanize.xml",
+            "revanced_yt_crosshair.xml",
         )
 
         if (!is_9_00_or_greater) {
@@ -255,7 +255,7 @@ private fun PatchRuntime.hookEngagementPanelChanged(): String {
 /** Adds the settings in the upstream section order. */
 private fun addLyricsPreferences() {
     fun add(section: StringRef?, vararg keys: String) =
-        keys.forEach { rows.add(CategoryType.LYRICS, "morphe_music_lyrics_$it", section) }
+        keys.forEach { rows.add(CategoryType.LYRICS, "revanced_music_lyrics_$it", section) }
 
     add(null, "enabled", "word_smooth_sweep", "relax_scroll", "blur_inactive", "duet_opposite_side")
     add(

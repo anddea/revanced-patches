@@ -68,7 +68,7 @@ val navigationBarHookPatch = patch {
     )
 
     execute {
-        resources.copyResources("youtube/navigationbuttons", "drawable", "morphe_fill_bell_cairo_black_24.xml")
+        resources.copyResources("youtube/navigationbuttons", "drawable", "revanced_fill_bell_cairo_black_24.xml")
 
         fun MethodTarget.addHook(hook: ExtMethod, insertPredicate: Instruction.() -> Boolean) =
             points { where(insertPredicate) }.all

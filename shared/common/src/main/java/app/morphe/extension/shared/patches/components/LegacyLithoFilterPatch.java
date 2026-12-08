@@ -19,6 +19,18 @@ public final class LegacyLithoFilterPatch {
     /**
      * Simple wrapper to pass the litho parameters through the prefix search.
      */
+    private static final class FlatComponent {
+        final ByteBuffer buffer;
+        final int position;
+        byte[] data;
+        FlatComponent(ByteBuffer buffer, int position) { this.buffer = buffer; this.position = position; }
+        byte[] data() {
+            if (data == null) data = FlatBufferComponent.read(buffer, position);
+            return data;
+        }
+    }
+    private static final ThreadLocal<FlatComponent> flatComponentThreadLocal = new ThreadLocal<>();
+
     private static final class LithoFilterParameters {
         final String identifier;
         final String path;
@@ -28,6 +40,7 @@ public final class LegacyLithoFilterPatch {
         final byte[] directBuffer;
         final Object contextSource;
         final boolean useModernFilterData;
+        final FlatComponent flatComponent;
 
         LithoFilterParameters(String lithoPath, @Nullable String lithoIdentifier, Object contextSource,
                               byte[] buffer, String accessibility, byte[] directBuffer,
@@ -40,6 +53,7 @@ public final class LegacyLithoFilterPatch {
             this.directBuffer = directBuffer;
             this.contextSource = contextSource;
             this.useModernFilterData = useModernFilterData;
+            this.flatComponent = flatComponentThreadLocal.get();
         }
 
         @NonNull
@@ -163,6 +177,9 @@ public final class LegacyLithoFilterPatch {
                             if (!group.isEnabled()) return false;
 
                             LithoFilterParameters parameters = (LithoFilterParameters) callbackParameter;
+                            byte[] componentBuffer = parameters.flatComponent != null
+                                    && filter.useScopedFlatBufferInLegacyBridge(parameters.path)
+                                    ? parameters.flatComponent.data() : parameters.directBuffer;
                             final boolean isFiltered;
                             if (parameters.useModernFilterData
                                     && filter.useModernFilterDataInLegacyBridge()) {
@@ -171,7 +188,7 @@ public final class LegacyLithoFilterPatch {
                                         parameters.identifier,
                                         parameters.accessibility,
                                         parameters.path,
-                                        parameters.directBuffer,
+                                        componentBuffer,
                                         group,
                                         type,
                                         matchedStartIndex
@@ -182,7 +199,7 @@ public final class LegacyLithoFilterPatch {
                                         parameters.identifier,
                                         parameters.allValue,
                                         filter.useDirectBufferInLegacyBridge()
-                                                ? parameters.directBuffer : parameters.buffer,
+                                                ? componentBuffer : parameters.buffer,
                                         group,
                                         type,
                                         matchedStartIndex
@@ -250,11 +267,14 @@ public final class LegacyLithoFilterPatch {
         if (encoded != null) {
             setDirectProtoBuffer(encoded);
         } else {
-            setDirectProtoBuffer(LithoBridge.flatBuffer(element));
+            ByteBuffer buffer = LithoBridge.flatBuffer(element);
+            setDirectProtoBuffer(buffer);
+            if (buffer != null) flatComponentThreadLocal.set(new FlatComponent(buffer, LithoBridge.flatBufferPosition(element)));
         }
     }
 
     public static void setDirectProtoBuffer(@Nullable byte[] buffer) {
+        flatComponentThreadLocal.remove();
         directBufferThreadLocal.set(buffer == null ? EMPTY_BYTE_ARRAY : buffer);
     }
 

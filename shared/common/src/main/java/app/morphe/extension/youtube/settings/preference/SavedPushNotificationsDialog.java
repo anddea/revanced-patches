@@ -30,7 +30,7 @@ public final class SavedPushNotificationsDialog {
         try {
             String notifications = SavePushNotificationsPatch.getSavedPushNotifications();
             if (notifications.isEmpty()) {
-                Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheDebugSavedPushNotificationsNoneFound());
+                Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedDebugSavedPushNotificationsNoneFound());
                 return;
             }
 
@@ -39,8 +39,8 @@ public final class SavedPushNotificationsDialog {
 
             CustomDialog.create(
                     activity,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheDebugSavedPushNotificationsTitle(),
-                    YouTubeSettingsStrings.INSTANCE.morpheDebugSavedPushNotificationsCount(String.valueOf(count)),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedDebugSavedPushNotificationsTitle(),
+                    YouTubeSettingsStrings.INSTANCE.revancedDebugSavedPushNotificationsCount(String.valueOf(count)),
                     null,
                     YouTubeSettingsStrings.INSTANCE.getRevancedSettingsExportTitle(),
                     () -> export(activity, notifications),
@@ -56,13 +56,13 @@ public final class SavedPushNotificationsDialog {
 
     private static void export(Activity activity, String notifications) {
         TextFileExport.save(activity, "Push_notifications.txt", List.of(notifications),
-                error -> Utils.showToastShort((error == null ? YouTubeSettingsStrings.INSTANCE.getMorpheDebugSavedPushNotificationsExportSuccess() : YouTubeSettingsStrings.INSTANCE.getMorpheDebugSavedPushNotificationsExportFailed())));
+                error -> Utils.showToastShort((error == null ? YouTubeSettingsStrings.INSTANCE.getRevancedDebugSavedPushNotificationsExportSuccess() : YouTubeSettingsStrings.INSTANCE.getRevancedDebugSavedPushNotificationsExportFailed())));
     }
 
     private static void clear() {
         try {
             SavePushNotificationsPatch.clearSavedPushNotifications();
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheDebugSavedPushNotificationsCleared());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedDebugSavedPushNotificationsCleared());
         } catch (Exception ex) {
             Logger.printException(() -> "clear failure", ex);
         }

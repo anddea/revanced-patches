@@ -96,46 +96,7 @@ Keterbatasan:
     <string name="icon_custom">Kustom</string>
     <string name="livestream_dvr">Aktifkan siaran langsung DVR</string>
     <string name="livestream_dvr_summary">Mengizinkan pencarian di semua siaran langsung, bahkan yang biasanya membatasi fitur tersebut</string>
-    <string name="morphe_app_refresh_rate_default">"Bawaan"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
-    <string name="morphe_app_refresh_rate_title">"Penyegaran layar aplikasi"</string>
-    <string name="morphe_glass_menus_screen_title">Menu kaca</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"Menu \'Trek Audio\' disembunyikan\n\nUntuk menampilkan menu \'Trek Audio\', ubah \'Palsukan aliran video\' ke klien apa pun selain \'Android Studio\' dan \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Tanpa batas"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Tidak dapat masuk ke VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Tidak dapat masuk ke VR, autentikasi situs web tidak disetujui"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 sementara tidak tersedia"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 untuk sementara tidak tersedia (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"Masuk ke \'Android VR\' telah kadaluwarsa, coba masuk ke VR lagi"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 sementara tidak tersedia (API kehabisan waktu)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Token masuk VR tidak sah, coba masuk ke VR lagi"</string>
-    <string name="morphe_oauth2_toast_reset">"Keluar dari \'Android VR\'"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Nonaktif"</string>
-    <string name="morphe_potoken_provider_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nJika anda pengguna YouTube Premium, pengaturan ini mungkin tidak diperlukan"</string>
-    <string name="morphe_potoken_provider_unavailable_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nUntuk menggunakan fitur ini, matikan \'Spoof video streams\'"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Buka layar setelan aplikasi standar sekali untuk mengisi daftar"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Filter menu Setelan"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Tidak dapat mengambil aliran klien apa pun"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kode aktivasi: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Ketuk \'Buka situs web\' di bawah ini untuk membuka situs web \'Hubungkan perangkat\'\n2. Tempel dari papan klip (atau ketik) kode aktivasi yang ditampilkan di atas\n3. Masuk ke Google jika diminta. Jika Anda memiliki beberapa akun, pilih akun YouTube ini\n4. Ketuk \'Izinkan akses YouTube VR\'\n5. Kembali ke aplikasi ini setelah muncul pesan \'Perangkat terhubung\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Petunjuk"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Masuk ke \'Android VR\' dapat memperbaiki masalah pemutaran untuk beberapa pengguna\n\nUntuk masuk, tekan lanjutkan di bawah ini"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Keluar"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Masuk ke \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentikasi disimpan\n\n• Setelan RVX Anda tidak akan mengimpor/mengekspor autentikasi Android VR\n• Jika aplikasi ini tidak digunakan selama 6 bulan, Google akan menghapus autentikasi ini\n• Anda perlu masuk kembali jika Anda mengubah kata sandi Google Anda atau menghapus pendaftaran perangkat ini dari setelan Google Anda"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Berhasil masuk"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Gagal dalam menghasilkan kode aktivasi"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Opsional: masuk ke situs web YouTube untuk memutar video dengan akun Anda. Ketuk di sini untuk melanjutkan"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Web Seluler\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Saat ini sedang masuk ke \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web Seluler\' memutar video tanpa login, atau login ke situs web YouTube\n\n• Saat login, video yang memerlukan akun dapat diputar, seperti video yang dibatasi usia\n• Halaman login Google terbuka di aplikasi ini\n• Login hanya digunakan untuk mendapatkan video yang Anda putar\n• Login hanya disimpan di perangkat ini\n\nUntuk login, tekan lanjutkan di bawah"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Login ke \'Web Seluler\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Masuk tersimpan\n\n• Pengaturan RVX Anda tidak akan mengimpor/mengekspor masuk \'Web Seluler\'\n• Jika Google mengakhiri sesi masuk, video akan diputar tanpa masuk sampai Anda masuk kembali\n• Keluar juga akan mengeluarkan perangkat ini dari situs web YouTube"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Masuk Web Seluler telah kadaluwarsa, coba masuk ke \'Web Seluler\' lagi"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Keluar dari \'Web Seluler\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' tidak tersedia. Instal atau aktifkan untuk masuk"</string>
-    <string name="page_morphe_theme_settings_title">Pengaturan Tema</string>
+    <string name="page_revanced_theme_settings_title">Pengaturan Tema</string>
     <string name="potoken_provider">Provider PoToken</string>
     <string name="potoken_provider_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)
 
@@ -151,6 +112,9 @@ Jika anda pengguna YouTube Premium, pengaturan ini mungkin tidak diperlukan"</st
 Kuota harian untuk kunci API pada paket gratis adalah 10.000, dan 1 kuota digunakan untuk mengganti handle dengan nama pengguna untuk 1 komentar
 
 Klik untuk melihat cara mendapatkan kunci API"</string>
+    <string name="revanced_app_refresh_rate_default">"Bawaan"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="revanced_app_refresh_rate_title">"Penyegaran layar aplikasi"</string>
     <string name="revanced_confirm_user_dialog_title">"Apakah kamu yakin ingin melanjutkan?"</string>
     <string name="revanced_debug_logs_clear_toast">"Pencatatan debug telah dibersihkan"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Pencatatan debug disalin"</string>
@@ -160,6 +124,8 @@ Klik untuk melihat cara mendapatkan kunci API"</string>
     <string name="revanced_debug_logs_failed_to_export">"Gagal mengekspor pencatatan debug: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Tidak ditemukan pencatatan debug"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Iklan layar penuh ditutup"</string>
+    <string name="revanced_glass_menus_screen_title">Menu kaca</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"Menu \'Trek Audio\' disembunyikan\n\nUntuk menampilkan menu \'Trek Audio\', ubah \'Palsukan aliran video\' ke klien apa pun selain \'Android Studio\' dan \'Android VR Downgraded\'"</string>
     <string name="revanced_language">Bahasa RVX</string>
     <string name="revanced_language_am">Amharik (አማርኛ)</string>
     <string name="revanced_language_ar">Arab (العربية)</string>
@@ -174,13 +140,52 @@ Klik untuk melihat cara mendapatkan kunci API"</string>
     <string name="revanced_language_id">Indonesian (Indonesia)</string>
     <string name="revanced_language_ja">Jepang (日本語)</string>
     <string name="revanced_language_ko">Korea (한국어)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Tanpa batas"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Tidak dapat masuk ke VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Tidak dapat masuk ke VR, autentikasi situs web tidak disetujui"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 sementara tidak tersedia"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 untuk sementara tidak tersedia (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"Masuk ke \'Android VR\' telah kadaluwarsa, coba masuk ke VR lagi"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 sementara tidak tersedia (API kehabisan waktu)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Token masuk VR tidak sah, coba masuk ke VR lagi"</string>
+    <string name="revanced_oauth2_toast_reset">"Keluar dari \'Android VR\'"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Nonaktif"</string>
+    <string name="revanced_potoken_provider_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nJika anda pengguna YouTube Premium, pengaturan ini mungkin tidak diperlukan"</string>
+    <string name="revanced_potoken_provider_unavailable_summary">"Memperbaiki isu Playback menggunakan provider PoToken bawaan (Experimental)\n\nUntuk menggunakan fitur ini, matikan \'Spoof video streams\'"</string>
     <string name="revanced_queue_manager_queue">"Antrean"</string>
     <string name="revanced_reset_to_default_toast">"Atur ulang ke nilai awal"</string>
     <string name="revanced_restart">"Mulai ulang"</string>
     <string name="revanced_restart_dialog_message">"Mulai ulang aplikasi untuk menerapkan perubahan"</string>
     <string name="revanced_restart_title">"Diperlukan mulai ulang"</string>
     <string name="revanced_settings_import_copy">"Salin"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Buka layar setelan aplikasi standar sekali untuk mengisi daftar"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Filter menu Setelan"</string>
     <string name="revanced_settings_reset">"Setel ulang"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s tidak berfungsi beberapa kali berturut-turut, tetapi %2$s berfungsi
+
+Jadikan %2$s sebagai klien bawaan?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Ganti</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Klien bawaan tidak berfungsi</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Tidak dapat mengambil aliran klien apa pun"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Kode aktivasi: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Ketuk \'Buka situs web\' di bawah ini untuk membuka situs web \'Hubungkan perangkat\'\n2. Tempel dari papan klip (atau ketik) kode aktivasi yang ditampilkan di atas\n3. Masuk ke Google jika diminta. Jika Anda memiliki beberapa akun, pilih akun YouTube ini\n4. Ketuk \'Izinkan akses YouTube VR\'\n5. Kembali ke aplikasi ini setelah muncul pesan \'Perangkat terhubung\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Petunjuk"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Masuk ke \'Android VR\' dapat memperbaiki masalah pemutaran untuk beberapa pengguna\n\nUntuk masuk, tekan lanjutkan di bawah ini"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Keluar"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Masuk ke \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Autentikasi disimpan\n\n• Setelan RVX Anda tidak akan mengimpor/mengekspor autentikasi Android VR\n• Jika aplikasi ini tidak digunakan selama 6 bulan, Google akan menghapus autentikasi ini\n• Anda perlu masuk kembali jika Anda mengubah kata sandi Google Anda atau menghapus pendaftaran perangkat ini dari setelan Google Anda"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Berhasil masuk"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Gagal dalam menghasilkan kode aktivasi"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Opsional: masuk ke situs web YouTube untuk memutar video dengan akun Anda. Ketuk di sini untuk melanjutkan"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Web Seluler\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Saat ini sedang masuk ke \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Web Seluler\' memutar video tanpa login, atau login ke situs web YouTube\n\n• Saat login, video yang memerlukan akun dapat diputar, seperti video yang dibatasi usia\n• Halaman login Google terbuka di aplikasi ini\n• Login hanya digunakan untuk mendapatkan video yang Anda putar\n• Login hanya disimpan di perangkat ini\n\nUntuk login, tekan lanjutkan di bawah"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Login ke \'Web Seluler\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Masuk tersimpan\n\n• Pengaturan RVX Anda tidak akan mengimpor/mengekspor masuk \'Web Seluler\'\n• Jika Google mengakhiri sesi masuk, video akan diputar tanpa masuk sampai Anda masuk kembali\n• Keluar juga akan mengeluarkan perangkat ini dari situs web YouTube"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Masuk Web Seluler telah kadaluwarsa, coba masuk ke \'Web Seluler\' lagi"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Keluar dari \'Web Seluler\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' tidak tersedia. Instal atau aktifkan untuk masuk"</string>
     <string name="revanced_webview_cookies">"Cookies"</string>
     <string name="revanced_webview_data_sync_id">"Id Sinkronisasi Data"</string>
     <string name="revanced_webview_toast_copy_success">"\"<xliff:g id="arg1">%1$s</xliff:g>\" disalin ke papan klip"</string>

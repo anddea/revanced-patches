@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Mostra i dispositivi Cast senza pubblicità nel menu Cast</string>
+    <string name="ad_free_cast_menu_summary">Elenca per una seconda volta i dispositivi Cast di questa rete nel menu Cast, come \"(senza pubblicità)\". Se ne scegli uno, il video verrà riprodotto senza pubblicità tramite questo telefono</string>
     <string name="ads_channel_whitelist">Lista bianca annunci dei canali</string>
     <string name="advanced_video_quality_menu">Apri il menu avanzato della qualità video</string>
     <string name="advanced_video_quality_menu_summary">Viene mostrato il menu avanzato della qualità video</string>
@@ -130,6 +132,8 @@ Nota: il pulsante Indietro della barra degli strumenti potrebbe non funzionare"<
     <string name="change_youtube_header_summary">Premium</string>
     <string name="change_youtube_header_summary_off">"Nativa"</string>
     <string name="change_youtube_header_summary_on">"Premium"</string>
+    <string name="codecs">Codec video</string>
+    <string name="codecs_summary">I codec più recenti offrono una qualità migliore e risoluzioni più elevate, ma i dispositivi Cast più vecchi potrebbero non supportarli</string>
     <string name="copy_comments">Copia commenti</string>
     <string name="copy_comments_summary">Tocca e tieni premuto un commento per copiarlo</string>
     <string name="copy_select_text">Seleziona testo di descrizioni e post</string>
@@ -1818,174 +1822,6 @@ Il riproduttore minimizzato può essere trascinato fuori dallo schermo a sinistr
     <string name="miniplayer_type_tablet">Automobile</string>
     <string name="miniplayer_width_dip">Dimensione predefinita</string>
     <string name="miniplayer_width_dip_summary">Imposta la dimensione sullo schermo iniziale, in pixel</string>
-    <string name="morphe_ads_channel_whitelist_title">Lista bianca annunci dei canali</string>
-    <string name="morphe_aislist_submit_already_blocklisted">Questo canale è già nella lista nera di AiSList</string>
-    <string name="morphe_aislist_submit_already_warnlisted">Questo canale è già nella lista di avviso di AiSList</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Segnala"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Invia <xliff:g id="arg1">%1$s</xliff:g> ad AiSList, usando questo video come prova?
-
-Segnala solo canali che:
-• Usano voci, elementi visivi, copioni o musica IA come contenuto principale
-• Producono contenuti in serie con strumenti IA e poco lavoro umano
-
-Non segnalare canali che parlano solo di IA o che usano l'IA per alcune parti dei loro video
-
-Le segnalazioni sono pubbliche e vengono esaminate prima che un canale venga aggiunto a un elenco. La rimozione è possibile solo tramite una richiesta su GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"Segnalazione non riuscita, controlla la connessione"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Impossibile trovare il canale di questo video"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList non ha potuto salvare la segnalazione, riprova più tardi"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Sono state inviate troppe segnalazioni, riprova più tardi"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList ha rifiutato la segnalazione"</string>
-    <string name="morphe_aislist_submit_no_username">Imposta un nome del segnalatore nelle impostazioni del filtro dei canali IA per segnalare i canali</string>
-    <string name="morphe_aislist_submit_resolving">"Ricerca del canale in corso…"</string>
-    <string name="morphe_aislist_submit_success">"Canale segnalato e in attesa di revisione"</string>
-    <string name="morphe_aislist_submit_title">Segnala canale IA</string>
-    <string name="morphe_app_refresh_rate_default">"Predefinita"</string>
-    <string name="morphe_caption_block_translation_failed">"Alcune traduzioni dei sottotitoli non sono disponibili. Vengono mostrati i sottotitoli disponibili"</string>
-    <string name="morphe_caption_blocks_too_large">"Entrambe le lingue dei sottotitoli non rientrano in questo player. Viene mostrata la lingua principale"</string>
-    <string name="morphe_copy_comments_success">"Commento copiato negli appunti"</string>
-    <string name="morphe_copy_select_text_copy_all">"Copia tutto"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Seleziona testo"</string>
-    <string name="morphe_copy_select_text_success">"Testo copiato negli appunti"</string>
-    <string name="morphe_copy_video_title_success">"Titolo del video copiato negli appunti"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Il file selezionato non è un\'immagine supportata"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Immagine del cursore personalizzato della barra di avanzamento non trovata"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Seleziona un\'immagine o una GIF animata dalla memoria del dispositivo"</string>
-    <string name="morphe_dearrow_account_connection_failure">"I dettagli dell\'account non sono temporaneamente disponibili"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Hai inviato &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; miniature"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Tocca qui per visualizzare le tue miniature"</string>
-    <string name="morphe_dearrow_account_titles">"Hai inviato &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; titoli"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Tocca qui per visualizzare i tuoi titoli"</string>
-    <string name="morphe_dearrow_account_username_change">"Tocca qui per cambiare il tuo nome utente. Il nome utente è lo stesso di SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"Impossibile modificare il nome utente: Stato: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow non è temporaneamente disponibile (codice di stato: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow non è temporaneamente disponibile"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Inviare il fotogramma a <xliff:g id="arg1">%1$s</xliff:g> come miniatura?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Il video è in riproduzione. Per inviare il fotogramma che vedi, metti prima in pausa il video"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Voto negativo inviato a DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Impossibile inviare il voto (codice di stato: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Impossibile inviare il voto. Controlla la connessione e riprova"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Questo elemento è bloccato e può essere votato negativamente solo dagli utenti VIP"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Il voto per questo video è ancora in corso. Riprova tra un momento"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow non ha accettato il voto: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Impossibile caricare i titoli e le miniature di questo video"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> s"</string>
-    <string name="morphe_dearrow_vote_loading">"Caricamento…"</string>
-    <string name="morphe_dearrow_vote_locked">"Bloccato"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Nuova miniatura"</string>
-    <string name="morphe_dearrow_vote_new_title">"Nuovo titolo"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Digita un titolo"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Ancora nessun titolo. Inviane uno per essere il primo"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Miniatura originale"</string>
-    <string name="morphe_dearrow_vote_original_title">"Titolo originale"</string>
-    <string name="morphe_dearrow_vote_score">"Punteggio: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Invia"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Frame a <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Miniature"</string>
-    <string name="morphe_dearrow_vote_titles">"Titoli"</string>
-    <string name="morphe_dearrow_vote_unverified">"Non verificato"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Voto inviato a DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Notifiche push salvate eliminate"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Notifiche push salvate: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Impossibile esportare le notifiche push"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Esportazione delle notifiche push avvenuta con successo"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Nessuna notifica push salvata trovata"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Esporta notifiche push salvate"</string>
-    <string name="morphe_dual_captions_enabled_title">"Sottotitoli bilingue"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Espandi durata DVR in diretta\' potrebbe non essere disponibile
-
-Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Consente di riavvolgere i video in diretta fino a 7 giorni"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Se non funziona, prova a forzare la chiusura di MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Abilita un filtro per caricare i canali"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Caricamento canali…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Home: <xliff:g id="arg1">%1$s</xliff:g>\n• Ricerca: <xliff:g id="arg2">%2$s</xliff:g>\n• Totale: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Resettare il contatore delle ultime 24 ore?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Azzerare il contatore totale?"</string>
-    <string name="morphe_live_chat_translate_copied">"Messaggio copiato negli appunti"</string>
-    <string name="morphe_livestream_dvr_not_available">"\'Abilita registrazione DVR in diretta\' potrebbe non essere disponibile
-
-Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"Consente l\'avanzamento su tutti i video in diretta, anche su quelli che normalmente lo limitano"</string>
-    <string name="morphe_music_package_name">Nome pacchetto dell\'applicazione musicale</string>
-    <string name="morphe_music_package_name_summary">Nome del pacchetto dell\'applicazione musicale installata</string>
-    <string name="morphe_navigation_bar_glass_size_bottom_spacing">"Spaziatura inferiore"</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Spaziatura pulsanti"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Pulsanti mostrati: <xliff:g id="arg1">%1$d</xliff:g> di <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Altezza"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Dimensioni barra di navigazione glass"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Larghezza massima"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Questo stile potrebbe non essere supportato dal tuo dispositivo o dalla versione di YouTube, e può causare problemi di layout o crash"</string>
-    <string name="morphe_pip_button_flyout_name">"Passa a Picture-in-Picture"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Disattivato"</string>
-    <string name="morphe_post_image_download_failed">"Impossibile scaricare l\'immagine"</string>
-    <string name="morphe_post_image_download_flyout">"Scarica immagini"</string>
-    <string name="morphe_post_image_download_flyout_single">"Scarica immagine"</string>
-    <string name="morphe_post_image_download_not_found">"Nessuna immagine trovata in questo post"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> immagini salvate in <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"Immagine salvata in <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"Download di <xliff:g id="arg1">%1$s</xliff:g> immagini in corso…"</string>
-    <string name="morphe_post_image_download_started_single">"Download dell\'immagine in corso…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Seleziona automaticamente una lingua dei sottotitoli per ogni video"</string>
-    <string name="morphe_preferred_caption_language_title">"Lingua preferita per i sottotitoli"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Non connesso"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"ID video non trovato"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">Questa funzione non funziona con le dirette 24/7 e altre dirette che sono \'sempre attive\'</string>
-    <string name="morphe_restore_original_titles_loading">"Caricamento del titolo…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">Questo video è già stato salvato nella lista di riproduzione Guarda più tardi</string>
-    <string name="morphe_save_to_watch_later_error_toast">Impossibile salvare questo video nella lista di riproduzione Guarda più tardi</string>
-    <string name="morphe_save_to_watch_later_flyout_title">Salva in Guarda più tardi</string>
-    <string name="morphe_save_to_watch_later_success_toast">Video salvato con successo nella lista di riproduzione Guarda più tardi</string>
-    <string name="morphe_search_comments_applied">"Cambia l\'ordine di ordinamento o apri nuovamente i commenti per cercarli"</string>
-    <string name="morphe_search_comments_clear">"Cancella"</string>
-    <string name="morphe_search_comments_cleared">"Ricerca cancellata. Cambia l\'ordine di ordinamento o apri nuovamente i commenti per mostrare tutti i commenti"</string>
-    <string name="morphe_search_comments_hint">"Parole da cercare"</string>
-    <string name="morphe_search_comments_title">"Cerca nei commenti"</string>
-    <string name="morphe_secondary_caption_language_summary">"Mostra una seconda lingua con i sottotitoli e aggiunge l\'opzione Sottotitoli bilingue al menu dei sottotitoli"</string>
-    <string name="morphe_secondary_caption_language_title">"Lingua secondaria dei sottotitoli"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Più riprodotti"</string>
-    <string name="morphe_shorts_download_flyout_title">"Download"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• La riproduzione potrebbe terminare 1 secondo prima"</string>
-    <string name="morphe_spoof_video_streams_about_js">• In caso di fallimento della deoffuscazione, la riproduzione potrebbe fallire</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">• Manca il menù Traccia audio</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">• Nessuna codifica video AV1</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• L\'audio originale forzato non è disponibile"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">• Modalità immersiva VR a 360° non disponibile</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Il volume stabile non è disponibile"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• È richiesto l\'accesso con Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Abilitando questa impostazione potrebbe essere utilizzata la decodifica AV1 via software\n\nLa riproduzione video con AV1 potrebbe rallentare o perdere fotogrammi"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Accesso effettuato a \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Disconnettiti"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"La disattivazione di questa impostazione potrebbe causare problemi di riproduzione"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Limitazione: i layout classici tornano al vecchio stile di sovrapposizione \"Altri video\""</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Se questa impostazione è disattivata, i video più vecchi potrebbero non mostrare opzioni di qualità video"</string>
-    <string name="morphe_vot_caption_language_title">"Lingua"</string>
-    <string name="morphe_vot_cost_free">"Gratuito"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> per 100 ore di video"</string>
-    <string name="morphe_vot_enabled_title">Doppiaggio</string>
-    <string name="morphe_vot_export_api_key_warning">"Le tue impostazioni contengono una chiave API OpenRouter\n\nLa tua chiave API non deve mai essere condivisa. Chiunque vi abbia accesso può utilizzare i tuoi crediti OpenRouter"</string>
-    <string name="morphe_vot_http_error_message">"Il servizio di traduzione ha restituito un errore HTTP <xliff:g id="arg1">%1$s</xliff:g>. Il tuo indirizzo IP probabilmente è stato limitato per un massimo di 24 ore\n\nPer continuare a utilizzare le traduzioni, passa a un altro provider di traduzione nelle impostazioni o utilizza una VPN"</string>
-    <string name="morphe_vot_http_error_title">"Traduzione non disponibile"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Velocità di pronuncia massima"</string>
-    <string name="morphe_vot_mymemory_error">"Traduzione MyMemory non riuscita (stato <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Hai utilizzato la quota di traduzione gratuita giornaliera di MyMemory (5.000 caratteri). Aggiungi un\'email di MyMemory nelle impostazioni per aumentare il limite giornaliero a 50.000 caratteri, oppure passa a un altro servizio di traduzione"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Hai utilizzato la quota di traduzione di MyMemory (50.000 caratteri) di oggi. Passa a un altro servizio di traduzione o riprova domani"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Disponibile di nuovo alle <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"Limite giornaliero di MyMemory raggiunto"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Il tuo limite di credito OpenRouter è stato raggiunto. Ricarica il tuo saldo o aumenta il limite di spesa della tua chiave su OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Limite di credito OpenRouter raggiunto"</string>
-    <string name="morphe_vot_openrouter_error">"Traduzione OpenRouter non riuscita (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"Modello OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Inserisci la tua chiave API OpenRouter nelle impostazioni prima di selezionare questo provider"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter non configurato"</string>
-    <string name="morphe_vot_openrouter_open_website">"Apri OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"Fornitore di traduzione"</string>
-    <string name="morphe_vot_tts_system">"Sistema"</string>
-    <string name="morphe_vot_tts_voice_type">"Voce"</string>
-    <string name="morphe_vot_voice_gender_female">"Femminile"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Multilingue femminile"</string>
-    <string name="morphe_vot_voice_gender_male">"Maschile"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Multilingue maschile"</string>
     <string name="native_downloads">Scarimanenti nativi</string>
     <string name="native_downloads_summary">Salva video e liste di riproduzione tramite gli scaricamenti di YouTube. Disattiva questa opzione per utilizzare il programma di scaricamento configurato</string>
     <string name="navigation_bar_animations">Abilita animazioni della barra di navigazione</string>
@@ -2112,22 +1948,19 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="override_video_download_button_summary_on">"Il pulsante Scarica Video nativo apre lo scaricatore esterno"</string>
     <string name="override_youtube_music_buttons">Sovrascrivi i pulsanti di YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">Apre l\'applicazione musicale preferita anziché l\'applicazione YouTube Music integrata</string>
-    <string name="page_morphe_captions_screen_summary">Gestisci i sottotitoli automatici ed i cookie dei sottotitoli</string>
-    <string name="page_morphe_captions_screen_title">Sottotitoli</string>
-    <string name="page_morphe_explore_menu_screen_summary">Scegli quali componenti mostrare nel menù a comparsa</string>
-    <string name="page_morphe_explore_menu_screen_title">Menù esplora</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Nascondi i video provenienti da canali contrassegnati come contenuti generati dall\'IA dalla lista AiSList</string>
-    <string name="page_morphe_hide_aislist_screen_title">Filtro canali IA</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Traduci i messaggi della chat dal vivo e delle riproduzioni della chat dal vivo</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Traduzione chat dal vivo</string>
-    <string name="page_morphe_post_buttons_screen_summary">Scegli il layout dei pulsanti sotto i post della community e quali pulsanti nascondere</string>
-    <string name="page_morphe_post_buttons_screen_title">Pulsanti post</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Configura un client simulato per prevenire problemi di riproduzione</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Falsificazione dei flussi video</string>
-    <string name="page_morphe_theme_settings_summary">Personalizza il tema, l\'aspetto e il marchio dell\'app</string>
+    <string name="page_revanced_captions_screen_summary">Gestisci i sottotitoli automatici ed i cookie dei sottotitoli</string>
+    <string name="page_revanced_captions_screen_title">Sottotitoli</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Filtro personalizzato</string>
+    <string name="page_revanced_explore_menu_screen_summary">Scegli quali componenti mostrare nel menù a comparsa</string>
+    <string name="page_revanced_explore_menu_screen_title">Menù esplora</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Nascondi i video provenienti da canali contrassegnati come contenuti generati dall\'IA dalla lista AiSList</string>
+    <string name="page_revanced_hide_aislist_screen_title">Filtro canali IA</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Traduci i messaggi della chat dal vivo e delle riproduzioni della chat dal vivo</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Traduzione chat dal vivo</string>
     <string name="page_revanced_overlay_button_vot_title">Doppiaggio</string>
+    <string name="page_revanced_post_buttons_screen_summary">Scegli il layout dei pulsanti sotto i post della community e quali pulsanti nascondere</string>
+    <string name="page_revanced_post_buttons_screen_title">Pulsanti post</string>
     <string name="page_revanced_preference_category_action_buttons">Pulsanti di azione</string>
     <string name="page_revanced_preference_category_patch_information">Informazioni patch</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Personalizza i componenti dei menù dell\'account e della scheda Tu</string>
@@ -2191,6 +2024,9 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="page_revanced_preference_screen_video_title">Video</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Cambia le impostazioni della cronologia</string>
     <string name="page_revanced_preference_screen_watch_history_title">Cronologia</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Configura un client simulato per prevenire problemi di riproduzione</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Falsificazione dei flussi video</string>
+    <string name="page_revanced_theme_settings_summary">Personalizza il tema, l\'aspetto e il marchio dell\'app</string>
     <string name="patch_information_custom_branding">Marchio personalizzato</string>
     <string name="patch_information_settings">"Impostazioni"</string>
     <string name="patch_information_translations">"Traduzioni"</string>
@@ -2226,7 +2062,9 @@ Tocca e tieni premuto per aprire la finestra delle impostazioni della whitelist<
     <string name="preferred_caption_language">Lingua preferita per i sottotitoli</string>
     <string name="preferred_caption_language_dialog">Lingua preferita per i sottotitoli</string>
     <string name="preferred_caption_language_summary">Seleziona automaticamente una lingua dei sottotitoli per ogni video</string>
+    <string name="quality">Qualità video</string>
     <string name="quality_auto">"Automatico"</string>
+    <string name="quality_summary">Qualità massima inviata al dispositivo Cast. Vengono riprodotte qualità inferiori quando la rete è lenta</string>
     <string name="quick_actions_top_margin">Margine superiore delle azioni rapide</string>
     <string name="quick_actions_top_margin_summary">Imposta il margine superiore della barra delle azioni rapide (da 0 a 32 dp)</string>
     <string name="reload_video">Mostra il pulsante ricarica video</string>
@@ -2286,6 +2124,8 @@ Note:
     <string name="replace_time_stamp_action_summary">Tocca per aprire la finestra della velocità di riproduzione o della qualità video</string>
     <string name="replace_time_stamp_action_summary_off">"Tocca per mostrare il tempo rimanente"</string>
     <string name="replace_time_stamp_action_summary_on">"Tocca per aprire la finestra della velocità di riproduzione o della qualità video"</string>
+    <string name="restore_old_behavior">Ripristina il vecchio comportamento di Cast</string>
+    <string name="restore_old_behavior_summary">La sessione di Cast rimane connessa quando si seleziona un video diverso o si chiude il player, quindi i video continuano a essere riprodotti sulla TV</string>
     <string name="restore_old_player_buttons">Ripristina stile precedente dei pulsanti del riproduttore</string>
     <string name="restore_old_player_buttons_summary">Ripristina i controlli del riproduttore video in grassetto in contrapposizione allo stile visivo precedente e più sottile</string>
     <string name="restore_old_settings_menus">Ripristina la vecchia schermata delle impostazioni di YouTube</string>
@@ -2296,7 +2136,51 @@ Note:
 (Nessun margine in alto e in basso del riproduttore.)"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"La vecchia interfaccia è disattivata"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"La vecchia interfaccia è attivata\n(Nessun margine in alto e in basso del riproduttore.)"</string>
+    <string name="revanced_ads_channel_whitelist_title">Lista bianca annunci dei canali</string>
+    <string name="revanced_aislist_submit_already_blocklisted">Questo canale è già nella lista nera di AiSList</string>
+    <string name="revanced_aislist_submit_already_warnlisted">Questo canale è già nella lista di avviso di AiSList</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Segnala"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Invia <xliff:g id="arg1">%1$s</xliff:g> ad AiSList, usando questo video come prova?
+
+Segnala solo canali che:
+• Usano voci, elementi visivi, copioni o musica IA come contenuto principale
+• Producono contenuti in serie con strumenti IA e poco lavoro umano
+
+Non segnalare canali che parlano solo di IA o che usano l'IA per alcune parti dei loro video
+
+Le segnalazioni sono pubbliche e vengono esaminate prima che un canale venga aggiunto a un elenco. La rimozione è possibile solo tramite una richiesta su GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"Segnalazione non riuscita, controlla la connessione"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Impossibile trovare il canale di questo video"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList non ha potuto salvare la segnalazione, riprova più tardi"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Sono state inviate troppe segnalazioni, riprova più tardi"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList ha rifiutato la segnalazione"</string>
+    <string name="revanced_aislist_submit_no_username">Imposta un nome del segnalatore nelle impostazioni del filtro dei canali IA per segnalare i canali</string>
+    <string name="revanced_aislist_submit_resolving">"Ricerca del canale in corso…"</string>
+    <string name="revanced_aislist_submit_success">"Canale segnalato e in attesa di revisione"</string>
+    <string name="revanced_aislist_submit_title">Segnala canale IA</string>
+    <string name="revanced_app_refresh_rate_default">"Predefinita"</string>
     <string name="revanced_cancel">"Cancella"</string>
+    <string name="revanced_caption_block_translation_failed">"Alcune traduzioni dei sottotitoli non sono disponibili. Vengono mostrati i sottotitoli disponibili"</string>
+    <string name="revanced_caption_blocks_too_large">"Entrambe le lingue dei sottotitoli non rientrano in questo player. Viene mostrata la lingua principale"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Elenca per una seconda volta i dispositivi Cast di questa rete nel menu Cast, come \"(senza pubblicità)\". Se ne scegli uno, il video verrà riprodotto senza pubblicità tramite questo telefono</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Mostra i dispositivi Cast senza pubblicità nel menu Cast</string>
+    <string name="revanced_cast_ad_free_casting">Trasmissione a %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 e AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (tutti i dispositivi, fino a 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 e VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">I codec più recenti offrono una qualità migliore e risoluzioni più elevate, ma i dispositivi Cast più vecchi potrebbero non supportarli</string>
+    <string name="revanced_cast_ad_free_codecs_title">Codec video</string>
+    <string name="revanced_cast_ad_free_failed">Impossibile trasmettere a %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Questo video non può essere trasmesso senza annunci. Gli stream live non sono supportati</string>
+    <string name="revanced_cast_ad_free_notification_channel">Cast senza pubblicità</string>
+    <string name="revanced_cast_ad_free_pause">Pausa</string>
+    <string name="revanced_cast_ad_free_play">Riproduci</string>
+    <string name="revanced_cast_ad_free_preparing">Preparazione del video per %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">Qualità massima inviata al dispositivo Cast. Vengono riprodotte qualità inferiori quando la rete è lenta</string>
+    <string name="revanced_cast_ad_free_quality_title">Qualità video</string>
+    <string name="revanced_cast_ad_free_stop">Interrompi trasmissione</string>
+    <string name="revanced_cast_screen_summary">Mantieni connessa la sessione di Cast e trasmetti senza pubblicità</string>
+    <string name="revanced_cast_screen_title">Trasmissione</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Le modifiche includono:
 
 Interfaccia tablet
@@ -2324,14 +2208,62 @@ Interfaccia auto
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Iscrizioni"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Guarda più tardi"</string>
+    <string name="revanced_copy_comments_success">"Commento copiato negli appunti"</string>
     <string name="revanced_copy_error">"Impossibile copiare il testo"</string>
+    <string name="revanced_copy_select_text_copy_all">"Copia tutto"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Seleziona testo"</string>
+    <string name="revanced_copy_select_text_success">"Testo copiato negli appunti"</string>
+    <string name="revanced_copy_video_title_success">"Titolo del video copiato negli appunti"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Filtro personalizzato non valido: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_audio_pitches_invalid">"Le tonalità audio personalizzate devono essere comprese tra <xliff:g id="arg1">%1$s</xliff:g>x e <xliff:g id="arg2">%2$s</xliff:g>x"</string>
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Tonalità audio personalizzate non valide"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Le velocità di riproduzione personalizzate devono essere inferiori a <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Velocità di riproduzione personalizzata non valida"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Colore della barra di avanzamento non valido"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Il file selezionato non è un\'immagine supportata"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Immagine del cursore personalizzato della barra di avanzamento non trovata"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Seleziona un\'immagine o una GIF animata dalla memoria del dispositivo"</string>
+    <string name="revanced_dearrow_account_connection_failure">"I dettagli dell\'account non sono temporaneamente disponibili"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Hai inviato &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; miniature"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Tocca qui per visualizzare le tue miniature"</string>
+    <string name="revanced_dearrow_account_titles">"Hai inviato &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; titoli"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Tocca qui per visualizzare i tuoi titoli"</string>
+    <string name="revanced_dearrow_account_username_change">"Tocca qui per cambiare il tuo nome utente. Il nome utente è lo stesso di SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"Impossibile modificare il nome utente: Stato: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow non è temporaneamente disponibile (codice di stato: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow non è temporaneamente disponibile"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Inviare il fotogramma a <xliff:g id="arg1">%1$s</xliff:g> come miniatura?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Il video è in riproduzione. Per inviare il fotogramma che vedi, metti prima in pausa il video"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Voto negativo inviato a DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Impossibile inviare il voto (codice di stato: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Impossibile inviare il voto. Controlla la connessione e riprova"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Questo elemento è bloccato e può essere votato negativamente solo dagli utenti VIP"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Il voto per questo video è ancora in corso. Riprova tra un momento"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow non ha accettato il voto: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Impossibile caricare i titoli e le miniature di questo video"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> s"</string>
+    <string name="revanced_dearrow_vote_loading">"Caricamento…"</string>
+    <string name="revanced_dearrow_vote_locked">"Bloccato"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Nuova miniatura"</string>
+    <string name="revanced_dearrow_vote_new_title">"Nuovo titolo"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Digita un titolo"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Ancora nessun titolo. Inviane uno per essere il primo"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Miniatura originale"</string>
+    <string name="revanced_dearrow_vote_original_title">"Titolo originale"</string>
+    <string name="revanced_dearrow_vote_score">"Punteggio: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Invia"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Frame a <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Miniature"</string>
+    <string name="revanced_dearrow_vote_titles">"Titoli"</string>
+    <string name="revanced_dearrow_vote_unverified">"Non verificato"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Voto inviato a DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">Cancella i registri di debug</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Notifiche push salvate eliminate"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Notifiche push salvate: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Impossibile esportare le notifiche push"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Esportazione delle notifiche push avvenuta con successo"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Nessuna notifica push salvata trovata"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Esporta notifiche push salvate"</string>
     <string name="revanced_default_playback_audio_pitch_title">"Tonalità audio predefinita per la riproduzione"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Velocità di riproduzione predefinita degli Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Velocità di riproduzione predefinita dei video"</string>
@@ -2348,14 +2280,20 @@ I cambiamenti riguarderanno:
 • Gli elementi del menù a comparsa del rirproduttore, che non possono essere nascosti
 • Il pulsante di cambio account, che potrebbe non apparire nella scheda Libreria"</string>
     <string name="revanced_dismiss_player_not_available_toast">"ID video non disponibile. Ricarica manualmente il video"</string>
+    <string name="revanced_dual_captions_enabled_title">"Sottotitoli bilingue"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Questa impostazione impone un ritardo prima del caricamento dell\'interfaccia utente\nPuò essere usata quando si testa qualcosa sul MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"L\'attivazione di questa impostazione disattiverà il pulsante Impostazioni nella scheda Tu\n\nPerciò segui questi percorsi per accedere alle impostazioni:\n• Scheda Tu → Visualizza canale → 3 punti verticali → Impostazioni\n• Scheda Home → Pulsante Esplora → Tendenze → 3 punti verticali → Impostazioni"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\'Espandi durata DVR in diretta\' potrebbe non essere disponibile
+
+Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Consente di riavvolgere i video in diretta fino a 7 giorni"</string>
     <string name="revanced_external_downloader_empty_warning">"Il nome del pacchetto non può essere vuoto"</string>
     <string name="revanced_external_downloader_not_found_title">"App non installata"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> non è installato. Si prega di installarlo"</string>
     <string name="revanced_external_downloader_other_item">"Altro"</string>
     <string name="revanced_external_downloader_other_item_hint">"Inserisci nome pacchetto"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Impossibile trovare un\'app installata con il nome del pacchetto: <xliff:g id="arg1">%1$s</xliff:g>\n\nVerifica che il nome del pacchetto sia corretto e che l\'app sia installata"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Se non funziona, prova a forzare la chiusura di MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"In YouTube 19.25.39 o versioni precedenti, l\'icona del pulsante Dai Hype è nascosta nella barra delle azioni e nel pannello di descrizione del video\nCome soluzione alternativa, la versione dell\'app viene camuffata in 19.26.42 negli endpoint \"/get_watch\" e \"/next\"\n\nSe disattivi questa impostazione, l\'icona potrebbe nascosta nella barra delle azioni e nel pannello di descrizione del video\nMa anche se questa impostazione è disattivata, il pulsante Dai Hype potrebbe non essere nascosto"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Usa questa opzione se la decodifica HDR funziona ma YouTube non offre l\'HDR, come su alcuni dispositivi HyperOS che nascondono HLG
 
@@ -2386,19 +2324,38 @@ Limitazioni:
     <string name="revanced_gemini_transcription_parse_button">"Sottotitoli"</string>
     <string name="revanced_gemini_transcription_parse_success">"Sottotitolo analizzato correttamente"</string>
     <string name="revanced_gemini_transcription_result_title">"Trascrizione video Gemini"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Abilita un filtro per caricare i canali"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Caricamento canali…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Home: <xliff:g id="arg1">%1$s</xliff:g>\n• Ricerca: <xliff:g id="arg2">%2$s</xliff:g>\n• Totale: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Nota:\n• Assicurati di inserire il nome esatto dell\'elemento carosello (ad esempio, Chiedi, Condividi questo video, Ascolta su YouTube Music, ecc.)\n• La rimozione degli elementi carosello potrebbe avere effetti collaterali imprevisti\n• Se tutti gli elementi carosello sono nascosti, anche l\'intera sezione commenti sarà nascosta"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"La parola chiave nasconderà tutti i video: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"La parola chiave è troppo corta e richiede le virgolette: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Resettare il contatore delle ultime 24 ore?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Azzerare il contatore totale?"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"Mln di -&gt; 1000000\nMld -&gt; 1000000000\nvisualizzazioni -&gt; views"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Mostrare i Doodle di YouTube potrebbe impedire la visualizzazione degli header personalizzati"</string>
     <string name="revanced_icon_custom">"Personalizzata"</string>
     <string name="revanced_language_default">"Lingua dell\'app"</string>
+    <string name="revanced_live_chat_translate_copied">"Messaggio copiato negli appunti"</string>
+    <string name="revanced_livestream_dvr_not_available">"\'Abilita registrazione DVR in diretta\' potrebbe non essere disponibile
+
+Per risolvere il problema, attiva \'Falsificazione dei flussi video\' e modifica \'Client predefinito\' in \'TV Simply\' o \'visionOS\'"</string>
+    <string name="revanced_livestream_dvr_summary">"Consente l\'avanzamento su tutti i video in diretta, anche su quelli che normalmente lo limitano"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"La dimensione del pixel deve essere compresa tra <xliff:g id="arg1">%1$s</xliff:g> e <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">Nome pacchetto dell\'applicazione musicale</string>
+    <string name="revanced_music_package_name_summary">Nome del pacchetto dell\'applicazione musicale installata</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Spaziatura inferiore"</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Spaziatura pulsanti"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Pulsanti mostrati: <xliff:g id="arg1">%1$d</xliff:g> di <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Altezza"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Dimensioni barra di navigazione glass"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Larghezza massima"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Trascina per riordinare"</string>
     <string name="revanced_navigation_bar_order_hide">"Nascondi <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_instructions">"Tocca un elemento per visualizzarlo o nasconderlo, quindi trascina il relativo cursore per modificarne l\'ordine. Le sezioni Crea e Notifiche condividono lo stesso spazio. La sezione Esplora è disponibile solo nei formati YouTube supportati"</string>
     <string name="revanced_navigation_bar_order_show">"Mostra <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_title">"Ordine della barra di navigazione"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Questo stile potrebbe non essere supportato dal tuo dispositivo o dalla versione di YouTube, e può causare problemi di layout o crash"</string>
     <string name="revanced_navigation_bar_visibility_instructions">"Tocca un elemento per visualizzarlo o nasconderlo. Crea e Notifiche condividono lo stesso spazio. Le modifiche vengono applicate dopo il riavvio"</string>
     <string name="revanced_offline_action_delete">"Elimina"</string>
     <string name="revanced_offline_action_open_youtube">"Apri con YouTube"</string>
@@ -2463,12 +2420,24 @@ Limitazioni:
     <string name="revanced_overlay_button_not_allowed_warning">"Tocca e tieni premuto per cambiare lo stato del pulsante"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Impossibile generare la playlist a causa della mancata corrispondenza dell\'ID del canale"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Velocità di riproduzione ripristinata (<xliff:g id="arg1">%1$s</xliff:g>x)"</string>
+    <string name="revanced_pip_button_flyout_name">"Passa a Picture-in-Picture"</string>
     <string name="revanced_playback_audio_pitch_sync">"Sincronizza"</string>
     <string name="revanced_playback_audio_pitch_title">"Intonazione audio"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Disattivato"</string>
     <string name="revanced_playback_speed_normal">"Normale"</string>
+    <string name="revanced_post_image_download_failed">"Impossibile scaricare l\'immagine"</string>
+    <string name="revanced_post_image_download_flyout">"Scarica immagini"</string>
+    <string name="revanced_post_image_download_flyout_single">"Scarica immagine"</string>
+    <string name="revanced_post_image_download_not_found">"Nessuna immagine trovata in questo post"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> immagini salvate in <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"Immagine salvata in <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"Download di <xliff:g id="arg1">%1$s</xliff:g> immagini in corso…"</string>
+    <string name="revanced_post_image_download_started_single">"Download dell\'immagine in corso…"</string>
     <string name="revanced_preference_category_playback_speed">"Velocità di riproduzione"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Schermo intero"</string>
     <string name="revanced_preference_screen_import_export_title">"Esporta / Importa impostazioni"</string>
+    <string name="revanced_preferred_caption_language_summary">"Seleziona automaticamente una lingua dei sottotitoli per ogni video"</string>
+    <string name="revanced_preferred_caption_language_title">"Lingua preferita per i sottotitoli"</string>
     <string name="revanced_queue_manager_add_to_queue">"Aggiungi alla coda"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Aggiungi alla coda e apri"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Aggiungi alla coda e riproduci"</string>
@@ -2489,6 +2458,8 @@ Limitazioni:
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Coda eliminata con successo"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Rimosso dalla coda"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Coda salvata in <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"ID video non trovato"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Non connesso"</string>
     <string name="revanced_queue_manager_open_queue">"Apri coda"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Rimuovi dalla coda"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Rimuovi e apri coda"</string>
@@ -2506,6 +2477,7 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_queue_manager_video_information">"Informazioni del video originale"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Canale\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTitolo\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Canale\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nTitolo\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nDescrizione\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">Questa funzione non funziona con le dirette 24/7 e altre dirette che sono \'sempre attive\'</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Pitch audio predefinito modificato in: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"Velocità di riproduzione predefinita modificata in: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"La velocità di riproduzione predefinita degli Shorts è stata cambiata a <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2515,11 +2487,18 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_remember_video_quality_wifi">"Wi-Fi"</string>
     <string name="revanced_reset_to_default_toast">"Ripristinato ai valori predefiniti"</string>
     <string name="revanced_restart_first_run">"Riavvia per completare la configurazione"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">La sessione di Cast rimane connessa quando si seleziona un video diverso o si chiude il player, quindi i video continuano a essere riprodotti sulla TV</string>
+    <string name="revanced_restore_old_cast_behavior_title">Ripristina il vecchio comportamento di Cast</string>
+    <string name="revanced_restore_original_titles_loading">"Caricamento del titolo…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"I \"Non mi piace\" non sono disponibili (limite API client)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Non Mi Piace non disponibili (stato: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"I \"Non Mi Piace\" temporaneamente non disponibili (timeout API)"</string>
     <string name="revanced_ryd_failure_generic">"Non Mi Piace non disponibili (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Nascosto dal proprietario"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">Questo video è già stato salvato nella lista di riproduzione Guarda più tardi</string>
+    <string name="revanced_save_to_watch_later_error_toast">Impossibile salvare questo video nella lista di riproduzione Guarda più tardi</string>
+    <string name="revanced_save_to_watch_later_flyout_title">Salva in Guarda più tardi</string>
+    <string name="revanced_save_to_watch_later_success_toast">Video salvato con successo nella lista di riproduzione Guarda più tardi</string>
     <string name="revanced_sb_api_url_invalid">"URL dell\'API non valido"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Il valore deve essere un numero positivo"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Durata del tempo non valida"</string>
@@ -2645,12 +2624,20 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_sb_vote_no_segments">"Non ci sono segmenti da votare"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"Da <xliff:g id="arg1">%1$s</xliff:g> a <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Mi piace"</string>
+    <string name="revanced_search_comments_applied">"Cambia l\'ordine di ordinamento o apri nuovamente i commenti per cercarli"</string>
+    <string name="revanced_search_comments_clear">"Cancella"</string>
+    <string name="revanced_search_comments_cleared">"Ricerca cancellata. Cambia l\'ordine di ordinamento o apri nuovamente i commenti per mostrare tutti i commenti"</string>
+    <string name="revanced_search_comments_hint">"Parole da cercare"</string>
+    <string name="revanced_search_comments_title">"Cerca nei commenti"</string>
     <string name="revanced_search_in_channel_no_results">"Nessun video trovato nei risultati della ricerca"</string>
     <string name="revanced_search_in_channel_query_hint">"Cerca questo canale"</string>
     <string name="revanced_search_in_channel_scroll_tip">"Scorri verso il basso per caricare altri video prima di creare una coda"</string>
     <string name="revanced_search_in_channel_search_youtube">"Cerca YouTube"</string>
     <string name="revanced_search_in_channel_title">"Cerca canale"</string>
     <string name="revanced_search_in_channel_webview_unavailable">"WebView non è disponibile. Si utilizza la ricerca del canale nativa"</string>
+    <string name="revanced_secondary_caption_language_summary">"Mostra una seconda lingua con i sottotitoli e aggiunge l\'opzione Sottotitoli bilingue al menu dei sottotitoli"</string>
+    <string name="revanced_secondary_caption_language_title">"Lingua secondaria dei sottotitoli"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Più riprodotti"</string>
     <string name="revanced_send">"Invia"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Al momento su YouTube è presente un bug che non consente la traduzione automatica dei sottotitoli\nSi tratta di un problema con l\'API di trascrizione di YouTube e Google deve risolverlo\nCome soluzione temporanea, puoi risolvere il problema impostando i cookie\n\nNote: \n• L\'uso dei cookie non è una soluzione definitiva\n• Questa soluzione potrebbe non funzionare se i cookie sono scaduti o non validi, oppure se l\'API di trascrizione di YouTube non convalida più i cookie"</string>
     <string name="revanced_settings_export_title">"Esporta le impostazioni"</string>
@@ -2672,9 +2659,22 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Stato di ripetizione"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Velocità di riproduzione"</string>
     <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Traduzione del doppiaggio"</string>
+    <string name="revanced_shorts_download_flyout_title">"Download"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Versione dell\'app da camuffare non valida: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"La versione dell\'app sarà camuffata ad una versione precedente\n\nQuesto cambierà l\'aspetto e le funzionalità dell\'app, ma potrebbero verificarsi effetti collaterali sconosciuti\n\nSe in seguito verrà disattivata, si consiglia di cancellare i dati dell\'app per evitare bug dell\'interfaccia"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"I client JavaScript potrebbero riscontrare un leggero ritardo nell\'avvio dei video a causa della necessità di decodificare il pattern n-sig\nA volte, il pattern n-sig non viene decodificato, causando un avvio ritardato del video o un rallentamento del flusso video\nQuesto problema può essere facilmente risolto toccando il pulsante \"Ricarica Video\" nel riproduttore per ricaricare il video\n\nPrerequisiti: devono essere sono attivati sia \"Mostra il pulsante Ricarica Video\" che \"Mostra sempre il pulsante Ricarica Video\"\n\nTra i client JavaScript, il client consigliato è TV Simply"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• La riproduzione potrebbe terminare 1 secondo prima"</string>
+    <string name="revanced_spoof_video_streams_about_js">• In caso di fallimento della deoffuscazione, la riproduzione potrebbe fallire</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">• Manca il menù Traccia audio</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">• Nessuna codifica video AV1</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• L\'audio originale forzato non è disponibile"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">• Modalità immersiva VR a 360° non disponibile</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Il volume stabile non è disponibile"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• È richiesto l\'accesso con Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Abilitando questa impostazione potrebbe essere utilizzata la decodifica AV1 via software\n\nLa riproduzione video con AV1 potrebbe rallentare o perdere fotogrammi"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Accesso effettuato a \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Disconnettiti"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"La disattivazione di questa impostazione potrebbe causare problemi di riproduzione"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Automatico"</string>
     <string name="revanced_swipe_zone_label_brightness">"Luminosità"</string>
     <string name="revanced_swipe_zone_label_seek">"Ricerca"</string>
@@ -2685,10 +2685,25 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_transcript_cookies_dialog_message">"Accesso richiesto\n══════════════\n1. Tocca \"Autenticazione\" per aprire la pagina di accesso in WebView\n2. Accedi al tuo account Google\n3. Riproduci qualsiasi video che supporti i sottotitoli tradotti automaticamente\n4. Attiva i sottotitoli tradotti automaticamente e verifica se funzionano\n4.1. Se i sottotitoli tradotti automaticamente non funzionano, passa a un altro video che li supporti e riprova il passaggio 4\n5. Tocca i tre puntini sulla barra degli strumenti per aprire il menu contestuale\n6. Tocca \"Ottieni i cookie\"\n7. Tocca \"Copia\" per copiare i cookie\n8. Chiudi WebView e incolla i cookie copiati nelle impostazioni \"Cookie di trascrizione\"\n\nNessun accesso richiesto\n══════════════\n1. Tocca \"Nessuna autenticazione\" per aprire il video in WebView\n2. Riproduci il video per almeno 3 secondi\n3. Tocca i tre puntini sulla barra degli strumenti per aprire il menu contestuale\n4. Tocca \"Ottieni i cookie\"\n5. Tocca \"Copia\" per copiare i cookie\n6. Chiudi WebView e incolla i cookie copiati nelle impostazioni \"Cookie di trascrizione\"\n\nNota: i cookie generati senza effettuare l\'accesso potrebbero non essere validi o potrebbero richiedere del tempo prima di essere disponibili per l\'API di trascrizione"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Nessun accesso richiesto"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Esporta i cookie di trascrizione"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Limitazione: i layout classici tornano al vecchio stile di sovrapposizione \"Altri video\""</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Se questa impostazione è disattivata, i video più vecchi potrebbero non mostrare opzioni di qualità video"</string>
     <string name="revanced_vot_audio_proxy_title">"Riproduzione proxy dell\'audio"</string>
     <string name="revanced_vot_auth_required">"È richiesta l\'autorizzazione. Aggiungi il token OAuth di Yandex nelle impostazioni"</string>
+    <string name="revanced_vot_caption_language_title">"Lingua"</string>
+    <string name="revanced_vot_cost_free">"Gratuito"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> per 100 ore di video"</string>
+    <string name="revanced_vot_dialog_title">Doppiaggio</string>
     <string name="revanced_vot_enabled_title">Abilita il doppiaggio</string>
+    <string name="revanced_vot_export_api_key_warning">"Le tue impostazioni contengono una chiave API OpenRouter\n\nLa tua chiave API non deve mai essere condivisa. Chiunque vi abbia accesso può utilizzare i tuoi crediti OpenRouter"</string>
+    <string name="revanced_vot_http_error_message">"Il servizio di traduzione ha restituito un errore HTTP <xliff:g id="arg1">%1$s</xliff:g>. Il tuo indirizzo IP probabilmente è stato limitato per un massimo di 24 ore\n\nPer continuare a utilizzare le traduzioni, passa a un altro provider di traduzione nelle impostazioni o utilizza una VPN"</string>
+    <string name="revanced_vot_http_error_title">"Traduzione non disponibile"</string>
     <string name="revanced_vot_live_voices_unavailable">"Live voices non disponibile, verrà usata la modalità standard"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Velocità di pronuncia massima"</string>
+    <string name="revanced_vot_mymemory_error">"Traduzione MyMemory non riuscita (stato <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Hai utilizzato la quota di traduzione gratuita giornaliera di MyMemory (5.000 caratteri). Aggiungi un\'email di MyMemory nelle impostazioni per aumentare il limite giornaliero a 50.000 caratteri, oppure passa a un altro servizio di traduzione"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Hai utilizzato la quota di traduzione di MyMemory (50.000 caratteri) di oggi. Passa a un altro servizio di traduzione o riprova domani"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Disponibile di nuovo alle <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"Limite giornaliero di MyMemory raggiunto"</string>
     <string name="revanced_vot_oauth_account_management_title">"Token Yandex OAuth"</string>
     <string name="revanced_vot_oauth_auth_method_message">"Scegli il metodo di autorizzazione"</string>
     <string name="revanced_vot_oauth_auth_method_title">"Autorizzazione Yandex"</string>
@@ -2701,6 +2716,13 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_vot_oauth_signed_in_expires">"Hai effettuato l\'accesso come <xliff:g id="arg1">%1$s</xliff:g> (scadenza tra <xliff:g id="arg2">%2$d</xliff:g> giorni)"</string>
     <string name="revanced_vot_oauth_signed_in_summary">"Hai effettuato l\'accesso come <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_oauth_switch_token_button">"Inserisci un altro token"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Il tuo limite di credito OpenRouter è stato raggiunto. Ricarica il tuo saldo o aumenta il limite di spesa della tua chiave su OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Limite di credito OpenRouter raggiunto"</string>
+    <string name="revanced_vot_openrouter_error">"Traduzione OpenRouter non riuscita (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"Modello OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Inserisci la tua chiave API OpenRouter nelle impostazioni prima di selezionare questo provider"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter non configurato"</string>
+    <string name="revanced_vot_openrouter_open_website">"Apri OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Volume audio originale"</string>
     <string name="revanced_vot_playback_error">"Riproduzione della traduzione audio fallita"</string>
     <string name="revanced_vot_proxy_url_fetch_failed">"Impossibile recuperare l\'host del proxy per il doppiaggio"</string>
@@ -2713,10 +2735,17 @@ Usala solo per scopi di diagnosi errori"</string>
     <string name="revanced_vot_stream_waiting">"Attendi... ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_stream_waiting_status">"Il doppiaggio è ancora in corso…"</string>
     <string name="revanced_vot_time_sec">"Secondo <xliff:g id="arg1">%1$d</xliff:g>"</string>
+    <string name="revanced_vot_translation_service_title">"Fornitore di traduzione"</string>
     <string name="revanced_vot_translation_volume_title">"Volume della traduzione"</string>
+    <string name="revanced_vot_tts_system">"Sistema"</string>
+    <string name="revanced_vot_tts_voice_type">"Voce"</string>
     <string name="revanced_vot_unavailable_live">"La traduzione non è disponibile per le live streams"</string>
     <string name="revanced_vot_unavailable_same_language">"L\'audio del video è già nella lingua target"</string>
     <string name="revanced_vot_unavailable_too_long">"Il video è troppo lungo per essere tradotto (max 4 hours)"</string>
+    <string name="revanced_vot_voice_gender_female">"Femminile"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Multilingue femminile"</string>
+    <string name="revanced_vot_voice_gender_male">"Maschile"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Multilingue maschile"</string>
     <string name="revanced_vot_voice_style_live">"Voci dal vivo"</string>
     <string name="revanced_vot_voice_style_standard">"Voci standard"</string>
     <string name="revanced_vot_voice_style_title">"Stile del doppiaggio"</string>
@@ -2926,18 +2955,17 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="secondary_caption_language_dialog">Lingua secondaria dei sottotitoli</string>
     <string name="secondary_caption_language_summary">Mostra una seconda lingua con i sottotitoli e aggiunge l\'opzione Sottotitoli bilingue al menu dei sottotitoli</string>
     <string name="section_about_title">Informazioni</string>
-    <string name="section_morphe_aislist_submit_category_title">Segnala canali IA</string>
-    <string name="section_morphe_captions_screen_title">Sottotitoli</string>
-    <string name="section_morphe_dearrow_submitting_title">Invio di titoli e miniature</string>
-    <string name="section_morphe_explore_menu_screen_title">Menù esplora</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Lista nera: Alta affidabilità</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Lista avviso: Affidabilità moderata</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Traduzione chat dal vivo</string>
-    <string name="section_morphe_post_buttons_screen_title">Pulsanti post</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Falsificazione dei flussi video</string>
+    <string name="section_revanced_aislist_submit_category_title">Segnala canali IA</string>
+    <string name="section_revanced_captions_screen_title">Sottotitoli</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Filtro personalizzato</string>
+    <string name="section_revanced_dearrow_submitting_title">Invio di titoli e miniature</string>
+    <string name="section_revanced_explore_menu_screen_title">Menù esplora</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Lista nera: Alta affidabilità</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Lista avviso: Affidabilità moderata</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Traduzione chat dal vivo</string>
     <string name="section_revanced_overlay_button">Pulsanti in sovrapposizione</string>
+    <string name="section_revanced_post_buttons_screen_title">Pulsanti post</string>
     <string name="section_revanced_preference_category_action_buttons">Pulsanti di azione</string>
     <string name="section_revanced_preference_category_additional_settings">Impostazioni aggiuntive</string>
     <string name="section_revanced_preference_category_animation_feedback">Animazione o feedback</string>
@@ -2987,6 +3015,7 @@ L\'ID del video che guardi viene inviato all\'API di Return YouTube Dislike, e i
     <string name="section_revanced_preference_screen_watch_history_title">Cronologia</string>
     <string name="section_revanced_sb_stats">Statistiche</string>
     <string name="section_revanced_search_settings_category_title">Impostazioni ricerca</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Falsificazione dei flussi video</string>
     <string name="section_sb_appearance_title">Aspetto</string>
     <string name="section_sb_create_segment_title">Creazione di nuovi segmenti</string>
     <string name="section_sb_diff_segments_title">Cambia il comportamento del segmento</string>

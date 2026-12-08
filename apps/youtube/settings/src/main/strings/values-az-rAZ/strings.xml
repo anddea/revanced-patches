@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Yayım menyusunda reklamsız Yayım cihazlarını göstər</string>
+    <string name="ad_free_cast_menu_summary">Bu şəbəkədəki Yayım cihazlarını Yayım menyusunda ikinci dəfə \"(reklamsız)\" kimi sadalayır. Birini seçdikdə video bu telefon vasitəsilə reklamsız oynadılır</string>
     <string name="ads_channel_whitelist">Kanal reklamı ağ siyahısı</string>
     <string name="advanced_video_quality_menu">Təkmil keyfiyyət menyusunu aç</string>
     <string name="advanced_video_quality_menu_summary">Qabaqcıl video keyfiyyət siyahısı göstərilir</string>
@@ -67,6 +69,8 @@
     <string name="change_start_page_virtual_reality">Virtual Reallıq</string>
     <string name="change_start_page_watch_later">Sonra izlə</string>
     <string name="change_start_page_your_clips">Klipləriniz</string>
+    <string name="codecs">Video kodlayıcılar</string>
+    <string name="codecs_summary">Daha yeni kodeklər daha yaxşı keyfiyyət və daha yüksək ayırdetmə verir, lakin daha köhnə Yayım cihazları onları oynatmaya bilər</string>
     <string name="copy_comments">Şərhləri köçür</string>
     <string name="copy_comments_summary">Şərhi köçürmək üçün toxunub saxla</string>
     <string name="copy_select_text">Təsvirlərin və postların mətnini seç</string>
@@ -860,161 +864,6 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="miniplayer_type_tablet">Avtomobil</string>
     <string name="miniplayer_width_dip">İlkin ölçü</string>
     <string name="miniplayer_width_dip_summary">​Ekrandakı başlanğıc ölçüsünü piksel olaraq təyin et</string>
-    <string name="morphe_ads_channel_whitelist_title">"Kanal reklamı ağ siyahısı"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Bu kanal artıq AiSList bloklama siyahısındadır"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Bu kanal artıq AiSList xəbərdarlıq siyahısındadır"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Bildir"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Bu video sübut kimi istifadə olunaraq <xliff:g id="arg1">%1$s</xliff:g> AiSList-ə təqdim edilsin?\n\n​Yalnız bu kimi kanalları bildirin:\n• Əsas məzmunu kimi Sİ səslərin, görüntülərin, ssenarilərin və ya musiqisin istifadə edənlər\n• Sİ alətləri ilə insan əməyi az olmaqla kütləvi məzmun istehsal edənlər\n\n​Yalnız Sİ-ni müzakirə edən və ya videolarının bəzi hissələrində Sİ istifadə edən kanalları bildirməyin\n\n​Bildirişlər ictimaidir və kanal siyahıya əlavə olunmazdan əvvəl nəzərdən keçirilir. Silinmə yalnız GitHub-da müraciət etməklə mümkündür"</string>
-    <string name="morphe_aislist_submit_failed">"Bildirmək olmadı, bağlantınızı yoxlayın"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Bu videonun kanalı tapılmadı"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList hesabatı saxlaya bilmədi, daha sonra təkrar cəhd et"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Həddindən çox bildiriş göndərildi, daha sonra təkrar cəhd et"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList şikayəti qəbul etmədi"</string>
-    <string name="morphe_aislist_submit_no_username">"Kanalları bildirmək üçün Sİ kanal filtri tənzimləmələrində təqdim edən adı təyin et"</string>
-    <string name="morphe_aislist_submit_resolving">"Kanalı axtarır…"</string>
-    <string name="morphe_aislist_submit_success">"Kanal bildirildi və baxılmağı gözləyir"</string>
-    <string name="morphe_aislist_submit_title">"Süni intellekt kanalını bildir"</string>
-    <string name="morphe_app_refresh_rate_default">"İlkin"</string>
-    <string name="morphe_caption_block_translation_failed">"Bəzi altyazı tərcümələri əlçatmazdır. Mövcud altyazıları göstərir"</string>
-    <string name="morphe_caption_blocks_too_large">"Hər iki titr dili bu oynadıcıya uyğun gəlmir. Əsas dili göstərir"</string>
-    <string name="morphe_copy_comments_success">"Şərh buferə köçürüldü"</string>
-    <string name="morphe_copy_select_text_copy_all">"Hamısını köçür"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Mətni seç"</string>
-    <string name="morphe_copy_select_text_success">"Mətn buferə köçürüldü"</string>
-    <string name="morphe_copy_video_title_success">"Video başlığı buferə köçürüldü"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Seçilmiş fayl dəstəklənən şəkil deyil"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Fərdi çəkmə cizgisinin baş barmağı şəkli tapılmadı"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Cihaz yaddaşından şəkil və ya animasiyalı GIF seç"</string>
-    <string name="morphe_dearrow_account_connection_failure">"Hesab təfərrüatları müvəqqəti əlçatan deyil"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Siz &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; miniatür təqdim etmisiniz"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Miniatürlərinizə baxmaq üçün bura toxunun"</string>
-    <string name="morphe_dearrow_account_titles">"Siz &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; başlıq təqdim etmisiniz"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Başlıqlarınıza baxmaq üçün bura toxunun"</string>
-    <string name="morphe_dearrow_account_username_change">"İstifadəçi adınızı dəyişmək üçün bura toxunun. İstifadəçi adı SponsorBlock-dakı ilə eynidir"</string>
-    <string name="morphe_dearrow_account_username_change_error">"İstifadəçi adını dəyişdirmək olmur: Status: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow müvəqqəti mövcud deyil (status kodu: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow müvəqqəti olaraq mövcud deyil"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"<xliff:g id="arg1">%1$s</xliff:g> \'dəki kadrı miniatür kimi təqdim etsin?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Video oynadılır. Gördüyünüz kadrı göndərmək üçün əvvəlcə videonu dayandırın"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Mənfi səs DeArrow-a göndərildi"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Səsi təqdim edə bilmədi (status kodu: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Səsi təqdim etmək olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Bu kilidlənib və yalnız VIP istifadəçilər mənfi səs verə bilər"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Bu video üçün səsvermə hələ davam edir. Bir az sonra yenidən cəhd et"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow səsi qəbul etmədi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Bu videonun başlıqlarını və miniatürlərini yükləmək olmadı"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> s"</string>
-    <string name="morphe_dearrow_vote_loading">"Yüklənir…"</string>
-    <string name="morphe_dearrow_vote_locked">"Kilidlənib"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Yeni miniatür"</string>
-    <string name="morphe_dearrow_vote_new_title">"Yeni başlıq"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Başlıq yaz"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Hələlik başlıq yoxdur. Birinci olmaq üçün başlıq təqdim et"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Orijinal miniatür"</string>
-    <string name="morphe_dearrow_vote_original_title">"Orijinal başlıq"</string>
-    <string name="morphe_dearrow_vote_score">"Hesab: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Təqdim et"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"<xliff:g id="arg1">%1$s</xliff:g> \'də kadr"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Miniatürlər"</string>
-    <string name="morphe_dearrow_vote_titles">"Başlıqlar"</string>
-    <string name="morphe_dearrow_vote_unverified">"Təsdiqlənməmiş"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Səs DeArrow-a təqdim edildi"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Saxlanılan təkan bildirişləri silindi"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Saxlanılan təkan bildirişləri: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Təkan bildirişlərini ixrac etmək olmadı"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Təkan bildirişləri uğurla ixrac edildi"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Saxlanılmış təkan bildirişləri tapılmadı"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Saxlanılan təkan bildirişlərini ixrac et"</string>
-    <string name="morphe_dual_captions_enabled_title">"İkidilli titrlər"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Canlı yayım DVR müddətini genişləndir\' əlçatan olmaya bilər\n\nBunu düzəltmək üçün \'Video yayımlarını saxtalaşdır\'-ı aktivləşdir və \'İlkin qəbuledicini\' \'TV Simply\' və ya \'visionOS\' olaraq dəyişdir"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Canlı yayımları 7 günə kimi keçmişə geri çevirməyə imkan verir"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Əgər bu işləmirsə, MicroG-ni məcburi qapatmağa çalışın"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Kanalları yükləmək üçün filtri aktivləşdir"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Kanallar yüklənilir…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Ev: <xliff:g id="arg1">%1$s</xliff:g>\n• Axtarış: <xliff:g id="arg2">%2$s</xliff:g>\n• Ümumi: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Son 24 saatlıq sayğac sıfırlansın?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Bütün vaxt sayğacı sıfırlansın?"</string>
-    <string name="morphe_live_chat_translate_copied">"Mesaj buferə köçürüldü"</string>
-    <string name="morphe_livestream_dvr_not_available">"\'Canlı yayım DVR-ni aktivləşdir\' əlçatan olmaya bilər\n\nBunu düzəltmək üçün \'Video yayımlarını saxtalaşdır\'-ı aktivləşdir və \'İlkin qəbuledicini\' \'TV Simply\' və ya \'visionOS\' olaraq dəyişdir"</string>
-    <string name="morphe_livestream_dvr_summary">"Bütün canlı yayımlarda, hətta adətən məhdudiyyət qoyulanları belə irəli-geri çəkməyə icazə verir"</string>
-    <string name="morphe_music_package_name">Musiqi tətbiqi paketinin adı</string>
-    <string name="morphe_music_package_name_summary">Quraşdırdığınız musiqi tətbiqinin paket adı</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Düymə boşluğu"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Göstərilən düymələr: <xliff:g id="arg1">%1$d</xliff:g> / <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Hündürlük"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Şüşə fəaliyyət zolağının ölçüsü"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Ən yüksək en"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Bu üslub cihazınız və ya YouTube versiyanız tərəfindən dəstəklənməyə bilər və tərtibat problemlərinə və ya çökmələrə səbəb ola bilər"</string>
-    <string name="morphe_pip_button_flyout_name">"Şəkil İçində Şəkilə Keç"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Qapalı"</string>
-    <string name="morphe_post_image_download_failed">"Şəkli yükləmək olmadı"</string>
-    <string name="morphe_post_image_download_flyout">"Şəkilləri yüklə"</string>
-    <string name="morphe_post_image_download_flyout_single">"Şəkli yüklə"</string>
-    <string name="morphe_post_image_download_not_found">"Bu postda şəkil tapılmadı"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> şəkil <xliff:g id="arg2">%2$s</xliff:g> qovluğunda saxlanıldı"</string>
-    <string name="morphe_post_image_download_saved_single">"Şəkil <xliff:g id="arg1">%1$s</xliff:g> qovluğunda saxlanıldı"</string>
-    <string name="morphe_post_image_download_started">"<xliff:g id="arg1">%1$s</xliff:g> şəkli yükləyir…"</string>
-    <string name="morphe_post_image_download_started_single">"Şəkli yükləyir…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Hər video üçün avtomatik altyazı dilini seçir"</string>
-    <string name="morphe_preferred_caption_language_title">"Üstünlük verilmiş titr dili"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Daxil olunmayıb"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"Video ID-si yoxdur"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Bu xüsusiyyət 24/7 canlı yayımlar və \"həmişə aktiv\" olan digər yayımlarla işləmir"</string>
-    <string name="morphe_restore_original_titles_loading">"Başlıq yüklənilir…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Bu video artıq sonra izləyin pleylistində saxlanılıb"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Bu videonu sonra izləyin pleylistində saxlamaq olmur"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Sonra izləmək üçün saxla"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Video uğurla sonra izləyin pleylistində saxlanıldı"</string>
-    <string name="morphe_search_comments_applied">"Onları axtarmaq üçün çeşidləmə sırasını dəyişin və ya şərhləri təkrar açın"</string>
-    <string name="morphe_search_comments_clear">"Təmizlə"</string>
-    <string name="morphe_search_comments_cleared">"Axtarış təmizləndi. Bütün şərhləri göstərmək üçün çeşidləmə sırasını dəyişdir və ya şərhləri təkrar aç"</string>
-    <string name="morphe_search_comments_hint">"Axtarılacaq sözlər"</string>
-    <string name="morphe_search_comments_title">"Şərhləri axtar"</string>
-    <string name="morphe_secondary_caption_language_summary">"Titrlərlə ikinci dili göstərir və altyazılar menyusuna İkidilli altyazılar keçidi əlavə edir"</string>
-    <string name="morphe_secondary_caption_language_title">"İkinci dərəcəli titr dili"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Ən çox təkrar oynadılan"</string>
-    <string name="morphe_shorts_download_flyout_title">"Yüklə"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• Oynatma 1 saniyə tez bitə bilər"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• Deobfuscation pozularsa, oynatma uğursuz ola bilər"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• \'Audio Trek\' menyusu çatışmır"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• AV1 video kodlayıcı yoxdur"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Orijinal səsi zorla əlçatan deyil"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• 360° VR geniş rejimi əlçatan deyil"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Sabit səs səviyyəsi yoxdur"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Android VR-a daxil olmaq tələb olunur"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Bu tənzimləməni aktivləşdirmək proqram təminatlı AV1 kodlayıcı istifadə edə bilər\n\nVideo oynatma AV1 ilə ilişə bilər və ya kadrlar buraxıla bilər"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Hazırda \'Android VR\'-a daxil olunub"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Çıxış et"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Məhdudiyyət: Klassik tərtibatlar köhnə üslubda \"Daha çox video\" örtüyünə qayıdır"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Bu seçim qapalıdırsa, daha köhnə videolar video keyfiyyəti seçimlərini göstərməyə bilər"</string>
-    <string name="morphe_vot_caption_language_title">"Dil"</string>
-    <string name="morphe_vot_cost_free">"Pulsuz"</string>
-    <string name="morphe_vot_cost_per_hour">"Hər 100 video saatına <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_enabled_title">"Səs üstələyici tərcümə"</string>
-    <string name="morphe_vot_export_api_key_warning">"Tənzimləmələriniz OpenRouter API açarını ehtiva edir\n\nAPI açarınız heç vaxt paylaşılmamalıdır. Buna girişi olan hər bir kəs OpenRouter balansınızı istifadə edə bilər"</string>
-    <string name="morphe_vot_http_error_message">"Tərcümə xidməti HTTP <xliff:g id="arg1">%1$s</xliff:g> xətası qaytardı. IP ünvanınız deyəsən 24 saatlıq norma limitinə məruz qalıb\n\n​Tərcümələri istifadə etməyə davam etmək üçün tənzimləmələrdə başqa tərcümə təminatçısına keç və ya VPN istifadə et"</string>
-    <string name="morphe_vot_http_error_title">"Tərcümə əlçatan deyil"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Ən yüksək danışıq sürəti"</string>
-    <string name="morphe_vot_mymemory_error">"MyMemory tərcüməsi uğursuz oldu (status <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Bugünkü pulsuz MyMemory tərcümə normasını (5.000 simvol) istifadə etmisiniz. Gündəlik limiti 50.000 simvola artırmaq üçün tənzimləmələrdə MyMemory e-poçtunu əlavə edin və ya fərqli tərcümə xidmətinə keçin"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Bugünkü MyMemory tərcümə normasını (50.000 simvol) istifadə etmisiniz. Başqa tərcümə xidmətinə keçin və ya sabah təkrar cəhd edin"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Növbəti <xliff:g id="arg1">%1$s</xliff:g> tarixində əlçatan olacaq"</string>
-    <string name="morphe_vot_mymemory_quota_title">"MyMemory gündəlik limiti bitdi"</string>
-    <string name="morphe_vot_openrouter_credits_message">"OpenRouter balans limitiniz bitdi. OpenRouter.ai-da balansınızı artırın və ya açar xərcləmə limitinizi yüksəldin"</string>
-    <string name="morphe_vot_openrouter_credits_title">"OpenRouter balans limitinə çatıldı"</string>
-    <string name="morphe_vot_openrouter_error">"OpenRouter tərcüməsi uğursuz oldu (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"OpenRouter Modeli"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Bu təminatçını seçməzdən əvvəl tənzimləmələrdə OpenRouter API açarınızı qeyd edin"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter tənzimlənməyib"</string>
-    <string name="morphe_vot_openrouter_open_website">"OpenRouter.ai-ı Aç"</string>
-    <string name="morphe_vot_translation_service_title">"Tərcümə təminatçısı"</string>
-    <string name="morphe_vot_tts_system">"Sistem"</string>
-    <string name="morphe_vot_tts_voice_type">"Səs"</string>
-    <string name="morphe_vot_voice_gender_female">"Qadın"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Çoxdilli qadın"</string>
-    <string name="morphe_vot_voice_gender_male">"Kişi"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Çoxdilli kişi"</string>
     <string name="navigation_bar_animations">Fəaliyyət cərgəsi animasiyalarını aktivləşdir</string>
     <string name="navigation_bar_animations_summary">Tabellər arasında keçərkən keçidləri canlandırır</string>
     <string name="navigation_bar_glass">Şüşə fəaliyyət cərgəsini aktivləşdir</string>
@@ -1043,21 +892,21 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="open_videos_fullscreen_portrait">Yalnız portret</string>
     <string name="override_youtube_music_buttons">YouTube Music düymələrini nəzərə alma</string>
     <string name="override_youtube_music_buttons_summary">Əsas YouTube Music tətbiqi əvəzinə üstünlük verdiyiniz musiqi tətbiqini açır</string>
-    <string name="page_morphe_captions_screen_summary">Avtomatik titrləri və titr bazaların idarə et</string>
-    <string name="page_morphe_captions_screen_title">Titrlər</string>
-    <string name="page_morphe_explore_menu_screen_summary">Kəşf et menyusunda hansı elementlər görünür seç</string>
-    <string name="page_morphe_explore_menu_screen_title">Kəşf edin menyusu</string>
-    <string name="page_morphe_hide_aislist_screen_summary">AiSList icma siyahısı tərəfindən süni intellekt ilə yaradılan məzmun kimi nişanlanmış kanallardan videoları gizlət</string>
-    <string name="page_morphe_hide_aislist_screen_title">Süni intellekt kanalı filtri</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Canlı söhbət və canlı söhbətin təkrar mesajlarını tərcümə et</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Canlı söhbət tərcüməsi</string>
-    <string name="page_morphe_post_buttons_screen_summary">İcma postları altındakı düymələrin tərtibatını və hansı düymələrin gizlədiləcəyini seç</string>
-    <string name="page_morphe_post_buttons_screen_title">Post düymələri</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Oynatma problemlərin önləmək üçün qəbuledici saxtakarlığını tənzimlə</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
+    <string name="page_revanced_captions_screen_summary">Avtomatik titrləri və titr bazaların idarə et</string>
+    <string name="page_revanced_captions_screen_title">Titrlər</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Fərdi filtr</string>
+    <string name="page_revanced_explore_menu_screen_summary">Kəşf et menyusunda hansı elementlər görünür seç</string>
+    <string name="page_revanced_explore_menu_screen_title">Kəşf edin menyusu</string>
+    <string name="page_revanced_hide_aislist_screen_summary">AiSList icma siyahısı tərəfindən süni intellekt ilə yaradılan məzmun kimi nişanlanmış kanallardan videoları gizlət</string>
+    <string name="page_revanced_hide_aislist_screen_title">Süni intellekt kanalı filtri</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Canlı söhbət və canlı söhbətin təkrar mesajlarını tərcümə et</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Canlı söhbət tərcüməsi</string>
     <string name="page_revanced_overlay_button_vot_title">"Səs üstələyici tərcümə"</string>
+    <string name="page_revanced_post_buttons_screen_summary">İcma postları altındakı düymələrin tərtibatını və hansı düymələrin gizlədiləcəyini seç</string>
+    <string name="page_revanced_post_buttons_screen_title">Post düymələri</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Oynatma problemlərin önləmək üçün qəbuledici saxtakarlığını tənzimlə</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
     <string name="pip_flyout_button">Şəkil içində şəkil menyusunu göstər</string>
     <string name="pip_overlay_button">Şəkil içində şəkil düyməsini göstər</string>
     <string name="playback_audio_time_stretching">Səs vaxtının uzadılması</string>
@@ -1087,7 +936,9 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="preferred_caption_language">Üstünlük verilmiş titr dili</string>
     <string name="preferred_caption_language_dialog">Üstünlük verilmiş titr dili</string>
     <string name="preferred_caption_language_summary">Hər video üçün avtomatik altyazı dilini seçir</string>
+    <string name="quality">Video keyfiyyəti</string>
     <string name="quality_auto">"Avtomatik"</string>
+    <string name="quality_summary">Yayım cihazına ən yüksək keyfiyyət göndərilir. Şəbəkə zəif olduqda daha aşağı keyfiyyətlərdə oynadılır</string>
     <string name="quick_actions_top_margin">Sürətli fəaliyyətlərin yuxarı kənar boşluğu</string>
     <string name="quick_actions_top_margin_summary">Sürətli fəaliyyətlər cərgəsinin yuxarı kənar boşluğunu təyin et (0-32 dp)</string>
     <string name="reload_video">Videonu təkrar yüklə düyməsini göstər</string>
@@ -1116,11 +967,49 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="remember_video_quality_shorts_last_selected_toast">Sürət dəyişikliyi bildirişləri</string>
     <string name="remove_viewer_discretion_dialog">İzləyici ehtiyat pəncərəsin çıxart</string>
     <string name="remove_viewer_discretion_dialog_summary">Bu, yaş məhdudiyyətini ötürmür. Sadəcə bunu birbaşa qəbul edir</string>
+    <string name="restore_old_behavior">Köhnə Yayım davranışını bərpa et</string>
+    <string name="restore_old_behavior_summary">Başqa video seçdikdə və ya oynadıcını bağladıqda Yayım sessiyası qoşulu qalır, buna görə də videolar televizorda oynadılmağa davam edir</string>
     <string name="restore_old_player_buttons">Köhnə oynadıcı düymə üslubunu bərpa et</string>
     <string name="restore_old_player_buttons_summary">Qalın video oynadıcı tənzimləyicilərin köhnə, daha nazik görüntü üslubuna qaytarır</string>
     <string name="restore_old_settings_menus">Köhnə YouTube ayarları görünüşün bərpa et</string>
     <string name="restore_original_titles">Orijinal başlıqları bərpa et</string>
     <string name="restore_original_titles_summary">Avtomatik tərcümə olunmuşlar əvəzinə orijinal video başlıqlarını, video təsvirlərini və kanal təsvirlərini göstərir</string>
+    <string name="revanced_ads_channel_whitelist_title">"Kanal reklamı ağ siyahısı"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Bu kanal artıq AiSList bloklama siyahısındadır"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Bu kanal artıq AiSList xəbərdarlıq siyahısındadır"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Bildir"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Bu video sübut kimi istifadə olunaraq <xliff:g id="arg1">%1$s</xliff:g> AiSList-ə təqdim edilsin?\n\n​Yalnız bu kimi kanalları bildirin:\n• Əsas məzmunu kimi Sİ səslərin, görüntülərin, ssenarilərin və ya musiqisin istifadə edənlər\n• Sİ alətləri ilə insan əməyi az olmaqla kütləvi məzmun istehsal edənlər\n\n​Yalnız Sİ-ni müzakirə edən və ya videolarının bəzi hissələrində Sİ istifadə edən kanalları bildirməyin\n\n​Bildirişlər ictimaidir və kanal siyahıya əlavə olunmazdan əvvəl nəzərdən keçirilir. Silinmə yalnız GitHub-da müraciət etməklə mümkündür"</string>
+    <string name="revanced_aislist_submit_failed">"Bildirmək olmadı, bağlantınızı yoxlayın"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Bu videonun kanalı tapılmadı"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList hesabatı saxlaya bilmədi, daha sonra təkrar cəhd et"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Həddindən çox bildiriş göndərildi, daha sonra təkrar cəhd et"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList şikayəti qəbul etmədi"</string>
+    <string name="revanced_aislist_submit_no_username">"Kanalları bildirmək üçün Sİ kanal filtri tənzimləmələrində təqdim edən adı təyin et"</string>
+    <string name="revanced_aislist_submit_resolving">"Kanalı axtarır…"</string>
+    <string name="revanced_aislist_submit_success">"Kanal bildirildi və baxılmağı gözləyir"</string>
+    <string name="revanced_aislist_submit_title">"Süni intellekt kanalını bildir"</string>
+    <string name="revanced_app_refresh_rate_default">"İlkin"</string>
+    <string name="revanced_caption_block_translation_failed">"Bəzi altyazı tərcümələri əlçatmazdır. Mövcud altyazıları göstərir"</string>
+    <string name="revanced_caption_blocks_too_large">"Hər iki titr dili bu oynadıcıya uyğun gəlmir. Əsas dili göstərir"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Bu şəbəkədəki Yayım cihazlarını Yayım menyusunda ikinci dəfə \"(reklamsız)\" kimi sadalayır. Birini seçdikdə video bu telefon vasitəsilə reklamsız oynadılır</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Yayım menyusunda reklamsız Yayım cihazlarını göstər</string>
+    <string name="revanced_cast_ad_free_casting">%s \'ə yayımlanır</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 və AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (bütün cihazlar, 1080p-yə qədər)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 və VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">Daha yeni kodeklər daha yaxşı keyfiyyət və daha yüksək ayırdetmə verir, lakin daha köhnə Yayım cihazları onları oynatmaya bilər</string>
+    <string name="revanced_cast_ad_free_codecs_title">Video kodlayıcılar</string>
+    <string name="revanced_cast_ad_free_failed">%s \'ə yayımlamaq olmadı</string>
+    <string name="revanced_cast_ad_free_no_streams">Bu video reklamsız yayımlana bilməz. Canlı yayımlar dəstəklənmir</string>
+    <string name="revanced_cast_ad_free_notification_channel">Reklamsız yayımla</string>
+    <string name="revanced_cast_ad_free_pause">Fasilə ver</string>
+    <string name="revanced_cast_ad_free_play">Oynat</string>
+    <string name="revanced_cast_ad_free_preparing">%s üçün video hazırlanır</string>
+    <string name="revanced_cast_ad_free_quality_summary">Yayım cihazına ən yüksək keyfiyyət göndərilir. Şəbəkə zəif olduqda daha aşağı keyfiyyətlərdə oynadılır</string>
+    <string name="revanced_cast_ad_free_quality_title">Video keyfiyyəti</string>
+    <string name="revanced_cast_ad_free_stop">Yayımı dayandır</string>
+    <string name="revanced_cast_screen_summary">Yayım sessiyasını qoşulu saxla və reklamsız yayımla</string>
+    <string name="revanced_cast_screen_title">Yayımlama</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Dəyişikliklər ehtiva edir:\n\nPlanşet tərtibatı\n• İcma postları gizlədilir\n• Axınlarda oynatma seçimi mövcud deyil\n• Shorts-da Remiks düyməsi və Səs düyməsi mövcud deyil\n• \"Daha çox video\" örtüyü mövcud olmaya bilər\n• Yığılmamış köhnə video fəaliyyət cizgisi göstərilir\n• Açılan menyu elementləri düzgün işləməyə bilər\n\nAvtomobil tərtibatı\n• Axın mövzular və kanallara görə qruplaşdırılır\n• Axınlarda oynatma seçimi mövcud deyil\n• Shorts-da Remiks düyməsi və Səs düyməsi mövcud deyil\n• \"Daha çox video\" örtüyü mövcud olmaya bilər\n• Shorts müntəzəm oynadıcıda açılır\n• Yığılmamış köhnə video fəaliyyət cizgisi göstərilir"</string>
     <string name="revanced_change_start_page_entry_explore">"Kəşf et"</string>
     <string name="revanced_change_start_page_entry_library">"Kitabxana"</string>
@@ -1129,25 +1018,105 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Abunəliklər"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Sonra izlə"</string>
+    <string name="revanced_copy_comments_success">"Şərh buferə köçürüldü"</string>
+    <string name="revanced_copy_select_text_copy_all">"Hamısını köçür"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Mətni seç"</string>
+    <string name="revanced_copy_select_text_success">"Mətn buferə köçürüldü"</string>
+    <string name="revanced_copy_video_title_success">"Video başlığı buferə köçürüldü"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Etibarsız fərdi filtr: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Fərdi oynatma sürətləri <xliff:g id="arg1">%1$s</xliff:g> dəyərindən az olmalıdır"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Etibarsız fərdi oynatma sürətləri"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Seçilmiş fayl dəstəklənən şəkil deyil"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Fərdi çəkmə cizgisinin baş barmağı şəkli tapılmadı"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Cihaz yaddaşından şəkil və ya animasiyalı GIF seç"</string>
+    <string name="revanced_dearrow_account_connection_failure">"Hesab təfərrüatları müvəqqəti əlçatan deyil"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Siz &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; miniatür təqdim etmisiniz"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Miniatürlərinizə baxmaq üçün bura toxunun"</string>
+    <string name="revanced_dearrow_account_titles">"Siz &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; başlıq təqdim etmisiniz"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Başlıqlarınıza baxmaq üçün bura toxunun"</string>
+    <string name="revanced_dearrow_account_username_change">"İstifadəçi adınızı dəyişmək üçün bura toxunun. İstifadəçi adı SponsorBlock-dakı ilə eynidir"</string>
+    <string name="revanced_dearrow_account_username_change_error">"İstifadəçi adını dəyişdirmək olmur: Status: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow müvəqqəti mövcud deyil (status kodu: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow müvəqqəti olaraq mövcud deyil"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"<xliff:g id="arg1">%1$s</xliff:g> \'dəki kadrı miniatür kimi təqdim etsin?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Video oynadılır. Gördüyünüz kadrı göndərmək üçün əvvəlcə videonu dayandırın"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Mənfi səs DeArrow-a göndərildi"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Səsi təqdim edə bilmədi (status kodu: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Səsi təqdim etmək olmadı. Bağlantınızı yoxlayın və yenidən cəhd edin"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Bu kilidlənib və yalnız VIP istifadəçilər mənfi səs verə bilər"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Bu video üçün səsvermə hələ davam edir. Bir az sonra yenidən cəhd et"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow səsi qəbul etmədi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Bu videonun başlıqlarını və miniatürlərini yükləmək olmadı"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> s"</string>
+    <string name="revanced_dearrow_vote_loading">"Yüklənir…"</string>
+    <string name="revanced_dearrow_vote_locked">"Kilidlənib"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Yeni miniatür"</string>
+    <string name="revanced_dearrow_vote_new_title">"Yeni başlıq"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Başlıq yaz"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Hələlik başlıq yoxdur. Birinci olmaq üçün başlıq təqdim et"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Orijinal miniatür"</string>
+    <string name="revanced_dearrow_vote_original_title">"Orijinal başlıq"</string>
+    <string name="revanced_dearrow_vote_score">"Hesab: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Təqdim et"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"<xliff:g id="arg1">%1$s</xliff:g> \'də kadr"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Miniatürlər"</string>
+    <string name="revanced_dearrow_vote_titles">"Başlıqlar"</string>
+    <string name="revanced_dearrow_vote_unverified">"Təsdiqlənməmiş"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Səs DeArrow-a təqdim edildi"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Sazlama qeydlərini təmizlə"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Saxlanılan təkan bildirişləri silindi"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Saxlanılan təkan bildirişləri: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Təkan bildirişlərini ixrac etmək olmadı"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Təkan bildirişləri uğurla ixrac edildi"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Saxlanılmış təkan bildirişləri tapılmadı"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Saxlanılan təkan bildirişlərini ixrac et"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Tətbiq tərtibatı ilk quraşdırıldığı tərtibata qayıdır\n\nBəzi server tərəfli tərtibatlar qayıtmaya bilər\n\nDəyişikliklərə aşağıdakılar daxildir:\n• Tam ekran video təklifləri pozula bilər\n• Oynadıcının açılan menyusundakı (və ya əlaqədar tənzimləmələr) elementlər işləməyə bilər\n• Video təsvirindəki Musiqi bölməsi işləməyə bilər\n• Oynadıcının açılan menyusu elementləri gizlədilə bilməz\n• Fırlanan rəqəmlər animasiya olunmur\n• Hesab dəyişdirmə düyməsi Kitabxana səhifəsində görünməyə bilər"</string>
     <string name="revanced_dismiss_player_not_available_toast">"Video ID-si əlçatmazdır. Xahiş olunur, videonu əl ilə təkrar yüklə"</string>
+    <string name="revanced_dual_captions_enabled_title">"İkidilli titrlər"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\'Canlı yayım DVR müddətini genişləndir\' əlçatan olmaya bilər\n\nBunu düzəltmək üçün \'Video yayımlarını saxtalaşdır\'-ı aktivləşdir və \'İlkin qəbuledicini\' \'TV Simply\' və ya \'visionOS\' olaraq dəyişdir"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Canlı yayımları 7 günə kimi keçmişə geri çevirməyə imkan verir"</string>
     <string name="revanced_external_downloader_empty_warning">"Paket adı boş ola bilməz"</string>
     <string name="revanced_external_downloader_not_found_title">"Tətbiq quraşdırılmayıb"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> quraşdırılmayıb. Xahiş olunur, onu quraşdır"</string>
     <string name="revanced_external_downloader_other_item">"Digər"</string>
     <string name="revanced_external_downloader_other_item_hint">"Paket adını qeyd et"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Paket adı: <xliff:g id="arg1">%1$s</xliff:g> ilə quraşdırılmış tətbiq tapılmadı\n\nPaket adının düzgün olduğunu və tətbiqin quraşdırıldığını yoxla"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Əgər bu işləmirsə, MicroG-ni məcburi qapatmağa çalışın"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"HDR dekodlaşdırılması işlədiyi halda YouTube HDR təklif etmədikdə, məsələn, HLG-ni gizlədən bəzi HyperOS cihazlarında bunu istifadə edin\n\nMəhdudiyyətlər:\n• Ekran faktiki olaraq HDR göstərə bilmirsə, rənglər problemli görünə bilər\n• Dekoder HDR-i emal edə bilməsə, oynatma uğursuz ola bilər\n• HDR hələ də video yayımları saxtalaşdır qəbuledicisindən asılıdır"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Kanalları yükləmək üçün filtri aktivləşdir"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Kanallar yüklənilir…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Ev: <xliff:g id="arg1">%1$s</xliff:g>\n• Axtarış: <xliff:g id="arg2">%2$s</xliff:g>\n• Ümumi: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Qeyd:\n• Sürüşdürmə elementinin dəqiq adını qeyd etdiyinə əmin ol (məsələn, Soruş, Bu videonu hayp et, YouTube Music-də dinlə və s.)\n• Sürüşdürmə elementlərin gizlətmə gözlənilməz yan təsirlərə malik olmalıdır\n• Bütün sürüşdürmə elementləri gizlədilibsə, bütün şərhlər bölməsi də gizlədiləcək"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Açar söz bütün videoları gizlədəcək: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Açar söz çox qısadır və dırnaq işarəsi tələb edir: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Son 24 saatlıq sayğac sıfırlansın?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Bütün vaxt sayğacı sıfırlansın?"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"YouTube Doodles-ların görünməsi fərdi sərlövhələrin görünməsinin qarşısını ala bilər"</string>
     <string name="revanced_language_default">"Tətbiq dili"</string>
+    <string name="revanced_live_chat_translate_copied">"Mesaj buferə köçürüldü"</string>
+    <string name="revanced_livestream_dvr_not_available">"\'Canlı yayım DVR-ni aktivləşdir\' əlçatan olmaya bilər\n\nBunu düzəltmək üçün \'Video yayımlarını saxtalaşdır\'-ı aktivləşdir və \'İlkin qəbuledicini\' \'TV Simply\' və ya \'visionOS\' olaraq dəyişdir"</string>
+    <string name="revanced_livestream_dvr_summary">"Bütün canlı yayımlarda, hətta adətən məhdudiyyət qoyulanları belə irəli-geri çəkməyə icazə verir"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Piksel ölçüsü <xliff:g id="arg1">%1$s</xliff:g> - <xliff:g id="arg2">%2$s</xliff:g> arası olmalıdır"</string>
+    <string name="revanced_music_package_name">Musiqi tətbiqi paketinin adı</string>
+    <string name="revanced_music_package_name_summary">Quraşdırdığınız musiqi tətbiqinin paket adı</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Düymə boşluğu"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Göstərilən düymələr: <xliff:g id="arg1">%1$d</xliff:g> / <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Hündürlük"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Şüşə fəaliyyət zolağının ölçüsü"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Ən yüksək en"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Bu üslub cihazınız və ya YouTube versiyanız tərəfindən dəstəklənməyə bilər və tərtibat problemlərinə və ya çökmələrə səbəb ola bilər"</string>
+    <string name="revanced_pip_button_flyout_name">"Şəkil İçində Şəkilə Keç"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Qapalı"</string>
+    <string name="revanced_post_image_download_failed">"Şəkli yükləmək olmadı"</string>
+    <string name="revanced_post_image_download_flyout">"Şəkilləri yüklə"</string>
+    <string name="revanced_post_image_download_flyout_single">"Şəkli yüklə"</string>
+    <string name="revanced_post_image_download_not_found">"Bu postda şəkil tapılmadı"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> şəkil <xliff:g id="arg2">%2$s</xliff:g> qovluğunda saxlanıldı"</string>
+    <string name="revanced_post_image_download_saved_single">"Şəkil <xliff:g id="arg1">%1$s</xliff:g> qovluğunda saxlanıldı"</string>
+    <string name="revanced_post_image_download_started">"<xliff:g id="arg1">%1$s</xliff:g> şəkli yükləyir…"</string>
+    <string name="revanced_post_image_download_started_single">"Şəkli yükləyir…"</string>
+    <string name="revanced_preferred_caption_language_summary">"Hər video üçün avtomatik altyazı dilini seçir"</string>
+    <string name="revanced_preferred_caption_language_title">"Üstünlük verilmiş titr dili"</string>
     <string name="revanced_queue_manager_add_to_queue">"Növbəyə əlavə et"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Növbəyə əlavə et və aç"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Növbəyə əlavə et və oynat"</string>
@@ -1165,11 +1134,14 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="revanced_queue_manager_fetch_succeeded_create">"Növbə yaradıldı"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Növbədən təmizləndi"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Növbə <xliff:g id="arg1">%1$s</xliff:g>-də saxlanıldı"</string>
+    <string name="revanced_queue_manager_missing_video_id">"Video ID-si yoxdur"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Daxil olunmayıb"</string>
     <string name="revanced_queue_manager_open_queue">"Növbəni aç"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Növbədən sil"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Növbəni sil və aç"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_reload_video">"Videonu sil və yenidən yüklə"</string>
     <string name="revanced_queue_manager_save_queue">"Növbəni pleylistdə saxla"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Bu xüsusiyyət 24/7 canlı yayımlar və \"həmişə aktiv\" olan digər yayımlarla işləmir"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"İlkin səs ucalığı <xliff:g id="arg1">%1$s</xliff:g> kimi dəyişdirildi"</string>
     <string name="revanced_remember_playback_speed_toast">"İlkin oynatma sürəti <xliff:g id="arg1">%1$s</xliff:g> kimi dəyişdirildi"</string>
     <string name="revanced_remember_video_quality_mobile">"mobil"</string>
@@ -1177,11 +1149,18 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="revanced_remember_video_quality_toast_shorts">"Shorts-un <xliff:g id="arg1">%1$s</xliff:g> keyfiyyəti <xliff:g id="arg2">%2$s</xliff:g> olaraq dəyişdirildi"</string>
     <string name="revanced_remember_video_quality_wifi">"wi-fi"</string>
     <string name="revanced_restart_first_run">"Tənzimləməni bitirmək üçün yenidən başlat"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">Başqa video seçdikdə və ya oynadıcını bağladıqda Yayım sessiyası qoşulu qalır, buna görə də videolar televizorda oynadılmağa davam edir</string>
+    <string name="revanced_restore_old_cast_behavior_title">Köhnə Yayım davranışını bərpa et</string>
+    <string name="revanced_restore_original_titles_loading">"Başlıq yüklənilir…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Bəyənməmələr mövcud deyil (qəbuledici API limiti)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Bəyənməmə əlçatmazdır (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Bəyənməmə müvəqqəti əlçatmazdır (API zaman aşımı)"</string>
     <string name="revanced_ryd_failure_generic">"Bəyənməmə əlçatmazdır (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Sahibi tərəfindən gizlədilib"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Bu video artıq sonra izləyin pleylistində saxlanılıb"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"Bu videonu sonra izləyin pleylistində saxlamaq olmur"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Sonra izləmək üçün saxla"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"Video uğurla sonra izləyin pleylistində saxlanıldı"</string>
     <string name="revanced_sb_api_url_invalid">"API URL etibarsızdır"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Dəyər, müsbət rəqəm olmalıdır"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Etibarsız vaxt müddəti"</string>
@@ -1305,21 +1284,71 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="revanced_sb_vote_no_segments">"Səsvermə üçün bölüm yoxdur"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> - <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Müsbət səs"</string>
+    <string name="revanced_search_comments_applied">"Onları axtarmaq üçün çeşidləmə sırasını dəyişin və ya şərhləri təkrar açın"</string>
+    <string name="revanced_search_comments_clear">"Təmizlə"</string>
+    <string name="revanced_search_comments_cleared">"Axtarış təmizləndi. Bütün şərhləri göstərmək üçün çeşidləmə sırasını dəyişdir və ya şərhləri təkrar aç"</string>
+    <string name="revanced_search_comments_hint">"Axtarılacaq sözlər"</string>
+    <string name="revanced_search_comments_title">"Şərhləri axtar"</string>
+    <string name="revanced_secondary_caption_language_summary">"Titrlərlə ikinci dili göstərir və altyazılar menyusuna İkidilli altyazılar keçidi əlavə edir"</string>
+    <string name="revanced_secondary_caption_language_title">"İkinci dərəcəli titr dili"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Ən çox təkrar oynadılan"</string>
     <string name="revanced_settings_import">"İdxal et"</string>
     <string name="revanced_settings_import_copy">"Köçür"</string>
     <string name="revanced_settings_navigate_up">"Yuxarı keç"</string>
     <string name="revanced_settings_reset">"Sıfırla"</string>
     <string name="revanced_share_copy_url_success">"URL buferə köçürüldü"</string>
     <string name="revanced_share_copy_url_timestamp_success">"Vaxt möhürlü URL köçürüldü"</string>
+    <string name="revanced_shorts_download_flyout_title">"Yüklə"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Tətbiq versiyası köhnə versiyaya saxtalaşdırılacaq\n\nBu tətbiqin görünüşün və xüsusiyyətlərin dəyişdirəcək, lakin bilinməyən yan təsirlər ola bilər\n\nSonradan qapadılarsa, UI səhvlərin önləmək üçün tətbiq məlumatların silmək tövsiyə olunur"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• Oynatma 1 saniyə tez bitə bilər"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• Deobfuscation pozularsa, oynatma uğursuz ola bilər"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• \'Audio Trek\' menyusu çatışmır"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• AV1 video kodlayıcı yoxdur"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Orijinal səsi zorla əlçatan deyil"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• 360° VR geniş rejimi əlçatan deyil"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Sabit səs səviyyəsi yoxdur"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Android VR-a daxil olmaq tələb olunur"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Bu tənzimləməni aktivləşdirmək proqram təminatlı AV1 kodlayıcı istifadə edə bilər\n\nVideo oynatma AV1 ilə ilişə bilər və ya kadrlar buraxıla bilər"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Hazırda \'Android VR\'-a daxil olunub"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Çıxış et"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Bu tənzimləməni qapatmaq oynatma problemlərinə səbəb ola bilər"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Avtomatik"</string>
     <string name="revanced_swipe_zone_label_brightness">"Parlaqlıq"</string>
     <string name="revanced_swipe_zone_label_speed">"Sürət"</string>
     <string name="revanced_swipe_zone_label_volume">"Səs səviyyəsi"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"Bu ayarı dəyişdirmək təsir etmirsə, Gizli rejimə keçməyə cəhd edin"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Məhdudiyyət: Klassik tərtibatlar köhnə üslubda \"Daha çox video\" örtüyünə qayıdır"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Bu seçim qapalıdırsa, daha köhnə videolar video keyfiyyəti seçimlərini göstərməyə bilər"</string>
+    <string name="revanced_vot_caption_language_title">"Dil"</string>
+    <string name="revanced_vot_cost_free">"Pulsuz"</string>
+    <string name="revanced_vot_cost_per_hour">"Hər 100 video saatına <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_dialog_title">"Səs üstələyici tərcümə"</string>
     <string name="revanced_vot_enabled_title">"Səs üstələyici tərcümə"</string>
+    <string name="revanced_vot_export_api_key_warning">"Tənzimləmələriniz OpenRouter API açarını ehtiva edir\n\nAPI açarınız heç vaxt paylaşılmamalıdır. Buna girişi olan hər bir kəs OpenRouter balansınızı istifadə edə bilər"</string>
+    <string name="revanced_vot_http_error_message">"Tərcümə xidməti HTTP <xliff:g id="arg1">%1$s</xliff:g> xətası qaytardı. IP ünvanınız deyəsən 24 saatlıq norma limitinə məruz qalıb\n\n​Tərcümələri istifadə etməyə davam etmək üçün tənzimləmələrdə başqa tərcümə təminatçısına keç və ya VPN istifadə et"</string>
+    <string name="revanced_vot_http_error_title">"Tərcümə əlçatan deyil"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Ən yüksək danışıq sürəti"</string>
+    <string name="revanced_vot_mymemory_error">"MyMemory tərcüməsi uğursuz oldu (status <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Bugünkü pulsuz MyMemory tərcümə normasını (5.000 simvol) istifadə etmisiniz. Gündəlik limiti 50.000 simvola artırmaq üçün tənzimləmələrdə MyMemory e-poçtunu əlavə edin və ya fərqli tərcümə xidmətinə keçin"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Bugünkü MyMemory tərcümə normasını (50.000 simvol) istifadə etmisiniz. Başqa tərcümə xidmətinə keçin və ya sabah təkrar cəhd edin"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Növbəti <xliff:g id="arg1">%1$s</xliff:g> tarixində əlçatan olacaq"</string>
+    <string name="revanced_vot_mymemory_quota_title">"MyMemory gündəlik limiti bitdi"</string>
+    <string name="revanced_vot_openrouter_credits_message">"OpenRouter balans limitiniz bitdi. OpenRouter.ai-da balansınızı artırın və ya açar xərcləmə limitinizi yüksəldin"</string>
+    <string name="revanced_vot_openrouter_credits_title">"OpenRouter balans limitinə çatıldı"</string>
+    <string name="revanced_vot_openrouter_error">"OpenRouter tərcüməsi uğursuz oldu (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"OpenRouter Modeli"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Bu təminatçını seçməzdən əvvəl tənzimləmələrdə OpenRouter API açarınızı qeyd edin"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter tənzimlənməyib"</string>
+    <string name="revanced_vot_openrouter_open_website">"OpenRouter.ai-ı Aç"</string>
     <string name="revanced_vot_original_audio_volume_title">"Orijinal səs səviyyəsi"</string>
+    <string name="revanced_vot_translation_service_title">"Tərcümə təminatçısı"</string>
     <string name="revanced_vot_translation_volume_title">"Tərcümə səs səviyyəsi"</string>
+    <string name="revanced_vot_tts_system">"Sistem"</string>
+    <string name="revanced_vot_tts_voice_type">"Səs"</string>
+    <string name="revanced_vot_voice_gender_female">"Qadın"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Çoxdilli qadın"</string>
+    <string name="revanced_vot_voice_gender_male">"Kişi"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Çoxdilli kişi"</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike YouTube-un 2021-ci ildə gizlətdiyi bəyənməmə saylarını bərpa edir. Saylar silinmədən əvvəl arxivləşdirilmiş məlumatlardan götürülür, daha yeni videolar üçün isə istifadəçilərin səsverməsi əsasında təxmin edilir, buna görə də onlar təxmini xarakter daşıyır və hər bir neçə gündən bir yenilənir
 
 ​Baxdığınız videonun ID-si Return YouTube Dislike API-yə göndərilir, bəyənmə və bəyənməmələriniz isə təxminləri təkmilləşdirmək üçün gizli şəkildə göndərilir"</string>
@@ -1467,18 +1496,18 @@ Kiçik oynadıcı ekrandan sola və ya sağa sürüklənə bilər"</string>
     <string name="secondary_caption_language">İkinci dərəcəli titr dili</string>
     <string name="secondary_caption_language_dialog">İkinci dərəcəli titr dili</string>
     <string name="secondary_caption_language_summary">Titrlərlə ikinci dili göstərir və altyazılar menyusuna İkidilli altyazılar keçidi əlavə edir</string>
-    <string name="section_morphe_aislist_submit_category_title">Süni intellekt kanallarını bildir</string>
-    <string name="section_morphe_captions_screen_title">Titrlər</string>
-    <string name="section_morphe_dearrow_submitting_title">Başlıqlar və miniatürlər təqdim olunur</string>
-    <string name="section_morphe_explore_menu_screen_title">Kəşf edin menyusu</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Bloklama siyahısı: Yüksək etibarlılıq</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Xəbərdarlıq siyahısı: Orta dərəcədə etibarlılıq</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Canlı söhbət tərcüməsi</string>
-    <string name="section_morphe_post_buttons_screen_title">Post düymələri</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
+    <string name="section_revanced_aislist_submit_category_title">Süni intellekt kanallarını bildir</string>
+    <string name="section_revanced_captions_screen_title">Titrlər</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Fərdi filtr</string>
+    <string name="section_revanced_dearrow_submitting_title">Başlıqlar və miniatürlər təqdim olunur</string>
+    <string name="section_revanced_explore_menu_screen_title">Kəşf edin menyusu</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Bloklama siyahısı: Yüksək etibarlılıq</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Xəbərdarlıq siyahısı: Orta dərəcədə etibarlılıq</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Canlı söhbət tərcüməsi</string>
+    <string name="section_revanced_post_buttons_screen_title">Post düymələri</string>
     <string name="section_revanced_sb_stats">Başlıqlar və miniatürlər təqdim olunur</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Video yayımların saxtalaşdır</string>
     <string name="section_sb_appearance_title">Görünüş</string>
     <string name="section_sb_create_segment_title">Yeni bölümlər yaradılır</string>
     <string name="section_sb_diff_segments_title">Bölüm davranışını dəyişdir</string>
@@ -1616,4 +1645,5 @@ Ekranın sağ tərəfində düzünə sürüşdürərək səs səviyyəsini tənz
     <string name="vot_original_audio_volume_summary">Tərcümə səslənərkən orijinal YouTube səsinin səviyyəsi</string>
     <string name="vot_translation_volume">Tərcümə səs səviyyəsi</string>
     <string name="vot_translation_volume_summary">Dublyaj olunmuş tərcümə səsinin səviyyəsi</string>
+    <string name="change_share_sheet">Paylaş sətrini dəyiş</string>
 </resources>

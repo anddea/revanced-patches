@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Показывать устройства трансляции без рекламы в меню трансляции</string>
+    <string name="ad_free_cast_menu_summary">Повторно выводит список устройств трансляции этой сети в меню трансляции с пометкой \"(без рекламы)\". Выбор одного из них запускает воспроизведение видео без рекламы через этот телефон</string>
     <string name="ads_channel_whitelist">Белый список каналов для рекламы</string>
     <string name="advanced_video_quality_menu">Открыть меню расширенных настроек качества</string>
     <string name="advanced_video_quality_menu_summary">Расширенное меню качества видео показано</string>
@@ -9,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">Стиль расширенного меню качества включен</string>
     <string name="advanced_video_quality_menu_type_summary_off">"Стиль расширенного меню качества отключен"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"Стиль расширенного меню качества включен"</string>
+    <string name="aislist_blocklist_cache">Кэш списка заблокированных пользователей Aislist</string>
     <string name="aislist_blocklist_channels">Каналы в черном списке</string>
     <string name="aislist_hidden_all_time">Видео скрыто, за все время</string>
     <string name="aislist_hidden_day">Видео скрыто, за последние 24 часа</string>
+    <string name="aislist_hide_count_home">Список блокировки, скрыть количество просмотров, главная страница</string>
+    <string name="aislist_hide_count_search">Поиск по количеству скрытых в Aislist</string>
+    <string name="aislist_hides24h">Aislist скрывает 24 часа</string>
+    <string name="aislist_last_fetch_ms">Время последнего обновления списка Aislist (мс)</string>
     <string name="aislist_submit_flyout_menu">Добавить пункт «Пожаловаться» в меню видео</string>
     <string name="aislist_submit_flyout_menu_summary">Добавить в меню видео пункт, который отправляет жалобу на канал видео в AiSList</string>
     <string name="aislist_submit_username">Имя отправителя</string>
     <string name="aislist_submit_username_summary">Имя, отображаемое рядом с вашими жалобами в публичном рейтинге AiSList. Отправка жалоб недоступна, пока это поле пустое</string>
+    <string name="aislist_warnlist_cache">Кэш списка Aislist и списка предупреждений</string>
     <string name="aislist_warnlist_channels">Каналы в списке предупреждений</string>
     <string name="alt_thumbnail_stills_about">Стоп-кадр видео</string>
     <string name="alt_thumbnail_stills_about_summary">Кадры взяты из начала/середины/конца каждого видео. Эти изображения уже есть в YouTube и внешний API не используется</string>
+    <string name="always_repeat">Всегда повторять</string>
+    <string name="always_repeat_pause">Всегда повторять паузу</string>
     <string name="animation_type">Анимация двойного нажатия</string>
     <string name="animation_type_heart">Сердечко</string>
     <string name="animation_type_heart_tint">Сердце (Оттенок)</string>
@@ -51,6 +61,7 @@
     <string name="auto_captions_style">Видимость автоматических субтитров</string>
     <string name="auto_captions_style_both_disabled">Никогда не показывать</string>
     <string name="auto_captions_style_both_enabled">Всегда показывать</string>
+    <string name="auto_captions_style_migrated">Стиль автоматических субтитров перенесён</string>
     <string name="auto_captions_style_with_volume_only">Показывать, когда звук включен</string>
     <string name="auto_captions_style_without_volume_only">Показать при заглушенном звуке</string>
     <string name="auto_pause_on_lock">Автоматическая пауза при блокировке устройства</string>
@@ -81,6 +92,7 @@
     <string name="change_form_factor_small">Телефонный</string>
     <string name="change_form_factor_small_width_dp">Планшетный</string>
     <string name="change_form_factor_unknown">Неизвестно</string>
+    <string name="change_form_factor_wearable">Носимые устройства</string>
     <string name="change_player_flyout_menu_toggle">Изменить тип переключателя</string>
     <string name="change_player_flyout_menu_toggle_summary">Текущий переключатель - Текстовый</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Текущий переключатель - Визуальный"</string>
@@ -129,6 +141,8 @@
     <string name="change_youtube_header_summary">Включен логотип Premium</string>
     <string name="change_youtube_header_summary_off">"Включен обычный логотип"</string>
     <string name="change_youtube_header_summary_on">"Включен логотип Premium"</string>
+    <string name="codecs">Видеокодеки</string>
+    <string name="codecs_summary">Более новые кодеки обеспечивают лучшее качество и более высокое разрешение, но старые устройства трансляции могут их не поддерживать</string>
     <string name="copy_comments">Копировать комментарии</string>
     <string name="copy_comments_summary">Нажмите и удерживайте комментарий, чтобы скопировать его</string>
     <string name="copy_select_text">Выделение текста в описаниях и постах</string>
@@ -188,6 +202,7 @@
     <string name="dearrow_connection_toast_summary_on">"Всплывающее уведомление при недоступности DeArrow показано"</string>
     <string name="dearrow_guidelines">Инструкции</string>
     <string name="dearrow_guidelines_summary">Инструкции содержат правила и советы по отправке и голосованию за заголовки и значки</string>
+    <string name="dearrow_seen_guidelines">См. рекомендации Dearrow</string>
     <string name="dearrow_thumbnail_home">Для вкладки \"Главная\"</string>
     <string name="dearrow_thumbnail_home_dearrow">Мини-альбомы DeArrow и&amp;оригинальные мини-альбомы</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">Мини-альбомы DeArrow и&amp;кадры из видео</string>
@@ -251,10 +266,25 @@
     <string name="deprecated_restore_old_video_action_bar_summary">"Исправляет проблему, из-за которой кнопки действий видео невозможно скрыть
 
 Ограничение: возвращает старый стиль оверлея «More videos»"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">Устаревшая переопределение кнопки «Музыка» в Revanced для YouTube</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">Устаревшее название стороннего пакета Revanced для прослушивания музыки на YouTube</string>
+    <string name="deprecated_sb_category_filler_opacity">Устаревшая настройка непрозрачности заполнителя категории sb</string>
+    <string name="deprecated_sb_category_highlight_opacity">Устаревшая настройка непрозрачности выделения категории sb</string>
+    <string name="deprecated_sb_category_hook_opacity">Устаревший хук категории sb opacity</string>
+    <string name="deprecated_sb_category_interaction_opacity">Устаревшая прозрачность взаимодействия категории sb</string>
+    <string name="deprecated_sb_category_intro_opacity">Устаревшая настройка «Прозрачность вступления категории sb»</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">Устаревшие категории sb: music, offtopic, opacity</string>
+    <string name="deprecated_sb_category_outro_opacity">Устаревшая категория sb «outro opacity»</string>
+    <string name="deprecated_sb_category_preview_opacity">Устаревшая настройка прозрачности предварительного просмотра категории sb</string>
+    <string name="deprecated_sb_category_self_promo_opacity">Устаревшая категория sb «self promo opacity»</string>
+    <string name="deprecated_sb_category_sponsor_opacity">Устаревшая категория sb «sponsor opacity»</string>
+    <string name="deprecated_swipe_overlay_rect_size">Устаревший размер прямоугольника наложения при смахивании</string>
     <string name="deprecated_tablet_layout_in_player">Включить макет для планшетов в плеере</string>
     <string name="deprecated_tablet_layout_in_player_summary">"Восстанавливает старый макет плеера
 
 Ограничение: Если «Восстановить старую панель управления видео» отключена, наложение «Ещё видео» может быть недоступно"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">Устаревшее всплывающее окно «Скрыть» в разделе «Посмотреть позже»</string>
+    <string name="deprecated_watch_later_wide_drag_handles">Устаревшие широкие ручки перетаскивания для функции «Посмотреть позже»</string>
     <string name="disable_ambient_mode">Отключить режим подсветки</string>
     <string name="disable_ambient_mode_in_fullscreen">Отключить окружающую подсветку в полноэкранном режиме</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">Окружающая подсветка в полноэкранном отключена</string>
@@ -405,6 +435,9 @@
 • HDR просмотр недоступен, HDR видео все еще использует VP9 кодек"</string>
     <string name="disable_vp9_codec_summary_off">"VP9 кодек включен"</string>
     <string name="disable_vp9_codec_summary_on">"VP9 кодек отключен\n\n• Максимальное разрешение 1080p\n• Просмотр будет использовать больше трафика, чем с VP9\n• HDR просмотр недоступен, HDR видео все еще использует VP9 кодек"</string>
+    <string name="double_back_to_close_timeout">Время ожидания при двойном нажатии кнопки «Назад» для закрытия</string>
+    <string name="double_tap_seek_backward">Дважды нажмите, чтобы перейти назад</string>
+    <string name="double_tap_seek_forward">Дважды нажмите, чтобы перейти вперёд</string>
     <string name="download_force4k">Принудительная доступность загрузки 4K</string>
     <string name="download_force4k_summary">Предлагает загрузку в 1440p и 4K, даже если YouTube считает, что это устройство не может их воспроизвести</string>
     <string name="dual_captions_enabled">Двуязычные субтитры</string>
@@ -526,6 +559,7 @@
     <string name="feed_download_flyout_button_summary">Добавляет пункт загрузки в меню видео в ленте, где он отсутствует</string>
     <string name="feed_long_press_menu">Нажмите и удерживайте, чтобы открыть меню видео</string>
     <string name="feed_long_press_menu_summary">Нажатие и удержание в любом месте видео из ленты открывает его меню</string>
+    <string name="feed_menu_button_description">Описание кнопки меню ленты</string>
     <string name="feed_watch_later_button">Показывать кнопку «Смотреть позже» на миниатюрах</string>
     <string name="feed_watch_later_button_summary">Кнопка «Смотреть позже» отображается на миниатюрах видео в ленте, с галочкой, если видео сохранено. Нажатие сохраняет или удаляет видео, а долгое нажатие открывает «Сохранить в плейлист»</string>
     <string name="fix_hype_button_icon">Исправить значок кнопки \"Шумиха\"</string>
@@ -544,6 +578,7 @@
     <string name="fix_transcript_summary">Транскрипт доступен</string>
     <string name="fix_transcript_summary_off">"Транскрипт может быть недоступен из-за неудачной проверки предварительных условий"</string>
     <string name="fix_transcript_summary_on">"Транскрипт доступен"</string>
+    <string name="force_avc_codec">Принудительное использование кодека AVC</string>
     <string name="force_hdr_video">Принудительное HDR видео</string>
     <string name="force_hdr_video_summary">Заставляет приложение распознавать это устройство как HDR-совместимое</string>
     <string name="fullscreen_large_seekbar">Включить большую полосу прогресса в полноэкранном режиме</string>
@@ -578,6 +613,7 @@
     <string name="google_vot_auto_translate_summary_on">"Google перевод начинается автоматически для каждого видео"</string>
     <string name="google_vot_caption_language">Язык</string>
     <string name="google_vot_enabled">Перевод озвучивания</string>
+    <string name="google_vot_hide_export_warning">Google решил скрыть предупреждение об экспорте</string>
     <string name="google_vot_max_speech_rate">Максимальная скорость речи</string>
     <string name="google_vot_max_speech_rate_summary">Максимальный множитель скорости при подгонке речи к субтитру</string>
     <string name="google_vot_mymemory_email">Электронная почта MyMemory</string>
@@ -586,13 +622,19 @@
     <string name="google_vot_openrouter_api_key_summary">Ваш ключ API OpenRouter. Создайте ключ на OpenRouter.ai &gt; Workspace &gt; API Keys</string>
     <string name="google_vot_openrouter_model">Модель OpenRouter</string>
     <string name="google_vot_openrouter_model_dialog">Модель OpenRouter</string>
+    <string name="google_vot_original_audio_volume">Google голосует за исходную громкость звука</string>
     <string name="google_vot_original_audio_volume_summary">Громкость оригинального звука YouTube во время воспроизведения перевода</string>
     <string name="google_vot_pause_while_preparing">Останавливать видео, пока готовится перевод</string>
     <string name="google_vot_pause_while_preparing_summary">Видео останавливается при запросе перевода и снова запускается, когда готово переведённое аудио</string>
     <string name="google_vot_pause_while_preparing_summary_off">"Видео не останавливается, пока готовится перевод"</string>
     <string name="google_vot_pause_while_preparing_summary_on">"Видео останавливается при запросе перевода и снова запускается, когда готово переведённое аудио"</string>
+    <string name="google_vot_session_enabled">Включена сессия голосования Google</string>
+    <string name="google_vot_show_http_error_dialog">Google не отображает диалоговое окно с ошибкой HTTP</string>
     <string name="google_vot_translation_service">Поставщик перевода</string>
+    <string name="google_vot_translation_volume">Объём перевода Google Vot</string>
     <string name="google_vot_translation_volume_summary">Громкость озвученного перевода</string>
+    <string name="google_vot_tts_voice_type">Тип голоса Google VOT TTS</string>
+    <string name="google_vot_use_native_tts">Google использует нативный синтезатор речи</string>
     <string name="gradient_seekbar_positions">Границы градиента шкалы воспроизведения</string>
     <string name="gradient_seekbar_positions_summary">Начальная и конечная позиции градиента (0 - 1), разделенные запятой</string>
     <string name="hide_account_menu">Включить фильтр нижнего меню \"Библиотека\" / \"Вы\"</string>
@@ -1058,6 +1100,7 @@
     <string name="hide_navigation_bar_summary_on">"Панель навигации скрыта"</string>
     <string name="hide_navigation_create_button">Кнопка \"Создать\"</string>
     <string name="hide_navigation_create_button_summary">Кнопка \"Создать\" скрыта</string>
+    <string name="hide_navigation_explore_button">Скрыть кнопку «Исследовать» в навигации</string>
     <string name="hide_navigation_home_button">Кнопка \"Главная\"</string>
     <string name="hide_navigation_home_button_summary">Кнопка \"Главная\" скрыта</string>
     <string name="hide_navigation_label">Подписи кнопок навигации</string>
@@ -1106,6 +1149,7 @@
     <string name="hide_player_control_buttons_background_summary">Фон кнопок управления плеера скрыт</string>
     <string name="hide_player_control_buttons_background_summary_off">"Фон кнопок управления плеера показан"</string>
     <string name="hide_player_control_buttons_background_summary_on">"Фон кнопок управления плеера скрыт"</string>
+    <string name="hide_player_flyout_menu_additional_settings">Скрыть дополнительные настройки в раскрывающемся меню проигрывателя</string>
     <string name="hide_player_flyout_menu_ambient">Меню режима окружающей подсветки</string>
     <string name="hide_player_flyout_menu_ambient_summary">Меню скрыто</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"Меню отображено"</string>
@@ -1215,6 +1259,8 @@
     <string name="hide_post_share_button">Скрыть кнопку \"Поделиться\"</string>
     <string name="hide_post_share_button_summary">Кнопка скачивания изображений поста отрисовывается рядом с кнопкой \"Поделиться\", поэтому она тоже скрыта</string>
     <string name="hide_preview_comment">Предпросмотр комментария</string>
+    <string name="hide_preview_comment_new_method">Скрыть предварительный просмотр комментария — новый метод</string>
+    <string name="hide_preview_comment_old_method">Скрыть комментарий к предварительному просмотру — старый метод</string>
     <string name="hide_preview_comment_summary">Предпросмотр комментария скрыт</string>
     <string name="hide_preview_comment_summary_off">"Предпросмотр комментария отображен"</string>
     <string name="hide_preview_comment_summary_on">"Предпросмотр комментария скрыт"</string>
@@ -1699,6 +1745,8 @@
     <string name="in_app_downloader_summary">"Кнопки загрузки видео используют встроенный загрузчик и сохраняют файлы в Movies/RVX. Выбор качества отображается при каждой загрузке"</string>
     <string name="in_app_downloader_summary_off">"Для скачивания видео применяется ваш внешний загрузчик"</string>
     <string name="in_app_downloader_summary_on">"Кнопки загрузки видео используют встроенный загрузчик и сохраняют файлы в Movies/RVX. Выбор качества отображается при каждой загрузке"</string>
+    <string name="innertube_cold_config_data">Данные холодной конфигурации Innertube</string>
+    <string name="innertube_cold_hash_data">Данные холодного хеша Innertube</string>
     <string name="invert_snack_bar_theme">Инвертировать тему панели взаимодействия</string>
     <string name="invert_snack_bar_theme_summary">Тема панели взаимодействия инвертирована</string>
     <string name="invert_snack_bar_theme_summary_off">"Тема панели взаимодействия не инвертирована"</string>
@@ -1746,6 +1794,9 @@
     <string name="live_chat_translate_summary">Переводит сообщения живого чата и повторов живого чата, как только они появляются на экране</string>
     <string name="live_chat_translate_use_color">Свой цвет переведенного текста</string>
     <string name="live_chat_translate_use_color_summary">Применяет пользовательский цвет к переведенному тексту</string>
+    <string name="mark_downloads_as_watched">Пометить скачанные видео как просмотренные</string>
+    <string name="mark_downloads_as_watched_summary_off">Скачанные видео не добавляются в историю просмотров</string>
+    <string name="mark_downloads_as_watched_summary_on">«Видео добавляется в ваш список просмотров YouTube после сохранения его загрузки. Это не происходит, если вы вышли из системы, находитесь в режиме инкогнито, в режиме Ghost или если список просмотров заблокирован»</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Приостановить воспроизведение горизонтальным жестом</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">Воспроизведение приостановится, когда мини-плеер будет перетащен за пределы экрана</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"Воспроизведение продолжается, даже если мини-плеер перетаскивается за пределы экрана"</string>
@@ -1768,6 +1819,8 @@
     <string name="miniplayer_drag_and_drop_summary_off">"Перетаскивание мини-плеера отключено"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"Перетаскивание мини-плеера включено\n\nМини-плеер можно перемещать по экрану"</string>
     <string name="miniplayer_glass">Стеклянный миниплеер</string>
+    <string name="miniplayer_glass_bottom_spacing">Нижнее отступление мини-плеера Glass</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">Устанавливает расстояние под стеклянным мини-плеером</string>
     <string name="miniplayer_glass_summary">Отображает миниплеер в виде полупрозрачного стекла с закругленными углами, как стеклянную панель навигации. Требуется стеклянная панель навигации</string>
     <string name="miniplayer_hide_overlay_buttons">Скрыть кнопки миниплеера</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"Кнопки разворачивания и закрытия скрыты
@@ -1801,170 +1854,17 @@
     <string name="miniplayer_type_disabled">Отключено</string>
     <string name="miniplayer_type_minimal">Минимальный</string>
     <string name="miniplayer_type_minimal_2">Минимальный 2</string>
+    <string name="miniplayer_type_minimal_bar">Минимальная панель</string>
+    <string name="miniplayer_type_minimal_bar_2">Минимальная панель 2</string>
     <string name="miniplayer_type_modern_1">Современный 1</string>
     <string name="miniplayer_type_modern_2">Современный 2</string>
     <string name="miniplayer_type_modern_3">Современный 3</string>
     <string name="miniplayer_type_modern_4">Современный 4</string>
+    <string name="miniplayer_type_modern_5">Современный 5</string>
     <string name="miniplayer_type_phone">Телефонный</string>
     <string name="miniplayer_type_tablet">Автомобильный</string>
     <string name="miniplayer_width_dip">Размер по умолчанию</string>
     <string name="miniplayer_width_dip_summary">Установите начальный размер на экране, в пикселях</string>
-    <string name="morphe_ads_channel_whitelist_title">"Белый список каналов для рекламы"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Этот канал уже находится в блок-списке AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Этот канал уже находится в списке предупреждений AiSList"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Пожаловаться"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Отправить <xliff:g id="arg1">%1$s</xliff:g> в AiSList, используя это видео в качестве доказательства?\n\nПодавайте жалобы только на каналы, которые:\n• Используют AI-голоса, визуальные материалы, сценарии или музыку в качестве основного контента\n• Массово создают контент с помощью AI-инструментов и с минимальным участием человека\n\nНе подавайте жалобы на каналы, которые только обсуждают AI или используют AI в некоторых частях своих видео\n\nЖалобы публичны и проверяются перед добавлением канала в список. Удаление возможно только по запросу на GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"Не удалось отправить жалобу, проверьте подключение"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Не удалось найти канал этого видео"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"Не удалось сохранить жалобу в AiSList, повторите попытку позже"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Отправлено слишком много жалоб, повторите попытку позже"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList отклонил жалобу"</string>
-    <string name="morphe_aislist_submit_no_username">"Чтобы отправлять жалобы на каналы, укажите имя отправителя в настройках фильтра AI-каналов"</string>
-    <string name="morphe_aislist_submit_resolving">"Поиск канала…"</string>
-    <string name="morphe_aislist_submit_success">"Жалоба на канал отправлена и ожидает проверки"</string>
-    <string name="morphe_aislist_submit_title">"Пожаловаться на AI-канал"</string>
-    <string name="morphe_app_refresh_rate_default">"По умолчанию"</string>
-    <string name="morphe_caption_block_translation_failed">"Некоторые переводы субтитров недоступны. Показ доступных субтитров"</string>
-    <string name="morphe_caption_blocks_too_large">"Оба языка субтитров не помещаются в этом плеере. Показ основного языка"</string>
-    <string name="morphe_copy_comments_success">"Комментарий скопирован в буфер обмена"</string>
-    <string name="morphe_copy_select_text_copy_all">"Копировать всё"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Выделить текст"</string>
-    <string name="morphe_copy_select_text_success">"Текст скопирован в буфер обмена"</string>
-    <string name="morphe_copy_video_title_success">"Название видео скопировано в буфер обмена"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Выбранный файл не является поддерживаемым изображением"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Изображение кастомного ползунка полосы прогресса не найдено"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Выберите изображение или анимированный GIF из памяти устройства"</string>
-    <string name="morphe_dearrow_account_connection_failure">"Данные аккаунта временно недоступны"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Вы отправили &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; миниатюры"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Нажмите здесь для просмотра Ваших миниатюр"</string>
-    <string name="morphe_dearrow_account_titles">"Вы отправили &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; названия"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Нажмите здесь для просмотра Ваших заголовков"</string>
-    <string name="morphe_dearrow_account_username_change">"Нажмите здесь, чтобы изменить имя пользователя. Имя пользователя такое же, как в SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"Невозможно изменить имя пользователя: Статус: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow временно недоступен (код статуса: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow временно недоступен"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Отправить кадр на <xliff:g id="arg1">%1$s</xliff:g> в виде миниатюры?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Видео воспроизводится. Чтобы отправить текущий кадр, сначала поставьте видео на паузу"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Голос против отправлен в DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Не удалось отправить голос (код состояния: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Не удалось отправить голос. Проверьте интернет-соединение и попробуйте снова"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Это заблокировано, и только VIP пользователи могут проголосовать против"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Голосование за это видео всё ещё продолжается. Попробуйте снова через некоторое время"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow не принял голос: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Не удалось загрузить названия и миниатюры этого видео"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> сек"</string>
-    <string name="morphe_dearrow_vote_loading">"Загрузка…"</string>
-    <string name="morphe_dearrow_vote_locked">"Заблокировано"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Новая миниатюра"</string>
-    <string name="morphe_dearrow_vote_new_title">"Новое название"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Введите название"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Пока нет названий. Отправьте название, чтобы быть первым"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Оригинальная миниатюра"</string>
-    <string name="morphe_dearrow_vote_original_title">"Оригинальное название"</string>
-    <string name="morphe_dearrow_vote_score">"Счет: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Отправить"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Кадр в <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Миниатюры"</string>
-    <string name="morphe_dearrow_vote_titles">"Названия"</string>
-    <string name="morphe_dearrow_vote_unverified">"Непроверенный"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Голос отправлен в DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Сохраненные пуш-уведомления очищены"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Сохраненные пуш-уведомления: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Не удалось экспортировать пуш-уведомления"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Пуш-уведомления успешно экспортированы"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Сохраненных пуш-уведомлений не найдено"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Экспорт сохраненных push-уведомлений"</string>
-    <string name="morphe_dual_captions_enabled_title">"Двуязычные субтитры"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"«Расширить длительность DVR прямых трансляций» может быть недоступно\n\nЧтобы исправить это, включите «Подмена видеопотоков» и измените «Клиент по умолчанию» на «TV Simply» или «visionOS»"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Позволяет перематывать прямые трансляции в прошлое до 7 дней"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Если не работает, попробуйте принудительно закрыть MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Включить фильтр для загрузки каналов"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Загрузка каналов…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Главная: <xliff:g id="arg1">%1$s</xliff:g>\n• Поиск: <xliff:g id="arg2">%2$s</xliff:g>\n• Всего: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Сбросить счетчик за последние 24 часа?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Сбросить счетчик за все время?"</string>
-    <string name="morphe_live_chat_translate_copied">"Сообщение скопировано в буфер обмена"</string>
-    <string name="morphe_livestream_dvr_not_available">"«Включить DVR для прямых трансляций» может быть недоступно\n\nЧтобы исправить это, включите «Подмена видеопотоков» и измените «Клиент по умолчанию» на «TV Simply» или «visionOS»"</string>
-    <string name="morphe_livestream_dvr_summary">"Разрешает перемотку на всех прямых трансляциях, даже на тех, которые обычно это ограничивают"</string>
-    <string name="morphe_music_package_name">Имя пакета музыкального приложения</string>
-    <string name="morphe_music_package_name_summary">Имя пакета вашего установленного музыкального приложения</string>
-    <string name="morphe_navigation_bar_glass_size_bottom_spacing">"Отступ снизу"</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Интервал между кнопками"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Показанные кнопки: <xliff:g id="arg1">%1$d</xliff:g> из <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Высота"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Размер стеклянной панели навигации"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Максимальная ширина"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Этот стиль может не поддерживаться вашим устройством или версией YouTube, что может привести к проблемам с разметкой или сбоям"</string>
-    <string name="morphe_pip_button_flyout_name">"Переключиться в режим «Картинка в картинке»"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Выкл"</string>
-    <string name="morphe_post_image_download_failed">"Не удалось загрузить изображение"</string>
-    <string name="morphe_post_image_download_flyout">"Скачать изображения"</string>
-    <string name="morphe_post_image_download_flyout_single">"Скачать изображение"</string>
-    <string name="morphe_post_image_download_not_found">"В этом посте изображения не найдены"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> изображения, сохраненные в <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"Изображение сохранено в <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"Загрузка <xliff:g id="arg1">%1$s</xliff:g> изображений…"</string>
-    <string name="morphe_post_image_download_started_single">"Загрузка изображения…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Автоматически выбирает язык субтитров для каждого видео"</string>
-    <string name="morphe_preferred_caption_language_title">"Предпочитаемый язык субтитров"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Не вошел в систему"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"ID видео не указан"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Эта функция не работает с 24/7 прямые трансляции и другие трансляции, которые \'всегда в эфире\'"</string>
-    <string name="morphe_restore_original_titles_loading">"Загрузка названия…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Это видео уже сохранено в плейлист \"Смотреть позже\""</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Не удалось сохранить это видео в плейлист \"Смотреть позже\""</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Сохранить в «Смотреть позже»"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Видео успешно сохранено в плейлист \"Смотреть позже\""</string>
-    <string name="morphe_search_comments_applied">"Измените порядок сортировки или снова откройте комментарии, чтобы выполнить поиск по ним"</string>
-    <string name="morphe_search_comments_clear">"Очистить"</string>
-    <string name="morphe_search_comments_cleared">"Поиск завершён. Измените порядок сортировки или снова откройте комментарии, чтобы отобразить все комментарии"</string>
-    <string name="morphe_search_comments_hint">"Слова для поиска"</string>
-    <string name="morphe_search_comments_title">"Поиск комментариев"</string>
-    <string name="morphe_secondary_caption_language_summary">"Отображает второй язык вместе с субтитрами и добавляет переключатель «Двуязычные субтитры» в меню субтитров"</string>
-    <string name="morphe_secondary_caption_language_title">"Второй язык субтитров"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Чаще всего пересматривают"</string>
-    <string name="morphe_shorts_download_flyout_title">"Скачать"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• Воспроизведение может закончиться на 1 секунду раньше"</string>
-    <string name="morphe_spoof_video_streams_about_js">"Если деобфускация не удастся, воспроизведение может не работать"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"Меню \"Звуковая дорожка\" отсутствует"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Отсутствует видеокодек AV1"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Принудительная оригинальная звуковая дорожка недоступна"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Режим погружения 360° VR недоступен"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Постоянный уровень громкости недоступен"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Требуется вход в Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Включение этой опции может использовать программное декодирование AV1\n\nВоспроизведение видео с AV1 может прерываться или пропускать кадры"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"В данный момент выполнен вход в \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Выйти"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Выключение этой настройки может привести к возникновению проблем с воспроизведением"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Ограничение: классические макеты возвращаются к старому стилю наложения «Другие видео»"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Если эта настройка отключена, в старых видео могут отсутствовать варианты выбора качества"</string>
-    <string name="morphe_vot_caption_language_title">"Язык"</string>
-    <string name="morphe_vot_cost_free">"Бесплатно"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> за 100 часов видео"</string>
-    <string name="morphe_vot_enabled_title">"Перевод озвучивания"</string>
-    <string name="morphe_vot_export_api_key_warning">"В ваших настройках содержится ключ API OpenRouter\n\nВашим ключом API ни с кем делиться нельзя. Любой, у кого есть доступ к нему, может использовать ваши кредиты OpenRouter"</string>
-    <string name="morphe_vot_http_error_message">"Служба перевода вернула ошибку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ваш IP-адрес, вероятно, был ограничен по скорости на срок до 24 часов\n\nЧтобы продолжить использовать переводы, переключитесь на другого поставщика перевода в настройках или используйте VPN"</string>
-    <string name="morphe_vot_http_error_title">"Перевод недоступен"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Максимальная скорость речи"</string>
-    <string name="morphe_vot_mymemory_error">"Сбой перевода MyMemory (статус <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Вы использовали сегодняшнюю бесплатную квоту перевода MyMemory (5000 символов). Добавьте адрес электронной почты MyMemory в настройках, чтобы увеличить ежедневный лимит до 50 000 символов, или переключитесь на другую службу перевода"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Вы использовали сегодняшнюю квоту перевода MyMemory (50 000 символов). Переключитесь на другую службу перевода или попробуйте снова завтра"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Следующий будет доступен <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"Достигнут ежедневный лимит MyMemory"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Ваш кредитный лимит OpenRouter исчерпан. Пополните свой баланс или увеличьте лимит расходов ключа на OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Достигнут кредитный лимит OpenRouter"</string>
-    <string name="morphe_vot_openrouter_error">"Сбой перевода OpenRouter (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"Модель OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Введите свой ключ API OpenRouter в настройках, прежде чем выбирать этого поставщика"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter не настроен"</string>
-    <string name="morphe_vot_openrouter_open_website">"Открыть OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"Поставщик перевода"</string>
-    <string name="morphe_vot_tts_system">"Системная"</string>
-    <string name="morphe_vot_tts_voice_type">"Голос"</string>
-    <string name="morphe_vot_voice_gender_female">"Женский"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Мультиязычный женский"</string>
-    <string name="morphe_vot_voice_gender_male">"Мужской"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Мультиязычный мужской"</string>
     <string name="native_downloads">Нативные загрузки</string>
     <string name="native_downloads_summary">Сохраняйте видео и плейлисты с помощью загрузок YouTube. Отключите, чтобы использовать настроенный загрузчик</string>
     <string name="navigation_bar_animations">Включить анимацию панели навигации</string>
@@ -1983,8 +1883,10 @@
     <string name="navigation_bar_glass_size_summary">Настройка высоты, ширины и интервала между кнопками стеклянной панели навигации с предварительным просмотром. Кнопки, которые не помещаются по ширине экрана, скрываются</string>
     <string name="navigation_bar_glass_summary">Отображает панель навигации в виде плавающей скругленной полупрозрачной капсулы. Недоступно при использовании непрозрачного стиля панели навигации</string>
     <string name="navigation_bar_glass_width">Максимальная ширина</string>
+    <string name="navigation_bar_order">Значение порядка элементов панели навигации</string>
     <string name="navigation_bar_order_dialog">Порядок панели навигации</string>
     <string name="navigation_bar_order_dialog_summary">Перетащите элементы навигации в том порядке, в котором они должны отображаться</string>
+    <string name="navigation_bar_order_summary">Сохраненный порядок элементов панели навигации в виде списка, разделенного запятыми. Элементы панели навигации редактируются</string>
     <string name="navigation_bar_style">Стиль панели навигации</string>
     <string name="navigation_bar_style_default">По умолчанию</string>
     <string name="navigation_bar_style_opaque">Непрозрачная</string>
@@ -1992,7 +1894,52 @@
     <string name="navigation_bar_style_transparent">Прозрачный</string>
     <string name="notification_dot_color">Цвет точки над уведомлениями</string>
     <string name="notification_dot_color_summary">Изменяет цвет точек уведомлений</string>
+    <string name="offline_aspect_mode">Соотношение сторон в автономном проигрывателе</string>
+    <string name="offline_audio_aac">Аудио в формате M4A</string>
+    <string name="offline_audio_aac_summary_off">Ссылки на загрузку файлов M4A, содержащих только аудио, скрыты</string>
+    <string name="offline_audio_aac_summary_on">Предлагается загрузка файлов M4A (AAC) только с аудио</string>
+    <string name="offline_audio_folder">Папка «Audio»</string>
+    <string name="offline_audio_folder_summary">Папка в приложении «Музыка» для загруженных аудиофайлов</string>
+    <string name="offline_audio_opus">Аудиоформат Opus</string>
+    <string name="offline_audio_opus_summary_off">Загрузки файлов Opus, содержащих только аудио, скрыты</string>
+    <string name="offline_audio_opus_summary_on">Предлагаются загрузки файлов Opus, содержащих только аудио</string>
+    <string name="offline_codec_av1">Видео в формате AV1</string>
+    <string name="offline_codec_av1_summary_off">Параметры качества AV1 скрыты</string>
+    <string name="offline_codec_av1_summary_on">Доступны следующие варианты качества AV1 (MP4)</string>
+    <string name="offline_codec_h264">Видео в формате H.264</string>
+    <string name="offline_codec_h264_summary_off">Параметры качества H.264 скрыты</string>
+    <string name="offline_codec_h264_summary_on">Доступны следующие варианты качества H.264 (MP4)</string>
+    <string name="offline_codec_vp9">Видео в формате VP9</string>
+    <string name="offline_codec_vp9_summary_off">Параметры VP9 скрыты</string>
+    <string name="offline_codec_vp9_summary_on">Предлагаются варианты качества VP9 (WebM)</string>
+    <string name="offline_file_name_video_id">Включить идентификатор видео в имена файлов</string>
+    <string name="offline_file_name_video_id_summary_off">«Файлы называются по образцу «Название». Если такое имя уже занято, к нему добавляется номер»</string>
+    <string name="offline_file_name_video_id_summary_on">«Файлы имеют имена в формате „Название [videoId]“»</string>
     <string name="offline_library_sort">Наименование</string>
+    <string name="offline_max_height">Наивысшее качество</string>
+    <string name="offline_min_height">Наименьшее качество</string>
+    <string name="offline_remaining_time">Показать оставшееся время</string>
+    <string name="offline_save_thumbnail">Сохранять миниатюры вместе с загрузками</string>
+    <string name="offline_save_thumbnail_summary_off">Сохраняется только загруженное видео или аудио</string>
+    <string name="offline_save_thumbnail_summary_on">При каждой загрузке также сохраняется миниатюра видео в папке «thumbnail»</string>
+    <string name="offline_show_format_ids">Показать идентификаторы форматов</string>
+    <string name="offline_show_format_ids_summary_off">Идентификаторы форматов скрыты</string>
+    <string name="offline_show_format_ids_summary_on">В окне выбора качества отображается идентификатор формата каждого потока</string>
+    <string name="offline_show_option_icons">Показать значки параметров загрузки</string>
+    <string name="offline_show_option_icons_summary">Отображать значки рядом с параметрами встроенного загрузчика: субтитры, SponsorBlock, язык аудио и закадровый голос</string>
+    <string name="offline_sponsorblock_include">Включить SponsorBlock</string>
+    <string name="offline_subtitles_format">Формат субтитров</string>
+    <string name="offline_subtitles_include">Включить субтитры</string>
+    <string name="offline_subtitles_languages">Языки субтитров</string>
+    <string name="offline_subtitles_style">Стиль субтитров</string>
+    <string name="offline_thumbnail_folder">Папка с миниатюрами</string>
+    <string name="offline_thumbnail_folder_summary">Папка в каталоге «Изображения» для сохраненных миниатюр</string>
+    <string name="offline_use_youtube_player">Воспроизведение загруженных файлов в плеере YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">Загруженные файлы открываются во встроенном проигрывателе</string>
+    <string name="offline_use_youtube_player_summary_on">«Загруженные файлы открываются на странице видео YouTube с комментариями, SponsorBlock и кнопками проигрывателя. Требуется подключение к Интернету, в противном случае открывается встроенный проигрыватель»</string>
+    <string name="offline_video_folder">Папка с видео</string>
+    <string name="offline_video_folder_summary">Папка «Фильмы» для загруженных видео</string>
+    <string name="offline_voice_over_include">Включить перевод для голосового сопровождения</string>
     <string name="open_channel_of_live_avatar">Открыть канал из аватара прямой трансляции</string>
     <string name="open_channel_of_live_avatar_summary">Запрещает открытие прямой трансляции при нажатии на аватар канала</string>
     <string name="open_links_externally">Открывать внешние ссылки</string>
@@ -2060,6 +2007,8 @@
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Свой (Без темы)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube Старый</string>
     <string name="overlay_button_whitelist">Кнопка \"Белый список\"</string>
+    <string name="overlay_button_whitelist_playback_speed">Кнопка наложения: белый список скоростей воспроизведения</string>
+    <string name="overlay_button_whitelist_sponsorblock">Белый список кнопок наложения sponsorblock</string>
     <string name="overlay_button_whitelist_summary">Нажать - Открыть \"Белый список\"
 Нажать и удерживать - Открыть настройки \"Белый список\"</string>
     <string name="overlay_buttons_max_landscape">Максимальные кнопки в ландшафте</string>
@@ -2084,22 +2033,19 @@
     <string name="override_video_download_button_summary_on">"Кнопка загрузки видео открывает внешний загрузчик"</string>
     <string name="override_youtube_music_buttons">Переопределить кнопки YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">Открывает предпочитаемое вами музыкальное приложение вместо стандартного приложения YouTube Music</string>
-    <string name="page_morphe_captions_screen_summary">Управление автоматическими субтитрами и cookie-файлами субтитров</string>
-    <string name="page_morphe_captions_screen_title">Субтитры</string>
-    <string name="page_morphe_explore_menu_screen_summary">Выберите, какие компоненты отображать в меню «Навигатор»</string>
-    <string name="page_morphe_explore_menu_screen_title">Меню «Навигатор»</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Скрыть видео из каналов, помеченных как сгенерированные ИИ сообществом AiSList</string>
-    <string name="page_morphe_hide_aislist_screen_title">Фильтр AI-каналов</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Перевод сообщений живого чата и повторов живого чата</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Перевод живого чата</string>
-    <string name="page_morphe_post_buttons_screen_summary">Выберите расположение кнопок под постами сообщества и определите, какие кнопки скрыть</string>
-    <string name="page_morphe_post_buttons_screen_title">Кнопки публикации</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Настройте подмену клиента, чтобы предотвратить проблемы с воспроизведением</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Подмена видеопотоков</string>
-    <string name="page_morphe_theme_settings_summary">Настройте тему оформления, внешний вид и брендирование</string>
+    <string name="page_revanced_captions_screen_summary">Управление автоматическими субтитрами и cookie-файлами субтитров</string>
+    <string name="page_revanced_captions_screen_title">Субтитры</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Кастомный фильтр</string>
+    <string name="page_revanced_explore_menu_screen_summary">Выберите, какие компоненты отображать в меню «Навигатор»</string>
+    <string name="page_revanced_explore_menu_screen_title">Меню «Навигатор»</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Скрыть видео из каналов, помеченных как сгенерированные ИИ сообществом AiSList</string>
+    <string name="page_revanced_hide_aislist_screen_title">Фильтр AI-каналов</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Перевод сообщений живого чата и повторов живого чата</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Перевод живого чата</string>
     <string name="page_revanced_overlay_button_vot_title">Закадровый перевод</string>
+    <string name="page_revanced_post_buttons_screen_summary">Выберите расположение кнопок под постами сообщества и определите, какие кнопки скрыть</string>
+    <string name="page_revanced_post_buttons_screen_title">Кнопки публикации</string>
     <string name="page_revanced_preference_category_action_buttons">Кнопки действий</string>
     <string name="page_revanced_preference_category_patch_information">Информация о патчах</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Настройка меню аккаунта и вкладки Вы</string>
@@ -2163,12 +2109,17 @@
     <string name="page_revanced_preference_screen_video_title">Видео</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Изменить настройки истории просмотра</string>
     <string name="page_revanced_preference_screen_watch_history_title">История просмотра</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Настройте подмену клиента, чтобы предотвратить проблемы с воспроизведением</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Подмена видеопотоков</string>
+    <string name="page_revanced_theme_settings_summary">Настройте тему оформления, внешний вид и брендирование</string>
     <string name="patch_information_custom_branding">Своё оформление</string>
     <string name="patch_information_settings">"Настройки"</string>
     <string name="patch_information_translations">"Переводы"</string>
+    <string name="patch_information_visual_preferences_icons">Значки настроек внешнего вида</string>
     <string name="patched_date">Дата применения патчей</string>
     <string name="patches_excluded"><font color="#EA4335">Не применён</font></string>
     <string name="patches_included"><font color="#4CAF50">Применён</font></string>
+    <string name="patches_version">RVX Исправления</string>
     <string name="pip_flyout_button">Показывать меню «Картинка в картинке»</string>
     <string name="pip_overlay_button">Показывать кнопку «Картинка в картинке»</string>
     <string name="playback_audio_time_stretching">Растяжение времени аудио</string>
@@ -2198,7 +2149,9 @@
     <string name="preferred_caption_language">Предпочитаемый язык субтитров</string>
     <string name="preferred_caption_language_dialog">Предпочитаемый язык субтитров</string>
     <string name="preferred_caption_language_summary">Автоматически выбирает язык субтитров для каждого видео</string>
+    <string name="quality">Качество видео</string>
     <string name="quality_auto">"Авто"</string>
+    <string name="quality_summary">На устройство Cast отправляется видео в самом высоком качестве. При медленном соединении качество будет снижено</string>
     <string name="quick_actions_top_margin">Верхний отступ быстрых действий</string>
     <string name="quick_actions_top_margin_summary">Установите верхний отступ панели быстрых действий (0-32 dp)</string>
     <string name="reload_video">Показать кнопку перезагрузки видео</string>
@@ -2207,6 +2160,7 @@
     <string name="reload_video_summary_on">"Кнопка перезагрузки видео показана"</string>
     <string name="remember_livestream_position">Запомнить место воспроизведения в прямом эфире</string>
     <string name="remember_livestream_position_summary">При просмотре текущих прямых трансляций сохраняет и возобновляет позицию воспроизведения, а не переходит к текущему моменту трансляции</string>
+    <string name="remember_livestream_position_times">Запоминать время положения в прямом эфире</string>
     <string name="remember_playback_speed_last_selected">Запомнить скорость воспроизведения</string>
     <string name="remember_playback_speed_last_selected_summary">Изменения скорости воспроизведения применяются ко всем видео</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Изменения скорости воспроизведения применяются только к текущему видео"</string>
@@ -2258,6 +2212,8 @@
     <string name="replace_time_stamp_action_summary">Открыть меню скорости просмотра или качества видео</string>
     <string name="replace_time_stamp_action_summary_off">"Нажмите, чтобы показать оставшееся время"</string>
     <string name="replace_time_stamp_action_summary_on">"Открыть меню скорости просмотра или качества видео"</string>
+    <string name="restore_old_behavior">Восстановить старое поведение Cast</string>
+    <string name="restore_old_behavior_summary">Сеанс Cast остается активным при выборе другого видео или закрытии проигрывателя, поэтому видео продолжают воспроизводиться на ТВ</string>
     <string name="restore_old_player_buttons">Восстановить старый стиль кнопок плеера</string>
     <string name="restore_old_player_buttons_summary">Возвращает жирные элементы управления видеоплеером к старому, более тонкому визуальному стилю</string>
     <string name="restore_old_settings_menus">Восстановить старое меню настроек YouTube</string>
@@ -2268,7 +2224,43 @@
 Нет полей сверху и снизу плеера"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"Старый интерфейс плеера отключен"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"Старый макет плеера используется\nНет полей сверху и снизу плеера"</string>
+    <string name="revanced_ads_channel_whitelist_title">"Белый список каналов для рекламы"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Этот канал уже находится в блок-списке AiSList"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Этот канал уже находится в списке предупреждений AiSList"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Пожаловаться"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Отправить <xliff:g id="arg1">%1$s</xliff:g> в AiSList, используя это видео в качестве доказательства?\n\nПодавайте жалобы только на каналы, которые:\n• Используют AI-голоса, визуальные материалы, сценарии или музыку в качестве основного контента\n• Массово создают контент с помощью AI-инструментов и с минимальным участием человека\n\nНе подавайте жалобы на каналы, которые только обсуждают AI или используют AI в некоторых частях своих видео\n\nЖалобы публичны и проверяются перед добавлением канала в список. Удаление возможно только по запросу на GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"Не удалось отправить жалобу, проверьте подключение"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Не удалось найти канал этого видео"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"Не удалось сохранить жалобу в AiSList, повторите попытку позже"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Отправлено слишком много жалоб, повторите попытку позже"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList отклонил жалобу"</string>
+    <string name="revanced_aislist_submit_no_username">"Чтобы отправлять жалобы на каналы, укажите имя отправителя в настройках фильтра AI-каналов"</string>
+    <string name="revanced_aislist_submit_resolving">"Поиск канала…"</string>
+    <string name="revanced_aislist_submit_success">"Жалоба на канал отправлена и ожидает проверки"</string>
+    <string name="revanced_aislist_submit_title">"Пожаловаться на AI-канал"</string>
+    <string name="revanced_app_refresh_rate_default">"По умолчанию"</string>
     <string name="revanced_cancel">"Отмена"</string>
+    <string name="revanced_caption_block_translation_failed">"Некоторые переводы субтитров недоступны. Показ доступных субтитров"</string>
+    <string name="revanced_caption_blocks_too_large">"Оба языка субтитров не помещаются в этом плеере. Показ основного языка"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Повторно выводит список устройств трансляции этой сети в меню трансляции с пометкой \"(без рекламы)\". Выбор одного из них запускает воспроизведение видео без рекламы через этот телефон</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Показывать устройства трансляции без рекламы в меню трансляции</string>
+    <string name="revanced_cast_ad_free_casting">Трансляция на %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 и AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (все устройства, до 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 и VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">Более новые кодеки обеспечивают лучшее качество и более высокое разрешение, но старые устройства трансляции могут их не поддерживать</string>
+    <string name="revanced_cast_ad_free_codecs_title">Видеокодеки</string>
+    <string name="revanced_cast_ad_free_failed">Не удалось транслировать на %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Это видео нельзя транслировать без рекламы. Прямые трансляции не поддерживаются</string>
+    <string name="revanced_cast_ad_free_notification_channel">Трансляция без рекламы</string>
+    <string name="revanced_cast_ad_free_pause">Пауза</string>
+    <string name="revanced_cast_ad_free_play">Воспроизвести</string>
+    <string name="revanced_cast_ad_free_preparing">Подготовка видео для %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">На устройство Cast отправляется видео в самом высоком качестве. При медленном соединении качество будет снижено</string>
+    <string name="revanced_cast_ad_free_quality_title">Качество видео</string>
+    <string name="revanced_cast_ad_free_stop">Остановить трансляцию</string>
+    <string name="revanced_cast_screen_summary">Поддерживайте подключение сеанса трансляции и транслируйте без рекламы</string>
+    <string name="revanced_cast_screen_title">Трансляция</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Изменения включают:\n\nМакет для планшета\n• Публикации сообщества скрыты\n• Настройка воспроизведения в лентах недоступна\n• Кнопки «Ремикс» и «Звук» недоступны в Shorts\n• Надпись «Больше видео» может быть недоступна\n• Отображается старая неразвернутая панель действий с видео\n• Элементы выпадающего меню могут работать некорректно\n\nМакет для автомобилей\n• Лента организована по темам и каналам\n• Настройка воспроизведения в лентах недоступна\n• Кнопки «Ремикс» и «Звук» недоступны в Shorts\n• Надпись «Больше видео» может быть недоступна\n• Shorts открываются в обычном плеере\n• Отображается старая неразвернутая панель действий с видео"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Некоторые панели взаимодействия используют тему, заданную на стороне сервера, а не тему программы\n\nИзменяется цвет фона этих панелей взаимодействия\n\nЕсли есть серверные изменения, цвет фона панели взаимодействия может не измениться"</string>
     <string name="revanced_change_start_page_entry_create">"Создать"</string>
@@ -2281,28 +2273,83 @@
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Подписки"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Смотреть позже"</string>
+    <string name="revanced_copy_comments_success">"Комментарий скопирован в буфер обмена"</string>
     <string name="revanced_copy_error">"Не удалось скопировать текст"</string>
+    <string name="revanced_copy_select_text_copy_all">"Копировать всё"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Выделить текст"</string>
+    <string name="revanced_copy_select_text_success">"Текст скопирован в буфер обмена"</string>
+    <string name="revanced_copy_video_title_success">"Название видео скопировано в буфер обмена"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Недопустимый пользовательский фильтр: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_audio_pitches_invalid">"Пользовательская высота тона — от <xliff:g id="arg1">%1$s</xliff:g>x до <xliff:g id="arg2">%2$s</xliff:g>x"</string>
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Указана недопустимая высота тона"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Настраиваемые скорости воспроизведения должны быть меньше, чем <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Недопустимые кастомные скорости воспроизведения"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Неверный цвет полосы прогресса"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Выбранный файл не является поддерживаемым изображением"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Изображение кастомного ползунка полосы прогресса не найдено"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Выберите изображение или анимированный GIF из памяти устройства"</string>
+    <string name="revanced_dearrow_account_connection_failure">"Данные аккаунта временно недоступны"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Вы отправили &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; миниатюры"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Нажмите здесь для просмотра Ваших миниатюр"</string>
+    <string name="revanced_dearrow_account_titles">"Вы отправили &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; названия"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Нажмите здесь для просмотра Ваших заголовков"</string>
+    <string name="revanced_dearrow_account_username_change">"Нажмите здесь, чтобы изменить имя пользователя. Имя пользователя такое же, как в SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"Невозможно изменить имя пользователя: Статус: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow временно недоступен (код статуса: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow временно недоступен"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Отправить кадр на <xliff:g id="arg1">%1$s</xliff:g> в виде миниатюры?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Видео воспроизводится. Чтобы отправить текущий кадр, сначала поставьте видео на паузу"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Голос против отправлен в DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Не удалось отправить голос (код состояния: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Не удалось отправить голос. Проверьте интернет-соединение и попробуйте снова"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Это заблокировано, и только VIP пользователи могут проголосовать против"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Голосование за это видео всё ещё продолжается. Попробуйте снова через некоторое время"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow не принял голос: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Не удалось загрузить названия и миниатюры этого видео"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> сек"</string>
+    <string name="revanced_dearrow_vote_loading">"Загрузка…"</string>
+    <string name="revanced_dearrow_vote_locked">"Заблокировано"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Новая миниатюра"</string>
+    <string name="revanced_dearrow_vote_new_title">"Новое название"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Введите название"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Пока нет названий. Отправьте название, чтобы быть первым"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Оригинальная миниатюра"</string>
+    <string name="revanced_dearrow_vote_original_title">"Оригинальное название"</string>
+    <string name="revanced_dearrow_vote_score">"Счет: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Отправить"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Кадр в <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Миниатюры"</string>
+    <string name="revanced_dearrow_vote_titles">"Названия"</string>
+    <string name="revanced_dearrow_vote_unverified">"Непроверенный"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Голос отправлен в DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Очистить журналы отладки"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Сохраненные пуш-уведомления очищены"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Сохраненные пуш-уведомления: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Не удалось экспортировать пуш-уведомления"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Пуш-уведомления успешно экспортированы"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Сохраненных пуш-уведомлений не найдено"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Экспорт сохраненных push-уведомлений"</string>
     <string name="revanced_default_playback_audio_pitch_title">"Громкость звука по умолчанию"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Скорость просмотра в Shorts по умолчанию"</string>
     <string name="revanced_default_playback_speed_title">"Скорость по умолчанию"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Авто переключение списков \"Джем\", при проигрывании музыки и активном автопросмотре, отключено"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Интерфейс приложения возвращается к тому, который использовался при первой установке\n\nНекоторые серверные интерфейсы могут не восстановиться\n\nИзменения включают:\n• Полноэкранные рекомендации видео могут работать некорректно\n• Компоненты в раскрывающемся меню проигрывателя (или связанных настроек) могут не работать\n• Раздел Музыки в описании видео может не работать\n• Элементы всплывающего меню проигрывателя нельзя скрыть\n• Движущиеся числа не анимированы\n• Кнопка переключения аккаунта может не появиться на вкладке Библиотека"</string>
     <string name="revanced_dismiss_player_not_available_toast">"Идентификатор видео недоступен. Пожалуйста, вручную обновите видео"</string>
+    <string name="revanced_double_tap_seek_backward_title">Дважды нажмите, чтобы перейти назад</string>
+    <string name="revanced_double_tap_seek_forward_title">Дважды нажмите, чтобы перейти вперёд</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Используйте настройку YouTube</string>
+    <string name="revanced_dual_captions_enabled_title">"Двуязычные субтитры"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Настройка принудительной задержки отображения пользовательского интерфейса\n\nЭто может быть нужно при тестировании на MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Включая эту функцию кнопка Настройки отключится во вкладке «Вы»\n\nНастройки здесь:\nВкладка «Вы» → Просмотр канала → Меню → Настройки"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"«Расширить длительность DVR прямых трансляций» может быть недоступно\n\nЧтобы исправить это, включите «Подмена видеопотоков» и измените «Клиент по умолчанию» на «TV Simply» или «visionOS»"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Позволяет перематывать прямые трансляции в прошлое до 7 дней"</string>
     <string name="revanced_external_downloader_empty_warning">"Имя пакета не может быть пустым"</string>
     <string name="revanced_external_downloader_not_found_title">"Приложение не установлено"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> не установлен. Пожалуйста, установите его"</string>
     <string name="revanced_external_downloader_other_item">"Другое"</string>
     <string name="revanced_external_downloader_other_item_hint">"Введите имя пакета"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Не удалось найти установленное приложение с именем пакета: <xliff:g id="arg1">%1$s</xliff:g>\n\nУбедитесь, что имя пакета указано верно и приложение установлено"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Если не работает, попробуйте принудительно закрыть MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"В YouTube версии 19.25.39 и более ранних версиях значок \"Шумиха\" скрыт на панели действий с видео и панели описания видео\n\nВ качестве обходного решения в конечных точках \'/get_watch\' и \'/next\' версия приложения заменяется на 19.26.42\n\nЕсли отключить этот параметр, значок \"Шумиха\" может не отображаться на панели действий с видео и панели описания видео\n\n※ Даже если этот параметр отключен, кнопка \"Шумиха\" может не быть скрыта"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Используйте это, если декодирование HDR работает, но YouTube не предлагает HDR, например, некоторые устройства HyperOS скрывают HLG\n\nОграничения:\n• Цвета могут отображаться неправильно, если дисплей не поддерживает HDR\n• Воспроизведение может не работать, если декодер не поддерживает HDR\n• HDR по-прежнему зависит от клиента подмены видеопотоков"</string>
     <string name="revanced_gemini_cancelled">"Резюмирование отменено"</string>
@@ -2328,45 +2375,139 @@
     <string name="revanced_gemini_transcription_parse_button">"Субтитры"</string>
     <string name="revanced_gemini_transcription_parse_success">"Субтитры успешно проанализированы"</string>
     <string name="revanced_gemini_transcription_result_title">"Транскрибация видео Gemini"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Включить фильтр для загрузки каналов"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Загрузка каналов…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Главная: <xliff:g id="arg1">%1$s</xliff:g>\n• Поиск: <xliff:g id="arg2">%2$s</xliff:g>\n• Всего: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Примечание:\n\n• Убедитесь, что вы вводите точное название элемента карусели (например, Спросить, Продвигать это видео, Слушать на YouTube Music и т.д.)\n• Скрытие элементов карусели может иметь непредвиденные побочные эффекты\n• Если все элементы карусели скрыты, весь раздел комментариев также будет скрыт"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Ключевое слово скроет все видео: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Ключевое слово слишком короткое и требует кавычки: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Сбросить счетчик за последние 24 часа?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Сбросить счетчик за все время?"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"Тыс. -&gt; 1 000\nМлн -&gt; 1 000 000\nМлрд -&gt; 1 000 000 000\nпросмотров -&gt; views"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Показ YouTube Doodles может предотвратить отображение пользовательских заголовков"</string>
     <string name="revanced_icon_custom">"Пользовательский"</string>
     <string name="revanced_language_default">"Язык приложения YouTube"</string>
+    <string name="revanced_live_chat_translate_copied">"Сообщение скопировано в буфер обмена"</string>
+    <string name="revanced_livestream_dvr_not_available">"«Включить DVR для прямых трансляций» может быть недоступно\n\nЧтобы исправить это, включите «Подмена видеопотоков» и измените «Клиент по умолчанию» на «TV Simply» или «visionOS»"</string>
+    <string name="revanced_livestream_dvr_summary">"Разрешает перемотку на всех прямых трансляциях, даже на тех, которые обычно это ограничивают"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">Скачанные видео не добавляются в историю просмотров</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">«Видео добавляется в ваш список просмотров YouTube после сохранения его загрузки. Это не происходит, если вы вышли из системы, находитесь в режиме инкогнито, в режиме Ghost или если список просмотров заблокирован»</string>
+    <string name="revanced_mark_downloads_as_watched_title">Пометить скачанные видео как просмотренные</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Размер в пикселях должен быть между <xliff:g id="arg1">%1$s</xliff:g> и <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">Имя пакета музыкального приложения</string>
+    <string name="revanced_music_package_name_summary">Имя пакета вашего установленного музыкального приложения</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Отступ снизу"</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Интервал между кнопками"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Показанные кнопки: <xliff:g id="arg1">%1$d</xliff:g> из <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Высота"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Размер стеклянной панели навигации"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Максимальная ширина"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Перетащите, чтобы изменить порядок"</string>
     <string name="revanced_navigation_bar_order_hide">"Скрыть <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_instructions">"Нажмите, чтобы показать/скрыть элемент; перетащите за маркер, чтобы изменить порядок. «Создать» и «Уведомления» делят один слот. «Обзор» — только в поддерживаемых макетах YouTube"</string>
     <string name="revanced_navigation_bar_order_show">"Показать <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_title">"Порядок панели навигации"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Этот стиль может не поддерживаться вашим устройством или версией YouTube, что может привести к проблемам с разметкой или сбоям"</string>
     <string name="revanced_navigation_bar_visibility_instructions">"Нажмите, чтобы показать/скрыть элемент. «Создать» и «Уведомления» делят один слот. Изменения — после перезапуска"</string>
     <string name="revanced_offline_action_delete">"Удалить"</string>
     <string name="revanced_offline_action_open_youtube">"Открыть в YouTube"</string>
     <string name="revanced_offline_action_play_background">"Фоновое воспроизведение"</string>
+    <string name="revanced_offline_action_play_builtin">Воспроизвести во встроенном проигрывателе</string>
     <string name="revanced_offline_action_share">"Поделиться"</string>
     <string name="revanced_offline_already_downloaded">"Это видео уже скачано"</string>
     <string name="revanced_offline_already_downloading">"Это видео уже скачивается"</string>
+    <string name="revanced_offline_aspect_fit">Подогнать</string>
+    <string name="revanced_offline_aspect_original">Оригинал (100 %)</string>
+    <string name="revanced_offline_aspect_stretch">Растянуть</string>
+    <string name="revanced_offline_aspect_zoom">Увеличить</string>
+    <string name="revanced_offline_audio_aac_summary_off">Ссылки на загрузку файлов M4A, содержащих только аудио, скрыты</string>
+    <string name="revanced_offline_audio_aac_summary_on">Предлагается загрузка файлов M4A (AAC) только с аудио</string>
+    <string name="revanced_offline_audio_aac_title">Аудио в формате M4A</string>
+    <string name="revanced_offline_audio_folder_summary">Папка в приложении «Музыка» для загруженных аудиофайлов</string>
+    <string name="revanced_offline_audio_folder_title">Папка «Audio»</string>
+    <string name="revanced_offline_audio_label"><xliff:g id="arg1"> %1$s </xliff:g> аудио</string>
+    <string name="revanced_offline_audio_opus_summary_off">Загрузки файлов Opus, содержащих только аудио, скрыты</string>
+    <string name="revanced_offline_audio_opus_summary_on">Предлагаются загрузки файлов Opus, содержащих только аудио</string>
+    <string name="revanced_offline_audio_opus_title">Аудиоформат Opus</string>
+    <string name="revanced_offline_audio_track">Язык аудио</string>
+    <string name="revanced_offline_audio_track_hint">Выберите одну звуковую дорожку</string>
     <string name="revanced_offline_av1_unplayable_toast">"Возможно, это устройство не сможет воспроизвести видео AV1. Картинка может не отображаться"</string>
+    <string name="revanced_offline_batch_audio">Только аудио</string>
+    <string name="revanced_offline_batch_best">Лучшее из доступного</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1"> %1$d </xliff:g> видео</string>
+    <string name="revanced_offline_batch_download_selected">Скачать (выбраны <xliff:g id="arg1">, %1$d и </xliff:g>)</string>
+    <string name="revanced_offline_batch_edit">Редактировать</string>
+    <string name="revanced_offline_batch_footer">Выберите видео или только аудио для каждого элемента. Кодек определяет контейнер; транскодирование не производится. Уже загруженные элементы пропускаются</string>
+    <string name="revanced_offline_batch_global_quality">Максимальное качество видео: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_invalid">Это не ссылка на плейлист и не его идентификатор</string>
+    <string name="revanced_offline_batch_input_message">Вставьте ссылку или идентификатор плейлиста. Скопированная ссылка на плейлист вводится автоматически</string>
+    <string name="revanced_offline_batch_loading">Загрузка плейлиста…</string>
+    <string name="revanced_offline_batch_menu">Скачать плейлист</string>
+    <string name="revanced_offline_batch_no_quality">Качество не соответствует установленным ограничениям</string>
+    <string name="revanced_offline_batch_nothing_new">Все видео из этого плейлиста уже загружены или загружаются</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> уже загружены</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> отменено</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1"> %1$d </xliff:g> загружено</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> не удалось</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1"> %1$d </xliff:g> элементов в очереди</string>
+    <string name="revanced_offline_batch_range">Диапазон качества в настройках загрузки: <xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Выбрать всё</string>
+    <string name="revanced_offline_batch_select_none">Не выбирать ничего</string>
+    <string name="revanced_offline_batch_subtitle">Максимальное качество</string>
+    <string name="revanced_offline_batch_subtitles_limited">Ограничение скорости запросов на субтитры; оставшиеся запросы на субтитры пропущены</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> Сохраненные дорожки субтитров</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> Дорожки субтитров пропущены</string>
+    <string name="revanced_offline_batch_title">Плейлист</string>
+    <string name="revanced_offline_batch_unavailable">Этот плейлист не удалось загрузить, либо в нём нет видео</string>
+    <string name="revanced_offline_batch_video">Видео · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Отмена</string>
+    <string name="revanced_offline_cancel_all">Отменить всё</string>
+    <string name="revanced_offline_cancel_all_message">Отменить <xliff:g id="arg1">%1$d</xliff:g> загрузки, находящиеся в очереди и выполняющиеся?</string>
+    <string name="revanced_offline_category_file_names">Имена файлов</string>
+    <string name="revanced_offline_category_folders">Папки</string>
+    <string name="revanced_offline_category_formats">Форматы</string>
+    <string name="revanced_offline_category_quality">Диапазон качества</string>
+    <string name="revanced_offline_category_thumbnails">Миниатюры</string>
+    <string name="revanced_offline_category_watch_history">История просмотров</string>
     <string name="revanced_offline_close">"Закрыть"</string>
+    <string name="revanced_offline_codec_av1_summary_off">Параметры качества AV1 скрыты</string>
+    <string name="revanced_offline_codec_av1_summary_on">Доступны следующие варианты качества AV1 (MP4)</string>
+    <string name="revanced_offline_codec_av1_title">Видео в формате AV1</string>
+    <string name="revanced_offline_codec_h264_summary_off">Параметры качества H.264 скрыты</string>
+    <string name="revanced_offline_codec_h264_summary_on">Доступны следующие варианты качества H.264 (MP4)</string>
+    <string name="revanced_offline_codec_h264_title">Видео в формате H.264</string>
+    <string name="revanced_offline_codec_vp9_summary_off">Параметры VP9 скрыты</string>
+    <string name="revanced_offline_codec_vp9_summary_on">Предлагаются варианты качества VP9 (WebM)</string>
+    <string name="revanced_offline_codec_vp9_title">Видео в формате VP9</string>
+    <string name="revanced_offline_codecs_all_off">В разделе «Параметры загрузки» отключены все видеокодеки, поэтому используются все кодеки</string>
     <string name="revanced_offline_delete_message">"Удалить \" <xliff:g id="arg1">%1$s</xliff:g> \" с этого устройства?"</string>
     <string name="revanced_offline_delete_title">"Удалить скачанное"</string>
     <string name="revanced_offline_download_complete">"Загрузка завершена"</string>
     <string name="revanced_offline_download_complete_toast">"Скачано: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_failed">"Не удалось скачать: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_merging">"Объединяем видео и аудио…"</string>
+    <string name="revanced_offline_download_options_summary">Кодеки, диапазон качества, папки, имена файлов, миниатюры и история просмотров встроенного загрузчика</string>
+    <string name="revanced_offline_download_options_title">Параметры загрузки</string>
+    <string name="revanced_offline_download_pause">Приостановить загрузку</string>
+    <string name="revanced_offline_download_paused">Приостановлено</string>
+    <string name="revanced_offline_download_pausing">Приостановка…</string>
     <string name="revanced_offline_download_preparing">"Подготовка загрузки…"</string>
     <string name="revanced_offline_download_progress">"Скачивание <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
     <string name="revanced_offline_download_queued">"Добавлено в очередь"</string>
     <string name="revanced_offline_download_queued_count">"Добавлено в очередь: <xliff:g id="arg1">%1$d</xliff:g>"</string>
+    <string name="revanced_offline_download_resume">Возобновить загрузку</string>
     <string name="revanced_offline_download_saving">"Сохранение в Movies/RVX…"</string>
     <string name="revanced_offline_download_started">"Начато скачивание"</string>
     <string name="revanced_offline_download_starting">"Запуск…"</string>
     <string name="revanced_offline_download_unavailable">"Не удаётся скачать это видео"</string>
+    <string name="revanced_offline_download_waiting">Ожидание подключения…</string>
     <string name="revanced_offline_error_forbidden">"Сервер видео отклонил запрос на скачивание"</string>
     <string name="revanced_offline_error_space">"Не хватает свободного места: требуется <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"Время фоновой загрузки Android истекло"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">«Файлы называются по образцу «Название». Если такое имя уже занято, к нему добавляется номер»</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">«Файлы имеют имена в формате „Название [videoId]“»</string>
+    <string name="revanced_offline_file_name_video_id_title">Включить идентификатор видео в имена файлов</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g> кбит/с</string>
     <string name="revanced_offline_library_empty">"Скачанных видео пока нет"</string>
     <string name="revanced_offline_library_no_results">"По вашему запросу ничего не найдено среди скачанного"</string>
     <string name="revanced_offline_library_resume">"Продолжить с <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2378,24 +2519,121 @@
     <string name="revanced_offline_library_sort_title">"Наименование"</string>
     <string name="revanced_offline_library_title">"Скачанное"</string>
     <string name="revanced_offline_loading_formats">"Загружаем доступные варианты качества…"</string>
+    <string name="revanced_offline_max_height_title">Наивысшее качество</string>
+    <string name="revanced_offline_min_height_title">Наименьшее качество</string>
     <string name="revanced_offline_next">"Следующее"</string>
     <string name="revanced_offline_no_formats">"Для этого видео нет доступных вариантов качества для скачивания"</string>
     <string name="revanced_offline_nothing_playing">"Воспроизведение не запущено"</string>
     <string name="revanced_offline_notification_channel_downloads">"Загрузка видео"</string>
     <string name="revanced_offline_notification_channel_playback">"Воспроизведение офлайн"</string>
     <string name="revanced_offline_pause">"Пауза"</string>
+    <string name="revanced_offline_picker_audio_m4a">М4А</string>
+    <string name="revanced_offline_picker_audio_section">Только аудио</string>
     <string name="revanced_offline_picker_av1_hint">"Файл меньшего размера"</string>
     <string name="revanced_offline_picker_av1_unplayable">"Невозможно воспроизвести на этом устройстве"</string>
-
+    <string name="revanced_offline_picker_footer">«Видео сохраняются в <xliff:g id="arg1"> %1$s </xliff:g>
+Аудио сохраняется в <xliff:g id="arg2"> %2$s </xliff:g>»</string>
     <string name="revanced_offline_picker_h264_hint">"Воспроизводится везде"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">Файл M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 с аудио в формате AAC</string>
+    <string name="revanced_offline_picker_no_video_match">Ни одно качество видео не соответствует кодекам и диапазону качества в параметрах загрузки</string>
+    <string name="revanced_offline_picker_opus_hint">Файл Ogg</string>
     <string name="revanced_offline_picker_subtitle">"Качество загрузки"</string>
+    <string name="revanced_offline_picker_thumbnail">Миниатюра изображения</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Исходный размер, сохраненный в <xliff:g id="arg1"> %1$s </xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Миниатюра</string>
     <string name="revanced_offline_picker_vp9_hint">"Воспроизводится на этом устройстве"</string>
     <string name="revanced_offline_play">"Воспроизвести"</string>
     <string name="revanced_offline_playback_error">"Не удаётся воспроизвести это видео"</string>
+    <string name="revanced_offline_player_aspect">Соотношение сторон</string>
+    <string name="revanced_offline_player_fullscreen">Полноэкранный режим</string>
+    <string name="revanced_offline_player_repeat">Всегда повторять</string>
+    <string name="revanced_offline_player_repeat_pause">Всегда повторять, затем сделать паузу</string>
+    <string name="revanced_offline_player_speed">Скорость воспроизведения</string>
+    <string name="revanced_offline_player_speed_normal">Обычный</string>
+    <string name="revanced_offline_player_speed_unsupported">Этот файл для скачивания не воспроизводится: <xliff:g id="arg1"> %1$s </xliff:g></string>
     <string name="revanced_offline_playing_background">"Играет в фоне"</string>
+    <string name="revanced_offline_premium">Премиум</string>
     <string name="revanced_offline_previous">"Предыдущее"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Сохраняется только загруженное видео или аудио</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">При каждой загрузке также сохраняется миниатюра видео в папку «thumbnail»</string>
+    <string name="revanced_offline_save_thumbnail_title">Сохранять миниатюры при скачивании</string>
     <string name="revanced_offline_share_unsupported">"Отправка не поддерживается в этой версии Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Идентификаторы форматов скрыты</string>
+    <string name="revanced_offline_show_format_ids_summary_on">В окне выбора качества отображается идентификатор формата каждого потока</string>
+    <string name="revanced_offline_show_format_ids_title">Показать идентификаторы форматов</string>
+    <string name="revanced_offline_show_option_icons_summary">Отображать значки рядом с параметрами встроенного загрузчика: субтитры, SponsorBlock, язык аудио и закадровый голос</string>
+    <string name="revanced_offline_show_option_icons_title">Показать значки параметров загрузки</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock: ошибка поиска</string>
+    <string name="revanced_offline_sponsorblock_include">Включить SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">Проверка сегментов SponsorBlock…</string>
+    <string name="revanced_offline_sponsorblock_none">Сегментов SponsorBlock нет</string>
+    <string name="revanced_offline_sponsorblock_summary">Пропускайте выбранные прерывания во встроенном проигрывателе с помощью настроек категории SponsorBlock</string>
+    <string name="revanced_offline_subtitles_background">Прозрачность фона</string>
+    <string name="revanced_offline_subtitles_bottom">Внизу</string>
+    <string name="revanced_offline_subtitles_cap">Выберите до <xliff:g id="arg1">%1$d</xliff:g> дорожек с субтитрами</string>
+    <string name="revanced_offline_subtitles_cc">Субтитры</string>
+    <string name="revanced_offline_subtitles_colour">Цвет</string>
+    <string name="revanced_offline_subtitles_custom">Пользовательские…</string>
+    <string name="revanced_offline_subtitles_custom_colour">Пользовательские (<xliff:g id="arg1"> %1$s </xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Пользовательский цвет субтитров</string>
+    <string name="revanced_offline_subtitles_cyan">Голубой</string>
+    <string name="revanced_offline_subtitles_delete_failed">Не удалось удалить файл субтитров</string>
+    <string name="revanced_offline_subtitles_done">Готово</string>
+    <string name="revanced_offline_subtitles_extra_large">Очень крупный</string>
+    <string name="revanced_offline_subtitles_failed">Видео сохранено. Не удалось загрузить субтитры <xliff:g id="arg1"> %1$s </xliff:g></string>
+    <string name="revanced_offline_subtitles_font">Шрифт</string>
+    <string name="revanced_offline_subtitles_font_casual">Повседневный</string>
+    <string name="revanced_offline_subtitles_font_condensed">Сокращенный вариант</string>
+    <string name="revanced_offline_subtitles_font_cursive">Курсив</string>
+    <string name="revanced_offline_subtitles_font_default">По умолчанию (без засечек)</string>
+    <string name="revanced_offline_subtitles_font_medium">Sans-serif, средний размер</string>
+    <string name="revanced_offline_subtitles_font_monospace">Моноширинный шрифт</string>
+    <string name="revanced_offline_subtitles_footer">Субтитры (если доступны) сохраняются в папке «Movies/RVX/Subtitles»</string>
+    <string name="revanced_offline_subtitles_format">Формат: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Формат субтитров</string>
+    <string name="revanced_offline_subtitles_green">Зелёный</string>
+    <string name="revanced_offline_subtitles_include">Включить субтитры</string>
+    <string name="revanced_offline_subtitles_languages">Выбранные (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> языки)</string>
+    <string name="revanced_offline_subtitles_languages_title">Языки субтитров</string>
+    <string name="revanced_offline_subtitles_large">Большой</string>
+    <string name="revanced_offline_subtitles_limited">Видео сохранено. <xliff:g id="arg1">%1$s</xliff:g> субтитры ограничены; остальные дорожки пропущены</string>
+    <string name="revanced_offline_subtitles_medium">Средний</string>
+    <string name="revanced_offline_subtitles_middle">Середина</string>
+    <string name="revanced_offline_subtitles_none">Субтитры для скачивания отсутствуют</string>
+    <string name="revanced_offline_subtitles_off">Выкл</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1"> %1$s </xliff:g> · <xliff:g id="arg2"> %2$d </xliff:g> %%</string>
+    <string name="revanced_offline_subtitles_position">Положение</string>
+    <string name="revanced_offline_subtitles_preparing">Сохранение субтитров (автоматический перевод может занять около минуты)…</string>
+    <string name="revanced_offline_subtitles_preview">Предварительный просмотр внешнего вида субтитров</string>
+    <string name="revanced_offline_subtitles_reset">Сброс</string>
+    <string name="revanced_offline_subtitles_size">Размер</string>
+    <string name="revanced_offline_subtitles_small">Небольшой</string>
+    <string name="revanced_offline_subtitles_style">Стиль субтитров</string>
+    <string name="revanced_offline_subtitles_top">Начало страницы</string>
+    <string name="revanced_offline_subtitles_translated">Автоматический перевод</string>
+    <string name="revanced_offline_subtitles_vertical_position">Вертикальное положение (по центру сверху)</string>
+    <string name="revanced_offline_subtitles_white">Белый</string>
+    <string name="revanced_offline_subtitles_yellow">Жёлтый</string>
+    <string name="revanced_offline_thumbnail_failed">Не удалось сохранить миниатюру</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Папка в каталоге «Изображения» для сохраненных миниатюр</string>
+    <string name="revanced_offline_thumbnail_folder_title">Папка с миниатюрами</string>
+    <string name="revanced_offline_thumbnail_saved">Миниатюра сохранена в <xliff:g id="arg1"> %1$s </xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Загруженные файлы открываются во встроенном проигрывателе</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">«Загруженные файлы открываются на странице видео YouTube с комментариями, SponsorBlock и кнопками проигрывателя. Требуется подключение к Интернету, в противном случае открывается встроенный проигрыватель»</string>
+    <string name="revanced_offline_use_youtube_player_title">Воспроизведение загруженных файлов в плеере YouTube</string>
+    <string name="revanced_offline_video_folder_summary">Папка «Фильмы» для загруженных видео</string>
+    <string name="revanced_offline_video_folder_title">Папка с видео</string>
     <string name="revanced_offline_video_missing">"Этот файл больше не существует"</string>
+    <string name="revanced_offline_voice_over_failed">Голосовое сопровождение не было сохранено: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Включить перевод для голосового сопровождения</string>
+    <string name="revanced_offline_voice_over_preparing">Подготовка перевода закадрового текста…</string>
+    <string name="revanced_offline_voice_over_same_language">Видео уже доступно на языке перевода</string>
+    <string name="revanced_offline_voice_over_saved">Голосовое сопровождение, сохраненное в <xliff:g id="arg1"> %1$s </xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Сохранение перевода голосового сопровождения…</string>
+    <string name="revanced_offline_voice_over_summary">Также сохраняет перевод Yandex в формате MP3 в папке «audio»</string>
+    <string name="revanced_offline_voice_over_too_long">Видео слишком длинное, чтобы его перевести</string>
+    <string name="revanced_offline_voice_over_waiting">Ожидается перевод с озвучкой…</string>
     <string name="revanced_overlay_button_gemini_summarize">"Резюмировать"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Сегмент петли очищен"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL сегмента цикла скопирован"</string>
@@ -2406,12 +2644,24 @@
     <string name="revanced_overlay_button_not_allowed_warning">"Нажать и удерживать - изменить состояние кнопки"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Не удалось создать плейлист из-за несоответствия id канала"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Скорость сброшена на: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
+    <string name="revanced_pip_button_flyout_name">"Переключиться в режим «Картинка в картинке»"</string>
     <string name="revanced_playback_audio_pitch_sync">"Синхронизировать"</string>
     <string name="revanced_playback_audio_pitch_title">"Звуковой шаг"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Выкл"</string>
     <string name="revanced_playback_speed_normal">"Обычная"</string>
+    <string name="revanced_post_image_download_failed">"Не удалось загрузить изображение"</string>
+    <string name="revanced_post_image_download_flyout">"Скачать изображения"</string>
+    <string name="revanced_post_image_download_flyout_single">"Скачать изображение"</string>
+    <string name="revanced_post_image_download_not_found">"В этом посте изображения не найдены"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> изображения, сохраненные в <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"Изображение сохранено в <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"Загрузка <xliff:g id="arg1">%1$s</xliff:g> изображений…"</string>
+    <string name="revanced_post_image_download_started_single">"Загрузка изображения…"</string>
     <string name="revanced_preference_category_playback_speed">"Скорость просмотра"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Полноэкранный режим"</string>
     <string name="revanced_preference_screen_import_export_title">"Импорт/экспорт настроек"</string>
+    <string name="revanced_preferred_caption_language_summary">"Автоматически выбирает язык субтитров для каждого видео"</string>
+    <string name="revanced_preferred_caption_language_title">"Предпочитаемый язык субтитров"</string>
     <string name="revanced_queue_manager_add_to_queue">"Добавить в очередь"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Добавить в очередь и открыть"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Добавить в очередь и воспроизвести"</string>
@@ -2432,6 +2682,8 @@
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Очередь удалена успешно"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Удалено из очереди"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Очередь сохранена в <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"ID видео не указан"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Не вошел в систему"</string>
     <string name="revanced_queue_manager_open_queue">"Открыть очередь"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Удалить из очереди"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Удалить из очереди и открыть"</string>
@@ -2443,6 +2695,7 @@
     <string name="revanced_queue_manager_video_information">"Информация о видео"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Канал\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nЗаголовок\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Канал\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nЗаголовок\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nОписание\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Эта функция не работает с 24/7 прямые трансляции и другие трансляции, которые \'всегда в эфире\'"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Высота звука по умолчанию изменена на: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"Изменена скорость воспроизведения по умолчанию на: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"Скорость просмотра Shorts: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2452,11 +2705,18 @@
     <string name="revanced_remember_video_quality_wifi">"Wi-Fi"</string>
     <string name="revanced_reset_to_default_toast">"К значениям по умолчанию"</string>
     <string name="revanced_restart_first_run">"Перезагрузите для завершения настройки"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">Сеанс Cast остается активным при выборе другого видео или закрытии проигрывателя, поэтому видео продолжают воспроизводиться на ТВ</string>
+    <string name="revanced_restore_old_cast_behavior_title">Восстановить старое поведение Cast</string>
+    <string name="revanced_restore_original_titles_loading">"Загрузка названия…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Дизлайки недоступны (лимит клиентов API)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Дизлайки недоступны (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Дизлайки временно недоступны (таймаут API)"</string>
     <string name="revanced_ryd_failure_generic">"Дизлайки недоступны (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Скрыто владельцем"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Это видео уже сохранено в плейлист \"Смотреть позже\""</string>
+    <string name="revanced_save_to_watch_later_error_toast">"Не удалось сохранить это видео в плейлист \"Смотреть позже\""</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Сохранить в «Смотреть позже»"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"Видео успешно сохранено в плейлист \"Смотреть позже\""</string>
     <string name="revanced_sb_api_url_invalid">"URL-адрес API недействителен"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Значение должно быть положительным числом"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Недопустимая длительность"</string>
@@ -2582,12 +2842,20 @@
     <string name="revanced_sb_vote_no_segments">"Нет сегментов для голосования"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Голос \"за\""</string>
+    <string name="revanced_search_comments_applied">"Измените порядок сортировки или снова откройте комментарии, чтобы выполнить поиск по ним"</string>
+    <string name="revanced_search_comments_clear">"Очистить"</string>
+    <string name="revanced_search_comments_cleared">"Поиск завершён. Измените порядок сортировки или снова откройте комментарии, чтобы отобразить все комментарии"</string>
+    <string name="revanced_search_comments_hint">"Слова для поиска"</string>
+    <string name="revanced_search_comments_title">"Поиск комментариев"</string>
     <string name="revanced_search_in_channel_no_results">"Видео не найдено в результатах поиска"</string>
     <string name="revanced_search_in_channel_query_hint">"Найти на этом канале"</string>
     <string name="revanced_search_in_channel_scroll_tip">"Прокрутите вниз, чтобы загрузить больше видео перед созданием очереди"</string>
     <string name="revanced_search_in_channel_search_youtube">"Искать на YouTube"</string>
     <string name="revanced_search_in_channel_title">"Найти на канале"</string>
     <string name="revanced_search_in_channel_webview_unavailable">"Веб-просмотр недоступен. Используйте встроенный поиск по каналу"</string>
+    <string name="revanced_secondary_caption_language_summary">"Отображает второй язык вместе с субтитрами и добавляет переключатель «Двуязычные субтитры» в меню субтитров"</string>
+    <string name="revanced_secondary_caption_language_title">"Второй язык субтитров"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Чаще всего пересматривают"</string>
     <string name="revanced_send">"Отправить"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Есть ошибка на стороне YouTube, из-за которой автоперевод субтитров недоступен\n\nЭто проблема с API субтитров YouTube, и Google должен ее исправить\n\nВременное решение - установить куки\n\n[Отказ от ответственности]\nИспользование Cookies не является панацеей\n\nМожет не работать, если:\n• Cookies просрочены\n• Используются недопустимые Cookies\n• API субтитров YouTube больше не проверяет cookies"</string>
     <string name="revanced_settings_export_title">"Экспорт настроек"</string>
@@ -2609,9 +2877,22 @@
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Режим повтора"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Выбор скорости"</string>
     <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Закадровый перевод"</string>
+    <string name="revanced_shorts_download_flyout_title">"Скачать"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Неверная версия подмены: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Версия приложения будет подменена на более раннюю\n\nЭто изменит внешний вид и функции приложения, но могут возникнуть неизвестные побочные эффекты\n\nЕсли позже функция будет отключена, рекомендуется очистить данные приложения, чтобы предотвратить ошибки интерфейса"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Используется больше ресурсов для обработки шаблона n-sig, видео запускается медленнее\n\nШаблон n-sig часто меняется на серверах YouTube, и просмотр может быть прерван, если регулярное выражение не найдет шаблон n-sig\n\nФункция в разработке, используйте только для отладки"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• Воспроизведение может закончиться на 1 секунду раньше"</string>
+    <string name="revanced_spoof_video_streams_about_js">"Если деобфускация не удастся, воспроизведение может не работать"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"Меню \"Звуковая дорожка\" отсутствует"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• Отсутствует видеокодек AV1"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Принудительная оригинальная звуковая дорожка недоступна"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• Режим погружения 360° VR недоступен"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Постоянный уровень громкости недоступен"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Требуется вход в Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Включение этой опции может использовать программное декодирование AV1\n\nВоспроизведение видео с AV1 может прерываться или пропускать кадры"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"В данный момент выполнен вход в \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Выйти"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Выключение этой настройки может привести к возникновению проблем с воспроизведением"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Авто"</string>
     <string name="revanced_swipe_zone_label_brightness">"Яркость"</string>
     <string name="revanced_swipe_zone_label_seek">"Искать"</string>
@@ -2622,10 +2903,25 @@
     <string name="revanced_transcript_cookies_dialog_message">"Авторизация\n═══════════════\n1. Нажмите \"Авторизация\"\", чтобы открыть страницу входа в WebView\n2. Войдите в свою учётную запись Google\n3. Проиграйте любое видео с поддержкой авто-перевода субтитров\n4. Включите автоматический перевод субтитров и проверьте, работает ли он\n4-1. Если авто-перевод субтитров не работает, переключитесь на другое видео с поддержкой авто-перевода субтитров и повторите шаг 4\n5. Нажмите три точки на панели инструментов, чтобы открыть контекстное меню\n6. Нажмите \"Получить файлы куки\"\n7. Нажмите \"Копировать\", чтобы скопировать файлы куки\n8. Закройте WebView и вставьте скопированные файлы куки в настройки \"Расшифровки куки\"\n\nБез авторизации\n═══════════════\n1. Нажмите \"Без авторизации\", чтобы открыть видео в WebView\n2. Проиграйте видео не менее 3 секунд\n3. Нажмите три точки на панели инструментов, чтобы открыть контекстное меню\n4. Нажмите \"Получить файлы куки\"\n5. Нажмите \"Копировать\", чтобы скопировать файлы куки\n6. Закройте WebView и вставьте скопированные файлы куки в настройки \"Файлы куки для расшифровки\"\n\nОтказ от ответственности:\nФайлы куки, созданные без авторизации, могут не работать или потребуется время, чтобы стать доступными для API Transcript"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Без авторизации"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Экспорт расшифровок куки"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Ограничение: классические макеты возвращаются к старому стилю наложения «Другие видео»"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Если эта настройка отключена, в старых видео могут отсутствовать варианты выбора качества"</string>
     <string name="revanced_vot_audio_proxy_title">"Проксировать аудио"</string>
     <string name="revanced_vot_auth_required">"Требуется авторизация. Добавьте Яндекс OAuth токен в настройках"</string>
+    <string name="revanced_vot_caption_language_title">"Язык"</string>
+    <string name="revanced_vot_cost_free">"Бесплатно"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> за 100 часов видео"</string>
+    <string name="revanced_vot_dialog_title">"Перевод озвучивания"</string>
     <string name="revanced_vot_enabled_title">"Перевод озвучивания"</string>
+    <string name="revanced_vot_export_api_key_warning">"В ваших настройках содержится ключ API OpenRouter\n\nВашим ключом API ни с кем делиться нельзя. Любой, у кого есть доступ к нему, может использовать ваши кредиты OpenRouter"</string>
+    <string name="revanced_vot_http_error_message">"Служба перевода вернула ошибку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ваш IP-адрес, вероятно, был ограничен по скорости на срок до 24 часов\n\nЧтобы продолжить использовать переводы, переключитесь на другого поставщика перевода в настройках или используйте VPN"</string>
+    <string name="revanced_vot_http_error_title">"Перевод недоступен"</string>
     <string name="revanced_vot_live_voices_unavailable">"Живые голоса недоступны, используем обычные"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Максимальная скорость речи"</string>
+    <string name="revanced_vot_mymemory_error">"Сбой перевода MyMemory (статус <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Вы использовали сегодняшнюю бесплатную квоту перевода MyMemory (5000 символов). Добавьте адрес электронной почты MyMemory в настройках, чтобы увеличить ежедневный лимит до 50 000 символов, или переключитесь на другую службу перевода"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Вы использовали сегодняшнюю квоту перевода MyMemory (50 000 символов). Переключитесь на другую службу перевода или попробуйте снова завтра"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Следующий будет доступен <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"Достигнут ежедневный лимит MyMemory"</string>
     <string name="revanced_vot_oauth_account_management_title">"Яндекс OAuth токен"</string>
     <string name="revanced_vot_oauth_auth_method_message">"Выберите способ авторизации"</string>
     <string name="revanced_vot_oauth_auth_method_title">"Авторизация Яндекс"</string>
@@ -2638,6 +2934,13 @@
     <string name="revanced_vot_oauth_signed_in_expires">"Вы вошли как <xliff:g id="arg1">%1$s</xliff:g> (истекает через <xliff:g id="arg2">%2$d</xliff:g> дн.)"</string>
     <string name="revanced_vot_oauth_signed_in_summary">"Вошли как <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_oauth_switch_token_button">"Ввести другой токен"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Ваш кредитный лимит OpenRouter исчерпан. Пополните свой баланс или увеличьте лимит расходов ключа на OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Достигнут кредитный лимит OpenRouter"</string>
+    <string name="revanced_vot_openrouter_error">"Сбой перевода OpenRouter (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"Модель OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Введите свой ключ API OpenRouter в настройках, прежде чем выбирать этого поставщика"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter не настроен"</string>
+    <string name="revanced_vot_openrouter_open_website">"Открыть OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Громкость оригинального аудио"</string>
     <string name="revanced_vot_playback_error">"Не удалось воспроизвести аудио перевода"</string>
     <string name="revanced_vot_proxy_url_fetch_failed">"Ошибка получения хоста прокси VOT worker"</string>
@@ -2650,10 +2953,17 @@
     <string name="revanced_vot_stream_waiting">"Ожидание… ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_stream_waiting_status">"Перевод всё ещё обрабатывается…"</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> сек"</string>
+    <string name="revanced_vot_translation_service_title">"Поставщик перевода"</string>
     <string name="revanced_vot_translation_volume_title">"Громкость перевода"</string>
+    <string name="revanced_vot_tts_system">"Системная"</string>
+    <string name="revanced_vot_tts_voice_type">"Голос"</string>
     <string name="revanced_vot_unavailable_live">"Перевод недоступен для стримов"</string>
     <string name="revanced_vot_unavailable_same_language">"Аудио видео уже на выбранном языке"</string>
     <string name="revanced_vot_unavailable_too_long">"Видео слишком длинное для перевода (макс. 4 часа)"</string>
+    <string name="revanced_vot_voice_gender_female">"Женский"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Мультиязычный женский"</string>
+    <string name="revanced_vot_voice_gender_male">"Мужской"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Мультиязычный мужской"</string>
     <string name="revanced_vot_voice_style_live">"Живые голоса"</string>
     <string name="revanced_vot_voice_style_standard">"Обычные голоса"</string>
     <string name="revanced_vot_voice_style_title">"Вид озвучки"</string>
@@ -2696,6 +3006,35 @@
     <string name="revanced_yandex_status_subs_found">"Субтитры найдены, загрузка..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"Транскрипция отложена"</string>
     <string name="revanced_yandex_status_youtube_specific">"Обработка аудиозапроса YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1"> %1$s </xliff:g> из <xliff:g id="arg2"> %2$s </xliff:g></string>
+    <string name="rvx_export_cancelled">Экспорт отменен. <xliff:g id="arg1">%1$d</xliff:g> из <xliff:g id="arg2">%2$d</xliff:g> записей были сохранены в месте назначения</string>
+    <string name="rvx_export_cancelling">Отмена… Обработано <xliff:g id="arg1"> %1$d </xliff:g> из <xliff:g id="arg2"> %2$d </xliff:g> <xliff:g id="arg3"> записей · %3$d </xliff:g> экспортировано</string>
+    <string name="rvx_export_choose_folder">Выбрать папку</string>
+    <string name="rvx_export_cleanup_failed">Провайдер не смог удалить неполные элементы: <xliff:g id="arg1">, %1$d, </xliff:g>. Проверьте место назначения</string>
+    <string name="rvx_export_complete">Экспорт завершен: <xliff:g id="arg1"> %1$d </xliff:g> из <xliff:g id="arg2"> %2$d </xliff:g> записей</string>
+    <string name="rvx_export_destination_failed">Папка стала недоступна или в неё невозможно было записать данные. Были экспортированы <xliff:g id="arg1">%1$d</xliff:g> из <xliff:g id="arg2">%2$d</xliff:g> записей. Выберите папку, чтобы начать заново; готовые копии не будут удалены</string>
+    <string name="rvx_export_file">Экспорт файла</string>
+    <string name="rvx_export_folder">Папка: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">Экспорт был прерван. Запустите его заново из папки «Загрузки»</string>
+    <string name="rvx_export_list_failed">Не удалось прочитать файлы устройства</string>
+    <string name="rvx_export_loading">Поиск опубликованных файлов устройства…</string>
+    <string name="rvx_export_lookup_failed">Не удалось прочитать информацию о плейлисте. Проверьте ссылку и подключение к Интернету</string>
+    <string name="rvx_export_lookup_message">Если плейлист отсутствует в этом списке, введите его ссылку или ID. При этом порядок воспроизведения будет определён онлайн, и будут экспортированы только те файлы, которые уже находятся в папке «Загрузки»</string>
+    <string name="rvx_export_lookup_playlist">Поиск плейлиста по ссылке</string>
+    <string name="rvx_export_missing">Исходные файлы недоступны: записи <xliff:g id="arg1">, %1$d и </xliff:g></string>
+    <string name="rvx_export_no_files">Для экспорта нет доступных опубликованных файлов устройств</string>
+    <string name="rvx_export_no_grant">Отсутствует разрешение на доступ к папке. Выберите папку с правом записи заново</string>
+    <string name="rvx_export_no_playlists">Для экспорта недоступны плейлисты с опубликованными файлами устройства</string>
+    <string name="rvx_export_no_sources">Файлы не экспортированы (<xliff:g id="arg1"> %1$d </xliff:g> из <xliff:g id="arg2"> %2$d </xliff:g></string>
+    <string name="rvx_export_partial">Частичный экспорт: <xliff:g id="arg1"> %1$d </xliff:g> из <xliff:g id="arg2"> %2$d </xliff:g> записей</string>
+    <string name="rvx_export_picker_failed">Не удалось открыть системный выбор папок</string>
+    <string name="rvx_export_picking">Выберите папку с правами на запись в окне выбора файлов</string>
+    <string name="rvx_export_playlist">Экспорт плейлиста</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1"> %1$s </xliff:g> (<xliff:g id="arg2"> %2$d </xliff:g> записи)</string>
+    <string name="rvx_export_playlist_not_written">Плейлист M3U8 не был записан</string>
+    <string name="rvx_export_progress">Обработано <xliff:g id="arg1">%1$d</xliff:g> из <xliff:g id="arg2">%2$d</xliff:g> записей · <xliff:g id="arg3">%3$d</xliff:g> экспортировано</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> записей для копирования. Исходные файлы остаются на месте</string>
+    <string name="rvx_export_use_previous">Использовать предыдущую папку</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike возвращает счётчики дизлайков, которые YouTube скрыл в 2021 году. Счётчики берутся из данных, архивированных до удаления, и оцениваются для новых видео на основе голосов пользователей, поэтому они приблизительны и обновляются каждые несколько дней
 
@@ -2720,6 +3059,7 @@
     <string name="ryd_toast_on_connection_error_summary">Всплывающее уведомление при недоступности Return YouTube Dislike показано</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Всплывающее уведомление при недоступности Return YouTube Dislike скрыто"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Всплывающее уведомление при недоступности Return YouTube Dislike показано"</string>
+    <string name="ryd_user_id">Идентификатор пользователя Ryd</string>
     <string name="sanitize_comments_category_bar">Очистить панель категорий</string>
     <string name="sanitize_comments_category_bar_summary">Кнопки категорий, кроме \'Самые популярные\' и \'Самые новые\', скрыты на панели категорий комментариев</string>
     <string name="sanitize_comments_category_bar_summary_off">"Кнопки категорий показаны на панели категорий комментариев"</string>
@@ -2789,6 +3129,8 @@
     <string name="sb_category_sponsor_color">Спонсорская реклама</string>
     <string name="sb_category_sponsor_color_summary">Рекламные интеграции, реферальные ссылки и прямая реклама. Не для саморекламы или рекомендаций различных событий/создателей/сайтов/продуктов, которые нравятся автору видео</string>
     <string name="sb_category_sponsor_summary">Рекламные интеграции, реферальные ссылки и прямая реклама. Не для саморекламы или рекомендаций различных событий/создателей/сайтов/продуктов, которые нравятся автору видео</string>
+    <string name="sb_category_unsubmitted">Категория Sb: не отправлено</string>
+    <string name="sb_category_unsubmitted_color">Цвет категории Sb, не отправленной на рассмотрение</string>
     <string name="sb_compact_skip_button">Стиль кнопки пропуска</string>
     <string name="sb_compact_skip_button_summary">Кнопка пропуска стилизована для минимальной ширины</string>
     <string name="sb_compact_skip_button_summary_off">"Кнопка пропуска стилизована для лучшего внешнего вида"</string>
@@ -2803,12 +3145,18 @@
     <string name="sb_enabled_summary">SponsorBlock – это краудсорсинговая система для пропуска раздражающих фрагментов видео YouTube</string>
     <string name="sb_guidelines">Рекомендации по отправке</string>
     <string name="sb_guidelines_summary">Инструкция содержит правила и советы по созданию новых сегментов</string>
+    <string name="sb_hide_export_warning">Скрыть предупреждение об экспорте</string>
     <string name="sb_import_export">Импорт/экспорт настроек</string>
     <string name="sb_import_export_summary">Ваша JSON конфигурация SponsorBlock, которая может быть импортирована или экспортирована в ReVanced и другие платформы SponsorBlock</string>
+    <string name="sb_last_vip_check">Последняя проверка статуса VIP-пользователя</string>
+    <string name="sb_local_time_saved_milliseconds">Sb — время в местном формате, сохраненное в миллисекундах</string>
+    <string name="sb_local_time_saved_number_segments">Sb — количество сегментов, сохраненных в местном времени</string>
+    <string name="sb_new_segment_panel_position">Sb — положение панели нового сегмента</string>
     <string name="sb_offline_segments">Офлайн-сегменты</string>
     <string name="sb_offline_segments_summary">Сохранять сегменты SponsorBlock для скачанных видео</string>
     <string name="sb_private_user_id">Ваш идентификатор пользователя</string>
     <string name="sb_private_user_id_summary">Тот же идентификатор пользователя, что и в SponsorBlock. Его следует держать в секрете. Это как пароль, им нельзя делиться с кем-либо. Если кто-то получит его, он сможет выдать себя за вас</string>
+    <string name="sb_seen_guidelines">См. рекомендации по использованию символов «Sb»</string>
     <string name="sb_segment_min_duration">Минимальная продолжительность сегмента</string>
     <string name="sb_segment_min_duration_summary">Сегменты короче данного значения (в секундах) не будут показаны или пропущены</string>
     <string name="sb_skip_automatically">Пропускать автоматически</string>
@@ -2845,6 +3193,7 @@
     <string name="sb_track_skip_count_summary">Это позволяет системе лидеров SponsorBlock знать, сколько времени было сэкономлено. Сообщение отправляется на сервер каждый раз при пропуске сегмента</string>
     <string name="sb_track_skip_count_summary_off">"Подсчет количества пропусков отключен"</string>
     <string name="sb_track_skip_count_summary_on">"Это позволяет системе лидеров SponsorBlock знать, сколько времени было сэкономлено. Сообщение отправляется на сервер каждый раз при пропуске сегмента"</string>
+    <string name="sb_user_is_vip">Пользователь Sb является VIP-пользователем</string>
     <string name="sb_video_length_without_segments">Показать длительность видео без сегментов</string>
     <string name="sb_video_length_without_segments_summary">Длина видео без учета всех сегментов показана на полосе прогресса</string>
     <string name="sb_video_length_without_segments_summary_off">"Полная длительность видео показана"</string>
@@ -2863,18 +3212,17 @@
     <string name="secondary_caption_language_dialog">Второй язык субтитров</string>
     <string name="secondary_caption_language_summary">Отображает второй язык вместе с субтитрами и добавляет переключатель «Двуязычные субтитры» в меню субтитров</string>
     <string name="section_about_title">О \"Вернуть YouTube Dislike\"</string>
-    <string name="section_morphe_aislist_submit_category_title">Пожаловаться на AI-каналы</string>
-    <string name="section_morphe_captions_screen_title">Субтитры</string>
-    <string name="section_morphe_dearrow_submitting_title">Отправка названий и миниатюр</string>
-    <string name="section_morphe_explore_menu_screen_title">Меню «Навигатор»</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Черный список: высокая уверенность</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Список предупреждений: умеренная уверенность</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Перевод живого чата</string>
-    <string name="section_morphe_post_buttons_screen_title">Кнопки публикации</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Подмена видеопотоков</string>
+    <string name="section_revanced_aislist_submit_category_title">Пожаловаться на AI-каналы</string>
+    <string name="section_revanced_captions_screen_title">Субтитры</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Кастомный фильтр</string>
+    <string name="section_revanced_dearrow_submitting_title">Отправка названий и миниатюр</string>
+    <string name="section_revanced_explore_menu_screen_title">Меню «Навигатор»</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Черный список: высокая уверенность</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Список предупреждений: умеренная уверенность</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Перевод живого чата</string>
     <string name="section_revanced_overlay_button">Компоненты в плеере</string>
+    <string name="section_revanced_post_buttons_screen_title">Кнопки публикации</string>
     <string name="section_revanced_preference_category_action_buttons">Кнопки действий</string>
     <string name="section_revanced_preference_category_additional_settings">Дополнительные настройки</string>
     <string name="section_revanced_preference_category_animation_feedback">Анимация / Обратная связь</string>
@@ -2924,6 +3272,7 @@
     <string name="section_revanced_preference_screen_watch_history_title">История просмотра</string>
     <string name="section_revanced_sb_stats">Статистика</string>
     <string name="section_revanced_search_settings_category_title">Настройки поиска</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Подмена видеопотоков</string>
     <string name="section_sb_appearance_title">Внешний вид</string>
     <string name="section_sb_create_segment_title">Создание новых сегментов</string>
     <string name="section_sb_diff_segments_title">Изменить поведение сегмента</string>
@@ -2938,6 +3287,8 @@
     <string name="set_transcript_cookies_summary_off">"Расшифровки куки не установлены"</string>
     <string name="set_transcript_cookies_summary_on">"Расшифровки куки установлены"</string>
     <string name="settings_menu_filter">Фильтр меню настроек</string>
+    <string name="settings_menu_filter_discovered">Обнаружен фильтр меню настроек</string>
+    <string name="settings_menu_filter_strings">Строки фильтра меню настроек</string>
     <string name="settings_menu_filter_summary">Скрыть элементы на экране настроек приложения, основываясь на их видимом имени</string>
     <string name="shorts_autoplay">Режим повтора</string>
     <string name="shorts_autoplay_background">Автовоспроизведение в фоновом режиме</string>
@@ -3017,6 +3368,7 @@
     <string name="show_video_title_section_summary">"Показывает секцию заголовка видео в полноэкранном режиме
 
 Ограничение: заголовок видео исчезает при нажатии"</string>
+    <string name="show_watch_later_button">Показать кнопку «Посмотреть позже»</string>
     <string name="skip_autoplay_countdown">Задержка автопросмотра</string>
     <string name="skip_autoplay_countdown_summary">Задержка автовоспроизведения следующего видео отключена</string>
     <string name="skip_autoplay_countdown_summary_off">"Задержка автовоспроизведения следующего видео включена"</string>
@@ -3025,8 +3377,14 @@
     <string name="speed_overlay_value_summary">Значение от 0 до 8.0</string>
     <string name="splash_screen_animation_style">Анимация запуска</string>
     <string name="splash_screen_animation_style_disabled">Отключено</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">30 кадров в секунду, чёрно-белое</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 кадров в секунду, пять секунд</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 кадров в секунду, одна секунда</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 кадров в секунду, две секунды</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Монохромная</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 кадров в секунду, пять секунд</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Цветной</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 кадров в секунду, две секунды</string>
     <string name="spoof_app_version">Подменить версию приложения</string>
     <string name="spoof_app_version_summary">Версия приложения подменена</string>
     <string name="spoof_app_version_summary_off">"Версия приложения не подменена"</string>
@@ -3063,6 +3421,7 @@
     <string name="swipe_brightness_summary">"Регулировка яркости жестом включена
 
 Изменяйте яркость  вертикальным жестом по левой стороне экрана"</string>
+    <string name="swipe_brightness_value">Значение яркости при смахивании</string>
     <string name="swipe_delay">Задержка жестов пролистывания</string>
     <string name="swipe_delay_summary">Задержка в миллисекундах перед распознаванием горизонтального пролистывания. Увеличьте это значение, если оно мешает масштабированию с помощью сведением или разведением пальцев</string>
     <string name="swipe_haptic_feedback">Включить виброотклик при жестах</string>
@@ -3179,6 +3538,7 @@
     <string name="theme_entry_pale_green">Бледно-зеленая</string>
     <string name="theme_entry_pale_yellow">Бледно-желтая</string>
     <string name="theme_entry_white">Белая</string>
+    <string name="theme_last_used_dark_mode">Последний использованный темный режим темы</string>
     <string name="thumbnail_preview">Включить миниатюры на полосе прокрутки</string>
     <string name="thumbnail_preview_summary">Показывает миниатюру видео во время перетаскивания полосы прокрутки</string>
     <string name="transcript_cookies">Расшифровки куки</string>
@@ -3221,9 +3581,11 @@
     <string name="vot_enabled_summary_off">"Закадровый перевод Яндекс выключен"</string>
     <string name="vot_enabled_summary_on">"Закадровый перевод Яндекс включён"</string>
     <string name="vot_lang_auto">Автоопределение</string>
+    <string name="vot_oauth_display_name">Отображаемое имя OAuth</string>
     <string name="vot_oauth_sign_in">Яндекс OAuth токен</string>
     <string name="vot_oauth_sign_in_summary">Необходим для живых голосов</string>
     <string name="vot_oauth_token">Яндекс OAuth токен</string>
+    <string name="vot_oauth_token_expires_at">Срок действия токена OAuth Vot истекает в</string>
     <string name="vot_oauth_token_summary">Необходим для живых голосов</string>
     <string name="vot_original_audio_volume">Громкость оригинального аудио</string>
     <string name="vot_original_audio_volume_summary">Громкость оригинального звука YouTube во время воспроизведения перевода</string>
@@ -3253,6 +3615,8 @@
     <string name="webview_summary">Откройте WebView для получения куки</string>
     <string name="whitelist_settings">\"Белый список\" канала</string>
     <string name="whitelist_settings_summary">Управление каналами в белом списке</string>
+    <string name="window_above_navigation_bar">Окно над панелью навигации</string>
+    <string name="window_below_status_bar">Окно под строкой состояния</string>
     <string name="yandex_transcribe_subtitles">Транскрибация видео Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Язык транскрибации Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">Yandex может транскрибировать видео с любого языка, но вывод доступен только на английском (en) и русском (ru)</string>

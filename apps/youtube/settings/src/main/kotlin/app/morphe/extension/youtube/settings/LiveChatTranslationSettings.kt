@@ -16,7 +16,7 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
     val liveChatTranslate by
         toggle(
             default = false,
-            key = "morphe_live_chat_translate",
+            key = "revanced_live_chat_translate",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateLanguage by
@@ -103,13 +103,13 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("ps", Verbatim("پښتو")),
                     Choice("ur", Verbatim("اردو")),
                 ),
-            key = "morphe_live_chat_translate_language",
+            key = "revanced_live_chat_translate_language",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateExclude by
         text(
             default = "",
-            key = "morphe_live_chat_translate_exclude",
+            key = "revanced_live_chat_translate_exclude",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
@@ -121,20 +121,20 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("GOOGLE", YouTubeSettingsStrings.liveChatTranslateProviderGoogle),
                     Choice("DEEPL", YouTubeSettingsStrings.liveChatTranslateProviderDeepl),
                 ),
-            key = "morphe_live_chat_translate_provider",
+            key = "revanced_live_chat_translate_provider",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateDeeplApiKey by
         text(
             default = "",
-            key = "morphe_live_chat_translate_deepl_api_key",
+            key = "revanced_live_chat_translate_deepl_api_key",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
     val liveChatTranslateCopyButton by
         toggle(
             default = false,
-            key = "morphe_live_chat_translate_copy_button",
+            key = "revanced_live_chat_translate_copy_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateStyle by
@@ -146,31 +146,31 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("ORIGINAL_AND_TRANSLATED", YouTubeSettingsStrings.liveChatTranslateStyleOriginalAndTranslated),
                     Choice("TRANSLATED_AND_ORIGINAL", YouTubeSettingsStrings.liveChatTranslateStyleTranslatedAndOriginal),
                 ),
-            key = "morphe_live_chat_translate_style",
+            key = "revanced_live_chat_translate_style",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateBold by
         toggle(
             default = false,
-            key = "morphe_live_chat_translate_bold",
+            key = "revanced_live_chat_translate_bold",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateUseColor by
         toggle(
             default = true,
-            key = "morphe_live_chat_translate_use_color",
+            key = "revanced_live_chat_translate_use_color",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateColor by
         color(
             default = 0xFF38BDF8,
-            key = "morphe_live_chat_translate_color",
+            key = "revanced_live_chat_translate_color",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val liveChatTranslateMaxLength by
         number(
             default = 500.0,
-            key = "morphe_live_chat_translate_max_length",
+            key = "revanced_live_chat_translate_max_length",
             slider = Slider(20.0, 500.0, 20.0, maxLabel = YouTubeSettingsStrings.liveChatTranslateMaxLengthNoLimit, dialog = true),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
@@ -184,10 +184,10 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("MEDIUM", YouTubeSettingsStrings.playbackBufferSizeMedium),
                     Choice("MAXIMUM", YouTubeSettingsStrings.playbackBufferSizeMaximum),
                 ),
-            key = "morphe_playback_buffer_size",
-            icon = PreferenceIcons.icon("morphe_playback_buffer_size"),
+            key = "revanced_playback_buffer_size",
+            icon = PreferenceIcons.icon("revanced_playback_buffer_size"),
         )
-    val restoreOriginalTitles by toggle(default = false, key = "morphe_restore_original_titles")
+    val restoreOriginalTitles by toggle(default = false, key = "revanced_restore_original_titles")
     val spoofVideoStreamsClientType by
         choice(
             default = "TV_SABR",
@@ -215,16 +215,16 @@ object LiveChatTranslationSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("GET_CHANNEL_FROM_ID", YouTubeSettingsStrings.spoofVideoStreamsClientTypeGetChannelFromId),
                     Choice("SAVE_TO_WATCH_LATER", YouTubeSettingsStrings.spoofVideoStreamsClientTypeSaveToWatchLater),
                 ),
-            key = "morphe_spoof_video_streams_client_type",
+            key = "revanced_spoof_video_streams_client_type",
         )
-    val forceAvcCodec by toggle(default = false, key = "morphe_force_avc_codec")
-    val videoQualityPrioritize by toggle(default = true, key = "morphe_video_quality_prioritize")
+    val forceAvcCodec by toggle(default = false, key = "revanced_force_avc_codec")
+    val videoQualityPrioritize by toggle(default = true, key = "revanced_video_quality_prioritize")
     val debugSavePushNotifications by
         toggle(
             default = false,
-            key = "morphe_debug_save_push_notifications",
+            key = "revanced_debug_save_push_notifications",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("notification_key"),
         )
-    val spoofVideoStreamsAbout by note(key = "morphe_spoof_video_streams_about")
+    val spoofVideoStreamsAbout by note(key = "revanced_spoof_video_streams_about")
 }

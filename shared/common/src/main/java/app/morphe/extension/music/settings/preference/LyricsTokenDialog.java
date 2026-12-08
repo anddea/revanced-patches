@@ -97,27 +97,27 @@ public final class LyricsTokenDialog {
 
     public static LyricsTokenDialog apple(Context context) {
         return new LyricsTokenDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenDialogInstruction(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenDialogHint(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenToastSaved(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenToastCleared(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleMusicTokenToastInvalid(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenDialogInstruction(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenDialogHint(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenToastSaved(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenToastCleared(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleMusicTokenToastInvalid(),
                 LyricsSettings.appleMusicToken,
                 "https://music.apple.com",
                 false,
                 APPLE_VALIDATOR,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicAppleTokenOptionalHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicAppleTokenOptionalHint());
     }
 
     public static LyricsTokenDialog spotify(Context context) {
         LyricsTokenDialog preference = new LyricsTokenDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenDialogInstruction(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenDialogHint(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenToastSaved(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenToastCleared(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicSpotifyTokenToastInvalid(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenDialogInstruction(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenDialogHint(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenToastSaved(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenToastCleared(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicSpotifyTokenToastInvalid(),
                 LyricsSettings.spotifyToken,
                 "https://open.spotify.com",
                 false,
@@ -129,12 +129,12 @@ public final class LyricsTokenDialog {
 
     public static LyricsTokenDialog youtube(Context context) {
         return new LyricsTokenDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesDialogInstruction(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesDialogHint(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesToastSaved(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesToastCleared(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicYoutubeCookiesToastInvalid(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesDialogInstruction(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesDialogHint(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesToastSaved(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesToastCleared(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicYoutubeCookiesToastInvalid(),
                 LyricsSettings.lyricsCaptionCookies,
                 "https://youtube.com",
                 true,
@@ -144,12 +144,12 @@ public final class LyricsTokenDialog {
 
     public static LyricsTokenDialog deezer(Context context) {
         return new LyricsTokenDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlDialogInstruction(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlDialogHint(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlToastSaved(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlToastCleared(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDeezerArlToastInvalid(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlDialogInstruction(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlDialogHint(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlToastSaved(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlToastCleared(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDeezerArlToastInvalid(),
                 LyricsSettings.deezerArl,
                 "https://www.deezer.com",
                 false,
@@ -159,17 +159,17 @@ public final class LyricsTokenDialog {
 
     public static LyricsTokenDialog musixmatch(Context context) {
         LyricsTokenDialog preference = new LyricsTokenDialog(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenDialogInstruction(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenDialogHint(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenToastSaved(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenToastCleared(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenToastInvalid(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenDialogInstruction(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenDialogHint(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenToastSaved(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenToastCleared(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenToastInvalid(),
                 LyricsSettings.musixmatchToken,
                 "https://www.musixmatch.com",
                 false,
                 MusixmatchProvider::validateToken,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMusixmatchTokenOptionalHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMusixmatchTokenOptionalHint());
         preference.onTokenChanged = MusixmatchProvider::invalidateToken;
         return preference;
     }
@@ -238,7 +238,7 @@ public final class LyricsTokenDialog {
                 titleText,
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> {
                     String token = tokenInput.getText().toString().trim();
                     if (token.isEmpty()) {
@@ -266,7 +266,7 @@ public final class LyricsTokenDialog {
                     }
                 },
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicScrobblingLogOut(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicScrobblingLogOut(),
                 configured ? () -> {
                     clearToken();
                     Utils.showToastShort(toastCleared);
@@ -280,7 +280,7 @@ public final class LyricsTokenDialog {
 
         if (getTokenUrl != null) {
             Button getTokenBtn = CustomDialog.createButton(context, null,
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicTokenDialogGetToken(),
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicTokenDialogGetToken(),
                     () -> ThemedInput.openInBrowser(context, getTokenUrl, "Get token button"),
                     false, false);
 

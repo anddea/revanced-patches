@@ -1,7 +1,6 @@
 package app.morphe.patches.youtube.utils.engagement
 
 import app.morphe.extension.youtube.patches.ads.bindings.AdsPatch
-import app.morphe.extension.youtube.patches.player.bindings.PlayerPatch
 import app.morphe.extension.youtube.shared.bindings.EngagementPanel
 import app.morphe.patches.shared.inMorpheOrder
 import app.morphe.patches.youtube.utils.extension.sharedExtensionPatch
@@ -29,7 +28,7 @@ private class PanelIdHook(val hook: ExtMethod, val hide: CodeScope.(panelId: Val
 
 private val panelIdHooks = RunList<PanelIdHook>()
 
-private val morpheOrder = listOf(PlayerPatch.disableAutoPlayerPopupPanel, AdsPatch.hidePlayerPopupAds)
+private val morpheOrder = listOf(AdsPatch.hidePlayerPopupAds)
 
 val engagementPanelHookPatch = patch {
     dependsOn(

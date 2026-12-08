@@ -44,8 +44,8 @@ internal val saveToWatchLaterButtonResourcePatch = patch {
         resources.copyResources(
             "youtube/savetowatchlaterbutton/default",
             "drawable",
-            "morphe_save_to_watch_later_button.xml",
-            "morphe_save_to_watch_later_button_bold.xml",
+            "revanced_save_to_watch_later_button.xml",
+            "revanced_save_to_watch_later_button_bold.xml",
         )
     }
 }
@@ -78,8 +78,8 @@ val saveToWatchLaterButtonPatch = patch(SAVE_TO_WATCH_LATER.title) {
     afterDependents {
         addTopControl(
             "youtube/savetowatchlaterbutton/shared",
-            "@+id/morphe_save_to_watch_later_button",
-            "@+id/morphe_save_to_watch_later_button",
+            "@+id/revanced_save_to_watch_later_button",
+            "@+id/revanced_save_to_watch_later_button",
         )
     }
 }

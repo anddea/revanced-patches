@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/4316
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Modified by lavinhoque33, 2026-11-19.
  */
 
 package app.morphe.extension.shared.spoof;
@@ -73,18 +74,20 @@ public final class SabrRequestBody {
 
     /**
      * Replaces the client of the request, and the PoToken of the app with the PoToken of the client.
-     * The other fields are kept as they are.
+     * The other fields are kept as they are, and a streaming config or streamer context the request lacks is added.
      *
      * @param poToken         PoToken of the client, or null if the client has none.
-     * @param sabrContexts    SABR contexts the request must send back, or null if the client has none.
+     * @param contexts        SABR contexts the request must send back, or null if the client has none.
      * @param ustreamerConfig Streaming config of the session of the client, or null to keep the one of the app.
      */
     static byte[] replaceClientInfo(byte[] body, byte[] clientInfo, @Nullable byte[] poToken,
-                                    @Nullable SabrContexts.ToSend sabrContexts,
+                                    @Nullable SabrContexts.ToSend contexts,
                                     @Nullable byte[] ustreamerConfig) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(body.length + clientInfo.length);
         CodedOutputStream output = CodedOutputStream.newInstance(bytes);
         CodedInputStream input = CodedInputStream.newInstance(body);
+        boolean contextWritten = false;
+        boolean configWritten = false;
         while (true) {
             final int start = input.getTotalBytesRead();
             final int tag = input.readTag();
@@ -93,13 +96,22 @@ public final class SabrRequestBody {
             }
             if (isMessageField(tag, REQUEST_STREAMER_CONTEXT_FIELD)) {
                 output.writeByteArray(REQUEST_STREAMER_CONTEXT_FIELD,
-                        replaceStreamerContextClient(input.readByteArray(), clientInfo, poToken, sabrContexts));
+                        replaceStreamerContextClient(input.readByteArray(), clientInfo, poToken, contexts));
+                contextWritten = true;
             } else if (ustreamerConfig != null && isMessageField(tag, REQUEST_USTREAMER_CONFIG_FIELD)) {
                 input.skipField(tag);
                 output.writeByteArray(REQUEST_USTREAMER_CONFIG_FIELD, ustreamerConfig);
+                configWritten = true;
             } else {
                 copyField(body, start, input, tag, output);
             }
+        }
+        if (ustreamerConfig != null && !configWritten) {
+            output.writeByteArray(REQUEST_USTREAMER_CONFIG_FIELD, ustreamerConfig);
+        }
+        if (poToken != null && !contextWritten) {
+            output.writeByteArray(REQUEST_STREAMER_CONTEXT_FIELD,
+                    replaceStreamerContextClient(new byte[0], clientInfo, poToken, contexts));
         }
         output.flush();
         return bytes.toByteArray();
@@ -107,7 +119,7 @@ public final class SabrRequestBody {
 
     private static byte[] replaceStreamerContextClient(byte[] streamerContext, byte[] clientInfo,
                                                        @Nullable byte[] poToken,
-                                                       @Nullable SabrContexts.ToSend sabrContexts) throws IOException {
+                                                       @Nullable SabrContexts.ToSend contexts) throws IOException {
         ByteArrayOutputStream bytes = new ByteArrayOutputStream(streamerContext.length + clientInfo.length);
         CodedOutputStream output = CodedOutputStream.newInstance(bytes);
         CodedInputStream input = CodedInputStream.newInstance(streamerContext);
@@ -126,7 +138,7 @@ public final class SabrRequestBody {
                     clientInfoWritten = true;
                 }
             } else if (field == STREAMER_CONTEXT_PO_TOKEN_FIELD
-                    || (sabrContexts != null && (field == SabrContexts.STREAMER_CONTEXT_SABR_CONTEXTS_FIELD
+                    || (contexts != null && (field == SabrContexts.STREAMER_CONTEXT_SABR_CONTEXTS_FIELD
                     || field == SabrContexts.STREAMER_CONTEXT_UNSENT_SABR_CONTEXTS_FIELD))) {
                 input.skipField(tag);
             } else {
@@ -139,11 +151,11 @@ public final class SabrRequestBody {
         if (poToken != null) {
             output.writeByteArray(STREAMER_CONTEXT_PO_TOKEN_FIELD, poToken);
         }
-        if (sabrContexts != null) {
-            for (byte[] sabrContext : sabrContexts.contexts()) {
-                output.writeByteArray(SabrContexts.STREAMER_CONTEXT_SABR_CONTEXTS_FIELD, sabrContext);
+        if (contexts != null) {
+            for (byte[] context : contexts.contexts()) {
+                output.writeByteArray(SabrContexts.STREAMER_CONTEXT_SABR_CONTEXTS_FIELD, context);
             }
-            for (int type : sabrContexts.unsentTypes()) {
+            for (int type : contexts.unsentTypes()) {
                 output.writeInt32(SabrContexts.STREAMER_CONTEXT_UNSENT_SABR_CONTEXTS_FIELD, type);
             }
         }

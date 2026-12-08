@@ -101,46 +101,7 @@
     <string name="icon_custom">Користувацька</string>
     <string name="livestream_dvr">Увімкнути DVR для прямої трансляції</string>
     <string name="livestream_dvr_summary">Дозволяє перемотування у всіх прямих трансляціях, навіть тих, що зазвичай його обмежують</string>
-    <string name="morphe_app_refresh_rate_default">"Типова"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
-    <string name="morphe_app_refresh_rate_title">"Частота оновлення застосунку"</string>
-    <string name="morphe_glass_menus_screen_title">Скляні меню</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"Пункт меню \"Звукова доріжка\" приховано\n\nДля того, щоб пункт меню \"Звукова доріжка\" показувався, змініть клієнт \"Підміни відеопотоків\" на будь-який, окрім \"Android Studio\" або \"Android VR Downgraded\""</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Без обмежень"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Не вдається ввійти до VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Не вдається ввійти у VR, автентифікацію вебсайту не схвалено"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 тимчасово недоступний"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 тимчасово недоступний (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"Термін дії входу в \"Android VR\" закінчився, спробуйте ввійти у VR ще раз"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 тимчасово недоступний (тайм-аут API)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Недійсний токен входу у VR, спробуйте ввійти у VR ще раз"</string>
-    <string name="morphe_oauth2_toast_reset">"Ви вийшли з \"Android VR\""</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Вимкнено"</string>
-    <string name="morphe_potoken_provider_summary">"Виправляє проблеми з відтворенням за допомогою вбудованого провайдера PoToken (Експериментально) / Якщо ви користувач YouTube Premium, це налаштування може не знадобитися"</string>
-    <string name="morphe_potoken_provider_unavailable_summary">"Виправляє проблеми з відтворенням за допомогою вбудованого провайдера PoToken (Експериментально)\n​Щоб використовувати цю функцію, вимкніть \' Підміна відеопотоків \'"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Відкрийте екран стандартних налаштувань застосунку один раз, щоб заповнити список"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Фільтр меню налаштувань"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Не вдалося отримати жодних клієнтських потоків"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' потребує окремого входу. Натисніть тут, щоб продовжити"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код активації: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Натисніть \"Відкрити вебсайт\" нижче, щоб відкрити вебсайт \"Підключити пристрій\"\n2. Вставте з буфера обміну (або введіть) код активації, показаний вище\n3. Увійдіть до Google, за потреби. Якщо у вас є кілька облікових записів, виберіть цей обліковий запис YouTube\n4. Натисніть \"Дозволити доступ до YouTube VR\"\n5. Поверніться до застосунку після того, як побачите повідомлення \"Пристрій підключено\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Інструкції"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вхід в \"Android VR\" може виправити проблеми з відтворенням для деяких користувачів\n\nЩоб увійти, натисніть \"Продовжити\" нижче"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Вийти"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Увійти в \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Автентифікацію збережено\n\n• Налаштування RVX не імпортують/експортують автентифікацію Android VR\n• Якщо застосунок не використовується 6 місяців, Google видалить цю автентифікацію\n• Вам потрібно буде увійти знову, якщо ви зміните пароль Google або скасуєте реєстрацію цього пристрою в налаштуваннях Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Вхід виконано успішно"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Не вдалося створити код активації"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Необов\'язково: увійдіть на вебсайт YouTube, щоб відтворювати відео зі своїм обліковим записом. Натисніть тут, щоб продовжити"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Mobile Web\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Наразі ви ввійшли в \"Mobile Web\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\"Mobile Web\" відтворює відео без входу в обліковий запис або після входу на вебсайт YouTube\n\n• Після входу можна відтворювати відео, що потребують облікового запису, наприклад відео з віковими обмеженнями\n• Сторінка входу Google відкривається в цьому застосунку\n• Вхід використовується лише для отримання відео, які ви відтворюєте\n• Вхід зберігається лише на цьому пристрої\n\nЩоб увійти, натисніть \"Продовжити\" нижче"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Вхід у \"Mobile Web\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Вхід збережено\n\n• Налаштування RVX не імпортують і не експортують вхід у Mobile Web\n• Якщо Google завершить вхід, відео відтворюватимуться без входу, доки ви не увійдете знову\n• Вихід з облікового запису також виконає вихід із вебсайту YouTube на цьому пристрої"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Термін дії входу в \"Mobile Web\" минув, спробуйте ввійти в \"Mobile Web\" знову"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Вихід із \"Mobile Web\" виконано"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" недоступний. Встановіть або увімкніть його, щоб увійти"</string>
-    <string name="page_morphe_theme_settings_title">Налаштування теми</string>
+    <string name="page_revanced_theme_settings_title">Налаштування теми</string>
     <string name="potoken_provider">Провайдер PoToken</string>
     <string name="potoken_provider_summary">"Виправляє проблеми з відтворенням за допомогою вбудованого провайдера PoToken (Експериментально) / Якщо ви користувач YouTube Premium, це налаштування може не знадобитися"</string>
     <string name="replace_links_with_shortener">Змінити посилання для поширення на youtu.be</string>
@@ -164,6 +125,9 @@
 Натисніть щоб побачити як створити ключ API"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">Ключ YouTube Data API</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">Ключ розробника для використання YouTube Data API v3</string>
+    <string name="revanced_app_refresh_rate_default">"Типова"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="revanced_app_refresh_rate_title">"Частота оновлення застосунку"</string>
     <string name="revanced_confirm_user_dialog_title">"Впевнені, що бажаєте продовжити?"</string>
     <string name="revanced_debug_logs_clear_toast">"Журнали налагодження очищено"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Журнали налагодження скопійовано"</string>
@@ -173,6 +137,8 @@
     <string name="revanced_debug_logs_failed_to_export">"Не вдалося експортувати журнали налагодження: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Журнали налагодження не знайдено"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Повноекранну рекламу закрито"</string>
+    <string name="revanced_glass_menus_screen_title">Скляні меню</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"Пункт меню \"Звукова доріжка\" приховано\n\nДля того, щоб пункт меню \"Звукова доріжка\" показувався, змініть клієнт \"Підміни відеопотоків\" на будь-який, окрім \"Android Studio\" або \"Android VR Downgraded\""</string>
     <string name="revanced_language">Мова налаштувань RVX</string>
     <string name="revanced_language_am">Амхарська (አማርኛ)</string>
     <string name="revanced_language_ar">Арабська (العربية)</string>
@@ -232,6 +198,18 @@
     <string name="revanced_language_ur">Урду (اردو)</string>
     <string name="revanced_language_vi">В\'єтнамська (Tiếng Việt)</string>
     <string name="revanced_language_zh">Китайська (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Без обмежень"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Не вдається ввійти до VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Не вдається ввійти у VR, автентифікацію вебсайту не схвалено"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 тимчасово недоступний"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 тимчасово недоступний (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"Термін дії входу в \"Android VR\" закінчився, спробуйте ввійти у VR ще раз"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 тимчасово недоступний (тайм-аут API)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Недійсний токен входу у VR, спробуйте ввійти у VR ще раз"</string>
+    <string name="revanced_oauth2_toast_reset">"Ви вийшли з \"Android VR\""</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Вимкнено"</string>
+    <string name="revanced_potoken_provider_summary">"Виправляє проблеми з відтворенням за допомогою вбудованого провайдера PoToken (Експериментально) / Якщо ви користувач YouTube Premium, це налаштування може не знадобитися"</string>
+    <string name="revanced_potoken_provider_unavailable_summary">"Виправляє проблеми з відтворенням за допомогою вбудованого провайдера PoToken (Експериментально)\n​Щоб використовувати цю функцію, вимкніть \' Підміна відеопотоків \'"</string>
     <string name="revanced_queue_manager_queue">"Черга"</string>
     <string name="revanced_reset_to_default_toast">"Скинуто"</string>
     <string name="revanced_restart">"Перезапустити"</string>
@@ -240,11 +218,38 @@
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Перейдіть до &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Створення нового проекту&lt;/a&gt;.&lt;br&gt;2. Натисніть кнопку &lt;b&gt;CREATE&lt;/b&gt;.&lt;br&gt;3. Перейдіть до &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt;.&lt;br&gt;4. Натисніть кнопку &lt;b&gt;ENABLE&lt;/b&gt;.&lt;br&gt;5. Натисніть кнопку &lt;b&gt;CREATE CREDENTIALS&lt;/b&gt;.&lt;br&gt;6. Виберіть опцію &lt;b&gt;Public data&lt;/b&gt;.&lt;br&gt;7. Натисніть кнопку &lt;b&gt;NEXT&lt;/b&gt;.&lt;br&gt;8. Скопіюйте ключ API.&lt;br&gt;&lt;br&gt;※ Ключ API не можна поширювати, тому він не включений у Імпорт / Експорт налаштувань"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Створення ключа розробника YouTube Data API v3"</string>
     <string name="revanced_settings_import_copy">"Копіювати"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Відкрийте екран стандартних налаштувань застосунку один раз, щоб заповнити список"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Фільтр меню налаштувань"</string>
     <string name="revanced_settings_reset">"Скинути"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Код активації скопійовано в буфер обміну: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Не вдалося видати токен автентифікації"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Натисніть Скинути та спробуйте ще раз"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Токен автентифікації та код активації скинуто"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s кілька разів поспіль не спрацював, а %2$s спрацював
+
+Зробити %2$s типовим клієнтом?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Перемкнути</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Типовий клієнт не працює</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Не вдалося отримати жодних клієнтських потоків"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' потребує окремого входу. Натисніть тут, щоб продовжити"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Код активації: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Натисніть \"Відкрити вебсайт\" нижче, щоб відкрити вебсайт \"Підключити пристрій\"\n2. Вставте з буфера обміну (або введіть) код активації, показаний вище\n3. Увійдіть до Google, за потреби. Якщо у вас є кілька облікових записів, виберіть цей обліковий запис YouTube\n4. Натисніть \"Дозволити доступ до YouTube VR\"\n5. Поверніться до застосунку після того, як побачите повідомлення \"Пристрій підключено\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Інструкції"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вхід в \"Android VR\" може виправити проблеми з відтворенням для деяких користувачів\n\nЩоб увійти, натисніть \"Продовжити\" нижче"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Вийти"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Увійти в \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Автентифікацію збережено\n\n• Налаштування RVX не імпортують/експортують автентифікацію Android VR\n• Якщо застосунок не використовується 6 місяців, Google видалить цю автентифікацію\n• Вам потрібно буде увійти знову, якщо ви зміните пароль Google або скасуєте реєстрацію цього пристрою в налаштуваннях Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Вхід виконано успішно"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Не вдалося створити код активації"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Необов\'язково: увійдіть на вебсайт YouTube, щоб відтворювати відео зі своїм обліковим записом. Натисніть тут, щоб продовжити"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Mobile Web\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Наразі ви ввійшли в \"Mobile Web\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\"Mobile Web\" відтворює відео без входу в обліковий запис або після входу на вебсайт YouTube\n\n• Після входу можна відтворювати відео, що потребують облікового запису, наприклад відео з віковими обмеженнями\n• Сторінка входу Google відкривається в цьому застосунку\n• Вхід використовується лише для отримання відео, які ви відтворюєте\n• Вхід зберігається лише на цьому пристрої\n\nЩоб увійти, натисніть \"Продовжити\" нижче"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Вхід у \"Mobile Web\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Вхід збережено\n\n• Налаштування RVX не імпортують і не експортують вхід у Mobile Web\n• Якщо Google завершить вхід, відео відтворюватимуться без входу, доки ви не увійдете знову\n• Вихід з облікового запису також виконає вихід із вебсайту YouTube на цьому пристрої"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Термін дії входу в \"Mobile Web\" минув, спробуйте ввійти в \"Mobile Web\" знову"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Вихід із \"Mobile Web\" виконано"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" недоступний. Встановіть або увімкніть його, щоб увійти"</string>
     <string name="revanced_webview_cookies">"Куки"</string>
     <string name="revanced_webview_data_sync_id">"Ідентифікатор синхронізації даних"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> скопійовано в буфер обміну"</string>

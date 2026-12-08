@@ -91,43 +91,6 @@ Korlátozások: Nem vonatkozik a hozzászólásokra adott válaszokra"</string>
     <string name="icon_custom">Egyéni</string>
     <string name="livestream_dvr">Engedélyezze az élsőségi DVR-t</string>
     <string name="livestream_dvr_summary">Lehetővé teszi a keresést minden élő streamen, még azoknál is, amelyek normál esetben korlátozzák azt</string>
-    <string name="morphe_app_refresh_rate_default">"Alapértelmezett"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> képkocka/mp"</string>
-    <string name="morphe_app_refresh_rate_title">"Alkalmazás frissítési gyakorisága"</string>
-    <string name="morphe_glass_menus_screen_title">Üveges menük</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"\'Audio Track\' menü el van rejtve\n\nAz \'Audio Track\' menü megjelenítéséhez állítsa a \'Videóstream-ek megtévesztése\' beállítást bármely olyan kliensre, amely nem az \'Android Studio\' és nem az \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Nincs korlát"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Nem lehet bejelentkezni a VR-ba: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Nem lehet bejelentkezni a VR-ba, mert a webhely hitelesítését nem hagyták jóvá"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"Az OAuth2 átmenetileg nem elérhető"</string>
-    <string name="morphe_oauth2_connection_failure_status">"Az OAuth2 átmenetileg nem érhető el (státusz: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"\"Az Android VR-bejelentkezés lejárt, próbáld meg újra bejelentkezni a VR-ba\""</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"Az OAuth2 átmenetileg nem elérhető (az API időtúllépés miatt)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Érvénytelen VR bejelentkezési token, próbálja meg újra a bejelentkezést a VR-ba"</string>
-    <string name="morphe_oauth2_toast_reset">"Kijelentkezve az \"Android VR\" alkalmazásból"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Ki"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Nyissa meg a standard alkalmazásbeállítások képernyőjét egyszer a lista feltöltéséhez"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Beállítások menü szűrője"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Nem sikerült ügyfélfolyamokat lekérni"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"Az \'Android VR\' külön bejelentkezést igényel. Koppints ide a folytatáshoz"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Ennek a funkciónak a használatához állítsa az \'Alapértelmezett kliens\' beállítást \'Android VR\'-re"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Engedélykód: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Koppintson a lenti \"Weboldal megnyitása\" gombra, hogy megnyissa a \"Connect a device\" (Eszköz csatlakoztatása) weboldalt\n2. Illessze be a vágólapról (vagy gépelje be) a fent látható engedélykódot\n3. Ha kéri, jelentkezzen be a Google-fiókba. Ha több fiókja van, válassza ki ezt a YouTube-fiókot\n4. Koppintson az \"Allow YouTube VR\" (YouTube VR engedélyezése) gombra\n5. A \"Device connected\" (Eszköz csatlakoztatva) üzenet megjelenése után térjen vissza erre az alkalmazásra"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Utasítások"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Az \'Android VR\'-be való bejelentkezés egyes felhasználóknál megoldhatja a lejátszási problémákat\n\nA bejelentkezéshez nyomd meg lent a folytatást"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Kijelentkezés"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Bejelentkezés az \'Android VR\'-be"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Hitelesítés elmentve\n\n• A RVX-beállítások exportálása és importálása nem tartalmazza az Android VR-hitelesítést\n• Ha ez az alkalmazás 6 hónapig nem használatos, a Google eltávolítja a hitelesítést\n• Újra be kell jelentkeznie, ha megváltoztatja a Google-jelszavát, vagy eltávolítja ezt az eszközt a Google-beállításaiból"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Sikeresen bejelentkezett"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Az engedélykód kiállítása sikertelen"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Opcionális: jelentkezz be a YouTube weboldalára, hogy a fiókoddal játszass videókat. Koppints ide a folytatáshoz"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Ennek a funkciónak a használatához állítsa az \'Alapértelmezett kliens\' beállítást \'Mobil web\'-re"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Jelenleg a \'Mobil web\'-be van bejelentkezve"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"A \"Mobil web\" ki nem jelentkezett állapotban, vagy a YouTube weboldalára bejelentkezve játszítja le a videókat\n\n• Bejelentkezés esetén lejátszhatók azok a videók is, amelyekhez fiók szükséges, például a korlátozott korú videók\n• A Google bejelentkezési oldala ebben az alkalmazásban nyílik meg\n• A bejelentkezést csak a lejátszott videók lekérézésekéhez használjuk\n• A bejelentkezés csak ezen a készüléken zostanie mentve\n\nA bejelentkezéshez nyomd meg alul a folytatás gombot"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Jelentkezz be a \'Mobil web\'-be"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Bejelentkezés mentve\n\n• A RVX beállításai nem importálják/exportálják a \"Mobil web\" bejelentkezését\n• Ha a Google befejezi a bejelentkezést, a videók ki nem jelentkezett állapotban lesznek lejátszva, amíg újra be nem jelentkezesz\n• A kijelentkezés egyben kijelentkezteti a készüléket a YouTube weboldaláról is"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"A mobil web bejelentkezése lejárt, próbáld meg újra bejelentkezni a \"Mobil web\"be"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Kijelentkezve a \"Mobile Web\" alkalmazásból"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"Az \"Android System WebView\" nem érhető el. Telepítsd vagy engedélyezd a bejelentkezéshez"</string>
     <string name="replace_links_with_shortener">Módosítsa a megosztási linkeket youtu.be-ra</string>
     <string name="replace_links_with_shortener_summary">Arra kényszeríti a videókat, hogy a rövidített \"youtu.be\" URL-formátumot használják</string>
     <string name="replace_music_links_with_youtube">Módosítsa a megosztási linkeket youtube.com-ra</string>
@@ -149,6 +112,9 @@ Az API-kulcsok napi kvótája az ingyenes csomagban 10 000, és 1 kvótával cse
 Kattintson az API-kulcs kiadás folyamatának megtekintéséhez"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">YouTube Data API kulcs</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">A fejlesztői kulcs a YouTube Data API v3 használatához</string>
+    <string name="revanced_app_refresh_rate_default">"Alapértelmezett"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> képkocka/mp"</string>
+    <string name="revanced_app_refresh_rate_title">"Alkalmazás frissítési gyakorisága"</string>
     <string name="revanced_confirm_user_dialog_title">"Biztos benne, hogy folytatni szeretné?"</string>
     <string name="revanced_debug_logs_clear_toast">"Hibakeresési naplók törölve"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Hibakeresési naplók a vágólapra másolva"</string>
@@ -158,6 +124,8 @@ Kattintson az API-kulcs kiadás folyamatának megtekintéséhez"</string>
     <string name="revanced_debug_logs_failed_to_export">"Nem sikerült exportálni a hibakeresési naplókat: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Nincs hibakeresési napló"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"A teljes képernyős hirdetések bezárva"</string>
+    <string name="revanced_glass_menus_screen_title">Üveges menük</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"\'Audio Track\' menü el van rejtve\n\nAz \'Audio Track\' menü megjelenítéséhez állítsa a \'Videóstream-ek megtévesztése\' beállítást bármely olyan kliensre, amely nem az \'Android Studio\' és nem az \'Android VR Downgraded\'"</string>
     <string name="revanced_language">RVX nyelve</string>
     <string name="revanced_language_am">Amhara (አማርኛ)</string>
     <string name="revanced_language_ar">Arab (العربية)</string>
@@ -217,6 +185,16 @@ Kattintson az API-kulcs kiadás folyamatának megtekintéséhez"</string>
     <string name="revanced_language_ur">Urdu (اردو)</string>
     <string name="revanced_language_vi">Vietnám (Tiếng Việt)</string>
     <string name="revanced_language_zh">Kínai (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Nincs korlát"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Nem lehet bejelentkezni a VR-ba: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Nem lehet bejelentkezni a VR-ba, mert a webhely hitelesítését nem hagyták jóvá"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"Az OAuth2 átmenetileg nem elérhető"</string>
+    <string name="revanced_oauth2_connection_failure_status">"Az OAuth2 átmenetileg nem érhető el (státusz: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"\"Az Android VR-bejelentkezés lejárt, próbáld meg újra bejelentkezni a VR-ba\""</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"Az OAuth2 átmenetileg nem elérhető (az API időtúllépés miatt)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Érvénytelen VR bejelentkezési token, próbálja meg újra a bejelentkezést a VR-ba"</string>
+    <string name="revanced_oauth2_toast_reset">"Kijelentkezve az \"Android VR\" alkalmazásból"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Ki"</string>
     <string name="revanced_queue_manager_queue">"Várólista"</string>
     <string name="revanced_reset_to_default_toast">"Visszaállítás az alapértelmezett értékekre"</string>
     <string name="revanced_restart">"Újraindítás"</string>
@@ -225,11 +203,38 @@ Kattintson az API-kulcs kiadás folyamatának megtekintéséhez"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Nyissa meg a(z) &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Új projekt létrehozását&lt;/a&gt;.&lt;br&gt;2. Kattintson a &lt;b&gt;LÉTREHOZÁS&lt;/b&gt; gomb.&lt;br&gt;3. Lépj a &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt; oldalára.&lt;br&gt;4. Kattintson az &lt;b&gt;Engedélyezés&lt;/b&gt; gombra.&lt;br&gt;5. Kattintson a &lt;b&gt;HITELESÍTÉSI ADATOK LÉTREHOZÁSA&lt;/b&gt; gombra.&lt;br&gt;6. Válassza ki a &lt;b&gt;Nyilvános adatok&lt;/b&gt; lehetőség.&lt;br&gt;7. Kattintson a &lt;b&gt;KÖVETKEZŐ&lt;/b&gt; gombra.&lt;br&gt;8. Másolja ki az API-kulcsot.&lt;br&gt;&lt;br&gt;※ Az API-kulcsot soha ne ossza meg másokkal, így az nem szerepel az importálási/exportálási beállításokban"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"YouTube Data API v3 fejlesztői kulcs kiadás"</string>
     <string name="revanced_settings_import_copy">"Másolás"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Nyissa meg a standard alkalmazásbeállítások képernyőjét egyszer a lista feltöltéséhez"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Beállítások menü szűrője"</string>
     <string name="revanced_settings_reset">"Visszaállítás"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Aktiváló kód a vágólapra másolva: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Nem sikerült hitelesítési tokent kiállítani"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Kattintson a Visszaállítás gombra, és próbálja újra"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Hitelesítési token és aktiválási kód visszaállítása"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s egymás után többször nem működött, de %2$s igen
+
+Legyen %2$s az alapértelmezett kliens?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Váltás</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Az alapértelmezett kliens nem működik</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Nem sikerült ügyfélfolyamokat lekérni"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"Az \'Android VR\' külön bejelentkezést igényel. Koppints ide a folytatáshoz"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Ennek a funkciónak a használatához állítsa az \'Alapértelmezett kliens\' beállítást \'Android VR\'-re"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Engedélykód: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Koppintson a lenti \"Weboldal megnyitása\" gombra, hogy megnyissa a \"Connect a device\" (Eszköz csatlakoztatása) weboldalt\n2. Illessze be a vágólapról (vagy gépelje be) a fent látható engedélykódot\n3. Ha kéri, jelentkezzen be a Google-fiókba. Ha több fiókja van, válassza ki ezt a YouTube-fiókot\n4. Koppintson az \"Allow YouTube VR\" (YouTube VR engedélyezése) gombra\n5. A \"Device connected\" (Eszköz csatlakoztatva) üzenet megjelenése után térjen vissza erre az alkalmazásra"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Utasítások"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Az \'Android VR\'-be való bejelentkezés egyes felhasználóknál megoldhatja a lejátszási problémákat\n\nA bejelentkezéshez nyomd meg lent a folytatást"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Kijelentkezés"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Bejelentkezés az \'Android VR\'-be"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Hitelesítés elmentve\n\n• A RVX-beállítások exportálása és importálása nem tartalmazza az Android VR-hitelesítést\n• Ha ez az alkalmazás 6 hónapig nem használatos, a Google eltávolítja a hitelesítést\n• Újra be kell jelentkeznie, ha megváltoztatja a Google-jelszavát, vagy eltávolítja ezt az eszközt a Google-beállításaiból"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Sikeresen bejelentkezett"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Az engedélykód kiállítása sikertelen"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Opcionális: jelentkezz be a YouTube weboldalára, hogy a fiókoddal játszass videókat. Koppints ide a folytatáshoz"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Ennek a funkciónak a használatához állítsa az \'Alapértelmezett kliens\' beállítást \'Mobil web\'-re"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Jelenleg a \'Mobil web\'-be van bejelentkezve"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"A \"Mobil web\" ki nem jelentkezett állapotban, vagy a YouTube weboldalára bejelentkezve játszítja le a videókat\n\n• Bejelentkezés esetén lejátszhatók azok a videók is, amelyekhez fiók szükséges, például a korlátozott korú videók\n• A Google bejelentkezési oldala ebben az alkalmazásban nyílik meg\n• A bejelentkezést csak a lejátszott videók lekérézésekéhez használjuk\n• A bejelentkezés csak ezen a készüléken zostanie mentve\n\nA bejelentkezéshez nyomd meg alul a folytatás gombot"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Jelentkezz be a \'Mobil web\'-be"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Bejelentkezés mentve\n\n• A RVX beállításai nem importálják/exportálják a \"Mobil web\" bejelentkezését\n• Ha a Google befejezi a bejelentkezést, a videók ki nem jelentkezett állapotban lesznek lejátszva, amíg újra be nem jelentkezesz\n• A kijelentkezés egyben kijelentkezteti a készüléket a YouTube weboldaláról is"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"A mobil web bejelentkezése lejárt, próbáld meg újra bejelentkezni a \"Mobil web\"be"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Kijelentkezve a \"Mobile Web\" alkalmazásból"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"Az \"Android System WebView\" nem érhető el. Telepítsd vagy engedélyezd a bejelentkezéshez"</string>
     <string name="revanced_webview_cookies">"Sütik"</string>
     <string name="revanced_webview_data_sync_id">"Adatszinkron azonosító"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> vágólapra másolva"</string>

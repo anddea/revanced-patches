@@ -78,14 +78,14 @@ object VideoQualitySettings : SettingsGroup(YouTubeSettingsStrings) {
     val rememberLivestreamPosition by
         toggle(
             default = false,
-            key = "morphe_remember_livestream_position",
+            key = "revanced_remember_livestream_position",
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = PreferenceIcons.icon("morphe_hide_live_menu"),
+            icon = PreferenceIcons.icon("revanced_hide_live_menu"),
         )
     val rememberLivestreamPositionTimes by
         text(
             default = "",
-            key = "morphe_remember_livestream_position_times",
+            key = "revanced_remember_livestream_position_times",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val advancedVideoQualityMenu by

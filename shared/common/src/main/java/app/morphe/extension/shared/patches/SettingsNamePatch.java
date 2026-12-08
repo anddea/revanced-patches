@@ -38,10 +38,10 @@ public final class SettingsNamePatch {
 
             // A preset is stored by its entry value.
             return switch (value) {
-                case "PREMIUM" -> SharedSettingsStrings.INSTANCE.getMorpheSettingsNameEntry1();
-                case "EXTRAS" -> SharedSettingsStrings.INSTANCE.getMorpheSettingsNameEntry2();
-                case "TWEAKS" -> SharedSettingsStrings.INSTANCE.getMorpheSettingsNameEntry3();
-                case "MORPHING_TIME" -> SharedSettingsStrings.INSTANCE.getMorpheSettingsNameEntry4();
+                case "PREMIUM" -> SharedSettingsStrings.INSTANCE.getRevancedSettingsNameEntry1();
+                case "EXTRAS" -> SharedSettingsStrings.INSTANCE.getRevancedSettingsNameEntry2();
+                case "TWEAKS" -> SharedSettingsStrings.INSTANCE.getRevancedSettingsNameEntry3();
+                case "MORPHING_TIME" -> SharedSettingsStrings.INSTANCE.getRevancedSettingsNameEntry4();
                 default -> value;
             };
         } catch (Exception ex) {

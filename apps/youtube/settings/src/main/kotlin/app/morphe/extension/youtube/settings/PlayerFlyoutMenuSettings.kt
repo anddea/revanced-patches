@@ -43,9 +43,9 @@ object PlayerFlyoutMenuSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hidePlayerFlyoutOnTheGo by
         toggle(
             default = false,
-            key = "morphe_hide_player_flyout_on_the_go",
+            key = "revanced_hide_player_flyout_on_the_go",
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = PreferenceIcons.icon("morphe_hide_player_flyout_on_the_go"),
+            icon = PreferenceIcons.icon("revanced_hide_player_flyout_on_the_go"),
         )
     val hidePlayerFlyoutMenuMore by
         toggle(

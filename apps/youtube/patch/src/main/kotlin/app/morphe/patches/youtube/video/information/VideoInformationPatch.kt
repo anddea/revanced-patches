@@ -63,6 +63,7 @@ import app.morphe.extension.youtube.shared.bindings.VideoInformation
 import app.morphe.extension.youtube.shared.bindings.VideoInformationActions
 import app.morphe.extension.youtube.sponsorblock.bindings.SegmentPlaybackController
 import app.morphe.patches.shared.FIXED_RESOLUTION_STRING
+import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.addInMorpheOrder
 import app.morphe.patches.shared.fieldFromToString
 import app.morphe.patches.shared.inMorpheOrder
@@ -91,6 +92,7 @@ import app.morphe.patches.youtube.video.playerresponse.playerResponseMethodHookP
 import app.morphe.patches.youtube.video.quality.getPlaybackStartParametersConstructorFingerprintMatch0
 import app.morphe.patches.youtube.video.videoid.VideoIdBackgroundPlayFingerprint
 import app.morphe.patches.youtube.video.videoid.hookBackgroundPlayVideoIdNoArgs
+import app.morphe.patches.youtube.video.videoid.videoIdRead
 import app.morphe.patches.youtube.video.videoid.hookPlayerResponseVideoId
 import app.morphe.patches.youtube.video.videoid.hookVideoId
 import app.morphe.patches.youtube.video.videoid.videoIdPatch
@@ -106,6 +108,7 @@ import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.methodRef
@@ -259,6 +262,38 @@ val videoInformationPatch = patch {
             mdxPlayerClass.classDef.method(seekRelativeMethod.name)?.returnType ?: seekRelativeReturnType,
         )
 
+        val nativePause = NativePauseVideoFingerprint.all.singleOrNull()
+        val stopFacade = MedialibStopVideoFingerprint.all.singleOrNull()
+        val pauseBackend = if (nativePause != null && stopFacade != null) {
+            methods("medialib pause facade") {
+                exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+                returns("V")
+                params("I")
+                custom { owner == stopFacade.owner }
+                calls { name(nativePause.name); params("I"); returns("V") }
+            }.all.singleOrNull()
+        } else null
+        val pauseController = pauseBackend?.let { backend ->
+            playerClass.methods("native pause controller") {
+                exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+                returns("V")
+                params("I")
+                calls { owner(backend.owner); name(backend.name); params("I"); returns("V") }
+            }.all.singleOrNull()
+        }
+        VideoInformationActions.isPauseVideoSupported.implement {
+            if (pauseController != null) returnTrue() else returnFalse()
+        }
+        VideoInformationActions.pauseVideo.implement {
+            if (pauseController != null) {
+                param(0).cast(playerClass.descriptor).call(pauseController, int(1))
+                returnTrue()
+            } else returnFalse()
+        }
+        if (pauseController == null) {
+            log.warn("Yellow repeat is unavailable: native pause controller was not found.")
+        }
+
         if (is_21_13_or_greater) playerStatusMethod.method else videoEndMethod.method
 
         if (is_21_04_or_greater) {
@@ -284,14 +319,50 @@ val videoInformationPatch = patch {
                 ).instruction.methodRef!!
             } else null
 
+            val responseIdCall = videoIdRead.previous {
+                invokeInterface { params(); returns(STRING) }
+            }.instruction.methodRef!!.takeIf { it.definingClass == playerResponseType }
+
             channelInformationMethods.forEach { method ->
                 addInMorpheOrder(method, VideoInformation.setChannelId) {
                     method.before {
                         val playerResponse = param(0)
-                        VideoInformation.setChannelId(playerResponse.invoke(channelIdCall))
-                        VideoInformation.setChannelName(playerResponse.invoke(channelNameCall))
-                        videoTitleCall?.let { call -> VideoInformation.setVideoTitle(playerResponse.invoke(call)) }
+                        val channelId = playerResponse.invoke(channelIdCall)
+                        val channelName = playerResponse.invoke(channelNameCall)
+                        VideoInformation.setChannelId(channelId)
+                        val id = responseIdCall?.let { playerResponse.invoke(it) } ?: string("")
+                        val title = videoTitleCall?.let { playerResponse.invoke(it) } ?: string("")
+                        VideoInformation.setDisplayMetadata(id, title, channelName)
                     }
+                }
+            }
+
+            // Shorts can construct and reuse response models without passing LocalDirector's
+            // load/store helpers. Observe the actual response backing-field writes instead.
+            val responseModel = klass("player-response model implementation") {
+                implements(playerResponseType)
+            }
+            val channelNameGetter = methodTarget("response channel-name getter") {
+                responseModel.classDef.methods.single {
+                    it.name == channelNameCall.name && it.proto == channelNameCall.proto
+                }
+            }
+            val responseData = channelNameGetter.point {
+                opcode(Opcode.IGET_OBJECT)
+                field { owner(responseModel.descriptor) }
+            }.instruction.fieldRef!!
+            val responseUpdates = methods("player-response model data updates") {
+                inClass(responseModel)
+                custom {
+                    instructions.any { it.opcode == Opcode.IPUT_OBJECT && it.fieldRef == responseData }
+                }
+            }.all
+            check(responseUpdates.isNotEmpty()) { "No player-response data initialization found" }
+            responseUpdates.forEach { update ->
+                update.after {
+                    ReturnYouTubeChannelNamePatch.onChannelMetadataLoaded(
+                        thisObject.invoke(channelIdCall), thisObject.invoke(channelNameCall),
+                    )
                 }
             }
 
@@ -628,7 +699,6 @@ private val videoInformationHookOrder = listOf(
     ShortsCustomActionsFilter.newShortsVideoStarted,
     ReturnYouTubeChannelNamePatch.newShortsVideoStarted,
     LoopSegmentButton.newVideoStarted,
-    PlayerPatch.disableAutoPlayerPopupPanels,
     PlayerPatch.disableAutoSwitchMixPlaylists,
     SegmentPlaybackController.newVideoStarted,
     PlaybackSpeedPatch.newVideoStarted,

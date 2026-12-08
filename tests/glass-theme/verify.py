@@ -55,25 +55,25 @@ def main():
     for index, stock in enumerate(('141416', '2d2d31', '2a2a2d')):
         grey = (5, 20, 25)[index]
         native = f'yt_ref_color_constants_colors_mainstage_grey{grey}'
-        runtime = f'morphe_runtime_dark_theme_ref_color_constants_colors_mainstage_grey{grey}'
+        runtime = f'revanced_runtime_dark_theme_ref_color_constants_colors_mainstage_grey{grey}'
         assert embedded[runtime]['id'] == 0x7f062011 + index
         assert youtube[runtime]['id'] == embedded[runtime]['id']
         assert value(embedded, runtime, 'mcc802-mnc3') == '#ff' + stock
         assert value(embedded, runtime, 'mcc802-mnc2') == f'#ff1234{0x5f + index:02x}'
         assert value(youtube, native) == '@color/' + runtime
     for shade, grey in ((2, 99), (3, 95), (4, 90)):
-        runtime = f'morphe_runtime_modern_white{shade}'
+        runtime = f'revanced_runtime_modern_white{shade}'
         assert embedded[runtime]['id'] == 0x7f062014 + shade - 2
         assert youtube[runtime]['id'] == embedded[runtime]['id']
         # Dark-background-only mode falls back to the app's original foreground shade.
         assert set(embedded[runtime]['values']) == {'mcc802-mnc1', 'mcc802-mnc3'}
         for config in embedded[runtime]['values']:
-            assert value(embedded, runtime, config) == '@color/morphe_runtime_light_theme_color'
+            assert value(embedded, runtime, config) == '@color/revanced_runtime_light_theme_color'
         assert value(youtube, runtime) == {2: '#fff9f9f9', 3: '#fff1f1f1', 4: '#ffe9e9e9'}[shade]
         assert value(youtube, f'yt_ref_color_constants_default_grey{grey}') == '@color/' + runtime
     for grey, black in ((25, 0), (20, 1), (10, 2), (5, 3), (1, 4)):
-        assert value(youtube, f'yt_ref_color_constants_default_grey{grey}') == f'@color/morphe_runtime_dark_theme_black{black}'
-    assert value(music, 'ytm_color_grey_11') == '@color/morphe_runtime_dark_theme_ytm_color_grey_11'
+        assert value(youtube, f'yt_ref_color_constants_default_grey{grey}') == f'@color/revanced_runtime_dark_theme_black{black}'
+    assert value(music, 'ytm_color_grey_11') == '@color/revanced_runtime_dark_theme_ytm_color_grey_11'
     assert len(embedded) == 23
     print('PASS: embedded palette IDs, Mainstage stock/custom variants, modern foreground isolation,')
     print('      YouTube 21.45 aliases and Music grey11 in the patched APK resources')

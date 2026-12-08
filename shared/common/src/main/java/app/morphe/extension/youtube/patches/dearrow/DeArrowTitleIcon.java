@@ -51,8 +51,8 @@ public final class DeArrowTitleIcon {
      */
     // Match the settings screen and title marker to YouTube's active icon style.
     private static final Drawable ICON = ResourceUtils.getDrawable(YouTubeActivityHook.USE_BOLD_ICONS
-            ? "morphe_settings_screen_02_dearrow_bold"
-            : "morphe_settings_screen_02_dearrow");
+            ? "revanced_settings_screen_02_dearrow_bold"
+            : "revanced_settings_screen_02_dearrow");
 
     private DeArrowTitleIcon() {
     }

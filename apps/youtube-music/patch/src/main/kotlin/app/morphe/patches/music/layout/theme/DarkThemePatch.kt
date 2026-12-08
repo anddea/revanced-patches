@@ -68,7 +68,7 @@ import app.reseam.patch.patch
 import app.reseam.patch.points
 import app.reseam.patch.OptionPreset
 
-private const val SPLASH_THEME_PREFIX = "morphe_theme_splash_"
+private const val SPLASH_THEME_PREFIX = "revanced_theme_splash_"
 private const val SPLASH_THEME_NO_ICON_SUFFIX = "_no_icon"
 private const val SPLASH_THEME_PARENT = "@style/Theme.YouTubeMusic"
 private const val PRECOMPILED_THEME_QUALIFIER_BASE = 801
@@ -94,7 +94,7 @@ private val stockDarkThemeColors = linkedMapOf(
 )
 
 private val runtimeDarkThemeResources =
-    stockDarkThemeColors.keys.associateWith { name -> "morphe_runtime_dark_theme_${name.removePrefix("yt_")}" }
+    stockDarkThemeColors.keys.associateWith { name -> "revanced_runtime_dark_theme_${name.removePrefix("yt_")}" }
 
 private val darkThemeKeys = listOf(
     "amoled_black",
@@ -264,9 +264,9 @@ val darkThemePatch = patch(DARK_THEME.title) {
 
         addSplashTheme(customDarkThemeColor)
 
-        rows.addListPreference(CategoryType.GENERAL, "morphe_dark_theme")
-        rows.addTextPreference(CategoryType.GENERAL, "morphe_dark_theme_custom_color")
-        rows.addTextPreference(CategoryType.GENERAL, "morphe_notification_dot_color")
+        rows.addListPreference(CategoryType.GENERAL, "revanced_dark_theme")
+        rows.addTextPreference(CategoryType.GENERAL, "revanced_dark_theme_custom_color")
+        rows.addTextPreference(CategoryType.GENERAL, "revanced_notification_dot_color")
         DARK_THEME.markIncluded()
     }
 }

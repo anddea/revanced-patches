@@ -48,15 +48,15 @@ object PlayerMiniplayerSettings : SettingsGroup(YouTubeSettingsStrings) {
     val miniplayerHideOverlayButtons by
         toggle(default = false, key = "revanced_miniplayer_hide_overlay_buttons")
     val miniplayerHideSubtext by toggle(default = false, key = "revanced_miniplayer_hide_subtext")
-    val miniplayerGlass by toggle(default = true, key = "morphe_miniplayer_glass")
+    val miniplayerGlass by toggle(default = true, key = "revanced_miniplayer_glass")
     val miniplayerGlassBottomSpacing by
         number(
             default = 2.0,
-            key = "morphe_miniplayer_glass_bottom_spacing",
+            key = "revanced_miniplayer_glass_bottom_spacing",
             slider = Slider(0.0, 96.0, 1.0, "dp"),
         )
-    val navigationBarGlassRound by toggle(default = true, key = "morphe_navigation_bar_glass_round")
-    val navigationBarGlassEdge by toggle(default = true, key = "morphe_navigation_bar_glass_edge")
+    val navigationBarGlassRound by toggle(default = true, key = "revanced_navigation_bar_glass_round")
+    val navigationBarGlassEdge by toggle(default = true, key = "revanced_navigation_bar_glass_edge")
     val miniplayerHideTitle by toggle(default = false, key = "revanced_miniplayer_hide_title")
     val miniplayerHideRewindForward by
         toggle(default = true, key = "revanced_miniplayer_hide_rewind_forward")

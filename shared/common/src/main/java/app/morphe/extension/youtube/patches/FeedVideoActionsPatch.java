@@ -140,7 +140,7 @@ public final class FeedVideoActionsPatch {
     /** {@code ACTION_ADD_VIDEO} of a playlist edit. */
     private static final int PLAYLIST_ACTION_ADD_VIDEO = 1;
 
-    private static final Supplier<String> VIDEO_ID_NOT_FOUND = YouTubeSettingsStrings.INSTANCE::getMorpheQueueManagerCheckFailedVideoId;
+    private static final Supplier<String> VIDEO_ID_NOT_FOUND = YouTubeSettingsStrings.INSTANCE::getRevancedQueueManagerMissingVideoId;
 
     private static final int GESTURE_NONE = 0;
     private static final int GESTURE_LONG_PRESS_PENDING = 1;

@@ -27,7 +27,7 @@ public final class LyricsDirectories {
     public static final String ROMAN_DICT = "romandict";
     public static final String OFFLINE = "offline";
 
-    private static final String ROOT_NAME = "morphe_lyrics";
+    private static final String ROOT_NAME = "revanced_lyrics";
 
     private LyricsDirectories() {
     }

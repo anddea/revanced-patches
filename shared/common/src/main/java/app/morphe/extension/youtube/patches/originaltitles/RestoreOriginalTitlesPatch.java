@@ -227,7 +227,7 @@ public final class RestoreOriginalTitlesPatch {
     /**
      * Shown until the original title is fetched.
      */
-    private static final Supplier<String> LOADING_TITLE = YouTubeSettingsStrings.INSTANCE::getMorpheRestoreOriginalTitlesLoading;
+    private static final Supplier<String> LOADING_TITLE = YouTubeSettingsStrings.INSTANCE::getRevancedRestoreOriginalTitlesLoading;
 
     /**
      * Marks the Litho loading texts with the video id of the title that is loading.
@@ -328,6 +328,11 @@ public final class RestoreOriginalTitlesPatch {
      * Views that show the title of the opened video, such as the title of the minimal miniplayer.
      */
     private static final Set<TextView> playerTitleViews = Collections.newSetFromMap(new WeakHashMap<>());
+
+    /**
+     * The last title that was written to a player title view together with the video it belongs to.
+     */
+    private static final Map<TextView, ClaimedPlayerTitle> claimedPlayerTitles = new WeakHashMap<>();
 
     /**
      * Translated title -> video ids of the videos with the title, of the titles that are verified.
@@ -1092,9 +1097,33 @@ public final class RestoreOriginalTitlesPatch {
         });
     }
 
+    /**
+     * Sets the title of a player title view, such as the title of the minimal miniplayer, for a caller that
+     * knows which video the title is of. The text is replaced by the title of that video, and not by the title
+     * of the last opened video, which is still the previous video while the next one starts on its own.
+     * Must be called on the main thread.
+     *
+     * @param videoId The video of the title.
+     */
+    public static void setTitleOfVideo(TextView view, String videoId, String title) {
+        if (REPLACE_TITLES && !videoId.isEmpty()) {
+            claimedPlayerTitles.put(view, new ClaimedPlayerTitle(videoId, title));
+        }
+
+        if (!title.contentEquals(view.getText())) {
+            view.setText(title);
+        }
+    }
+
+    @Nullable
+    private static String claimedVideoId(TextView view, CharSequence text) {
+        ClaimedPlayerTitle claim = claimedPlayerTitles.get(view);
+        return claim == null ? null : claim.videoIdOf(text);
+    }
+
     private static void setPlayerTitle(TextView view, CharSequence text) {
         try {
-            String replacement = playerTitle(text.toString(), () -> {
+            String replacement = playerTitle(text.toString(), claimedVideoId(view, text), () -> {
                 // The view is set again only if it still shows the loading title of this text.
                 if (view.getText().toString().equals(LOADING_TITLE.get())) {
                     setPlayerTitle(view, text);
@@ -1145,7 +1174,7 @@ public final class RestoreOriginalTitlesPatch {
             return metadata;
         }
 
-        String replacement = playerTitle(title, () -> {
+        String replacement = playerTitle(title, null, () -> {
             try {
                 MediaSession session = mediaSessionRef.get();
                 if (session == null || mediaMetadata != metadata) {
@@ -1178,15 +1207,19 @@ public final class RestoreOriginalTitlesPatch {
      * The title shown by the player, from any navigation, for a title of the opened video
      * shown outside the player, such as the media notification.
      *
+     * @param claimedVideoId The video of the title if the caller that set it knows it, or null.
      * @param onFetched Called on the main thread when the title is fetched, if the loading title is returned.
      * @return The title that replaces the title, the loading title until it's fetched
      *         or until the fetch is no longer retried, or null if the title is not replaced.
      */
     @Nullable
-    private static String playerTitle(String title, Runnable onFetched) {
-        // The title is of the opened video, unless the title is of another video.
-        String titleVideoId = findVideoIdOfTitle(title.trim(), openedVideoId);
-        String videoId = titleVideoId == null ? openedVideoId : titleVideoId;
+    private static String playerTitle(String title, @Nullable String claimedVideoId, Runnable onFetched) {
+        String videoId = claimedVideoId;
+        if (videoId == null) {
+            // The title is of the opened video, unless the title is of another video.
+            String titleVideoId = findVideoIdOfTitle(title.trim(), openedVideoId);
+            videoId = titleVideoId == null ? openedVideoId : titleVideoId;
+        }
         if (videoId == null) {
             return null;
         }

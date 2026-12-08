@@ -27,7 +27,7 @@ object FeedChannelPageSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideGetPremiumButton by
         toggle(
             default = false,
-            key = "morphe_hide_get_premium_button",
+            key = "revanced_hide_get_premium_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideJoinButtonInChannelPage by

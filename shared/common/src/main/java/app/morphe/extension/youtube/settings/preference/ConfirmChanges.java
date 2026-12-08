@@ -25,42 +25,42 @@ public final class ConfirmChanges {
 
     @Export
     public static void forceAvcCodec(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, LiveChatTranslationSettings.forceAvcCodec, previous, "morphe_force_avc_codec_user_dialog_message");
+        ConfirmChangeDialog.toggle(activity, LiveChatTranslationSettings.forceAvcCodec, previous, "revanced_force_avc_codec_user_dialog_message");
     }
 
     @Export
     public static void navigationBarStyle(Activity activity, String previous) {
-        ConfirmChangeDialog.choice(activity, GeneralNavigationBarSettings.navigationBarStyle, previous, YouTubeSettingsStrings.INSTANCE.getMorpheNavigationBarStyleUserDialogMessage());
+        ConfirmChangeDialog.choice(activity, GeneralNavigationBarSettings.navigationBarStyle, previous, YouTubeSettingsStrings.INSTANCE.getRevancedNavigationBarStyleUserDialogMessage());
     }
 
     @Export
     public static void potokenProvider(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.potokenProvider, previous, YouTubeSettingsStrings.INSTANCE.getMorpheExternalPotokenProviderUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.potokenProvider, previous, YouTubeSettingsStrings.INSTANCE.getRevancedExternalPotokenProviderUserDialogMessage());
     }
 
     @Export
     public static void rememberLivestreamPosition(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, VideoQualitySettings.rememberLivestreamPosition, previous, YouTubeSettingsStrings.INSTANCE.getMorpheRememberLivestreamPositionUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, VideoQualitySettings.rememberLivestreamPosition, previous, YouTubeSettingsStrings.INSTANCE.getRevancedRememberLivestreamPositionUserDialogMessage());
     }
 
     @Export
     public static void spoofVideoStreams(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.spoofVideoStreams, previous, YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, YouTubeSharedSettings.spoofVideoStreams, previous, YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsUserDialogMessage());
     }
 
     @Export
     public static void spoofVideoStreamsAv1(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, CaptionsSettings.spoofVideoStreamsAv1, previous, YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsAv1UserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, CaptionsSettings.spoofVideoStreamsAv1, previous, YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsAv1UserDialogMessage());
     }
 
     @Export
     public static void videoActionBarLayout(Activity activity, String previous) {
-        ConfirmChangeDialog.choice(activity, PlayerActionButtonsSettings.videoActionBarLayout, previous, YouTubeSettingsStrings.INSTANCE.getMorpheVideoActionBarLayoutUserDialogMessage());
+        ConfirmChangeDialog.choice(activity, PlayerActionButtonsSettings.videoActionBarLayout, previous, YouTubeSettingsStrings.INSTANCE.getRevancedVideoActionBarLayoutUserDialogMessage());
     }
 
     @Export
     public static void videoQualityPrioritize(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, LiveChatTranslationSettings.videoQualityPrioritize, previous, YouTubeSettingsStrings.INSTANCE.getMorpheVideoQualityPrioritizeDialog());
+        ConfirmChangeDialog.toggle(activity, LiveChatTranslationSettings.videoQualityPrioritize, previous, YouTubeSettingsStrings.INSTANCE.getRevancedVideoQualityPrioritizeDialog());
     }
 
     @Export
@@ -135,7 +135,7 @@ public final class ConfirmChanges {
 
     @Export
     public static void spoofStreamingData(Activity activity, String previous) {
-        ConfirmChangeDialog.toggle(activity, BaseAppSettings.spoofStreamingData, previous, YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsUserDialogMessage());
+        ConfirmChangeDialog.toggle(activity, BaseAppSettings.spoofStreamingData, previous, YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsUserDialogMessage());
     }
 
     @Export

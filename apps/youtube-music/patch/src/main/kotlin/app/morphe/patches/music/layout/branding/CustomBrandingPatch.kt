@@ -249,9 +249,9 @@ val customBrandingPatch = patch(CUSTOM_BRANDING_FOR_YOUTUBE_MUSIC.title) {
         )
 
         rows.show(CategoryType.GENERAL, YouTubeSharedSettings.customBrandingName.copy(default = defaults.nameIndex.toString(), choices = defaults.nameChoices))
-        rows.add(CategoryType.GENERAL, "morphe_settings_name")
+        rows.add(CategoryType.GENERAL, "revanced_settings_name")
         rows.show(CategoryType.GENERAL, YouTubeSharedSettings.customBrandingIcon.copy(default = defaults.icon, choices = defaults.iconChoices))
-        rows.add(CategoryType.GENERAL, "morphe_custom_branding_splash_animation_size")
+        rows.add(CategoryType.GENERAL, "revanced_custom_branding_splash_animation_size")
         if (defaults.hasRvxSettingsPreference) {
             installDynamicRvxSettingsIcon("revanced_settings_icon")
             rows.show(

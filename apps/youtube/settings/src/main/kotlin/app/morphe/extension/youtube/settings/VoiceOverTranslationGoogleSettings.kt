@@ -12,23 +12,23 @@ import app.reseam.patch.settings.text
 import app.reseam.patch.settings.toggle
 
 object VoiceOverTranslationGoogleSettings : SettingsGroup(YouTubeSettingsStrings) {
-    val googleVotEnabled by toggle(default = false, key = "morphe_vot_enabled")
+    val googleVotEnabled by toggle(default = false, key = "revanced_vot_enabled")
     val googleVotAutoTranslate by
         toggle(
             default = false,
-            key = "morphe_vot_auto_translate",
+            key = "revanced_vot_auto_translate",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotPauseWhilePreparing by
         toggle(
             default = false,
-            key = "morphe_vot_pause_while_preparing",
+            key = "revanced_vot_pause_while_preparing",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotSessionEnabled by
         toggle(
             default = false,
-            key = "morphe_vot_session_enabled",
+            key = "revanced_vot_session_enabled",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotCaptionLanguage by
@@ -114,33 +114,33 @@ object VoiceOverTranslationGoogleSettings : SettingsGroup(YouTubeSettingsStrings
                     Choice("ko-KR", Verbatim("한국어")),
                     Choice("zh-CN", Verbatim("中文")),
                 ),
-            key = "morphe_vot_caption_language",
+            key = "revanced_vot_caption_language",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotTtsVoiceType by
         text(
             default = "auto",
-            key = "morphe_vot_tts_voice_type",
+            key = "revanced_vot_tts_voice_type",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotOriginalAudioVolume by
         number(
             default = 50.0,
-            key = "morphe_vot_original_audio_volume",
+            key = "revanced_vot_original_audio_volume",
             slider = Slider(0.0, 100.0, 10.0, "%"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotTranslationVolume by
         number(
             default = 100.0,
-            key = "morphe_vot_translation_volume",
+            key = "revanced_vot_translation_volume",
             slider = Slider(0.0, 100.0, 10.0, "%"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotMaxSpeechRate by
         number(
             default = 1.5,
-            key = "morphe_vot_max_speech_rate",
+            key = "revanced_vot_max_speech_rate",
             slider = Slider(1.0, 2.5, 0.1, "x"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
@@ -153,48 +153,48 @@ object VoiceOverTranslationGoogleSettings : SettingsGroup(YouTubeSettingsStrings
                     Choice("openrouter", YouTubeSettingsStrings.votServiceOpenrouter),
                     Choice("mymemory", YouTubeSettingsStrings.votServiceMymemory),
                 ),
-            key = "morphe_vot_translation_service",
+            key = "revanced_vot_translation_service",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotOpenrouterApiKey by
         text(
             default = "",
-            key = "morphe_vot_openrouter_api_key",
+            key = "revanced_vot_openrouter_api_key",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
     val googleVotOpenrouterModel by
         text(
             default = "mistralai/mistral-nemo",
-            key = "morphe_vot_openrouter_model",
+            key = "revanced_vot_openrouter_model",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val googleVotOpenrouterModelDialog by action(key = "morphe_vot_openrouter_model_dialog")
+    val googleVotOpenrouterModelDialog by action(key = "revanced_vot_openrouter_model_dialog")
     val googleVotMymemoryEmail by
         text(
             default = "",
-            key = "morphe_vot_mymemory_email",
+            key = "revanced_vot_mymemory_email",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
     val googleVotUseNativeTts by
         toggle(
             default = false,
-            key = "morphe_vot_use_native_tts",
+            key = "revanced_vot_use_native_tts",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotShowHttpErrorDialog by
         toggle(
             default = true,
-            key = "morphe_vot_show_http_error_dialog",
+            key = "revanced_vot_show_http_error_dialog",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotHideExportWarning by
         toggle(
             default = false,
-            key = "morphe_vot_hide_export_warning",
+            key = "revanced_vot_hide_export_warning",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val votOpenrouterInfo by action(key = "morphe_vot_openrouter_info")
-    val votMymemoryInfo by action(key = "morphe_vot_mymemory_info")
+    val votOpenrouterInfo by action(key = "revanced_vot_openrouter_info")
+    val votMymemoryInfo by action(key = "revanced_vot_mymemory_info")
 }

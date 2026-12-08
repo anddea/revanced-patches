@@ -13,35 +13,35 @@ object AlternativeThumbnailsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val dearrowTitles by
         toggle(
             default = false,
-            key = "morphe_dearrow_titles",
-            icon = PreferenceIcons.icon("morphe_custom_branding_name"),
+            key = "revanced_dearrow_titles",
+            icon = PreferenceIcons.icon("revanced_custom_branding_name"),
         )
-    val dearrowTitlesIcon by toggle(default = true, key = "morphe_dearrow_titles_icon")
-    val dearrowCleanUpTitles by toggle(default = false, key = "morphe_dearrow_clean_up_titles")
-    val dearrowCasualMode by toggle(default = false, key = "morphe_dearrow_casual_mode")
+    val dearrowTitlesIcon by toggle(default = true, key = "revanced_dearrow_titles_icon")
+    val dearrowCleanUpTitles by toggle(default = false, key = "revanced_dearrow_clean_up_titles")
+    val dearrowCasualMode by toggle(default = false, key = "revanced_dearrow_casual_mode")
     val dearrowVoteButton by
         toggle(
             default = false,
-            key = "morphe_dearrow_vote_button",
-            icon = PreferenceIcons.icon("morphe_dearrow_vote_button"),
+            key = "revanced_dearrow_vote_button",
+            icon = PreferenceIcons.icon("revanced_dearrow_vote_button"),
         )
     val dearrowVoteTimeStep by
         text(
             default = "100",
-            key = "morphe_dearrow_vote_time_step",
+            key = "revanced_dearrow_vote_time_step",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
     val dearrowSeenGuidelines by
         toggle(
             default = false,
-            key = "morphe_dearrow_seen_guidelines",
+            key = "revanced_dearrow_seen_guidelines",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val dearrowCasualModeMinVotes by
         text(
             default = "2",
-            key = "morphe_dearrow_casual_mode_min_votes",
+            key = "revanced_dearrow_casual_mode_min_votes",
             showValue = false,
         )
     val dearrowThumbnailHome by
@@ -138,8 +138,8 @@ object AlternativeThumbnailsSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_alt_thumbnail_stills_time",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val dearrowAbout by action(key = "morphe_dearrow_about")
-    val dearrowGuidelines by action(key = "morphe_dearrow_guidelines")
-    val dearrowAccount by action(key = "morphe_dearrow_account")
+    val dearrowAbout by action(key = "revanced_dearrow_about")
+    val dearrowGuidelines by action(key = "revanced_dearrow_guidelines")
+    val dearrowAccount by action(key = "revanced_dearrow_account")
     val altThumbnailStillsAbout by note(key = "revanced_alt_thumbnail_stills_about")
 }

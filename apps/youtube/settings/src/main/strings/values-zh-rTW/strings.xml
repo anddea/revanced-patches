@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">在投放選單中顯示無廣告的投放裝置</string>
+    <string name="ad_free_cast_menu_summary">在投放選單中再次列出此網路的投放裝置，並標記為 \"(無廣告)\"。選擇其中一個將透過此手機在無廣告的情況下播放影片</string>
     <string name="ads_channel_whitelist">頻道廣告白名單</string>
     <string name="advanced_video_quality_menu">開啟進階畫質選單</string>
     <string name="advanced_video_quality_menu_summary">已顯示進階影片畫質選單</string>
@@ -126,6 +128,8 @@
     <string name="change_youtube_header_summary">高級標題已啟用。</string>
     <string name="change_youtube_header_summary_off">"預設標題已啟用。"</string>
     <string name="change_youtube_header_summary_on">"高級標題已啟用。"</string>
+    <string name="codecs">影片編解碼器</string>
+    <string name="codecs_summary">較新的編解碼器可提供更好的品質和更高的解析度，但較舊的投放裝置可能無法播放</string>
     <string name="copy_comments">複製留言</string>
     <string name="copy_comments_summary">長按留言即可複製</string>
     <string name="copy_select_text">選取描述和貼文的文字</string>
@@ -1701,161 +1705,6 @@
     <string name="miniplayer_type_tablet">汽車</string>
     <string name="miniplayer_width_dip">預設大小</string>
     <string name="miniplayer_width_dip_summary">設定開始的螢幕大小（以像素為單位）</string>
-    <string name="morphe_ads_channel_whitelist_title">"頻道廣告白名單"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"此頻道已在 AiSList 封鎖清單中"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"此頻道已在 AiSList 警告清單中"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"檢舉"</string>
-    <string name="morphe_aislist_submit_dialog_message">"將 <xliff:g id="arg1">%1$s</xliff:g> 提交至 AiSList，並使用此影片作為證據？\n\n請僅檢舉符合以下條件的頻道：\n• 以 AI 語音、視覺效果、腳本或音樂為主要內容\n• 使用 AI 工具大量製作內容，且幾乎沒有真人投入\n\n請勿檢舉僅討論 AI，或僅在影片某些部份使用 AI 的頻道。\n\n檢舉內容是公開的，且在頻道加入清單前會經過審查。若要移除，只能透過在 GitHub 上提出請求"</string>
-    <string name="morphe_aislist_submit_failed">"檢舉失敗，請檢查你的網路連線"</string>
-    <string name="morphe_aislist_submit_failed_channel">"找不到此影片的頻道"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList 無法儲存此筆檢舉，請稍後再試"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"已送出太多檢舉，請稍後再試"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList 拒絕了此筆檢舉"</string>
-    <string name="morphe_aislist_submit_no_username">"在 AI 頻道篩選設定中設定檢舉者名稱，以便檢舉頻道"</string>
-    <string name="morphe_aislist_submit_resolving">"正在查詢頻道…"</string>
-    <string name="morphe_aislist_submit_success">"頻道已檢舉，正在等待審查"</string>
-    <string name="morphe_aislist_submit_title">"檢舉 AI 頻道"</string>
-    <string name="morphe_app_refresh_rate_default">"預設"</string>
-    <string name="morphe_caption_block_translation_failed">"部份字幕無法提供。顯示可用的字幕。"</string>
-    <string name="morphe_caption_blocks_too_large">"兩個字幕語言無法在這個播放器中完整顯示。顯示主要語言。"</string>
-    <string name="morphe_copy_comments_success">"留言已複製到剪貼簿"</string>
-    <string name="morphe_copy_select_text_copy_all">"複製全部"</string>
-    <string name="morphe_copy_select_text_dialog_title">"選取文字"</string>
-    <string name="morphe_copy_select_text_success">"已將文字複製到剪貼簿"</string>
-    <string name="morphe_copy_video_title_success">"影片標題已複製到剪貼簿"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"選取的檔案不是支援的圖片"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"找不到自訂跳轉列滑桿圖片"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"從裝置儲存空間選取圖片或動畫 GIF"</string>
-    <string name="morphe_dearrow_account_connection_failure">"帳戶詳細資訊暫時無法使用"</string>
-    <string name="morphe_dearrow_account_thumbnails">"你已提交 &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; 個縮圖"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"輕觸這裡查看你的縮圖"</string>
-    <string name="morphe_dearrow_account_titles">"你已提交 &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; 個標題"</string>
-    <string name="morphe_dearrow_account_titles_summary">"輕觸這裡查看你的標題"</string>
-    <string name="morphe_dearrow_account_username_change">"點擊此處以更改您的使用者名稱。使用者名稱與 SponsorBlock 上的相同"</string>
-    <string name="morphe_dearrow_account_username_change_error">"無法變更使用者名稱：狀態：<xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow 暫時無法使用（狀態碼：<xliff:g id="arg1">%1$s</xliff:g>）"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow 暫時無法使用"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"將 <xliff:g id="arg1">%1$s</xliff:g> 的畫面提交為縮圖？"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"影片正在播放中。若要提交您看到的畫面，請先暫停影片"</string>
-    <string name="morphe_dearrow_vote_downvoted">"反對票已提交至 DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"無法提交投票 (狀態碼：<xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"無法提交投票。請檢查您的連線後再試一次"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"此項目已鎖定，僅限 VIP 用戶進行反對投票"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"此影片的投票仍在進行中，請稍後再試一次"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow 未接受該投票：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"無法載入此影片的標題和縮圖"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> 秒"</string>
-    <string name="morphe_dearrow_vote_loading">"正在載入……"</string>
-    <string name="morphe_dearrow_vote_locked">"已鎖定"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"新縮圖"</string>
-    <string name="morphe_dearrow_vote_new_title">"新標題"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"輸入標題"</string>
-    <string name="morphe_dearrow_vote_no_titles">"尚無標題。提交一個標題成為第一個"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"原版縮圖"</string>
-    <string name="morphe_dearrow_vote_original_title">"原版標題"</string>
-    <string name="morphe_dearrow_vote_score">"得分：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"提交"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"影格於 <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"縮圖"</string>
-    <string name="morphe_dearrow_vote_titles">"標題"</string>
-    <string name="morphe_dearrow_vote_unverified">"未驗證"</string>
-    <string name="morphe_dearrow_vote_upvoted">"投票已提交至 DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"已清除已儲存的推播通知"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"已儲存的推播通知：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"無法匯出推播通知"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"推播通知匯出成功"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"找不到已儲存的推播通知"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"匯出已儲存的推播通知"</string>
-    <string name="morphe_dual_captions_enabled_title">"雙語字幕"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"「延長直播 DVR 時長」可能無法使用\n\n要修正此問題，請開啟「偽造影片串流」，並將「預設用戶端」變更為「TV Simply」或「visionOS」"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"可讓您將即時廣播倒退最多 7 天"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"如果無法運作，請嘗試強制關閉 MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"啟用篩選器以載入頻道"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"正在載入頻道…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• 首頁：<xliff:g id="arg1">%1$s</xliff:g>\n• 搜尋：<xliff:g id="arg2">%2$s</xliff:g>\n• 總計：<xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"重設過去 24 小時的計數器？"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"要重置所有時間計數器嗎？"</string>
-    <string name="morphe_live_chat_translate_copied">"訊息已複製到剪貼簿"</string>
-    <string name="morphe_livestream_dvr_not_available">"「啟用直播 DVR」可能無法使用\n\n要修正此問題，請開啟「偽造影片串流」，並將「預設用戶端」變更為「TV Simply」或「visionOS」"</string>
-    <string name="morphe_livestream_dvr_summary">"允許在所有直播上尋找，即使那些通常限制此功能的直播也能尋找"</string>
-    <string name="morphe_music_package_name">音樂應用程式套件名稱</string>
-    <string name="morphe_music_package_name_summary">您已安裝音樂應用程式的套件名稱</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"按鈕間距"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"顯示按鈕：<xliff:g id="arg1">%1$d</xliff:g> / <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"高度"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"玻璃導覽列尺寸"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"最大寬度"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"您的裝置或 YouTube 版本可能不支援此樣式，這可能會導致版面配置問題或崩潰"</string>
-    <string name="morphe_pip_button_flyout_name">"切換至子母畫面"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"關閉"</string>
-    <string name="morphe_post_image_download_failed">"無法下載圖片"</string>
-    <string name="morphe_post_image_download_flyout">"下載圖片"</string>
-    <string name="morphe_post_image_download_flyout_single">"下載圖片"</string>
-    <string name="morphe_post_image_download_not_found">"此貼文中未找到圖片"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> 張圖片已儲存至 <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"圖片已儲存至 <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"正在下載 <xliff:g id="arg1">%1$s</xliff:g> 張圖片……"</string>
-    <string name="morphe_post_image_download_started_single">"正在下載圖片……"</string>
-    <string name="morphe_preferred_caption_language_summary">"自動選取每個影片的字幕語言。"</string>
-    <string name="morphe_preferred_caption_language_title">"偏好字幕語言"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"未登入"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"沒有影片 ID"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"此功能不適用於 24/7 全天候直播和其他「持續開啟」的直播。"</string>
-    <string name="morphe_restore_original_titles_loading">"正在載入標題…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"此影片已儲存至稍後觀看播放清單"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"無法將此影片儲存至稍後觀看播放清單"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"儲存至「稍後觀看」"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"影片已成功儲存至稍後觀看播放清單"</string>
-    <string name="morphe_search_comments_applied">"更改排序順序或重新開啟評論以進行搜尋"</string>
-    <string name="morphe_search_comments_clear">"清除"</string>
-    <string name="morphe_search_comments_cleared">"搜尋已清除。更改排序順序或重新開啟評論以顯示所有評論"</string>
-    <string name="morphe_search_comments_hint">"要搜尋的字詞"</string>
-    <string name="morphe_search_comments_title">"搜尋評論"</string>
-    <string name="morphe_secondary_caption_language_summary">"顯示第二種語言的字幕，並在字幕功能表中新增雙語字幕切換開關。"</string>
-    <string name="morphe_secondary_caption_language_title">"次要字幕語言"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"最多重播"</string>
-    <string name="morphe_shorts_download_flyout_title">"下載"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• 播放可能會提早 1 秒結束"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• 如果解密失敗，播放可能會失敗"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• 「音訊軌道」選單遺失"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• 沒有 AV1 影片解碼器"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• 強制原始音訊不可用"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• 360° VR 全景模式不可用"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• 無法使用平衡音量"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• 必須登入 Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"啟用此設定可能會使用軟體 AV1 解碼。\n\nAV1 影片播放可能會卡頓或丟格"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"目前已登入 \"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"登出"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"關閉此設定可能會導致播放問題"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"限制：經典版面會恢復為舊式『更多影片』覆蓋層"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"如果關閉此設定，則舊影片可能不會顯示任何影片品質選項"</string>
-    <string name="morphe_vot_caption_language_title">"語言"</string>
-    <string name="morphe_vot_cost_free">"免費"</string>
-    <string name="morphe_vot_cost_per_hour">"每 100 小時影片 <xliff:g id="arg1">%1$s</xliff:g> 元"</string>
-    <string name="morphe_vot_enabled_title">"語音轉錄翻譯"</string>
-    <string name="morphe_vot_export_api_key_warning">"您的設定包含 OpenRouter API 金鑰。\n\n您的 API 金鑰不應與他人分享。具有存取權的人可以使用您的 OpenRouter 額度"</string>
-    <string name="morphe_vot_http_error_message">"翻譯服務傳回 HTTP 錯誤 <xliff:g id="arg1">%1$s</xliff:g>。您的 IP 位址可能已被限制速率，長達 24 小時。\n\n若要繼續使用翻譯，請在設定中切換至其他翻譯供應商，或使用 VPN"</string>
-    <string name="morphe_vot_http_error_title">"翻譯不可用"</string>
-    <string name="morphe_vot_max_speech_rate_title">"最大語速"</string>
-    <string name="morphe_vot_mymemory_error">"MyMemory 翻譯失敗 (狀態 <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"您已用完今天的免費 MyMemory 翻譯額度 (5,000 個字元)。在設定中新增 MyMemory 電子郵件地址，將每日額度提高到 50,000 個字元，或切換至其他翻譯服務"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"您已用完今天的 MyMemory 翻譯額度 (50,000 個字元)。切換至其他翻譯服務或明天再試"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"下次可用時間：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"MyMemory 每日額度已達標"</string>
-    <string name="morphe_vot_openrouter_credits_message">"您的 OpenRouter 信用額度已達標。在 OpenRouter.ai 補充您的餘額或提高您的金鑰支出限制"</string>
-    <string name="morphe_vot_openrouter_credits_title">"OpenRouter 信用額度已達標"</string>
-    <string name="morphe_vot_openrouter_error">"OpenRouter 翻譯失敗 (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"OpenRouter 模型"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"在設定中輸入您的 OpenRouter API 金鑰，然後再選取此供應商"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter 未設定"</string>
-    <string name="morphe_vot_openrouter_open_website">"開啟 OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"翻譯供應商"</string>
-    <string name="morphe_vot_tts_system">"系統"</string>
-    <string name="morphe_vot_tts_voice_type">"語音"</string>
-    <string name="morphe_vot_voice_gender_female">"女性"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"多語言女性"</string>
-    <string name="morphe_vot_voice_gender_male">"男性"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"多語言男性"</string>
     <string name="navigation_bar_animations">啟用導覽列動畫</string>
     <string name="navigation_bar_animations_summary">在切換分頁時，讓轉換效果更生動</string>
     <string name="navigation_bar_glass">啟用玻璃效果導覽列</string>
@@ -1960,21 +1809,19 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="override_video_download_button_summary_on">"原生影片下載按鈕開啟您的外部下載器。"</string>
     <string name="override_youtube_music_buttons">覆蓋 YouTube Music 按鈕</string>
     <string name="override_youtube_music_buttons_summary">開啟您偏好的音樂應用程式，而非內建的 YouTube Music 應用程式</string>
-    <string name="page_morphe_captions_screen_summary">管理自動字幕和字幕 Cookie</string>
-    <string name="page_morphe_captions_screen_title">字幕</string>
-    <string name="page_morphe_explore_menu_screen_summary">選擇要在探索選單中顯示哪些元件</string>
-    <string name="page_morphe_explore_menu_screen_title">探索選單</string>
-    <string name="page_morphe_hide_aislist_screen_summary">隱藏來自 AiSList 社群標記為 AI 生成內容的頻道影片</string>
-    <string name="page_morphe_hide_aislist_screen_title">AI頻道篩選器</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">翻譯直播聊天與直播重播訊息</string>
-    <string name="page_morphe_live_chat_translate_screen_title">直播聊天翻譯</string>
-    <string name="page_morphe_post_buttons_screen_summary">選擇社群貼文下方按鈕的佈局以及要隱藏哪些按鈕</string>
-    <string name="page_morphe_post_buttons_screen_title">後置按鈕</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">偽裝用戶端影片串流以避免播放問題</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">偽裝影片串流</string>
+    <string name="page_revanced_captions_screen_summary">管理自動字幕和字幕 Cookie</string>
+    <string name="page_revanced_captions_screen_title">字幕</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">自訂篩選器</string>
+    <string name="page_revanced_explore_menu_screen_summary">選擇要在探索選單中顯示哪些元件</string>
+    <string name="page_revanced_explore_menu_screen_title">探索選單</string>
+    <string name="page_revanced_hide_aislist_screen_summary">隱藏來自 AiSList 社群標記為 AI 生成內容的頻道影片</string>
+    <string name="page_revanced_hide_aislist_screen_title">AI頻道篩選器</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">翻譯直播聊天與直播重播訊息</string>
+    <string name="page_revanced_live_chat_translate_screen_title">直播聊天翻譯</string>
     <string name="page_revanced_overlay_button_vot_title">語音翻譯</string>
+    <string name="page_revanced_post_buttons_screen_summary">選擇社群貼文下方按鈕的佈局以及要隱藏哪些按鈕</string>
+    <string name="page_revanced_post_buttons_screen_title">後置按鈕</string>
     <string name="page_revanced_preference_category_action_buttons">操作按鈕</string>
     <string name="page_revanced_preference_category_patch_information">補丁資訊</string>
     <string name="page_revanced_preference_screen_account_menu_summary">隱藏或顯示帳戶選單和你的內容分頁中的元素。</string>
@@ -2038,6 +1885,8 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="page_revanced_preference_screen_video_title">影片</string>
     <string name="page_revanced_preference_screen_watch_history_summary">變更與觀看歷史記錄相關的設定。</string>
     <string name="page_revanced_preference_screen_watch_history_title">觀看歷史記錄</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">偽裝用戶端影片串流以避免播放問題</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">偽裝影片串流</string>
     <string name="patch_information_custom_branding">自訂品牌</string>
     <string name="patch_information_translations">"翻譯"</string>
     <string name="patched_date">修補日期</string>
@@ -2072,7 +1921,9 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="preferred_caption_language">偏好字幕語言</string>
     <string name="preferred_caption_language_dialog">偏好字幕語言</string>
     <string name="preferred_caption_language_summary">自動選取每個影片的字幕語言。</string>
+    <string name="quality">影片品質</string>
     <string name="quality_auto">"自動"</string>
+    <string name="quality_summary">將最高品質發送到投放裝置。當網路速度較慢時，將播放較低品質的影片</string>
     <string name="quick_actions_top_margin">快速操作頂端邊距</string>
     <string name="quick_actions_top_margin_summary">設定快速操作欄的頂端邊距 (0-32 dp)</string>
     <string name="reload_video">顯示重新載入影片按鈕</string>
@@ -2128,6 +1979,8 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="replace_time_stamp_action_summary">點擊開啟播放速度或影片畫質彈出選單。</string>
     <string name="replace_time_stamp_action_summary_off">"點擊顯示剩餘時間。"</string>
     <string name="replace_time_stamp_action_summary_on">"點擊開啟播放速度或影片畫質彈出選單。"</string>
+    <string name="restore_old_behavior">還原舊版 Cast 行為</string>
+    <string name="restore_old_behavior_summary">在選擇不同影片或關閉播放器時，Cast 工作階段仍保持連線，因此影片會在電視上繼續播放</string>
     <string name="restore_old_player_buttons">還原舊播放器按鈕樣式</string>
     <string name="restore_old_player_buttons_summary">還原為較舊、較細的視覺風格，取代粗體的影片播放器控制項</string>
     <string name="restore_old_settings_menus">還原舊版設定選單</string>
@@ -2138,7 +1991,43 @@ AI 生成的回應可能包含不準確的資訊。
 播放器的上下邊緣無間距。"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"未使用舊版播放器介面。"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"正在使用舊版播放器介面。\n播放器的上下邊緣無間距。"</string>
+    <string name="revanced_ads_channel_whitelist_title">"頻道廣告白名單"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"此頻道已在 AiSList 封鎖清單中"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"此頻道已在 AiSList 警告清單中"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"檢舉"</string>
+    <string name="revanced_aislist_submit_dialog_message">"將 <xliff:g id="arg1">%1$s</xliff:g> 提交至 AiSList，並使用此影片作為證據？\n\n請僅檢舉符合以下條件的頻道：\n• 以 AI 語音、視覺效果、腳本或音樂為主要內容\n• 使用 AI 工具大量製作內容，且幾乎沒有真人投入\n\n請勿檢舉僅討論 AI，或僅在影片某些部份使用 AI 的頻道。\n\n檢舉內容是公開的，且在頻道加入清單前會經過審查。若要移除，只能透過在 GitHub 上提出請求"</string>
+    <string name="revanced_aislist_submit_failed">"檢舉失敗，請檢查你的網路連線"</string>
+    <string name="revanced_aislist_submit_failed_channel">"找不到此影片的頻道"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList 無法儲存此筆檢舉，請稍後再試"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"已送出太多檢舉，請稍後再試"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList 拒絕了此筆檢舉"</string>
+    <string name="revanced_aislist_submit_no_username">"在 AI 頻道篩選設定中設定檢舉者名稱，以便檢舉頻道"</string>
+    <string name="revanced_aislist_submit_resolving">"正在查詢頻道…"</string>
+    <string name="revanced_aislist_submit_success">"頻道已檢舉，正在等待審查"</string>
+    <string name="revanced_aislist_submit_title">"檢舉 AI 頻道"</string>
+    <string name="revanced_app_refresh_rate_default">"預設"</string>
     <string name="revanced_cancel">"取消"</string>
+    <string name="revanced_caption_block_translation_failed">"部份字幕無法提供。顯示可用的字幕。"</string>
+    <string name="revanced_caption_blocks_too_large">"兩個字幕語言無法在這個播放器中完整顯示。顯示主要語言。"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">在投放選單中再次列出此網路的投放裝置，並標記為 \"(無廣告)\"。選擇其中一個將透過此手機在無廣告的情況下播放影片</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">在投放選單中顯示無廣告的投放裝置</string>
+    <string name="revanced_cast_ad_free_casting">正在投放至 %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264、VP9 和 AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (所有裝置，最高支援 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 和 VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">較新的編解碼器可提供更好的品質和更高的解析度，但較舊的投放裝置可能無法播放</string>
+    <string name="revanced_cast_ad_free_codecs_title">影片編解碼器</string>
+    <string name="revanced_cast_ad_free_failed">無法投放至 %s</string>
+    <string name="revanced_cast_ad_free_no_streams">此影片無法在無廣告狀態下投放。不支援直播串流</string>
+    <string name="revanced_cast_ad_free_notification_channel">無廣告投放</string>
+    <string name="revanced_cast_ad_free_pause">暫停</string>
+    <string name="revanced_cast_ad_free_play">播放</string>
+    <string name="revanced_cast_ad_free_preparing">正在為 %s 準備影片</string>
+    <string name="revanced_cast_ad_free_quality_summary">將最高品質發送到投放裝置。當網路速度較慢時，將播放較低品質的影片</string>
+    <string name="revanced_cast_ad_free_quality_title">影片品質</string>
+    <string name="revanced_cast_ad_free_stop">停止投放</string>
+    <string name="revanced_cast_screen_summary">保持投放工作階段連線並在無廣告的情況下投放</string>
+    <string name="revanced_cast_screen_title">投放</string>
     <string name="revanced_change_form_factor_user_dialog_message">"變更包括：\n\n平板電腦版面配置\n• 社群貼文已隱藏\n• 不可用「在資訊流中播放」設定\n• Shorts 中不可用「混音」按鈕和「音效」按鈕\n• 「更多影片」疊加層可能不可用\n• 顯示未摺疊的舊版影片動作欄\n• 彈出式選單項目可能無法正常運作\n\n車載版面配置\n• 資訊流依主題和頻道排列\n• 不可用「在資訊流中播放」設定\n• Shorts 中不可用「混音」按鈕和「音效」按鈕\n• 「更多影片」疊加層可能不可用\n• Shorts 將在一般播放器中開啟\n• 顯示未摺疊的舊版影片動作欄"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"一些短暫通知使用伺服器端定義的主題，而不是應用程式主題。\n\n更改這些短暫通知的背景顏色。\n\n如果伺服器端發生變化，短暫通知的背景顏色可能不會改變。"</string>
     <string name="revanced_change_start_page_entry_explore">"探索"</string>
@@ -2149,25 +2038,77 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"訂閱內容"</string>
     <string name="revanced_change_start_page_entry_watch_later">"稍後觀看"</string>
+    <string name="revanced_copy_comments_success">"留言已複製到剪貼簿"</string>
     <string name="revanced_copy_error">"複製文字失敗"</string>
+    <string name="revanced_copy_select_text_copy_all">"複製全部"</string>
+    <string name="revanced_copy_select_text_dialog_title">"選取文字"</string>
+    <string name="revanced_copy_select_text_success">"已將文字複製到剪貼簿"</string>
+    <string name="revanced_copy_video_title_success">"影片標題已複製到剪貼簿"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"無效的自訂篩選器：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"自訂播放速度必須小於 <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"自訂播放速度格式不正確"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"搜尋欄顏色無效。"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"選取的檔案不是支援的圖片"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"找不到自訂跳轉列滑桿圖片"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"從裝置儲存空間選取圖片或動畫 GIF"</string>
+    <string name="revanced_dearrow_account_connection_failure">"帳戶詳細資訊暫時無法使用"</string>
+    <string name="revanced_dearrow_account_thumbnails">"你已提交 &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; 個縮圖"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"輕觸這裡查看你的縮圖"</string>
+    <string name="revanced_dearrow_account_titles">"你已提交 &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; 個標題"</string>
+    <string name="revanced_dearrow_account_titles_summary">"輕觸這裡查看你的標題"</string>
+    <string name="revanced_dearrow_account_username_change">"點擊此處以更改您的使用者名稱。使用者名稱與 SponsorBlock 上的相同"</string>
+    <string name="revanced_dearrow_account_username_change_error">"無法變更使用者名稱：狀態：<xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow 暫時無法使用（狀態碼：<xliff:g id="arg1">%1$s</xliff:g>）"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow 暫時無法使用"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"將 <xliff:g id="arg1">%1$s</xliff:g> 的畫面提交為縮圖？"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"影片正在播放中。若要提交您看到的畫面，請先暫停影片"</string>
+    <string name="revanced_dearrow_vote_downvoted">"反對票已提交至 DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"無法提交投票 (狀態碼：<xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"無法提交投票。請檢查您的連線後再試一次"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"此項目已鎖定，僅限 VIP 用戶進行反對投票"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"此影片的投票仍在進行中，請稍後再試一次"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow 未接受該投票：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"無法載入此影片的標題和縮圖"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> 秒"</string>
+    <string name="revanced_dearrow_vote_loading">"正在載入……"</string>
+    <string name="revanced_dearrow_vote_locked">"已鎖定"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"新縮圖"</string>
+    <string name="revanced_dearrow_vote_new_title">"新標題"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"輸入標題"</string>
+    <string name="revanced_dearrow_vote_no_titles">"尚無標題。提交一個標題成為第一個"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"原版縮圖"</string>
+    <string name="revanced_dearrow_vote_original_title">"原版標題"</string>
+    <string name="revanced_dearrow_vote_score">"得分：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"提交"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"影格於 <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"縮圖"</string>
+    <string name="revanced_dearrow_vote_titles">"標題"</string>
+    <string name="revanced_dearrow_vote_unverified">"未驗證"</string>
+    <string name="revanced_dearrow_vote_upvoted">"投票已提交至 DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"清除偵錯記錄"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"已清除已儲存的推播通知"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"已儲存的推播通知：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"無法匯出推播通知"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"推播通知匯出成功"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"找不到已儲存的推播通知"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"匯出已儲存的推播通知"</string>
     <string name="revanced_default_playback_speed_shorts_title">"短影音的預設播放速度"</string>
     <string name="revanced_default_playback_speed_title">"預設播放速度"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"啟用此功能將禁止在自動播放開啟時播放音樂時自動切換到 YouTube Mix。"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"應用程式版面回復至首次安裝時的版面配置。\n\n部份伺服器端的版面可能不會回復。\n\n變更內容包括：\n• 全螢幕影片建議可能失效\n• 播放器彈出式選單中的元件（或相關設定）可能無法運作\n• 影片說明的「音樂」區塊可能無法運作\n• 播放器彈出式選單中的選項無法隱藏\n• 滾動數字沒有動畫效果\n• 「媒體庫」分頁中可能不會出現帳戶切換按鈕"</string>
     <string name="revanced_dismiss_player_not_available_toast">"影片 ID 無法使用。請手動重新載入影片"</string>
+    <string name="revanced_dual_captions_enabled_title">"雙語字幕"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"此設定會強制延遲播放器 UI 的載入。\n\n此功能可用於在主執行緒上測試某些內容。"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"啟用此設定將停用您標籤中的設定按鈕。\n\n在這種情況下，您可能需要使用以下路徑來存取設定：\n您標籤 → 檢視頻道 → 選單 → 設定"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"「延長直播 DVR 時長」可能無法使用\n\n要修正此問題，請開啟「偽造影片串流」，並將「預設用戶端」變更為「TV Simply」或「visionOS」"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"可讓您將即時廣播倒退最多 7 天"</string>
     <string name="revanced_external_downloader_empty_warning">"套件名稱不能為空"</string>
     <string name="revanced_external_downloader_not_found_title">"找不到應用程式"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> 尚未安裝。請安裝它"</string>
     <string name="revanced_external_downloader_other_item">"其他"</string>
     <string name="revanced_external_downloader_other_item_hint">"輸入套件名稱"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"找不到具有套件名稱 <xliff:g id="arg1">%1$s</xliff:g> 的已安裝應用程式\n\n請確認套件名稱正確且應用程式已安裝"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"如果無法運作，請嘗試強制關閉 MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"在 YouTube 19.25.39 或更早版本中，Hype 圖示會隱藏於影片操作列與影片描述欄中。\n\n作為替代方案，我們在 \'/get_watch\' 端點與 \'/next\' 端點中將應用程式版本偽裝為 19.26.42。\n\n若關閉此設定，Hype圖示可能不會顯示於影片操作列與影片資訊欄中。\n\n※ 即使關閉此設定，Hype按鈕仍可能不會隱藏。"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"如果 HDR 解碼正常運作，但 YouTube 不提供 HDR，例如某些隱藏 HLG 的 HyperOS 裝置，請使用此選項。\n限制：\n• 如果顯示器實際上無法顯示 HDR，顏色可能會看起來不正確。\n• 如果解碼器無法處理 HDR，播放可能會失敗。\n• HDR 仍然取決於「欺騙影片串流」用戶端。"</string>
     <string name="revanced_gemini_cancelled">"已取消"</string>
@@ -2193,14 +2134,30 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_gemini_transcription_parse_button">"字幕"</string>
     <string name="revanced_gemini_transcription_parse_success">"字幕解析成功"</string>
     <string name="revanced_gemini_transcription_result_title">"Gemini 影片轉錄"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"啟用篩選器以載入頻道"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"正在載入頻道…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• 首頁：<xliff:g id="arg1">%1$s</xliff:g>\n• 搜尋：<xliff:g id="arg2">%2$s</xliff:g>\n• 總計：<xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"注意：\n• 請務必輸入輪播項目確切的名稱（例如：詢問、熱門影片、在 YouTube Music 中聆聽等）。\n• 隱藏輪播項目可能會產生意想不到的副作用。\n• 如果所有輪播項目都被隱藏，整個評論區也會被隱藏。"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"關鍵字將隱藏所有影片：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"關鍵字過短，需要加上引號：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"重設過去 24 小時的計數器？"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"要重置所有時間計數器嗎？"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"千 -&gt; 1 000\n百萬 -&gt; 1 000 000\n十億 -&gt; 1 000 000 000\n觀看數 -&gt; 觀看數"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"顯示 YouTube Doodles 可能會導致自訂標題列無法顯示"</string>
     <string name="revanced_icon_custom">"自訂"</string>
     <string name="revanced_language_default">"應用程式語言"</string>
+    <string name="revanced_live_chat_translate_copied">"訊息已複製到剪貼簿"</string>
+    <string name="revanced_livestream_dvr_not_available">"「啟用直播 DVR」可能無法使用\n\n要修正此問題，請開啟「偽造影片串流」，並將「預設用戶端」變更為「TV Simply」或「visionOS」"</string>
+    <string name="revanced_livestream_dvr_summary">"允許在所有直播上尋找，即使那些通常限制此功能的直播也能尋找"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"像素大小必須介於 <xliff:g id="arg1">%1$s</xliff:g> 和 <xliff:g id="arg2">%2$s</xliff:g> 之間"</string>
+    <string name="revanced_music_package_name">音樂應用程式套件名稱</string>
+    <string name="revanced_music_package_name_summary">您已安裝音樂應用程式的套件名稱</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"按鈕間距"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"顯示按鈕：<xliff:g id="arg1">%1$d</xliff:g> / <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"高度"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"玻璃導覽列尺寸"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"最大寬度"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"您的裝置或 YouTube 版本可能不支援此樣式，這可能會導致版面配置問題或崩潰"</string>
     <string name="revanced_offline_download_complete">"下載完成"</string>
     <string name="revanced_offline_download_started">"已開始下載"</string>
     <string name="revanced_overlay_button_gemini_summarize">"摘要"</string>
@@ -2212,10 +2169,22 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_overlay_button_not_allowed_warning">"長按以更改按鈕狀態。"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"由於頻道ID不匹配 因此無法產生播放清單。"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"播放速度重置：<xliff:g id="arg1">%1$s</xliff:g>x。"</string>
+    <string name="revanced_pip_button_flyout_name">"切換至子母畫面"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"關閉"</string>
     <string name="revanced_playback_speed_normal">"正常"</string>
+    <string name="revanced_post_image_download_failed">"無法下載圖片"</string>
+    <string name="revanced_post_image_download_flyout">"下載圖片"</string>
+    <string name="revanced_post_image_download_flyout_single">"下載圖片"</string>
+    <string name="revanced_post_image_download_not_found">"此貼文中未找到圖片"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> 張圖片已儲存至 <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"圖片已儲存至 <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"正在下載 <xliff:g id="arg1">%1$s</xliff:g> 張圖片……"</string>
+    <string name="revanced_post_image_download_started_single">"正在下載圖片……"</string>
     <string name="revanced_preference_category_playback_speed">"播放速度"</string>
     <string name="revanced_preference_screen_fullscreen_title">"全螢幕"</string>
     <string name="revanced_preference_screen_import_export_title">"導入/導出設定"</string>
+    <string name="revanced_preferred_caption_language_summary">"自動選取每個影片的字幕語言。"</string>
+    <string name="revanced_preferred_caption_language_title">"偏好字幕語言"</string>
     <string name="revanced_queue_manager_add_to_queue">"加入佇列"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"加入佇列並開啟"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"加入佇列並播放"</string>
@@ -2236,6 +2205,8 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_queue_manager_fetch_succeeded_delete">"佇列刪除成功。"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"已從佇列移除"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"佇列已儲存至 <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"沒有影片 ID"</string>
+    <string name="revanced_queue_manager_not_logged_in">"未登入"</string>
     <string name="revanced_queue_manager_open_queue">"開啟佇列"</string>
     <string name="revanced_queue_manager_remove_from_queue">"從佇列移除"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"移除並開啟佇列"</string>
@@ -2247,6 +2218,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_queue_manager_video_information">"影片資訊"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"頻道\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\n標題\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"頻道\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\n標題\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\n描述\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"此功能不適用於 24/7 全天候直播和其他「持續開啟」的直播。"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"已將預設音訊音調變更為：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"已將預設播放速度變更為：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"將預設短影音播放速度變更為：<xliff:g id="arg1">%1$s</xliff:g>。"</string>
@@ -2256,11 +2228,18 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_remember_video_quality_wifi">"Wi-Fi"</string>
     <string name="revanced_reset_to_default_toast">"重設為預設值。"</string>
     <string name="revanced_restart_first_run">"重新啟動以完成設定"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">在選擇不同影片或關閉播放器時，Cast 工作階段仍保持連線，因此影片會在電視上繼續播放</string>
+    <string name="revanced_restore_old_cast_behavior_title">還原舊版 Cast 行為</string>
+    <string name="revanced_restore_original_titles_loading">"正在載入標題…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"無法顯示「不喜歡」數量（用戶端 API 限制）"</string>
     <string name="revanced_ryd_failure_connection_status_code">"無法顯示不喜歡人數（狀態 <xliff:g id="arg1">%1$d</xliff:g>）"</string>
     <string name="revanced_ryd_failure_connection_timeout">"暫時無法顯示不喜歡人數（API 逾時）"</string>
     <string name="revanced_ryd_failure_generic">"無法顯示不喜歡人數 (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"已由擁有者隱藏"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"此影片已儲存至稍後觀看播放清單"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"無法將此影片儲存至稍後觀看播放清單"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"儲存至「稍後觀看」"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"影片已成功儲存至稍後觀看播放清單"</string>
     <string name="revanced_sb_api_url_invalid">"無效的 API URL"</string>
     <string name="revanced_sb_general_adjusting_invalid">"值必須為正數"</string>
     <string name="revanced_sb_general_min_duration_invalid">"無效的時間長度"</string>
@@ -2386,9 +2365,17 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_sb_vote_no_segments">"沒有可以投票的片段"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> 至 <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"按讚"</string>
+    <string name="revanced_search_comments_applied">"更改排序順序或重新開啟評論以進行搜尋"</string>
+    <string name="revanced_search_comments_clear">"清除"</string>
+    <string name="revanced_search_comments_cleared">"搜尋已清除。更改排序順序或重新開啟評論以顯示所有評論"</string>
+    <string name="revanced_search_comments_hint">"要搜尋的字詞"</string>
+    <string name="revanced_search_comments_title">"搜尋評論"</string>
     <string name="revanced_search_in_channel_query_hint">"搜尋此頻道"</string>
     <string name="revanced_search_in_channel_search_youtube">搜尋 YouTube</string>
     <string name="revanced_search_in_channel_title">搜尋頻道</string>
+    <string name="revanced_secondary_caption_language_summary">"顯示第二種語言的字幕，並在字幕功能表中新增雙語字幕切換開關。"</string>
+    <string name="revanced_secondary_caption_language_title">"次要字幕語言"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"最多重播"</string>
     <string name="revanced_send">"送出"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"目前 YouTube 出現一個錯誤，無法自動翻譯字幕。\n\n這是 YouTube Transcript API 的問題，必須由 Google 來修復。\n\n作為暫時的解決辦法，你可以透過設定 Cookies 來解決這個問題。\n\n[免責聲明]\n\n使用 Cookies 並非萬無一失的方法。\n\n如果遇到以下情況，可能無法奏效：\n• Cookies 已過期。\n• 使用了無效的 Cookies。\n• YouTube Transcript API 不再驗證 Cookies。"</string>
     <string name="revanced_settings_export_title">"匯出設定"</string>
@@ -2409,9 +2396,22 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_shorts_custom_actions_open_video_label">"開啟影片"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"重複狀態"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">速度對話框</string>
+    <string name="revanced_shorts_download_flyout_title">"下載"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"無效的偽裝應用程式版本: <xliff:g id="arg1">%1$s</xliff:g>。"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"應用程式版本將被偽裝成較舊的版本。\n\n這會改變應用程式的外觀和功能，但可能會產生未知的副作用。\n\n若之後關閉此設定，建議清除應用程式資料以避免 UI 錯誤"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"應用程式會佔用更多系統資源來尋找或解碼 n-sig 模式，導致影片啟動速度變慢。\n\nYouTube 伺服器上的 n-sig 模式變化頻繁，如果正規表示式無法找到 n-sig 模式，播放可能會失敗。\n\n此功能尚在開發中，請僅用於調試目的。"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• 播放可能會提早 1 秒結束"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• 如果解密失敗，播放可能會失敗"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• 「音訊軌道」選單遺失"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• 沒有 AV1 影片解碼器"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• 強制原始音訊不可用"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• 360° VR 全景模式不可用"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• 無法使用平衡音量"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• 必須登入 Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"啟用此設定可能會使用軟體 AV1 解碼。\n\nAV1 影片播放可能會卡頓或丟格"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"目前已登入 \"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"登出"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"關閉此設定可能會導致播放問題"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"自動"</string>
     <string name="revanced_swipe_zone_label_brightness">"亮度"</string>
     <string name="revanced_swipe_zone_label_speed">"速度"</string>
@@ -2421,10 +2421,32 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_transcript_cookies_dialog_message">"驗證\n═══════════════\n1. 點選「驗證」在 WebView 中開啟登入頁面。\n2. 登入您的 Google 帳戶。\n3. 播放任何支援自動翻譯字幕的影片。\n4. 開啟自動翻譯字幕，看看是否有效。\n4-1. 如果自動翻譯字幕無效，請切換到另一個支援自動翻譯字幕的影片，然後重試步驟 4。\n5. 點選工具列上的三個點來開啟選單。\n6. 點選「取得 Cookie」。\n7. 點選「複製」複製 Cookie。\n8. 關閉 WebView 並將複製的 Cookie 貼到「字幕 Cookie」設定中。\n\n無需驗證\n════════════════\n1. 點選「無需驗證」在 WebView 中開啟影片。\n2. 播放影片至少 3 秒。\n3. 點選工具列上的三個點開啟選單。\n4. 點選「取得 Cookie」。\n5. 點選「複製」以複製 Cookie。\n6. 關閉 WebView 並將複製的 Cookie 貼到「字幕 Cookie」設定中。\n\n免責聲明：未登入時發出的 Cookie 可能無效，或可能需要一些時間才能提供給轉錄 API。"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"無需驗證"</string>
     <string name="revanced_transcript_cookies_dialog_title">"匯出字幕 Cookies"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"限制：經典版面會恢復為舊式『更多影片』覆蓋層"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"如果關閉此設定，則舊影片可能不會顯示任何影片品質選項"</string>
     <string name="revanced_vot_audio_proxy_title">"音訊串流代理"</string>
+    <string name="revanced_vot_caption_language_title">"語言"</string>
+    <string name="revanced_vot_cost_free">"免費"</string>
+    <string name="revanced_vot_cost_per_hour">"每 100 小時影片 <xliff:g id="arg1">%1$s</xliff:g> 元"</string>
+    <string name="revanced_vot_dialog_title">"語音轉錄翻譯"</string>
     <string name="revanced_vot_enabled_title">"語音轉錄翻譯"</string>
+    <string name="revanced_vot_export_api_key_warning">"您的設定包含 OpenRouter API 金鑰。\n\n您的 API 金鑰不應與他人分享。具有存取權的人可以使用您的 OpenRouter 額度"</string>
+    <string name="revanced_vot_http_error_message">"翻譯服務傳回 HTTP 錯誤 <xliff:g id="arg1">%1$s</xliff:g>。您的 IP 位址可能已被限制速率，長達 24 小時。\n\n若要繼續使用翻譯，請在設定中切換至其他翻譯供應商，或使用 VPN"</string>
+    <string name="revanced_vot_http_error_title">"翻譯不可用"</string>
     <string name="revanced_vot_live_voices_unavailable">"即時音訊功能無法使用，採用標準模式"</string>
+    <string name="revanced_vot_max_speech_rate_title">"最大語速"</string>
+    <string name="revanced_vot_mymemory_error">"MyMemory 翻譯失敗 (狀態 <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"您已用完今天的免費 MyMemory 翻譯額度 (5,000 個字元)。在設定中新增 MyMemory 電子郵件地址，將每日額度提高到 50,000 個字元，或切換至其他翻譯服務"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"您已用完今天的 MyMemory 翻譯額度 (50,000 個字元)。切換至其他翻譯服務或明天再試"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"下次可用時間：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"MyMemory 每日額度已達標"</string>
     <string name="revanced_vot_oauth_no_network">"無網路連線"</string>
+    <string name="revanced_vot_openrouter_credits_message">"您的 OpenRouter 信用額度已達標。在 OpenRouter.ai 補充您的餘額或提高您的金鑰支出限制"</string>
+    <string name="revanced_vot_openrouter_credits_title">"OpenRouter 信用額度已達標"</string>
+    <string name="revanced_vot_openrouter_error">"OpenRouter 翻譯失敗 (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"OpenRouter 模型"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"在設定中輸入您的 OpenRouter API 金鑰，然後再選取此供應商"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter 未設定"</string>
+    <string name="revanced_vot_openrouter_open_website">"開啟 OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"原始音量"</string>
     <string name="revanced_vot_playback_error">"播放翻譯音訊失敗"</string>
     <string name="revanced_vot_started">"翻譯開始"</string>
@@ -2433,10 +2455,17 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_vot_stream_ready">"翻譯完成，開始播放"</string>
     <string name="revanced_vot_stream_requesting">"請求翻譯直播串流…"</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> 秒"</string>
+    <string name="revanced_vot_translation_service_title">"翻譯供應商"</string>
     <string name="revanced_vot_translation_volume_title">"翻譯音量"</string>
+    <string name="revanced_vot_tts_system">"系統"</string>
+    <string name="revanced_vot_tts_voice_type">"語音"</string>
     <string name="revanced_vot_unavailable_live">"直播內容暫不提供翻譯服務"</string>
     <string name="revanced_vot_unavailable_same_language">"音訊已為目標語言"</string>
     <string name="revanced_vot_unavailable_too_long">"影片太長，無法翻譯（最多 4 小時）"</string>
+    <string name="revanced_vot_voice_gender_female">"女性"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"多語言女性"</string>
+    <string name="revanced_vot_voice_gender_male">"男性"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"多語言男性"</string>
     <string name="revanced_vot_voice_style_live">"直播音訊"</string>
     <string name="revanced_vot_voice_style_standard">"預設語音"</string>
     <string name="revanced_vot_voice_style_title">"旁白風格"</string>
@@ -2641,18 +2670,17 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="secondary_caption_language_dialog">次要字幕語言</string>
     <string name="secondary_caption_language_summary">顯示第二種語言的字幕，並在字幕功能表中新增雙語字幕切換開關。</string>
     <string name="section_about_title">關於</string>
-    <string name="section_morphe_aislist_submit_category_title">檢舉 AI 頻道</string>
-    <string name="section_morphe_captions_screen_title">字幕</string>
-    <string name="section_morphe_dearrow_submitting_title">正在提交標題和縮圖</string>
-    <string name="section_morphe_explore_menu_screen_title">探索選單</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">封鎖清單：高信度</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">警告清單：中等信度</string>
-    <string name="section_morphe_live_chat_translate_screen_title">直播聊天翻譯</string>
-    <string name="section_morphe_post_buttons_screen_title">後置按鈕</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">偽裝影片串流</string>
+    <string name="section_revanced_aislist_submit_category_title">檢舉 AI 頻道</string>
+    <string name="section_revanced_captions_screen_title">字幕</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">自訂篩選器</string>
+    <string name="section_revanced_dearrow_submitting_title">正在提交標題和縮圖</string>
+    <string name="section_revanced_explore_menu_screen_title">探索選單</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">封鎖清單：高信度</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">警告清單：中等信度</string>
+    <string name="section_revanced_live_chat_translate_screen_title">直播聊天翻譯</string>
     <string name="section_revanced_overlay_button">畫面疊加按鈕</string>
+    <string name="section_revanced_post_buttons_screen_title">後置按鈕</string>
     <string name="section_revanced_preference_category_action_buttons">操作按鈕</string>
     <string name="section_revanced_preference_category_additional_settings">其他設定</string>
     <string name="section_revanced_preference_category_animation_feedback">動畫 / 回饋</string>
@@ -2702,6 +2730,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="section_revanced_preference_screen_watch_history_title">觀看歷史記錄</string>
     <string name="section_revanced_sb_stats">統計資訊</string>
     <string name="section_revanced_search_settings_category_title">搜尋設定</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">偽裝影片串流</string>
     <string name="section_sb_appearance_title">外觀</string>
     <string name="section_sb_create_segment_title">建立新片段</string>
     <string name="section_sb_diff_segments_title">變更片段操作</string>

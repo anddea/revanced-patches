@@ -19,14 +19,14 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideAutoDubbedLabel by
         toggle(
             default = false,
-            key = "morphe_hide_auto_dubbed_label",
+            key = "revanced_hide_auto_dubbed_label",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_hide_player_flyout_menu_audio_track"),
         )
     val hideChannelButtons by
         toggle(
             default = false,
-            key = "morphe_hide_channel_buttons",
+            key = "revanced_hide_channel_buttons",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("account_switcher_key"),
         )
@@ -78,14 +78,14 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideHypedLabel by
         toggle(
             default = false,
-            key = "morphe_hide_hyped_label",
+            key = "revanced_hide_hyped_label",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_hide_hype_button"),
         )
     val hideInviteToMessageCard by
         toggle(
             default = true,
-            key = "morphe_hide_invite_to_message_card",
+            key = "revanced_hide_invite_to_message_card",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideLatestPosts by
@@ -103,7 +103,7 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideLiveStreams by
         toggle(
             default = false,
-            key = "morphe_hide_live_streams",
+            key = "revanced_hide_live_streams",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideMixPlaylists by
@@ -132,37 +132,37 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("SERVER", YouTubeSettingsStrings.postButtonsLayoutServer),
                     Choice("ENFORCED", YouTubeSettingsStrings.postButtonsLayoutEnforced),
                 ),
-            key = "morphe_post_buttons_layout",
+            key = "revanced_post_buttons_layout",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePostLikeDislikeButtons by
         toggle(
             default = false,
-            key = "morphe_hide_post_like_dislike_buttons",
+            key = "revanced_hide_post_like_dislike_buttons",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePostDislikeButton by
         toggle(
             default = false,
-            key = "morphe_hide_post_dislike_button",
+            key = "revanced_hide_post_dislike_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePostCommentButton by
         toggle(
             default = false,
-            key = "morphe_hide_post_comment_button",
+            key = "revanced_hide_post_comment_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePostCommentsPreview by
         toggle(
             default = false,
-            key = "morphe_hide_post_comments_preview",
+            key = "revanced_hide_post_comments_preview",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePostShareButton by
         toggle(
             default = false,
-            key = "morphe_hide_post_share_button",
+            key = "revanced_hide_post_share_button",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hidePlayables by
@@ -199,16 +199,16 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
     val ungroupNotifications by
         toggle(
             default = false,
-            key = "morphe_ungroup_notifications",
+            key = "revanced_ungroup_notifications",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("notification_key"),
         )
     val disableAutoFeedRefresh by
         toggle(
             default = false,
-            key = "morphe_disable_auto_feed_refresh",
+            key = "revanced_disable_auto_feed_refresh",
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = PreferenceIcons.icon("morphe_reload_video"),
+            icon = PreferenceIcons.icon("revanced_reload_video"),
         )
     val playbackInFeeds by
         choice(
@@ -219,20 +219,20 @@ object FeedSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("1", YouTubeSettingsStrings.playbackInFeedsEntryWifiOnly),
                     Choice("0", YouTubeSettingsStrings.playbackInFeedsEntryOff),
                 ),
-            key = "morphe_playback_in_feeds",
+            key = "revanced_playback_in_feeds",
             icon = PreferenceIcons.icon("revanced_preference_screen_player"),
         )
     val customDpi by
         number(
             default = 0.0,
-            key = "morphe_custom_dpi",
-            icon = PreferenceIcons.icon("morphe_custom_dpi"),
+            key = "revanced_custom_dpi",
+            icon = PreferenceIcons.icon("revanced_custom_dpi"),
             slider = Slider(0.0, 1_000.0, 1.0, "dpi"),
         )
     val openChannelOfLiveAvatar by
         toggle(
             default = false,
-            key = "morphe_open_channel_of_live_avatar",
+            key = "revanced_open_channel_of_live_avatar",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
 }

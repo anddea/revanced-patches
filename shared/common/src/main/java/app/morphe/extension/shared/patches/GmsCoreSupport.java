@@ -27,11 +27,18 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.PowerManager;
 import android.provider.Settings;
 import android.util.Pair;
+import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.CheckedTextView;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import org.apache.commons.lang3.StringUtils;
 
@@ -45,12 +52,69 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.utils.BaseThemeUtils;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
+import app.reseam.gmscore.PlayServicesProvider;
 import app.reseam.runtime.Export;
 
 @SuppressWarnings({"deprecation", "unused"})
 public class GmsCoreSupport {
+    @Export
+    public static AlertDialog.Builder createSignInDialog(Context context) {
+        return new AlertDialog.Builder(context, BaseThemeUtils.isDarkModeEnabled()
+                ? android.R.style.Theme_DeviceDefault_Dialog_Alert
+                : android.R.style.Theme_DeviceDefault_Light_Dialog_Alert) {
+            @Override
+            public AlertDialog show() {
+                AlertDialog dialog = super.show();
+                Window window = dialog.getWindow();
+                if (window != null) {
+                    // Tint the existing drawable to preserve the platform's rounded sheet shape.
+                    Drawable background = window.getDecorView().getBackground();
+                    if (background != null) {
+                        background = background.mutate();
+                        background.setTint(BaseThemeUtils.getDialogBackgroundColor());
+                        window.setBackgroundDrawable(background);
+                    }
+                    View decor = window.getDecorView();
+                    decor.getViewTreeObserver().addOnGlobalLayoutListener(() -> tintSignInText(decor));
+                    tintSignInText(decor);
+                }
+                return dialog;
+            }
+        };
+    }
+
+    private static void tintSignInText(View view) {
+        int foreground = BaseThemeUtils.getAppForegroundColor();
+        if (view instanceof TextView) {
+            ((TextView) view).setTextColor(foreground);
+        }
+        if (view instanceof CheckedTextView) {
+            ((CheckedTextView) view).setCheckMarkTintList(
+                    ColorStateList.valueOf(foreground));
+        }
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) tintSignInText(group.getChildAt(i));
+        }
+    }
+
     private static final String PACKAGE_NAME_YOUTUBE = "com.google.android.youtube";
     private static final String PACKAGE_NAME_YOUTUBE_MUSIC = "com.google.android.apps.youtube.music";
+
+    /** Morphe #5743: avoid initialization retries when this MicroG variant has no Cast service. */
+    @app.reseam.runtime.Export
+    public static boolean hasCastControllerService(Context context) {
+        if (!PlayServicesProvider.usesGmsCore()) return true;
+        Intent intent = new Intent(GMS_CORE_PACKAGE_NAME + ".cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE")
+                .setPackage(GMS_CORE_PACKAGE_NAME);
+        return context.getPackageManager().resolveService(intent, 0) != null;
+    }
+
+    /** Morphe #5844: make the stock provider follow the existing missing-service branch. */
+    @app.reseam.runtime.Export
+    public static android.content.pm.ServiceInfo filterCastProvider(android.content.pm.ServiceInfo service) {
+        return PlayServicesProvider.usesGmsCore() && service != null && "com.google.android.gms".equals(service.packageName) ? null : service;
+    }
 
     private static final String GMS_CORE_PACKAGE_NAME
             = getGmsCoreVendorGroupId() + ".android.gms";
@@ -83,7 +147,7 @@ public class GmsCoreSupport {
      */
     @Export
     public static boolean denySupervisedAccountCapability(@Nullable String[] capabilities) {
-        if (capabilities != null) {
+        if (PlayServicesProvider.usesGmsCore() && capabilities != null) {
             for (String capability : capabilities) {
                 if (SUPERVISED_ACCOUNT_CAPABILITIES.contains(capability)) {
                     return true;

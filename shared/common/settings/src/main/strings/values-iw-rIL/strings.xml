@@ -58,56 +58,61 @@
     <string name="hide_fullscreen_ads_summary_on">"מודעות מסך מלא מוסתרות"</string>
     <string name="livestream_dvr">הפעל DVR לשידור חי</string>
     <string name="livestream_dvr_summary">מאפשר חיפוש בכל הזרמות החיות, גם באלו שמגבילות זאת בדרך כלל</string>
-    <string name="morphe_app_refresh_rate_default">"ברירת מחדל"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> פריימים לשנייה"</string>
-    <string name="morphe_app_refresh_rate_title">"קצב רענון אפליקציה"</string>
-    <string name="morphe_glass_menus_screen_title">תפריטי זכוכית</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"תפריט \'מסלול שמע\' מוסתר\n\nכדי להציג את תפריט \'מסלול שמע\', שנה את \'זיוף זרמי וידאו\' לכל לקוח מלבד \'Android Studio\' ו-\'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"ללא הגבלה"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"לא ניתן להתחבר ל-VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"לא ניתן להתחבר ל-VR, אימות האתר לא אושר"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 אינו זמין כרגע"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 אינו זמין זמנית (מצב <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"ההתחברות ל- \'Android VR\' פגה, נסה להתחבר ל-VR שוב"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 אינו זמין כרגע (תם הזמן של ה-API)"</string>
-    <string name="morphe_oauth2_toast_invalid">"אסימון ההתחברות ל-VR אינו תקין, נסה להתחבר ל-VR שוב"</string>
-    <string name="morphe_oauth2_toast_reset">"בוצעה יציאה מ- \'Android VR\'"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"כבוי"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"פתח את מסך ההגדרות הסטנדרטי של האפליקציה פעם אחת כדי למלא את הרשימה"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"מסנן תפריט הגדרות"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"לא ניתן לקבל זרמים מאף לקוח"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\"Android VR\" דורש כניסה נפרדת. הקש כאן כדי להמשיך"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"כדי להשתמש בתכונה זו, שנה את \"לקוח ברירת מחדל\" ל-\"Android VR\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"קוד הפעלה: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. הקש על \'פתח אתר\' למטה כדי לפתוח את האתר \'חבר מכשיר\'\n2. הדבק מהלוח (או הקלד) את קוד ההפעלה שמוצג למעלה\n3. התחבר ל-Google אם תתבקש. אם יש לך כמה חשבונות, בחר בחשבון YouTube הזה\n4. הקש על \'אפשר גישה ל-YouTube VR\'\n5. חזור לאפליקציה זו לאחר שתגיע להודעה \'המכשיר מחובר\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"הוראות"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"התחברות ל- \'Android VR\' יכולה לתקן בעיות השמעה עבור חלק מהמשתמשים\n\nלהתחברות, הקש על \'המשך\' למטה"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"התנתק"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"התחברות ל- \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"האימות נשמר\n\n• הגדרות RVX לא ייובאו או ייוצאו עם אימות Android VR\n• אם לא תשתמש באפליקציה זו במשך 6 חודשים, Google תסיר את האימות\n• יהיה עליך להתחבר שוב אם תשנה את סיסמת Google שלך או תבטל את רישום המכשיר בהגדרות Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"ההתחברות בוצעה בהצלחה"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"לא ניתן היה להנפיק קוד הפעלה"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"אופציונלי: התחבר לאתר YouTube כדי להפעיל סרטונים עם החשבון שלך. הקש כאן כדי להמשיך"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"כדי להשתמש בתכונה זו, שנה את \'לקוח ברירת מחדל\' ל-\'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"כרגע מחובר ל- \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' מפעיל סרטונים ללא התחברות, או לאחר התחברות לאתר YouTube\n\n• לאחר התחברות, ניתן להפעיל סרטונים הדורשים חשבון, כגון סרטונים עם הגבלת גיל\n• דף ההתחברות של Google נפתח באפליקציה זו\n• ההתחברות משמשת רק כדי לקבל את הסרטונים שאתה מפעיל\n• ההתחברות נשמרת רק במכשיר זה\n\nכדי להתחבר, לחץ על המשך למטה"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"התחבר ל-\'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ההתחברות נשמרה\n\n• הגדרות ה-RVX שלך לא יבצעו ייבוא/ייצוא של ההתחברות ל-‘Mobile Web’\n• אם Google יסיים את ההתחברות, סרטונים יופעלו ללא התחברות עד שתתחבר שוב\n• התנתקות תנתק גם את המכשיר הזה מאתר YouTube"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"ההתחברות ל-Mobile Web פגה, נסה להתחבר ל-‘Mobile Web’ שוב"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"התנתקת מ-‘Mobile Web’"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"‘Android System WebView’ אינו זמין. התקן או הפעל אותו כדי להתחבר"</string>
     <string name="replace_links_with_shortener">שנה קישורי שיתוף ל-youtu.be</string>
     <string name="replace_links_with_shortener_summary">מכריח סרטונים להשתמש בפורמט ה-URL המקוצר \'youtu.be\'</string>
     <string name="replace_music_links_with_youtube">שנה קישורי שיתוף ל-youtube.com</string>
+    <string name="revanced_app_refresh_rate_default">"ברירת מחדל"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> פריימים לשנייה"</string>
+    <string name="revanced_app_refresh_rate_title">"קצב רענון אפליקציה"</string>
     <string name="revanced_confirm_user_dialog_title">"האם אתה בטוח שאתה רוצה להמשיך?"</string>
     <string name="revanced_debug_logs_clear_toast">"יומני איתור באגים נוקו"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"יומני איתור באגים הועתקו"</string>
     <string name="revanced_debug_logs_disabled">"תיעוד איתור באגים מושבת"</string>
     <string name="revanced_debug_logs_failed_to_export">"ייצוא יומני איתור הבאגים נכשל: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"לא נמצאו יומני איתור באגים"</string>
+    <string name="revanced_glass_menus_screen_title">תפריטי זכוכית</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"תפריט \'מסלול שמע\' מוסתר\n\nכדי להציג את תפריט \'מסלול שמע\', שנה את \'זיוף זרמי וידאו\' לכל לקוח מלבד \'Android Studio\' ו-\'Android VR Downgraded\'"</string>
     <string name="revanced_language">שפת RVX</string>
     <string name="revanced_language_default">שפת היישום</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"ללא הגבלה"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"לא ניתן להתחבר ל-VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"לא ניתן להתחבר ל-VR, אימות האתר לא אושר"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 אינו זמין כרגע"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 אינו זמין זמנית (מצב <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"ההתחברות ל- \'Android VR\' פגה, נסה להתחבר ל-VR שוב"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 אינו זמין כרגע (תם הזמן של ה-API)"</string>
+    <string name="revanced_oauth2_toast_invalid">"אסימון ההתחברות ל-VR אינו תקין, נסה להתחבר ל-VR שוב"</string>
+    <string name="revanced_oauth2_toast_reset">"בוצעה יציאה מ- \'Android VR\'"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"כבוי"</string>
     <string name="revanced_settings_import_copy">"העתק"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"פתח את מסך ההגדרות הסטנדרטי של האפליקציה פעם אחת כדי למלא את הרשימה"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"מסנן תפריט הגדרות"</string>
     <string name="revanced_settings_reset">"איפוס"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s לא עבד כמה פעמים ברציפות, אבל %2$s עבד
+
+להפוך את %2$s ללקוח ברירת המחדל?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">החלף</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">לקוח ברירת המחדל לא עובד</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"לא ניתן לקבל זרמים מאף לקוח"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\"Android VR\" דורש כניסה נפרדת. הקש כאן כדי להמשיך"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"כדי להשתמש בתכונה זו, שנה את \"לקוח ברירת מחדל\" ל-\"Android VR\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"קוד הפעלה: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. הקש על \'פתח אתר\' למטה כדי לפתוח את האתר \'חבר מכשיר\'\n2. הדבק מהלוח (או הקלד) את קוד ההפעלה שמוצג למעלה\n3. התחבר ל-Google אם תתבקש. אם יש לך כמה חשבונות, בחר בחשבון YouTube הזה\n4. הקש על \'אפשר גישה ל-YouTube VR\'\n5. חזור לאפליקציה זו לאחר שתגיע להודעה \'המכשיר מחובר\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"הוראות"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"התחברות ל- \'Android VR\' יכולה לתקן בעיות השמעה עבור חלק מהמשתמשים\n\nלהתחברות, הקש על \'המשך\' למטה"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"התנתק"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"התחברות ל- \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"האימות נשמר\n\n• הגדרות RVX לא ייובאו או ייוצאו עם אימות Android VR\n• אם לא תשתמש באפליקציה זו במשך 6 חודשים, Google תסיר את האימות\n• יהיה עליך להתחבר שוב אם תשנה את סיסמת Google שלך או תבטל את רישום המכשיר בהגדרות Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"ההתחברות בוצעה בהצלחה"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"לא ניתן היה להנפיק קוד הפעלה"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"אופציונלי: התחבר לאתר YouTube כדי להפעיל סרטונים עם החשבון שלך. הקש כאן כדי להמשיך"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"כדי להשתמש בתכונה זו, שנה את \'לקוח ברירת מחדל\' ל-\'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"כרגע מחובר ל- \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' מפעיל סרטונים ללא התחברות, או לאחר התחברות לאתר YouTube\n\n• לאחר התחברות, ניתן להפעיל סרטונים הדורשים חשבון, כגון סרטונים עם הגבלת גיל\n• דף ההתחברות של Google נפתח באפליקציה זו\n• ההתחברות משמשת רק כדי לקבל את הסרטונים שאתה מפעיל\n• ההתחברות נשמרת רק במכשיר זה\n\nכדי להתחבר, לחץ על המשך למטה"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"התחבר ל-\'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"ההתחברות נשמרה\n\n• הגדרות ה-RVX שלך לא יבצעו ייבוא/ייצוא של ההתחברות ל-‘Mobile Web’\n• אם Google יסיים את ההתחברות, סרטונים יופעלו ללא התחברות עד שתתחבר שוב\n• התנתקות תנתק גם את המכשיר הזה מאתר YouTube"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"ההתחברות ל-Mobile Web פגה, נסה להתחבר ל-‘Mobile Web’ שוב"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"התנתקת מ-‘Mobile Web’"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"‘Android System WebView’ אינו זמין. התקן או הפעל אותו כדי להתחבר"</string>
     <string name="sanitize_sharing_links">טיהור קישורי שיתוף</string>
     <string name="sanitize_sharing_links_summary_off">"פרמטר מעקב אינו מוסר מקישורי שיתוף"</string>
     <string name="sanitize_sharing_links_summary_on">"פרמטר מעקב מוסר מקישורי שיתוף"</string>

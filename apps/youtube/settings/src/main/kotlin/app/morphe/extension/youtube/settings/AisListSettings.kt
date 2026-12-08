@@ -13,69 +13,69 @@ object AisListSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideAislistBlocklistHome by
         toggle(
             default = false,
-            key = "morphe_hide_aislist_blocklist_home",
+            key = "revanced_hide_aislist_blocklist_home",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideAislistBlocklistSearch by
         toggle(
             default = false,
-            key = "morphe_hide_aislist_blocklist_search",
+            key = "revanced_hide_aislist_blocklist_search",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideAislistWarnlistHome by
         toggle(
             default = false,
-            key = "morphe_hide_aislist_warnlist_home",
+            key = "revanced_hide_aislist_warnlist_home",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideAislistWarnlistSearch by
         toggle(
             default = false,
-            key = "morphe_hide_aislist_warnlist_search",
+            key = "revanced_hide_aislist_warnlist_search",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistBlocklistCache by
         text(
             default = "",
-            key = "morphe_aislist_blocklist_cache",
+            key = "revanced_aislist_blocklist_cache",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistWarnlistCache by
         text(
             default = "",
-            key = "morphe_aislist_warnlist_cache",
+            key = "revanced_aislist_warnlist_cache",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistLastFetchMs by
         text(
             default = "0",
-            key = "morphe_aislist_last_fetch_ms",
+            key = "revanced_aislist_last_fetch_ms",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistHideCountHome by
         text(
             default = "0",
-            key = "morphe_aislist_hide_count_home",
+            key = "revanced_aislist_hide_count_home",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistHideCountSearch by
         text(
             default = "0",
-            key = "morphe_aislist_hide_count_search",
+            key = "revanced_aislist_hide_count_search",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistHides24h by
-        text(default = "", key = "morphe_aislist_hides_24h", takesEffect = TakesEffect.IMMEDIATELY)
+        text(default = "", key = "revanced_aislist_hides_24h", takesEffect = TakesEffect.IMMEDIATELY)
     val aislistSubmitFlyoutMenu by
         toggle(
             default = false,
-            key = "morphe_aislist_submit_flyout_menu",
+            key = "revanced_aislist_submit_flyout_menu",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val aislistSubmitUsername by
         text(
             default = "",
-            key = "morphe_aislist_submit_username",
+            key = "revanced_aislist_submit_username",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,
         )
@@ -118,10 +118,10 @@ object AisListSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_hide_video_view_counts_multiplier",
             showValue = false,
         )
-    val hideAislistAttribution by action(key = "morphe_hide_aislist_attribution")
-    val aislistHiddenDay by action(key = "morphe_hide_stats_hidden_24h")
-    val aislistHiddenAllTime by action(key = "morphe_hide_stats_hidden_all")
-    val aislistBlocklistChannels by note(key = "morphe_hide_aislist_stats_blocklist_channels")
-    val aislistWarnlistChannels by note(key = "morphe_hide_aislist_stats_warnlist_channels")
-    val hideAislistAbout by note(key = "morphe_hide_aislist_about")
+    val hideAislistAttribution by action(key = "revanced_hide_aislist_attribution")
+    val aislistHiddenDay by action(key = "revanced_hide_stats_hidden_24h")
+    val aislistHiddenAllTime by action(key = "revanced_hide_stats_hidden_all")
+    val aislistBlocklistChannels by note(key = "revanced_hide_aislist_stats_blocklist_channels")
+    val aislistWarnlistChannels by note(key = "revanced_hide_aislist_stats_warnlist_channels")
+    val hideAislistAbout by note(key = "revanced_hide_aislist_about")
 }

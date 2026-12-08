@@ -2652,7 +2652,7 @@ public final class LyricsManager {
                         Logger.printDebug(() -> "AI section detection returned no sections for "
                                 + track.title() + " - " + track.artist());
                         if (BaseAppSettings.debugToastOnError.getValue()) {
-                            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiSectionFailed());
+                            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiSectionFailed());
                         }
                         return;
                     }

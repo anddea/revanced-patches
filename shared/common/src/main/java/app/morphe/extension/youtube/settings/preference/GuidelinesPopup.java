@@ -32,9 +32,9 @@ public final class GuidelinesPopup {
     @Export
     public static void deArrow(Activity activity) {
         show(activity, AlternativeThumbnailsSettings.dearrowVoteButton, AlternativeThumbnailsSettings.dearrowSeenGuidelines,
-                "morphe_dearrow_guidelines_popup_content",
-                "morphe_dearrow_guidelines_popup_open",
-                "morphe_dearrow_guidelines_popup_already_read",
+                "revanced_dearrow_guidelines_popup_content",
+                "revanced_dearrow_guidelines_popup_open",
+                "revanced_dearrow_guidelines_popup_already_read",
                 "https://wiki.sponsor.ajay.app/w/DeArrow/Guidelines");
     }
 

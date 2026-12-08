@@ -19,7 +19,7 @@ object PlayerFullscreenSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("PORTRAIT", YouTubeSettingsStrings.openVideosFullscreenPortrait),
                     Choice("LANDSCAPE", YouTubeSettingsStrings.openVideosFullscreenLandscape),
                 ),
-            key = "morphe_open_videos_fullscreen",
+            key = "revanced_open_videos_fullscreen",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val exitFullscreen by

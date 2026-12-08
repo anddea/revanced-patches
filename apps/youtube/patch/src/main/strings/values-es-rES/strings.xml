@@ -10,6 +10,8 @@
     <string name="bypass_url_redirects_description">Añade una opción para saltarse las redirecciones de URL y abrir directamente la URL original</string>
     <string name="captions">Subtítulos</string>
     <string name="captions_description">Añade opciones para desactivar que los subtítulos se habiliten automáticamente, seleccionar un idioma preferido y otro secundario, añadir más idiomas de traducción automática y mostrar subtítulos en bloques estables. Los bloques estables y los subtítulos bilingües funcionan con YouTube 21.15 y versiones posteriores, en Android 10 y versiones posteriores</string>
+    <string name="casting">Emitiendo</string>
+    <string name="casting_description">Mantén las sesiones de Cast conectadas y emite sin anuncios. La transmisión de vídeo sin anuncios requiere YouTube 21.23 o superior</string>
     <string name="change_form_factor">Cambiar factor de forma</string>
     <string name="change_form_factor_description">Añade una opción para cambiar la apariencia de la interfaz a un teléfono, tableta o dispositivo de automóvil</string>
     <string name="change_player_flyout_menu_toggles">Cambiar los desvíos del menú desplegable del reproductor</string>
@@ -261,7 +263,7 @@
     <string name="theme_dark_theme_color_material_you_tertiary">Material You - Terciario</string>
     <string name="theme_dark_theme_color_modern_youtube">"YouTube Moderno"</string>
     <string name="theme_dark_theme_color_stock">Predeterminado</string>
-    <string name="theme_description">Añade opciones para cambiar los temas y el estilo de la pantalla de bienvenida de la aplicación</string>
+    <string name="theme_description">Añade opciones para cambiar los temas y el estilo de la pantalla de bienvenida de la aplicación. No funciona en Android 8–10</string>
     <string name="theme_light_theme_color">"Color personalizado del tema claro"</string>
     <string name="theme_light_theme_color_description">Color para la opción Patch integrada en la app y su tema de splash del sistema. Puede ser un color hexadecimal (#AARRGGBB) o una referencia de recurso de color</string>
     <string name="theme_light_theme_color_light_blue">"Azul Claro"</string>
@@ -278,8 +280,6 @@
     <string name="theme_light_theme_color_pale_green">"Verde Pálido"</string>
     <string name="theme_light_theme_color_pale_yellow">"Amarillo Pálido"</string>
     <string name="theme_light_theme_color_white">Blanco</string>
-    <string name="theme_precompile_legacy_themes">Precompilar temas heredados (Android 8–10)</string>
-    <string name="theme_precompile_legacy_themes_description">Precompila todas las permutaciones de temas 768 en recursos para dispositivos Android 8–10. Obligatorio para los ajustes preestablecidos de temas en Android 8–10. En Android 11+, déjalo desactivado para acelerar significativamente el parcheo y reducir el tamaño del APK</string>
     <string name="toolbar_components">Componentes de la barra de herramientas</string>
     <string name="toolbar_components_description">Añade opciones para ocultar o modificar componentes ubicados en la barra de herramientas, como la barra de búsqueda, el encabezado y los botones de barra de herramientas</string>
     <string name="translate_live_chat">"Traducir chat en directo"</string>

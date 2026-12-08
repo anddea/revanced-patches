@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">نمایش دستگاه‌های کست بدون تبلیغات در منوی کست</string>
+    <string name="ad_free_cast_menu_summary">دستگاه‌های کست این شبکه را برای بار دوم در منوی کست با عنوان \"(بدون تبلیغات)\" لیست می‌کند. انتخاب یکی از آن‌ها، ویدیو را بدون تبلیغات و از طریق این گوشی پخش می‌کند</string>
     <string name="ads_channel_whitelist">فهرست مجاز تبلیغات کانال</string>
     <string name="advanced_video_quality_menu">بازکردن منوی کیفیت پیشرفته</string>
     <string name="aislist_blocklist_channels">کانال‌های فهرست مسدودشده</string>
@@ -65,6 +67,8 @@
     <string name="change_start_page_virtual_reality">واقعیت مجازی</string>
     <string name="change_start_page_watch_later">بعداً تماشا می‌کنم</string>
     <string name="change_start_page_your_clips">کلیپ‌های شما</string>
+    <string name="codecs">کدک‌های ویدیو</string>
+    <string name="codecs_summary">کدک‌های جدیدتر کیفیت بهتر و رزولوشن‌های بالاتری ارائه می‌دهند، اما دستگاه‌های کست قدیمی‌تر ممکن است قادر به پخش آن‌ها نباشند</string>
     <string name="copy_comments">کپی کردن نظرات</string>
     <string name="copy_comments_summary">برای کپی کردن نظر، آن را لمس کنید و نگه دارید</string>
     <string name="copy_select_text">انتخاب متن توضیحات و پست‌ها</string>
@@ -517,161 +521,6 @@
     <string name="miniplayer_type_tablet">خودرویی</string>
     <string name="miniplayer_width_dip">اندازهٔ پیش‌فرض</string>
     <string name="miniplayer_width_dip_summary">اندازهٔ آغازین روی صفحه را بر حسب پیکسل تنظیم کنید</string>
-    <string name="morphe_ads_channel_whitelist_title">"فهرست مجاز تبلیغات کانال"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"این کانال از قبل در فهرست مسدودشدهٔ AiSList است"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"این کانال از قبل در فهرست هشدار AiSList است"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"گزارش"</string>
-    <string name="morphe_aislist_submit_dialog_message">"<xliff:g id="arg1">%1$s</xliff:g> به AiSList گزارش شود و از این ویدئو به‌عنوان مدرک استفاده شود؟\n\nفقط کانال‌هایی را گزارش کنید که:\n• صداها، تصاویر، متن‌ها یا موسیقی هوش مصنوعی را به‌عنوان محتوای اصلی استفاده می‌کنند\n• با ابزارهای هوش مصنوعی و کار انسانی اندک، محتوا را به‌صورت انبوه تولید می‌کنند\n\nکانال‌هایی را که فقط دربارهٔ هوش مصنوعی صحبت می‌کنند یا برای بخشی از ویدئوهایشان از هوش مصنوعی استفاده می‌کنند گزارش نکنید\n\nگزارش‌ها عمومی‌اند و پیش از افزودن کانال به فهرست بررسی می‌شوند. حذف فقط از طریق درخواست در GitHub ممکن است"</string>
-    <string name="morphe_aislist_submit_failed">"گزارش ناموفق بود؛ اتصال خود را بررسی کنید"</string>
-    <string name="morphe_aislist_submit_failed_channel">"کانال این ویدئو پیدا نشد"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList نتوانست گزارش را ذخیره کند؛ بعداً دوباره تلاش کنید"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"گزارش‌های زیادی ارسال شده است؛ بعداً دوباره تلاش کنید"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList گزارش را رد کرد"</string>
-    <string name="morphe_aislist_submit_no_username">"برای گزارش کانال‌ها، در تنظیمات فیلتر کانال هوش مصنوعی یک نام گزارش‌دهنده تنظیم کنید"</string>
-    <string name="morphe_aislist_submit_resolving">"در حال یافتن کانال…"</string>
-    <string name="morphe_aislist_submit_success">"کانال گزارش شد و در انتظار بررسی است"</string>
-    <string name="morphe_aislist_submit_title">"گزارش کانال هوش مصنوعی"</string>
-    <string name="morphe_app_refresh_rate_default">"پیش‌فرض"</string>
-    <string name="morphe_caption_block_translation_failed">"برخی ترجمه‌های زیرنویس در دسترس نیستند. نمایش زیرنویس‌های موجود"</string>
-    <string name="morphe_caption_blocks_too_large">"هر دو زبان زیرنویس در این پخش‌کننده جا نمی‌شوند. نمایش زبان اصلی"</string>
-    <string name="morphe_copy_comments_success">"نظر در کلیپ‌بورد کپی شد"</string>
-    <string name="morphe_copy_select_text_copy_all">"کپی همه"</string>
-    <string name="morphe_copy_select_text_dialog_title">"انتخاب متن"</string>
-    <string name="morphe_copy_select_text_success">"متن در کلیپ‌بورد کپی شد"</string>
-    <string name="morphe_copy_video_title_success">"عنوان ویدیو در کلیپ‌بورد کپی شد"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"فایل انتخاب‌شده یک تصویر پشتیبانی‌شده نیست"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"تصویر شست سفارشی نوار جست‌وجو پیدا نشد"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"انتخاب یک تصویر یا GIF متحرک از حافظه دستگاه"</string>
-    <string name="morphe_dearrow_account_connection_failure">"جزئیات حساب کاربری موقتاً در دسترس نیست"</string>
-    <string name="morphe_dearrow_account_thumbnails">"شما &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; تصویر بندانگشتی ارسال کرده‌اید"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"برای مشاهدهٔ تصاویر بندانگشتی خود، اینجا ضربه بزنید"</string>
-    <string name="morphe_dearrow_account_titles">"شما &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; عنوان ارسال کرده‌اید"</string>
-    <string name="morphe_dearrow_account_titles_summary">"برای مشاهدهٔ عنوان‌های خود، اینجا ضربه بزنید"</string>
-    <string name="morphe_dearrow_account_username_change">"برای تغییر نام کاربری خود اینجا را لمس کنید. نام کاربری مشابه نام کاربری در SponsorBlock است"</string>
-    <string name="morphe_dearrow_account_username_change_error">"تغییر نام کاربری ناموفق بود: وضعیت: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow موقتاً در دسترس نیست (کد وضعیت: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow موقتاً در دسترس نیست"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"فریم موجود در <xliff:g id="arg1">%1$s</xliff:g> به عنوان تصویر بندانگشتی ارسال شود؟"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"ویدیو در حال پخش است. برای ارسال فریمی که می‌بینید، ابتدا ویدیو را متوقف کنید"</string>
-    <string name="morphe_dearrow_vote_downvoted">"رأی منفی به DeArrow ارسال شد"</string>
-    <string name="morphe_dearrow_vote_failed_code">"ثبت رأی ممکن نشد (کد وضعیت: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"ثبت رأی ممکن نشد. اتصال خود را بررسی و دوباره تلاش کنید"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"این مورد قفل شده است و فقط توسط کاربران VIP قابل ثبت رأی منفی است"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"رأی برای این ویدیو هنوز در حال پردازش است. لحظاتی دیگر دوباره تلاش کنید"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow رأی را نپذیرفت: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"بارگذاری عنوان‌ها و تصاویر بندانگشتی این ویدیو امکان‌پذیر نبود"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> ثانیه"</string>
-    <string name="morphe_dearrow_vote_loading">"در حال بارگیری…"</string>
-    <string name="morphe_dearrow_vote_locked">"قفل‌شده"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"تصویر بندانگشتی جدید"</string>
-    <string name="morphe_dearrow_vote_new_title">"عنوان جدید"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"یک عنوان تایپ کنید"</string>
-    <string name="morphe_dearrow_vote_no_titles">"هنوز عنوانی وجود ندارد. برای اولین نفر بودن، عنوانی ارسال کنید"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"تصویر بندانگشتی اصلی"</string>
-    <string name="morphe_dearrow_vote_original_title">"عنوان اصلی"</string>
-    <string name="morphe_dearrow_vote_score">"امتیاز: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"ارسال"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"فریم در <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"تصاویر بندانگشتی"</string>
-    <string name="morphe_dearrow_vote_titles">"عنوان‌ها"</string>
-    <string name="morphe_dearrow_vote_unverified">"تأییدنشده"</string>
-    <string name="morphe_dearrow_vote_upvoted">"رأی به DeArrow ارسال شد"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"اعلان‌های فشاری ذخیره‌شده پاک شدند"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"اعلان‌های فشاری ذخیره‌شده: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"خطا در صادر کردن اعلان‌های فشاری"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"اعلان‌های فشاری با موفقیت صادر شدند"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"هیچ اعلان فشاری ذخیره‌شده‌ای یافت نشد"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"خروجی گرفتن از اعلان‌های فشاری ذخیره‌شده"</string>
-    <string name="morphe_dual_captions_enabled_title">"زیرنویس‌های دو زبانه"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"ممکن است گزینه «افزایش مدت‌زمان DVR پخش زنده» (Expand livestream DVR duration) در دسترس نباشد\n\nبرای رفع این مشکل، گزینه «جعل جریان‌های ویدیویی» (Spoof video streams) را فعال کنید و «کلاینت پیش‌فرض» (Default client) را روی «TV Simply» یا «visionOS» قرار دهید"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"به شما امکان می‌دهد پخش‌های زنده را تا ۷ روز به عقب برگردانید"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"اگر کار نکرد، MicroG را به‌اجبار ببندید"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"برای بارگذاری کانال‌ها، یک فیلتر را فعال کنید"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"در حال بارگذاری کانال‌ها…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• خانه: <xliff:g id="arg1">%1$s</xliff:g>\n• جست‌وجو: <xliff:g id="arg2">%2$s</xliff:g>\n• مجموع: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"شمارندهٔ ۲۴ ساعت گذشته بازنشانی شود؟"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"شمارندهٔ همهٔ زمان‌ها بازنشانی شود؟"</string>
-    <string name="morphe_live_chat_translate_copied">"پیام در کلیپ‌بورد کپی شد"</string>
-    <string name="morphe_livestream_dvr_not_available">"ممکن است گزینه «فعال‌سازی DVR پخش زنده» (Enable livestream DVR) در دسترس نباشد\n\nبرای رفع این مشکل، گزینه «جعل جریان‌های ویدیویی» (Spoof video streams) را فعال کنید و «کلاینت پیش‌فرض» (Default client) را روی «TV Simply» یا «visionOS» قرار دهید"</string>
-    <string name="morphe_livestream_dvr_summary">"امکان جابه‌جایی در زمان (seeking) را در تمام پخش‌های زنده فراهم می‌کند، حتی در مواردی که به‌طور معمول این قابلیت را محدود کرده‌اند"</string>
-    <string name="morphe_music_package_name">نام بسته اپلیکیشن موسیقی</string>
-    <string name="morphe_music_package_name_summary">نام بستهٔ برنامهٔ موسیقی نصب‌شدهٔ شما</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"فاصله‌ی دکمه‌ها"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"دکمه‌های نمایش داده شده: <xliff:g id="arg1">%1$d</xliff:g> از <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"ارتفاع"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"اندازه‌ی نوار پیمایش شیشه‌ای"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"حداکثر عرض"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"این استایل ممکن است توسط دستگاه شما یا نسخه YouTube پشتیبانی نشود و می‌تواند باعث بروز مشکلاتی در چیدمان یا کرش شود"</string>
-    <string name="morphe_pip_button_flyout_name">"تغییر به تصویر در تصویر"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"خاموش"</string>
-    <string name="morphe_post_image_download_failed">"دانلود تصویر امکان‌پذیر نبود"</string>
-    <string name="morphe_post_image_download_flyout">"دانلود تصاویر"</string>
-    <string name="morphe_post_image_download_flyout_single">"دانلود تصویر"</string>
-    <string name="morphe_post_image_download_not_found">"تصویری در این پست یافت نشد"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> تصویر در <xliff:g id="arg2">%2$s</xliff:g> ذخیره شد"</string>
-    <string name="morphe_post_image_download_saved_single">"تصویر در <xliff:g id="arg1">%1$s</xliff:g> ذخیره شد"</string>
-    <string name="morphe_post_image_download_started">"در حال دانلود <xliff:g id="arg1">%1$s</xliff:g> تصویر…"</string>
-    <string name="morphe_post_image_download_started_single">"در حال دانلود تصویر…"</string>
-    <string name="morphe_preferred_caption_language_summary">"به طور خودکار یک زبان زیرنویس برای هر ویدئو انتخاب می‌کند"</string>
-    <string name="morphe_preferred_caption_language_title">"زبان ترجیحی زیرنویس‌ها"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"وارد نشده‌اید"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"شناسهٔ ویدئو وجود ندارد"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"این قابلیت با پخش‌های زندهٔ ۲۴/۷ و پخش‌های دیگری که «همیشه روشن» هستند کار نمی‌کند"</string>
-    <string name="morphe_restore_original_titles_loading">"در حال بارگذاری عنوان…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"این ویدئو از قبل در فهرست پخش «بعداً تماشا می‌کنم» ذخیره شده است"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"ذخیرهٔ این ویدئو در فهرست پخش «بعداً تماشا می‌کنم» ممکن نیست"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"ذخیره برای بعداً تماشا کردن"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"ویدئو با موفقیت در فهرست پخش «بعداً تماشا می‌کنم» ذخیره شد"</string>
-    <string name="morphe_search_comments_applied">"ترتیب مرتب‌سازی را تغییر دهید یا برای جست‌وجوی مجدد، نظرات را دوباره باز کنید"</string>
-    <string name="morphe_search_comments_clear">"پاک‌کردن"</string>
-    <string name="morphe_search_comments_cleared">"جست‌وجو پاک شد. برای نمایش تمام نظرات، ترتیب مرتب‌سازی را تغییر دهید یا نظرات را دوباره باز کنید"</string>
-    <string name="morphe_search_comments_hint">"کلمات مورد نظر برای جست‌وجو"</string>
-    <string name="morphe_search_comments_title">"جست‌وجوی نظرات"</string>
-    <string name="morphe_secondary_caption_language_summary">"زبان دومی را همراه با زیرنویس‌ها نمایش می‌دهد و یک سوئیچ «زیرنویس‌های دو زبانه» به منوی زیرنویس‌ها اضافه می‌کند"</string>
-    <string name="morphe_secondary_caption_language_title">"زبان ثانویهٔ زیرنویس"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"بیشترین بازپخش"</string>
-    <string name="morphe_shorts_download_flyout_title">"دانلود"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• پخش ممکن است ۱ ثانیه زودتر تمام شود"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• اگر رفع ابهام شکست بخورد، پخش ممکن است با شکست مواجه شود"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• منوی «ترک صوتی» وجود ندارد"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• کدک ویدئویی AV1 وجود ندارد"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• اجبار صدای اصلی در دسترس نیست"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• حالت فراگیر واقعیت مجازی ۳۶۰° در دسترس نیست"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• بلندی صدای پایدار در دسترس نیست"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• ورود به Android VR لازم است"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"فعال‌کردن این تنظیم ممکن است از رمزگشایی نرم‌افزاری AV1 استفاده کند\n\nپخش ویدئو با AV1 ممکن است دچار لکنت شود یا فریم‌ها را از دست بدهد"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"در حال حاضر به \"Android VR\" وارد شده‌اید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"خروج از حساب"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"خاموش‌کردن این تنظیم ممکن است باعث مشکلات پخش شود"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"محدودیت: چیدمان‌های کلاسیک به لایه‌ی قدیمی «ویدیوهای بیشتر» بازمی‌گردند"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"اگر این تنظیم خاموش باشد، ویدئوهای قدیمی ممکن است هیچ گزینهٔ کیفیت ویدئویی نشان ندهند"</string>
-    <string name="morphe_vot_caption_language_title">"زبان"</string>
-    <string name="morphe_vot_cost_free">"رایگان"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> به‌ازای هر ۱۰۰ ساعت ویدئو"</string>
-    <string name="morphe_vot_enabled_title">"ترجمهٔ صوتی"</string>
-    <string name="morphe_vot_export_api_key_warning">"تنظیمات شما شامل یک کلید API OpenRouter است\n\nهرگز نباید کلید API خود را به اشتراک بگذارید. هرکس به آن دسترسی داشته باشد می‌تواند از اعتبار OpenRouter شما استفاده کند"</string>
-    <string name="morphe_vot_http_error_message">"سرویس ترجمه خطای HTTP <xliff:g id="arg1">%1$s</xliff:g> برگرداند. احتمالاً نشانی IP شما تا ۲۴ ساعت محدود شده است\n\nبرای ادامهٔ استفاده از ترجمه‌ها، در تنظیمات به ارائه‌دهندهٔ ترجمهٔ دیگری تغییر دهید یا از VPN استفاده کنید"</string>
-    <string name="morphe_vot_http_error_title">"ترجمه در دسترس نیست"</string>
-    <string name="morphe_vot_max_speech_rate_title">"حداکثر سرعت گفتار"</string>
-    <string name="morphe_vot_mymemory_error">"ترجمهٔ MyMemory ناموفق بود (وضعیت <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"سهمیهٔ رایگان ترجمهٔ MyMemory امروز را مصرف کرده‌اید (۵۰۰۰ نویسه). برای افزایش محدودیت روزانه به ۵۰۰۰۰ نویسه، یک ایمیل MyMemory در تنظیمات اضافه کنید یا به سرویس ترجمهٔ دیگری تغییر دهید"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"سهمیهٔ ترجمهٔ MyMemory امروز را مصرف کرده‌اید (۵۰۰۰۰ نویسه). به سرویس ترجمهٔ دیگری تغییر دهید یا فردا دوباره تلاش کنید"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"زمان در دسترس بعدی: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"محدودیت روزانهٔ MyMemory رسید"</string>
-    <string name="morphe_vot_openrouter_credits_message">"محدودیت اعتبار OpenRouter شما رسیده است. موجودی خود را افزایش دهید یا محدودیت هزینه‌کرد کلید را در OpenRouter.ai بیشتر کنید"</string>
-    <string name="morphe_vot_openrouter_credits_title">"محدودیت اعتبار OpenRouter رسید"</string>
-    <string name="morphe_vot_openrouter_error">"ترجمهٔ OpenRouter ناموفق بود (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"مدل OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"پیش از انتخاب این ارائه‌دهنده، کلید API OpenRouter خود را در تنظیمات وارد کنید"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter پیکربندی نشده است"</string>
-    <string name="morphe_vot_openrouter_open_website">"بازکردن OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"ارائه‌دهندهٔ ترجمه"</string>
-    <string name="morphe_vot_tts_system">"سیستم"</string>
-    <string name="morphe_vot_tts_voice_type">"صدا"</string>
-    <string name="morphe_vot_voice_gender_female">"زن"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"زن چندزبانه"</string>
-    <string name="morphe_vot_voice_gender_male">"مرد"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"مرد چندزبانه"</string>
     <string name="navigation_bar_animations">فعال‌کردن انیمیشن‌های نوار پیمایش</string>
     <string name="navigation_bar_animations_summary">هنگام جابه‌جایی بین برگه‌ها، انتقال‌ها را متحرک می‌کند</string>
     <string name="navigation_bar_glass">فعال‌سازی نوار پیمایش شیشه‌ای</string>
@@ -702,21 +551,21 @@
     <string name="open_videos_fullscreen_portrait">فقط عمودی</string>
     <string name="override_youtube_music_buttons">جایگزین‌کردن دکمه‌های YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">به‌جای برنامهٔ اصلی YouTube Music، برنامهٔ موسیقی دلخواه شما را باز می‌کند</string>
-    <string name="page_morphe_captions_screen_summary">زیرنویس‌های خودکار و کوکی‌های زیرنویس را مدیریت کنید</string>
-    <string name="page_morphe_captions_screen_title">زیرنویس‌ها</string>
-    <string name="page_morphe_explore_menu_screen_summary">انتخاب کنید کدام مؤلفه‌ها در منوی کاوش نمایش داده شوند</string>
-    <string name="page_morphe_explore_menu_screen_title">منوی کاوش</string>
-    <string name="page_morphe_hide_aislist_screen_summary">ویدئوهای کانال‌هایی را که فهرست جامعهٔ AiSList محتوای تولیدشده با هوش مصنوعی اعلام کرده است پنهان می‌کند</string>
-    <string name="page_morphe_hide_aislist_screen_title">فیلتر کانال‌های هوش مصنوعی</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">ترجمهٔ پیام‌های چت زنده و بازپخش چت زنده</string>
-    <string name="page_morphe_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
-    <string name="page_morphe_post_buttons_screen_summary">چیدمان دکمه‌های زیر پست‌های جامعه و اینکه کدام دکمه‌ها پنهان شوند را انتخاب کنید</string>
-    <string name="page_morphe_post_buttons_screen_title">دکمه‌های پس از پست</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">جعل کلاینت را برای جلوگیری از مشکلات پخش پیکربندی کنید</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
+    <string name="page_revanced_captions_screen_summary">زیرنویس‌های خودکار و کوکی‌های زیرنویس را مدیریت کنید</string>
+    <string name="page_revanced_captions_screen_title">زیرنویس‌ها</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">فیلتر سفارشی</string>
+    <string name="page_revanced_explore_menu_screen_summary">انتخاب کنید کدام مؤلفه‌ها در منوی کاوش نمایش داده شوند</string>
+    <string name="page_revanced_explore_menu_screen_title">منوی کاوش</string>
+    <string name="page_revanced_hide_aislist_screen_summary">ویدئوهای کانال‌هایی را که فهرست جامعهٔ AiSList محتوای تولیدشده با هوش مصنوعی اعلام کرده است پنهان می‌کند</string>
+    <string name="page_revanced_hide_aislist_screen_title">فیلتر کانال‌های هوش مصنوعی</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">ترجمهٔ پیام‌های چت زنده و بازپخش چت زنده</string>
+    <string name="page_revanced_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
     <string name="page_revanced_overlay_button_vot_title">"ترجمهٔ صوتی"</string>
+    <string name="page_revanced_post_buttons_screen_summary">چیدمان دکمه‌های زیر پست‌های جامعه و اینکه کدام دکمه‌ها پنهان شوند را انتخاب کنید</string>
+    <string name="page_revanced_post_buttons_screen_title">دکمه‌های پس از پست</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">جعل کلاینت را برای جلوگیری از مشکلات پخش پیکربندی کنید</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
     <string name="patch_information_custom_branding">برندسازی سفارشی</string>
     <string name="pip_flyout_button">نمایش منوی تصویر در تصویر</string>
     <string name="pip_overlay_button">نمایش دکمه تصویر در تصویر</string>
@@ -747,7 +596,9 @@
     <string name="preferred_caption_language">زبان ترجیحی زیرنویس‌ها</string>
     <string name="preferred_caption_language_dialog">زبان ترجیحی زیرنویس‌ها</string>
     <string name="preferred_caption_language_summary">به طور خودکار یک زبان زیرنویس برای هر ویدئو انتخاب می‌کند</string>
+    <string name="quality">کیفیت ویدیو</string>
     <string name="quality_auto">"خودکار"</string>
+    <string name="quality_summary">بالاترین کیفیت به دستگاه Cast ارسال می‌شود. در صورت کند بودن شبکه، کیفیت‌های پایین‌تر پخش می‌شوند</string>
     <string name="quick_actions_top_margin">حاشیهٔ بالای عملیات سریع</string>
     <string name="quick_actions_top_margin_summary">حاشیهٔ بالای نوار عملیات سریع را تنظیم کنید (۰ تا ۳۲ dp)</string>
     <string name="remember_livestream_position">به‌خاطر سپردن موقعیت پخش زنده</string>
@@ -760,11 +611,49 @@
     <string name="remember_video_quality_shorts_last_selected_toast">اعلان‌های تغییر سرعت</string>
     <string name="remove_viewer_discretion_dialog">حذف گفت‌وگوی هشدار بیننده</string>
     <string name="remove_viewer_discretion_dialog_summary">این کار محدودیت سنی را دور نمی‌زند؛ فقط آن را به‌طور خودکار می‌پذیرد</string>
+    <string name="restore_old_behavior">بازگردانی رفتار قدیمی Cast</string>
+    <string name="restore_old_behavior_summary">هنگام انتخاب یک ویدیوی دیگر یا بستن پخش‌کننده، نشست Cast متصل می‌ماند تا ویدیوها به پخش خود روی تلویزیون ادامه دهند</string>
     <string name="restore_old_player_buttons">بازیابی سبک قدیمی دکمه‌های پخش‌کننده</string>
     <string name="restore_old_player_buttons_summary">کنترل‌های پررنگ پخش‌کنندهٔ ویدئو را به سبک بصری قدیمی و باریک‌تر برمی‌گرداند</string>
     <string name="restore_old_settings_menus">بازگرداندن صفحهٔ تنظیمات قدیمی YouTube</string>
     <string name="restore_original_titles">بازیابی عنوان‌های اصلی</string>
     <string name="restore_original_titles_summary">عنوان‌های اصلی ویدیو، توضیحات ویدیو و توضیحات کانال را به‌جای نسخه‌های ترجمه‌شده خودکار نمایش می‌دهد</string>
+    <string name="revanced_ads_channel_whitelist_title">"فهرست مجاز تبلیغات کانال"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"این کانال از قبل در فهرست مسدودشدهٔ AiSList است"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"این کانال از قبل در فهرست هشدار AiSList است"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"گزارش"</string>
+    <string name="revanced_aislist_submit_dialog_message">"<xliff:g id="arg1">%1$s</xliff:g> به AiSList گزارش شود و از این ویدئو به‌عنوان مدرک استفاده شود؟\n\nفقط کانال‌هایی را گزارش کنید که:\n• صداها، تصاویر، متن‌ها یا موسیقی هوش مصنوعی را به‌عنوان محتوای اصلی استفاده می‌کنند\n• با ابزارهای هوش مصنوعی و کار انسانی اندک، محتوا را به‌صورت انبوه تولید می‌کنند\n\nکانال‌هایی را که فقط دربارهٔ هوش مصنوعی صحبت می‌کنند یا برای بخشی از ویدئوهایشان از هوش مصنوعی استفاده می‌کنند گزارش نکنید\n\nگزارش‌ها عمومی‌اند و پیش از افزودن کانال به فهرست بررسی می‌شوند. حذف فقط از طریق درخواست در GitHub ممکن است"</string>
+    <string name="revanced_aislist_submit_failed">"گزارش ناموفق بود؛ اتصال خود را بررسی کنید"</string>
+    <string name="revanced_aislist_submit_failed_channel">"کانال این ویدئو پیدا نشد"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList نتوانست گزارش را ذخیره کند؛ بعداً دوباره تلاش کنید"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"گزارش‌های زیادی ارسال شده است؛ بعداً دوباره تلاش کنید"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList گزارش را رد کرد"</string>
+    <string name="revanced_aislist_submit_no_username">"برای گزارش کانال‌ها، در تنظیمات فیلتر کانال هوش مصنوعی یک نام گزارش‌دهنده تنظیم کنید"</string>
+    <string name="revanced_aislist_submit_resolving">"در حال یافتن کانال…"</string>
+    <string name="revanced_aislist_submit_success">"کانال گزارش شد و در انتظار بررسی است"</string>
+    <string name="revanced_aislist_submit_title">"گزارش کانال هوش مصنوعی"</string>
+    <string name="revanced_app_refresh_rate_default">"پیش‌فرض"</string>
+    <string name="revanced_caption_block_translation_failed">"برخی ترجمه‌های زیرنویس در دسترس نیستند. نمایش زیرنویس‌های موجود"</string>
+    <string name="revanced_caption_blocks_too_large">"هر دو زبان زیرنویس در این پخش‌کننده جا نمی‌شوند. نمایش زبان اصلی"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">دستگاه‌های کست این شبکه را برای بار دوم در منوی کست با عنوان \"(بدون تبلیغات)\" لیست می‌کند. انتخاب یکی از آن‌ها، ویدیو را بدون تبلیغات و از طریق این گوشی پخش می‌کند</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">نمایش دستگاه‌های کست بدون تبلیغات در منوی کست</string>
+    <string name="revanced_cast_ad_free_casting">در حال پخش روی %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264، VP9 و AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (تمام دستگاه‌ها، تا 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 و VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">کدک‌های جدیدتر کیفیت بهتر و رزولوشن‌های بالاتری ارائه می‌دهند، اما دستگاه‌های کست قدیمی‌تر ممکن است قادر به پخش آن‌ها نباشند</string>
+    <string name="revanced_cast_ad_free_codecs_title">کدک‌های ویدیو</string>
+    <string name="revanced_cast_ad_free_failed">پخش روی %s امکان‌پذیر نبود</string>
+    <string name="revanced_cast_ad_free_no_streams">این ویدیو را نمی‌توان بدون تبلیغات پخش کرد. پخش زنده پشتیبانی نمی‌شود</string>
+    <string name="revanced_cast_ad_free_notification_channel">پخش بدون تبلیغات</string>
+    <string name="revanced_cast_ad_free_pause">مکث</string>
+    <string name="revanced_cast_ad_free_play">پخش</string>
+    <string name="revanced_cast_ad_free_preparing">در حال آماده‌سازی ویدیو برای %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">بالاترین کیفیت به دستگاه Cast ارسال می‌شود. در صورت کند بودن شبکه، کیفیت‌های پایین‌تر پخش می‌شوند</string>
+    <string name="revanced_cast_ad_free_quality_title">کیفیت ویدیو</string>
+    <string name="revanced_cast_ad_free_stop">توقف پخش</string>
+    <string name="revanced_cast_screen_summary">جلسه کست را متصل نگه دارید و بدون تبلیغات کست کنید</string>
+    <string name="revanced_cast_screen_title">کست</string>
     <string name="revanced_change_form_factor_user_dialog_message">"تغییرات شامل موارد زیر است:\n\nطرح‌بندی تبلت\n• پست‌های انجمن پنهان می‌شوند\n• تنظیم پخش در فید در دسترس نیست\n• دکمه‌های ریمیکس و صدا در Shorts در دسترس نیستند\n• ممکن است پوشش «ویدئوهای بیشتر» در دسترس نباشد\n• نوار عملیات قدیمی ویدیو به‌صورت بازشده نمایش داده می‌شود\n\nطرح‌بندی خودرویی\n• فید بر اساس موضوع‌ها و کانال‌ها سازمان‌دهی می‌شود\n• تنظیم پخش در فید در دسترس نیست\n• دکمه‌های ریمیکس و صدا در Shorts در دسترس نیستند\n• ممکن است پوشش «ویدئوهای بیشتر» در دسترس نباشد\n• Shorts در پخش‌کنندهٔ معمولی باز می‌شود\n• نوار عملیات قدیمی ویدیو به‌صورت بازشده نمایش داده می‌شود"</string>
     <string name="revanced_change_start_page_entry_explore">"کاوش"</string>
     <string name="revanced_change_start_page_entry_library">"کتابخانه"</string>
@@ -773,23 +662,103 @@
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"عضویت‌ها"</string>
     <string name="revanced_change_start_page_entry_watch_later">"بعداً تماشا می‌کنم"</string>
+    <string name="revanced_copy_comments_success">"نظر در کلیپ‌بورد کپی شد"</string>
+    <string name="revanced_copy_select_text_copy_all">"کپی همه"</string>
+    <string name="revanced_copy_select_text_dialog_title">"انتخاب متن"</string>
+    <string name="revanced_copy_select_text_success">"متن در کلیپ‌بورد کپی شد"</string>
+    <string name="revanced_copy_video_title_success">"عنوان ویدیو در کلیپ‌بورد کپی شد"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"فیلتر سفارشی نامعتبر است: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"سرعت‌های پخش سفارشی باید کمتر از <xliff:g id="arg1">%1$s</xliff:g> باشند"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"سرعت‌های پخش سفارشی نامعتبرند"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"فایل انتخاب‌شده یک تصویر پشتیبانی‌شده نیست"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"تصویر شست سفارشی نوار جست‌وجو پیدا نشد"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"انتخاب یک تصویر یا GIF متحرک از حافظه دستگاه"</string>
+    <string name="revanced_dearrow_account_connection_failure">"جزئیات حساب کاربری موقتاً در دسترس نیست"</string>
+    <string name="revanced_dearrow_account_thumbnails">"شما &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; تصویر بندانگشتی ارسال کرده‌اید"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"برای مشاهدهٔ تصاویر بندانگشتی خود، اینجا ضربه بزنید"</string>
+    <string name="revanced_dearrow_account_titles">"شما &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; عنوان ارسال کرده‌اید"</string>
+    <string name="revanced_dearrow_account_titles_summary">"برای مشاهدهٔ عنوان‌های خود، اینجا ضربه بزنید"</string>
+    <string name="revanced_dearrow_account_username_change">"برای تغییر نام کاربری خود اینجا را لمس کنید. نام کاربری مشابه نام کاربری در SponsorBlock است"</string>
+    <string name="revanced_dearrow_account_username_change_error">"تغییر نام کاربری ناموفق بود: وضعیت: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow موقتاً در دسترس نیست (کد وضعیت: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow موقتاً در دسترس نیست"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"فریم موجود در <xliff:g id="arg1">%1$s</xliff:g> به عنوان تصویر بندانگشتی ارسال شود؟"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"ویدیو در حال پخش است. برای ارسال فریمی که می‌بینید، ابتدا ویدیو را متوقف کنید"</string>
+    <string name="revanced_dearrow_vote_downvoted">"رأی منفی به DeArrow ارسال شد"</string>
+    <string name="revanced_dearrow_vote_failed_code">"ثبت رأی ممکن نشد (کد وضعیت: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"ثبت رأی ممکن نشد. اتصال خود را بررسی و دوباره تلاش کنید"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"این مورد قفل شده است و فقط توسط کاربران VIP قابل ثبت رأی منفی است"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"رأی برای این ویدیو هنوز در حال پردازش است. لحظاتی دیگر دوباره تلاش کنید"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow رأی را نپذیرفت: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"بارگذاری عنوان‌ها و تصاویر بندانگشتی این ویدیو امکان‌پذیر نبود"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> ثانیه"</string>
+    <string name="revanced_dearrow_vote_loading">"در حال بارگیری…"</string>
+    <string name="revanced_dearrow_vote_locked">"قفل‌شده"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"تصویر بندانگشتی جدید"</string>
+    <string name="revanced_dearrow_vote_new_title">"عنوان جدید"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"یک عنوان تایپ کنید"</string>
+    <string name="revanced_dearrow_vote_no_titles">"هنوز عنوانی وجود ندارد. برای اولین نفر بودن، عنوانی ارسال کنید"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"تصویر بندانگشتی اصلی"</string>
+    <string name="revanced_dearrow_vote_original_title">"عنوان اصلی"</string>
+    <string name="revanced_dearrow_vote_score">"امتیاز: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"ارسال"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"فریم در <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"تصاویر بندانگشتی"</string>
+    <string name="revanced_dearrow_vote_titles">"عنوان‌ها"</string>
+    <string name="revanced_dearrow_vote_unverified">"تأییدنشده"</string>
+    <string name="revanced_dearrow_vote_upvoted">"رأی به DeArrow ارسال شد"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"اعلان‌های فشاری ذخیره‌شده پاک شدند"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"اعلان‌های فشاری ذخیره‌شده: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"خطا در صادر کردن اعلان‌های فشاری"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"اعلان‌های فشاری با موفقیت صادر شدند"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"هیچ اعلان فشاری ذخیره‌شده‌ای یافت نشد"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"خروجی گرفتن از اعلان‌های فشاری ذخیره‌شده"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"چیدمان برنامه به چیدمانی که در هنگام اولین نصب استفاده شده بود بازمی‌گردد\n\nبرخی از چیدمان‌های سمت سرور ممکن است بازنگردند\n\nتغییرات شامل موارد زیر است:\n• پیشنهادهای ویدیو در حالت تمام‌صفحه ممکن است دچار مشکل شوند\n• اجزای منوی بازشونده پلیر (یا تنظیمات مربوطه) ممکن است کار نکنند\n• بخش موسیقی در توضیحات ویدیو ممکن است کار نکند\n• آیتم‌های منوی بازشونده پلیر قابل پنهان کردن نیستند\n• اعداد متحرک انیمیشن ندارند\n• دکمه تغییر حساب کاربری ممکن است در تب کتابخانه نمایش داده نشود"</string>
     <string name="revanced_dismiss_player_not_available_toast">"شناسهٔ ویدئو در دسترس نیست. لطفاً ویدئو را دستی دوباره بارگذاری کنید"</string>
+    <string name="revanced_dual_captions_enabled_title">"زیرنویس‌های دو زبانه"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"ممکن است گزینه «افزایش مدت‌زمان DVR پخش زنده» (Expand livestream DVR duration) در دسترس نباشد\n\nبرای رفع این مشکل، گزینه «جعل جریان‌های ویدیویی» (Spoof video streams) را فعال کنید و «کلاینت پیش‌فرض» (Default client) را روی «TV Simply» یا «visionOS» قرار دهید"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"به شما امکان می‌دهد پخش‌های زنده را تا ۷ روز به عقب برگردانید"</string>
     <string name="revanced_external_downloader_empty_warning">"نام بسته نمی‌تواند خالی باشد"</string>
     <string name="revanced_external_downloader_not_found_title">"برنامه نصب نیست"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> نصب نیست. لطفاً آن را نصب کنید"</string>
     <string name="revanced_external_downloader_other_item">"دیگر"</string>
     <string name="revanced_external_downloader_other_item_hint">"نام بسته را وارد کنید"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"برنامهٔ نصب‌شده‌ای با نام بستهٔ زیر پیدا نشد: <xliff:g id="arg1">%1$s</xliff:g>\n\nدرست‌بودن نام بسته و نصب‌بودن برنامه را بررسی کنید"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"اگر کار نکرد، MicroG را به‌اجبار ببندید"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"اگر رمزگشایی HDR کار می‌کند اما YouTube HDR را ارائه نمی‌دهد، از این گزینه استفاده کنید؛ مانند برخی دستگاه‌های HyperOS که HLG را پنهان می‌کنند\n\nمحدودیت‌ها:\n• اگر نمایشگر واقعاً نتواند HDR را نشان دهد، رنگ‌ها ممکن است نادرست به نظر برسند\n• اگر رمزگشا نتواند HDR را مدیریت کند، پخش ممکن است شکست بخورد\n• HDR همچنان به کلاینت جریان‌های ویدئویی جعلی وابسته است"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"برای بارگذاری کانال‌ها، یک فیلتر را فعال کنید"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"در حال بارگذاری کانال‌ها…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• خانه: <xliff:g id="arg1">%1$s</xliff:g>\n• جست‌وجو: <xliff:g id="arg2">%2$s</xliff:g>\n• مجموع: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"کلمهٔ کلیدی همهٔ ویدئوها را پنهان می‌کند: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"کلمهٔ کلیدی خیلی کوتاه است و به گیومه نیاز دارد: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"شمارندهٔ ۲۴ ساعت گذشته بازنشانی شود؟"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"شمارندهٔ همهٔ زمان‌ها بازنشانی شود؟"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"نمایش دودل‌های YouTube ممکن است مانع نمایش سربرگ‌های سفارشی شود"</string>
     <string name="revanced_language_default">"زبان برنامه"</string>
+    <string name="revanced_live_chat_translate_copied">"پیام در کلیپ‌بورد کپی شد"</string>
+    <string name="revanced_livestream_dvr_not_available">"ممکن است گزینه «فعال‌سازی DVR پخش زنده» (Enable livestream DVR) در دسترس نباشد\n\nبرای رفع این مشکل، گزینه «جعل جریان‌های ویدیویی» (Spoof video streams) را فعال کنید و «کلاینت پیش‌فرض» (Default client) را روی «TV Simply» یا «visionOS» قرار دهید"</string>
+    <string name="revanced_livestream_dvr_summary">"امکان جابه‌جایی در زمان (seeking) را در تمام پخش‌های زنده فراهم می‌کند، حتی در مواردی که به‌طور معمول این قابلیت را محدود کرده‌اند"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"اندازهٔ پیکسل باید بین <xliff:g id="arg1">%1$s</xliff:g> و <xliff:g id="arg2">%2$s</xliff:g> باشد"</string>
+    <string name="revanced_music_package_name">نام بسته اپلیکیشن موسیقی</string>
+    <string name="revanced_music_package_name_summary">نام بستهٔ برنامهٔ موسیقی نصب‌شدهٔ شما</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"فاصله‌ی دکمه‌ها"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"دکمه‌های نمایش داده شده: <xliff:g id="arg1">%1$d</xliff:g> از <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"ارتفاع"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"اندازه‌ی نوار پیمایش شیشه‌ای"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"حداکثر عرض"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"این استایل ممکن است توسط دستگاه شما یا نسخه YouTube پشتیبانی نشود و می‌تواند باعث بروز مشکلاتی در چیدمان یا کرش شود"</string>
+    <string name="revanced_pip_button_flyout_name">"تغییر به تصویر در تصویر"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"خاموش"</string>
+    <string name="revanced_post_image_download_failed">"دانلود تصویر امکان‌پذیر نبود"</string>
+    <string name="revanced_post_image_download_flyout">"دانلود تصاویر"</string>
+    <string name="revanced_post_image_download_flyout_single">"دانلود تصویر"</string>
+    <string name="revanced_post_image_download_not_found">"تصویری در این پست یافت نشد"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> تصویر در <xliff:g id="arg2">%2$s</xliff:g> ذخیره شد"</string>
+    <string name="revanced_post_image_download_saved_single">"تصویر در <xliff:g id="arg1">%1$s</xliff:g> ذخیره شد"</string>
+    <string name="revanced_post_image_download_started">"در حال دانلود <xliff:g id="arg1">%1$s</xliff:g> تصویر…"</string>
+    <string name="revanced_post_image_download_started_single">"در حال دانلود تصویر…"</string>
+    <string name="revanced_preferred_caption_language_summary">"به طور خودکار یک زبان زیرنویس برای هر ویدئو انتخاب می‌کند"</string>
+    <string name="revanced_preferred_caption_language_title">"زبان ترجیحی زیرنویس‌ها"</string>
     <string name="revanced_queue_manager_add_to_queue">"افزودن به صف"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"افزودن به صف و بازکردن"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"افزودن به صف و پخش"</string>
@@ -807,19 +776,29 @@
     <string name="revanced_queue_manager_fetch_succeeded_create">"صف ساخته شد"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"از صف حذف شد"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"صف در <xliff:g id="arg1">%1$s</xliff:g> ذخیره شد"</string>
+    <string name="revanced_queue_manager_missing_video_id">"شناسهٔ ویدئو وجود ندارد"</string>
+    <string name="revanced_queue_manager_not_logged_in">"وارد نشده‌اید"</string>
     <string name="revanced_queue_manager_open_queue">"بازکردن صف"</string>
     <string name="revanced_queue_manager_remove_from_queue">"حذف از صف"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"حذف و بازکردن صف"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_reload_video">"حذف و بارگذاری دوبارهٔ ویدئو"</string>
     <string name="revanced_queue_manager_save_queue">"ذخیرهٔ صف در فهرست پخش"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"این قابلیت با پخش‌های زندهٔ ۲۴/۷ و پخش‌های دیگری که «همیشه روشن» هستند کار نمی‌کند"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"زیر و بمی صدای پیش‌فرض به این مقدار تغییر کرد: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"سرعت پخش پیش‌فرض به این مقدار تغییر کرد: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_restart_first_run">"برای پایان راه‌اندازی، مجدداً راه‌اندازی کنید"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">هنگام انتخاب یک ویدیوی دیگر یا بستن پخش‌کننده، نشست Cast متصل می‌ماند تا ویدیوها به پخش خود روی تلویزیون ادامه دهند</string>
+    <string name="revanced_restore_old_cast_behavior_title">بازگردانی رفتار قدیمی Cast</string>
+    <string name="revanced_restore_original_titles_loading">"در حال بارگذاری عنوان…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"نپسندیدن‌ها در دسترس نیستند (محدودیت API کلاینت)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"نپسندیدن‌ها در دسترس نیستند (وضعیت <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"نپسندیدن‌ها موقتاً در دسترس نیستند (مهلت API تمام شد)"</string>
     <string name="revanced_ryd_failure_generic">"نپسندیدن‌ها در دسترس نیستند (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"توسط مالک پنهان شده است"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"این ویدئو از قبل در فهرست پخش «بعداً تماشا می‌کنم» ذخیره شده است"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"ذخیرهٔ این ویدئو در فهرست پخش «بعداً تماشا می‌کنم» ممکن نیست"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"ذخیره برای بعداً تماشا کردن"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"ویدئو با موفقیت در فهرست پخش «بعداً تماشا می‌کنم» ذخیره شد"</string>
     <string name="revanced_sb_api_url_invalid">"نشانی API نامعتبر است"</string>
     <string name="revanced_sb_general_adjusting_invalid">"مقدار باید عددی مثبت باشد"</string>
     <string name="revanced_sb_general_uuid_invalid">"شناسهٔ کاربری خصوصی باید حداقل ۳۰ نویسه داشته باشد"</string>
@@ -925,21 +904,71 @@
     <string name="revanced_sb_vote_no_segments">"بخشی برای رأی‌دادن وجود ندارد"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> تا <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"رأی مثبت"</string>
+    <string name="revanced_search_comments_applied">"ترتیب مرتب‌سازی را تغییر دهید یا برای جست‌وجوی مجدد، نظرات را دوباره باز کنید"</string>
+    <string name="revanced_search_comments_clear">"پاک‌کردن"</string>
+    <string name="revanced_search_comments_cleared">"جست‌وجو پاک شد. برای نمایش تمام نظرات، ترتیب مرتب‌سازی را تغییر دهید یا نظرات را دوباره باز کنید"</string>
+    <string name="revanced_search_comments_hint">"کلمات مورد نظر برای جست‌وجو"</string>
+    <string name="revanced_search_comments_title">"جست‌وجوی نظرات"</string>
+    <string name="revanced_secondary_caption_language_summary">"زبان دومی را همراه با زیرنویس‌ها نمایش می‌دهد و یک سوئیچ «زیرنویس‌های دو زبانه» به منوی زیرنویس‌ها اضافه می‌کند"</string>
+    <string name="revanced_secondary_caption_language_title">"زبان ثانویهٔ زیرنویس"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"بیشترین بازپخش"</string>
     <string name="revanced_settings_import">"واردکردن"</string>
     <string name="revanced_settings_import_copy">"کپی"</string>
     <string name="revanced_settings_navigate_up">"بازگشت به بالا"</string>
     <string name="revanced_settings_reset">"بازنشانی"</string>
     <string name="revanced_share_copy_url_success">"URL در کلیپ‌بورد کپی شد"</string>
     <string name="revanced_share_copy_url_timestamp_success">"URL به همراه برچسب زمانی کپی شد"</string>
+    <string name="revanced_shorts_download_flyout_title">"دانلود"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"نسخهٔ برنامه به نسخه‌ای قدیمی‌تر جعل می‌شود\n\nاین کار ظاهر و قابلیت‌های برنامه را تغییر می‌دهد، اما ممکن است عوارض جانبی ناشناخته‌ای رخ دهد\n\nاگر بعداً خاموش شد، برای جلوگیری از باگ‌های رابط کاربری توصیه می‌شود داده‌های برنامه را پاک کنید"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• پخش ممکن است ۱ ثانیه زودتر تمام شود"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• اگر رفع ابهام شکست بخورد، پخش ممکن است با شکست مواجه شود"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• منوی «ترک صوتی» وجود ندارد"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• کدک ویدئویی AV1 وجود ندارد"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• اجبار صدای اصلی در دسترس نیست"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• حالت فراگیر واقعیت مجازی ۳۶۰° در دسترس نیست"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• بلندی صدای پایدار در دسترس نیست"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• ورود به Android VR لازم است"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"فعال‌کردن این تنظیم ممکن است از رمزگشایی نرم‌افزاری AV1 استفاده کند\n\nپخش ویدئو با AV1 ممکن است دچار لکنت شود یا فریم‌ها را از دست بدهد"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"در حال حاضر به \"Android VR\" وارد شده‌اید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"خروج از حساب"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"خاموش‌کردن این تنظیم ممکن است باعث مشکلات پخش شود"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"خودکار"</string>
     <string name="revanced_swipe_zone_label_brightness">"روشنایی"</string>
     <string name="revanced_swipe_zone_label_speed">"سرعت"</string>
     <string name="revanced_swipe_zone_label_volume">"بلندی صدا"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"اگر تغییر این تنظیمات اعمال نمی‌شود، حالت ناشناس را امتحان کنید"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"محدودیت: چیدمان‌های کلاسیک به لایه‌ی قدیمی «ویدیوهای بیشتر» بازمی‌گردند"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"اگر این تنظیم خاموش باشد، ویدئوهای قدیمی ممکن است هیچ گزینهٔ کیفیت ویدئویی نشان ندهند"</string>
+    <string name="revanced_vot_caption_language_title">"زبان"</string>
+    <string name="revanced_vot_cost_free">"رایگان"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> به‌ازای هر ۱۰۰ ساعت ویدئو"</string>
+    <string name="revanced_vot_dialog_title">"ترجمهٔ صوتی"</string>
     <string name="revanced_vot_enabled_title">"ترجمهٔ صوتی"</string>
+    <string name="revanced_vot_export_api_key_warning">"تنظیمات شما شامل یک کلید API OpenRouter است\n\nهرگز نباید کلید API خود را به اشتراک بگذارید. هرکس به آن دسترسی داشته باشد می‌تواند از اعتبار OpenRouter شما استفاده کند"</string>
+    <string name="revanced_vot_http_error_message">"سرویس ترجمه خطای HTTP <xliff:g id="arg1">%1$s</xliff:g> برگرداند. احتمالاً نشانی IP شما تا ۲۴ ساعت محدود شده است\n\nبرای ادامهٔ استفاده از ترجمه‌ها، در تنظیمات به ارائه‌دهندهٔ ترجمهٔ دیگری تغییر دهید یا از VPN استفاده کنید"</string>
+    <string name="revanced_vot_http_error_title">"ترجمه در دسترس نیست"</string>
+    <string name="revanced_vot_max_speech_rate_title">"حداکثر سرعت گفتار"</string>
+    <string name="revanced_vot_mymemory_error">"ترجمهٔ MyMemory ناموفق بود (وضعیت <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"سهمیهٔ رایگان ترجمهٔ MyMemory امروز را مصرف کرده‌اید (۵۰۰۰ نویسه). برای افزایش محدودیت روزانه به ۵۰۰۰۰ نویسه، یک ایمیل MyMemory در تنظیمات اضافه کنید یا به سرویس ترجمهٔ دیگری تغییر دهید"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"سهمیهٔ ترجمهٔ MyMemory امروز را مصرف کرده‌اید (۵۰۰۰۰ نویسه). به سرویس ترجمهٔ دیگری تغییر دهید یا فردا دوباره تلاش کنید"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"زمان در دسترس بعدی: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"محدودیت روزانهٔ MyMemory رسید"</string>
+    <string name="revanced_vot_openrouter_credits_message">"محدودیت اعتبار OpenRouter شما رسیده است. موجودی خود را افزایش دهید یا محدودیت هزینه‌کرد کلید را در OpenRouter.ai بیشتر کنید"</string>
+    <string name="revanced_vot_openrouter_credits_title">"محدودیت اعتبار OpenRouter رسید"</string>
+    <string name="revanced_vot_openrouter_error">"ترجمهٔ OpenRouter ناموفق بود (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"مدل OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"پیش از انتخاب این ارائه‌دهنده، کلید API OpenRouter خود را در تنظیمات وارد کنید"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter پیکربندی نشده است"</string>
+    <string name="revanced_vot_openrouter_open_website">"بازکردن OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"بلندی صدای اصلی"</string>
+    <string name="revanced_vot_translation_service_title">"ارائه‌دهندهٔ ترجمه"</string>
     <string name="revanced_vot_translation_volume_title">"بلندی صدای ترجمه"</string>
+    <string name="revanced_vot_tts_system">"سیستم"</string>
+    <string name="revanced_vot_tts_voice_type">"صدا"</string>
+    <string name="revanced_vot_voice_gender_female">"زن"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"زن چندزبانه"</string>
+    <string name="revanced_vot_voice_gender_male">"مرد"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"مرد چندزبانه"</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike تعداد دیسلایک‌هایی را که YouTube در ۲۰۲۱ پنهان کرد بازیابی می‌کند. این شمارش‌ها از داده‌های بایگانی‌شده پیش از حذف به دست می‌آیند و برای ویدیوهای جدیدتر بر اساس آرای کاربران Return YouTube Dislike تخمین زده می‌شوند؛ بنابراین تقریبی هستند و هر چند روز یک‌بار به‌روزرسانی می‌شوند
 
 شناسه ویدیویی که تماشا می‌کنید به API سرویس Return YouTube Dislike ارسال می‌شود و لایک‌ها و دیسلایک‌های شما به‌صورت ناشناس برای بهبود تخمین‌ها ارسال می‌شوند"</string>
@@ -1004,18 +1033,18 @@
     <string name="secondary_caption_language">زبان ثانویهٔ زیرنویس</string>
     <string name="secondary_caption_language_dialog">زبان ثانویهٔ زیرنویس</string>
     <string name="secondary_caption_language_summary">زبان دومی را همراه با زیرنویس‌ها نمایش می‌دهد و یک سوئیچ «زیرنویس‌های دو زبانه» به منوی زیرنویس‌ها اضافه می‌کند</string>
-    <string name="section_morphe_aislist_submit_category_title">گزارش کانال‌های هوش مصنوعی</string>
-    <string name="section_morphe_captions_screen_title">زیرنویس‌ها</string>
-    <string name="section_morphe_dearrow_submitting_title">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
-    <string name="section_morphe_explore_menu_screen_title">منوی کاوش</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">فهرست مسدودشده: اطمینان زیاد</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">فهرست هشدار: اطمینان متوسط</string>
-    <string name="section_morphe_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
-    <string name="section_morphe_post_buttons_screen_title">دکمه‌های پس از پست</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
+    <string name="section_revanced_aislist_submit_category_title">گزارش کانال‌های هوش مصنوعی</string>
+    <string name="section_revanced_captions_screen_title">زیرنویس‌ها</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">فیلتر سفارشی</string>
+    <string name="section_revanced_dearrow_submitting_title">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
+    <string name="section_revanced_explore_menu_screen_title">منوی کاوش</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">فهرست مسدودشده: اطمینان زیاد</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">فهرست هشدار: اطمینان متوسط</string>
+    <string name="section_revanced_live_chat_translate_screen_title">ترجمهٔ چت زنده</string>
+    <string name="section_revanced_post_buttons_screen_title">دکمه‌های پس از پست</string>
     <string name="section_revanced_sb_stats">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">جعل جریان‌های ویدئویی</string>
     <string name="section_stats_title">در حال ارسال عنوان‌ها و تصاویر بندانگشتی</string>
     <string name="settings_menu_filter">فیلتر منوی تنظیمات</string>
     <string name="settings_menu_filter_summary">موارد صفحهٔ استاندارد تنظیمات برنامه را بر اساس نام قابل‌مشاهدهٔ آن‌ها پنهان کنید</string>

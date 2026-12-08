@@ -131,9 +131,9 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
      * Labels of the quality setting for the qualities above 1080p, which the app has no labels for.
      */
     private static final int QUAD_HD_LABEL_ID = ResourceUtils.getIdentifier(
-            ResourceType.STRING, "morphe_offline_video_quality_1440p");
+            ResourceType.STRING, "revanced_offline_video_quality_1440p");
     private static final int ULTRA_HD_LABEL_ID = ResourceUtils.getIdentifier(
-            ResourceType.STRING, "morphe_offline_video_quality_2160p");
+            ResourceType.STRING, "revanced_offline_video_quality_2160p");
 
     /**
      * Longer side of 1080p. The video decoder sizes are raised to at least this while
@@ -590,14 +590,6 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         start += "codecs=\"".length();
         int end = mimeType.indexOf('"', start);
         return end < 0 ? mimeType.substring(start) : mimeType.substring(start, end);
-    }
-
-    /**
-     * @return If the codec is a 10-bit HDR codec, which more devices cannot decode.
-     */
-    private static boolean isHdrCodec(String codec) {
-        return codec.startsWith("vp9.2") || codec.startsWith("vp09.02")
-                || (codec.startsWith("av01") && codec.contains(".10"));
     }
 
     /**

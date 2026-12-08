@@ -26,7 +26,7 @@ object GeneralToolbarSettings : SettingsGroup(YouTubeSettingsStrings) {
         toggle(default = false, key = "revanced_enable_wide_search_bar_in_you_tab")
     val hideToolbarCastButton by
         toggle(
-            default = true,
+            default = false,
             key = "revanced_hide_toolbar_cast_button",
             icon = PreferenceIcons.icon("revanced_hide_player_cast_button"),
         )
@@ -35,6 +35,12 @@ object GeneralToolbarSettings : SettingsGroup(YouTubeSettingsStrings) {
             default = false,
             key = "revanced_hide_toolbar_create_button",
             icon = PreferenceIcons.icon("revanced_hide_navigation_create_button"),
+        )
+    val hideToolbarMessagesButton by
+        toggle(
+            default = false,
+            key = "revanced_hide_toolbar_messages_button",
+            icon = PreferenceIcons.icon("revanced_hide_toolbar_messages_button"),
         )
     val hideToolbarNotificationButton by
         toggle(
@@ -60,6 +66,7 @@ object GeneralToolbarSettings : SettingsGroup(YouTubeSettingsStrings) {
             default = true,
             key = "revanced_search_in_channel_use_webview",
             takesEffect = TakesEffect.IMMEDIATELY,
+            icon = PreferenceIcons.icon("revanced_search_in_channel_use_webview"),
         )
     val hideImageSearchButton by toggle(default = false, key = "revanced_hide_image_search_button")
     val hideSearchBarBackButton by

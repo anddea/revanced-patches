@@ -21,3 +21,10 @@ external fun overridePlaybackSpeed(playbackSpeedClass: Any, speed: Float)
 
 @Export
 external fun overrideShortsPlaybackSpeed(playbackSpeedShortsClass: Any, speed: Float)
+
+/** Native controller pause bridge, resolved during patching. */
+@Export
+external fun pauseVideo(player: Any): Boolean
+
+@Export
+external fun isPauseVideoSupported(): Boolean

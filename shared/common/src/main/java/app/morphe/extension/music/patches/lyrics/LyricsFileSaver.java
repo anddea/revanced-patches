@@ -141,7 +141,7 @@ public final class LyricsFileSaver {
         ContentValues values = new ContentValues();
         values.put(MediaStore.Downloads.DISPLAY_NAME, fileName);
         values.put(MediaStore.Downloads.MIME_TYPE, getMimeType(formatType));
-        String directoryName = MusicSettingsStrings.INSTANCE.getMorpheCustomBrandingNameEntry2();
+        String directoryName = MusicSettingsStrings.INSTANCE.getRevancedCustomBrandingNameEntry2();
         values.put(MediaStore.Downloads.RELATIVE_PATH,
                 Environment.DIRECTORY_DOWNLOADS + "/" + directoryName);
 

@@ -36,6 +36,7 @@ public final class CommentsFilter extends Filter {
      */
     private static final int CHANNEL_GUIDELINES_STATE_ENTITY_TYPE = 263;
     private static final String CHIP_BAR_PATH_PREFIX = "chip_bar.e";
+    private static final String COMMENT_PATH = "|comment.e";
     private static final String COMMENT_COMPOSER_PATH = "comment_composer.e";
     private static final String COMMENT_ENTRY_POINT_TEASER_PATH = "comments_entry_point_teaser";
     private static final Pattern COMMENT_PREVIEW_TEXT_PATTERN = Pattern.compile("comments_entry_point_teaser.+ContainerType");
@@ -53,6 +54,7 @@ public final class CommentsFilter extends Filter {
     private final ByteArrayFilterGroupList commentComposerButtonsGroupList = new ByteArrayFilterGroupList();
     private final StringFilterGroup commentsPreviewDots;
     private final StringFilterGroup emojiButton;
+    private final StringFilterGroup gifsAndImages;
     private final StringFilterGroup previewCommentText;
     private final StringFilterGroup timestampButton;
     private final StringTrieSearch exceptions = new StringTrieSearch();
@@ -128,6 +130,11 @@ public final class CommentsFilter extends Filter {
                 "composer_short_creation_button.e"
         );
 
+        gifsAndImages = new StringFilterGroup(
+                PlayerCommentsSettings.hideCommentsGifsAndImages,
+                "comment_image_attachment.e"
+        );
+
         emojiButton = new StringFilterGroup(
                 PlayerCommentsSettings.hideCommentsEmojiAndTimestampButtons,
                 "id.comment.quick_emoji.button"
@@ -178,6 +185,7 @@ public final class CommentsFilter extends Filter {
                 commentsPreviewDots,
                 createAShortButton,
                 emojiButton,
+                gifsAndImages,
                 liveChatMessages,
                 previewComment,
                 previewCommentText,
@@ -201,6 +209,11 @@ public final class CommentsFilter extends Filter {
                 return false;
             }
             return commentComposerButtonsGroupList.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == gifsAndImages) {
+            // Only posted comments and replies, not the attachment preview in the composer.
+            return path.contains(COMMENT_PATH);
         }
 
         if (matchedGroup == timestampButton) {

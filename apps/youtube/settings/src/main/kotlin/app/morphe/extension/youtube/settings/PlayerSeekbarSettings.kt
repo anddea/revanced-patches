@@ -72,13 +72,13 @@ object PlayerSeekbarSettings : SettingsGroup(YouTubeSettingsStrings) {
     val customSeekbarThumb by
         toggle(
             default = false,
-            key = "morphe_custom_seekbar_thumb",
+            key = "revanced_custom_seekbar_thumb",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val customSeekbarThumbFile by
         text(
             default = "",
-            key = "morphe_custom_seekbar_thumb_file",
+            key = "revanced_custom_seekbar_thumb_file",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val customSeekbarThumbScaleType by
@@ -89,22 +89,22 @@ object PlayerSeekbarSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("FIT_SEEKBAR", YouTubeSettingsStrings.customSeekbarThumbScaleTypeFitSeekbar),
                     Choice("ORIGINAL", YouTubeSettingsStrings.customSeekbarThumbScaleTypeOriginal),
                 ),
-            key = "morphe_custom_seekbar_thumb_scale_type",
+            key = "revanced_custom_seekbar_thumb_scale_type",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideSeekbarThumbnail by toggle(default = false, key = "revanced_hide_seekbar_thumbnail")
     val fullscreenLargeSeekbar by
         toggle(
             default = false,
-            key = "morphe_fullscreen_large_seekbar",
+            key = "revanced_fullscreen_large_seekbar",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideTimeStamp by toggle(default = false, key = "revanced_hide_time_stamp")
     val thumbnailPreview by
         toggle(
             default = true,
-            key = "morphe_seekbar_thumbnail_preview",
+            key = "revanced_seekbar_thumbnail_preview",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val customSeekbarThumbFilePicker by action(key = "morphe_custom_seekbar_thumb_file_picker")
+    val customSeekbarThumbFilePicker by action(key = "revanced_custom_seekbar_thumb_file_picker")
 }

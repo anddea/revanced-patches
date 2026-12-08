@@ -106,10 +106,10 @@ public final class FlyoutUtils {
     private static final int ITEM_TEXT_ID =
             ResourceUtils.getIdentifier("list_item_text", ResourceType.ID);
     private static final String saveToWatchLaterButtonName =
-            YouTubeSettingsStrings.INSTANCE.getMorpheSaveToWatchLaterFlyoutTitle();
+            YouTubeSettingsStrings.INSTANCE.getRevancedSaveToWatchLaterFlyoutTitle();
     private static final Drawable saveToWatchLaterDrawable = getSaveToWatchLaterDrawable();
     private static final Drawable aiSListSubmitDrawable = getAiSListSubmitDrawable();
-    private static final String aiSListSubmitButtonName = YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitTitle();
+    private static final String aiSListSubmitButtonName = YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitTitle();
 
     private static final List<WeakReference<TextView>> customItemTextRefs = new ArrayList<>();
 
@@ -135,8 +135,8 @@ public final class FlyoutUtils {
         return drawable != null
                 ? drawable
                 : ResourceUtils.getDrawable(USE_BOLD_ICONS
-                        ? "morphe_save_to_watch_later_button_bold"
-                        : "morphe_save_to_watch_later_button");
+                        ? "revanced_save_to_watch_later_button_bold"
+                        : "revanced_save_to_watch_later_button");
     }
 
     private static Drawable getAiSListSubmitDrawable() {

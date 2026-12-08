@@ -9,10 +9,12 @@ package app.morphe.patches.youtube.utils.proto
 import app.morphe.extension.youtube.patches.bindings.InAppDownloadsPatch
 import app.morphe.extension.youtube.patches.bindings.PostImageDownloadPatch
 import app.morphe.extension.youtube.patches.bindings.RestoreOldVideoActionBarPatch
+import app.morphe.extension.youtube.patches.components.bindings.ReturnYouTubeChannelNameFilterPatch
 import app.morphe.extension.youtube.patches.components.bindings.AdsFilter
 import app.morphe.extension.youtube.patches.components.bindings.CommentsFilter
 import app.morphe.extension.youtube.patches.components.bindings.FeedComponentsFilter
 import app.morphe.extension.youtube.patches.components.bindings.LayoutComponentsFilter
+import app.morphe.extension.youtube.patches.feed.bindings.FeedCardBackgroundPatch
 import app.morphe.extension.youtube.patches.originaltitles.bindings.RestoreOriginalTitlesPatch
 import app.morphe.extension.youtube.patches.player.bindings.PlayerPatch
 import app.morphe.extension.youtube.patches.utils.bindings.FeedVideoCards
@@ -27,10 +29,12 @@ import app.reseam.patch.patch
 private val elementHooks = RunList<ExtMethod>()
 
 private val morpheOrder = listOf(
+    ReturnYouTubeChannelNameFilterPatch.onElementLoaded,
     RestoreOldVideoActionBarPatch.setVideoActionBarLayout,
     RestoreOldVideoActionBarPatch.removeSubtitleChannelCommand,
     RestoreOriginalTitlesPatch.restoreOriginalElementTitle,
     InAppDownloadsPatch.addPlaylistDownloadButton,
+    FeedCardBackgroundPatch.normalizeCardBackground,
     FeedVideoCards.onElementLoaded,
     PostImageDownloadPatch.onElementLoaded,
     AdsFilter.hidePremiumPromotionCard,

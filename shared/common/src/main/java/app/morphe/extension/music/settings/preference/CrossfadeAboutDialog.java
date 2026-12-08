@@ -29,18 +29,18 @@ public final class CrossfadeAboutDialog {
     public static void show(Context context) {
         Ui ui = BrandUi.of(context);
         List<ListItem> rows = new ArrayList<>();
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutHowTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutHowSummary()));
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutBestTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutBestSummary()));
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutQuirksTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutQuirksSummary()));
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutKnownTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutKnownSummary()));
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutUnsupportedTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutUnsupportedSummary()));
-        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutCreditTitle())
-                .supporting(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutCreditSummary()));
-        ui.listScreen(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeAboutTitle(), null).group(null, rows).show();
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutHowTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutHowSummary()));
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutBestTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutBestSummary()));
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutQuirksTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutQuirksSummary()));
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutKnownTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutKnownSummary()));
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutUnsupportedTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutUnsupportedSummary()));
+        rows.add(ui.listItem(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutCreditTitle())
+                .supporting(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutCreditSummary()));
+        ui.listScreen(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeAboutTitle(), null).group(null, rows).show();
     }
 }

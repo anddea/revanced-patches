@@ -1,7 +1,6 @@
 package app.morphe.extension.youtube.patches.utils;
 
 import app.morphe.extension.youtube.settings.PlayerButtonsSettings;
-import static app.morphe.extension.youtube.utils.VideoUtils.pauseMedia;
 
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.shared.VideoInformation;
@@ -27,15 +26,21 @@ public class AlwaysRepeatPatch extends Utils {
      */
     @Export
     public static boolean alwaysRepeat() {
-        return alwaysRepeatEnabled() && VideoInformation.overrideVideoTime(0);
+        if (!alwaysRepeatEnabled() || !VideoInformation.overrideVideoTime(0)) return false;
+
+        pauseAfterRepeat();
+        return true;
     }
 
     public static boolean alwaysRepeatEnabled() {
-        final boolean alwaysRepeat = PlayerButtonsSettings.alwaysRepeat.getValue();
-        final boolean alwaysRepeatPause = PlayerButtonsSettings.alwaysRepeatPause.getValue();
-
-        if (alwaysRepeat && alwaysRepeatPause) pauseMedia();
-        return alwaysRepeat;
+        return PlayerButtonsSettings.alwaysRepeat.getValue()
+                && (!PlayerButtonsSettings.alwaysRepeatPause.getValue()
+                    || VideoInformation.isPauseVideoSupported());
     }
 
+    public static void pauseAfterRepeat() {
+        if (alwaysRepeatEnabled() && PlayerButtonsSettings.alwaysRepeatPause.getValue()) {
+            VideoInformation.pauseVideo();
+        }
+    }
 }

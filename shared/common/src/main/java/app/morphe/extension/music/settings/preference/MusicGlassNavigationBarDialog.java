@@ -40,7 +40,7 @@ public final class MusicGlassNavigationBarDialog extends GlassNavigationBarSizeD
 
     @Export
     public static void show(Context context) {
-        new MusicGlassNavigationBarDialog().show(context, MusicSettingsStrings.INSTANCE.getMorpheMusicNavigationBarGlassSizeTitle());
+        new MusicGlassNavigationBarDialog().show(context, MusicSettingsStrings.INSTANCE.getRevancedMusicNavigationBarGlassSizeTitle());
     }
 
     @Override
@@ -51,18 +51,18 @@ public final class MusicGlassNavigationBarDialog extends GlassNavigationBarSizeD
     @Override
     protected String[] getTitles() {
         return new String[]{
-                MusicSettingsStrings.INSTANCE.getMorpheMusicNavigationBarGlassSizeHeight(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicNavigationBarGlassSizeWidth(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicNavigationBarGlassSizeButtonSpacing(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassBottomSpacingTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassOpacityTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassRimTitle()
+                MusicSettingsStrings.INSTANCE.getRevancedMusicNavigationBarGlassSizeHeight(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicNavigationBarGlassSizeWidth(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicNavigationBarGlassSizeButtonSpacing(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassBottomSpacingTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassOpacityTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassRimTitle()
         };
     }
 
     @Override
     protected String buttonsShown(int shown, int total) {
-        return MusicSettingsStrings.INSTANCE.morpheMusicNavigationBarGlassSizeButtonsShown(
+        return MusicSettingsStrings.INSTANCE.revancedMusicNavigationBarGlassSizeButtonsShown(
                 String.valueOf(shown), String.valueOf(total));
     }
 
@@ -109,7 +109,7 @@ public final class MusicGlassNavigationBarDialog extends GlassNavigationBarSizeD
         if (!buttons.isEmpty()) return buttons;
 
         // The usual buttons, if no navigation bar with the glass was shown yet.
-        buttons.add(MusicSettingsStrings.INSTANCE.getMorpheMusicNavigationBarGlassPreviewHome());
+        buttons.add(MusicSettingsStrings.INSTANCE.getRevancedMusicNavigationBarGlassPreviewHome());
         buttons.add(MusicSettingsStrings.INSTANCE.getRevancedChangeStartPageEntrySamples());
         buttons.add(MusicSettingsStrings.INSTANCE.getRevancedChangeStartPageEntryExplore());
         buttons.add(MusicSettingsStrings.INSTANCE.getRevancedChangeStartPageEntryLibrary());

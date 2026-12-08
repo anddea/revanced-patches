@@ -73,6 +73,7 @@ object RvxSettingsAccent {
         val keys = setOf(
             YouTubeSharedSettings.settingsAccentColor.key,
             YouTubeSharedSettings.settingsUseAppTheme.key,
+            YouTubeSharedSettings.settingsCardShading.key,
         )
         val refresh = Runnable(refresher::patch_refreshAccent)
         val listener = Settings.OnChangeListener { changed ->
@@ -107,7 +108,11 @@ object RvxSettingsAccent {
         val seed = bundle.settings.getColor(accent.key, accent.default)
         val appTheme = YouTubeSharedSettings.settingsUseAppTheme
         val useAppTheme = bundle.settings.getBoolean(appTheme.key, appTheme.default)
-        if (seed == accent.default && !useAppTheme) return null
+        val shading = YouTubeSharedSettings.settingsCardShading
+        val strength = bundle.settings.getNumber(shading.key, shading.default)
+            .takeIf { it.isFinite() }?.coerceIn(0.0, 100.0)?.toFloat()?.div(100f) ?: 1f
+        val customTheme = seed != accent.default || useAppTheme
+        if (!customTheme && strength == 1f) return null
 
         val dark = ui.theme.dark
         val original = ui.colors
@@ -122,44 +127,70 @@ object RvxSettingsAccent {
                 color(role, atLuminance(source, if (dark) night else light))
             }
 
-            tone("primary", seed, 0.12f, 0.56f)
-            color("onPrimary", if (dark) atLuminance(seed, 0.025f) else Color.WHITE)
-            tone("primaryContainer", seed, 0.77f, 0.075f)
-            tone("onPrimaryContainer", seed, 0.055f, 0.80f)
-            tone("secondaryContainer", secondary, 0.69f, 0.075f)
-            tone("onSecondaryContainer", secondary, 0.06f, 0.73f)
-            tone("surface", neutral, 0.97f, 0.009f)
-            tone("surfaceContainerLow", neutral, 0.92f, 0.016f)
-            tone("surfaceContainer", neutral, 0.87f, 0.024f)
-            tone("surfaceContainerHigh", neutral, 0.83f, 0.033f)
-            tone("surfaceContainerHighest", neutral, 0.79f, 0.045f)
-            tone("onSurface", neutral, 0.012f, 0.82f)
-            tone("onSurfaceVariant", neutral, 0.07f, 0.54f)
-            tone("outline", neutral, 0.18f, 0.30f)
-            tone("outlineVariant", neutral, 0.54f, 0.075f)
+            if (customTheme) {
+                tone("primary", seed, 0.12f, 0.56f)
+                color("onPrimary", if (dark) atLuminance(seed, 0.025f) else Color.WHITE)
+                tone("primaryContainer", seed, 0.77f, 0.075f)
+                tone("onPrimaryContainer", seed, 0.055f, 0.80f)
+                tone("secondaryContainer", secondary, 0.69f, 0.075f)
+                tone("onSecondaryContainer", secondary, 0.06f, 0.73f)
+                tone("surface", neutral, 0.97f, 0.009f)
+                tone("surfaceContainerLow", neutral, 0.92f, 0.016f)
+                tone("surfaceContainer", neutral, 0.87f, 0.024f)
+                tone("surfaceContainerHigh", neutral, 0.83f, 0.033f)
+                tone("surfaceContainerHighest", neutral, 0.79f, 0.045f)
+                tone("onSurface", neutral, 0.012f, 0.82f)
+                tone("onSurfaceVariant", neutral, 0.07f, 0.54f)
+                tone("outline", neutral, 0.18f, 0.30f)
+                tone("outlineVariant", neutral, 0.54f, 0.075f)
 
-            // Keep the stock accents when only the background matching option is enabled.
-            if (seed == accent.default) {
+                // Keep the stock accents when only the background matching option is enabled.
+                if (seed == accent.default) {
+                    color("primary", original.primary)
+                    color("onPrimary", original.onPrimary)
+                    color("primaryContainer", original.primaryContainer)
+                    color("onPrimaryContainer", original.onPrimaryContainer)
+                    color("secondaryContainer", original.secondaryContainer)
+                    color("onSecondaryContainer", original.onSecondaryContainer)
+                }
+
+                if (useAppTheme) {
+                    val background = BaseThemeUtils.getAppBackgroundColor()
+                    val foreground = if (luminance(background) > 0.179f) Color.BLACK else Color.WHITE
+                    color("surface", background)
+                    color("surfaceContainerLow", mix(background, foreground, 0.04f))
+                    color("surfaceContainer", mix(background, foreground, 0.07f))
+                    color("surfaceContainerHigh", mix(background, foreground, 0.10f))
+                    color("surfaceContainerHighest", mix(background, foreground, 0.13f))
+                    color("onSurface", foreground)
+                    color("onSurfaceVariant", mix(background, foreground, 0.75f))
+                    color("outline", mix(background, foreground, 0.50f))
+                    color("outlineVariant", mix(background, foreground, 0.25f))
+                }
+
+            } else {
                 color("primary", original.primary)
                 color("onPrimary", original.onPrimary)
                 color("primaryContainer", original.primaryContainer)
                 color("onPrimaryContainer", original.onPrimaryContainer)
                 color("secondaryContainer", original.secondaryContainer)
                 color("onSecondaryContainer", original.onSecondaryContainer)
+                color("surface", original.surface)
+                color("surfaceContainerLow", original.surfaceContainerLow)
+                color("surfaceContainer", original.surfaceContainer)
+                color("surfaceContainerHigh", original.surfaceContainerHigh)
+                color("surfaceContainerHighest", original.surfaceContainerHighest)
+                color("onSurface", original.onSurface)
+                color("onSurfaceVariant", original.onSurfaceVariant)
+                color("outline", original.outline)
+                color("outlineVariant", original.outlineVariant)
             }
 
-            if (useAppTheme) {
-                val background = BaseThemeUtils.getAppBackgroundColor()
-                val foreground = if (luminance(background) > 0.179f) Color.BLACK else Color.WHITE
-                color("surface", background)
-                color("surfaceContainerLow", mix(background, foreground, 0.04f))
-                color("surfaceContainer", mix(background, foreground, 0.07f))
-                color("surfaceContainerHigh", mix(background, foreground, 0.10f))
-                color("surfaceContainerHighest", mix(background, foreground, 0.13f))
-                color("onSurface", foreground)
-                color("onSurfaceVariant", mix(background, foreground, 0.75f))
-                color("outline", mix(background, foreground, 0.50f))
-                color("outlineVariant", mix(background, foreground, 0.25f))
+            // Change the shared card surface only; inputs and dialogs keep their contrast.
+            if (strength != 1f) {
+                val background = Color.parseColor(getString("surface"))
+                val card = Color.parseColor(getString("surfaceContainer"))
+                color("surfaceContainer", mix(background, card, strength))
             }
 
             color("error", original.error)

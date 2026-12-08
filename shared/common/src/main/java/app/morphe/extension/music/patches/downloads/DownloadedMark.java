@@ -32,7 +32,7 @@ public final class DownloadedMark {
     private static final float ICON_SIZE = 0.9f;
     private static final float ICON_OPACITY = 1f;
     @Nullable
-    private static final Drawable ICON = ResourceUtils.getDrawable("morphe_music_downloaded_mark");
+    private static final Drawable ICON = ResourceUtils.getDrawable("revanced_music_downloaded_mark");
 
     private DownloadedMark() {
     }

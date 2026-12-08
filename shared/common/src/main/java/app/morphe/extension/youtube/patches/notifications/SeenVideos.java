@@ -30,15 +30,15 @@ public final class SeenVideos {
         private static final long DAY_MILLIS = 24L * 60 * 60 * 1000;
 
         private static final TimedVideoIds seen = new TimedVideoIds(
-                "morphe_ungroup_notifications_seen", 2000, 90 * DAY_MILLIS);
+                "revanced_ungroup_notifications_seen", 2000, 90 * DAY_MILLIS);
         private static final TimedVideoIds notificationVideos = new TimedVideoIds(
-                "morphe_ungroup_notifications_videos", 2000, 90 * DAY_MILLIS);
+                "revanced_ungroup_notifications_videos", 2000, 90 * DAY_MILLIS);
         private static final TimedVideoIds recentlyPlayed = new TimedVideoIds(
-                "morphe_ungroup_notifications_played", 200, 14 * DAY_MILLIS);
+                "revanced_ungroup_notifications_played", 200, 14 * DAY_MILLIS);
         private static final TimedVideoIds recentlyPlayedShorts = new TimedVideoIds(
-                "morphe_ungroup_notifications_played_shorts", 500, 3 * DAY_MILLIS);
+                "revanced_ungroup_notifications_played_shorts", 500, 3 * DAY_MILLIS);
         private static final TimedVideoIds shownUnseen = new TimedVideoIds(
-                "morphe_ungroup_notifications_unseen", 2000, 90 * DAY_MILLIS);
+                "revanced_ungroup_notifications_unseen", 2000, 90 * DAY_MILLIS);
 
         static {
             Logger.printDebug(() -> "Loaded " + seen.size() + " seen videos of "

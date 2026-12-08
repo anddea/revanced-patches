@@ -17,6 +17,11 @@ public class PatchStatus {
         return "com.google.android.apps.youtube.music";
     }
 
+    @Export
+    public static boolean MobileWebMediaRequest() {
+        return false;
+    }
+
     public static boolean SpoofStreamingData() {
         // Replace this with true If the 'Spoof streaming data' patch succeeds.
         return false;

@@ -33,18 +33,18 @@ object GeneralSettings : SettingsGroup(MusicSettingsStrings) {
                     Choice("dark_red", MusicSettingsStrings.themeEntryDarkRed),
                     Choice("custom", MusicSettingsStrings.iconCustom),
                 ),
-            key = "morphe_dark_theme",
-            icon = PreferenceIcons.icon("morphe_dark_theme"),
+            key = "revanced_dark_theme",
+            icon = PreferenceIcons.icon("revanced_dark_theme"),
         )
     val darkThemeCustomColor by
         color(
             default = 0xFF000000,
-            key = "morphe_dark_theme_custom_color",
+            key = "revanced_dark_theme_custom_color",
         )
     val notificationDotColor by
         color(
             default = 0xFFFF0000,
-            key = "morphe_notification_dot_color",
+            key = "revanced_notification_dot_color",
         )
     val changeStartPage by
         choice(
@@ -98,13 +98,13 @@ object GeneralSettings : SettingsGroup(MusicSettingsStrings) {
     val customFilterStrings by
         text(default = "", multiline = true, key = "revanced_custom_filter_strings")
     val settingsMenuFilterStrings by
-        text(default = "", multiline = true, key = "morphe_settings_menu_filter_strings")
+        text(default = "", multiline = true, key = "revanced_settings_menu_filter_strings")
     val settingsMenuFilterDiscovered by
-        text(default = "", key = "morphe_settings_menu_filter_discovered")
+        text(default = "", key = "revanced_settings_menu_filter_discovered")
     val hideYouMayAlsoLikeSection by
-        toggle(default = false, key = "morphe_music_hide_you_may_also_like_section")
+        toggle(default = false, key = "revanced_music_hide_you_may_also_like_section")
     val hideYourDownloadsShelf by
-        toggle(default = false, key = "morphe_music_hide_your_downloads_shelf")
+        toggle(default = false, key = "revanced_music_hide_your_downloads_shelf")
     val hideButtonShelf by
         toggle(
             default = false,
@@ -119,7 +119,7 @@ object GeneralSettings : SettingsGroup(MusicSettingsStrings) {
         )
     val hideCastButton by
         toggle(
-            default = true,
+            default = false,
             key = "revanced_hide_cast_button",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_hide_cast_button"),
@@ -205,5 +205,5 @@ object GeneralSettings : SettingsGroup(MusicSettingsStrings) {
                 ),
             key = "revanced_spoof_app_version_for_lyrics_target",
         )
-    val settingsMenuFilterScreen by action(key = "morphe_settings_menu_filter_screen")
+    val settingsMenuFilterScreen by action(key = "revanced_settings_menu_filter_screen")
 }

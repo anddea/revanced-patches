@@ -57,7 +57,7 @@ public final class DeArrowAccountDialog {
             return;
         }
         ListScreen screen = account.ui.listScreen(YouTubeSettingsStrings.INSTANCE.getRevancedSbStats(), null)
-                .group(null, List.of(account.ui.listItem(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteLoading())));
+                .group(null, List.of(account.ui.listItem(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteLoading())));
         screen.show();
         Utils.runOnBackgroundThread(() -> {
             AccountInfo info = DeArrowAccountRequest.fetchAccountInfo();
@@ -75,19 +75,19 @@ public final class DeArrowAccountDialog {
     private void addAccountInfo(@Nullable AccountInfo info) {
         try {
             if (info == null) {
-                items.add(ui.listItem(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowAccountConnectionFailure()));
+                items.add(ui.listItem(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowAccountConnectionFailure()));
                 return;
             }
             if (info.hasUserName() || info.titleSubmissions() > 0 || info.thumbnailSubmissions() > 0) {
                 ListItem userName = ui.listItem(Html.fromHtml(YouTubeSettingsStrings.INSTANCE.revancedSbStatsUsername(info.userName()), Html.FROM_HTML_MODE_COMPACT))
-                        .supporting(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowAccountUsernameChange());
+                        .supporting(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowAccountUsernameChange());
                 userName.onClick(v -> changeUserName(userName, info.userName()));
                 items.add(userName);
             }
-            addSubmissions(info, info.titleSubmissions(), YouTubeSettingsStrings.INSTANCE::morpheDearrowAccountTitles,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheDearrowAccountTitlesSummary(), "titles");
-            addSubmissions(info, info.thumbnailSubmissions(), YouTubeSettingsStrings.INSTANCE::morpheDearrowAccountThumbnails,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheDearrowAccountThumbnailsSummary(), "thumbnails");
+            addSubmissions(info, info.titleSubmissions(), YouTubeSettingsStrings.INSTANCE::revancedDearrowAccountTitles,
+                    YouTubeSettingsStrings.INSTANCE.getRevancedDearrowAccountTitlesSummary(), "titles");
+            addSubmissions(info, info.thumbnailSubmissions(), YouTubeSettingsStrings.INSTANCE::revancedDearrowAccountThumbnails,
+                    YouTubeSettingsStrings.INSTANCE.getRevancedDearrowAccountThumbnailsSummary(), "thumbnails");
         } catch (Exception ex) {
             Logger.printException(() -> "showAccountInfo failure", ex);
         }
@@ -97,7 +97,7 @@ public final class DeArrowAccountDialog {
         EditText editText = new EditText(context);
         editText.setText(userName);
         editText.setSelection(userName.length());
-        CustomDialog.create(context, YouTubeSettingsStrings.INSTANCE.getMorpheDearrowAccountUsernameChange(), null, editText, null, () -> {
+        CustomDialog.create(context, YouTubeSettingsStrings.INSTANCE.getRevancedDearrowAccountUsernameChange(), null, editText, null, () -> {
             String newUserName = editText.getText().toString();
             Utils.runOnBackgroundThread(() -> {
                 String errorMessage = DeArrowAccountRequest.setUsername(newUserName);

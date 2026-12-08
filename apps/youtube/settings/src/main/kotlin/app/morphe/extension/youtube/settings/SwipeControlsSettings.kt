@@ -186,7 +186,7 @@ object SwipeControlsSettings : SettingsGroup(YouTubeSettingsStrings) {
             default = 14.0,
             key = "revanced_swipe_text_overlay_size",
             slider = Slider(1.0, 30.0, 1.0, "sp"),
-            icon = PreferenceIcons.icon("morphe_custom_branding_name"),
+            icon = PreferenceIcons.icon("revanced_custom_branding_name"),
         )
     val swipeOverlayTimeout by
         number(
@@ -208,7 +208,7 @@ object SwipeControlsSettings : SettingsGroup(YouTubeSettingsStrings) {
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val volumeBoost by
-        toggle(default = false, key = "morphe_volume_boost", takesEffect = TakesEffect.IMMEDIATELY)
+        toggle(default = false, key = "revanced_volume_boost", takesEffect = TakesEffect.IMMEDIATELY)
     val swipeVolumeDistance by
         number(
             default = 100.0,

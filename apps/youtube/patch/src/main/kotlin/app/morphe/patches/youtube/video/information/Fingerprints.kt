@@ -600,3 +600,15 @@ internal val ModernSetVideoQualityFingerprintMatch0 = ModernSetVideoQualityFinge
 internal val ModernSetVideoQualityFingerprintMatch1 = ModernSetVideoQualityFingerprintMatch0.next {
     opcode(Opcode.IPUT_OBJECT)
 }
+
+internal val NativePauseVideoFingerprint = methods("native pause video") {
+    returns("V")
+    params("I")
+    strings("pauseVideo.")
+}
+
+internal val MedialibStopVideoFingerprint = methods("medialib stop video") {
+    returns("V")
+    params("I")
+    strings("MedialibPlayer.stopVideo(), %s")
+}

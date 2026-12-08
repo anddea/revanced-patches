@@ -21,6 +21,7 @@ internal enum class PatchList(
     DISABLE_DISLIKE_REDIRECTION(MusicPatchStrings.disableDislikeRedirection, MusicPatchStrings.disableDislikeRedirectionDescription),
     DISABLE_MUSIC_VIDEO_IN_ALBUM(MusicPatchStrings.disableMusicVideoInAlbum, MusicPatchStrings.disableMusicVideoInAlbumDescription),
     DISABLE_QUIC_PROTOCOL(MusicPatchStrings.disableQuicProtocol, MusicPatchStrings.disableQuicProtocolDescription),
+    UNLOCK_SMART_DOWNLOADS(MusicPatchStrings.unlockSmartDownloads, MusicPatchStrings.unlockSmartDownloadsDescription),
     DOWNLOADS(MusicPatchStrings.downloads, MusicPatchStrings.downloadsDescription),
     ENABLE_DEBUG_LOGGING(MusicPatchStrings.enableDebugLogging, MusicPatchStrings.enableDebugLoggingDescription),
     ENABLE_LANDSCAPE_MODE(MusicPatchStrings.enableLandscapeMode, MusicPatchStrings.enableLandscapeModeDescription),

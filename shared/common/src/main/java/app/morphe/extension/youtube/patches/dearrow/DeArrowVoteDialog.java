@@ -231,11 +231,11 @@ final class DeArrowVoteDialog {
         contentLayout.setOrientation(LinearLayout.VERTICAL);
         contentLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
         contentLayout.addView(SheetBottomDialog.createTitle(context,
-                YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteTitle(), foregroundColor));
+                YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteTitle(), foregroundColor));
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
-        listLayout.addView(createMessage(context, YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteLoading(), foregroundColor));
+        listLayout.addView(createMessage(context, YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteLoading(), foregroundColor));
 
         ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
         scrollView.addView(listLayout);
@@ -254,11 +254,11 @@ final class DeArrowVoteDialog {
         // The original title is filled in when fetched.
         final String[] originalTitle = {null};
         Button newTitleButton = CustomDialog.createButton(context, null,
-                YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNewTitle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNewTitle(),
                 () -> showNewTitleDialog(context, dialog, videoId, originalTitle[0], videoLength),
                 true, false);
         Button newThumbnailButton = CustomDialog.createButton(context, null,
-                YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNewThumbnail(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNewThumbnail(),
                 () -> showNewThumbnailDialog(context, dialog, playerButton, videoId, videoLength),
                 false, false);
         // The new thumbnail dialog shows the frame in the player, which is elsewhere while missing frames are copied.
@@ -287,7 +287,7 @@ final class DeArrowVoteDialog {
                 Utils.runOnMainThread(() -> {
                     listLayout.removeAllViews();
                     listLayout.addView(createMessage(context,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteFetchFailed(), foregroundColor));
+                            YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteFetchFailed(), foregroundColor));
                 });
                 return;
             }
@@ -306,17 +306,17 @@ final class DeArrowVoteDialog {
                 originalTitle[0] = fetchedOriginal;
                 listLayout.removeAllViews();
 
-                listLayout.addView(createSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteTitles(), foregroundColor));
+                listLayout.addView(createSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteTitles(), foregroundColor));
                 if (titles.isEmpty()) {
                     listLayout.addView(createMessage(context,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNoTitles(), foregroundColor));
+                            YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNoTitles(), foregroundColor));
                 }
                 for (ListedTitle title : titles) {
                     listLayout.addView(createTitleRow(context, dialog, videoId, title,
                             videoLength, foregroundColor));
                 }
 
-                listLayout.addView(createSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteThumbnails(), foregroundColor));
+                listLayout.addView(createSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteThumbnails(), foregroundColor));
                 for (ListedThumbnail thumbnail : thumbnails) {
                     listLayout.addView(createThumbnailRow(context, dialog, videoId, thumbnail,
                             videoLength, foregroundColor, missingFrames));
@@ -401,11 +401,11 @@ final class DeArrowVoteDialog {
                                        ListedTitle title, long videoLength, int foregroundColor) {
         List<String> details = new ArrayList<>(3);
         if (title.original()) {
-            details.add(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteOriginalTitle());
+            details.add(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteOriginalTitle());
         }
         if (title.submitted() && title.score() == UNVERIFIED_TITLE_SCORE) {
             // Not a downvote, so the score is not shown.
-            details.add(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteUnverified());
+            details.add(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteUnverified());
             addVoteDetails(details, false, 0, title.locked());
         } else {
             addVoteDetails(details, title.submitted(), title.score(), title.locked());
@@ -439,8 +439,8 @@ final class DeArrowVoteDialog {
         }
 
         String text = thumbnail.original()
-                ? YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteOriginalThumbnail()
-                : YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteThumbnailTime(formatTime(thumbnail.timestamp()));
+                ? YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteOriginalThumbnail()
+                : YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteThumbnailTime(formatTime(thumbnail.timestamp()));
         List<String> details = new ArrayList<>(2);
         addVoteDetails(details, thumbnail.submitted(), thumbnail.score(), thumbnail.locked());
 
@@ -451,10 +451,10 @@ final class DeArrowVoteDialog {
 
     private static void addVoteDetails(List<String> details, boolean submitted, int score, boolean locked) {
         if (submitted) {
-            details.add(YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteScore(String.valueOf(score)));
+            details.add(YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteScore(String.valueOf(score)));
         }
         if (locked) {
-            details.add(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteLocked());
+            details.add(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteLocked());
         }
     }
 
@@ -609,7 +609,7 @@ final class DeArrowVoteDialog {
             editText.setHorizontallyScrolling(false);
             editText.setMaxLines(NEW_TITLE_MAX_LINES);
             editText.setFilters(new InputFilter[]{new InputFilter.LengthFilter(DeArrowVoteRequest.MAX_TITLE_LENGTH)});
-            editText.setHint(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNewTitleHint());
+            editText.setHint(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNewTitleHint());
             // Starting from the original title makes a small change easy.
             if (originalTitle != null) {
                 editText.setText(originalTitle);
@@ -617,10 +617,10 @@ final class DeArrowVoteDialog {
             }
 
             Dialog dialog = CustomDialog.create(context,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNewTitle(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNewTitle(),
                     null,
                     editText,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteSubmit(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteSubmit(),
                     () -> {
                         String title = editText.getText().toString().trim();
                         if (title.isEmpty()) {
@@ -668,10 +668,10 @@ final class DeArrowVoteDialog {
                     chosen.image = image;
 
                     var dialogPair = CustomDialog.create(context,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteNewThumbnail(),
+                            YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteNewThumbnail(),
                             null,
                             null,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteSubmit(),
+                            YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteSubmit(),
                             () -> submitFrame(context, sheet, videoId, videoLength, chosen.videoTime, chosen.image),
                             () -> {},
                             null,
@@ -692,9 +692,9 @@ final class DeArrowVoteDialog {
                     imageParams.setMargins(0, Dim.dp16, 0, 0);
 
                     Runnable updateViews = () -> {
-                        String message = YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteCurrentFrameContent(formatTime(chosen.videoTime / 1000.0));
+                        String message = YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteCurrentFrameContent(formatTime(chosen.videoTime / 1000.0));
                         if (VideoState.getCurrent() == VideoState.PLAYING) {
-                            message += "\n\n" + YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteCurrentFramePlaying();
+                            message += "\n\n" + YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteCurrentFramePlaying();
                         }
                         messageView.setText(message);
                         imageView.setImageBitmap(chosen.image);
@@ -796,7 +796,7 @@ final class DeArrowVoteDialog {
      */
     private static String formatFrameStep(long stepMilliseconds) {
         DecimalFormat format = new DecimalFormat("+0.###;-0.###");
-        return YouTubeSettingsStrings.INSTANCE.morpheDearrowVoteFrameStep(format.format(stepMilliseconds / 1000.0));
+        return YouTubeSettingsStrings.INSTANCE.revancedDearrowVoteFrameStep(format.format(stepMilliseconds / 1000.0));
     }
 
     /**
@@ -895,14 +895,14 @@ final class DeArrowVoteDialog {
         Utils.runOnBackgroundThread(() -> {
             String error = request.get();
             if (error == null) {
-                Utils.showToastShort((downvote ? YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteDownvoted() : YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteUpvoted()));
+                Utils.showToastShort((downvote ? YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteDownvoted() : YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteUpvoted()));
                 RestoreOriginalTitlesPatch.fetchTitlesAgain(videoId);
                 return;
             }
             // The reason can be about the account of the user, and too long for a snackbar.
             Utils.runOnMainThread(() -> {
                 try {
-                    CustomDialog.create(context, YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteTitle(), error,
+                    CustomDialog.create(context, YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteTitle(), error,
                             null, null, () -> {}, null, null, null, false).first.show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "vote failure", ex);

@@ -186,9 +186,9 @@ public final class NavigationButtonsPatch {
     private static final boolean SHOW_SETTINGS_BUTTON = GeneralNavigationBarSettings.showSettingsButton.getValue();
     private static final boolean SHOW_SETTINGS_BUTTON_TYPE = GeneralNavigationBarSettings.showSettingsButtonType.getValue();
     private static final boolean SHOW_WATCH_LATER_BUTTON = GeneralNavigationBarSettings.showWatchLaterButton.getValue();
-    private static final String SEARCH_PIVOT_IDENTIFIER = "morphe_search";
-    private static final String SETTINGS_PIVOT_IDENTIFIER = "morphe_settings";
-    private static final String WATCH_LATER_PIVOT_IDENTIFIER = "morphe_watch_later";
+    private static final String SEARCH_PIVOT_IDENTIFIER = "revanced_search";
+    private static final String SETTINGS_PIVOT_IDENTIFIER = "revanced_settings";
+    private static final String WATCH_LATER_PIVOT_IDENTIFIER = "revanced_watch_later";
     private static final String WATCH_LATER_BROWSE_ID = "VLWL";
 
     @Nullable
@@ -1124,7 +1124,7 @@ public final class NavigationButtonsPatch {
         if (!SHOW_WATCH_LATER_BUTTON) return icons;
         java.util.Map copy = new java.util.HashMap(icons);
         copy.put(watchLaterIcon, ResourceUtils.getIdentifier(
-                ResourceType.DRAWABLE, "morphe_watch_later_selected"));
+                ResourceType.DRAWABLE, "revanced_watch_later_selected"));
         return copy;
     }
 
@@ -1138,7 +1138,7 @@ public final class NavigationButtonsPatch {
     public static void setWatchLaterSelectedIcon(EnumMap icons, Enum watchLaterIcon) {
         if (SHOW_WATCH_LATER_BUTTON) {
             icons.put(watchLaterIcon, ResourceUtils.getIdentifier(
-                    ResourceType.DRAWABLE, "morphe_watch_later_selected"));
+                    ResourceType.DRAWABLE, "revanced_watch_later_selected"));
         }
     }
 

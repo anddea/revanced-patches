@@ -15,6 +15,10 @@ package app.morphe.patches.youtube.general.components
 
 import app.morphe.extension.youtube.patches.components.bindings.LayoutComponentsFilter
 import app.morphe.extension.youtube.patches.general.bindings.GeneralPatch
+import app.morphe.extension.youtube.patches.components.bindings.ExploreMenuFilter
+import app.morphe.patches.youtube.general.navigation.BrowseResponseTabsFingerprintMatch1
+import app.morphe.patches.youtube.utils.playservice.is_21_35_or_greater
+import app.reseam.patch.before
 import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.litho.addLithoFilter
 import app.morphe.patches.shared.overrideResult
@@ -39,7 +43,6 @@ import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.reseam.patch.after
 import app.reseam.patch.alwaysReturn
-import app.reseam.patch.before
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.typeRef
@@ -216,6 +219,11 @@ val layoutComponentsPatch = patch(HIDE_LAYOUT_COMPONENTS.title) {
         addLithoFilter(CUSTOM_FILTER_CLASS_DESCRIPTOR)
         addLithoFilter(LAYOUT_COMPONENTS_FILTER_CLASS_DESCRIPTOR)
         addLithoFilter(EXPLORE_MENU_FILTER_CLASS_DESCRIPTOR)
+        if (is_21_35_or_greater) {
+            BrowseResponseTabsFingerprintMatch1.captureArgumentAs("tabs", 0).before {
+                capture("tabs").assign(ExploreMenuFilter.filterBrowseTabs(capture("tabs")))
+            }
+        }
 
         // region add settings
 

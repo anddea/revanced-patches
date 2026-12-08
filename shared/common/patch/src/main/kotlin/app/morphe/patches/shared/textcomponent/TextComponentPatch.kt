@@ -48,6 +48,7 @@ private val textComponentHooks = RunList<ExtMethod>()
 private val spannableStringHooks = RunList<ExtMethod>()
 
 private val textComponentOrder = listOf(
+    ReturnYouTubeChannelNamePatch.onCharSequenceLoaded,
     RestoreOriginalTitlesPatch.onLithoTextLoaded,
     YouTubeReturnYouTubeDislikePatch.onLithoTextLoaded,
     ReturnYouTubeUsernamePatch.onLithoTextLoaded,
@@ -55,7 +56,6 @@ private val textComponentOrder = listOf(
 )
 
 private val spannableStringOrder = listOf(
-    ReturnYouTubeChannelNamePatch.onCharSequenceLoaded,
     InclusiveSpanPatch.setConversionContext,
     PlayerPatch.onCharSequenceLoaded,
     ActionBarPatch.onLithoTextLoaded,

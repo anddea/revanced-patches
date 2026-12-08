@@ -117,6 +117,15 @@ public final class VideoInformation {
     @NonNull
     private static String channelId = "";
     @NonNull
+    private static volatile Runnable displayMetadataListener;
+
+    public static void setDisplayMetadataListener(@androidx.annotation.Nullable Runnable listener) { displayMetadataListener = listener; }
+
+    private static void notifyDisplayMetadataChanged() {
+        Runnable listener = displayMetadataListener;
+        if (listener != null) app.morphe.extension.shared.utils.Utils.runOnMainThread(listener);
+    }
+
     private static String channelName = "";
     @NonNull
     private static String videoId = "";
@@ -127,6 +136,11 @@ public final class VideoInformation {
     private static boolean videoIdSet;
     @NonNull
     private static String videoTitle = "";
+    private static final LoadedVideoMetadata loadedMetadata = new LoadedVideoMetadata(32);
+
+    public static LoadedVideoMetadata getLoadedMetadata() {
+        return loadedMetadata;
+    }
     private static long videoLength = 0;
     private static boolean videoIsLiveStream;
     private static long videoTime = -1;
@@ -283,6 +297,9 @@ public final class VideoInformation {
 
             // Try regular playback controller first, and it will not succeed if casting.
             if (overrideVideoTime(adjustedSeekTime)) {
+                if (adjustedSeekTime == 0 && videoLength - seekTime <= 500) {
+                    AlwaysRepeatPatch.pauseAfterRepeat();
+                }
                 GoogleVoiceOverTranslationPatch.onVideoSeeked();
                 return true;
             }
@@ -379,16 +396,13 @@ public final class VideoInformation {
      * Injection point used by the YouTube 21.04 player-response path.
      */
     @Export
-    public static void setChannelName(@Nullable String newlyLoadedChannelName) {
-        channelName = newlyLoadedChannelName != null ? newlyLoadedChannelName : "";
-    }
-
-    /**
-     * Injection point.
-     */
-    @Export
-    public static void setVideoTitle(@Nullable String newlyLoadedVideoTitle) {
-        videoTitle = newlyLoadedVideoTitle != null ? newlyLoadedVideoTitle : "";
+    public static void setDisplayMetadata(@Nullable String responseId, @Nullable String title,
+                                          @Nullable String channel) {
+        channelName = channel != null ? channel : "";
+        videoTitle = title != null ? title : "";
+        String id = responseId == null || responseId.isEmpty() ? playerResponseVideoId : responseId;
+        loadedMetadata.remember(id, videoTitle, channelName);
+        notifyDisplayMetadataChanged();
         Logger.printDebug(() -> "Extracted Video Title: " + videoTitle);
     }
 
@@ -418,6 +432,7 @@ public final class VideoInformation {
         channelName = newlyLoadedChannelName;
         videoId = newlyLoadedVideoId;
         videoTitle = newlyLoadedVideoTitle;
+        loadedMetadata.remember(newlyLoadedVideoId, newlyLoadedVideoTitle, newlyLoadedChannelName);
         videoLength = newlyLoadedVideoLength;
         videoIsLiveStream = newlyLoadedLiveStreamValue;
 
@@ -475,6 +490,7 @@ public final class VideoInformation {
         isOriginalLikeCountPrecise = false;
 
         videoId = newlyLoadedVideoId;
+        notifyDisplayMetadataChanged();
     }
 
     /**
@@ -614,6 +630,7 @@ public final class VideoInformation {
                                                     @Nullable String playlistId, boolean isShortAndOpeningOrPlaying) {
         final boolean isShort = playerParametersAreShort(playerParameter);
         playerResponseVideoIdIsShort = isShort;
+        if (isShort) loadedMetadata.markShort(videoId);
         if (!isShort || isShortAndOpeningOrPlaying) {
             if (videoIdIsShort != isShort) {
                 videoIdIsShort = isShort;
@@ -1190,6 +1207,18 @@ public final class VideoInformation {
      */
     public static void overrideVideoQuality(int qualityOverride) {
         Logger.printDebug(() -> "Overriding video quality to: " + qualityOverride);
+    }
+
+    /** Whether patching resolved YouTube's native pause controller. */
+    public static boolean isPauseVideoSupported() {
+        return VideoInformationActions.isPauseVideoSupported();
+    }
+
+    /** Pause through the controller, preserving the next user Play transition. */
+    public static boolean pauseVideo() {
+        Utils.verifyOnMainThread();
+        Object player = videoInformationClass;
+        return player != null && isPauseVideoSupported() && VideoInformationActions.pauseVideo(player);
     }
 
     public static boolean overrideVideoTime(final long seekTime) {

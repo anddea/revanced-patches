@@ -12,13 +12,13 @@ object CaptionsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val autoTranslateAdditionalLanguages by
         toggle(
             default = true,
-            key = "morphe_auto_translate_additional_languages",
+            key = "revanced_auto_translate_additional_languages",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val preferredCaptionLanguage by text(default = "off", key = "morphe_preferred_caption_language")
+    val preferredCaptionLanguage by text(default = "off", key = "revanced_preferred_caption_language")
     val preferredCaptionLanguageDialog by
         action(
-            key = "morphe_preferred_caption_language_dialog",
+            key = "revanced_preferred_caption_language_dialog",
             icon = PreferenceIcons.icon("captions_key"),
         )
     val autoCaptionsStyle by
@@ -39,5 +39,5 @@ object CaptionsSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_auto_captions_style_migrated",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val spoofVideoStreamsAv1 by toggle(default = false, key = "morphe_spoof_video_streams_av1")
+    val spoofVideoStreamsAv1 by toggle(default = false, key = "revanced_spoof_video_streams_av1")
 }

@@ -970,7 +970,7 @@ public final class PostImageDownloadPatch {
             final int nextIndex = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,
                     ResourceUtils.getDrawable(DOWNLOAD_ICON),
-                    (images.size() == 1 ? YouTubeSettingsStrings.INSTANCE.getMorphePostImageDownloadFlyoutSingle() : YouTubeSettingsStrings.INSTANCE.getMorphePostImageDownloadFlyout()),
+                    (images.size() == 1 ? YouTubeSettingsStrings.INSTANCE.getRevancedPostImageDownloadFlyoutSingle() : YouTubeSettingsStrings.INSTANCE.getRevancedPostImageDownloadFlyout()),
                     v -> {
                         FlyoutUtils.dismissFlyout();
                         download(images);
@@ -990,12 +990,12 @@ public final class PostImageDownloadPatch {
 
     private static void download(@Nullable List<PostImage> images) {
         if (images == null || images.isEmpty()) {
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorphePostImageDownloadNotFound());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedPostImageDownloadNotFound());
             return;
         }
         Utils.showToastShort(images.size() == 1
-                ? YouTubeSettingsStrings.INSTANCE.getMorphePostImageDownloadStartedSingle()
-                : YouTubeSettingsStrings.INSTANCE.morphePostImageDownloadStarted(String.valueOf(images.size())));
+                ? YouTubeSettingsStrings.INSTANCE.getRevancedPostImageDownloadStartedSingle()
+                : YouTubeSettingsStrings.INSTANCE.revancedPostImageDownloadStarted(String.valueOf(images.size())));
 
         Utils.runOnBackgroundThread(() -> {
             final long time = System.currentTimeMillis();
@@ -1026,11 +1026,11 @@ public final class PostImageDownloadPatch {
             Utils.runOnMainThread(() -> {
                 String toast;
                 if (savedCount == 0) {
-                    toast = YouTubeSettingsStrings.INSTANCE.getMorphePostImageDownloadFailed();
+                    toast = YouTubeSettingsStrings.INSTANCE.getRevancedPostImageDownloadFailed();
                 } else if (savedCount == 1) {
-                    toast = YouTubeSettingsStrings.INSTANCE.morphePostImageDownloadSavedSingle(folder);
+                    toast = YouTubeSettingsStrings.INSTANCE.revancedPostImageDownloadSavedSingle(folder);
                 } else {
-                    toast = YouTubeSettingsStrings.INSTANCE.morphePostImageDownloadSaved(String.valueOf(savedCount), folder);
+                    toast = YouTubeSettingsStrings.INSTANCE.revancedPostImageDownloadSaved(String.valueOf(savedCount), folder);
                 }
                 Utils.showToastShort(toast);
             });

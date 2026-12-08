@@ -18,8 +18,11 @@ from utils.xml_processor import XMLProcessor
 logger = logging.getLogger("xml_tools")
 
 MORPHE_STRING_NAME_REPLACEMENTS: tuple[tuple[str, str], ...] = (
+    ("morphe_queue_manager_check_failed_auth", "revanced_queue_manager_not_logged_in"),
+    ("morphe_queue_manager_check_failed_video_id", "revanced_queue_manager_missing_video_id"),
+    ("morphe_vot_enabled_title", "revanced_vot_dialog_title"),
     ("morphe_hide_filter_bar_in_comments_", "revanced_hide_category_bar_in_comments_"),
-    ("morphe_remember_live_stream_", "morphe_remember_livestream_"),
+    ("morphe_remember_live_stream_", "revanced_remember_livestream_"),
     ("morphe_spoof_app_version_target_entry_21_11", "revanced_spoof_app_version_target_entry_21_11_484"),
 )
 
@@ -30,7 +33,7 @@ def _normalize_morphe_string_name(name: str) -> str:
         if name.startswith(source_prefix):
             return target_prefix + name[len(source_prefix) :]
 
-    return name
+    return name.replace("morphe_", "revanced_")
 
 
 def _replace_morphe_brand_text(element: ET.Element) -> bool:
@@ -121,10 +124,10 @@ def update_strings(
 
     """
     blacklist: set[str] = {
-        "morphe_settings_name_entry_1",
-        "morphe_settings_name_entry_2",
-        "morphe_settings_name_entry_3",
-        "morphe_settings_name_entry_4",
+        "revanced_settings_name_entry_1",
+        "revanced_settings_name_entry_2",
+        "revanced_settings_name_entry_3",
+        "revanced_settings_name_entry_4",
         "revanced_enable_swipe_brightness_summary_off",
         "revanced_enable_swipe_brightness_summary_on",
         "revanced_enable_swipe_volume_summary_off",
@@ -151,40 +154,25 @@ def update_strings(
         updated = False
         # Update existing strings or add new ones
         for original_name, data in source_strings.items():
-            normalized_name = _normalize_morphe_string_name(original_name)
-            names_to_process = [normalized_name]
-
-            # Always add a copy of the string renamed to 'revanced' if applicable
-            if normalized_name.startswith("morphe_"):
-                names_to_process.append("revanced_" + normalized_name[7:])
-
-            # Skip if any of the derived names are blacklisted
-            if any(name in blacklist for name in names_to_process):
+            name = _normalize_morphe_string_name(original_name)
+            if name in blacklist or (filter_keys is not None and name not in filter_keys):
                 continue
+            updated = True
+            new_elem: Any = DefusedET.fromstring(data["text"])
+            new_elem.set("name", name)
+            _replace_morphe_brand_text(new_elem)
 
-            # Apply filter if provided
-            if filter_keys is not None and not any(name in filter_keys for name in names_to_process):
-                continue
-
-            for name in names_to_process:
-                if filter_keys is not None and name not in filter_keys:
-                    continue
-                updated = True
-                new_elem: Any = DefusedET.fromstring(data["text"])
-                new_elem.set("name", name)
-                _replace_morphe_brand_text(new_elem)
-
-                if name in existing_elements:
-                    existing_elem: Any = existing_elements[name]
-                    # Replace attributes and children
-                    existing_elem.tag = new_elem.tag
-                    existing_elem.attrib.clear()
-                    existing_elem.attrib.update(new_elem.attrib)
-                    existing_elem[:] = new_elem[:]
-                    existing_elem.text = new_elem.text
-                    existing_elem.tail = new_elem.tail
-                else:
-                    target_root.append(new_elem)
+            if name in existing_elements:
+                existing_elem: Any = existing_elements[name]
+                # Replace attributes and children
+                existing_elem.tag = new_elem.tag
+                existing_elem.attrib.clear()
+                existing_elem.attrib.update(new_elem.attrib)
+                existing_elem[:] = new_elem[:]
+                existing_elem.text = new_elem.text
+                existing_elem.tail = new_elem.tail
+            else:
+                target_root.append(new_elem)
 
         if not updated:
             return
@@ -270,6 +258,11 @@ def replace_module_translations(app: str, base_dir: Path, *, is_morphe: bool) ->
         upstream_default, upstream_locales = upstream_catalogs[kind]
         entries = trs.flat_entries({kind: catalog})
         upstream_entries = trs.export_rows(kind, upstream_default, entries)
+        if is_morphe:
+            upstream_entries = {
+                f"{kind}:" + _normalize_morphe_string_name(key.split(":", 1)[1]): value
+                for key, value in upstream_entries.items()
+            }
         for qualifier, folder in catalog.locales.items():
             locale = qualifier.removeprefix("values-")
             sources = []
@@ -280,6 +273,8 @@ def replace_module_translations(app: str, base_dir: Path, *, is_morphe: bool) ->
             changes = {}
             for source in sources:
                 for key, value in trs.export_rows(kind, source, entries).items():
+                    if is_morphe:
+                        key = f"{kind}:" + _normalize_morphe_string_name(key.split(":", 1)[1])
                     entry = entries.get(key)
                     if entry is None or entry.resource.get("translatable") == "false":
                         continue

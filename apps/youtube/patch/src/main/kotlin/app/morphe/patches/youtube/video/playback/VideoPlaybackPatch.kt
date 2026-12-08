@@ -141,14 +141,15 @@ val videoPlaybackPatch = patch(VIDEO_PLAYBACK.title) {
     settings(youtubeSettings) { rows.sections() }
 
     execute {
-        installOfflineWatchProgressiveExo()
+        // 19.28 delegates to the framework MediaPlayer factory without a Media3 selection branch.
+        if (is_19_30_or_greater) installOfflineWatchProgressiveExo()
         resources.copyResources(
             "youtube/speed",
             "drawable",
-            "morphe_ic_music_note.xml",
-            "morphe_ic_slow_motion_video.xml",
-            "morphe_ic_sync.xml",
-            "morphe_ic_sync_off.xml",
+            "revanced_ic_music_note.xml",
+            "revanced_ic_slow_motion_video.xml",
+            "revanced_ic_sync.xml",
+            "revanced_ic_sync_off.xml",
         )
 
         // region patch for custom playback speed
@@ -396,10 +397,15 @@ val videoPlaybackPatch = patch(VIDEO_PLAYBACK.title) {
 
         // endregion
 
-        // region patch for disable VP9 codec
+        // region video codec selection
 
         Vp9CapabilityFingerprint.before {
             whenFalse(VP9CodecPatch.disableVP9Codec()) { returnFalse() }
+        }
+
+        // The second declared parameter is the MIME type (Morphe's p2 on this instance method).
+        CodecSupportCheckFingerprint.before {
+            whenFalse(VP9CodecPatch.allowCodec(param(1))) { returnFalse() }
         }
 
         // endregion

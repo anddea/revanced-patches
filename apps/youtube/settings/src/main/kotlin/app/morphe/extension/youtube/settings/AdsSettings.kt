@@ -54,7 +54,7 @@ object AdsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val adsChannelWhitelist by
         text(
             default = "",
-            key = "morphe_ads_channel_whitelist",
+            key = "revanced_ads_channel_whitelist",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val hideViewProducts by

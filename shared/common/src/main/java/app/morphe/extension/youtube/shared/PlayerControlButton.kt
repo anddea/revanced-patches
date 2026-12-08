@@ -328,7 +328,7 @@ class PlayerControlButton(
         }
         val button = activeButton() ?: return false
         overlaySync.updateBackground(button, source)
-        if (row.tag != "morphe_modern_overlay") return false
+        if (row.tag != "revanced_modern_overlay") return false
 
         if (!followingFullscreen) {
             button.animate().cancel()

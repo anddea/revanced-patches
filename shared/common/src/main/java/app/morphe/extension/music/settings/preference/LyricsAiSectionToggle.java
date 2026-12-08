@@ -35,7 +35,7 @@ public final class LyricsAiSectionToggle {
     }
 
     private static void enableAfterValidation() {
-        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiConfigStatusValidating());
+        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiConfigStatusValidating());
         Utils.runOnBackgroundThread(() -> {
             final boolean valid = OpenAIClient.validateConfig(
                     LyricsSettings.lyricsAiBaseUrl.getValue(),
@@ -43,7 +43,7 @@ public final class LyricsAiSectionToggle {
                     LyricsSettings.lyricsAiModel.getValue());
             Utils.runOnMainThread(() -> {
                 if (valid) LyricsSettings.lyricsUseAiSection.setValue(true);
-                else Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiPromptToastEndpointInvalid());
+                else Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiPromptToastEndpointInvalid());
             });
         });
     }

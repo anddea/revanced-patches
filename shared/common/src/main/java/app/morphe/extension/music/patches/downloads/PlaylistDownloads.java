@@ -32,10 +32,10 @@ public final class PlaylistDownloads {
     public static void enqueue(String playlistId) {
         if (!NativeDownloads.ensureStoragePermission()) return;
         if (!active.add(playlistId)) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsAlreadyRunning());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsAlreadyRunning());
             return;
         }
-        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicPlaylistDownloadStarted());
+        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicPlaylistDownloadStarted());
         Utils.submitOnBackgroundThread(() -> {
             String title = playlistId;
             try {
@@ -67,7 +67,7 @@ public final class PlaylistDownloads {
                     if (LocalDownloadManager.canPostProgress()) {
                         LocalDownloadManager.showDownloadNotification("playlist:" + playlistId, title,
                                 index * 100 / tracks.size(), true,
-                                MusicSettingsStrings.INSTANCE.morpheMusicPlaylistDownloadProgress(String.valueOf(index + 1), String.valueOf(tracks.size())));
+                                MusicSettingsStrings.INSTANCE.revancedMusicPlaylistDownloadProgress(String.valueOf(index + 1), String.valueOf(tracks.size())));
                     }
                     Uri track = LocalDownloadManager.download(tracks.get(index));
                     mediaIds.add(NativeAudioStore.mediaId(track));
@@ -75,15 +75,15 @@ public final class PlaylistDownloads {
                 NativePlaylistStore.save(playlistId, title, mediaIds);
                 LocalDownloadManager.awaitNotificationSlot();
                 LocalDownloadManager.showDownloadNotification("playlist:" + playlistId, title, 100,
-                        false, MusicSettingsStrings.INSTANCE.morpheMusicPlaylistDownloadComplete(String.valueOf(tracks.size())));
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicPlaylistDownloadComplete(String.valueOf(tracks.size())));
+                        false, MusicSettingsStrings.INSTANCE.revancedMusicPlaylistDownloadComplete(String.valueOf(tracks.size())));
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicPlaylistDownloadComplete(String.valueOf(tracks.size())));
             } catch (Exception ex) {
                 Logger.printException(() -> "Playlist download failed", ex);
                 // Completed songs remain playable, but never label a truncated playlist complete.
                 LocalDownloadManager.awaitNotificationSlot();
                 LocalDownloadManager.showDownloadNotification("playlist:" + playlistId, title, 0,
-                        false, MusicSettingsStrings.INSTANCE.getMorpheMusicPlaylistDownloadFailed());
-                Utils.showToastLong(MusicSettingsStrings.INSTANCE.getMorpheMusicPlaylistDownloadFailed());
+                        false, MusicSettingsStrings.INSTANCE.getRevancedMusicPlaylistDownloadFailed());
+                Utils.showToastLong(MusicSettingsStrings.INSTANCE.getRevancedMusicPlaylistDownloadFailed());
             } finally {
                 active.remove(playlistId);
                 // tracks now in a playlist leave "Not in a playlist";

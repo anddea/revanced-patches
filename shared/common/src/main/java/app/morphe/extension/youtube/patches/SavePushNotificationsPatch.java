@@ -38,12 +38,12 @@ import app.morphe.extension.shared.utils.Utils;
 @SuppressWarnings("unused")
 public final class SavePushNotificationsPatch {
 
-    static final String FILE_NAME = "morphe_push_notifications.txt";
+    static final String FILE_NAME = "revanced_push_notifications.txt";
 
     /**
      * The previous file, kept when the current file is full.
      */
-    static final String PREVIOUS_FILE_NAME = "morphe_push_notifications_previous.txt";
+    static final String PREVIOUS_FILE_NAME = "revanced_push_notifications_previous.txt";
 
     /**
      * Size limit of each file.

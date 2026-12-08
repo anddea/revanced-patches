@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Показувати пристрої Cast без реклами в меню трансляції</string>
+    <string name="ad_free_cast_menu_summary">Повторно виводить список пристроїв Cast цієї мережі в меню трансляції з позначкою \"(без реклами)\". Якщо вибрати такий пристрій, відео відтворюється без реклами через цей телефон</string>
     <string name="ads_channel_whitelist">Білий список каналів для реклами</string>
     <string name="advanced_video_quality_menu">Відкривати меню якості \"Розширені налаштування\"</string>
     <string name="advanced_video_quality_menu_summary">Розширене меню якості відео показується</string>
@@ -129,6 +131,8 @@
     <string name="change_youtube_header_summary">Заголовок Premium увімкнено</string>
     <string name="change_youtube_header_summary_off">"Звичний заголовок увімкнено"</string>
     <string name="change_youtube_header_summary_on">"Заголовок Premium увімкнено"</string>
+    <string name="codecs">Відеокодеки</string>
+    <string name="codecs_summary">Новіші кодеки забезпечують кращу якість і вищу роздільну здатність, але старіші пристрої Cast можуть їх не підтримувати</string>
     <string name="copy_comments">Копіювати коментарі</string>
     <string name="copy_comments_summary">Натисніть і утримуйте коментар, щоб скопіювати його</string>
     <string name="copy_select_text">Вибирати текст описів і дописів</string>
@@ -1797,161 +1801,6 @@
     <string name="miniplayer_type_tablet">Автомобільний</string>
     <string name="miniplayer_width_dip">Розмір за замовчуванням</string>
     <string name="miniplayer_width_dip_summary">Встановлює початковий розмір на екрані в пікселях</string>
-    <string name="morphe_ads_channel_whitelist_title">"Білий список каналів для реклами"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Цей канал вже є в списку блокування AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Цей канал вже є в списку попереджень AiSList"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Повідомити"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Надіслати <xliff:g id="arg1">%1$s</xliff:g> до AiSList, використовуючи це відео як доказ?\n\nПовідомляйте лише про канали, які:\n• Використовують ШІ-голоси, візуали, сценарії чи музику як основний контент\n• Масово створюють контент за допомогою ШІ-інструментів з мінімальною людською роботою\n\nНе повідомляйте про канали, які лише обговорюють ШІ, або використовують ШІлише для деяких частин своїх відео\n\nЗвіти публічні та розглядаються перед додаванням каналу до списку. Видалення можливе лише через запит на GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"Не вдалося надіслати звіт, перевірте з\'єднання"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Не вдалося знайти канал цього відео"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"AiSList не зміг зберегти звіт, спробуйте пізніше"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Надіслано забагато звітів, спробуйте пізніше"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"AiSList відхилив звіт"</string>
-    <string name="morphe_aislist_submit_no_username">"Встановіть ім\'я відправника в налаштуваннях фільтра ШІ-каналів, щоб повідомляти про канали"</string>
-    <string name="morphe_aislist_submit_resolving">"Пошук каналу…"</string>
-    <string name="morphe_aislist_submit_success">"Про канал повідомлено, очікується перевірка"</string>
-    <string name="morphe_aislist_submit_title">"Повідомити ШІ-канал"</string>
-    <string name="morphe_app_refresh_rate_default">"Типова"</string>
-    <string name="morphe_caption_block_translation_failed">"Деякі переклади субтитрів недоступні. Показано доступні субтитри"</string>
-    <string name="morphe_caption_blocks_too_large">"Обидві мови субтитрів не вміщуються в цьому плеєрі. Показано основну мову"</string>
-    <string name="morphe_copy_comments_success">"Коментар скопійовано в буфер обміну"</string>
-    <string name="morphe_copy_select_text_copy_all">"Копіювати все"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Вибрати текст"</string>
-    <string name="morphe_copy_select_text_success">"Текст скопійовано в буфер обміну"</string>
-    <string name="morphe_copy_video_title_success">"Назву відео скопійовано в буфер обміну"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Вибраний файл не є підтримуваним зображенням"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Зображення власного бігунка смуги відтворення не знайдено"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Виберіть зображення або анімований GIF у сховищі пристрою"</string>
-    <string name="morphe_dearrow_account_connection_failure">"Дані облікового запису тимчасово недоступні"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Ви надіслали &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; мініатюр"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Натисніть тут, щоб переглянути свої мініатюри"</string>
-    <string name="morphe_dearrow_account_titles">"Ви надіслали &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; назв"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Натисніть тут, щоб переглянути свої назви"</string>
-    <string name="morphe_dearrow_account_username_change">"Натисніть тут, щоб змінити ім\'я користувача. Ім\'я користувача таке саме, як у SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"Не вдалося змінити ім\'я користувача: Статус: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow тимчасово недоступний (код статусу: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow тимчасово недоступний"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Надіслати кадр на <xliff:g id="arg1">%1$s</xliff:g> як мініатюру?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Відео відтворюється. Щоб надіслати кадр, який ви бачите, спочатку поставте відео на паузу"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Голос проти надіслано до DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Не вдалося надіслати голос (код стану: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Не вдалося надіслати голос. Перевірте з\'єднання та спробуйте ще раз"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Це заблоковано, і проти цього можуть голосувати лише VIP-користувачі"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Голос за це відео ще обробляється. Спробуйте за мить"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"DeArrow не прийняв голос: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Не вдалося завантажити назви та мініатюри цього відео"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> с"</string>
-    <string name="morphe_dearrow_vote_loading">"Завантаження…"</string>
-    <string name="morphe_dearrow_vote_locked">"Заблоковано"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Нова мініатюра"</string>
-    <string name="morphe_dearrow_vote_new_title">"Нова назва"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Введіть назву"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Назв ще немає. Надішліть назву, щоб бути першим"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Оригінальна мініатюра"</string>
-    <string name="morphe_dearrow_vote_original_title">"Оригінальна назва"</string>
-    <string name="morphe_dearrow_vote_score">"Рахунок: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Надіслати"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Кадр на <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Мініатюри"</string>
-    <string name="morphe_dearrow_vote_titles">"Назви"</string>
-    <string name="morphe_dearrow_vote_unverified">"Не підтверджено"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Голос надіслано до DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Збережені push-сповіщення очищено"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Збережено push-сповіщень: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Не вдалося експортувати push-сповіщення"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Push-сповіщення успішно експортовано"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Збережених push-сповіщень не знайдено"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Експортувати збережені push-сповіщення"</string>
-    <string name="morphe_dual_captions_enabled_title">"Двомовні субтитри"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\"Розширити тривалість DVR прямої трансляції\" може бути недоступним\n\nЩоб це виправити, увімкніть \"Підміна відеопотоків\" та змініть \"Типовий клієнт\" на \"TV Simply\" або \"visionOS\""</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Дозволяє перемотувати прямі трансляції до 7 днів у минуле"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Якщо це не працює, спробуйте примусово закрити MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Увімкніть фільтр, щоб завантажити канали"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Завантаження каналів…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Головна: <xliff:g id="arg1">%1$s</xliff:g>\n• Пошук: <xliff:g id="arg2">%2$s</xliff:g>\n• Всього: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Скинути лічильник за останні 24 години?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Скинути лічильник за весь час?"</string>
-    <string name="morphe_live_chat_translate_copied">"Повідомлення скопійовано в буфер обміну"</string>
-    <string name="morphe_livestream_dvr_not_available">"\"Увімкнути DVR для прямої трансляції\" може бути недоступним\n\nЩоб це виправити, увімкніть \"Підміна відеопотоків\" та змініть \"Типовий клієнт\" на \"TV Simply\" або \"visionOS\""</string>
-    <string name="morphe_livestream_dvr_summary">"Дозволяє перемотування у всіх прямих трансляціях, навіть тих, що зазвичай його обмежують"</string>
-    <string name="morphe_music_package_name">Назва пакету музичного застосунку</string>
-    <string name="morphe_music_package_name_summary">Назва пакету встановленого музичного застосунку</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Відступ між кнопками"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Показано кнопок: <xliff:g id="arg1">%1$d</xliff:g> із <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Висота"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Розмір скляної панелі навігації"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Максимальна ширина"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Цей стиль може не підтримуватися вашим пристроєм або версією YouTube і може спричинити проблеми з макетом або збої"</string>
-    <string name="morphe_pip_button_flyout_name">"Перейти в режим «Картинка в картинці»"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Вимкнено"</string>
-    <string name="morphe_post_image_download_failed">"Не вдалося завантажити зображення"</string>
-    <string name="morphe_post_image_download_flyout">"Завантажити зображення"</string>
-    <string name="morphe_post_image_download_flyout_single">"Завантажити зображення"</string>
-    <string name="morphe_post_image_download_not_found">"У цьому дописі не знайдено зображення"</string>
-    <string name="morphe_post_image_download_saved">"Зображень збережено: <xliff:g id="arg1">%1$s</xliff:g> у <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"Зображення збережено у <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"Завантаження зображень: <xliff:g id="arg1">%1$s</xliff:g>…"</string>
-    <string name="morphe_post_image_download_started_single">"Завантаження зображення…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Автоматично вибирає мову субтитрів для кожного відео"</string>
-    <string name="morphe_preferred_caption_language_title">"Бажана мова субтитрів"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Не увійшли в систему"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"Немає ID відео"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Ця функція не працює з цілодобовими прямими трансляціями та іншими трансляціями, що завжди активні"</string>
-    <string name="morphe_restore_original_titles_loading">"Завантаження назви…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Це відео вже збережено у списку відтворення \"Дивитися пізніше\""</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Не вдалося зберегти це відео у списку відтворення \"Дивитися пізніше\""</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Зберегти в \"Дивитися пізніше\""</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Відео збережено у списку відтворення \"Дивитися пізніше\""</string>
-    <string name="morphe_search_comments_applied">"Змініть порядок сортування або відкрийте коментарі знову, щоб здійснити в них пошук"</string>
-    <string name="morphe_search_comments_clear">"Очистити"</string>
-    <string name="morphe_search_comments_cleared">"Пошук очищено. Змініть порядок сортування або відкрийте коментарі знову, щоб показувати всі коментарі"</string>
-    <string name="morphe_search_comments_hint">"Слова для пошуку"</string>
-    <string name="morphe_search_comments_title">"Пошук у коментарях"</string>
-    <string name="morphe_secondary_caption_language_summary">"Показує другу мову разом із субтитрами та додає перемикач \"Двомовні субтитри\" до меню субтитрів"</string>
-    <string name="morphe_secondary_caption_language_title">"Додаткова мова субтитрів"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Найпопулярніші моменти"</string>
-    <string name="morphe_shorts_download_flyout_title">"Завантажити"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• Відтворення може завершитися на 1 секунду раніше"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• Якщо деобфускація не вдається, відтворення може завершитися невдачею"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• \'Пункт меню \"Звукова доріжка\" відсутній"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Відеокодек AV1 відсутній"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Функція \"Примусово оригінальна мова звукової доріжки\" недоступна"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Режим занурення у віртуальну реальність 360° недоступний"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Пункт меню \"Стабілізувати гучність\" недоступний"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Потрібен вхід в Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Увімкнення цього налаштування може призвести до використання програмного декодування AV1\n\nВідтворення відео з AV1 може заїкатися або мати пропуски кадрів"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Наразі ви ввійшли в \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Вийти"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Вимкнення цього налаштування може спричинити проблеми з відтворенням"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Обмеження: класичні макети повертають старий стиль накладки \"Інші відео\""</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Якщо це налаштування вимкнено, старіші відео можуть не показувати параметри якості відео"</string>
-    <string name="morphe_vot_caption_language_title">"Мова"</string>
-    <string name="morphe_vot_cost_free">"Безплатно"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> за 100 годин відео"</string>
-    <string name="morphe_vot_enabled_title">"Голосовий переклад"</string>
-    <string name="morphe_vot_export_api_key_warning">"Ваші налаштування містять ключ API OpenRouter\n\nВаш ключ API ніколи не можна передавати іншим. Будь-хто з доступом до нього може використовувати ваші кредити OpenRouter"</string>
-    <string name="morphe_vot_http_error_message">"Сервіс перекладу повернув помилку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ймовірно, вашу IP-адресу тимчасово обмежено на термін до 24 годин\n\nЩоб продовжити користуватися перекладом, виберіть іншого постачальника перекладу в налаштуваннях або скористайтеся VPN"</string>
-    <string name="morphe_vot_http_error_title">"Переклад недоступний"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Максимальна швидкість мовлення"</string>
-    <string name="morphe_vot_mymemory_error">"Переклад через MyMemory не вдався (статус <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Ви використали сьогоднішню безплатну квоту перекладу MyMemory (5 000 символів). Додайте електронну пошту MyMemory в налаштуваннях, щоб збільшити денний ліміт до 50 000 символів, або виберіть інший сервіс перекладу"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Ви використали сьогоднішню квоту перекладу MyMemory (50 000 символів). Виберіть інший сервіс перекладу або спробуйте знову завтра"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Доступно знову о <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"Досягнуто денного ліміту MyMemory"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Досягнуто лімітy кредитів OpenRouter. Поповніть баланс або збільшіть ліміт витрат ключа на OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Досягнуто ліміту кредитів OpenRouter"</string>
-    <string name="morphe_vot_openrouter_error">"Переклад через OpenRouter не вдався (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"Модель OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Введіть ваш ключ API OpenRouter у налаштуваннях перед вибором цього постачальника"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"OpenRouter не налаштовано"</string>
-    <string name="morphe_vot_openrouter_open_website">"Відкрити OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"Постачальник перекладу"</string>
-    <string name="morphe_vot_tts_system">"Системний"</string>
-    <string name="morphe_vot_tts_voice_type">"Голос"</string>
-    <string name="morphe_vot_voice_gender_female">"Жіночий"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Багатомовний жіночий"</string>
-    <string name="morphe_vot_voice_gender_male">"Чоловічий"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Багатомовний чоловічий"</string>
     <string name="navigation_bar_animations">Увімкнути анімації панелі навігації</string>
     <string name="navigation_bar_animations_summary">Анімує переходи між вкладками</string>
     <string name="navigation_bar_glass">Увімкнути скляну панель навігації</string>
@@ -2071,22 +1920,19 @@
     <string name="override_video_download_button_summary_on">"Кнопка завантаження відео відкриває зовнішній завантажувач"</string>
     <string name="override_youtube_music_buttons">Перевизначити кнопки YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">Відкриває вибраний музичний застосунок замість стандартного застосунку YouTube Music</string>
-    <string name="page_morphe_captions_screen_summary">Керування автоматичними субтитрами та cookies субтитрів</string>
-    <string name="page_morphe_captions_screen_title">Субтитри</string>
-    <string name="page_morphe_explore_menu_screen_summary">Виберіть, які компоненти будуть показуватися у меню \"Навігація\"</string>
-    <string name="page_morphe_explore_menu_screen_title">Меню \"Навігація\"</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Приховує відео з каналів, позначених спільнотою AiSList як згенеровані штучним інтелектом</string>
-    <string name="page_morphe_hide_aislist_screen_title">Фільтр ШІ каналів</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Перекладати повідомлення живого чату та повтору чату</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Переклад живого чату</string>
-    <string name="page_morphe_post_buttons_screen_summary">Виберіть макет кнопок під дописами спільноти та кнопки, які потрібно приховати</string>
-    <string name="page_morphe_post_buttons_screen_title">Кнопки допису</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Налаштування підміни клієнта для запобігання проблемам з відтворенням</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Підміна відеопотоків</string>
-    <string name="page_morphe_theme_settings_summary">Налаштування теми, зовнішнього вигляду та брендування додатка</string>
+    <string name="page_revanced_captions_screen_summary">Керування автоматичними субтитрами та cookies субтитрів</string>
+    <string name="page_revanced_captions_screen_title">Субтитри</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Власний фільтр</string>
+    <string name="page_revanced_explore_menu_screen_summary">Виберіть, які компоненти будуть показуватися у меню \"Навігація\"</string>
+    <string name="page_revanced_explore_menu_screen_title">Меню \"Навігація\"</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Приховує відео з каналів, позначених спільнотою AiSList як згенеровані штучним інтелектом</string>
+    <string name="page_revanced_hide_aislist_screen_title">Фільтр ШІ каналів</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Перекладати повідомлення живого чату та повтору чату</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Переклад живого чату</string>
     <string name="page_revanced_overlay_button_vot_title">Озвучення за перекладом</string>
+    <string name="page_revanced_post_buttons_screen_summary">Виберіть макет кнопок під дописами спільноти та кнопки, які потрібно приховати</string>
+    <string name="page_revanced_post_buttons_screen_title">Кнопки допису</string>
     <string name="page_revanced_preference_category_action_buttons">Кнопки дії</string>
     <string name="page_revanced_preference_category_patch_information">Інформація про патчі</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Приховувати чи показувати елементи меню облікового запису і вкладки Ви</string>
@@ -2150,6 +1996,9 @@
     <string name="page_revanced_preference_screen_video_title">Відео</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Змінити налаштування пов\'язані з історією перегляду</string>
     <string name="page_revanced_preference_screen_watch_history_title">Історія перегляду</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Налаштування підміни клієнта для запобігання проблемам з відтворенням</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Підміна відеопотоків</string>
+    <string name="page_revanced_theme_settings_summary">Налаштування теми, зовнішнього вигляду та брендування додатка</string>
     <string name="patch_information_custom_branding">Власний бренд</string>
     <string name="patch_information_settings">"Налаштування"</string>
     <string name="patch_information_translations">"Переклади"</string>
@@ -2185,7 +2034,9 @@
     <string name="preferred_caption_language">Бажана мова субтитрів</string>
     <string name="preferred_caption_language_dialog">Бажана мова субтитрів</string>
     <string name="preferred_caption_language_summary">Автоматично вибирає мову субтитрів для кожного відео</string>
+    <string name="quality">Якість відео</string>
     <string name="quality_auto">"Авто"</string>
+    <string name="quality_summary">Найвища якість надсилається на пристрій Cast. За повільної мережі відтворюються нижчі якості</string>
     <string name="quick_actions_top_margin">Верхній відступ швидких дій</string>
     <string name="quick_actions_top_margin_summary">Встановіть верхній відступ панелі швидких дій (0-32 dp)</string>
     <string name="reload_video">Кнопка перезавантаження відео</string>
@@ -2241,6 +2092,8 @@
     <string name="replace_time_stamp_action_summary">Натисніть, щоб відкрити висувне меню швидкості відтворення або якості відео</string>
     <string name="replace_time_stamp_action_summary_off">"Натисніть, щоб показувався залишок часу"</string>
     <string name="replace_time_stamp_action_summary_on">"Натисніть, щоб відкрити висувне меню швидкості відтворення або якості відео"</string>
+    <string name="restore_old_behavior">Відновити стару поведінку Cast</string>
+    <string name="restore_old_behavior_summary">Сеанс Cast залишається підключеним під час вибору іншого відео або закриття плеєра, тому відео продовжують відтворюватися на телевізорі</string>
     <string name="restore_old_player_buttons">Відновити старий стиль кнопок плеєра</string>
     <string name="restore_old_player_buttons_summary">Повертає жирні елементи керування відеоплеєра до старішого, тоншого стилю</string>
     <string name="restore_old_settings_menus">Відновити старий екран налаштувань YouTube</string>
@@ -2251,7 +2104,43 @@
 Немає полів зверху та знизу плеєра"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"Старий макет плеєра не використовується"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"Старий макет плеєра використовується\nНемає полів зверху та знизу плеєра"</string>
+    <string name="revanced_ads_channel_whitelist_title">"Білий список каналів для реклами"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Цей канал вже є в списку блокування AiSList"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Цей канал вже є в списку попереджень AiSList"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Повідомити"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Надіслати <xliff:g id="arg1">%1$s</xliff:g> до AiSList, використовуючи це відео як доказ?\n\nПовідомляйте лише про канали, які:\n• Використовують ШІ-голоси, візуали, сценарії чи музику як основний контент\n• Масово створюють контент за допомогою ШІ-інструментів з мінімальною людською роботою\n\nНе повідомляйте про канали, які лише обговорюють ШІ, або використовують ШІлише для деяких частин своїх відео\n\nЗвіти публічні та розглядаються перед додаванням каналу до списку. Видалення можливе лише через запит на GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"Не вдалося надіслати звіт, перевірте з\'єднання"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Не вдалося знайти канал цього відео"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"AiSList не зміг зберегти звіт, спробуйте пізніше"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Надіслано забагато звітів, спробуйте пізніше"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"AiSList відхилив звіт"</string>
+    <string name="revanced_aislist_submit_no_username">"Встановіть ім\'я відправника в налаштуваннях фільтра ШІ-каналів, щоб повідомляти про канали"</string>
+    <string name="revanced_aislist_submit_resolving">"Пошук каналу…"</string>
+    <string name="revanced_aislist_submit_success">"Про канал повідомлено, очікується перевірка"</string>
+    <string name="revanced_aislist_submit_title">"Повідомити ШІ-канал"</string>
+    <string name="revanced_app_refresh_rate_default">"Типова"</string>
     <string name="revanced_cancel">"Скасувати"</string>
+    <string name="revanced_caption_block_translation_failed">"Деякі переклади субтитрів недоступні. Показано доступні субтитри"</string>
+    <string name="revanced_caption_blocks_too_large">"Обидві мови субтитрів не вміщуються в цьому плеєрі. Показано основну мову"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Повторно виводить список пристроїв Cast цієї мережі в меню трансляції з позначкою \"(без реклами)\". Якщо вибрати такий пристрій, відео відтворюється без реклами через цей телефон</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Показувати пристрої Cast без реклами в меню трансляції</string>
+    <string name="revanced_cast_ad_free_casting">Трансляція на %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 та AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (усі пристрої, до 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 та VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">Новіші кодеки забезпечують кращу якість і вищу роздільну здатність, але старіші пристрої Cast можуть їх не підтримувати</string>
+    <string name="revanced_cast_ad_free_codecs_title">Відеокодеки</string>
+    <string name="revanced_cast_ad_free_failed">Не вдалося транслювати на %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Це відео неможливо транслювати без реклами. Прямі трансляції не підтримуються</string>
+    <string name="revanced_cast_ad_free_notification_channel">Трансляція без реклами</string>
+    <string name="revanced_cast_ad_free_pause">Пауза</string>
+    <string name="revanced_cast_ad_free_play">Відтворити</string>
+    <string name="revanced_cast_ad_free_preparing">Підготовка відео для %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">Найвища якість надсилається на пристрій Cast. За повільної мережі відтворюються нижчі якості</string>
+    <string name="revanced_cast_ad_free_quality_title">Якість відео</string>
+    <string name="revanced_cast_ad_free_stop">Зупинити трансляцію</string>
+    <string name="revanced_cast_screen_summary">Зберігайте підключення сеансу Cast і транслюйте без реклами</string>
+    <string name="revanced_cast_screen_title">Трансляція</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Зміни включають:\n\nПланшетний макет\n• Дописи спільноти приховані\n• Налаштування \"Відтворення в стрічках\" недоступне\n• Кнопки \"Ремікс\" та \"Звук\" недоступні в Shorts\n• Накладка \"Більше відео\" може бути недоступна\n• Відображається нерозгорнута стара панель дій відео\n• Пункти спливного меню можуть працювати неправильно\n\nАвтомобільний макет\n• Стрічка організована за темами та каналами\n• Налаштування \"Відтворення в стрічках\" недоступне\n• Кнопки \"Ремікс\" та \"Звук\" недоступні в Shorts\n• Накладка \"Більше відео\" може бути недоступна\n• Shorts відкриваються у звичайному плеєрі\n• Відображається нерозгорнута стара панель дій відео"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Деякі панелі взаємодії використовують тему, задану на стороні сервера, а не тему програми\n\nЗмінюється колір фону цих панелей взаємодії\n\nЯкщо є серверні зміни, колір фону панелі взаємодії може не змінитися"</string>
     <string name="revanced_change_start_page_entry_create">"Створити"</string>
@@ -2264,28 +2153,80 @@
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Підписки"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Дивитися пізніше"</string>
+    <string name="revanced_copy_comments_success">"Коментар скопійовано в буфер обміну"</string>
     <string name="revanced_copy_error">"Не вдалось скопіювати текст"</string>
+    <string name="revanced_copy_select_text_copy_all">"Копіювати все"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Вибрати текст"</string>
+    <string name="revanced_copy_select_text_success">"Текст скопійовано в буфер обміну"</string>
+    <string name="revanced_copy_video_title_success">"Назву відео скопійовано в буфер обміну"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Недійсний власний фільтр: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_audio_pitches_invalid">"Власні значення висоти тону аудіо мають бути в діапазоні від <xliff:g id="arg1">%1$s</xliff:g>x до <xliff:g id="arg2">%2$s</xliff:g>x"</string>
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Недійсні власні значення висоти тону аудіо"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Власні швидкості відтворення повинні бути меншими за <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Неправильні власні швидкості відтворення"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Недійсний колір смуги прогресу"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Вибраний файл не є підтримуваним зображенням"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Зображення власного бігунка смуги відтворення не знайдено"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Виберіть зображення або анімований GIF у сховищі пристрою"</string>
+    <string name="revanced_dearrow_account_connection_failure">"Дані облікового запису тимчасово недоступні"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Ви надіслали &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; мініатюр"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Натисніть тут, щоб переглянути свої мініатюри"</string>
+    <string name="revanced_dearrow_account_titles">"Ви надіслали &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; назв"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Натисніть тут, щоб переглянути свої назви"</string>
+    <string name="revanced_dearrow_account_username_change">"Натисніть тут, щоб змінити ім\'я користувача. Ім\'я користувача таке саме, як у SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"Не вдалося змінити ім\'я користувача: Статус: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow тимчасово недоступний (код статусу: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow тимчасово недоступний"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Надіслати кадр на <xliff:g id="arg1">%1$s</xliff:g> як мініатюру?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Відео відтворюється. Щоб надіслати кадр, який ви бачите, спочатку поставте відео на паузу"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Голос проти надіслано до DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Не вдалося надіслати голос (код стану: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Не вдалося надіслати голос. Перевірте з\'єднання та спробуйте ще раз"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Це заблоковано, і проти цього можуть голосувати лише VIP-користувачі"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Голос за це відео ще обробляється. Спробуйте за мить"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"DeArrow не прийняв голос: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Не вдалося завантажити назви та мініатюри цього відео"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> с"</string>
+    <string name="revanced_dearrow_vote_loading">"Завантаження…"</string>
+    <string name="revanced_dearrow_vote_locked">"Заблоковано"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Нова мініатюра"</string>
+    <string name="revanced_dearrow_vote_new_title">"Нова назва"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Введіть назву"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Назв ще немає. Надішліть назву, щоб бути першим"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Оригінальна мініатюра"</string>
+    <string name="revanced_dearrow_vote_original_title">"Оригінальна назва"</string>
+    <string name="revanced_dearrow_vote_score">"Рахунок: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Надіслати"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Кадр на <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Мініатюри"</string>
+    <string name="revanced_dearrow_vote_titles">"Назви"</string>
+    <string name="revanced_dearrow_vote_unverified">"Не підтверджено"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Голос надіслано до DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Очистити журнали налагодження"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Збережені push-сповіщення очищено"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Збережено push-сповіщень: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Не вдалося експортувати push-сповіщення"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Push-сповіщення успішно експортовано"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Збережених push-сповіщень не знайдено"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Експортувати збережені push-сповіщення"</string>
     <string name="revanced_default_playback_audio_pitch_title">"Стандартна висота звуку під час відтворення"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Типова швидкість відтворення Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Типова швидкість відтворення"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Вмикання цієї функції вимкне автоматичне перемикання на YouTube Mix коли музика відтворюється якщо автовідтворення увімкнене"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Макет застосунку повертається до того, який використовувався під час першого встановлення\n\nДеякі макети на стороні сервера можуть не повернутися\n\nЗміни включають:\n• Повноекранні рекомендації відео можуть працювати некоректно\n• Компоненти в спливному меню плеєра (або пов\'язані налаштування) можуть не працювати\n• Музичний розділ в описі відео може не працювати\n• Пункти спливного меню плеєра не можна приховати\n• Цифри, що прокручуються, не анімуються\n• Кнопка перемикання облікового запису може не з\'являтися на вкладці \"Бібліотека\""</string>
     <string name="revanced_dismiss_player_not_available_toast">"Ідентифікатор відео недоступний. Будь ласка, вручну повторно відкрийте відео"</string>
+    <string name="revanced_dual_captions_enabled_title">"Двомовні субтитри"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Це налаштування спричиняє затримку перед завантаженням інтерфейсу плеєра\n\nЦе може бути використано при тестуванні чогось на MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Увімкнення цього налаштування вимкне кнопку Налаштування у вкладці Ви\n\nУ цьому випадку, потрібно використовувати такий шлях для доступу до налаштувань:\nВкладка Ви → Перегляд каналу → Меню → Налаштування"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\"Розширити тривалість DVR прямої трансляції\" може бути недоступним\n\nЩоб це виправити, увімкніть \"Підміна відеопотоків\" та змініть \"Типовий клієнт\" на \"TV Simply\" або \"visionOS\""</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Дозволяє перемотувати прямі трансляції до 7 днів у минуле"</string>
     <string name="revanced_external_downloader_empty_warning">"Назва пакету не може бути порожньою"</string>
     <string name="revanced_external_downloader_not_found_title">"Застосунок не встановлено"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> не встановлено. Будь ласка, встановіть його"</string>
     <string name="revanced_external_downloader_other_item">"Вказати інший"</string>
     <string name="revanced_external_downloader_other_item_hint">"Введіть назву пакету"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Не вдалося знайти встановлений застосунок з назвою пакета: <xliff:g id="arg1">%1$s</xliff:g>\n\nПеревірте правильність назви пакета та встановлення застосунку"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Якщо це не працює, спробуйте примусово закрити MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"В YouTube 19.25.39 або більш ранніх іконка Розголос прихована у панелі дій та панелі опису відео\n\nЯк обхідний шлях, версія програми підміняється на 19.26.42 в кінцевих точках \'/get_watch\' і \'/next\'\n\nЯкщо вимкнете це налаштування, іконка Розголос може не зображатись у панелі дій та панелі опису відео\n\n※ Навіть якщо це налаштування вимкнене, кнопку Розголос не вдасться приховати"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Використовуйте це, якщо декодування HDR працює, але YouTube не пропонує HDR, наприклад на деяких пристроях HyperOS, які приховують HLG\n\nОбмеження:\n• Кольори можуть виглядати неправильно, якщо дисплей насправді не підтримує HDR\n• Відтворення може не вдатися, якщо декодер не може обробити HDR\n• HDR все ще залежить від клієнта підробки відеопотоків"</string>
     <string name="revanced_gemini_cancelled">"Скасовано"</string>
@@ -2311,16 +2252,32 @@
     <string name="revanced_gemini_transcription_parse_button">"Субтитри"</string>
     <string name="revanced_gemini_transcription_parse_success">"Розбір субтитрів виконано успішно"</string>
     <string name="revanced_gemini_transcription_result_title">"Транскрибування відео Gemini"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Увімкніть фільтр, щоб завантажити канали"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Завантаження каналів…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Головна: <xliff:g id="arg1">%1$s</xliff:g>\n• Пошук: <xliff:g id="arg2">%2$s</xliff:g>\n• Всього: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Примітка:\n• Обов’язково введіть точну назву елемента каруселі (наприклад, Запитати, Розрекламувати це відео, Слухати на YouTube Music тощо)\n• Приховування елементів каруселі може мати небажані побічні ефекти\n• Якщо всі елементи каруселі приховані, вся секція коментарів також буде прихована"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Ключове слово приховає всі відео: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Ключове слово занадто коротке і потребує лапок: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Скинути лічильник за останні 24 години?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Скинути лічильник за весь час?"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"тис. -&gt; 1 000\nмлн -&gt; 1 000 000\nмлрд -&gt; 1 000 000 000\nпереглядів -&gt; views"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Показ YouTube Doodles може перешкоджати показу власних заголовків"</string>
     <string name="revanced_icon_custom">"Користувацька"</string>
     <string name="revanced_language_default">"Мова застосунку"</string>
+    <string name="revanced_live_chat_translate_copied">"Повідомлення скопійовано в буфер обміну"</string>
+    <string name="revanced_livestream_dvr_not_available">"\"Увімкнути DVR для прямої трансляції\" може бути недоступним\n\nЩоб це виправити, увімкніть \"Підміна відеопотоків\" та змініть \"Типовий клієнт\" на \"TV Simply\" або \"visionOS\""</string>
+    <string name="revanced_livestream_dvr_summary">"Дозволяє перемотування у всіх прямих трансляціях, навіть тих, що зазвичай його обмежують"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Розмір у пікселях повинен бути від <xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">Назва пакету музичного застосунку</string>
+    <string name="revanced_music_package_name_summary">Назва пакету встановленого музичного застосунку</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Відступ між кнопками"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Показано кнопок: <xliff:g id="arg1">%1$d</xliff:g> із <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Висота"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Розмір скляної панелі навігації"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Максимальна ширина"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Перетягніть для зміни порядку"</string>
     <string name="revanced_navigation_bar_order_title">"Порядок панелі навігації"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Цей стиль може не підтримуватися вашим пристроєм або версією YouTube і може спричинити проблеми з макетом або збої"</string>
     <string name="revanced_offline_download_complete">"Завантаження завершено"</string>
     <string name="revanced_offline_download_started">"Завантаження розпочато"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Підсумок"</string>
@@ -2333,12 +2290,24 @@
     <string name="revanced_overlay_button_not_allowed_warning">"Натисніть і утримуйте, щоб змінити стан кнопки"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Не вдалося згенерувати список відтворення через невідповідність ідентифікатора каналу"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Швидкість відтворення скинуто: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
+    <string name="revanced_pip_button_flyout_name">"Перейти в режим «Картинка в картинці»"</string>
     <string name="revanced_playback_audio_pitch_sync">"Синхронізація"</string>
     <string name="revanced_playback_audio_pitch_title">"Висота звуку"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Вимкнено"</string>
     <string name="revanced_playback_speed_normal">"Стандартна"</string>
+    <string name="revanced_post_image_download_failed">"Не вдалося завантажити зображення"</string>
+    <string name="revanced_post_image_download_flyout">"Завантажити зображення"</string>
+    <string name="revanced_post_image_download_flyout_single">"Завантажити зображення"</string>
+    <string name="revanced_post_image_download_not_found">"У цьому дописі не знайдено зображення"</string>
+    <string name="revanced_post_image_download_saved">"Зображень збережено: <xliff:g id="arg1">%1$s</xliff:g> у <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"Зображення збережено у <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"Завантаження зображень: <xliff:g id="arg1">%1$s</xliff:g>…"</string>
+    <string name="revanced_post_image_download_started_single">"Завантаження зображення…"</string>
     <string name="revanced_preference_category_playback_speed">"Швидкість відтворення"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Повноекранний режим"</string>
     <string name="revanced_preference_screen_import_export_title">"Імпорт/Експорт налаштувань"</string>
+    <string name="revanced_preferred_caption_language_summary">"Автоматично вибирає мову субтитрів для кожного відео"</string>
+    <string name="revanced_preferred_caption_language_title">"Бажана мова субтитрів"</string>
     <string name="revanced_queue_manager_add_to_queue">"Додати до черги"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Додати до черги та відкрити"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Додати до черги та відтворити"</string>
@@ -2359,6 +2328,8 @@
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Чергу видалено успішно"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Видалено з черги"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Чергу збережено до <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"Немає ID відео"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Не увійшли в систему"</string>
     <string name="revanced_queue_manager_open_queue">"Відкрити чергу"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Видалити з черги"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Видалити з черги та відкрити"</string>
@@ -2370,6 +2341,7 @@
     <string name="revanced_queue_manager_video_information">"Інформація про відео"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Канал\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nНазва\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Канал\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nНазва\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nОпис\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Ця функція не працює з цілодобовими прямими трансляціями та іншими трансляціями, що завжди активні"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Змінено типову висоту тону звуку на: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"Типову швидкість відтворення змінено на <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"Типову швидкість відтворення Shorts змінено на: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2379,11 +2351,18 @@
     <string name="revanced_remember_video_quality_wifi">"в Wi-Fi мережі"</string>
     <string name="revanced_reset_to_default_toast">"Скинуто"</string>
     <string name="revanced_restart_first_run">"Перезавантажте, щоб завершити налаштування"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">Сеанс Cast залишається підключеним під час вибору іншого відео або закриття плеєра, тому відео продовжують відтворюватися на телевізорі</string>
+    <string name="revanced_restore_old_cast_behavior_title">Відновити стару поведінку Cast</string>
+    <string name="revanced_restore_original_titles_loading">"Завантаження назви…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Дизлайки недоступні (ліміт клієнтів API)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Дизлайки недоступні (статус <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Дизлайки тимчасово недоступні (тайм-аут API)"</string>
     <string name="revanced_ryd_failure_generic">"Дизлайки недоступні (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Приховано власником"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Це відео вже збережено у списку відтворення \"Дивитися пізніше\""</string>
+    <string name="revanced_save_to_watch_later_error_toast">"Не вдалося зберегти це відео у списку відтворення \"Дивитися пізніше\""</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Зберегти в \"Дивитися пізніше\""</string>
+    <string name="revanced_save_to_watch_later_success_toast">"Відео збережено у списку відтворення \"Дивитися пізніше\""</string>
     <string name="revanced_sb_api_url_invalid">"Адреса API недійсна"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Значення має бути додатним числом"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Неприпустима тривалість"</string>
@@ -2509,12 +2488,20 @@
     <string name="revanced_sb_vote_no_segments">"Немає сегментів для голосування"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Голосувати за"</string>
+    <string name="revanced_search_comments_applied">"Змініть порядок сортування або відкрийте коментарі знову, щоб здійснити в них пошук"</string>
+    <string name="revanced_search_comments_clear">"Очистити"</string>
+    <string name="revanced_search_comments_cleared">"Пошук очищено. Змініть порядок сортування або відкрийте коментарі знову, щоб показувати всі коментарі"</string>
+    <string name="revanced_search_comments_hint">"Слова для пошуку"</string>
+    <string name="revanced_search_comments_title">"Пошук у коментарях"</string>
     <string name="revanced_search_in_channel_no_results">"У результатах пошуку не знайдено відео"</string>
     <string name="revanced_search_in_channel_query_hint">"Пошук у цьому каналі"</string>
     <string name="revanced_search_in_channel_scroll_tip">"Прокрутіть униз, щоб завантажити більше відео перед створенням черги"</string>
     <string name="revanced_search_in_channel_search_youtube">"Пошук на YouTube"</string>
     <string name="revanced_search_in_channel_title">"Пошук в каналі"</string>
     <string name="revanced_search_in_channel_webview_unavailable">"WebView недоступний. Використовується вбудований пошук в каналі"</string>
+    <string name="revanced_secondary_caption_language_summary">"Показує другу мову разом із субтитрами та додає перемикач \"Двомовні субтитри\" до меню субтитрів"</string>
+    <string name="revanced_secondary_caption_language_title">"Додаткова мова субтитрів"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Найпопулярніші моменти"</string>
     <string name="revanced_send">"Надіслати"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Наразі на YouTube є баг, коли автоперекладені субтитри недоступні\n\nЦе проблема з API транскрипції YouTube, і Google має її виправити\n\nЯк тимчасовий обхідний шлях, можна вирішити цю проблему налаштувавши куки\n\n[Застереження]\n\nВикористання куків не є панацеєю\n\nЦе може не працювати, якщо:\n• Термін дії куків закінчився\n• Використовуються недійсні куки\n• API транскрипції YouTube більше не перевіряє куки"</string>
     <string name="revanced_settings_export_title">"Експорт налаштувань"</string>
@@ -2536,9 +2523,22 @@
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Стан повторення"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Діалог швидкості"</string>
     <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Аудіопереклад"</string>
+    <string name="revanced_shorts_download_flyout_title">"Завантажити"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Недійсне підроблення версії програми: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Версія застосунку буде підмінено до старішої версії\n\nЦе змінить вигляд і функції застосунку, але можуть виникнути невідомі побічні ефекти\n\nЯкщо пізніше вимкнути, рекомендується очистити дані застосунку, щоб запобігти помилкам інтерфейсу"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"У клієнта JavaScript може виникнути невелика затримка при запуску відео через необхідність декодування шаблону n-sig\n\nІноді шаблон n-sig не вдається декодувати, через що відео починається із запізненням або трансляція відео затинається\n\nЦе можна легко вирішити, натиснувши \'Кнопку перезавантаження відео\' у плеєрі, щоб перезавантажити відео\n\n(Необхідні умови: \'Показувати кнопку перезавантаження відео\' і \'Завжди показувати кнопку перезавантаження відео\' увімкнені)\n\nСеред клієнтів JavaScript рекомендується Простий TV"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• Відтворення може завершитися на 1 секунду раніше"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• Якщо деобфускація не вдається, відтворення може завершитися невдачею"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• \'Пункт меню \"Звукова доріжка\" відсутній"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• Відеокодек AV1 відсутній"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Функція \"Примусово оригінальна мова звукової доріжки\" недоступна"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• Режим занурення у віртуальну реальність 360° недоступний"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Пункт меню \"Стабілізувати гучність\" недоступний"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Потрібен вхід в Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Увімкнення цього налаштування може призвести до використання програмного декодування AV1\n\nВідтворення відео з AV1 може заїкатися або мати пропуски кадрів"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Наразі ви ввійшли в \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Вийти"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Вимкнення цього налаштування може спричинити проблеми з відтворенням"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Авто"</string>
     <string name="revanced_swipe_zone_label_brightness">"Яскравість"</string>
     <string name="revanced_swipe_zone_label_seek">"Перемотування"</string>
@@ -2549,10 +2549,25 @@
     <string name="revanced_transcript_cookies_dialog_message">"Авторизація\n══════════════\n1. Натисніть \'Авторизація\', щоб відкрити сторінку входу в WebView\n2. Увійдіть у свій обліковий запис Google\n3. Відтворіть будь-яке відео, яке підтримує автопереклад субтитрів\n4. Увімкніть автоперекладені субтитри і переконайтеся чи це працює\n4-1. Якщо автоперекладені субтитри не працюють, перемкніть на інше відео, яке підтримує автоперекладені субтитри і повторіть крок 4\n5. Натисніть три крапки на панелі інструментів, щоб відкрити контекстне меню\n6. Натисніть \'Отримати куки\'\n7. Натисніть \'Скопіювати\', щоб скопіювати куки\n8. Закрийте WebView і вставте скопійовані куки в налаштування \'Куки транскрипції\'\n\n\nБез авторизації\n══════════════\n1. Натисніть \'Без авторизації\'\', щоб відкрити відео в WebView\n2. Відтворіть відео щонайменше 3 секунди\n3. Натисніть три крапки на панелі інструментів, щоб відкрити контекстне меню\n4. Натисніть \'Отримати куки\'\n5. Натисніть \'Скопіювати\', щоб скопіювати куки\n6. Закрийте WebView і вставте скопійовані куки в налаштування \'Куки транскрипції\'\n\nЗастереження: Куки, видані без входу, можуть бути недійсними або зайняти деякий час, щоб стати доступними для API транскрипції"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Без авторизації"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Експортувати куки транскрипції"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Обмеження: класичні макети повертають старий стиль накладки \"Інші відео\""</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Якщо це налаштування вимкнено, старіші відео можуть не показувати параметри якості відео"</string>
     <string name="revanced_vot_audio_proxy_title">"Проксі-аудіопотік"</string>
     <string name="revanced_vot_auth_required">"Потрібна авторизація. Додайте токен Yandex OAuth у налаштуваннях"</string>
+    <string name="revanced_vot_caption_language_title">"Мова"</string>
+    <string name="revanced_vot_cost_free">"Безплатно"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> за 100 годин відео"</string>
+    <string name="revanced_vot_dialog_title">"Голосовий переклад"</string>
     <string name="revanced_vot_enabled_title">"Голосовий переклад"</string>
+    <string name="revanced_vot_export_api_key_warning">"Ваші налаштування містять ключ API OpenRouter\n\nВаш ключ API ніколи не можна передавати іншим. Будь-хто з доступом до нього може використовувати ваші кредити OpenRouter"</string>
+    <string name="revanced_vot_http_error_message">"Сервіс перекладу повернув помилку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ймовірно, вашу IP-адресу тимчасово обмежено на термін до 24 годин\n\nЩоб продовжити користуватися перекладом, виберіть іншого постачальника перекладу в налаштуваннях або скористайтеся VPN"</string>
+    <string name="revanced_vot_http_error_title">"Переклад недоступний"</string>
     <string name="revanced_vot_live_voices_unavailable">"Живі голоси недоступні, використовується стандартний"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Максимальна швидкість мовлення"</string>
+    <string name="revanced_vot_mymemory_error">"Переклад через MyMemory не вдався (статус <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Ви використали сьогоднішню безплатну квоту перекладу MyMemory (5 000 символів). Додайте електронну пошту MyMemory в налаштуваннях, щоб збільшити денний ліміт до 50 000 символів, або виберіть інший сервіс перекладу"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Ви використали сьогоднішню квоту перекладу MyMemory (50 000 символів). Виберіть інший сервіс перекладу або спробуйте знову завтра"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Доступно знову о <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"Досягнуто денного ліміту MyMemory"</string>
     <string name="revanced_vot_oauth_account_management_title">"Токен OAuth Yandex"</string>
     <string name="revanced_vot_oauth_auth_method_message">"Виберіть метод авторизації"</string>
     <string name="revanced_vot_oauth_auth_method_title">"Авторизація Yandex"</string>
@@ -2565,6 +2580,13 @@
     <string name="revanced_vot_oauth_signed_in_expires">"Увійшов як <xliff:g id="arg1">%1$s</xliff:g> (термін дії закінчується через <xliff:g id="arg2">%2$d</xliff:g> днів)"</string>
     <string name="revanced_vot_oauth_signed_in_summary">"Увійшов як <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_oauth_switch_token_button">"Введіть інший токен"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Досягнуто лімітy кредитів OpenRouter. Поповніть баланс або збільшіть ліміт витрат ключа на OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Досягнуто ліміту кредитів OpenRouter"</string>
+    <string name="revanced_vot_openrouter_error">"Переклад через OpenRouter не вдався (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"Модель OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Введіть ваш ключ API OpenRouter у налаштуваннях перед вибором цього постачальника"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter не налаштовано"</string>
+    <string name="revanced_vot_openrouter_open_website">"Відкрити OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Гучність оригінального звуку"</string>
     <string name="revanced_vot_playback_error">"Не вдалося програти аудіо доріжку з дубляжом"</string>
     <string name="revanced_vot_proxy_url_fetch_failed">"Не вдалося отримати хост робочого проксі-сервера VOT"</string>
@@ -2577,10 +2599,17 @@
     <string name="revanced_vot_stream_waiting">"Зачекайте… ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_stream_waiting_status">"Переклад все ще обробляється..."</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> сек"</string>
+    <string name="revanced_vot_translation_service_title">"Постачальник перекладу"</string>
     <string name="revanced_vot_translation_volume_title">"Гучність перекладу"</string>
+    <string name="revanced_vot_tts_system">"Системний"</string>
+    <string name="revanced_vot_tts_voice_type">"Голос"</string>
     <string name="revanced_vot_unavailable_live">"Переклад недоступний для прямих трансляцій"</string>
     <string name="revanced_vot_unavailable_same_language">"Аудіо відео вже перекладено обраною мовою перекладу"</string>
     <string name="revanced_vot_unavailable_too_long">"Відео занадто довге для перекладу (максимум 4 години)"</string>
+    <string name="revanced_vot_voice_gender_female">"Жіночий"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Багатомовний жіночий"</string>
+    <string name="revanced_vot_voice_gender_male">"Чоловічий"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Багатомовний чоловічий"</string>
     <string name="revanced_vot_voice_style_live">"Живі голоси"</string>
     <string name="revanced_vot_voice_style_standard">"Стандартні голоси"</string>
     <string name="revanced_vot_voice_style_title">"Стиль озвучування"</string>
@@ -2788,18 +2817,17 @@
     <string name="secondary_caption_language_dialog">Додаткова мова субтитрів</string>
     <string name="secondary_caption_language_summary">Показує другу мову разом із субтитрами та додає перемикач \"Двомовні субтитри\" до меню субтитрів</string>
     <string name="section_about_title">Про Повернення дизлайків</string>
-    <string name="section_morphe_aislist_submit_category_title">Повідомити про ШІ-канали</string>
-    <string name="section_morphe_captions_screen_title">Субтитри</string>
-    <string name="section_morphe_dearrow_submitting_title">Надсилання назв і мініатюр</string>
-    <string name="section_morphe_explore_menu_screen_title">Меню \"Навігація\"</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Список блокування: висока впевненість</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Список попереджень: помірна впевненість</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Переклад живого чату</string>
-    <string name="section_morphe_post_buttons_screen_title">Кнопки допису</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Підміна відеопотоків</string>
+    <string name="section_revanced_aislist_submit_category_title">Повідомити про ШІ-канали</string>
+    <string name="section_revanced_captions_screen_title">Субтитри</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Власний фільтр</string>
+    <string name="section_revanced_dearrow_submitting_title">Надсилання назв і мініатюр</string>
+    <string name="section_revanced_explore_menu_screen_title">Меню \"Навігація\"</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Список блокування: висока впевненість</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Список попереджень: помірна впевненість</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Переклад живого чату</string>
     <string name="section_revanced_overlay_button">Накладання кнопок</string>
+    <string name="section_revanced_post_buttons_screen_title">Кнопки допису</string>
     <string name="section_revanced_preference_category_action_buttons">Кнопки дії</string>
     <string name="section_revanced_preference_category_additional_settings">Додаткові налаштування</string>
     <string name="section_revanced_preference_category_animation_feedback">Анімація / Відгук</string>
@@ -2849,6 +2877,7 @@
     <string name="section_revanced_preference_screen_watch_history_title">Історія перегляду</string>
     <string name="section_revanced_sb_stats">Статистика</string>
     <string name="section_revanced_search_settings_category_title">Налаштування пошуку</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Підміна відеопотоків</string>
     <string name="section_sb_appearance_title">Налаштувати зовнішній вигляд</string>
     <string name="section_sb_create_segment_title">Створення нових сегментів</string>
     <string name="section_sb_diff_segments_title">Змінити поведінку сегмента</string>

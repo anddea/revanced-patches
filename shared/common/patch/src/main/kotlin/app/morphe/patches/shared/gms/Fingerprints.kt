@@ -9,10 +9,6 @@ import app.reseam.patch.dex.stringValue
 import app.reseam.patch.method
 import app.reseam.patch.methods
 
-internal val castContextFetchFingerprint = method("castContextFetchFingerprint") {
-    strings("Error fetching CastContext.")
-}
-
 internal val droidGuardSignatureFingerprint = method("droidGuardSignatureFingerprint") {
     returns("Z")
     strings(

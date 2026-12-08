@@ -55,56 +55,61 @@
     <string name="hide_fullscreen_ads_summary_on">"โฆษณาแบบเต็มหน้าจอถูกซ่อน"</string>
     <string name="livestream_dvr">เปิดใช้งาน DVR ไลฟ์สตรีม</string>
     <string name="livestream_dvr_summary">ช่วยให้สามารถข้ามไปยังส่วนต่างๆ ของการถ่ายทอดสดได้ทั้งหมด แม้แต่การถ่ายทอดสดที่ปกติแล้วจะจำกัดการทำงานนี้ไว้</string>
-    <string name="morphe_app_refresh_rate_default">"ค่าเริ่มต้น"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
-    <string name="morphe_app_refresh_rate_title">"อัตราการรีเฟรชแอป"</string>
-    <string name="morphe_glass_menus_screen_title">เมนูแบบกระจก</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"เมนู \'แทร็กเสียง\' ถูกซ่อน\n\nเพื่อแสดงเมนู \'แทร็กเสียง\' ให้เปลี่ยน \'ปลอมแปลงสตรีมวิดีโอ\' เป็นไคลเอ็นต์ใดก็ได้ ยกเว้น \'Android Studio\' และ \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"ไม่จำกัด"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"ไม่สามารถเข้าสู่ระบบ VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"ไม่สามารถลงชื่อเข้าใช้ VR ได้ เว็บไซต์ยังไม่ได้อนุมัติการรับรอง"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว (รหัสสถานะ <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"การลงชื่อเข้าใช้ \'Android VR\' หมดอายุ โปรดลองลงชื่อเข้าใช้ VR อีกครั้ง"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว (API หมดเวลา)"</string>
-    <string name="morphe_oauth2_toast_invalid">"โทเค็นเข้าสู่ระบบ VR ไม่ถูกต้อง กรุณาลองเข้าสู่ระบบ VR อีกครั้ง"</string>
-    <string name="morphe_oauth2_toast_reset">"ออกจากระบบ \'Android VR\' แล้ว"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"ปิด"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"เปิดหน้าจอการตั้งค่าแอปมาตรฐานหนึ่งครั้งเพื่อสร้างรายการ"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"ตัวกรองเมนูการตั้งค่า"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"ไม่สามารถดึงข้อมูลไคลเอ็นต์ทั้งหมดได้"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' ต้องมีการลงชื่อเข้าใช้แยกต่างหาก แตะที่นี่เพื่อดำเนินการต่อ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Android VR\' เพื่อใช้งานคุณสมบัตินี้"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"รหัสเปิดใช้งาน: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. กด \'เปิดเว็บไซต์\' ด้านล่างเพื่อเปิดเว็บไซต์ \'เชื่อมต่ออุปกรณ์\'\n2. วางรหัสเปิดใช้งานที่แสดงด้านบนจากคลิปบอร์ด (หรือพิมพ์ตาม)\n3. หากมีการขอให้เข้าสู่ระบบ Google ให้เข้าสู่ระบบ หากมีหลายบัญชี ให้เลือกบัญชี YouTube นี้\n4. กด \'อนุญาตการเข้าถึง YouTube VR\'\n5. กลับมาที่แอปนี้หลังจากเห็นข้อความ \'อุปกรณ์ได้เชื่อมต่อแล้ว\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"คำแนะนำ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"การลงชื่อเข้าใช้ \'Android VR\' สามารถช่วยแก้ปัญหาการเล่นกลับสำหรับผู้ใช้บางรายได้\n\nหากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"ออกจากระบบ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"ลงชื่อเข้าใช้ \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"บันทึกการตรวจสอบสิทธิ์แล้ว\n\n• การตั้งค่า RVX ของคุณจะไม่นำเข้า/ส่งออกการตรวจสอบสิทธิ์ Android VR\n• หากไม่มีการใช้แอปนี้เป็นเวลา 6 เดือน Google จะลบการตรวจสอบสิทธิ์นี้\n• คุณจะต้องลงชื่อเข้าใช้อีกครั้งหากคุณเปลี่ยนรหัสผ่าน Google หรือยกเลิกการลงทะเบียนอุปกรณ์นี้จากการตั้งค่า Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"เข้าสู่ระบบสำเร็จ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"ไม่สามารถออกรหัสเปิดใช้งานได้"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"ไม่บังคับ: ลงชื่อเข้าใช้เว็บไซต์ YouTube เพื่อเล่นวิดีโอด้วยบัญชีของคุณ แตะที่นี่เพื่อดำเนินการต่อ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Mobile Web\' เพื่อใช้งานคุณสมบัตินี้"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"ขณะนี้ลงชื่อเข้าใช้ \'Mobile Web\' อยู่"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' จะเล่นวิดีโอโดยไม่ได้ลงชื่อเข้าใช้ หรือลงชื่อเข้าใช้เว็บไซต์ YouTube\n\n• เมื่อลงชื่อเข้าใช้ จะสามารถเล่นวิดีโอที่ต้องมีบัญชีได้ เช่น วิดีโอที่มีการจำกัดอายุ\n• หน้าลงชื่อเข้าใช้ Google จะเปิดขึ้นในแอปนี้\n• การลงชื่อเข้าใช้จะถูกนำมาใช้เพื่อรับวิดีโอที่คุณเล่นเท่านั้น\n• การลงชื่อเข้าใช้จะถูกบันทึกไว้ในอุปกรณ์นี้เท่านั้น\n\nหากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"ลงชื่อเข้าใช้ \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"บันทึกการลงชื่อเข้าใช้แล้ว\n\n• การตั้งค่า RVX ของคุณจะไม่นำเข้า/ส่งออกการลงชื่อเข้าใช้ \'Mobile Web\'\n• หาก Google ยุติการลงชื่อเข้าใช้ วิดีโอจะถูกเล่นในสถานะไม่ได้ลงชื่อเข้าใช้จนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง\n• การลงชื่อออกจะทำให้อุปกรณ์นี้ลงชื่อออกจากเว็บไซต์ YouTube ด้วยเช่นกัน"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"การลงชื่อเข้าใช้ Mobile Web หมดอายุ โปรดลองลงชื่อเข้าใช้ \'Mobile Web\' อีกครั้ง"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"ลงชื่อออกจาก \'Mobile Web\' แล้ว"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"ไม่พบ \'Android System WebView\' โปรดติดตั้งหรือเปิดใช้งานเพื่อลงชื่อเข้าใช้"</string>
     <string name="replace_links_with_shortener">เปลี่ยนลิงก์การแชร์เป็น youtu.be</string>
     <string name="replace_links_with_shortener_summary">บังคับให้วิดีโอใช้รูปแบบ URL แบบย่อ \'youtu.be\'</string>
     <string name="replace_music_links_with_youtube">เปลี่ยนลิงก์การแชร์เป็น youtube.com</string>
+    <string name="revanced_app_refresh_rate_default">"ค่าเริ่มต้น"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="revanced_app_refresh_rate_title">"อัตราการรีเฟรชแอป"</string>
     <string name="revanced_debug_logs_clear_toast">"ล้างบันทึกการแก้ไขข้อบกพร่องแล้ว"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"คัดลอกบันทึกการแก้ไขข้อบกพร่องแล้ว"</string>
     <string name="revanced_debug_logs_disabled">"ปิดใช้งานการบันทึกการแก้ไขข้อบกพร่อง"</string>
     <string name="revanced_debug_logs_failed_to_export">"ส่งออกบันทึกการแก้ไขข้อบกพร่องไม่สำเร็จ: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"ไม่พบบันทึกการแก้ไขข้อบกพร่อง"</string>
+    <string name="revanced_glass_menus_screen_title">เมนูแบบกระจก</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"เมนู \'แทร็กเสียง\' ถูกซ่อน\n\nเพื่อแสดงเมนู \'แทร็กเสียง\' ให้เปลี่ยน \'ปลอมแปลงสตรีมวิดีโอ\' เป็นไคลเอ็นต์ใดก็ได้ ยกเว้น \'Android Studio\' และ \'Android VR Downgraded\'"</string>
     <string name="revanced_language">ภาษา RVX</string>
     <string name="revanced_language_default">ภาษาของแอป</string>
     <string name="revanced_language_th">Thai (ไทย)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"ไม่จำกัด"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"ไม่สามารถเข้าสู่ระบบ VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"ไม่สามารถลงชื่อเข้าใช้ VR ได้ เว็บไซต์ยังไม่ได้อนุมัติการรับรอง"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว (รหัสสถานะ <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"การลงชื่อเข้าใช้ \'Android VR\' หมดอายุ โปรดลองลงชื่อเข้าใช้ VR อีกครั้ง"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 ไม่สามารถใช้งานได้ชั่วคราว (API หมดเวลา)"</string>
+    <string name="revanced_oauth2_toast_invalid">"โทเค็นเข้าสู่ระบบ VR ไม่ถูกต้อง กรุณาลองเข้าสู่ระบบ VR อีกครั้ง"</string>
+    <string name="revanced_oauth2_toast_reset">"ออกจากระบบ \'Android VR\' แล้ว"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"ปิด"</string>
     <string name="revanced_settings_import_copy">"คัดลอก"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"เปิดหน้าจอการตั้งค่าแอปมาตรฐานหนึ่งครั้งเพื่อสร้างรายการ"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"ตัวกรองเมนูการตั้งค่า"</string>
     <string name="revanced_settings_reset">"รีเซ็ต"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s ไม่ทำงานหลายครั้งติดต่อกัน แต่ %2$s ทำงานได้
+
+กำหนดให้ %2$s เป็นไคลเอ็นต์เริ่มต้นหรือไม่"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">สลับ</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">ไคลเอ็นต์เริ่มต้นไม่ทำงาน</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"ไม่สามารถดึงข้อมูลไคลเอ็นต์ทั้งหมดได้"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' ต้องมีการลงชื่อเข้าใช้แยกต่างหาก แตะที่นี่เพื่อดำเนินการต่อ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Android VR\' เพื่อใช้งานคุณสมบัตินี้"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"รหัสเปิดใช้งาน: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. กด \'เปิดเว็บไซต์\' ด้านล่างเพื่อเปิดเว็บไซต์ \'เชื่อมต่ออุปกรณ์\'\n2. วางรหัสเปิดใช้งานที่แสดงด้านบนจากคลิปบอร์ด (หรือพิมพ์ตาม)\n3. หากมีการขอให้เข้าสู่ระบบ Google ให้เข้าสู่ระบบ หากมีหลายบัญชี ให้เลือกบัญชี YouTube นี้\n4. กด \'อนุญาตการเข้าถึง YouTube VR\'\n5. กลับมาที่แอปนี้หลังจากเห็นข้อความ \'อุปกรณ์ได้เชื่อมต่อแล้ว\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"คำแนะนำ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"การลงชื่อเข้าใช้ \'Android VR\' สามารถช่วยแก้ปัญหาการเล่นกลับสำหรับผู้ใช้บางรายได้\n\nหากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"ออกจากระบบ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"ลงชื่อเข้าใช้ \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"บันทึกการตรวจสอบสิทธิ์แล้ว\n\n• การตั้งค่า RVX ของคุณจะไม่นำเข้า/ส่งออกการตรวจสอบสิทธิ์ Android VR\n• หากไม่มีการใช้แอปนี้เป็นเวลา 6 เดือน Google จะลบการตรวจสอบสิทธิ์นี้\n• คุณจะต้องลงชื่อเข้าใช้อีกครั้งหากคุณเปลี่ยนรหัสผ่าน Google หรือยกเลิกการลงทะเบียนอุปกรณ์นี้จากการตั้งค่า Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"เข้าสู่ระบบสำเร็จ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"ไม่สามารถออกรหัสเปิดใช้งานได้"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"ไม่บังคับ: ลงชื่อเข้าใช้เว็บไซต์ YouTube เพื่อเล่นวิดีโอด้วยบัญชีของคุณ แตะที่นี่เพื่อดำเนินการต่อ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"เปลี่ยน \'ไคลเอ็นต์เริ่มต้น\' เป็น \'Mobile Web\' เพื่อใช้งานคุณสมบัตินี้"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"ขณะนี้ลงชื่อเข้าใช้ \'Mobile Web\' อยู่"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' จะเล่นวิดีโอโดยไม่ได้ลงชื่อเข้าใช้ หรือลงชื่อเข้าใช้เว็บไซต์ YouTube\n\n• เมื่อลงชื่อเข้าใช้ จะสามารถเล่นวิดีโอที่ต้องมีบัญชีได้ เช่น วิดีโอที่มีการจำกัดอายุ\n• หน้าลงชื่อเข้าใช้ Google จะเปิดขึ้นในแอปนี้\n• การลงชื่อเข้าใช้จะถูกนำมาใช้เพื่อรับวิดีโอที่คุณเล่นเท่านั้น\n• การลงชื่อเข้าใช้จะถูกบันทึกไว้ในอุปกรณ์นี้เท่านั้น\n\nหากต้องการลงชื่อเข้าใช้ ให้กดดำเนินการต่อด้านล่าง"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"ลงชื่อเข้าใช้ \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"บันทึกการลงชื่อเข้าใช้แล้ว\n\n• การตั้งค่า RVX ของคุณจะไม่นำเข้า/ส่งออกการลงชื่อเข้าใช้ \'Mobile Web\'\n• หาก Google ยุติการลงชื่อเข้าใช้ วิดีโอจะถูกเล่นในสถานะไม่ได้ลงชื่อเข้าใช้จนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง\n• การลงชื่อออกจะทำให้อุปกรณ์นี้ลงชื่อออกจากเว็บไซต์ YouTube ด้วยเช่นกัน"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"การลงชื่อเข้าใช้ Mobile Web หมดอายุ โปรดลองลงชื่อเข้าใช้ \'Mobile Web\' อีกครั้ง"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"ลงชื่อออกจาก \'Mobile Web\' แล้ว"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"ไม่พบ \'Android System WebView\' โปรดติดตั้งหรือเปิดใช้งานเพื่อลงชื่อเข้าใช้"</string>
     <string name="sanitize_sharing_links">ล้างข้อมูลลิงก์ที่แชร์</string>
     <string name="sanitize_sharing_links_summary_off">"พารามิเตอร์การติดตามไม่ได้ถูกลบออกจากลิงก์ที่แชร์"</string>
     <string name="sanitize_sharing_links_summary_on">"พารามิเตอร์การติดตามจะถูกลบออกจากลิงก์ที่แชร์"</string>

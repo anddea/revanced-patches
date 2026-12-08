@@ -165,7 +165,7 @@ public final class DualCaptionOverlay extends LinearLayout {
                     begin(view);
                     if (!layer.sizeNotified) {
                         layer.sizeNotified = true;
-                        Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheCaptionBlocksTooLarge());
+                        Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedCaptionBlocksTooLarge());
                     }
                     return;
                 }

@@ -13,7 +13,7 @@ private val patchInformation: List<Pair<StringRef, List<PatchList>>> = listOf(
     YouTubeSettingsStrings.sectionRevancedPreferenceScreenAdsTitle to listOf(
         PatchList.HIDE_ADS,
     ),
-    YouTubeSettingsStrings.sectionMorpheDearrowVoteTitle to listOf(
+    YouTubeSettingsStrings.sectionRevancedDearrowVoteTitle to listOf(
         PatchList.DEARROW,
         PatchList.BYPASS_IMAGE_REGION_RESTRICTIONS,
     ),

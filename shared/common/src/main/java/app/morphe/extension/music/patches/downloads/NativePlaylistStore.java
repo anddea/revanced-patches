@@ -138,6 +138,6 @@ public final class NativePlaylistStore {
             return;
         }
         if (exists && wanted.equals(existing)) return;
-        save(UNSORTED, MusicSettingsStrings.INSTANCE.getMorpheMusicNotInPlaylist(), wanted);
+        save(UNSORTED, MusicSettingsStrings.INSTANCE.getRevancedMusicNotInPlaylist(), wanted);
     }
 }

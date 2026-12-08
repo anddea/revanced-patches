@@ -48,16 +48,16 @@ public final class OAuth2SignInDialog {
      */
     @Export
     public static String summary() {
-        if (!isEnabled()) return SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrAboutSummaryDisabled();
+        if (!isEnabled()) return SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrAboutSummaryDisabled();
         return YouTubeSharedSettings.oauth2RefreshToken.getValue().isEmpty()
-                ? SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrAboutSummary()
+                ? SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrAboutSummary()
                 : signedInSummary();
     }
 
     private static String signedInSummary() {
         return AppCheckPatch.IS_YOUTUBE_MUSIC
-                ? MusicSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrAboutSummarySignedIn()
-                : YouTubeSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrAboutSummarySignedIn();
+                ? MusicSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrAboutSummarySignedIn()
+                : YouTubeSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrAboutSummarySignedIn();
     }
 
     @Export
@@ -162,16 +162,16 @@ public final class OAuth2SignInDialog {
 
         if (isRefreshTokenSaved()) {
             title = signedInSummary();
-            message = SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage();
-            okButtonText = SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrDialogReset();
+            message = SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage();
+            okButtonText = SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrDialogReset();
             okButtonRunnable = () -> {
                 OAuth2Requester.revokeToken(YouTubeSharedSettings.oauth2RefreshToken.getValue());
                 // Don't wait for revoke to finish and clear the token now so UI is up to date.
                 YouTubeSharedSettings.oauth2RefreshToken.reset();
             };
         } else {
-            title = SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrDialogTitle();
-            message = SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrDialogNotSignedInMessage();
+            title = SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrDialogTitle();
+            message = SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrDialogNotSignedInMessage();
             okButtonText = SharedSettingsStrings.INSTANCE.getGmsCoreDialogContinueText();
             okButtonRunnable = this::showActivationCodeDialog;
         }
@@ -207,7 +207,7 @@ public final class OAuth2SignInDialog {
         Utils.runOnBackgroundThread(() -> {
             ActivationCodeData activationCodeData = OAuth2Requester.getActivationCodeData();
             if (activationCodeData == null) {
-                Utils.showToastLong(SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrToastGetActivationCodeFailed());
+                Utils.showToastLong(SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrToastGetActivationCodeFailed());
                 return;
             }
 
@@ -219,9 +219,9 @@ public final class OAuth2SignInDialog {
                 CustomDialog.create(
                         context,
                         // Title.
-                        SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrActivationCodeDialogTitle(),
+                        SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrActivationCodeDialogTitle(),
                         // Message.
-                        SharedSettingsStrings.INSTANCE.morpheSpoofVideoStreamsSignInAndroidVrActivationCodeDialogMessage(userCode),
+                        SharedSettingsStrings.INSTANCE.revancedSpoofVideoStreamsSignInAndroidVrActivationCodeDialogMessage(userCode),
                         // No EditText.
                         null,
                         // OK button text.
@@ -272,10 +272,10 @@ public final class OAuth2SignInDialog {
                 CustomDialog.create(
                         context,
                         // Title.
-                        SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle(),
+                        SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle(),
                         // Message.
                         BulletPoints.format(
-                                SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage()
+                                SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage()
                         ),
                         // No EditText.
                         null,

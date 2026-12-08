@@ -104,11 +104,11 @@ val downloadsPatch = patch(DOWNLOADS.title) {
     settings(musicSettings) { rows.sections() }
 
     execute {
-        resources.copyResources("downloads", "drawable", "morphe_music_downloaded_mark.xml")
+        resources.copyResources("downloads", "drawable", "revanced_music_downloaded_mark.xml")
         listOf(
-            "morphe_music_in_app_downloads",
-            "morphe_music_native_downloads",
-            "morphe_music_downloads_mark",
+            "revanced_music_in_app_downloads",
+            "revanced_music_native_downloads",
+            "revanced_music_downloads_mark",
         ).forEach { rows.addSwitchPreference(CategoryType.MISC, it) }
         DOWNLOADS.markIncluded()
 

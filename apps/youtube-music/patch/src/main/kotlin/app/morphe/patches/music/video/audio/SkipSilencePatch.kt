@@ -33,8 +33,8 @@ val skipSilencePatch = skipSilencePatch(
         settings(musicSettings) { rows.sections() }
     },
     executeBlock = {
-        rows.addSwitchPreference(CategoryType.PLAYER, "morphe_skip_silence")
-        rows.addListPreference(CategoryType.PLAYER, "morphe_skip_silence_minimum_pause")
+        rows.addSwitchPreference(CategoryType.PLAYER, "revanced_skip_silence")
+        rows.addListPreference(CategoryType.PLAYER, "revanced_skip_silence_minimum_pause")
         SKIP_SILENCE.markIncluded()
     }
 )

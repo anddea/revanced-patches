@@ -58,17 +58,30 @@ import app.reseam.runtime.Export;
 
 @SuppressWarnings("unused")
 public final class SnackBarPatch {
+    private static final int[] containerLocation = new int[2];
+
     /**
      * Injection point, called after the snackbar container lays out its children.
      * <p>
-     * Preserve YouTube's bottom padding: it can include the space above the app navigation bar,
-     * not just the system window inset. Removing it can move snackbars behind the navigation bar.
-     * Only compensate for the extra height added by the glass navigation bar.
+     * Ported from Morphe's NativeSnackbarPatch.removeExtraBottomRoom.
+     * YouTube applies the bottom window inset even when this container already ends above
+     * the navigation bar or miniplayer. Remove only the redundant padding, keeping any
+     * inset the container actually overlaps. This applies to regular and glass navigation;
+     * the latter also needs compensation for its extra height.
      */
     @Export
     public static void removeExtraBottomRoom(FrameLayout container) {
         try {
-            final int offset = -GlassNavigationBar.getAddedRoomOnScreen();
+            int offset = 0;
+            final int paddingBottom = container.getPaddingBottom();
+            if (paddingBottom > 0) {
+                container.getLocationInWindow(containerLocation);
+                final int roomBelow = container.getRootView().getHeight()
+                        - containerLocation[1] - container.getHeight();
+                offset = Math.max(0, Math.min(paddingBottom, roomBelow));
+            }
+
+            offset -= GlassNavigationBar.getAddedRoomOnScreen();
             if (offset == 0) {
                 return;
             }

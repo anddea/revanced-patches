@@ -107,7 +107,7 @@ public class FixPreferenceIconPatch {
         if (selectedIcon.isEmpty()) {
             selectedIcon = "original";
         }
-        return ResourceUtils.getDrawableIdentifier("morphe_rvx_settings_icon_" + selectedIcon);
+        return ResourceUtils.getDrawableIdentifier("revanced_rvx_settings_icon_" + selectedIcon);
     }
 
     /**

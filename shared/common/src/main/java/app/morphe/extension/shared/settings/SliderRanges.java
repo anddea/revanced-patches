@@ -41,7 +41,7 @@ public final class SliderRanges {
         SeekBarRanges.register(new SeekBarConfig(CoreSettings.captionScale, 30, 150, 5, "%"));
         SeekBarRanges.register(new SeekBarConfig(LiveChatTranslationSettings.liveChatTranslateMaxLength,
                 20, LiveChatTranslatePatch.MAX_LENGTH_NO_LIMIT, 20, "", 1,
-                SharedSettingsStrings.INSTANCE::getMorpheLiveChatTranslateMaxLengthNoLimit));
+                SharedSettingsStrings.INSTANCE::getRevancedLiveChatTranslateMaxLengthNoLimit));
         SeekBarRanges.register(new SeekBarConfig(VoiceOverTranslationGoogleSettings.googleVotOriginalAudioVolume, 0, 100, 10, "%"));
         SeekBarRanges.register(new SeekBarConfig(VoiceOverTranslationGoogleSettings.googleVotTranslationVolume, 0, 100, 10, "%"));
         SeekBarRanges.register(new SeekBarConfig(PlayerMiniplayerSettings.miniplayerGlassBottomSpacing, 0, 96, 1, "dp"));
@@ -67,6 +67,6 @@ public final class SliderRanges {
 
         // Shared
         SeekBarRanges.register(new SeekBarConfig(YouTubeSharedSettings.settingsNewIndicatorDays, 0, 30, 1, "", 1,
-                SharedSettingsStrings.INSTANCE::getMorphePlaybackInFeedsEntryOff, null));
+                SharedSettingsStrings.INSTANCE::getRevancedPlaybackInFeedsEntryOff, null));
     }
 }

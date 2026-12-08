@@ -37,7 +37,7 @@ public final class CustomSeekbarThumbPicker {
         Reseam.openFile(activity, List.of("image/*"), uri -> {
             String fileName = getFileName(activity, uri);
             if (fileName == null || !CustomSeekbarThumbPatch.importThumbFile(activity, uri)) {
-                Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getMorpheCustomSeekbarThumbFileInvalid());
+                Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedCustomSeekbarThumbFileInvalid());
                 return;
             }
             PlayerSeekbarSettings.customSeekbarThumbFile.setValue(fileName);
@@ -51,7 +51,7 @@ public final class CustomSeekbarThumbPicker {
     @Export
     public static String summary() {
         String fileName = PlayerSeekbarSettings.customSeekbarThumbFile.getValue();
-        return fileName.isEmpty() ? YouTubeSettingsStrings.INSTANCE.getMorpheCustomSeekbarThumbFileSummary() : fileName;
+        return fileName.isEmpty() ? YouTubeSettingsStrings.INSTANCE.getRevancedCustomSeekbarThumbFileSummary() : fileName;
     }
 
     /** Uses Morphe's file-name query locally because this fork has no CustomFontFilePreference. */

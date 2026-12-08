@@ -18,5 +18,7 @@ public final class LithoBridge {
         });
     }
     public static byte[] encodeElement(Object element) { return null; }
-    public static ByteBuffer flatBuffer(Object element) { return null; }
+    public record FlatElement(ByteBuffer buffer, int position) { }
+    public static ByteBuffer flatBuffer(Object element) { return element instanceof FlatElement flat ? flat.buffer() : null; }
+    public static int flatBufferPosition(Object element) { return element instanceof FlatElement flat ? flat.position() : -1; }
 }

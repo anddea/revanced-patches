@@ -16,6 +16,8 @@
 
 package app.morphe.patches.shared.misc.spoof
 
+import app.morphe.extension.shared.spoof.bindings.WebViewCheck
+import app.morphe.extension.shared.patches.bindings.PatchStatus
 import app.morphe.extension.shared.spoof.bindings.SpoofVideoStreamsPatch
 import app.morphe.extension.shared.spoof.bindings.StreamingDataFields
 import app.morphe.patches.shared.addInMorpheOrder
@@ -104,12 +106,18 @@ fun spoofVideoStreamsPatch(
     )
 
     execute {
-        addInMorpheOrder(mainActivityOnCreateFingerprint, setClientOrderToUse) { mainActivityOnCreateFingerprint.before { call(setClientOrderToUse) } }
+        addInMorpheOrder(mainActivityOnCreateFingerprint, setClientOrderToUse) {
+            mainActivityOnCreateFingerprint.before {
+                call(setClientOrderToUse)
+                WebViewCheck.showDialogIfNeeded(thisObject)
+            }
+        }
 
         // Also set the client order on Application init (Morphe a60a3b6),
         // so playback started without the main activity (widgets, etc.) uses the right clients.
         applicationInitFingerprint?.before { call(setClientOrderToUse) }
 
+        PatchStatus.MobileWebMediaRequest.target.alwaysReturn(true)
         SpoofVideoStreamsPatch.isPatchIncluded.target.alwaysReturn(true)
 
         // region Fetch streaming data.

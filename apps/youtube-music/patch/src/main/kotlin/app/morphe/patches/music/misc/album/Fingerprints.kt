@@ -1,6 +1,5 @@
 package app.morphe.patches.music.misc.album
 
-import app.morphe.patches.music.player.components.AUDIO_VIDEO_SWITCHER_TOGGLE_VIEW
 import app.morphe.patches.music.utils.resourceid.musicSnackbarActionColor
 import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.paramsLike
@@ -12,7 +11,6 @@ import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.method
 import app.reseam.patch.point
-import app.reseam.patch.types.MethodRef
 
 private const val AUDIO_VIDEO_SWITCH_SET_ON_CLICK_LISTENER =
     "/AudioVideoSwitcherToggleView;->setOnClickListener(Landroid/view/View${'$'}OnClickListener;)V"
@@ -21,7 +19,8 @@ internal val audioVideoSwitchToggleConstructorFingerprint = method("audioVideoSw
     exactFlags(AccessFlags.PUBLIC or AccessFlags.CONSTRUCTOR)
     returns("V")
     opcodeSequence(Opcode.INVOKE_DIRECT)
-    calls(MethodRef(AUDIO_VIDEO_SWITCHER_TOGGLE_VIEW, "setOnClickListener", "(Landroid/view/View${'$'}OnClickListener;)V"))
+    // The toggle moved from player to player.audiovideoswitcher.ui after 6.20.
+    callsMethod { descriptor.endsWith(AUDIO_VIDEO_SWITCH_SET_ON_CLICK_LISTENER) }
 }
 
 internal val audioVideoSwitchSetOnClickListener = audioVideoSwitchToggleConstructorFingerprint.point {

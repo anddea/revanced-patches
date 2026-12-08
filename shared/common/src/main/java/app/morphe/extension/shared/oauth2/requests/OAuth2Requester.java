@@ -120,7 +120,7 @@ public class OAuth2Requester {
 
     private static void clearAll(boolean clearedByUser) {
         if (!clearedByUser) {
-            Utils.showToastShort(SharedSettingsStrings.INSTANCE.getMorpheOauth2ToastInvalid());
+            Utils.showToastShort(SharedSettingsStrings.INSTANCE.getRevancedOauth2ToastInvalid());
         }
 
         synchronized (OAuth2Requester.class) {
@@ -130,7 +130,7 @@ public class OAuth2Requester {
             authorization = "";
         }
 
-        Utils.showToastShort(SharedSettingsStrings.INSTANCE.getMorpheOauth2ToastReset());
+        Utils.showToastShort(SharedSettingsStrings.INSTANCE.getRevancedOauth2ToastReset());
     }
 
     private static boolean isActivationCodeDataAvailable(ActivationCodeData activationCodeData) {
@@ -217,11 +217,11 @@ public class OAuth2Requester {
                     lastFetchedActivationCodeData = fetchedActivationCodeData;
                     return fetchedActivationCodeData;
                 }
-                handleConnectionError(SharedSettingsStrings.INSTANCE.morpheOauth2ConnectionFailureStatus(responseCode), null, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.revancedOauth2ConnectionFailureStatus(responseCode), null, true);
             } catch (SocketTimeoutException ex) {
-                handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureTimeout(), ex, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureTimeout(), ex, true);
             } catch (IOException ex) {
-                handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureGeneric(), ex, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureGeneric(), ex, true);
             } catch (Exception ex) {
                 Logger.printException(() -> "getActivationCodeData failure", ex);
             }
@@ -264,12 +264,12 @@ public class OAuth2Requester {
                         Logger.printDebug(() -> "getRefreshTokenData error:" + error);
                         if (error.equalsIgnoreCase("authorization_pending")) {
                             if (showErrorToastIfAccessNotApproved) {
-                                Utils.showToastLong(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureAuthNotApproved());
+                                Utils.showToastLong(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureAuthNotApproved());
                             }
                             return null;
                         }
 
-                        Utils.showToastLong(SharedSettingsStrings.INSTANCE.morpheOauth2ConnectionFailureAuthError(error));
+                        Utils.showToastLong(SharedSettingsStrings.INSTANCE.revancedOauth2ConnectionFailureAuthError(error));
                         return null;
                     }
 
@@ -278,11 +278,11 @@ public class OAuth2Requester {
                     lastFetchedAccessTokenData = fetchedAccessTokenData;
                     return fetchedAccessTokenData;
                 }
-                handleConnectionError(SharedSettingsStrings.INSTANCE.morpheOauth2ConnectionFailureStatus(responseCode), null, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.revancedOauth2ConnectionFailureStatus(responseCode), null, true);
             } catch (SocketTimeoutException ex) {
-                handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureTimeout(), ex, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureTimeout(), ex, true);
             } catch (IOException ex) {
-                handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureGeneric(), ex, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureGeneric(), ex, true);
             } catch (Exception ex) {
                 Logger.printException(() -> "getRefreshTokenData failure", ex);
             }
@@ -329,15 +329,15 @@ public class OAuth2Requester {
                 // In this case, a response code of 400 is returned
                 // Since the refresh token is no longer valid, all locally stored tokens are removed.
                 Logger.printDebug(() -> "Invalid token, clear all");
-                handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureStatus400(), null, true);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureStatus400(), null, true);
                 clearAll(false);
             } else {
-                handleConnectionError(SharedSettingsStrings.INSTANCE.morpheOauth2ConnectionFailureStatus(responseCode), null, showErrorToast);
+                handleConnectionError(SharedSettingsStrings.INSTANCE.revancedOauth2ConnectionFailureStatus(responseCode), null, showErrorToast);
             }
         } catch (SocketTimeoutException ex) {
-            handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureTimeout(), ex, showErrorToast);
+            handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureTimeout(), ex, showErrorToast);
         } catch (IOException ex) {
-            handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureGeneric(), ex, showErrorToast);
+            handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureGeneric(), ex, showErrorToast);
         } catch (Exception ex) {
             Logger.printException(() -> "updateAccessTokenData failure", ex);
         }
@@ -362,11 +362,11 @@ public class OAuth2Requester {
             if (responseCode == HTTP_STATUS_CODE_SUCCESS) {
                 return true;
             }
-            handleConnectionError(SharedSettingsStrings.INSTANCE.morpheOauth2ConnectionFailureStatus(responseCode), null, true);
+            handleConnectionError(SharedSettingsStrings.INSTANCE.revancedOauth2ConnectionFailureStatus(responseCode), null, true);
         } catch (SocketTimeoutException ex) {
-            handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureTimeout(), ex, true);
+            handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureTimeout(), ex, true);
         } catch (IOException ex) {
-            handleConnectionError(SharedSettingsStrings.INSTANCE.getMorpheOauth2ConnectionFailureGeneric(), ex, true);
+            handleConnectionError(SharedSettingsStrings.INSTANCE.getRevancedOauth2ConnectionFailureGeneric(), ex, true);
         } catch (Exception ex) {
             Logger.printException(() -> "revokeAccessToken failure", ex);
         }

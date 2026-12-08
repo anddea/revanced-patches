@@ -169,6 +169,10 @@ public final class ShortsButtonFilter extends Filter {
     private final StringFilterGroup subscribeButton;
     private final StringFilterGroup joinButton;
     private final StringFilterGroup pausedOverlayButtons;
+    private final StringFilterGroup lensPausedState;
+    private final ByteArrayFilterGroup pausedStateButtonElement = new ByteArrayFilterGroup(null, "button.e");
+    private static final String SHORTS_PAUSED_STATE_CAROUSEL_PATH = "|reel_carousel.";
+    private static final String SHORTS_PAUSED_STATE_SCROLLER_PATH_END = "|ScrollableContainerType|";
     private final StringFilterGroup metaPanelButton;
     private final ByteArrayFilterGroupList pausedOverlayButtonsGroupList = new ByteArrayFilterGroupList();
 
@@ -197,9 +201,11 @@ public final class ShortsButtonFilter extends Filter {
 
         pausedOverlayButtons = new StringFilterGroup(
                 null,
-                "lens_paused_state",
                 "shorts_paused_state"
         );
+
+        // Ported from Lavin: the standalone Lens pill has no child button path.
+        lensPausedState = new StringFilterGroup(null, "lens_paused_state");
 
         StringFilterGroup channelBar = new StringFilterGroup(
                 ShortsPlayerComponentsSettings.hideShortsChannelBar,
@@ -330,7 +336,7 @@ public final class ShortsButtonFilter extends Filter {
         if (IS_20_22_OR_GREATER) {
             addPathCallbacks(
                     suggestedAction, joinButton, subscribeButton, metaPanelButton,
-                    pausedOverlayButtons, autoDubbedLabel, channelBar, videoLinkLabel,
+                    pausedOverlayButtons, lensPausedState, autoDubbedLabel, channelBar, videoLinkLabel,
                     videoTitle, reelSoundMetadata, infoPanel, liveHeader, livePreview,
                     previewComment, soundButton, stickers, likeButton, saveButton, shortsCommentsPanel,
                     likeFountain, shortsActionBar
@@ -338,7 +344,7 @@ public final class ShortsButtonFilter extends Filter {
         } else {
             addPathCallbacks(
                     suggestedAction, actionButton, joinButton, subscribeButton, metaPanelButton,
-                    pausedOverlayButtons, autoDubbedLabel, channelBar, videoLinkLabel,
+                    pausedOverlayButtons, lensPausedState, autoDubbedLabel, channelBar, videoLinkLabel,
                     videoTitle, reelSoundMetadata, infoPanel, liveHeader, livePreview,
                     previewComment, soundButton, stickers, likeButton, saveButton, shortsCommentsPanel,
                     likeFountain, shortsActionBar
@@ -395,11 +401,21 @@ public final class ShortsButtonFilter extends Filter {
         //
         pausedOverlayButtonsGroupList.addAll(
                 new ByteArrayFilterGroup(
+                        ShortsPlayerComponentsSettings.hideShortsLensButton,
+                        "id.ui.shorts_paused_state.lens_button",
+                        "yt_outline_google_lens_",
+                        "yt_outline_experimental_google_lens_",
+                        "yt_outline_lens_"
+                ),
+                new ByteArrayFilterGroup(
                         ShortsPlayerComponentsSettings.hideShortsTrendsButton,
+                        "id.ui.shorts_paused_state.trends_button",
+                        "yt_outline_experimental_trending_",
                         "yt_outline_fire_"
                 ),
                 new ByteArrayFilterGroup(
                         ShortsPlayerComponentsSettings.hideShortsShoppingButton,
+                        "yt_outline_experimental_bag_",
                         "yt_outline_bag_"
                 )
         );
@@ -482,6 +498,41 @@ public final class ShortsButtonFilter extends Filter {
                 && shortsActionButtonGroupList.check(buttonIdentity).isFiltered();
     }
 
+    // Adapted from lavinhoque33 (Lavin), 2026: retain neighboring paused overlay buttons.
+    private static boolean isPausedStateScrollerPath(String path) {
+        return StringUtils.contains(path, SHORTS_PAUSED_STATE_CAROUSEL_PATH)
+                && StringUtils.endsWith(path, SHORTS_PAUSED_STATE_SCROLLER_PATH_END);
+    }
+
+    /**
+     * One element of the scroller holds the buffer of every button, and filtering it hides the whole row.
+     * Only the buffer of a single button, which has one button element, is searched.
+     */
+    private boolean holdsOnePausedStateButton(byte[] bytes) {
+        int first = pausedStateButtonElement.check(bytes).getMatchedIndex();
+
+        return first >= 0 && pausedStateButtonElement.check(bytes, first + 1).getMatchedIndex() < 0;
+    }
+
+    private boolean isPausedStateFiltered(String path, byte[] buffer) {
+        if (ShortsPlayerComponentsSettings.hideShortsPausedOverlayButtons.getValue()) {
+            return true;
+        }
+
+        if (StringUtils.contains(path, SHORTS_PAUSED_STATE_BUTTON_PATH)) {
+            return pausedOverlayButtonsGroupList.check(buffer).isFiltered();
+        }
+
+        // The elements inside a button are already covered by the button.
+        if (!isPausedStateScrollerPath(path)) {
+            return false;
+        }
+
+        byte[] bytes = buffer;
+
+        return holdsOnePausedStateButton(bytes) && pausedOverlayButtonsGroupList.check(bytes).isFiltered();
+    }
+
     @Override
     public boolean isFiltered(String path, String identifier, String allValue, byte[] buffer,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
@@ -518,13 +569,13 @@ public final class ShortsButtonFilter extends Filter {
             return suggestedActionsGroupList.check(buffer).isFiltered();
         }
 
+        if (matchedGroup == lensPausedState) {
+            return ShortsPlayerComponentsSettings.hideShortsLensButton.getValue()
+                    || ShortsPlayerComponentsSettings.hideShortsPausedOverlayButtons.getValue();
+        }
+
         if (matchedGroup == pausedOverlayButtons) {
-            if (ShortsPlayerComponentsSettings.hideShortsPausedOverlayButtons.getValue()) {
-                return true;
-            } else if (StringUtils.contains(path, SHORTS_PAUSED_STATE_BUTTON_PATH)) {
-                return pausedOverlayButtonsGroupList.check(buffer).isFiltered();
-            }
-            return false;
+            return isPausedStateFiltered(path, buffer);
         }
 
         return true;
@@ -561,13 +612,13 @@ public final class ShortsButtonFilter extends Filter {
             return suggestedActionsGroupList.check(buffer).isFiltered();
         }
 
+        if (matchedGroup == lensPausedState) {
+            return ShortsPlayerComponentsSettings.hideShortsLensButton.getValue()
+                    || ShortsPlayerComponentsSettings.hideShortsPausedOverlayButtons.getValue();
+        }
+
         if (matchedGroup == pausedOverlayButtons) {
-            if (ShortsPlayerComponentsSettings.hideShortsPausedOverlayButtons.getValue()) {
-                return true;
-            } else if (StringUtils.contains(path, SHORTS_PAUSED_STATE_BUTTON_PATH)) {
-                return pausedOverlayButtonsGroupList.check(buffer).isFiltered();
-            }
-            return false;
+            return isPausedStateFiltered(path, buffer);
         }
 
         return true;

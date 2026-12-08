@@ -16,3 +16,7 @@ external fun encodeElement(element: Any?): ByteArray?
 
 @Export
 external fun flatBuffer(element: Any?): ByteBuffer?
+
+/** Table position within the shared FlatBuffer backing allocation, or -1 when unavailable. */
+@Export
+external fun flatBufferPosition(element: Any?): Int

@@ -43,6 +43,19 @@ public class SabrMediaRequestTest {
         assertArrayEquals(original, SabrRequestBody.replaceClientInfo(original, new byte[]{9}));
     }
 
+    @Test public void webSessionAddsMissingConfigAndStreamerContext() throws Exception {
+        byte[] original = message(4, new byte[]{1, 2, 3});
+        byte[] result = SabrRequestBody.replaceClientInfo(original, new byte[]{6}, new byte[]{7},
+                new SabrContexts.ToSend(List.of(new byte[]{8}), List.of(13)), new byte[]{9});
+        assertArrayEquals(new byte[]{1, 2, 3}, SabrRequestBody.readMessageField(result, 4));
+        assertArrayEquals(new byte[]{9}, SabrRequestBody.readMessageField(result, 5));
+        byte[] context = SabrRequestBody.readMessageField(result, 19);
+        assertNotNull(context);
+        assertArrayEquals(new byte[]{6}, SabrRequestBody.readMessageField(context, 1));
+        assertArrayEquals(new byte[]{7}, SabrRequestBody.readMessageField(context, 2));
+        assertArrayEquals(new byte[]{8}, SabrRequestBody.readMessageField(context, 5));
+    }
+
     @Test public void responseCanSplitAtEveryBoundaryWithoutMovingNativeBuffers() {
         byte[] response = {21, 3, 1, 2, 3, 58, 2, 8, 3};
         for (int split = 0; split <= response.length; split++) {

@@ -374,7 +374,7 @@ public final class MwebSignIn {
     private static void onSignInExpired() {
         Logger.printDebug(() -> "Mobile Web sign in is no longer valid");
         clearAll();
-        Utils.showToastLong(SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebToastExpired());
+        Utils.showToastLong(SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebToastExpired());
     }
 
     /**
@@ -400,7 +400,7 @@ public final class MwebSignIn {
             });
         }
         clearAll();
-        Utils.showToastShort(SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebToastSignedOut());
+        Utils.showToastShort(SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebToastSignedOut());
     }
 
     private static void clearAll() {
@@ -425,7 +425,7 @@ public final class MwebSignIn {
      * Removes the cookies sent to a url, without the cookies of other sites the app may have.
      * Cookies cannot be removed by domain, so each one is replaced with an expired cookie.
      */
-    private static void removeCookies(CookieManager cookieManager, String url) {
+    public static void removeCookies(CookieManager cookieManager, String url) {
         String cookies = cookieManager.getCookie(url);
         if (cookies == null) {
             return;

@@ -107,6 +107,9 @@ public abstract class Filter {
         return false;
     }
 
+    /** Request only this FlatBuffer table's data for legacy paths that need row isolation. */
+    public boolean useScopedFlatBufferInLegacyBridge(String path) { return false; }
+
     /** Use the current element's buffer instead of the last parser's buffer on legacy YouTube. */
     public boolean useDirectBufferInLegacyBridge() {
         return false;

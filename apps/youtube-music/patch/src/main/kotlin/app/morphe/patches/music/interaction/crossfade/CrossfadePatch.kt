@@ -166,7 +166,7 @@ val crossfadePatch = patch(MusicPatchStrings.trackCrossfade) {
             "session_control",
             "about",
         ).forEach {
-            rows.add(CategoryType.PLAYER, "morphe_music_crossfade_$it", MusicPatchStrings.trackCrossfadeSection)
+            rows.add(CategoryType.PLAYER, "revanced_music_crossfade_$it", MusicPatchStrings.trackCrossfadeSection)
         }
         onView(PlayerSettings.crossfadeCurvePreview) { returnValue(CrossfadeCurvePreview.create(context)) }
         onAction(PlayerSettings.crossfadeAbout) { CrossfadeAboutDialog.show(activity) }
@@ -1112,7 +1112,8 @@ private fun PatchRuntime.suppressCollectorRelease(lctrType: String, cgdType: Str
             between.any { it.opcode == Opcode.NEW_INSTANCE } &&
                 between.any { b ->
                     b.opcode == Opcode.INVOKE_DIRECT && b.methodRef?.let {
-                        it.name == "<init>" && it.parameterTypes == listOf(OBJECT_TYPE, "I")
+                        it.name == "<init>" && (it.parameterTypes == listOf(OBJECT_TYPE, "I") ||
+                            it.parameterTypes == listOf(OBJECT_TYPE, "I", "[B"))
                     } == true
                 }
         }

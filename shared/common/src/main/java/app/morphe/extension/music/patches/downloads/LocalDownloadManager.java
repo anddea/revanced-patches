@@ -58,7 +58,7 @@ import app.reseam.runtime.Export;
 /** Downloads the already resolved InnerTube audio stream without leaving YouTube Music. */
 public final class LocalDownloadManager {
 
-    private static final String DOWNLOAD_CHANNEL = "morphe_audio_downloads";
+    private static final String DOWNLOAD_CHANNEL = "revanced_audio_downloads";
     private static final String USER_AGENT =
             "com.google.android.youtube/19.47.53 (Linux; U; Android 14) gzip";
 
@@ -107,28 +107,28 @@ public final class LocalDownloadManager {
     /** Must be called from the main thread. Resolution and downloading happen in background. */
     public static void enqueue(String videoId) {
         if (!VIDEO_ID.matcher(videoId).matches()) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsUnknownTrack());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsUnknownTrack());
             return;
         }
         if (!NativeDownloads.ensureStoragePermission()) return;
         if (ACTIVE_DOWNLOADS.containsKey(videoId)) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsAlreadyRunning());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsAlreadyRunning());
             return;
         }
         Utils.submitOnBackgroundThread(() -> {
             try {
                 NativeDownloads.migrateLegacy();
                 if (NativeAudioStore.find(videoId) != null) {
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsAlreadySaved());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsAlreadySaved());
                     return null;
                 }
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsStarted());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsStarted());
                 download(videoId);
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsComplete());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsComplete());
                 NativePlaylistStore.refreshUnsortedLater(); // list the new single.
             } catch (Exception ex) {
                 Logger.printException(() -> "Local audio download failed: " + videoId, ex);
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsFailed());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsFailed());
             }
             return null;
         });
@@ -170,7 +170,7 @@ public final class LocalDownloadManager {
             AudioTagger.Tags tags = TrackMetadata.resolve(videoId, title, artist, resolved.details());
             title = tags.title;
             awaitNotificationSlot();
-            showDownloadNotification(videoId, title, 0, true, MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsStarting());
+            showDownloadNotification(videoId, title, 0, true, MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsStarting());
             Format format;
             while (true) {
                 format = resolved.format();
@@ -197,11 +197,11 @@ public final class LocalDownloadManager {
             Uri uri = NativeAudioStore.finish(videoId, destination);
             destination = null;
             awaitNotificationSlot();
-            showDownloadNotification(videoId, title, 100, false, MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsComplete());
+            showDownloadNotification(videoId, title, 100, false, MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsComplete());
             return uri;
         } catch (Exception ex) {
             awaitNotificationSlot();
-            showDownloadNotification(videoId, title, 0, false, MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsFailed());
+            showDownloadNotification(videoId, title, 0, false, MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsFailed());
             throw ex;
         } finally {
             if (destination != null) NativeAudioStore.abort(destination);
@@ -318,7 +318,7 @@ public final class LocalDownloadManager {
             if (!canPostProgress()) return;
             int percent = (int) Math.min(99, bytes * 100 / totalLength);
             showDownloadNotification(videoId, title, percent, true,
-                    MusicSettingsStrings.INSTANCE.morpheMusicDownloadsProgress(String.valueOf(percent)));
+                    MusicSettingsStrings.INSTANCE.revancedMusicDownloadsProgress(String.valueOf(percent)));
         };
 
         // Short files keep the original equal split, longer ones use ranges below the throttle.
@@ -556,7 +556,7 @@ public final class LocalDownloadManager {
         if (manager == null) return;
 
         manager.createNotificationChannel(new NotificationChannel(DOWNLOAD_CHANNEL,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicDownloadsNotificationChannel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicDownloadsNotificationChannel(),
                 NotificationManager.IMPORTANCE_LOW));
 
         Notification.Builder builder = new Notification.Builder(context, DOWNLOAD_CHANNEL);

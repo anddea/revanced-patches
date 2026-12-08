@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Mutassa a Cast eszközöket hirdetések nélkül a Cast menüben</string>
+    <string name="ad_free_cast_menu_summary">Másodjára listázza a hálózat Cast eszközeit a Cast menüben, \"(hirdetések nélkül)\" megjelöléssel. Egy eszköz kiválasztásával a videó hirdetések nélkül, ezen a telefonon keresztül fut le</string>
     <string name="ads_channel_whitelist">Csatorna hirdetési fehérlistája</string>
     <string name="advanced_video_quality_menu">Nyissa meg a fejlett minőség menüt</string>
     <string name="advanced_video_quality_menu_summary">A speciális videóminőség menü látható</string>
@@ -125,6 +127,8 @@ Korlátozás: Előfordulhat, hogy az eszköztár Vissza gombja nem működik"</s
     <string name="change_youtube_header_summary">A prémium fejléc van engedélyezve</string>
     <string name="change_youtube_header_summary_off">"Az általános fejléc van engedélyezve"</string>
     <string name="change_youtube_header_summary_on">"A prémium fejléc van engedélyezve"</string>
+    <string name="codecs">Videókódolók</string>
+    <string name="codecs_summary">A újabb kódolók jobb minőséget és nagyobb felbontást biztosítanak, de a régebbi Cast eszközök esetleg nem tudják lejátszani őket</string>
     <string name="copy_comments">Hozzászólások másolása</string>
     <string name="copy_comments_summary">Tartsd lenyomva a hozzászólást a másoláshoz</string>
     <string name="copy_select_text">Leírások és bejegyzések szövegének kijelölése</string>
@@ -1685,161 +1689,6 @@ A minilejátszó jobbra vagy balra húzható a képernyőn"</string>
     <string name="miniplayer_type_tablet">Autóipari</string>
     <string name="miniplayer_width_dip">Alapértelmezett méret</string>
     <string name="miniplayer_width_dip_summary">Beállítja a kezdeti képernyőméretet, pixelben</string>
-    <string name="morphe_ads_channel_whitelist_title">"Csatorna hirdetési fehérlistája"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Ez a csatorna már szerepel az AiSList tiltólistáján"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Ez a csatorna már szerepel az AiSList figyelmeztetőlistáján"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Jelentés"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Küldd el a(z) <xliff:g id="arg1">%1$s</xliff:g> csatornát az AiSListnek, bizonyítékként ezt a videót használva?\n\nCsak azokat a csatornákat jelentsd, amelyek:\n• Fő tartalomként AI-hangokat, AI-vizuális elemeket, AI-forgatókönyveket vagy AI-zenét használnak\n• AI-eszközökkel és kevés emberi munkával tömegesen gyártanak tartalmat\n\nNe jelents olyan csatornákat, amelyek csak az AI-ról beszélnek, vagy csak a videóik egyes részeihez használnak AI-t\n\nA jelentések nyilvánosak, és felülvizsgálják őket, mielőtt egy csatorna felkerül a listára. Eltávolítás csak GitHubon keresztül lehetséges"</string>
-    <string name="morphe_aislist_submit_failed">"A jelentés elküldése nem sikerült, ellenőrizd a kapcsolatot"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Nem található a videó csatornája"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"Az AiSList nem tudta elmenteni a jelentést, próbáld újra később"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Túl sok jelentést küldtek, próbáld újra később"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"Az AiSList elutasította a jelentést"</string>
-    <string name="morphe_aislist_submit_no_username">"A csatornák jelentéséhez adj meg egy beküldőnevet az AI-csatornaszűrő beállításaiban"</string>
-    <string name="morphe_aislist_submit_resolving">"Csatorna keresése…"</string>
-    <string name="morphe_aislist_submit_success">"Csatorna jelentve, felülvizsgálatra vár"</string>
-    <string name="morphe_aislist_submit_title">"AI-csatorna jelentése"</string>
-    <string name="morphe_app_refresh_rate_default">"Alapértelmezett"</string>
-    <string name="morphe_caption_block_translation_failed">"Néhány feliratfordítás nem érhető el. A rendelkezésre álló feliratok jelennek meg"</string>
-    <string name="morphe_caption_blocks_too_large">"Mindkét feliratnyelv nem fér bele ebbe a lejátszóba. Az elsődleges nyelv jelenik meg"</string>
-    <string name="morphe_copy_comments_success">"A hozzászólás a vágólapra lett másolva"</string>
-    <string name="morphe_copy_select_text_copy_all">"Összes másolása"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Szöveg kijelölése"</string>
-    <string name="morphe_copy_select_text_success">"Szöveg a vágólapra másolva"</string>
-    <string name="morphe_copy_video_title_success">"A videó címe a vágólapra lett másolva"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"A kiválasztott fájl nem egy támogatott kép"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Egyéni keresősáv jelző kép nem található"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Válasszon egy képet vagy egy animált GIF-et a készülék tárolójából"</string>
-    <string name="morphe_dearrow_account_connection_failure">"A fiókadatok átmenetileg nem érhetők el"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Ön &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; bélyegképet küldött be"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Koppintson ide a bélyegképek megtekintéséhez"</string>
-    <string name="morphe_dearrow_account_titles">"Ön &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; címet küldött be"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Koppintson ide a címek megtekintéséhez"</string>
-    <string name="morphe_dearrow_account_username_change">"Koppintson ide a felhasználónév módosításához. A felhasználónév megegyezik a SponsorBlock-on használt névvel"</string>
-    <string name="morphe_dearrow_account_username_change_error">"A felhasználónév nem módosítható: állapot: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"A DeArrow átmenetileg nem érhető el (állapotkód: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"A DeArrow átmenetileg nem érhető el"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Beküldjük a <xliff:g id="arg1">%1$s</xliff:g> időpontjánki képkockát bélyegképként?"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"A videó lejátszása berlangsung. A látható képkocka beküldéséhez először állítsa meg a videót"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Negatív szavazat beküldve a DeArrow-nak"</string>
-    <string name="morphe_dearrow_vote_failed_code">"A szavazás nem küldhető el (állapítókód: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"A szavazás nem küldhető el. Ellenőrizze a kapcsolatát, majd próbálja újra"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Ez zárolva van, és csak VIP felhasználók szavazhatnak ellene"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"A videóra leadott szavazás még folyamatban van. Próbálja újra egy pillanattal később"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"A DeArrow nem fogadta el a szavazást: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Nem sikerült betölteni a videó címeit és bélyegképeit"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> mp"</string>
-    <string name="morphe_dearrow_vote_loading">"Betöltés…"</string>
-    <string name="morphe_dearrow_vote_locked">"Zárolva"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Új bélyegkép"</string>
-    <string name="morphe_dearrow_vote_new_title">"Új cím"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Írjon egy címet"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Még nincsenek címek. Küldj be egy címet, hogy legyél az első"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Eredeti indexkép"</string>
-    <string name="morphe_dearrow_vote_original_title">"Eredeti cím"</string>
-    <string name="morphe_dearrow_vote_score">"Pontszám: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Beküldés"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Kép a <xliff:g id="arg1">%1$s</xliff:g> időpontban"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Bélyegképek"</string>
-    <string name="morphe_dearrow_vote_titles">"Címek"</string>
-    <string name="morphe_dearrow_vote_unverified">"Nem ellenőrzött"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Szavazat beküldve a DeArrow-nak"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Mentett push értesítések törölve"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Mentett push értesítések: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Sikertelen push értesítések exportálása"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Push értesítések sikeresen exportálva"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Nem található mentett push értesítés"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Mentett push értesítések exportálása"</string>
-    <string name="morphe_dual_captions_enabled_title">"Kétnyelvű feliratok"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"Előfordulhat, hogy az \'Élő közvetítés DVR-időtartamának bővítése\' nem érhető el\n\nA javításhoz kapcsold be a \'Videóstreamek meghamisítása\' opciót, és módosítsd az \'Alapértelmezett kliens\' értékét a következőre: \'TV Simply\' vagy \'visionOS\'"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Lehetővé teszi élő adások visszatekerését a múltba maximum 7 nappal"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Ha nem működik, próbálja meg kényszerűen leállítani a MicroG-t"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Engedélyezzen egy szűrőt a csatornák betöltéséhez"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Csatornák betöltése…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Kezdőlap: <xliff:g id="arg1">%1$s</xliff:g>\n• Keresés: <xliff:g id="arg2">%2$s</xliff:g>\n• Összesen: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Visszaállítsam az elmúlt 24 óra számlálóját?"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Visszaállítja az összes idő alatti számlálót?"</string>
-    <string name="morphe_live_chat_translate_copied">"Üzenet másolva a vágólapra"</string>
-    <string name="morphe_livestream_dvr_not_available">"Előfordulhat, hogy az \'Élő közvetítés DVR engedélyezése\' nem érhető el\n\nA javításhoz kapcsold be a \'Videóstreamek meghamisítása\' opciót, és módosítsd az \'Alapértelmezett kliens\' értékét a következőre: \'TV Simply\' vagy \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"Lehetővé teszi a keresést minden élő streamen, még azoknál is, amelyek normál esetben korlátozzák azt"</string>
-    <string name="morphe_music_package_name">A zenelejátszó csomag neve</string>
-    <string name="morphe_music_package_name_summary">A telepített zenelejátszó csomag neve</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Gombtávolság"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Megjelenített gombok: <xliff:g id="arg1">%1$d</xliff:g> a <xliff:g id="arg2">%2$d</xliff:g>-ből"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Magasság"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Üveg navigációs sáv mérete"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Maximális szélesség"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Ezt a stílust nem támogatja az eszköz vagy a YouTube-verzió, ami elrendezési hibákat vagy összeomlást okozhat"</string>
-    <string name="morphe_pip_button_flyout_name">"Váltás kép a képben módra"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Ki"</string>
-    <string name="morphe_post_image_download_failed">"A kép letöltése nem sikerült"</string>
-    <string name="morphe_post_image_download_flyout">"Képek letöltése"</string>
-    <string name="morphe_post_image_download_flyout_single">"Kép letöltése"</string>
-    <string name="morphe_post_image_download_not_found">"Ebben a bejegyzésben nem található kép"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> kép mentve a <xliff:g id="arg2">%2$s</xliff:g> mappába"</string>
-    <string name="morphe_post_image_download_saved_single">"Kép mentve a <xliff:g id="arg1">%1$s</xliff:g> mappába"</string>
-    <string name="morphe_post_image_download_started">"<xliff:g id="arg1">%1$s</xliff:g> kép letöltése…"</string>
-    <string name="morphe_post_image_download_started_single">"Kép letöltése…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Automatikusan választ egy feliratnyelvet minden videóhoz"</string>
-    <string name="morphe_preferred_caption_language_title">"Feliratok előnyben részesített nyelve"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Nem jelentkezett be"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"Nincs videóazonosító"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Ez a funkció nem működik a 24/7-es élő közvetítésekkel és más, „mindig bekapcsolt” közvetítésekkel"</string>
-    <string name="morphe_restore_original_titles_loading">"Cím betöltése…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Ez a videó már mentve van a „Később megnézem” lejátszási listára"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"A videó nem menthető a „Később megnézem” lejátszási listára"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Mentés későbbre"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"A videó sikeresen mentve a „Később megnézem” lejátszási listára"</string>
-    <string name="morphe_search_comments_applied">"Módosítsa a rendezési sorrendet, vagy nyissa újra a hozzászólásokat a kereséshez"</string>
-    <string name="morphe_search_comments_clear">"Törlés"</string>
-    <string name="morphe_search_comments_cleared">"Keresés törölve. Módosítsa a rendezési sorrendet, vagy nyissa újra a hozzászólásokat az összes hozzászólás megjelenítéséhez"</string>
-    <string name="morphe_search_comments_hint">"Keresett szavak"</string>
-    <string name="morphe_search_comments_title">"Hozzászólások keresése"</string>
-    <string name="morphe_secondary_caption_language_summary">"Megjelenít egy második nyelvet a feliratokkal, és hozzáad egy Kétnyelvű feliratok kapcsolót a feliratmenühöz"</string>
-    <string name="morphe_secondary_caption_language_title">"Másodlagos feliratnyelv"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Legtöbbször újrajátszott"</string>
-    <string name="morphe_shorts_download_flyout_title">"Letöltés"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• A lejátszás 1 másodperccel korábban érhet véget"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• Ha a deobfuszkálás sikertelen, a lejátszás is megbomolhat"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• Hiányzik a „Hangsáv” menü"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Nincs AV1 videokodek"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Eredeti hang kényszerítése nem érhető el"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• 360° VR merőleges mód nem elérhető"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Stabil hangerő nem elérhető"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Az Android VR-be való bejelentkezés szükséges"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Ennek a beállításnak az engedélyezése szoftveres AV1 dekódolást használhat\n\nAz AV1-es videólejátszás akadozhat vagy képkockákat ejthet"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Jelenleg az \'Android VR\' fiókba van bejelentkezve"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Kijelentkezés"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Ennek a beállításnak a kikapcsolása lejátszási problémákat okozhat"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Korlátozás: A klasszikus elrendezések visszatérnek a régi stílusú „További videók” egybevonásához"</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Ha ez a beállítás ki van kapcsolva, akkor a régebbi videóknál nem jelenik meg videóminőségi opció"</string>
-    <string name="morphe_vot_caption_language_title">"Nyelv"</string>
-    <string name="morphe_vot_cost_free">"Ingyenes"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> dollár 100 videóóra esetén"</string>
-    <string name="morphe_vot_enabled_title">"Hangfelirat hangos felolvasása"</string>
-    <string name="morphe_vot_export_api_key_warning">"A beállításaid tartalmaznak egy OpenRouter API kulcsot\n\nA API kulcsodat soha nem szabad megosztani. Bárki, akinek hozzáférése van hozzá, felhasználhatja az OpenRouter jóváírásaidat"</string>
-    <string name="morphe_vot_http_error_message">"A fordításszolgáltatás HTTP hibát (<xliff:g id="arg1">%1$s</xliff:g>) adott vissza. Az IP-címe valószínűleg korlátozva lett legfeljebb 24 órára\n\nA fordítások folytatásához váltson másik fordításszolgáltatót a beállításokban, vagy használjon VPN-t"</string>
-    <string name="morphe_vot_http_error_title">"A fordítás nem elérhető"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Maximális beszédsebesség"</string>
-    <string name="morphe_vot_mymemory_error">"A MyMemory fordítása sikertelen (állapot <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Kimerítette a mai ingyenes MyMemory fordítási kvótát (5000 karakter). Adjon meg egy MyMemory e-mail címet a beállításokban a napi korlát 50000 karakterre emeléséhez, vagy váltson másik fordításszolgáltatót"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Kimerítette a mai MyMemory fordítási kvótát (50000 karakter). Váltson másik fordításszolgáltatót, vagy próbálkozzon holnap"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Következő elérhető: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"A MyMemory napi limite elérése"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Az OpenRouter jóváírásának limite elérése. Töltse fel egyenlegét vagy növelje a kulcs költési limitjét az OpenRouter.ai oldalon"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Az OpenRouter jóváírásának limite elérése"</string>
-    <string name="morphe_vot_openrouter_error">"Az OpenRouter fordítása sikertelen (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"OpenRouter modell"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Adja meg az OpenRouter API kulcsát a beállításokban, mielőtt kiválasztja ezt a szolgáltatót"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"Az OpenRouter nincs konfigurálva"</string>
-    <string name="morphe_vot_openrouter_open_website">"Nyissa meg az OpenRouter.ai oldalt"</string>
-    <string name="morphe_vot_translation_service_title">"Fordítási szolgáltató"</string>
-    <string name="morphe_vot_tts_system">"Rendszer"</string>
-    <string name="morphe_vot_tts_voice_type">"Hang"</string>
-    <string name="morphe_vot_voice_gender_female">"Női"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Többnyelvű női"</string>
-    <string name="morphe_vot_voice_gender_male">"Férfi"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Többnyelvű férfi"</string>
     <string name="navigation_bar_animations">Navigációs sáv animációinak engedélyezése</string>
     <string name="navigation_bar_animations_summary">Animálja az átmeneteket a lapok között váltáskor</string>
     <string name="navigation_bar_glass">Üveg navigációs sáv engedélyezése</string>
@@ -1940,21 +1789,19 @@ Információ:
     <string name="override_video_download_button_summary_on">"Az eredeti videó letöltése gomb megnyitja a külső letöltőt"</string>
     <string name="override_youtube_music_buttons">A YouTube Music gombok felülbírálása</string>
     <string name="override_youtube_music_buttons_summary">A kívánt zenealkalmazást nyitja meg az alapértelmezett YouTube Music alkalmazás helyett</string>
-    <string name="page_morphe_captions_screen_summary">A feliratok automatikus fordításának és a feliratok cookie-jainak kezelése</string>
-    <string name="page_morphe_captions_screen_title">Feliratok</string>
-    <string name="page_morphe_explore_menu_screen_summary">Válaszd ki, mely elemek jelenjenek meg a felfedezés menüben</string>
-    <string name="page_morphe_explore_menu_screen_title">Felfedezés menü</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Rejtse el a csatornákból származó videókat, amelyeket az AiSList közösség AI-generált tartalomként jelölt meg</string>
-    <string name="page_morphe_hide_aislist_screen_title">AI csatornaszűrő</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Fordítsa az élő csevegés és az élő csevegés lejátszási üzeneteit</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Élő csevegés fordítása</string>
-    <string name="page_morphe_post_buttons_screen_summary">Válassza ki a közösségi bejegyzések alatti gombok elrendezését, és azt, hogy mely gombokat rejtsük el</string>
-    <string name="page_morphe_post_buttons_screen_title">Bejegyzés gombjai</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Kliens-videófolyamok hamisítása a lejátszási problémák megelőzése érdekében</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Videófolyamok hamisítása</string>
+    <string name="page_revanced_captions_screen_summary">A feliratok automatikus fordításának és a feliratok cookie-jainak kezelése</string>
+    <string name="page_revanced_captions_screen_title">Feliratok</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Egyedi szűrő</string>
+    <string name="page_revanced_explore_menu_screen_summary">Válaszd ki, mely elemek jelenjenek meg a felfedezés menüben</string>
+    <string name="page_revanced_explore_menu_screen_title">Felfedezés menü</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Rejtse el a csatornákból származó videókat, amelyeket az AiSList közösség AI-generált tartalomként jelölt meg</string>
+    <string name="page_revanced_hide_aislist_screen_title">AI csatornaszűrő</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Fordítsa az élő csevegés és az élő csevegés lejátszási üzeneteit</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Élő csevegés fordítása</string>
     <string name="page_revanced_overlay_button_vot_title">"Hangfelirat hangos felolvasása"</string>
+    <string name="page_revanced_post_buttons_screen_summary">Válassza ki a közösségi bejegyzések alatti gombok elrendezését, és azt, hogy mely gombokat rejtsük el</string>
+    <string name="page_revanced_post_buttons_screen_title">Bejegyzés gombjai</string>
     <string name="page_revanced_preference_category_action_buttons">Művelet gombok</string>
     <string name="page_revanced_preference_category_patch_information">Patch információ</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Elemek elrejtése vagy megjelenítése a fiók menüben és a Te fülön</string>
@@ -2018,6 +1865,8 @@ Információ:
     <string name="page_revanced_preference_screen_video_title">Videó</string>
     <string name="page_revanced_preference_screen_watch_history_summary">A megtekintési előzményekhez kapcsolódó beállítások módosítása</string>
     <string name="page_revanced_preference_screen_watch_history_title">Megtekintési előzmények</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Kliens-videófolyamok hamisítása a lejátszási problémák megelőzése érdekében</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Videófolyamok hamisítása</string>
     <string name="patch_information_translations">"Fordítások"</string>
     <string name="patched_date">Patchelés dátuma</string>
     <string name="patches_excluded"><font color="#EA4335">Kizárva</font></string>
@@ -2051,7 +1900,9 @@ Információ:
     <string name="preferred_caption_language">Feliratok előnyben részesített nyelve</string>
     <string name="preferred_caption_language_dialog">Feliratok előnyben részesített nyelve</string>
     <string name="preferred_caption_language_summary">Automatikusan választ egy feliratnyelvet minden videóhoz</string>
+    <string name="quality">Videóminőség</string>
     <string name="quality_auto">"Automatikus"</string>
+    <string name="quality_summary">A legmagasabb minőség kerül továbbításra a Cast eszközre. Lassú hálózat esetén alacsonyabb minőségeket játszik</string>
     <string name="quick_actions_top_margin">Gyors műveletek felső margója</string>
     <string name="quick_actions_top_margin_summary">Állítsa be a gyors műveletek sáv felső margóját (0-32 dp)</string>
     <string name="reload_video">Videó újraindítás gomb megjelenítése</string>
@@ -2107,6 +1958,8 @@ Infó:
     <string name="replace_time_stamp_action_summary">Érintse meg a lejátszási sebesség vagy a videóminőség felugró menüjének megnyitásához</string>
     <string name="replace_time_stamp_action_summary_off">"Érintse meg a hátralévő időért"</string>
     <string name="replace_time_stamp_action_summary_on">"Érintse meg a lejátszási sebesség vagy a videóminőség felugró menüjének megnyitásához"</string>
+    <string name="restore_old_behavior">Régi Cast-viselkedés visszaállítása</string>
+    <string name="restore_old_behavior_summary">A Cast-menet kapcsolódva marad egy másik videó kiválasztásakor vagy a lejátszó bezárásakor, így a videók tovább futnak a TV-n</string>
     <string name="restore_old_player_buttons">Régi lejátszó gomb stílusának visszaállítása</string>
     <string name="restore_old_player_buttons_summary">A videólejátszó vezérlőgombok régi, keskenyebb stílusához való visszatérés</string>
     <string name="restore_old_settings_menus">Régi YouTube beállításképernyő visszaállítása</string>
@@ -2117,7 +1970,43 @@ Infó:
 Nincs margó a lejátszó tetején és alján"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"A régi lejátszó felülete nincs használatban"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"A régi lejátszó felület van használva\nNincs margó a lejátszó tetején és alján"</string>
+    <string name="revanced_ads_channel_whitelist_title">"Csatorna hirdetési fehérlistája"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Ez a csatorna már szerepel az AiSList tiltólistáján"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Ez a csatorna már szerepel az AiSList figyelmeztetőlistáján"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Jelentés"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Küldd el a(z) <xliff:g id="arg1">%1$s</xliff:g> csatornát az AiSListnek, bizonyítékként ezt a videót használva?\n\nCsak azokat a csatornákat jelentsd, amelyek:\n• Fő tartalomként AI-hangokat, AI-vizuális elemeket, AI-forgatókönyveket vagy AI-zenét használnak\n• AI-eszközökkel és kevés emberi munkával tömegesen gyártanak tartalmat\n\nNe jelents olyan csatornákat, amelyek csak az AI-ról beszélnek, vagy csak a videóik egyes részeihez használnak AI-t\n\nA jelentések nyilvánosak, és felülvizsgálják őket, mielőtt egy csatorna felkerül a listára. Eltávolítás csak GitHubon keresztül lehetséges"</string>
+    <string name="revanced_aislist_submit_failed">"A jelentés elküldése nem sikerült, ellenőrizd a kapcsolatot"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Nem található a videó csatornája"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"Az AiSList nem tudta elmenteni a jelentést, próbáld újra később"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Túl sok jelentést küldtek, próbáld újra később"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"Az AiSList elutasította a jelentést"</string>
+    <string name="revanced_aislist_submit_no_username">"A csatornák jelentéséhez adj meg egy beküldőnevet az AI-csatornaszűrő beállításaiban"</string>
+    <string name="revanced_aislist_submit_resolving">"Csatorna keresése…"</string>
+    <string name="revanced_aislist_submit_success">"Csatorna jelentve, felülvizsgálatra vár"</string>
+    <string name="revanced_aislist_submit_title">"AI-csatorna jelentése"</string>
+    <string name="revanced_app_refresh_rate_default">"Alapértelmezett"</string>
     <string name="revanced_cancel">"Mégse"</string>
+    <string name="revanced_caption_block_translation_failed">"Néhány feliratfordítás nem érhető el. A rendelkezésre álló feliratok jelennek meg"</string>
+    <string name="revanced_caption_blocks_too_large">"Mindkét feliratnyelv nem fér bele ebbe a lejátszóba. Az elsődleges nyelv jelenik meg"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Másodjára listázza a hálózat Cast eszközeit a Cast menüben, \"(hirdetések nélkül)\" megjelöléssel. Egy eszköz kiválasztásával a videó hirdetések nélkül, ezen a telefonon keresztül fut le</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Mutassa a Cast eszközöket hirdetések nélkül a Cast menüben</string>
+    <string name="revanced_cast_ad_free_casting">Továbbítás: %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 és AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (minden eszköz, akár 1080p-ig)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 és VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">A újabb kódolók jobb minőséget és nagyobb felbontást biztosítanak, de a régebbi Cast eszközök esetleg nem tudják lejátszani őket</string>
+    <string name="revanced_cast_ad_free_codecs_title">Videókódolók</string>
+    <string name="revanced_cast_ad_free_failed">Sikertetlen továbbítás: %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Ez a videó nem továbbítható hirdetések nélkül. az élő közvetítések nem támogatottak</string>
+    <string name="revanced_cast_ad_free_notification_channel">Továbbítás hirdetések nélkül</string>
+    <string name="revanced_cast_ad_free_pause">Szünet</string>
+    <string name="revanced_cast_ad_free_play">Lejátszás</string>
+    <string name="revanced_cast_ad_free_preparing">Videó előkészítése: %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">A legmagasabb minőség kerül továbbításra a Cast eszközre. Lassú hálózat esetén alacsonyabb minőségeket játszik</string>
+    <string name="revanced_cast_ad_free_quality_title">Videóminőség</string>
+    <string name="revanced_cast_ad_free_stop">Továbbítás leállítása</string>
+    <string name="revanced_cast_screen_summary">Tartsa csatlakoztatva a Cast sessiont, és sugározzon hirdetések nélkül</string>
+    <string name="revanced_cast_screen_title">Kics projection</string>
     <string name="revanced_change_form_factor_user_dialog_message">"A módosítások a következők:\n\nTablet nézet\n• A közösségi bejegyzések el vannak rejtve\n• A hírfolyamban történő lejátszás beállítás nem elérhető\n• A Remix és a Hang gomb nem érhető el a Shortsokban\n• A \'További videók\' átfedő ablak lehet, hogy nem érhető el\n• A nem összecsukott régi videóműveletsáv megjelenítése\n• A legördülő menüelemek lehet, hogy nem működnek megfelelően\n\nAutós elrendezés\n• A hírfolyam témákra és csatornákra van szervezve\n• A hírfolyamban történő lejátszás beállítás nem elérhető\n• A Remix és a Hang gomb nem érhető el a Shortsokban\n• A \'További videók\' átfedő ablak lehet, hogy nem érhető el\n• A Shorts a szabályos lejátszóban nyílik meg\n• A nem összecsukott régi videóműveletsáv megjelenítése"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Egyes üzenet sávok a szerver oldalon meghatározott témát használnak, nem az alkalmazástémát\n\nMódosítsa ezen üzenet sávok a háttérszínét\n\nHa szerveroldali változások történnek, előfordulhat, hogy az üzenet sáv háttérszíne nem változik"</string>
     <string name="revanced_change_start_page_entry_explore">"Felfedezés"</string>
@@ -2128,25 +2017,77 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Feliratkozások"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Megnézem később"</string>
+    <string name="revanced_copy_comments_success">"A hozzászólás a vágólapra lett másolva"</string>
     <string name="revanced_copy_error">"Nem sikerült a szöveg másolása"</string>
+    <string name="revanced_copy_select_text_copy_all">"Összes másolása"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Szöveg kijelölése"</string>
+    <string name="revanced_copy_select_text_success">"Szöveg a vágólapra másolva"</string>
+    <string name="revanced_copy_video_title_success">"A videó címe a vágólapra lett másolva"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Érvénytelen egyedi szűrő: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Az egyéni lejátszási sebességnek kevesebbnek kell lennie, mint <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Érvénytelen egyéni lejátszási sebességek"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Érvénytelen keresősáv szín"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"A kiválasztott fájl nem egy támogatott kép"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Egyéni keresősáv jelző kép nem található"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Válasszon egy képet vagy egy animált GIF-et a készülék tárolójából"</string>
+    <string name="revanced_dearrow_account_connection_failure">"A fiókadatok átmenetileg nem érhetők el"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Ön &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; bélyegképet küldött be"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Koppintson ide a bélyegképek megtekintéséhez"</string>
+    <string name="revanced_dearrow_account_titles">"Ön &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; címet küldött be"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Koppintson ide a címek megtekintéséhez"</string>
+    <string name="revanced_dearrow_account_username_change">"Koppintson ide a felhasználónév módosításához. A felhasználónév megegyezik a SponsorBlock-on használt névvel"</string>
+    <string name="revanced_dearrow_account_username_change_error">"A felhasználónév nem módosítható: állapot: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"A DeArrow átmenetileg nem érhető el (állapotkód: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"A DeArrow átmenetileg nem érhető el"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Beküldjük a <xliff:g id="arg1">%1$s</xliff:g> időpontjánki képkockát bélyegképként?"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"A videó lejátszása berlangsung. A látható képkocka beküldéséhez először állítsa meg a videót"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Negatív szavazat beküldve a DeArrow-nak"</string>
+    <string name="revanced_dearrow_vote_failed_code">"A szavazás nem küldhető el (állapítókód: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"A szavazás nem küldhető el. Ellenőrizze a kapcsolatát, majd próbálja újra"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Ez zárolva van, és csak VIP felhasználók szavazhatnak ellene"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"A videóra leadott szavazás még folyamatban van. Próbálja újra egy pillanattal később"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"A DeArrow nem fogadta el a szavazást: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Nem sikerült betölteni a videó címeit és bélyegképeit"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> mp"</string>
+    <string name="revanced_dearrow_vote_loading">"Betöltés…"</string>
+    <string name="revanced_dearrow_vote_locked">"Zárolva"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Új bélyegkép"</string>
+    <string name="revanced_dearrow_vote_new_title">"Új cím"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Írjon egy címet"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Még nincsenek címek. Küldj be egy címet, hogy legyél az első"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Eredeti indexkép"</string>
+    <string name="revanced_dearrow_vote_original_title">"Eredeti cím"</string>
+    <string name="revanced_dearrow_vote_score">"Pontszám: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Beküldés"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Kép a <xliff:g id="arg1">%1$s</xliff:g> időpontban"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Bélyegképek"</string>
+    <string name="revanced_dearrow_vote_titles">"Címek"</string>
+    <string name="revanced_dearrow_vote_unverified">"Nem ellenőrzött"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Szavazat beküldve a DeArrow-nak"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Hibakeresési naplók törlése"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Mentett push értesítések törölve"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Mentett push értesítések: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Sikertelen push értesítések exportálása"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Push értesítések sikeresen exportálva"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Nem található mentett push értesítés"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Mentett push értesítések exportálása"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Shortok alapértelmezett lejátszási sebessége"</string>
     <string name="revanced_default_playback_speed_title">"Alapértelmezett lejátszási sebesség"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"A funkció engedélyezése letiltja az automatikus váltást a YouTube Mix szolgáltatásra, amikor zenét játszik le, miközben az automatikus lejátszás be van kapcsolva"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Az alkalmazás-elrendezés visszatér ahhoz az elrendezéshez, amely a telepítés első pillanatában volt\n\nNéhány szerveroldali elrendezés esetében előfordulhat, hogy a visszaállítás nem történik meg\n\nA változások ezeket tartalmazzák:\n• A teljes képernyős videójavaslatok nem működhetnek\n• A lejátszó felugró menüjének elemei (vagy a kapcsolódó beállítások) nem működhetnek\n• A videóleírások zenei szekciója nem működhet\n• A lejátszó felugró menüjének elemeit nem lehet elrejteni\n• A pörgő számok animációja megszűnik\n• A fiókváltó gomb nem jelenhet meg a Könyvtár lapon"</string>
     <string name="revanced_dismiss_player_not_available_toast">"A videóazonosító nem érhető el. Kérjük, töltse újra a videót manuálisan"</string>
+    <string name="revanced_dual_captions_enabled_title">"Kétnyelvű feliratok"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Ez a beállítás késleltetést kényszerít ki a lejátszó felhasználói felületének betöltése előtt\n\nEz akkor hasznos, ha valamit tesztelni kell a MainThread-en"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"A beállítás engedélyezése letiltja a Beállítások gombot a Te lapon\n\nEbben az esetben előfordulhat, hogy a következő elérési utat kell használnia a beállítások eléréséhez:\nÖn fül → Csatorna megtekintése → Menü → Beállítások"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"Előfordulhat, hogy az \'Élő közvetítés DVR-időtartamának bővítése\' nem érhető el\n\nA javításhoz kapcsold be a \'Videóstreamek meghamisítása\' opciót, és módosítsd az \'Alapértelmezett kliens\' értékét a következőre: \'TV Simply\' vagy \'visionOS\'"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Lehetővé teszi élő adások visszatekerését a múltba maximum 7 nappal"</string>
     <string name="revanced_external_downloader_empty_warning">"A csomagnév nem lehet üres"</string>
     <string name="revanced_external_downloader_not_found_title">"Az alkalmazás nincs telepítve"</string>
     <string name="revanced_external_downloader_not_installed_warning">"<xliff:g id="arg1">%1$s</xliff:g> nincs telepítve. Kérjük, telepítse"</string>
     <string name="revanced_external_downloader_other_item">"Egyéb"</string>
     <string name="revanced_external_downloader_other_item_hint">"Csomagnév megadása"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Nem található telepített alkalmazás a megadott csomagnévvel: <xliff:g id="arg1">%1$s</xliff:g>\n\nEllenőrizze, hogy a csomagnév helyes-e, és az alkalmazás telepítve van-e"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Ha nem működik, próbálja meg kényszerűen leállítani a MicroG-t"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"A YouTube 19.25.39-es vagy korábbi verzióiban a Hype ikon rejtve van a videó műveletsávján és a videóleírás paneljén\n\nMegoldásként az alkalmazás verziója a \'/get_watch\' és a \'/next\' végpontokban 19.26.42-re hamisítva jelenik meg\n\nHa kikapcsolja ezt a beállítást, előfordulhat, hogy a Hype ikon nem jelenik meg a videó műveletsávján és a videóleírás paneljén\n\n※ Még ha ez a beállítás ki is van kapcsolva, előfordulhat, hogy a Hype gomb nem lesz rejtett"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Használd ezt, ha a HDR dekódolás működik, de a YouTube nem kínál HDR-t, például egyes HyperOS eszközökön, amelyek elrejtik a HLG-t\n\nKorlátozások:\n• A színek hibásnak tűnhetnek, ha a kijelző nem tudja valóban megjeleníteni a HDR-t\n• A lejátszás meghiúsulhat, ha a dekódoló nem tudja kezelni a HDR-t\n• A HDR továbbra is a videostreamek meghamisítására szolgáló klienstől függ"</string>
     <string name="revanced_gemini_cancelled">"Megszakítva"</string>
@@ -2171,24 +2112,52 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_gemini_transcription_parse_button">"Feliratok"</string>
     <string name="revanced_gemini_transcription_parse_success">"Felirat sikeresen feldolgozva"</string>
     <string name="revanced_gemini_transcription_result_title">"Gemini videó átirat"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Engedélyezzen egy szűrőt a csatornák betöltéséhez"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Csatornák betöltése…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Kezdőlap: <xliff:g id="arg1">%1$s</xliff:g>\n• Keresés: <xliff:g id="arg2">%2$s</xliff:g>\n• Összesen: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Megjegyzés:\nÜgyelj arra, hogy a gördíthető sáv elemeinek pontos nevét add meg (pl. Kérdések, Videó hájpolása, Hallgatás a YouTube Music alkalmazásban stb.)\nA sáv elemeinek elrejtése nem várt mellékhatásokkal járhat\nHa a sáv összes elemét elrejted, a teljes megjegyzések szakasz is rejtve marad"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Ez a kulcsszó minden videót el fog rejteni: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"A kulcsszó túl rövid, használatához tedd idézőjelbe: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Visszaállítsam az elmúlt 24 óra számlálóját?"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Visszaállítja az összes idő alatti számlálót?"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"K -&gt; 1 000\nM -&gt; 1 000 000\nB -&gt; 1 000 000 000\nviews -&gt; megtekintések"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"A YouTube Doodle-ok megjelenítése megakadályozhatja, hogy az egyéni fejlécek megjelenjenek"</string>
     <string name="revanced_icon_custom">"Egyéni"</string>
     <string name="revanced_language_default">"Alkalmazás nyelve"</string>
+    <string name="revanced_live_chat_translate_copied">"Üzenet másolva a vágólapra"</string>
+    <string name="revanced_livestream_dvr_not_available">"Előfordulhat, hogy az \'Élő közvetítés DVR engedélyezése\' nem érhető el\n\nA javításhoz kapcsold be a \'Videóstreamek meghamisítása\' opciót, és módosítsd az \'Alapértelmezett kliens\' értékét a következőre: \'TV Simply\' vagy \'visionOS\'"</string>
+    <string name="revanced_livestream_dvr_summary">"Lehetővé teszi a keresést minden élő streamen, még azoknál is, amelyek normál esetben korlátozzák azt"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"A képpont méretének <xliff:g id="arg1">%1$s</xliff:g> és <xliff:g id="arg2">%2$s</xliff:g> között kell lennie"</string>
+    <string name="revanced_music_package_name">A zenelejátszó csomag neve</string>
+    <string name="revanced_music_package_name_summary">A telepített zenelejátszó csomag neve</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Gombtávolság"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Megjelenített gombok: <xliff:g id="arg1">%1$d</xliff:g> a <xliff:g id="arg2">%2$d</xliff:g>-ből"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Magasság"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Üveg navigációs sáv mérete"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Maximális szélesség"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Ezt a stílust nem támogatja az eszköz vagy a YouTube-verzió, ami elrendezési hibákat vagy összeomlást okozhat"</string>
     <string name="revanced_offline_download_complete">"Letöltés befejezve"</string>
     <string name="revanced_offline_download_started">"Letöltés elindítva"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Összegzés"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"Érintse meg és tartsa lenyomva a gomb állapotának megváltoztatásához"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"A lejátszási lista nem hozható létre csatornaazonosító eltérés miatt"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Lejátszási sebesség visszaállítva: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
+    <string name="revanced_pip_button_flyout_name">"Váltás kép a képben módra"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Ki"</string>
     <string name="revanced_playback_speed_normal">"Normál"</string>
+    <string name="revanced_post_image_download_failed">"A kép letöltése nem sikerült"</string>
+    <string name="revanced_post_image_download_flyout">"Képek letöltése"</string>
+    <string name="revanced_post_image_download_flyout_single">"Kép letöltése"</string>
+    <string name="revanced_post_image_download_not_found">"Ebben a bejegyzésben nem található kép"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> kép mentve a <xliff:g id="arg2">%2$s</xliff:g> mappába"</string>
+    <string name="revanced_post_image_download_saved_single">"Kép mentve a <xliff:g id="arg1">%1$s</xliff:g> mappába"</string>
+    <string name="revanced_post_image_download_started">"<xliff:g id="arg1">%1$s</xliff:g> kép letöltése…"</string>
+    <string name="revanced_post_image_download_started_single">"Kép letöltése…"</string>
     <string name="revanced_preference_category_playback_speed">"Lejátszási sebesség"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Teljes képernyő"</string>
     <string name="revanced_preference_screen_import_export_title">"Beállítások importálása / exportálása"</string>
+    <string name="revanced_preferred_caption_language_summary">"Automatikusan választ egy feliratnyelvet minden videóhoz"</string>
+    <string name="revanced_preferred_caption_language_title">"Feliratok előnyben részesített nyelve"</string>
     <string name="revanced_queue_manager_add_to_queue">"Hozzáadás a sorhoz"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Hozzáadás a sorhoz és megnyitás"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Hozzáadás a sorhoz és lejátszás"</string>
@@ -2209,6 +2178,8 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_queue_manager_fetch_succeeded_delete">"A várólista sikeresen törölve"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Eltávolítva a sorból"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"A sor mentve lett a(z) <xliff:g id="arg1">%1$s</xliff:g> helyre"</string>
+    <string name="revanced_queue_manager_missing_video_id">"Nincs videóazonosító"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Nem jelentkezett be"</string>
     <string name="revanced_queue_manager_open_queue">"Sor megnyitása"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Eltávolítás a sorból"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Eltávolítás a sorból és a sor megnyitása"</string>
@@ -2220,6 +2191,7 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_queue_manager_video_information">"Videó információ"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Csatorna\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nCím\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Csatorna\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nCím\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nLeírás\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Ez a funkció nem működik a 24/7-es élő közvetítésekkel és más, „mindig bekapcsolt” közvetítésekkel"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Alapértelmezett hangmagasság módosítva: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"A lejátszási sebesség alapértelmezett értékre módosítva: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"Az alapértelmezett shorts lejátszási sebesség módosult: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2229,11 +2201,18 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_remember_video_quality_wifi">"wi-fi"</string>
     <string name="revanced_reset_to_default_toast">"Visszaállítás az alapértelmezett értékekre"</string>
     <string name="revanced_restart_first_run">"Indítsa újra a beállítások befejezéséhez"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">A Cast-menet kapcsolódva marad egy másik videó kiválasztásakor vagy a lejátszó bezárásakor, így a videók tovább futnak a TV-n</string>
+    <string name="revanced_restore_old_cast_behavior_title">Régi Cast-viselkedés visszaállítása</string>
+    <string name="revanced_restore_original_titles_loading">"Cím betöltése…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"A nem tetszések nem érhetők el (ügyfél API korlát)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"A nem tetszik funkció nem elérhető (állapot: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"A nem tetszések jelenleg nem elérhetők (az API időtúllépése miatt)"</string>
     <string name="revanced_ryd_failure_generic">"A nem tetszik funkció nem elérhető (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"A tulajdonos elrejtette"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Ez a videó már mentve van a „Később megnézem” lejátszási listára"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"A videó nem menthető a „Később megnézem” lejátszási listára"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Mentés későbbre"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"A videó sikeresen mentve a „Később megnézem” lejátszási listára"</string>
     <string name="revanced_sb_api_url_invalid">"API URL érvénytelen"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Az értéknek pozitív számnak kell lennie"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Érvénytelen időtartam"</string>
@@ -2359,6 +2338,14 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_sb_vote_no_segments">"Nincsenek szakaszok, amikre szavazni lehet"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> – <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Pozitív szavazás"</string>
+    <string name="revanced_search_comments_applied">"Módosítsa a rendezési sorrendet, vagy nyissa újra a hozzászólásokat a kereséshez"</string>
+    <string name="revanced_search_comments_clear">"Törlés"</string>
+    <string name="revanced_search_comments_cleared">"Keresés törölve. Módosítsa a rendezési sorrendet, vagy nyissa újra a hozzászólásokat az összes hozzászólás megjelenítéséhez"</string>
+    <string name="revanced_search_comments_hint">"Keresett szavak"</string>
+    <string name="revanced_search_comments_title">"Hozzászólások keresése"</string>
+    <string name="revanced_secondary_caption_language_summary">"Megjelenít egy második nyelvet a feliratokkal, és hozzáad egy Kétnyelvű feliratok kapcsolót a feliratmenühöz"</string>
+    <string name="revanced_secondary_caption_language_title">"Másodlagos feliratnyelv"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Legtöbbször újrajátszott"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Jelenleg egy hiba van a YouTube-on, amely miatt nem érhetők el az automatikusan lefordított feliratok\n\nEz a YouTube Átirat API-val kapcsolatos probléma, és a Google-nek kell kijavítania\n\nIdeiglenes megoldásként a problémát a sütik beállításával oldhatja meg\n\n[Jogi nyilatkozat]\n\nA sütik használata nem csodaszer\n\nA következő esetekben esetleg nem működik:\n• A sütik lejártak\n• Érvénytelen sütiket használ\n• A YouTube Átirat API már nem ellenőrzi a sütiket"</string>
     <string name="revanced_settings_export_title">"Beállítások exportálása"</string>
     <string name="revanced_settings_import">"Importálás"</string>
@@ -2376,9 +2363,22 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_shorts_custom_actions_open_video_label">"Videó megnyitása"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Ismétlés állapota"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Sebesség menü"</string>
+    <string name="revanced_shorts_download_flyout_title">"Letöltés"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Érvénytelen hamisított alkalmazásverzió: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Az alkalmazás verzióját régebbi verzióra hamisítjuk\n\nEz megváltoztatja az alkalmazás megjelenését és funkcióit, de ismeretlen mellékhatások léphetnek fel\n\nHa később kikapcsolja, ajánlott törölni az alkalmazás adatait a felhasználói felület hibáinak megelőzése érdekében"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"A JavaScript kliensek enyhe késést tapasztalhatnak a videó indításakor az n-sig minta dekódolásának követelménye miatt\n\nElőfordulhat, hogy az n-sig minta dekódolása sikertelen, ami miatt a videó késik, vagy a videó streamelése akadozik\n\nEz könnyen megoldható, ha a lejátszóban a \'Videó újratöltése\' gombra kattint a videó újratöltéséhez\n\n(Előfeltételek: Mind a \'Videó újratöltése gomb megjelenítése\', mind a \'Videó újratöltése gomb állandó megjelenítése\' engedélyezve van)\n\nA JavaScript kliensek közül az ajánlott kliens a TV egyszerű"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• A lejátszás 1 másodperccel korábban érhet véget"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• Ha a deobfuszkálás sikertelen, a lejátszás is megbomolhat"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• Hiányzik a „Hangsáv” menü"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• Nincs AV1 videokodek"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Eredeti hang kényszerítése nem érhető el"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• 360° VR merőleges mód nem elérhető"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Stabil hangerő nem elérhető"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Az Android VR-be való bejelentkezés szükséges"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Ennek a beállításnak az engedélyezése szoftveres AV1 dekódolást használhat\n\nAz AV1-es videólejátszás akadozhat vagy képkockákat ejthet"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Jelenleg az \'Android VR\' fiókba van bejelentkezve"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Kijelentkezés"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Ennek a beállításnak a kikapcsolása lejátszási problémákat okozhat"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Automatikus"</string>
     <string name="revanced_swipe_zone_label_brightness">"Fényerő"</string>
     <string name="revanced_swipe_zone_label_speed">"Sebesség"</string>
@@ -2388,9 +2388,38 @@ Nincs margó a lejátszó tetején és alján"</string>
     <string name="revanced_transcript_cookies_dialog_message">"Hitelesítés\n══════════════\n1. Kattintson a \'Hitelesítés\' gombra a webes nézet bejelentkezési oldalának megnyitásához\n\n2. Jelentkezzen be Google-fiókjába\n\n3. Lejátszik minden olyan videót, amely támogatja az automatikusan lefordított feliratokat\n\n4. Kapcsolja be az automatikusan lefordított feliratokat, és nézze meg, hogy működnek-e\n\n4-1. Ha az automatikusan lefordított feliratok nem működnek, váltson egy másik videóra, amely támogatja az automatikusan lefordított feliratokat, és próbálja újra a 4. lépést\n\n5. Kattintson az eszköztáron található három pontra a helyi menü megnyitásához\n\n6. Kattintson a \'Sütik beszerzése\' gombra\n\n7. Kattintson a \'Másolás\' gombra a sütik másolásához\n\n8. Zárja be a webes nézetet, és illessze be a másolt sütiket az \'Átirati sütik\' beállításaiba\n\nNincs hitelesítés\n══════════════\n1. Kattintson a \'Nincs hitelesítés\' gombra a videó webes nézetben való megnyitásához\n2. Játssza le a videót legalább 3 másodpercig\n3. Kattintson az eszköztáron található három pontra a helyi menü megnyitásához\n4. Kattintson a \'Sütik beszerzése\' gombra\n5. Kattintson a \'Másolás\' gombra a sütik másolásához\n6. Zárja be a webes nézetet, és illessze be a másolt sütiket a \'Transcript Cookies\' beállításokba\n\nJogi nyilatkozat: A bejelentkezés nélkül kibocsátott sütik érvénytelenek lehetnek, vagy időbe telhet, mire elérhetővé válnak a Transcript API számára"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Nincs hitelesítés"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Átirati sütik eportálása"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Korlátozás: A klasszikus elrendezések visszatérnek a régi stílusú „További videók” egybevonásához"</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Ha ez a beállítás ki van kapcsolva, akkor a régebbi videóknál nem jelenik meg videóminőségi opció"</string>
+    <string name="revanced_vot_caption_language_title">"Nyelv"</string>
+    <string name="revanced_vot_cost_free">"Ingyenes"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> dollár 100 videóóra esetén"</string>
+    <string name="revanced_vot_dialog_title">"Hangfelirat hangos felolvasása"</string>
     <string name="revanced_vot_enabled_title">"Hangfelirat hangos felolvasása"</string>
+    <string name="revanced_vot_export_api_key_warning">"A beállításaid tartalmaznak egy OpenRouter API kulcsot\n\nA API kulcsodat soha nem szabad megosztani. Bárki, akinek hozzáférése van hozzá, felhasználhatja az OpenRouter jóváírásaidat"</string>
+    <string name="revanced_vot_http_error_message">"A fordításszolgáltatás HTTP hibát (<xliff:g id="arg1">%1$s</xliff:g>) adott vissza. Az IP-címe valószínűleg korlátozva lett legfeljebb 24 órára\n\nA fordítások folytatásához váltson másik fordításszolgáltatót a beállításokban, vagy használjon VPN-t"</string>
+    <string name="revanced_vot_http_error_title">"A fordítás nem elérhető"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Maximális beszédsebesség"</string>
+    <string name="revanced_vot_mymemory_error">"A MyMemory fordítása sikertelen (állapot <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Kimerítette a mai ingyenes MyMemory fordítási kvótát (5000 karakter). Adjon meg egy MyMemory e-mail címet a beállításokban a napi korlát 50000 karakterre emeléséhez, vagy váltson másik fordításszolgáltatót"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Kimerítette a mai MyMemory fordítási kvótát (50000 karakter). Váltson másik fordításszolgáltatót, vagy próbálkozzon holnap"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Következő elérhető: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"A MyMemory napi limite elérése"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Az OpenRouter jóváírásának limite elérése. Töltse fel egyenlegét vagy növelje a kulcs költési limitjét az OpenRouter.ai oldalon"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Az OpenRouter jóváírásának limite elérése"</string>
+    <string name="revanced_vot_openrouter_error">"Az OpenRouter fordítása sikertelen (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"OpenRouter modell"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Adja meg az OpenRouter API kulcsát a beállításokban, mielőtt kiválasztja ezt a szolgáltatót"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"Az OpenRouter nincs konfigurálva"</string>
+    <string name="revanced_vot_openrouter_open_website">"Nyissa meg az OpenRouter.ai oldalt"</string>
     <string name="revanced_vot_original_audio_volume_title">"Az eredeti hang hangereje"</string>
+    <string name="revanced_vot_translation_service_title">"Fordítási szolgáltató"</string>
     <string name="revanced_vot_translation_volume_title">"A fordítás hangereje"</string>
+    <string name="revanced_vot_tts_system">"Rendszer"</string>
+    <string name="revanced_vot_tts_voice_type">"Hang"</string>
+    <string name="revanced_vot_voice_gender_female">"Női"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Többnyelvű női"</string>
+    <string name="revanced_vot_voice_gender_male">"Férfi"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Többnyelvű férfi"</string>
     <string name="revanced_watch_history_about_status_blocked">"• A megtekintési előzmények le vannak tiltva"</string>
     <string name="revanced_watch_history_about_status_original">"• Követi a Google-fiók megtekintési előzményeinek beállításait\n• Előfordulhat, hogy a megtekintési előzmények nem működik a DNS vagy a VPN miatt"</string>
     <string name="revanced_watch_history_about_status_replaced">"• Követi a Google-fiók megtekintési előzményeinek beállításait"</string>
@@ -2591,18 +2620,17 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
     <string name="secondary_caption_language_dialog">Másodlagos feliratnyelv</string>
     <string name="secondary_caption_language_summary">Megjelenít egy második nyelvet a feliratokkal, és hozzáad egy Kétnyelvű feliratok kapcsolót a feliratmenühöz</string>
     <string name="section_about_title">Névjegy</string>
-    <string name="section_morphe_aislist_submit_category_title">AI-csatornák jelentése</string>
-    <string name="section_morphe_captions_screen_title">Feliratok</string>
-    <string name="section_morphe_dearrow_submitting_title">Címek és bélyegképek beküldése</string>
-    <string name="section_morphe_explore_menu_screen_title">Felfedezés menü</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Tiltólista: Magas megbízhatóság</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Figyelőlista: Közepes megbízhatóság</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Élő csevegés fordítása</string>
-    <string name="section_morphe_post_buttons_screen_title">Bejegyzés gombjai</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Videófolyamok hamisítása</string>
+    <string name="section_revanced_aislist_submit_category_title">AI-csatornák jelentése</string>
+    <string name="section_revanced_captions_screen_title">Feliratok</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Egyedi szűrő</string>
+    <string name="section_revanced_dearrow_submitting_title">Címek és bélyegképek beküldése</string>
+    <string name="section_revanced_explore_menu_screen_title">Felfedezés menü</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Tiltólista: Magas megbízhatóság</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Figyelőlista: Közepes megbízhatóság</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Élő csevegés fordítása</string>
     <string name="section_revanced_overlay_button">Átfedés gomb</string>
+    <string name="section_revanced_post_buttons_screen_title">Bejegyzés gombjai</string>
     <string name="section_revanced_preference_category_action_buttons">Művelet gombok</string>
     <string name="section_revanced_preference_category_additional_settings">További beállítások</string>
     <string name="section_revanced_preference_category_animation_feedback">Animáció / Visszajelzés</string>
@@ -2652,6 +2680,7 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
     <string name="section_revanced_preference_screen_watch_history_title">Megtekintési előzmények</string>
     <string name="section_revanced_sb_stats">Statisztikák</string>
     <string name="section_revanced_search_settings_category_title">Keresés a beállításokban</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Videófolyamok hamisítása</string>
     <string name="section_sb_appearance_title">Megjelenés</string>
     <string name="section_sb_create_segment_title">Új szegmensek létrehozása</string>
     <string name="section_sb_diff_segments_title">A szegmens viselkedésének módosítása</string>

@@ -62,8 +62,8 @@ public class YouTubeVRAuthPatch {
 
                 saveDeviceCode(deviceCode);
 
-                String dialogTitle = SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrActivationCodeDialogTitle();
-                String dialogMessage = SharedSettingsStrings.INSTANCE.morpheSpoofVideoStreamsSignInAndroidVrActivationCodeDialogMessage(activationCode);
+                String dialogTitle = SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrActivationCodeDialogTitle();
+                String dialogMessage = SharedSettingsStrings.INSTANCE.revancedSpoofVideoStreamsSignInAndroidVrActivationCodeDialogMessage(activationCode);
                 String okButtonText = SharedSettingsStrings.INSTANCE.getGmsCoreDialogOpenWebsiteText();
                 Runnable onOkClick = () -> {
                     Utils.setClipboard(
@@ -152,9 +152,9 @@ public class YouTubeVRAuthPatch {
                 if (mContext != null) {
                     Utils.runOnMainThread(() -> {
                         String dialogTitle =
-                                SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle();
+                                SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle();
                         String dialogMessage =
-                                SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage();
+                                SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogMessage();
 
                         if (BaseThemeUtils.isSupportModernDialog) {
                             Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(

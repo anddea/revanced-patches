@@ -12,9 +12,13 @@
  * Modified by lavinhoque33, 2026-11-29.
  * Modified by lavinhoque33, 2026-11-30.
  * Modified by lavinhoque33, 2026-12-01.
+ * Modified by lavinhoque33, 2026-12-05.
  */
 
 package app.morphe.extension.shared.patches.glassmenus;
+
+import app.morphe.extension.shared.settings.GlassMenusSettings;
+import app.reseam.runtime.Export;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -30,6 +34,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
@@ -39,8 +44,6 @@ import androidx.annotation.RequiresApi;
 
 import java.util.WeakHashMap;
 
-import app.reseam.runtime.Export;
-import app.morphe.extension.shared.settings.GlassMenusSettings;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
 
@@ -48,17 +51,26 @@ import app.morphe.extension.shared.utils.Utils;
 @SuppressWarnings("unused")
 public final class GlassMenusPatch {
     @Nullable private static WeakHashMap<View, Boolean> landscapePlayerSheetRoots;
+    private static final WeakHashMap<View, Boolean> preservedBackgrounds = new WeakHashMap<>();
+
+    /** Keeps an extension-owned control's fill from being mistaken for a glass panel background. */
+    public static void preserveBackground(View view) {
+        preservedBackgrounds.put(view, Boolean.TRUE);
+    }
+
+    static boolean isBackgroundPreserved(View view) {
+        return preservedBackgrounds.containsKey(view);
+    }
 
     @Export
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
     }
 
-    @Export
+
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
-    public static boolean isSupported() {
-        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
-    }
+    @Export
+    public static boolean isSupported() { return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S; }
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     static boolean isEnabled() {
@@ -69,6 +81,14 @@ public final class GlassMenusPatch {
     @Export
     public static boolean isActive() {
         return isPatchIncluded() && isEnabled();
+    }
+
+    public static boolean isSnackbarEnabled() { return isActive() && GlassMenusSettings.glassSnackbars.getValue(); }
+
+    @Export
+    public static void onSnackbar(@Nullable View snackbar) {
+        if (snackbar == null || !isSnackbarEnabled()) return;
+        GlassSurface.apply(snackbar, snackbar, null, null, GlassSurface.Shape.SNACKBAR, false);
     }
 
     @Export
@@ -250,17 +270,50 @@ public final class GlassMenusPatch {
 
     @Export
     public static void onPopupWindow(@Nullable PopupWindow popup) {
+        attachPopupWindow(popup, false);
+    }
+
+    /**
+     * Injection point (YouTube only): the popup window of a menu that is known to be one, such as the Sort menu of
+     * the comments, after it is shown. Its fill can be the popup color of the platform instead of a color that the
+     * app gives to its menus.
+     */
+    @Export
+    public static void onMenuPopupWindow(@Nullable PopupWindow popup) {
+        attachPopupWindow(popup, true);
+    }
+
+    private static void attachPopupWindow(@Nullable PopupWindow popup, boolean knownMenu) {
         if (popup == null || !isEnabled() || !popup.isShowing()) return;
 
         try {
             View content = popup.getContentView();
             if (content != null) {
-                // showAtLocation has built the framework wrapper, but the first traversal has not drawn.
-                View panel = GlassSurface.findPopupPanel(content);
+                // The popup is shown, so the framework wrapper exists, but the first traversal has not drawn.
+                View panel = knownMenu
+                        ? GlassSurface.findMenuPopupPanel(content) : GlassSurface.findPopupPanel(content);
                 if (panel != null) GlassSurface.apply(panel, panel, null, null, GlassSurface.Shape.POPUP, false);
             }
         } catch (RuntimeException ex) {
             Logger.printException(() -> "Could not attach glass popup", ex);
+        }
+    }
+
+    /**
+     * Injection point (YouTube only): a menu shown as a list popup, such as the dropdown of the Shorts header,
+     * after it is shown. Its list is created when it is shown.
+     */
+    @Export
+    public static void onListPopupWindow(@Nullable ListPopupWindow popup) {
+        if (popup == null || !isEnabled() || !popup.isShowing()) return;
+
+        try {
+            View list = popup.getListView();
+            // Never the rows of the list: a dropdown of one row would take that row for its panel.
+            View panel = list == null ? null : GlassSurface.findListPopupPanel(list);
+            if (panel != null) GlassSurface.apply(panel, panel, null, null, GlassSurface.Shape.POPUP, false);
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "Could not attach glass list popup", ex);
         }
     }
 
@@ -285,8 +338,6 @@ public final class GlassMenusPatch {
 
     @Export
     public static void onLithoBackgroundColor(Drawable drawable, @ColorInt int color) {
-        // Litho reuses mounted drawables. Remember their colors even while the setting
-        // is off, so enabling glass can identify fills whose bounds never change again.
         if (!isSupported()) return;
 
         try {
@@ -305,15 +356,6 @@ public final class GlassMenusPatch {
     @Export
     public static void onWrappedDrawable(Drawable wrapper, @Nullable Drawable wrapped) {
         if (wrapped != null && isSupported()) LithoFills.onWrapped(wrapped, wrapper);
-    }
-
-    @Export
-    public static void onListPopupWindow(@Nullable android.widget.ListPopupWindow popup) {
-        if (popup == null || !isEnabled()) return;
-        View content = popup.getListView();
-        if (content == null) return;
-        View panel = GlassSurface.findPopupPanel(content);
-        if (panel != null) GlassSurface.apply(panel, panel, null, null, GlassSurface.Shape.POPUP, false);
     }
 
     @Export

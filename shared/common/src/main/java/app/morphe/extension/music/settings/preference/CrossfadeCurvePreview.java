@@ -152,19 +152,19 @@ public final class CrossfadeCurvePreview {
             canvas.drawCircle(legendX, legendY, dp(4), outPaint);
             outPaint.setStyle(Paint.Style.STROKE);
             textPaint.setTextAlign(Paint.Align.LEFT);
-            canvas.drawText(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurvePreviewOutgoing(), legendX + dp(8), legendY + dp(3.5f), textPaint);
+            canvas.drawText(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurvePreviewOutgoing(), legendX + dp(8), legendY + dp(3.5f), textPaint);
 
             float inLegendX = legendX + dp(80);
             inPaint.setStyle(Paint.Style.FILL);
             canvas.drawCircle(inLegendX, legendY, dp(4), inPaint);
             inPaint.setStyle(Paint.Style.STROKE);
-            canvas.drawText(MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurvePreviewIncoming(), inLegendX + dp(8), legendY + dp(3.5f), textPaint);
+            canvas.drawText(MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurvePreviewIncoming(), inLegendX + dp(8), legendY + dp(3.5f), textPaint);
 
             String curveName = switch (curve) {
-                case EASE_OUT_CUBIC -> MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurveEntryEaseOutCubic();
-                case EASE_OUT_QUAD -> MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurveEntryEaseOutQuad();
-                case SMOOTHSTEP -> MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurveEntrySmoothstep();
-                default -> MusicSettingsStrings.INSTANCE.getMorpheMusicCrossfadeCurveEntryEqualPower();
+                case EASE_OUT_CUBIC -> MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurveEntryEaseOutCubic();
+                case EASE_OUT_QUAD -> MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurveEntryEaseOutQuad();
+                case SMOOTHSTEP -> MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurveEntrySmoothstep();
+                default -> MusicSettingsStrings.INSTANCE.getRevancedMusicCrossfadeCurveEntryEqualPower();
             };
             textPaint.setTextAlign(Paint.Align.RIGHT);
             canvas.drawText(curveName, w - padR, legendY + dp(3.5f), textPaint);

@@ -224,8 +224,8 @@ public final class LyricsLocalRomanizationDownloads {
             return null;
         }
         return slot.building
-                ? MusicSettingsStrings.INSTANCE.morpheMusicLyricsLocalRomanizationDictBuilding(slot.label, slot.percent)
-                : MusicSettingsStrings.INSTANCE.morpheMusicLyricsLocalRomanizationDictDownloading(slot.label, slot.percent);
+                ? MusicSettingsStrings.INSTANCE.revancedMusicLyricsLocalRomanizationDictBuilding(slot.label, slot.percent)
+                : MusicSettingsStrings.INSTANCE.revancedMusicLyricsLocalRomanizationDictDownloading(slot.label, slot.percent);
     }
 
     @Nullable
@@ -253,7 +253,7 @@ public final class LyricsLocalRomanizationDownloads {
         if (!startAnnounced) {
             startAnnounced = true;
             Utils.runOnMainThread(() -> Utils.showToastShort(
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDownloadStarted()));
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDownloadStarted()));
         }
         if (unidict) {
             UniDictStore.ensure(listener(UNIDICT));
@@ -330,7 +330,7 @@ public final class LyricsLocalRomanizationDownloads {
         if (failed) {
             announced = true;
             Utils.runOnMainThread(() -> Utils.showToastShort(
-                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsLocalRomanizationDictFailed()));
+                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsLocalRomanizationDictFailed()));
             return;
         }
         if (!progress[SUDACHI].done || !progress[UNIDICT].done
@@ -341,6 +341,6 @@ public final class LyricsLocalRomanizationDownloads {
         final int total = progress[SUDACHI].entries + progress[UNIDICT].entries
                 + progress[PINYIN].entries + progress[CLDR].entries;
         Utils.runOnMainThread(() -> Utils.showToastShort(
-                MusicSettingsStrings.INSTANCE.morpheMusicLyricsLocalRomanizationDictReady(total)));
+                MusicSettingsStrings.INSTANCE.revancedMusicLyricsLocalRomanizationDictReady(total)));
     }
 }

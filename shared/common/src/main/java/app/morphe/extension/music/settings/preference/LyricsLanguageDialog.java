@@ -40,7 +40,7 @@ import app.reseam.runtime.Export;
  */
 public final class LyricsLanguageDialog {
 
-    private static final String KEY_ROMANIZE_LANGUAGE = "morphe_music_lyrics_romanize_language";
+    private static final String KEY_ROMANIZE_LANGUAGE = "revanced_music_lyrics_romanize_language";
 
     private static final String SYRIAC = "SYC";
     private static final String DEFAULT = "DEFAULT";
@@ -57,11 +57,11 @@ public final class LyricsLanguageDialog {
         final String name = currentLanguageName(translation);
         final String language = name == null ? "" : name;
         final String summary = translation
-                ? MusicSettingsStrings.INSTANCE.morpheMusicLyricsTranslationTargetLanguage(language)
-                : MusicSettingsStrings.INSTANCE.morpheMusicLyricsRomanizationTargetLanguage(language);
+                ? MusicSettingsStrings.INSTANCE.revancedMusicLyricsTranslationTargetLanguage(language)
+                : MusicSettingsStrings.INSTANCE.revancedMusicLyricsRomanizationTargetLanguage(language);
         final String rubyProvider = translation ? null : rubyProviderLabel();
         return rubyProvider == null ? summary
-                : MusicSettingsStrings.INSTANCE.morpheMusicLyricsWithRubyProvider(summary, rubyProvider);
+                : MusicSettingsStrings.INSTANCE.revancedMusicLyricsWithRubyProvider(summary, rubyProvider);
     }
 
     /**
@@ -119,7 +119,7 @@ public final class LyricsLanguageDialog {
         final CharSequence[] values = valueList.toArray(new CharSequence[0]);
 
         final TextValue setting = ruby ? LyricsSettings.lyricsRubyLanguage : languageSetting(translation);
-        final String title = (ruby ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRubyLanguageTitle() : (translation ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslationLanguageTitle() : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeLanguageTitle()));
+        final String title = (ruby ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRubyLanguageTitle() : (translation ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslationLanguageTitle() : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeLanguageTitle()));
         final boolean offersRuby = !translation && !ruby;
         final String selected = setting.getValue();
 
@@ -145,7 +145,7 @@ public final class LyricsLanguageDialog {
                         onPicked.run();
                     }
                 },
-                offersRuby ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRubyLanguageTitle() : null,
+                offersRuby ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRubyLanguageTitle() : null,
                 offersRuby ? () -> {
                     dialog[0].dismiss();
                     showLanguageDialog(context, false, true, onPicked);
@@ -227,12 +227,12 @@ public final class LyricsLanguageDialog {
     private static CharSequence[] buildEntries(boolean translation) {
         final CharSequence[] base;
         if (translation) {
-            base = ResourceUtils.getStringArray("morphe_language_entries");
+            base = ResourceUtils.getStringArray("revanced_language_entries");
         } else {
             base = ResourceUtils.getStringArray(KEY_ROMANIZE_LANGUAGE + "_entries");
         }
         final CharSequence[] values = translation
-                ? ResourceUtils.getStringArray("morphe_language_entry_values")
+                ? ResourceUtils.getStringArray("revanced_language_entry_values")
                 : ResourceUtils.getStringArray(KEY_ROMANIZE_LANGUAGE + "_entry_values");
         if (translation || base == null || values == null || base.length != values.length) {
             return base;
@@ -254,7 +254,7 @@ public final class LyricsLanguageDialog {
             final String label = RimeDictStore.customLabel(code);
             merged.add((label == null ? code : label) + " (Rime)");
         }
-        merged.add(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeLanguageNone());
+        merged.add(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeLanguageNone());
         return merged.toArray(new CharSequence[0]);
     }
 
@@ -262,7 +262,7 @@ public final class LyricsLanguageDialog {
     private static CharSequence[] buildValues(boolean translation) {
         final CharSequence[] base;
         if (translation) {
-            base = ResourceUtils.getStringArray("morphe_language_entry_values");
+            base = ResourceUtils.getStringArray("revanced_language_entry_values");
         } else {
             base = ResourceUtils.getStringArray(KEY_ROMANIZE_LANGUAGE + "_entry_values");
         }

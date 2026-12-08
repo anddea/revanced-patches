@@ -92,6 +92,9 @@ internal fun enableRowsLikeRvx() {
     enabledWhile(LyricsSettings.lyricsWordSync, LyricsSettings.lyricsEnabled)
     enabledWhile(PlayerSettings.miniplayerGlassAlbumTint, PlayerSettings.miniplayerGlass)
     enabledWhile(PlayerSettings.miniplayerGlassArtworkPadding, PlayerSettings.miniplayerGlass)
+    onEnabled(PlayerSettings.miniplayerGlassMergeNavigationBar) {
+        returnValue(RowAvailability.isEnabled(string("revanced_music_miniplayer_glass_merge_navigation_bar")))
+    }
     enabledWhile(PlayerSettings.miniplayerGlassBlur, PlayerSettings.miniplayerGlass)
     enabledWhile(PlayerSettings.miniplayerGlassBottomSpacing, PlayerSettings.miniplayerGlass)
     enabledWhile(PlayerSettings.miniplayerGlassCornerRadius, PlayerSettings.miniplayerGlass)
@@ -110,136 +113,136 @@ internal fun enableRowsLikeRvx() {
     enabledWhile(YouTubeSharedSettings.skipSilenceMinimumPause, YouTubeSharedSettings.skipSilence)
     enabledWhile(YouTubeSharedSettings.spoofVideoStreamsStatsForNerds, YouTubeSharedSettings.spoofVideoStreams)
     onEnabled(YouTubeSharedSettings.customBrandingSplashAnimationSize) {
-        returnValue(RowAvailability.isEnabled(string("morphe_custom_branding_splash_animation_size")))
+        returnValue(RowAvailability.isEnabled(string("revanced_custom_branding_splash_animation_size")))
     }
     onEnabled(YouTubeSharedSettings.spoofVideoStreams) {
-        returnValue(RowAvailability.isEnabled(string("morphe_spoof_video_streams")))
+        returnValue(RowAvailability.isEnabled(string("revanced_spoof_video_streams")))
     }
     onEnabled(YouTubeSharedSettings.spoofVideoStreamsPlayerJsVariant) {
-        returnValue(RowAvailability.isEnabled(string("morphe_spoof_video_streams_player_js_variant")))
+        returnValue(RowAvailability.isEnabled(string("revanced_spoof_video_streams_player_js_variant")))
     }
     onEnabled(GeneralSettings.darkThemeCustomColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_dark_theme_custom_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_dark_theme_custom_color")))
     }
     onEnabled(LyricsSettings.lyricsLineScale) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_line_scale")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_line_scale")))
     }
     onEnabled(YouTubeSharedSettings.potokenProvider) {
-        returnValue(RowAvailability.isEnabled(string("morphe_potoken_provider")))
+        returnValue(RowAvailability.isEnabled(string("revanced_potoken_provider")))
     }
     onEnabled(PlayerSettings.crossfadeCurvePreview) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_curve")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_curve")))
     }
     onEnabled(PlayerSettings.crossfadeCurve) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_curve")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_curve")))
     }
     onEnabled(PlayerSettings.crossfadeDuration) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_duration")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_duration")))
     }
     onEnabled(PlayerSettings.crossfadeOnAutoAdvance) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_on_auto_advance")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_on_auto_advance")))
     }
     onEnabled(PlayerSettings.crossfadeOnSkip) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_on_skip")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_on_skip")))
     }
     onEnabled(PlayerSettings.crossfadeSessionControl) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_crossfade_session_control")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_crossfade_session_control")))
     }
     onEnabled(LyricsSettings.lyricsAllowTransliteration) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_allow_transliteration")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_allow_transliteration")))
     }
     onEnabled(LyricsSettings.lyricsBlurInactive) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_blur_inactive")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_blur_inactive")))
     }
     onEnabled(LyricsSettings.lyricsDuetOppositeSide) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_duet_opposite_side")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_duet_opposite_side")))
     }
     onEnabled(LyricsSettings.lyricsDynamicBackgroundAnimated) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_dynamic_background_animated")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_dynamic_background_animated")))
     }
     onEnabled(LyricsSettings.lyricsLocalDictionaries) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_local_dictionaries")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_local_dictionaries")))
     }
     onEnabled(LyricsSettings.lyricsMiniCharLimitDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_mini_char_limit")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_mini_char_limit")))
     }
     onEnabled(LyricsSettings.lyricsMiniEncapsulation) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_mini_encapsulation")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_mini_encapsulation")))
     }
     onEnabled(LyricsSettings.lyricsMiniInstrumental) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_mini_instrumental")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_mini_instrumental")))
     }
     onEnabled(LyricsSettings.lyricsMiniNextOffsetMs) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_mini_next_offset_ms")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_mini_next_offset_ms")))
     }
     onEnabled(LyricsSettings.lyricsMiniTrackFormatDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_mini_track_format")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_mini_track_format")))
     }
     onEnabled(LyricsSettings.lyricsRelaxScroll) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_relax_scroll")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_relax_scroll")))
     }
     onEnabled(LyricsSettings.lyricsRimeBuiltinSelected) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_rime_builtin_selected")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_rime_builtin_selected")))
     }
     onEnabled(LyricsSettings.lyricsRomanizationProvidersDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_romanization_provider")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_romanization_provider")))
     }
     onEnabled(LyricsSettings.lyricsRomanizeLanguageDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_romanize_language")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_romanize_language")))
     }
     onEnabled(LyricsSettings.lyricsSwapTransRoma) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_swap_trans_roma")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_swap_trans_roma")))
     }
     onEnabled(LyricsSettings.lyricsTranslationLanguageDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_translation_language")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_translation_language")))
     }
     onEnabled(LyricsSettings.lyricsTranslationProvidersDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_translation_provider")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_translation_provider")))
     }
     onEnabled(LyricsSettings.lyricsUseAiSection) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_use_ai_section")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_use_ai_section")))
     }
     onEnabled(LyricsSettings.lyricsWordSmoothSweep) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_lyrics_word_smooth_sweep")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_lyrics_word_smooth_sweep")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlass) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassAlbumTint) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_album_tint")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_album_tint")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassBlur) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_blur")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_blur")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassBottomSpacing) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_bottom_spacing")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_bottom_spacing")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassButtonSpacing) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_button_spacing")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_button_spacing")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassHeight) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_height")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_height")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassSize) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_height")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_height")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassHideIndicator) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_hide_indicator")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_hide_indicator")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassLight) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_light")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_light")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassOpacity) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_opacity")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_opacity")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassRim) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_rim")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_rim")))
     }
     onEnabled(NavigationBarSettings.navigationBarGlassWidth) {
-        returnValue(RowAvailability.isEnabled(string("morphe_music_navigation_bar_glass_width")))
+        returnValue(RowAvailability.isEnabled(string("revanced_music_navigation_bar_glass_width")))
     }
     onEnabled(GeneralSettings.notificationDotColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_notification_dot_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_notification_dot_color")))
     }
     onEnabled(PlayerSettings.changeMiniplayerColor) {
         returnValue(RowAvailability.isEnabled(string("revanced_change_miniplayer_color")))

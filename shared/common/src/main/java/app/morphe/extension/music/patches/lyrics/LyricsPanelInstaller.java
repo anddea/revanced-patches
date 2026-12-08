@@ -83,7 +83,7 @@ public final class LyricsPanelInstaller {
     private static volatile WeakReference<Object> otherPanelReference = new WeakReference<>(null);
     private static final Settings.OnChangeListener SETTINGS_LISTENER =
             key -> {
-                if (key == null || !key.startsWith("morphe_music_lyrics")) {
+                if (key == null || !key.startsWith("revanced_music_lyrics")) {
                     return;
                 }
                 // Posted, because the settings screen may only update the setting values in

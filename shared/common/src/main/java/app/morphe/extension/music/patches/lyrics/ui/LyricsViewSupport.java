@@ -385,14 +385,14 @@ final class LyricsViewSupport {
                                    @Nullable Runnable onRomanizationLanguage,
                                    @Nullable Runnable onSourceClicked) {
         SpannableStringBuilder text = new SpannableStringBuilder();
-        appendSourceLine(text, MusicSettingsStrings.INSTANCE.morpheMusicLyricsSourceLabel(String.valueOf(providerName)), onSourceClicked);
+        appendSourceLine(text, MusicSettingsStrings.INSTANCE.revancedMusicLyricsSourceLabel(String.valueOf(providerName)), onSourceClicked);
 
         if (onlyMode != LyricsPanelView.OnlyMode.ROMA) {
             if (translated && translatedFromGoogle) {
-                appendLink(text, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslatedByGoogle(),
+                appendLink(text, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslatedByGoogle(),
                         true, onTranslationLanguage);
             } else if (translated && translatedFromAI && translatedAiModel != null) {
-                appendLink(text, MusicSettingsStrings.INSTANCE.morpheMusicLyricsTranslatedByAi(translatedAiModel),
+                appendLink(text, MusicSettingsStrings.INSTANCE.revancedMusicLyricsTranslatedByAi(translatedAiModel),
                         true, onTranslationLanguage);
             }
         }
@@ -402,21 +402,21 @@ final class LyricsViewSupport {
             if (LyricsRequests.isRomanizationOff()) {
                 // No romanization, so the ruby takes its place.
                 if (rubyProvider != null) {
-                    source = MusicSettingsStrings.INSTANCE.morpheMusicLyricsRomanizedByLocal(rubyProvider);
+                    source = MusicSettingsStrings.INSTANCE.revancedMusicLyricsRomanizedByLocal(rubyProvider);
                 }
             } else if (romanized) {
                 if (romanizedFromGoogle) {
-                    source = MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizedByGoogle();
+                    source = MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizedByGoogle();
                 } else if (romanizedFromAI && romanizedAiModel != null) {
-                    source = MusicSettingsStrings.INSTANCE.morpheMusicLyricsRomanizedByLocal(romanizedAiModel);
+                    source = MusicSettingsStrings.INSTANCE.revancedMusicLyricsRomanizedByLocal(romanizedAiModel);
                 } else if (romanizedLocalDictionary != null) {
                     // Named and nothing more: the licences are in the licenses dialog.
-                    source = MusicSettingsStrings.INSTANCE.morpheMusicLyricsRomanizedByLocal(romanizedLocalDictionary);
+                    source = MusicSettingsStrings.INSTANCE.revancedMusicLyricsRomanizedByLocal(romanizedLocalDictionary);
                 } else if (romanizedFromEmbedded && rubyProvider != null) {
-                    source = MusicSettingsStrings.INSTANCE.morpheMusicLyricsRomanizedByLocal(rubyProvider);
+                    source = MusicSettingsStrings.INSTANCE.revancedMusicLyricsRomanizedByLocal(rubyProvider);
                 }
                 if (source != null && rubyProvider != null && !source.contains(rubyProvider)) {
-                    source = MusicSettingsStrings.INSTANCE.morpheMusicLyricsWithRubyProvider(source, rubyProvider);
+                    source = MusicSettingsStrings.INSTANCE.revancedMusicLyricsWithRubyProvider(source, rubyProvider);
                 }
             }
             if (source != null) {

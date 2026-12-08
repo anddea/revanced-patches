@@ -90,23 +90,19 @@ final class LithoFills {
     @Nullable
     static View hostOf(Drawable drawable) {
         Drawable current = drawable;
-        while (true) {
+        for (int depth = 0; depth < 16; depth++) {
             Drawable.Callback callback = current.getCallback();
             if (callback instanceof Drawable parent) {
                 current = parent;
             } else if (callback == null) {
-                // A wrapper that is not the callback of the drawable it draws.
-                Drawable wrapper;
                 synchronized (wrappers) {
-                    java.lang.ref.WeakReference<Drawable> ref = wrappers.get(current);
-                    wrapper = ref != null ? ref.get() : null;
+                    var ref = wrappers.get(current);
+                    current = ref == null ? null : ref.get();
                 }
-                if (wrapper == null) return null;
-                current = wrapper;
-            } else {
-                return callback instanceof View view ? view : null;
-            }
+                if (current == null) return null;
+            } else return callback instanceof View view ? view : null;
         }
+        return null;
     }
 
     static boolean isInside(View child, View parent) {

@@ -71,6 +71,12 @@ object PlayerCommentsSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_hide_comments_emoji_and_timestamp_buttons",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
+    val hideCommentsGifsAndImages by
+        toggle(
+            default = false,
+            key = "revanced_hide_comments_gifs_and_images",
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
     val hideCommentsHighlightedSearchLinks by
         toggle(default = false, key = "revanced_hide_comments_highlighted_search_links")
     val hideLiveChatMessages by

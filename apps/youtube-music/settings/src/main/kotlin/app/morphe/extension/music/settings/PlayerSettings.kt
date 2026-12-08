@@ -12,74 +12,75 @@ import app.reseam.patch.settings.number
 import app.reseam.patch.settings.toggle
 
 object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
+    val miniplayerGlassMergeNavigationBar by toggle(default = false, key = "revanced_music_miniplayer_glass_merge_navigation_bar")
     val addMiniplayerNextButton by
         toggle(default = true, key = "revanced_add_miniplayer_next_button")
     val addMiniplayerPreviousButton by
         toggle(default = true, key = "revanced_add_miniplayer_previous_button")
-    val miniplayerGlass by toggle(default = false, key = "morphe_music_miniplayer_glass")
+    val miniplayerGlass by toggle(default = false, key = "revanced_music_miniplayer_glass")
     val miniplayerGlassOpacity by
         number(
             default = 20.0,
-            key = "morphe_music_miniplayer_glass_opacity",
+            key = "revanced_music_miniplayer_glass_opacity",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 100.0, 1.0, "%"),
         )
     val miniplayerGlassBlur by
         number(
             default = 20.0,
-            key = "morphe_music_miniplayer_glass_blur",
+            key = "revanced_music_miniplayer_glass_blur",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 40.0, 1.0, "dp", dialog = true),
         )
     val miniplayerGlassRim by
         number(
             default = 50.0,
-            key = "morphe_music_miniplayer_glass_rim",
+            key = "revanced_music_miniplayer_glass_rim",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 100.0, 5.0, "%"),
         )
     val miniplayerGlassLight by
         toggle(
             default = false,
-            key = "morphe_music_miniplayer_glass_light",
+            key = "revanced_music_miniplayer_glass_light",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val miniplayerGlassAlbumTint by
         toggle(
             default = false,
-            key = "morphe_music_miniplayer_glass_album_tint",
+            key = "revanced_music_miniplayer_glass_album_tint",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val miniplayerGlassSpinningArtwork by
         toggle(
             default = false,
-            key = "morphe_music_miniplayer_glass_spinning_artwork",
+            key = "revanced_music_miniplayer_glass_spinning_artwork",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val miniplayerGlassHideProgressBar by
         toggle(
             default = false,
-            key = "morphe_music_miniplayer_glass_hide_progress_bar",
+            key = "revanced_music_miniplayer_glass_hide_progress_bar",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val miniplayerGlassCornerRadius by
         number(
             default = 18.0,
-            key = "morphe_music_miniplayer_glass_corner_radius",
+            key = "revanced_music_miniplayer_glass_corner_radius",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(8.0, 32.0, 1.0, "dp"),
         )
     val miniplayerGlassArtworkPadding by
         number(
             default = 7.0,
-            key = "morphe_music_miniplayer_glass_artwork_padding",
+            key = "revanced_music_miniplayer_glass_artwork_padding",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(4.0, 14.0, 1.0, "dp"),
         )
     val miniplayerGlassBottomSpacing by
         number(
             default = 2.0,
-            key = "morphe_music_miniplayer_glass_bottom_spacing",
+            key = "revanced_music_miniplayer_glass_bottom_spacing",
             takesEffect = TakesEffect.IMMEDIATELY,
             slider = Slider(0.0, 96.0, 2.0, "dp"),
         )
@@ -88,11 +89,11 @@ object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
         toggle(default = false, key = "revanced_music_change_navigation_bar_color")
     val changePlayerBackgroundColor by
         toggle(default = false, key = "revanced_change_player_background_color")
-    val crossfadeEnabled by toggle(default = false, key = "morphe_music_crossfade_enabled")
+    val crossfadeEnabled by toggle(default = false, key = "revanced_music_crossfade_enabled")
     val crossfadeCurve by
         choice(
             default = "EQUAL_POWER",
-            key = "morphe_music_crossfade_curve",
+            key = "revanced_music_crossfade_curve",
             takesEffect = TakesEffect.IMMEDIATELY,
             choices =
                 listOf(
@@ -105,7 +106,7 @@ object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
     val crossfadeDuration by
         choice(
             default = "MILLISECONDS_3000",
-            key = "morphe_music_crossfade_duration",
+            key = "revanced_music_crossfade_duration",
             takesEffect = TakesEffect.IMMEDIATELY,
             choices =
                 listOf(
@@ -174,19 +175,19 @@ object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
     val crossfadeOnSkip by
         toggle(
             default = true,
-            key = "morphe_music_crossfade_on_skip",
+            key = "revanced_music_crossfade_on_skip",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val crossfadeOnAutoAdvance by
         toggle(
             default = true,
-            key = "morphe_music_crossfade_on_auto_advance",
+            key = "revanced_music_crossfade_on_auto_advance",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val crossfadeSessionControl by
         toggle(
             default = true,
-            key = "morphe_music_crossfade_session_control",
+            key = "revanced_music_crossfade_session_control",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val customPlayerBackgroundColorPrimary by
@@ -291,7 +292,7 @@ object PlayerSettings : SettingsGroup(MusicSettingsStrings) {
         toggle(default = false, key = "revanced_restore_old_player_background")
     val restoreOldPlayerLayout by
         toggle(default = false, key = "revanced_restore_old_player_layout")
-    val crossfadeCurvePreview by note(key = "morphe_music_crossfade_curve_preview")
-    val crossfadeAbout by action(key = "morphe_music_crossfade_about")
-    val miniplayerGlassStyle by action(key = "morphe_music_miniplayer_glass_corner_radius_dialog")
+    val crossfadeCurvePreview by note(key = "revanced_music_crossfade_curve_preview")
+    val crossfadeAbout by action(key = "revanced_music_crossfade_about")
+    val miniplayerGlassStyle by action(key = "revanced_music_miniplayer_glass_corner_radius_dialog")
 }

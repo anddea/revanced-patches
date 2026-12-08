@@ -98,11 +98,11 @@ public final class ThemePatch {
         TRANSPARENT
     }
 
-    private static final String RUNTIME_LIGHT_THEME_COLOR = "morphe_runtime_light_theme_color";
-    private static final String PATCH_OPTION_DARK_THEME_COLOR = "morphe_patch_option_dark_theme_color";
-    private static final String PATCH_OPTION_LIGHT_THEME_COLOR = "morphe_patch_option_light_theme_color";
-    private static final String SPLASH_THEME_DARK_PREFIX = "morphe_theme_splash_dark_";
-    private static final String SPLASH_THEME_LIGHT_PREFIX = "morphe_theme_splash_light_";
+    private static final String RUNTIME_LIGHT_THEME_COLOR = "revanced_runtime_light_theme_color";
+    private static final String PATCH_OPTION_DARK_THEME_COLOR = "revanced_patch_option_dark_theme_color";
+    private static final String PATCH_OPTION_LIGHT_THEME_COLOR = "revanced_patch_option_light_theme_color";
+    private static final String SPLASH_THEME_DARK_PREFIX = "revanced_theme_splash_dark_";
+    private static final String SPLASH_THEME_LIGHT_PREFIX = "revanced_theme_splash_light_";
     private static final String SPLASH_THEME_NO_ICON_SUFFIX = "_no_icon";
     private static final int PRECOMPILED_THEME_MCC = 801;
     private static final int RUNTIME_THEME_MCC = 802;

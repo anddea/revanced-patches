@@ -252,11 +252,11 @@ val layoutComponentsPatch = patch(HIDE_LAYOUT_COMPONENTS.title) {
         // Older search pages use a different renderer and do not expose these shelf fields.
         if (is_9_00_or_greater) {
             hideYouMayAlsoLikeSection()
-            rows.addSwitchPreference(CategoryType.GENERAL, "morphe_music_hide_you_may_also_like_section")
+            rows.addSwitchPreference(CategoryType.GENERAL, "revanced_music_hide_you_may_also_like_section")
         }
         // endregion
 
-        rows.addSwitchPreference(CategoryType.GENERAL, "morphe_music_hide_your_downloads_shelf")
+        rows.addSwitchPreference(CategoryType.GENERAL, "revanced_music_hide_your_downloads_shelf")
 
         HIDE_LAYOUT_COMPONENTS.markIncluded()
 

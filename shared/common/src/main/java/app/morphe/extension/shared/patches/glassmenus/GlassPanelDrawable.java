@@ -8,6 +8,7 @@
  * Modified by lavinhoque33, 2026-11-24.
  * Modified by lavinhoque33, 2026-11-30.
  * Modified by lavinhoque33, 2026-12-01.
+ * Modified by lavinhoque33, 2026-12-05.
  */
 
 package app.morphe.extension.shared.patches.glassmenus;
@@ -34,6 +35,10 @@ import app.morphe.extension.shared.ui.Dim;
 final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
     @Nullable private final Drawable stock;
     @Nullable private BlurRegion backdrop;
+    /** The compositor's live blur within the panel; when set, it is drawn instead of the snapshot. */
+    @Nullable private Drawable liveBlur;
+    private int liveBlurRadius;
+    private boolean liveShapeStale;
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint rim = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path shape = new Path();
@@ -89,6 +94,21 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
     }
 
     /**
+     * Hands over the compositor's blur drawable, or takes it away with null. While it is set, it blurs behind the
+     * panel in real time, and the tint no longer glides, since nothing in the backdrop changes in steps.
+     *
+     * @param blurRadius the blur radius in pixels
+     */
+    void setLiveBlur(@Nullable Drawable blur, int blurRadius) {
+        if (liveBlur == blur && liveBlurRadius == blurRadius) return;
+
+        liveBlur = blur;
+        liveBlurRadius = blurRadius;
+        liveShapeStale = true;
+        invalidateSelf();
+    }
+
+    /**
      * @param tint when the backdrop was sampled, what the fill takes from it: the plain glass color or the video's
      *             colors, either raised only as far as the text needs to stay readable.
      * @param rate how long the fill takes to glide to a new tint of the backdrop.
@@ -104,6 +124,8 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
             this.roundBottom = roundBottom;
             updatePaths();
         }
+        if (liveBlur != null && (geometryChanged || liveShapeStale)) updateLiveShape();
+
         GlassVideoTone.VideoSample sample = tint != Tint.PLAIN && backdrop != null ? backdrop.videoSample() : null;
         boolean tintChanged = retint(opacity, sample, tint);
         int nextVersion = backdrop == null ? 0 : backdrop.renderVersion();
@@ -115,6 +137,12 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
             updateAlpha();
         }
         return outlineChanged;
+    }
+
+    private void updateLiveShape() {
+        liveShapeStale = false;
+        LiveBlur.setBlurRadius(liveBlur, liveBlurRadius);
+        LiveBlur.setCornerRadii(liveBlur, radius, roundBottom ? radius : 0);
     }
 
     /** Aims the fill at the backdrop's tint, or back at the plain glass tint. True when the aim changed. */
@@ -130,7 +158,7 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
 
         // The very first fill is the plain glass; only a change that involves a video glides.
         if (!tintStarted) shownOpacity = opacity / 100f;
-        boolean glide = tintStarted && (sample != null || tintedBy != null);
+        boolean glide = glidesToTint(tintStarted, sample != null, tintedBy != null, liveBlur != null);
         tintStarted = true;
         tintedBy = sample;
         if (color == targetColor && aimedOpacity == targetOpacity) return false;
@@ -145,6 +173,15 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
             shownOpacity = aimedOpacity;
         }
         return true;
+    }
+
+    /**
+     * True when the fill glides from one tint to the next. The first fill is the plain glass; only a change that
+     * involves a video glides, and never over the compositor's live blur: that blur follows the video frame by
+     * frame, so a fill that drifts toward a snapshot a moment later would read as a flicker.
+     */
+    static boolean glidesToTint(boolean tintStarted, boolean hasSample, boolean hadSample, boolean liveBlur) {
+        return tintStarted && (hasSample || hadSample) && !liveBlur;
     }
 
     /** Moves the fill along its glide to the aimed tint. True while it has not arrived. */
@@ -192,12 +229,15 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
         }
         boolean animating = advanceTint();
         if (stock != null && !getBounds().equals(panel)) {
+            // The stock panel only shows around the glass: none of it may show in the corners of the panel.
             int save = canvas.save();
-            canvas.clipOutPath(shape);
+            canvas.clipOutRect(panel);
             stock.draw(canvas);
             canvas.restoreToCount(save);
         }
-        if (backdrop != null) {
+        if (liveBlur != null) {
+            drawLiveBlur(canvas);
+        } else if (backdrop != null) {
             int save = canvas.save();
             canvas.clipPath(shape);
             animating |= backdrop.draw(canvas);
@@ -206,6 +246,15 @@ final class GlassPanelDrawable extends Drawable implements Drawable.Callback {
         canvas.drawPath(shape, fill);
         canvas.drawPath(border, rim);
         if (animating) invalidateSelf();
+    }
+
+    private void drawLiveBlur(Canvas canvas) {
+        Drawable blur = liveBlur;
+        if (blur == null) return;
+
+        // The blur belongs to the panel and not to the view around it, which can be as large as the window.
+        if (!blur.getBounds().equals(panel)) blur.setBounds(panel);
+        blur.draw(canvas);
     }
 
     @Override

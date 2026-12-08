@@ -97,6 +97,10 @@ public class ReturnYouTubeDislikePatch {
     @Nullable
     private static volatile ReturnYouTubeDislike currentVideoData;
 
+    // The watch-next lookup can miss a segmented row even when Litho renders it.
+    @Nullable
+    private static volatile ReturnYouTubeDislike segmentedVideoData;
+
     /**
      * Last video id prefetched. Field is to prevent prefetching the same video id multiple times in a row.
      */
@@ -225,6 +229,14 @@ public class ReturnYouTubeDislikePatch {
                 ReturnYouTubeDislike videoData = currentVideoData;
                 if (videoData == null) {
                     return original; // User enabled RYD while a video was on screen.
+                }
+                if (segmentedVideoData != videoData) {
+                    segmentedVideoData = videoData;
+                    Utils.runOnMainThreadNowOrLater(() -> {
+                        if (currentVideoData == videoData) {
+                            removeRegularActionButtonCountOverlays();
+                        }
+                    });
                 }
                 if (!(original instanceof Spanned)) {
                     original = new SpannableString(original);
@@ -461,6 +473,7 @@ public class ReturnYouTubeDislikePatch {
         return GeneralSettings.disableLayoutUpdates.getValue()
                 || app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.usesClassicLayout()
                 // Segmented/old layouts already receive the count through onLithoTextLoaded().
+                || (segmentedVideoData != null && segmentedVideoData == currentVideoData)
                 || ActionButtonsFilter.hasCurrentVideoActionButton(ActionButton.LIKE_DISLIKE);
     }
 
@@ -1569,6 +1582,7 @@ public class ReturnYouTubeDislikePatch {
             // The player-type guard excludes the Shorts feed. Fetch on demand here so Shorts
             // opened in the regular player also receive counts even though they were not prefetched.
             regularActionButtonCountSearchExhausted = false;
+            segmentedVideoData = null;
             currentVideoData = ReturnYouTubeDislike.getFetchForVideoId(videoId);
 
             if (canShowRegularActionButtonCountOverlays()) {

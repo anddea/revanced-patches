@@ -5,11 +5,15 @@
  * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
  *
  * Modified by lavinhoque33, 2026-10-13.
+ * Modified by lavinhoque33, 2026-11-19.
+ * Modified by lavinhoque33, 2026-11-30.
  */
 
 package app.morphe.extension.shared.spoof.requests;
 
 import android.text.TextUtils;
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE;
+import app.morphe.extension.youtube.settings.ShortsExperimentalFlagsSettings;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -22,7 +26,7 @@ import java.util.Locale;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.spoof.ClientType;
-import app.morphe.extension.shared.spoof.MwebSignIn;
+import app.morphe.extension.shared.spoof.MwebSiteSession;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.spoof.js.JavaScriptManager;
 import app.morphe.extension.shared.spoof.potoken.PoTokenManager;
@@ -45,8 +49,8 @@ public final class PlayerRoutes {
     ).compile();
 
     /**
-     * Playback never needs the video details, so they are only asked for by downloads,
-     * which name the saved file after them.
+     * Downloads and Shorts author replacement need video details. Full responses are used
+     * because requesting just videoDetails through the fields mask omits them on some clients.
      */
     private static final Route.CompiledRoute GET_PLAYER_STREAMING_DATA_WITH_DETAILS = new Route(
             Route.Method.POST,
@@ -74,32 +78,38 @@ public final class PlayerRoutes {
 
     private static final String YT_API_URL = "https://youtubei.googleapis.com/youtubei/v1/";
 
-    private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10 * 1000;
-
     /**
      * InnerTube of the website. The API host ignores the cookies of a web sign in,
-     * so a signed in web client uses the website host, as the website does.
+     * so a signed in Mobile Web request uses the website host, as the website does.
      */
-    private static final String WEB_API_URL = MwebSignIn.ORIGIN + "/youtubei/v1/";
+    private static final String WEB_API_URL = MwebSiteSession.ORIGIN + "/youtubei/v1/";
+
+    private static final int CONNECTION_TIMEOUT_MILLISECONDS = 10 * 1000;
 
     private PlayerRoutes() {
     }
 
     static String createInnertubeBody(ClientType clientType, String videoId, String visitorId) {
+        return createInnertubeBody(clientType, videoId, visitorId, 0);
+    }
+
+    static String createInnertubeBody(ClientType clientType, String videoId, String visitorId,
+                                      int webSignatureTimestamp) {
         JSONObject innerTubeBody = new JSONObject();
 
         try {
             JSONObject context = new JSONObject();
 
             JSONObject client = new JSONObject();
-            // The website names only its client and its browser.
-            final boolean web = clientType.isWebClient();
+            final boolean mobileWeb = clientType == ClientType.MWEB;
             client.put("clientName", clientType.clientName);
             client.put("clientVersion", clientType.clientVersion);
             if (visitorId != null && !visitorId.isEmpty()) {
                 client.put("visitorData", visitorId);
             }
-            if (!web && clientType.deviceModel != null) {
+            if (mobileWeb) {
+                client.put("userAgent", clientType.getUserAgent());
+            } else if (clientType.deviceModel != null) {
                 client.put("deviceMake", clientType.deviceMake);
                 client.put("deviceModel", clientType.deviceModel);
                 client.put("osName", clientType.osName);
@@ -109,11 +119,8 @@ public final class PlayerRoutes {
                     client.put("androidSdkVersion", androidSdkVersion);
                 }
             }
-            if (web) {
-                client.put("userAgent", clientType.getUserAgent());
-            }
-            String platform = web ? null : clientType.clientPlatform;
-            if (platform != null && !platform.isEmpty()) {
+            String platform = clientType.clientPlatform;
+            if (!mobileWeb && platform != null && !platform.isEmpty()) {
                 client.put("platform", platform);
             }
 
@@ -150,7 +157,7 @@ public final class PlayerRoutes {
                 }
             }
 
-            if (clientType.requireJS) {
+            if (clientType.requireJS || mobileWeb) {
                 JSONObject configInfo = new JSONObject();
                 configInfo.put("appInstallData", "");
                 client.put("configInfo", configInfo);
@@ -160,14 +167,17 @@ public final class PlayerRoutes {
                 JSONObject contentPlaybackContext = new JSONObject();
                 contentPlaybackContext.put(
                         "referer",
-                        web
-                                ? MwebSignIn.ORIGIN + "/watch?v=" + videoId
+                        mobileWeb ? MwebSiteSession.ORIGIN + "/watch?v=" + videoId
                                 : String.format("https://www.youtube.com/tv#/watch?v=%s", videoId)
                 );
                 contentPlaybackContext.put("html5Preference", "HTML5_PREF_WANTS");
-                Integer signatureTimestamp = JavaScriptManager.getSignatureTimestamp();
-                if (signatureTimestamp != null) {
-                    contentPlaybackContext.put("signatureTimestamp", signatureTimestamp);
+                if (mobileWeb) {
+                    contentPlaybackContext.put("signatureTimestamp", webSignatureTimestamp);
+                } else {
+                    Integer signatureTimestamp = JavaScriptManager.getSignatureTimestamp();
+                    if (signatureTimestamp != null) {
+                        contentPlaybackContext.put("signatureTimestamp", signatureTimestamp);
+                    }
                 }
 
                 JSONObject devicePlaybackCapabilities = new JSONObject();
@@ -199,7 +209,12 @@ public final class PlayerRoutes {
     }
 
     static HttpURLConnection getPlayerResponseConnectionFromRoute(ClientType clientType) throws IOException {
-        return getPlayerResponseConnectionFromRoute(clientType, false, false);
+        return getPlayerResponseConnectionFromRoute(clientType, false);
+    }
+
+    static HttpURLConnection getPlayerResponseConnectionFromRoute(ClientType clientType,
+                                                                  boolean includeVideoDetails) throws IOException {
+        return getPlayerResponseConnectionFromRoute(clientType, includeVideoDetails, false);
     }
 
     /**
@@ -208,6 +223,7 @@ public final class PlayerRoutes {
     static HttpURLConnection getPlayerResponseConnectionFromRoute(ClientType clientType,
                                                                   boolean includeVideoDetails,
                                                                   boolean webSignIn) throws IOException {
+        includeVideoDetails |= IS_YOUTUBE && ShortsExperimentalFlagsSettings.replaceChannelHandle.getValue();
         Route.CompiledRoute route;
         if (!clientType.usePlayerEndpoint) {
             route = includeVideoDetails
@@ -218,14 +234,16 @@ public final class PlayerRoutes {
                     ? GET_PLAYER_STREAMING_DATA_WITH_DETAILS
                     : GET_PLAYER_STREAMING_DATA;
         }
-        var connection = Requester.getConnectionFromCompiledRoute(
-                webSignIn ? WEB_API_URL : YT_API_URL, route);
+        var connection = Requester.getConnectionFromCompiledRoute(webSignIn ? WEB_API_URL : YT_API_URL, route);
 
         connection.setRequestProperty("Content-Type", "application/json");
         connection.setRequestProperty("User-Agent", clientType.getUserAgent());
         // Not a typo. "Client-Name" uses the client type id (ported from Morphe).
         connection.setRequestProperty("X-YouTube-Client-Name", String.valueOf(clientType.id));
         connection.setRequestProperty("X-YouTube-Client-Version", clientType.clientVersion);
+        if (clientType == ClientType.MWEB) {
+            connection.setInstanceFollowRedirects(false);
+        }
 
         connection.setUseCaches(false);
         connection.setDoOutput(true);

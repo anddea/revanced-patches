@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">Εμφάνιση συσκευών Μετάδοσης χωρίς διαφημίσεις στο μενού Μετάδοσης</string>
+    <string name="ad_free_cast_menu_summary">Περιγράφει τις συσκευές Μετάδοσης αυτού του δικτύου δεύτερη φορά στο μενού Μετάδοσης, ως \"(χωρίς διαφημίσεις)\". Η επιλογή μιας συσκευέας αναπαράγει το βίντεο χωρίς διαφημίσεις, μέσω αυτού του τηλεφώνου</string>
     <string name="ads_channel_whitelist">Λίστα επιτρεπόμενων καναλιών για διαφημίσεις</string>
     <string name="advanced_video_quality_menu">Άνοιγμα μενού προηγμένης ποιότητας</string>
     <string name="advanced_video_quality_menu_summary">Εμφανίζεται το προχωρημένο μενού ποιότητας βίντεο</string>
@@ -125,6 +127,8 @@
     <string name="change_youtube_header_summary">Η επικεφαλίδα Premium είναι ενεργοποιημένη</string>
     <string name="change_youtube_header_summary_off">"Η επικεφαλίδα Premium είναι απενεργοποιημένη"</string>
     <string name="change_youtube_header_summary_on">"Η επικεφαλίδα Premium είναι ενεργοποιημένη"</string>
+    <string name="codecs">Κωδικοποιητές βίντεο</string>
+    <string name="codecs_summary">Οι νεότεροι κωδικοποιητές προσφέρουν καλύτερη ποιότητα και υψηλότερες αναλύσεις, αλλά οι παλαιότερες συσκευές Μετάδοσης ενδέχεται να μην τους υποστηρίζουν</string>
     <string name="copy_comments">Αντιγραφή σχολίων</string>
     <string name="copy_comments_summary">Πατήστε παρατεταμένα ένα σχόλιο για να το αντιγράψετε</string>
     <string name="copy_select_text">Επιλογή κειμένου περιγραφών και αναρτήσεων</string>
@@ -1686,161 +1690,6 @@
     <string name="miniplayer_type_tablet">Αυτοκίνητο</string>
     <string name="miniplayer_width_dip">Προεπιλεγμένο μέγεθος</string>
     <string name="miniplayer_width_dip_summary">Ορίστε το αρχικό μέγεθος στην οθόνη, σε pixel</string>
-    <string name="morphe_ads_channel_whitelist_title">"Λίστα επιτρεπόμενων καναλιών για διαφημίσεις"</string>
-    <string name="morphe_aislist_submit_already_blocklisted">"Αυτό το κανάλι είναι ήδη στη λίστα αποκλεισμού του AiSList"</string>
-    <string name="morphe_aislist_submit_already_warnlisted">"Αυτό το κανάλι είναι ήδη στη λίστα προειδοποίησης του AiSList"</string>
-    <string name="morphe_aislist_submit_dialog_confirm">"Αναφορά"</string>
-    <string name="morphe_aislist_submit_dialog_message">"Να υποβληθεί το <xliff:g id="arg1">%1$s</xliff:g> στο AiSList, χρησιμοποιώντας αυτό το βίντεο ως απόδειξη;\n\nΝα αναφέρετε μόνο κανάλια που:\n• Χρησιμοποιούν φωνές, εικόνες, σενάρια ή μουσική AI ως κύριο περιεχόμενό τους\n• Παράγουν μαζικά περιεχόμενο με εργαλεία AI και λίγη ανθρώπινη εργασία\n\nΜην αναφέρετε κανάλια που απλώς συζητούν για AI ή χρησιμοποιούν AI σε ορισμένα μέρη των βίντεο τους\n\nΟι αναφορές είναι δημόσιες και εξετάζονται πριν προστεθεί ένα κανάλι σε μια λίστα. Η αφαίρεση είναι δυνατή μόνο μέσω αιτήματος στο GitHub"</string>
-    <string name="morphe_aislist_submit_failed">"Η αναφορά απέτυχε, ελέγξτε τη σύνδεσή σας"</string>
-    <string name="morphe_aislist_submit_failed_channel">"Δεν βρέθηκε το κανάλι αυτού του βίντεο"</string>
-    <string name="morphe_aislist_submit_failed_conflict">"Το AiSList δεν μπόρεσε να αποθηκεύσει την αναφορά, δοκιμάστε ξανά αργότερα"</string>
-    <string name="morphe_aislist_submit_failed_rate_limit">"Στάλθηκαν πάρα πολλές αναφορές, δοκιμάστε ξανά αργότερα"</string>
-    <string name="morphe_aislist_submit_failed_rejected">"Το AiSList απέρριψε την αναφορά"</string>
-    <string name="morphe_aislist_submit_no_username">"Ορίστε ένα όνομα χρήστη στις ρυθμίσεις του φίλτρου καναλιών AI για να αναφέρετε κανάλια"</string>
-    <string name="morphe_aislist_submit_resolving">"Αναζήτηση του καναλιού…"</string>
-    <string name="morphe_aislist_submit_success">"Το κανάλι αναφέρθηκε και αναμένει έλεγχο"</string>
-    <string name="morphe_aislist_submit_title">"Αναφορά καναλιού AI"</string>
-    <string name="morphe_app_refresh_rate_default">"Προεπιλογή"</string>
-    <string name="morphe_caption_block_translation_failed">"Ορισμένες μεταφράσεις υπότιτλων δεν είναι διαθέσιμες. Εμφάνιση διαθέσιμων υπότιτλων"</string>
-    <string name="morphe_caption_blocks_too_large">"Και οι δύο γλώσσες υπότιτλων δεν χωράνε σε αυτόν τον πρόγραμμα αναπαραγωγής. Εμφάνιση της κύριας γλώσσας"</string>
-    <string name="morphe_copy_comments_success">"Το σχόλιο αντιγράφηκε στο πρόχειρο"</string>
-    <string name="morphe_copy_select_text_copy_all">"Αντιγραφή όλων"</string>
-    <string name="morphe_copy_select_text_dialog_title">"Επιλογή κειμένου"</string>
-    <string name="morphe_copy_select_text_success">"Το κείμενο αντιγράφηκε στο πρόχειρο"</string>
-    <string name="morphe_copy_video_title_success">"Ο τίτλος του βίντεο αντιγράφηκε στο πρόχειρο"</string>
-    <string name="morphe_custom_seekbar_thumb_file_invalid">"Το επιλεγμένο αρχείο δεν είναι υποστηριζόμενη εικόνα"</string>
-    <string name="morphe_custom_seekbar_thumb_file_not_found">"Η προσαρμοσμένη εικόνα του δείκτη της γραμμής προόδου δεν βρέθηκε"</string>
-    <string name="morphe_custom_seekbar_thumb_file_summary">"Επιλέξτε μια εικόνα ή ένα κινούμενο GIF από την αποθήκη της συσκευής"</string>
-    <string name="morphe_dearrow_account_connection_failure">"Οι λεπτομέρειες του λογαριασμού δεν είναι προσωρινά διαθέσιμες"</string>
-    <string name="morphe_dearrow_account_thumbnails">"Έχετε υποβάλει &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; μικρογραφίες"</string>
-    <string name="morphe_dearrow_account_thumbnails_summary">"Πατήστε εδώ για να δείτε τις μικρογραφίες σας"</string>
-    <string name="morphe_dearrow_account_titles">"Έχετε υποβάλει &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; τίτλους"</string>
-    <string name="morphe_dearrow_account_titles_summary">"Πατήστε εδώ για να δείτε τους τίτλους σας"</string>
-    <string name="morphe_dearrow_account_username_change">"Πατήστε εδώ για να αλλάξετε το όνομα χρήστη σας. Το όνομα χρήστη είναι το ίδιο με αυτό στο SponsorBlock"</string>
-    <string name="morphe_dearrow_account_username_change_error">"Αδυναμία αλλαγής ονόματος χρήστη: Κατάσταση: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_dearrow_error">"DeArrow προσωρινά μη διαθέσιμο (κωδικός: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_error_generic">"DeArrow προσωρινά μη διαθέσιμο"</string>
-    <string name="morphe_dearrow_vote_current_frame_content">"Υποβολή του πλαισίου στο <xliff:g id="arg1">%1$s</xliff:g> ως μικρογραφία;"</string>
-    <string name="morphe_dearrow_vote_current_frame_playing">"Το βίντεο αναπαράγεται. Για να υποβάλετε το πλαίσιο που βλέπετε, σταματήστε πρώτα το βίντεο"</string>
-    <string name="morphe_dearrow_vote_downvoted">"Η αρνητική ψήφος υποβλήθηκε στο DeArrow"</string>
-    <string name="morphe_dearrow_vote_failed_code">"Δεν ήταν δυνατή η υποβολή της ψήφου (κώδικας κατάστασης: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_dearrow_vote_failed_connection">"Δεν ήταν δυνατή η υποβολή της ψήφου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά"</string>
-    <string name="morphe_dearrow_vote_failed_locked">"Αυτό είναι κλειδωμένο και μπορεί να υποψηφιστεί αρνητικά μόνο από χρήστες VIP"</string>
-    <string name="morphe_dearrow_vote_failed_rate_limit">"Μια ψήφος για αυτό το βίντεο είναι ακόμα σε εξέλιξη. Δοκιμάστε ξανά σε λίγο"</string>
-    <string name="morphe_dearrow_vote_failed_reason">"Το DeArrow δεν απέδεξε την ψήφο: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_fetch_failed">"Δεν ήταν δυνατή η φόρτωση των τίτλων και των μικρογραφιών αυτού του βίντεο"</string>
-    <string name="morphe_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> δ"</string>
-    <string name="morphe_dearrow_vote_loading">"Φόρτωση…"</string>
-    <string name="morphe_dearrow_vote_locked">"Κλειδωμένο"</string>
-    <string name="morphe_dearrow_vote_new_thumbnail">"Νέα μικρογραφία"</string>
-    <string name="morphe_dearrow_vote_new_title">"Νέος τίτλος"</string>
-    <string name="morphe_dearrow_vote_new_title_hint">"Πληκτρολογήστε έναν τίτλο"</string>
-    <string name="morphe_dearrow_vote_no_titles">"Δεν υπάρχουν ακόμα τίτλοι. Υποβάλετε έναν τίτλο για να είστε οι πρώτοι"</string>
-    <string name="morphe_dearrow_vote_original_thumbnail">"Αρχική μικρογραφία"</string>
-    <string name="morphe_dearrow_vote_original_title">"Αρχικός τίτλος"</string>
-    <string name="morphe_dearrow_vote_score">"Βαθμολογία: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_submit">"Υποβολή"</string>
-    <string name="morphe_dearrow_vote_thumbnail_time">"Στέλχος στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_dearrow_vote_thumbnails">"Μικρογραφίες"</string>
-    <string name="morphe_dearrow_vote_titles">"Τίτλοι"</string>
-    <string name="morphe_dearrow_vote_unverified">"Μη επαληθευμένο"</string>
-    <string name="morphe_dearrow_vote_upvoted">"Η ψήφος υποβλήθηκε στο DeArrow"</string>
-    <string name="morphe_debug_saved_push_notifications_cleared">"Οι αποθηκευμένες ειδοποιήσεις Push καθαρίστηκαν"</string>
-    <string name="morphe_debug_saved_push_notifications_count">"Αποθηκευμένες ειδοποιήσεις Push: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_debug_saved_push_notifications_export_failed">"Αποτυχία εξαγωγής ειδοποιήσεων Push"</string>
-    <string name="morphe_debug_saved_push_notifications_export_success">"Οι ειδοποιήσεις Push εξήχθησαν επιτυχώς"</string>
-    <string name="morphe_debug_saved_push_notifications_none_found">"Δεν βρέθηκαν αποθηκευμένες ειδοποιήσεις Push"</string>
-    <string name="morphe_debug_saved_push_notifications_title">"Εξαγωγή αποθηκευμένων ειδοποιήσεων push"</string>
-    <string name="morphe_dual_captions_enabled_title">"Δίγλωσσοι υπότιτλοι"</string>
-    <string name="morphe_expand_livestream_dvr_duration_not_available">"\'Επέκταση διάρκειας DVR ζωντανής μετάδοσης\' μπορεί να μην είναι διαθέσιμη\n\nΓια να το διορθώσετε, ενεργοποιήστε το \'Πλαστογράφηση του βίντεο\' και αλλάξτε το \'Προεπιλεγμένο πρόγραμμα-πελάτη\' σε \'TV Simply\' ή \'visionOS\'"</string>
-    <string name="morphe_expand_livestream_dvr_duration_summary">"Σας επιτρέπει να επανατυλίγετε ζωντανές εκπομπές έως και 7 ημέρες στο παρελθόν"</string>
-    <string name="morphe_external_potoken_provider_user_dialog_message">"Εάν δεν λειτουργεί, προσπαθήστε να κλείσετε αναγκαστικά το MicroG"</string>
-    <string name="morphe_hide_aislist_stats_channels_disabled_summary">"Ενεργοποίηση φίλτρου για φόρτωση καναλιών"</string>
-    <string name="morphe_hide_aislist_stats_channels_loading_summary">"Φόρτωση καναλιών…"</string>
-    <string name="morphe_hide_aislist_stats_hidden_breakdown">"• Αρχική: <xliff:g id="arg1">%1$s</xliff:g>\n• Αναζήτηση: <xliff:g id="arg2">%2$s</xliff:g>\n• Σύνολο: <xliff:g id="arg3">%3$s</xliff:g>"</string>
-    <string name="morphe_hide_stats_hidden_24h_reset_title">"Επαναφορά μετρητή τελευταίων 24 ωρών;"</string>
-    <string name="morphe_hide_stats_hidden_all_reset_title">"Επαναφορά συνολικού μετρητή;"</string>
-    <string name="morphe_live_chat_translate_copied">"Το μήνυμα αντιγράφηκε στο πρόχειρο"</string>
-    <string name="morphe_livestream_dvr_not_available">"\'Ενεργοποίηση DVR ζωντανής μετάδοσης\' μπορεί να μην είναι διαθέσιμη\n\nΓια να το διορθώσετε, ενεργοποιήστε το \'Πλαστογράφηση ροών βίντεο\' και αλλάξτε το \'Προεπілегμένο πρόγραμμα-πελάτη\' σε \'TV Simply\' ή \'visionOS\'"</string>
-    <string name="morphe_livestream_dvr_summary">"Επιτρέπει την αναζήτηση σε όλες τις ζωντανές μεταδόσεις, ακόμη και σε αυτές που συνήθως την περιορίζουν"</string>
-    <string name="morphe_music_package_name">Όνομα πακέτου εφαρμογής μουσικής</string>
-    <string name="morphe_music_package_name_summary">Όνομα πακέτου της εγκατεστημένης εφαρμογής μουσικής σας</string>
-    <string name="morphe_navigation_bar_glass_size_button_spacing">"Απόσταση κουμπιών"</string>
-    <string name="morphe_navigation_bar_glass_size_buttons_shown">"Εμφανιζόμενα κουμπιά: <xliff:g id="arg1">%1$d</xliff:g> από <xliff:g id="arg2">%2$d</xliff:g>"</string>
-    <string name="morphe_navigation_bar_glass_size_height">"Ύψος"</string>
-    <string name="morphe_navigation_bar_glass_size_title">"Μέγεθος γυάλινης γραμμής πλοήγησης"</string>
-    <string name="morphe_navigation_bar_glass_size_width">"Μέγιστο πλάτος"</string>
-    <string name="morphe_navigation_bar_style_user_dialog_message">"Αυτό το στυλ ενδέχεται να μην υποστηρίζεται από τη συσκευή σας ή την έκδοση του YouTube και μπορεί να προκαλέσει προβλήματα στη διάταξη ή κατάρρευση της εφαρμογής"</string>
-    <string name="morphe_pip_button_flyout_name">"Μετάβαση σε Picture-in-Picture"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Απενεργό"</string>
-    <string name="morphe_post_image_download_failed">"Δεν ήταν δυνατή η λήψη της εικόνας"</string>
-    <string name="morphe_post_image_download_flyout">"Λήψη εικόνων"</string>
-    <string name="morphe_post_image_download_flyout_single">"Λήψη εικόνας"</string>
-    <string name="morphe_post_image_download_not_found">"Δεν βρέθηκε εικόνα σε αυτή τη δημοσίευση"</string>
-    <string name="morphe_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> εικόνες αποθηκεύτηκαν στο <xliff:g id="arg2">%2$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_saved_single">"Η εικόνα αποθηκεύτηκε στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_post_image_download_started">"Λήψη <xliff:g id="arg1">%1$s</xliff:g> εικόνων…"</string>
-    <string name="morphe_post_image_download_started_single">"Λήψη εικόνας…"</string>
-    <string name="morphe_preferred_caption_language_summary">"Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο"</string>
-    <string name="morphe_preferred_caption_language_title">"Προτιμώμενη γλώσσα υποτίτλων"</string>
-    <string name="morphe_queue_manager_check_failed_auth">"Δεν έχετε συνδεθεί"</string>
-    <string name="morphe_queue_manager_check_failed_video_id">"Δεν υπάρχει ID βίντεο"</string>
-    <string name="morphe_remember_livestream_position_user_dialog_message">"Αυτή η λειτουργία δεν λειτουργεί με ζωντανές ροές 24/7 και άλλες ροές που είναι \'πάντα ενεργές\'"</string>
-    <string name="morphe_restore_original_titles_loading">"Φόρτωση τίτλου…"</string>
-    <string name="morphe_save_to_watch_later_already_exists_toast">"Αυτό το βίντεο είναι ήδη αποθηκευμένο στη λίστα παρακολούθησης αργότερα"</string>
-    <string name="morphe_save_to_watch_later_error_toast">"Δεν είναι δυνατή η αποθήκευση αυτού του βίντεο στη λίστα παρακολούθησης αργότερα"</string>
-    <string name="morphe_save_to_watch_later_flyout_title">"Αποθήκευση στην Παρακολούθηση αργότερα"</string>
-    <string name="morphe_save_to_watch_later_success_toast">"Το βίντεο αποθηκεύτηκε επιτυχώς στη λίστα παρακολούθησης αργότερα"</string>
-    <string name="morphe_search_comments_applied">"Αλλάξτε τη σειρά ταξινόμησης ή ανοίξτε ξανά τα σχόλια για να τα αναζητήσετε"</string>
-    <string name="morphe_search_comments_clear">"Καθαρισμός"</string>
-    <string name="morphe_search_comments_cleared">"Η αναζήτηση εκκαθαρίστηκε. Αλλάξτε τη σειρά ταξινόμησης ή ανοίξτε ξανά τα σχόλια για να εμφανίσετε όλα τα σχόλια"</string>
-    <string name="morphe_search_comments_hint">"Λέξεις προς αναζήτηση"</string>
-    <string name="morphe_search_comments_title">"Αναζήτηση σχολίων"</string>
-    <string name="morphe_secondary_caption_language_summary">"Εμφανίζει μια δεύτερη γλώσσα μαζί με τους υπότιτλους και προσθέτει έναν διακόπτη Δίγλωσσων υπότιτλων στο μενού υπότιτλων"</string>
-    <string name="morphe_secondary_caption_language_title">"Δευτερεύουσα γλώσσα υπότιτλων"</string>
-    <string name="morphe_seekbar_thumbnail_heatmap_peak_point">"Πιο πολυαναπαραγόμενο"</string>
-    <string name="morphe_shorts_download_flyout_title">"Λήψη"</string>
-    <string name="morphe_spoof_video_streams_about_end_early">"• Η αναπαραγωγή ενδέχεται να τελειώσει 1 δευτερόλεπτο νωρίτερα"</string>
-    <string name="morphe_spoof_video_streams_about_js">"• Εάν η αποκωδικοποίηση αποτύχει, η αναπαραγωγή μπορεί να αποτύχει"</string>
-    <string name="morphe_spoof_video_streams_about_no_audio_tracks">"• Το μενού «Κομμάτι ήχου» λείπει"</string>
-    <string name="morphe_spoof_video_streams_about_no_av1">"• Δεν υπάρχει ο κωδικοποιητής βίντεο AV1"</string>
-    <string name="morphe_spoof_video_streams_about_no_force_original_audio">"• Ο εξαναγκασμός αρχικής γλώσσας ήχου δεν είναι διαθέσιμος"</string>
-    <string name="morphe_spoof_video_streams_about_no_immersive_mode">"• Η 360° VR βιωματική λειτουργία δεν είναι διαθέσιμη"</string>
-    <string name="morphe_spoof_video_streams_about_no_stable_volume">"• Η λειτουργία «Σταθερή ένταση» δεν είναι διαθέσιμη"</string>
-    <string name="morphe_spoof_video_streams_about_sign_in_to_vr_required">"• Απαιτείται είσοδος στο Android VR"</string>
-    <string name="morphe_spoof_video_streams_av1_user_dialog_message">"Η ενεργοποίηση αυτής της ρύθμισης ενδέχεται να χρησιμοποιήσει αποκωδικοποίηση λογισμικού AV1\n\nΗ αναπαραγωγή βίντεο μπορεί να κολλάει ή να χάνει καρέ"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Τρέχουσα σύνδεση στο \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Αποσύνδεση"</string>
-    <string name="morphe_spoof_video_streams_user_dialog_message">"Η απενεργοποίηση αυτής της ρύθμισης ενδέχεται να προκαλέσει προβλήματα αναπαραγωγής"</string>
-    <string name="morphe_video_action_bar_layout_user_dialog_message">"Περιορισμός: Οι κλασικές διάταξεις επιστρέφουν στο παλιό στυλ επικάλυψης \"Περισσότερα βίντεο\""</string>
-    <string name="morphe_video_quality_prioritize_dialog">"Εάν αυτή η ρύθμιση είναι απενεργοποιημένη, τότε παλαιότερα βίντεο ενδέχεται να μην εμφανίζουν επιλογές ποιότητας βίντεο"</string>
-    <string name="morphe_vot_caption_language_title">"Γλώσσα"</string>
-    <string name="morphe_vot_cost_free">"Δωρεάν"</string>
-    <string name="morphe_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> ανά 100 ώρες βίντεο"</string>
-    <string name="morphe_vot_enabled_title">"Μετάφραση φωνής"</string>
-    <string name="morphe_vot_export_api_key_warning">"Οι ρυθμίσεις σας περιέχουν ένα κλειδί API OpenRouter\n\nΤο κλειδί API σας δεν πρέπει ποτέ να κοινοποιείται. Όποιος έχει πρόσβαση σε αυτό μπορεί να χρησιμοποιήσει τα credits του OpenRouter σας"</string>
-    <string name="morphe_vot_http_error_message">"Η υπηρεσία μετάφρασης επέστρεψε σφάλμα HTTP <xliff:g id="arg1">%1$s</xliff:g>. Η διεύθυνση IP σας έχει πιθανώς περιοριστεί για έως και 24 ώρες\n\nΓια να συνεχίσετε να χρησιμοποιείτε μεταφράσεις, αλλάξτε σε έναν άλλο πάροχο μετάφρασης στις ρυθμίσεις ή χρησιμοποιήστε ένα VPN"</string>
-    <string name="morphe_vot_http_error_title">"Μετάφραση μη διαθέσιμη"</string>
-    <string name="morphe_vot_max_speech_rate_title">"Μέγιστη ταχύτητα ομιλίας"</string>
-    <string name="morphe_vot_mymemory_error">"Αποτυχία μετάφρασης MyMemory (κατάσταση <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_mymemory_quota_message_no_email">"Έχετε χρησιμοποιήσει το σημερινό δωρεάν ποσοστωτικό μετάφρασης MyMemory (5.000 χαρακτήρες). Προσθέστε ένα email MyMemory στις ρυθμίσεις για να αυξήσετε το ημερήσιο όριο σε 50.000 χαρακτήρες ή αλλάξτε σε μια άλλη υπηρεσία μετάφρασης"</string>
-    <string name="morphe_vot_mymemory_quota_message_with_email">"Έχετε χρησιμοποιήσει το σημερινό ποσοστωτικό μετάφρασης MyMemory (50.000 χαρακτήρες). Αλλάξτε σε μια άλλη υπηρεσία μετάφρασης ή δοκιμάστε ξανά αύριο"</string>
-    <string name="morphe_vot_mymemory_quota_next_available">"Επόμενος διαθέσιμος στις <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_vot_mymemory_quota_title">"Επιτεύχθηκε το ημερήσιο όριο MyMemory"</string>
-    <string name="morphe_vot_openrouter_credits_message">"Έχετε φτάσει στο όριο πίστωσης OpenRouter σας. Προσθέστε χρήματα στο υπόλοιπό σας ή αυξήστε το όριο δαπανών του κλειδιού σας στο OpenRouter.ai"</string>
-    <string name="morphe_vot_openrouter_credits_title">"Επιτεύχθηκε το όριο πίστωσης OpenRouter"</string>
-    <string name="morphe_vot_openrouter_error">"Αποτυχία μετάφρασης OpenRouter (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
-    <string name="morphe_vot_openrouter_model_title">"Μοντέλο OpenRouter"</string>
-    <string name="morphe_vot_openrouter_not_configured_message">"Εισαγάγετε το κλειδί API OpenRouter σας στις ρυθμίσεις πριν επιλέξετε αυτόν τον πάροχο"</string>
-    <string name="morphe_vot_openrouter_not_configured_title">"Το OpenRouter δεν έχει διαμορφωθεί"</string>
-    <string name="morphe_vot_openrouter_open_website">"Άνοιγμα OpenRouter.ai"</string>
-    <string name="morphe_vot_translation_service_title">"Πάροχος μετάφρασης"</string>
-    <string name="morphe_vot_tts_system">"Σύστημα"</string>
-    <string name="morphe_vot_tts_voice_type">"Φωνή"</string>
-    <string name="morphe_vot_voice_gender_female">"Γυναίκα"</string>
-    <string name="morphe_vot_voice_gender_female_multilingual">"Πολυγλωσσική γυναίκα"</string>
-    <string name="morphe_vot_voice_gender_male">"Άνδρας"</string>
-    <string name="morphe_vot_voice_gender_male_multilingual">"Πολυγλωσσικός άνδρας"</string>
     <string name="navigation_bar_animations">Ενεργοποίηση κινούμενων εικόνων στη γραμμή πλοήγησης</string>
     <string name="navigation_bar_animations_summary">Κινούμενες μεταβάσεις κατά την εναλλαγή μεταξύ καρτελών</string>
     <string name="navigation_bar_glass">Ενεργοποίηση γυάλινης γραμμής πλοήγησης</string>
@@ -1942,21 +1791,19 @@
     <string name="override_video_download_button_summary_on">"Το κουμπί λήψης βίντεο ανοίγει την εξωτερική εφαρμογή λήψης σας"</string>
     <string name="override_youtube_music_buttons">Υπέρβαση των κουμπιών YouTube Music</string>
     <string name="override_youtube_music_buttons_summary">Ανοίγει την προτιμώμενη εφαρμογή μουσικής αντί για την προεπιλεγμένη εφαρμογή YouTube Music</string>
-    <string name="page_morphe_captions_screen_summary">Διαχείριση αυτόματων υποτίτλων και cookies υποτίτλων</string>
-    <string name="page_morphe_captions_screen_title">Υπότιτλοι</string>
-    <string name="page_morphe_explore_menu_screen_summary">Επιλέξτε ποια στοιχεία θα εμφανίζονται στο μενού εξερεύνησης</string>
-    <string name="page_morphe_explore_menu_screen_title">Μενού εξερεύνησης</string>
-    <string name="page_morphe_hide_aislist_screen_summary">Απόκρυψη βίντεο από κανάλια που έχουν επισημανθεί ως περιεχόμενο που δημιουργήθηκε από AI από τη λίστα AiSList</string>
-    <string name="page_morphe_hide_aislist_screen_title">Φίλτρο καναλιών AI</string>
-    <string name="page_morphe_live_chat_translate_screen_summary">Μετάφραση μηνυμάτων της ζωντανής συνομιλίας και των επαναλήψεών της</string>
-    <string name="page_morphe_live_chat_translate_screen_title">Μετάφραση ζωντανής συνομιλίας</string>
-    <string name="page_morphe_post_buttons_screen_summary">Επιλέξτε τη διάταξη των κουμπιών κάτω από τις αναρτήσεις της κοινότητας και ποια κουμπιά να αποκρυφθούν</string>
-    <string name="page_morphe_post_buttons_screen_title">Κουμπιά αναρτήσεων</string>
-    <string name="page_morphe_spoof_video_streams_screen_summary">Ρύθμιση πλαστογράφησης ροών βίντεο για την αποφυγή προβλημάτων αναπαραγωγής</string>
-    <string name="page_morphe_spoof_video_streams_screen_title">Πλαστογράφηση ροών βίντεο</string>
+    <string name="page_revanced_captions_screen_summary">Διαχείριση αυτόματων υποτίτλων και cookies υποτίτλων</string>
+    <string name="page_revanced_captions_screen_title">Υπότιτλοι</string>
     <string name="page_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="page_revanced_custom_filter_strings_title">Προσαρμοσμένο φίλτρο</string>
+    <string name="page_revanced_explore_menu_screen_summary">Επιλέξτε ποια στοιχεία θα εμφανίζονται στο μενού εξερεύνησης</string>
+    <string name="page_revanced_explore_menu_screen_title">Μενού εξερεύνησης</string>
+    <string name="page_revanced_hide_aislist_screen_summary">Απόκρυψη βίντεο από κανάλια που έχουν επισημανθεί ως περιεχόμενο που δημιουργήθηκε από AI από τη λίστα AiSList</string>
+    <string name="page_revanced_hide_aislist_screen_title">Φίλτρο καναλιών AI</string>
+    <string name="page_revanced_live_chat_translate_screen_summary">Μετάφραση μηνυμάτων της ζωντανής συνομιλίας και των επαναλήψεών της</string>
+    <string name="page_revanced_live_chat_translate_screen_title">Μετάφραση ζωντανής συνομιλίας</string>
     <string name="page_revanced_overlay_button_vot_title">"Μετάφραση φωνής"</string>
+    <string name="page_revanced_post_buttons_screen_summary">Επιλέξτε τη διάταξη των κουμπιών κάτω από τις αναρτήσεις της κοινότητας και ποια κουμπιά να αποκρυφθούν</string>
+    <string name="page_revanced_post_buttons_screen_title">Κουμπιά αναρτήσεων</string>
     <string name="page_revanced_preference_category_action_buttons">Κουμπιά ενεργειών</string>
     <string name="page_revanced_preference_category_patch_information">Πληροφορίες τροποποίησης</string>
     <string name="page_revanced_preference_screen_account_menu_summary">Απόκρυψη ή εμφάνιση στοιχείων στο μενού λογαριασμού και στην καρτέλα «Εσείς»</string>
@@ -2020,6 +1867,8 @@
     <string name="page_revanced_preference_screen_video_title">Βίντεο</string>
     <string name="page_revanced_preference_screen_watch_history_summary">Διαχείριση των ρυθμίσεων που σχετίζονται με το ιστορικό παρακολούθησης</string>
     <string name="page_revanced_preference_screen_watch_history_title">Ιστορικό παρακολούθησης</string>
+    <string name="page_revanced_spoof_video_streams_screen_summary">Ρύθμιση πλαστογράφησης ροών βίντεο για την αποφυγή προβλημάτων αναπαραγωγής</string>
+    <string name="page_revanced_spoof_video_streams_screen_title">Πλαστογράφηση ροών βίντεο</string>
     <string name="patch_information_translations">"Μεταφράσεις"</string>
     <string name="patched_date">Ημερομηνία τροποποίησης</string>
     <string name="patches_excluded"><font color="#EA4335">Εξαιρέθηκε</font></string>
@@ -2053,7 +1902,9 @@
     <string name="preferred_caption_language">Προτιμώμενη γλώσσα υποτίτλων</string>
     <string name="preferred_caption_language_dialog">Προτιμώμενη γλώσσα υποτίτλων</string>
     <string name="preferred_caption_language_summary">Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο</string>
+    <string name="quality">Ποιότητα βίντεο</string>
     <string name="quality_auto">"Αυτόματη"</string>
+    <string name="quality_summary">Αποστολή της υψηλότερης ποιότητας στη συσκευή Cast. Αναπαραγωγή χαμηλότερης ποιότητας όταν το δίκτυο είναι αργό</string>
     <string name="quick_actions_top_margin">Επάνω περιθώριο γρήγορες ενέργειες</string>
     <string name="quick_actions_top_margin_summary">Ορίστε το άνω περιθώριο της γραμμής γρήγορων ενεργειών (0-32 dp)</string>
     <string name="reload_video">Εμφάνιση κουμπιού επανεξέτασης βίντεο</string>
@@ -2109,6 +1960,8 @@
     <string name="replace_time_stamp_action_summary">Πατήστε για να ανοίξετε το μενού ταχύτητας αναπαραγωγής ή ποιότητας βίντεο</string>
     <string name="replace_time_stamp_action_summary_off">"Πατήστε για να δείτε τον χρόνο που απομένει"</string>
     <string name="replace_time_stamp_action_summary_on">"Πατήστε για να ανοίξετε το μενού ταχύτητας αναπαραγωγής ή ποιότητας βίντεο"</string>
+    <string name="restore_old_behavior">Επαναφορά παλιάς συμπεριφοράς Cast</string>
+    <string name="restore_old_behavior_summary">Η συνεδρία Cast παραμένει συνδεδεμένη κατά την επιλογή διαφορετικού βίντεο ή το κλείσιμο του προγράμματος αναπαραγωγής, έτσι ώστε τα βίντεο να συνεχίσουν να αναπαράγονται στην τηλεόραση</string>
     <string name="restore_old_player_buttons">Επαναφορά στυλ κουμπιών παλαιού αναπαραγωγού</string>
     <string name="restore_old_player_buttons_summary">Επαναφέρει τα έντονα χειριστήρια αναπαραγωγής βίντεο στο παλαιότερο, λεπτότερο οπτικό στυλ</string>
     <string name="restore_old_settings_menus">Επαναφορά του παλιού μενού ρυθμίσεων YouTube</string>
@@ -2119,7 +1972,43 @@
 Δεν υπάρχουν περιθώρια στο πάνω και στο κάτω μέρος της οθόνης αναπαραγωγής"</string>
     <string name="restore_shorts_old_player_layout_summary_off">"Η παλιά εμφάνιση της οθόνης αναπαραγωγής είναι απενεργοποιημένη"</string>
     <string name="restore_shorts_old_player_layout_summary_on">"Η παλιά εμφάνιση της οθόνης αναπαραγωγής είναι ενεργοποιημένη\nΔεν υπάρχουν περιθώρια στο πάνω και στο κάτω μέρος της οθόνης αναπαραγωγής"</string>
+    <string name="revanced_ads_channel_whitelist_title">"Λίστα επιτρεπόμενων καναλιών για διαφημίσεις"</string>
+    <string name="revanced_aislist_submit_already_blocklisted">"Αυτό το κανάλι είναι ήδη στη λίστα αποκλεισμού του AiSList"</string>
+    <string name="revanced_aislist_submit_already_warnlisted">"Αυτό το κανάλι είναι ήδη στη λίστα προειδοποίησης του AiSList"</string>
+    <string name="revanced_aislist_submit_dialog_confirm">"Αναφορά"</string>
+    <string name="revanced_aislist_submit_dialog_message">"Να υποβληθεί το <xliff:g id="arg1">%1$s</xliff:g> στο AiSList, χρησιμοποιώντας αυτό το βίντεο ως απόδειξη;\n\nΝα αναφέρετε μόνο κανάλια που:\n• Χρησιμοποιούν φωνές, εικόνες, σενάρια ή μουσική AI ως κύριο περιεχόμενό τους\n• Παράγουν μαζικά περιεχόμενο με εργαλεία AI και λίγη ανθρώπινη εργασία\n\nΜην αναφέρετε κανάλια που απλώς συζητούν για AI ή χρησιμοποιούν AI σε ορισμένα μέρη των βίντεο τους\n\nΟι αναφορές είναι δημόσιες και εξετάζονται πριν προστεθεί ένα κανάλι σε μια λίστα. Η αφαίρεση είναι δυνατή μόνο μέσω αιτήματος στο GitHub"</string>
+    <string name="revanced_aislist_submit_failed">"Η αναφορά απέτυχε, ελέγξτε τη σύνδεσή σας"</string>
+    <string name="revanced_aislist_submit_failed_channel">"Δεν βρέθηκε το κανάλι αυτού του βίντεο"</string>
+    <string name="revanced_aislist_submit_failed_conflict">"Το AiSList δεν μπόρεσε να αποθηκεύσει την αναφορά, δοκιμάστε ξανά αργότερα"</string>
+    <string name="revanced_aislist_submit_failed_rate_limit">"Στάλθηκαν πάρα πολλές αναφορές, δοκιμάστε ξανά αργότερα"</string>
+    <string name="revanced_aislist_submit_failed_rejected">"Το AiSList απέρριψε την αναφορά"</string>
+    <string name="revanced_aislist_submit_no_username">"Ορίστε ένα όνομα χρήστη στις ρυθμίσεις του φίλτρου καναλιών AI για να αναφέρετε κανάλια"</string>
+    <string name="revanced_aislist_submit_resolving">"Αναζήτηση του καναλιού…"</string>
+    <string name="revanced_aislist_submit_success">"Το κανάλι αναφέρθηκε και αναμένει έλεγχο"</string>
+    <string name="revanced_aislist_submit_title">"Αναφορά καναλιού AI"</string>
+    <string name="revanced_app_refresh_rate_default">"Προεπιλογή"</string>
     <string name="revanced_cancel">"Ακύρωση"</string>
+    <string name="revanced_caption_block_translation_failed">"Ορισμένες μεταφράσεις υπότιτλων δεν είναι διαθέσιμες. Εμφάνιση διαθέσιμων υπότιτλων"</string>
+    <string name="revanced_caption_blocks_too_large">"Και οι δύο γλώσσες υπότιτλων δεν χωράνε σε αυτόν τον πρόγραμμα αναπαραγωγής. Εμφάνιση της κύριας γλώσσας"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">Περιγράφει τις συσκευές Μετάδοσης αυτού του δικτύου δεύτερη φορά στο μενού Μετάδοσης, ως \"(χωρίς διαφημίσεις)\". Η επιλογή μιας συσκευέας αναπαράγει το βίντεο χωρίς διαφημίσεις, μέσω αυτού του τηλεφώνου</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">Εμφάνιση συσκευών Μετάδοσης χωρίς διαφημίσεις στο μενού Μετάδοσης</string>
+    <string name="revanced_cast_ad_free_casting">Μεταφορά σε %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264, VP9 και AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (όλες οι συσκευές, έως 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 και VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">Οι νεότεροι κωδικοποιητές προσφέρουν καλύτερη ποιότητα και υψηλότερες αναλύσεις, αλλά οι παλαιότερες συσκευές Μετάδοσης ενδέχεται να μην τους υποστηρίζουν</string>
+    <string name="revanced_cast_ad_free_codecs_title">Κωδικοποιητές βίντεο</string>
+    <string name="revanced_cast_ad_free_failed">Δεν ήταν δυνατή η μεταφορά σε %s</string>
+    <string name="revanced_cast_ad_free_no_streams">Αυτό το βίντεο δεν μπορεί να μεταφερθεί χωρίς διαφημίσεις. Οι ζωντανές μεταδόσεις δεν υποστηρίζονται</string>
+    <string name="revanced_cast_ad_free_notification_channel">Μεταφορά χωρίς διαφημίσεις</string>
+    <string name="revanced_cast_ad_free_pause">Παύση</string>
+    <string name="revanced_cast_ad_free_play">Αναπαραγωγή</string>
+    <string name="revanced_cast_ad_free_preparing">Προετοιμασία βίντεο για %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">Αποστολή της υψηλότερης ποιότητας στη συσκευή Cast. Αναπαραγωγή χαμηλότερης ποιότητας όταν το δίκτυο είναι αργό</string>
+    <string name="revanced_cast_ad_free_quality_title">Ποιότητα βίντεο</string>
+    <string name="revanced_cast_ad_free_stop">Διακοπή μεταφοράς</string>
+    <string name="revanced_cast_screen_summary">Διατηρήστε τη συνεδρία Μετάδοσης συνδεδεμένη και μεταδώστε χωρίς διαφημίσεις</string>
+    <string name="revanced_cast_screen_title">Μετάδοση</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Οι αλλαγές περιλαμβάνουν:\n\nΔιάταξη tablet\n• Οι αναρτήσεις της κοινότητας κρύβονται\n• Η ρύθμιση αναπαραγωγής στις ροές δεν είναι διαθέσιμη\n• Το κουμπί Remix και το κουμπί Ήχος δεν είναι διαθέσιμα στα Shorts\n• Το υπέρθεμα «Περισσότερα βίντεο» μπορεί να μην είναι διαθέσιμο\n• Εμφανίζεται η παλιά μπάρα ενεργειών βίντεο χωρίς σύμπτυξη\n• Τα στοιχεία του αναδιπλούμενου μενού μπορεί να μην λειτουργούν σωστά\n\nΔιάταξη automotive\n• Η ροή οργανώνεται ανά θέμα και κανάλι\n• Η ρύθμιση αναπαραγωγής στις ροές δεν είναι διαθέσιμη\n• Το κουμπί Remix και το κουμπί Ήχος δεν είναι διαθέσιμα στα Shorts\n• Το υπέρθεμα «Περισσότερα βίντεο» μπορεί να μην είναι διαθέσιμο\n• Τα Shorts ανοίγουν στον συνηθισμένο player\n• Εμφανίζεται η παλιά μπάρα ενεργειών βίντεο χωρίς σύμπτυξη"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Κάποιες γραμμές μηνυμάτων αλληλεπίδρασης χρησιμοποιούν ένα θέμα που έχει οριστεί στην πλευρά του διακομιστή, και όχι το θέμα της εφαρμογής\n\nΘα γίνει αλλαγή χρώματος του φόντου αυτών των γραμμών\n\nΑν υπάρξουν αλλαγές στην πλευρά του διακομιστή, το χρώμα φόντου της γραμμής ενδέχεται να μην αλλάξει"</string>
     <string name="revanced_change_start_page_entry_explore">"Εξερεύνηση"</string>
@@ -2129,25 +2018,77 @@
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"Εγγραφές"</string>
     <string name="revanced_change_start_page_entry_watch_later">"Παρακολούθηση αργότερα"</string>
+    <string name="revanced_copy_comments_success">"Το σχόλιο αντιγράφηκε στο πρόχειρο"</string>
     <string name="revanced_copy_error">"Αποτυχία αντιγραφής κειμένου"</string>
+    <string name="revanced_copy_select_text_copy_all">"Αντιγραφή όλων"</string>
+    <string name="revanced_copy_select_text_dialog_title">"Επιλογή κειμένου"</string>
+    <string name="revanced_copy_select_text_success">"Το κείμενο αντιγράφηκε στο πρόχειρο"</string>
+    <string name="revanced_copy_video_title_success">"Ο τίτλος του βίντεο αντιγράφηκε στο πρόχειρο"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Μη έγκυρο προσαρμοσμένο φίλτρο: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Οι προσαρμοσμένες ταχύτητες αναπαραγωγής πρέπει να είναι μικρότερες από <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Μη έγκυρες προσαρμοσμένες ταχύτητες αναπαραγωγής"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Μη έγκυρο χρώμα γραμμής προόδου"</string>
+    <string name="revanced_custom_seekbar_thumb_file_invalid">"Το επιλεγμένο αρχείο δεν είναι υποστηριζόμενη εικόνα"</string>
+    <string name="revanced_custom_seekbar_thumb_file_not_found">"Η προσαρμοσμένη εικόνα του δείκτη της γραμμής προόδου δεν βρέθηκε"</string>
+    <string name="revanced_custom_seekbar_thumb_file_summary">"Επιλέξτε μια εικόνα ή ένα κινούμενο GIF από την αποθήκη της συσκευής"</string>
+    <string name="revanced_dearrow_account_connection_failure">"Οι λεπτομέρειες του λογαριασμού δεν είναι προσωρινά διαθέσιμες"</string>
+    <string name="revanced_dearrow_account_thumbnails">"Έχετε υποβάλει &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; μικρογραφίες"</string>
+    <string name="revanced_dearrow_account_thumbnails_summary">"Πατήστε εδώ για να δείτε τις μικρογραφίες σας"</string>
+    <string name="revanced_dearrow_account_titles">"Έχετε υποβάλει &lt;b&gt;<xliff:g id="arg1">%1$s</xliff:g>&lt;/b&gt; τίτλους"</string>
+    <string name="revanced_dearrow_account_titles_summary">"Πατήστε εδώ για να δείτε τους τίτλους σας"</string>
+    <string name="revanced_dearrow_account_username_change">"Πατήστε εδώ για να αλλάξετε το όνομα χρήστη σας. Το όνομα χρήστη είναι το ίδιο με αυτό στο SponsorBlock"</string>
+    <string name="revanced_dearrow_account_username_change_error">"Αδυναμία αλλαγής ονόματος χρήστη: Κατάσταση: <xliff:g id="arg1">%1$s</xliff:g> <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_dearrow_error">"DeArrow προσωρινά μη διαθέσιμο (κωδικός: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_error_generic">"DeArrow προσωρινά μη διαθέσιμο"</string>
+    <string name="revanced_dearrow_vote_current_frame_content">"Υποβολή του πλαισίου στο <xliff:g id="arg1">%1$s</xliff:g> ως μικρογραφία;"</string>
+    <string name="revanced_dearrow_vote_current_frame_playing">"Το βίντεο αναπαράγεται. Για να υποβάλετε το πλαίσιο που βλέπετε, σταματήστε πρώτα το βίντεο"</string>
+    <string name="revanced_dearrow_vote_downvoted">"Η αρνητική ψήφος υποβλήθηκε στο DeArrow"</string>
+    <string name="revanced_dearrow_vote_failed_code">"Δεν ήταν δυνατή η υποβολή της ψήφου (κώδικας κατάστασης: <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_dearrow_vote_failed_connection">"Δεν ήταν δυνατή η υποβολή της ψήφου. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά"</string>
+    <string name="revanced_dearrow_vote_failed_locked">"Αυτό είναι κλειδωμένο και μπορεί να υποψηφιστεί αρνητικά μόνο από χρήστες VIP"</string>
+    <string name="revanced_dearrow_vote_failed_rate_limit">"Μια ψήφος για αυτό το βίντεο είναι ακόμα σε εξέλιξη. Δοκιμάστε ξανά σε λίγο"</string>
+    <string name="revanced_dearrow_vote_failed_reason">"Το DeArrow δεν απέδεξε την ψήφο: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_fetch_failed">"Δεν ήταν δυνατή η φόρτωση των τίτλων και των μικρογραφιών αυτού του βίντεο"</string>
+    <string name="revanced_dearrow_vote_frame_step">"<xliff:g id="arg1">%1$s</xliff:g> δ"</string>
+    <string name="revanced_dearrow_vote_loading">"Φόρτωση…"</string>
+    <string name="revanced_dearrow_vote_locked">"Κλειδωμένο"</string>
+    <string name="revanced_dearrow_vote_new_thumbnail">"Νέα μικρογραφία"</string>
+    <string name="revanced_dearrow_vote_new_title">"Νέος τίτλος"</string>
+    <string name="revanced_dearrow_vote_new_title_hint">"Πληκτρολογήστε έναν τίτλο"</string>
+    <string name="revanced_dearrow_vote_no_titles">"Δεν υπάρχουν ακόμα τίτλοι. Υποβάλετε έναν τίτλο για να είστε οι πρώτοι"</string>
+    <string name="revanced_dearrow_vote_original_thumbnail">"Αρχική μικρογραφία"</string>
+    <string name="revanced_dearrow_vote_original_title">"Αρχικός τίτλος"</string>
+    <string name="revanced_dearrow_vote_score">"Βαθμολογία: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_submit">"Υποβολή"</string>
+    <string name="revanced_dearrow_vote_thumbnail_time">"Στέλχος στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_thumbnails">"Μικρογραφίες"</string>
+    <string name="revanced_dearrow_vote_titles">"Τίτλοι"</string>
+    <string name="revanced_dearrow_vote_unverified">"Μη επαληθευμένο"</string>
+    <string name="revanced_dearrow_vote_upvoted">"Η ψήφος υποβλήθηκε στο DeArrow"</string>
     <string name="revanced_debug_logs_clear_buffer_title">"Εκκαθάριση αρχείων καταγραφής εντοπισμού σφαλμάτων"</string>
+    <string name="revanced_debug_saved_push_notifications_cleared">"Οι αποθηκευμένες ειδοποιήσεις Push καθαρίστηκαν"</string>
+    <string name="revanced_debug_saved_push_notifications_count">"Αποθηκευμένες ειδοποιήσεις Push: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_saved_push_notifications_export_failed">"Αποτυχία εξαγωγής ειδοποιήσεων Push"</string>
+    <string name="revanced_debug_saved_push_notifications_export_success">"Οι ειδοποιήσεις Push εξήχθησαν επιτυχώς"</string>
+    <string name="revanced_debug_saved_push_notifications_none_found">"Δεν βρέθηκαν αποθηκευμένες ειδοποιήσεις Push"</string>
+    <string name="revanced_debug_saved_push_notifications_title">"Εξαγωγή αποθηκευμένων ειδοποιήσεων push"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Προεπιλεγμένη ταχύτητα αναπαραγωγής στα Shorts"</string>
     <string name="revanced_default_playback_speed_title">"Προεπιλεγμένη ταχύτητα αναπαραγωγής"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Η ενεργοποίηση αυτής της ρύθμισης θα απενεργοποιήσει την αυτόματη εναλλαγή σε YouTube Mix κατά την αναπαραγωγή μουσικής ενώ η αυτόματη αναπαραγωγή είναι ενεργοποιημένη"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Η διάταξη της εφαρμογής επαναφέρειται στη διάταξη που χρησιμοποιήθηκε κατά την πρώτη εγκατάσταση\n\nΟρισμένες διατάξεις πλευράς διακομιστή ενδέχεται να μην επαναφερθούν\n\nΟι αλλαγές περιλαμβάνουν:\n• Οι προτάσεις βίντεο σε πλήρη οθόνη ενδέχεται να μην λειτουργούν σωστά\n• Τα συστατικά στο αναδυόμενο μενού του παίκτη (ή σχετικές ρυθμίσεις) ενδέχεται να μην λειτουργούν\n• Η ενότητα μουσικής στην περιγραφή του βίντεο ενδέχεται να μην λειτουργεί\n• Τα στοιχεία του αναδυόμενου μενού του παίκτη δεν μπορούν να κρυφτούν\n• Οι αριθμοί που κυλούν δεν είναι κινηματογραφημένοι\n• Το κουμπί εναλλαγής λογαριασμού ενδέχεται να μην εμφανίζεται στην καρτέλα Βιβλιοθήκη"</string>
     <string name="revanced_dismiss_player_not_available_toast">"Το ID του βίντεο δεν είναι διαθέσιμο. Παρακαλώ ανανεώστε το βίντεο χειροκίνητα"</string>
+    <string name="revanced_dual_captions_enabled_title">"Δίγλωσσοι υπότιτλοι"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Αυτή η ρύθμιση εξαναγκάζει μια καθυστέρηση πριν τη φόρτωση της διεπαφής του προγράμματος αναπαραγωγής\n\nΑυτό μπορεί να χρησιμοποιηθεί όταν δοκιμάζεται κάτι στο MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Η ενεργοποίηση αυτής της λειτουργίας θα απενεργοποιήσει το κουμπί ρυθμίσεων στην καρτέλα «Εσείς»\n\nΣε αυτή την περίπτωση, για πρόσβαση στις ρυθμίσεις χρησιμοποιήστε την εξής διαδρομή:\nΚαρτέλα «Εσείς» → Προβολή καναλιού → Μενού → Ρυθμίσεις"</string>
+    <string name="revanced_expand_livestream_dvr_duration_not_available">"\'Επέκταση διάρκειας DVR ζωντανής μετάδοσης\' μπορεί να μην είναι διαθέσιμη\n\nΓια να το διορθώσετε, ενεργοποιήστε το \'Πλαστογράφηση του βίντεο\' και αλλάξτε το \'Προεπιλεγμένο πρόγραμμα-πελάτη\' σε \'TV Simply\' ή \'visionOS\'"</string>
+    <string name="revanced_expand_livestream_dvr_duration_summary">"Σας επιτρέπει να επανατυλίγετε ζωντανές εκπομπές έως και 7 ημέρες στο παρελθόν"</string>
     <string name="revanced_external_downloader_empty_warning">"Το όνομα πακέτου δεν μπορεί να είναι κενό"</string>
     <string name="revanced_external_downloader_not_found_title">"Η εφαρμογή δεν είναι εγκατεστημένη"</string>
     <string name="revanced_external_downloader_not_installed_warning">"Το <xliff:g id="arg1">%1$s</xliff:g> δεν είναι εγκατεστημένο. Παρακαλώ εγκαταστήστε το"</string>
     <string name="revanced_external_downloader_other_item">"Άλλο"</string>
     <string name="revanced_external_downloader_other_item_hint">"Εισαγάγετε το όνομα πακέτου"</string>
     <string name="revanced_external_downloader_package_not_found_warning">"Δεν ήταν δυνατή η εύρεση εγκατεστημένης εφαρμογής με όνομα πακέτου: <xliff:g id="arg1">%1$s</xliff:g>\n\nΕπαληθεύστε ότι το όνομα πακέτου είναι σωστό και ότι η εφαρμογή είναι εγκατεστημένη"</string>
+    <string name="revanced_external_potoken_provider_user_dialog_message">"Εάν δεν λειτουργεί, προσπαθήστε να κλείσετε αναγκαστικά το MicroG"</string>
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"Στην έκδοση YouTube 19.25.39 ή παλιότερη, το εικονίδιο του κουμπιού «Hype» δεν εμφανίζεται στη γραμμή ενεργειών και στον πίνακα περιγραφής του βίντεο\n\nΓια να λυθεί αυτό, η έκδοση εφαρμογής παραποιείται σε 19.26.42 στα endpoint \'/get_watch\' και \'/next\' του YouTube\n\nΑν απενεργοποιηθεί αυτή η ρύθμιση, το εικονίδιο του κουμπιού «Hype» ενδέχεται να μην εμφανίζεται στη γραμμή ενεργειών και στον πίνακα περιγραφής του βίντεο\n\n※ Ακόμη κι αν αυτή η ρύθμιση είναι απενεργοποιημένη, το κουμπί «Hype» ενδέχεται να εμφανίζεται"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"Χρησιμοποιήστε αυτή την επιλογή αν η αποκωδικοποίηση HDR λειτουργεί αλλά το YouTube δεν προσφέρει HDR, όπως σε κάποιες συσκευές HyperOS που κρύβουν το HLG\n\nΠροβλήματα:\n• Τα χρώματα μπορεί να φαίνονται λανθασμένα αν στην πραγματικότητα η οθόνη δεν μπορεί να απεικονίσει HDR\n• Η αναπαραγωγή μπορεί να αποτύχει αν ο αποκωδικοποιητής δεν μπορεί να χειριστεί το HDR\n• Το HDR εξαρτάται και από το επιλεγμένο πρόγραμμα-πελάτη παραποίησης ροών βίντεο"</string>
     <string name="revanced_gemini_cancelled">"Ακυρώθηκε"</string>
@@ -2172,22 +2113,50 @@
     <string name="revanced_gemini_transcription_parse_button">"Υπότιτλοι"</string>
     <string name="revanced_gemini_transcription_parse_success">"Επιτυχής ανάλυση υπότιτλων"</string>
     <string name="revanced_gemini_transcription_result_title">"Μεταγραφή βίντεο Gemini"</string>
+    <string name="revanced_hide_aislist_stats_channels_disabled_summary">"Ενεργοποίηση φίλτρου για φόρτωση καναλιών"</string>
+    <string name="revanced_hide_aislist_stats_channels_loading_summary">"Φόρτωση καναλιών…"</string>
+    <string name="revanced_hide_aislist_stats_hidden_breakdown">"• Αρχική: <xliff:g id="arg1">%1$s</xliff:g>\n• Αναζήτηση: <xliff:g id="arg2">%2$s</xliff:g>\n• Σύνολο: <xliff:g id="arg3">%3$s</xliff:g>"</string>
     <string name="revanced_hide_comments_carousel_user_dialog_message">"Σημείωση:\n• Βεβαιωθείτε ότι καταχωρείτε το ακριβές όνομα του στοιχείου του καρουζέλ (π.χ. Ρώτα, Δημιούργησε δημοσίευση, Άκουσε στο YouTube Music, κ.λπ.)\n• Η απόκρυψη στοιχείων του καρουζέλ ενδέχεται να έχει ακούσιες συνέπειες\n• Εάν όλα τα στοιχεία του καρουζέλ είναι κρυμμένα, θα κρυφτεί και ολόκληρο το τμήμα των σχολίων"</string>
     <string name="revanced_hide_keyword_toast_invalid_broad">"Θα κρυφτούν όλα τα βίντεο με τη λέξη-κλειδί: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_hide_keyword_toast_invalid_length">"Η λέξη-κλειδί είναι πολύ σύντομη και απαιτεί εισαγωγικά: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_hide_stats_hidden_24h_reset_title">"Επαναφορά μετρητή τελευταίων 24 ωρών;"</string>
+    <string name="revanced_hide_stats_hidden_all_reset_title">"Επαναφορά συνολικού μετρητή;"</string>
     <string name="revanced_hide_video_view_counts_multiplier_default_value">"χιλ. -&gt; 1 000\nεκ. -&gt; 1 000 000\nδισ. -&gt; 1 000 000 000\nπροβολές -&gt; views"</string>
     <string name="revanced_hide_youtube_doodles_user_dialog_message">"Η εμφάνιση YouTube Doodles μπορεί να εμποδίσει την προβολή προσαρμοσμένων κεφαλίδων"</string>
     <string name="revanced_icon_custom">"Προσαρμοσμένο"</string>
     <string name="revanced_language_default">"Γλώσσα εφαρμογής"</string>
+    <string name="revanced_live_chat_translate_copied">"Το μήνυμα αντιγράφηκε στο πρόχειρο"</string>
+    <string name="revanced_livestream_dvr_not_available">"\'Ενεργοποίηση DVR ζωντανής μετάδοσης\' μπορεί να μην είναι διαθέσιμη\n\nΓια να το διορθώσετε, ενεργοποιήστε το \'Πλαστογράφηση ροών βίντεο\' και αλλάξτε το \'Προεπілегμένο πρόγραμμα-πελάτη\' σε \'TV Simply\' ή \'visionOS\'"</string>
+    <string name="revanced_livestream_dvr_summary">"Επιτρέπει την αναζήτηση σε όλες τις ζωντανές μεταδόσεις, ακόμη και σε αυτές που συνήθως την περιορίζουν"</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Τα pixel πρέπει να είναι μεταξύ <xliff:g id="arg1">%1$s</xliff:g> και <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_music_package_name">Όνομα πακέτου εφαρμογής μουσικής</string>
+    <string name="revanced_music_package_name_summary">Όνομα πακέτου της εγκατεστημένης εφαρμογής μουσικής σας</string>
+    <string name="revanced_navigation_bar_glass_size_button_spacing">"Απόσταση κουμπιών"</string>
+    <string name="revanced_navigation_bar_glass_size_buttons_shown">"Εμφανιζόμενα κουμπιά: <xliff:g id="arg1">%1$d</xliff:g> από <xliff:g id="arg2">%2$d</xliff:g>"</string>
+    <string name="revanced_navigation_bar_glass_size_height">"Ύψος"</string>
+    <string name="revanced_navigation_bar_glass_size_title">"Μέγεθος γυάλινης γραμμής πλοήγησης"</string>
+    <string name="revanced_navigation_bar_glass_size_width">"Μέγιστο πλάτος"</string>
+    <string name="revanced_navigation_bar_style_user_dialog_message">"Αυτό το στυλ ενδέχεται να μην υποστηρίζεται από τη συσκευή σας ή την έκδοση του YouTube και μπορεί να προκαλέσει προβλήματα στη διάταξη ή κατάρρευση της εφαρμογής"</string>
     <string name="revanced_overlay_button_gemini_summarize">"Σύνοψη"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"Πατήστε παρατεταμένα για αλλαγή κατάστασης του κουμπιού"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Δεν είναι δυνατή η δημιουργία λίστας αναπαραγωγής λόγω αναντιστοιχίας id καναλιού"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Η ταχύτητας αναπαραγωγής επαναφέρθηκε: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
+    <string name="revanced_pip_button_flyout_name">"Μετάβαση σε Picture-in-Picture"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Απενεργό"</string>
     <string name="revanced_playback_speed_normal">"Κανονική"</string>
+    <string name="revanced_post_image_download_failed">"Δεν ήταν δυνατή η λήψη της εικόνας"</string>
+    <string name="revanced_post_image_download_flyout">"Λήψη εικόνων"</string>
+    <string name="revanced_post_image_download_flyout_single">"Λήψη εικόνας"</string>
+    <string name="revanced_post_image_download_not_found">"Δεν βρέθηκε εικόνα σε αυτή τη δημοσίευση"</string>
+    <string name="revanced_post_image_download_saved">"<xliff:g id="arg1">%1$s</xliff:g> εικόνες αποθηκεύτηκαν στο <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_saved_single">"Η εικόνα αποθηκεύτηκε στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_post_image_download_started">"Λήψη <xliff:g id="arg1">%1$s</xliff:g> εικόνων…"</string>
+    <string name="revanced_post_image_download_started_single">"Λήψη εικόνας…"</string>
     <string name="revanced_preference_category_playback_speed">"Ταχύτητα αναπαραγωγής"</string>
     <string name="revanced_preference_screen_fullscreen_title">"Λειτουργία πλήρους οθόνης"</string>
     <string name="revanced_preference_screen_import_export_title">"Εισαγωγή / Εξαγωγή ρυθμίσεων"</string>
+    <string name="revanced_preferred_caption_language_summary">"Επιλέγει αυτόματα μια γλώσσα υπότιτλων για κάθε βίντεο"</string>
+    <string name="revanced_preferred_caption_language_title">"Προτιμώμενη γλώσσα υποτίτλων"</string>
     <string name="revanced_queue_manager_add_to_queue">"Προσθήκη στην ουρά"</string>
     <string name="revanced_queue_manager_add_to_queue_and_open_queue">"Προσθήκη στην ουρά και άνοιγμα"</string>
     <string name="revanced_queue_manager_add_to_queue_and_play_video">"Προσθήκη στην ουρά και αναπαραγωγή"</string>
@@ -2208,6 +2177,8 @@
     <string name="revanced_queue_manager_fetch_succeeded_delete">"Η ουρά διαγράφηκε επιτυχώς"</string>
     <string name="revanced_queue_manager_fetch_succeeded_remove">"Αφαιρέθηκε από την ουρά"</string>
     <string name="revanced_queue_manager_fetch_succeeded_save">"Η ουρά αποθηκεύτηκε στο <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_queue_manager_missing_video_id">"Δεν υπάρχει ID βίντεο"</string>
+    <string name="revanced_queue_manager_not_logged_in">"Δεν έχετε συνδεθεί"</string>
     <string name="revanced_queue_manager_open_queue">"Άνοιγμα ουράς"</string>
     <string name="revanced_queue_manager_remove_from_queue">"Αφαίρεση από την ουρά"</string>
     <string name="revanced_queue_manager_remove_from_queue_and_open_queue">"Αφαίρεση και άνοιγμα ουράς"</string>
@@ -2219,6 +2190,7 @@
     <string name="revanced_queue_manager_video_information">"Πληροφορίες βίντεο"</string>
     <string name="revanced_queue_manager_video_information_no_description_user_dialog_message">"Κανάλι\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nΤίτλος\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_queue_manager_video_information_user_dialog_message">"Κανάλι\n══════════════\n<xliff:g id="arg1">%1$s</xliff:g>\n\nΤίτλος\n══════════════\n<xliff:g id="arg2">%2$s</xliff:g>\n\nΠεριγραφή\n══════════════\n<xliff:g id="arg3">%3$s</xliff:g>"</string>
+    <string name="revanced_remember_livestream_position_user_dialog_message">"Αυτή η λειτουργία δεν λειτουργεί με ζωντανές ροές 24/7 και άλλες ροές που είναι \'πάντα ενεργές\'"</string>
     <string name="revanced_remember_playback_audio_pitch_toast">"Ο προεπιλεγμένος τόνος ήχου άλλαξε σε: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast">"Η προεπιλεγμένη ταχύτητα αναπαραγωγής άλλαξε σε: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_remember_playback_speed_toast_shorts">"Η προεπιλεγμένη ταχύτητα Shorts άλλαξε σε: <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2228,11 +2200,18 @@
     <string name="revanced_remember_video_quality_wifi">"Wi-Fi"</string>
     <string name="revanced_reset_to_default_toast">"Έγινε επαναφορά στις προεπιλεγμένες τιμές"</string>
     <string name="revanced_restart_first_run">"Επανεκκινήστε για να ολοκληρωθεί η διαδικασία"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">Η συνεδρία Cast παραμένει συνδεδεμένη κατά την επιλογή διαφορετικού βίντεο ή το κλείσιμο του προγράμματος αναπαραγωγής, έτσι ώστε τα βίντεο να συνεχίσουν να αναπαράγονται στην τηλεόραση</string>
+    <string name="revanced_restore_old_cast_behavior_title">Επαναφορά παλιάς συμπεριφοράς Cast</string>
+    <string name="revanced_restore_original_titles_loading">"Φόρτωση τίτλου…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"Δεδομένα dislike μη διαθέσιμα (όριο API πελάτη)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"Δεδομένα dislike μη διαθέσιμα (κατάσταση <xliff:g id="arg1">%1$d</xliff:g>)"</string>
     <string name="revanced_ryd_failure_connection_timeout">"Τα Dislike δεν είναι προσωρινά διαθέσιμα (λήξη χρονικού ορίου του API)"</string>
     <string name="revanced_ryd_failure_generic">"Δεδομένα dislike μη διαθέσιμα (<xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_ryd_video_likes_hidden_by_video_owner">"Κρυμμένα από τον ιδιοκτήτη"</string>
+    <string name="revanced_save_to_watch_later_already_exists_toast">"Αυτό το βίντεο είναι ήδη αποθηκευμένο στη λίστα παρακολούθησης αργότερα"</string>
+    <string name="revanced_save_to_watch_later_error_toast">"Δεν είναι δυνατή η αποθήκευση αυτού του βίντεο στη λίστα παρακολούθησης αργότερα"</string>
+    <string name="revanced_save_to_watch_later_flyout_title">"Αποθήκευση στην Παρακολούθηση αργότερα"</string>
+    <string name="revanced_save_to_watch_later_success_toast">"Το βίντεο αποθηκεύτηκε επιτυχώς στη λίστα παρακολούθησης αργότερα"</string>
     <string name="revanced_sb_api_url_invalid">"Η διεύθυνση URL του API δεν είναι έγκυρη"</string>
     <string name="revanced_sb_general_adjusting_invalid">"Η τιμή πρέπει να είναι θετικός αριθμός"</string>
     <string name="revanced_sb_general_min_duration_invalid">"Μη έγκυρη διάρκεια χρόνου"</string>
@@ -2358,6 +2337,14 @@
     <string name="revanced_sb_vote_no_segments">"Δεν υπάρχουν τμήματα για να ψηφίσετε"</string>
     <string name="revanced_sb_vote_segment_time_to_from">"<xliff:g id="arg1">%1$s</xliff:g> έως <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_vote_upvote">"Θετική ψήφος"</string>
+    <string name="revanced_search_comments_applied">"Αλλάξτε τη σειρά ταξινόμησης ή ανοίξτε ξανά τα σχόλια για να τα αναζητήσετε"</string>
+    <string name="revanced_search_comments_clear">"Καθαρισμός"</string>
+    <string name="revanced_search_comments_cleared">"Η αναζήτηση εκκαθαρίστηκε. Αλλάξτε τη σειρά ταξινόμησης ή ανοίξτε ξανά τα σχόλια για να εμφανίσετε όλα τα σχόλια"</string>
+    <string name="revanced_search_comments_hint">"Λέξεις προς αναζήτηση"</string>
+    <string name="revanced_search_comments_title">"Αναζήτηση σχολίων"</string>
+    <string name="revanced_secondary_caption_language_summary">"Εμφανίζει μια δεύτερη γλώσσα μαζί με τους υπότιτλους και προσθέτει έναν διακόπτη Δίγλωσσων υπότιτλων στο μενού υπότιτλων"</string>
+    <string name="revanced_secondary_caption_language_title">"Δευτερεύουσα γλώσσα υπότιτλων"</string>
+    <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"Πιο πολυαναπαραγόμενο"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"Υπάρχει αυτή τη στιγμή ένα σφάλμα στο YouTube όπου οι αυτόματες μεταφράσεις υποτίτλων δεν είναι διαθέσιμες\n\nΠρόκειται για πρόβλημα με το YouTube Transcript API και απαιτείται διόρθωση από την Google\n\nΩς προσωρινή λύση, μπορείτε να παρακάμψετε το πρόβλημα προσωρινά χρησιμοποιώντας Cookies\n\n[Προειδοποίηση]\n\nΗ χρήση των Cookies δεν αποτελεί εγγυημένη λύση\n\nΕνδέχεται να μην λειτουργήσει στις παρακάτω περιπτώσεις:\n• Τα Cookies έχουν λήξει\n• Χρησιμοποιούνται μη έγκυρα Cookies\n• Το YouTube Transcript API δεν αποδέχεται πλέον τα Cookies"</string>
     <string name="revanced_settings_export_title">"Εξαγωγή ρυθμίσεων"</string>
     <string name="revanced_settings_import">"Εισαγωγή"</string>
@@ -2375,9 +2362,22 @@
     <string name="revanced_shorts_custom_actions_open_video_label">"Άνοιγμα βίντεο"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Κατάσταση επανάληψης"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Μενού αλλαγής ταχύτητας"</string>
+    <string name="revanced_shorts_download_flyout_title">"Λήψη"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Μη έγκυρη έκδοση για παραποίηση: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Η έκδοση της εφαρμογής θα πλαστογραφηθεί σε παλαιότερη\n\nΑυτό θα αλλάξει την εμφάνιση και τα χαρακτηριστικά της εφαρμογής, αλλά ενδέχεται να εμφανιστούν άγνωστες παρενέργειες\n\nΕάν απενεργοποιηθεί αργότερα, συνιστάται η εκκαθάριση των δεδομένων της εφαρμογής για την αποφυγή σφαλμάτων UI"</string>
     <string name="revanced_spoof_streaming_data_use_js_user_dialog_message">"Τα προγράμματα πελάτη τύπου JavaScript ενδέχεται να αντιμετωπίσουν μια μικρή καθυστέρηση στην έναρξη του βίντεο λόγω της ανάγκης αποκωδικοποίησης του μοτίβου n-sig\n\nΣτις περιπτώσεις που το μοτίβο n-sig δεν αποκωδικοποιείται σωστά, το βίντεο ενδέχεται να ξεκινήσει αργότερα ή να εμφανίσει διακοπές στη ροή\n\nΑυτό μπορεί να επιλυθεί εύκολα πατώντας το κουμπί επαναφόρτωσης βίντεο στην οθόνη αναπαραγωγής για να επαναφορτωθεί το βίντεο\n\n(Προαπαιτούμενα: Οι ρυθμίσεις «Εμφάνιση κουμπιού επαναφόρτωσης βίντεο» και «Να εμφανίζεται πάντα το κουμπί επαναφόρτωσης βίντεο» πρέπει να είναι ενεργοποιημένες)\n\nΜεταξύ των προγραμμάτων πελάτη JavaScript, το προτεινόμενο είναι το TV Simply"</string>
+    <string name="revanced_spoof_video_streams_about_end_early">"• Η αναπαραγωγή ενδέχεται να τελειώσει 1 δευτερόλεπτο νωρίτερα"</string>
+    <string name="revanced_spoof_video_streams_about_js">"• Εάν η αποκωδικοποίηση αποτύχει, η αναπαραγωγή μπορεί να αποτύχει"</string>
+    <string name="revanced_spoof_video_streams_about_no_audio_tracks">"• Το μενού «Κομμάτι ήχου» λείπει"</string>
+    <string name="revanced_spoof_video_streams_about_no_av1">"• Δεν υπάρχει ο κωδικοποιητής βίντεο AV1"</string>
+    <string name="revanced_spoof_video_streams_about_no_force_original_audio">"• Ο εξαναγκασμός αρχικής γλώσσας ήχου δεν είναι διαθέσιμος"</string>
+    <string name="revanced_spoof_video_streams_about_no_immersive_mode">"• Η 360° VR βιωματική λειτουργία δεν είναι διαθέσιμη"</string>
+    <string name="revanced_spoof_video_streams_about_no_stable_volume">"• Η λειτουργία «Σταθερή ένταση» δεν είναι διαθέσιμη"</string>
+    <string name="revanced_spoof_video_streams_about_sign_in_to_vr_required">"• Απαιτείται είσοδος στο Android VR"</string>
+    <string name="revanced_spoof_video_streams_av1_user_dialog_message">"Η ενεργοποίηση αυτής της ρύθμισης ενδέχεται να χρησιμοποιήσει αποκωδικοποίηση λογισμικού AV1\n\nΗ αναπαραγωγή βίντεο μπορεί να κολλάει ή να χάνει καρέ"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">"Τρέχουσα σύνδεση στο \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Αποσύνδεση"</string>
+    <string name="revanced_spoof_video_streams_user_dialog_message">"Η απενεργοποίηση αυτής της ρύθμισης ενδέχεται να προκαλέσει προβλήματα αναπαραγωγής"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Αυτόματη"</string>
     <string name="revanced_swipe_zone_label_brightness">"Φωτεινότητα"</string>
     <string name="revanced_swipe_zone_label_speed">"Ταχύτητα"</string>
@@ -2387,9 +2387,38 @@
     <string name="revanced_transcript_cookies_dialog_message">"Με σύνδεση χρήστη\n══════════════\n1. Πατήστε «Με σύνδεση χρήστη» για να ανοίξει η σελίδα σύνδεσης στο WebView\n2. Συνδεθείτε στον λογαριασμό Google σας\n3. Κάντε αναπαραγωγή ενός βίντεο που να υποστηρίζει αυτόματες μεταφράσεις υποτίτλων\n4. Ενεργοποίηστε τις αυτόματες μεταφράσεις υποτίτλων και ελέγξτε πως λειτουργούν\n4-1: Αν δε λειτουργούν, αλλάξτε σε άλλο βίντεο που να υποστηρίζει αυτόματες μεταφράσεις υποτίτλων και δοκιμάστε το βήμα 4 ξανά\n5: Πατήστε στις τρεις τελείες στη γραμμή εργαλείων για άνοιγμα του μενού περιβάλλοντος\n6. Πατήστε «Λήψη των Cookies»\n7: Πατήστε «Αντιγραφή» για αντιγραφή των Cookies\n8: Κλείστε το WebView και κάντε επικόλληση των Cookies στην ρύθμιση «Cookies για Transcript»\n\nΧωρίς σύνδεση χρήστη\n══════════════\n1. Πατήστε «Χωρίς σύνδεση χρήστη» για να ανοίξει το βίντεο στο WebView\n2. Κάντε αναπαραγωγή το βίντεο για τουλάχιστον 3 δευτερόλεπτα\n3. Πατήστε στις τρεις τελείες στη γραμμή εργαλείων για άνοιγμα του μενού περιβάλλοντος\n4. Πατήστε «Λήψη των Cookies»\n5: Πατήστε «Αντιγραφή» για αντιγραφή των Cookies\n6: Κλείστε το WebView και κάντε επικόλληση των Cookies στην ρύθμιση «Cookies για Transcript»\n\nΠροειδοποίηση: Τα Cookies που αποκτώνται χωρίς σύνδεση μπορεί να είναι άκυρα ή να χρειάζονται χρόνο για να ενεργοποιηθούν στο Transcript API"</string>
     <string name="revanced_transcript_cookies_dialog_no_auth_text">"Χωρίς σύνδεση χρήστη"</string>
     <string name="revanced_transcript_cookies_dialog_title">"Εξαγωγή των Cookies για Transcript"</string>
+    <string name="revanced_video_action_bar_layout_user_dialog_message">"Περιορισμός: Οι κλασικές διάταξεις επιστρέφουν στο παλιό στυλ επικάλυψης \"Περισσότερα βίντεο\""</string>
+    <string name="revanced_video_quality_prioritize_dialog">"Εάν αυτή η ρύθμιση είναι απενεργοποιημένη, τότε παλαιότερα βίντεο ενδέχεται να μην εμφανίζουν επιλογές ποιότητας βίντεο"</string>
+    <string name="revanced_vot_caption_language_title">"Γλώσσα"</string>
+    <string name="revanced_vot_cost_free">"Δωρεάν"</string>
+    <string name="revanced_vot_cost_per_hour">"<xliff:g id="arg1">%1$s</xliff:g> ανά 100 ώρες βίντεο"</string>
+    <string name="revanced_vot_dialog_title">"Μετάφραση φωνής"</string>
     <string name="revanced_vot_enabled_title">"Μετάφραση φωνής"</string>
+    <string name="revanced_vot_export_api_key_warning">"Οι ρυθμίσεις σας περιέχουν ένα κλειδί API OpenRouter\n\nΤο κλειδί API σας δεν πρέπει ποτέ να κοινοποιείται. Όποιος έχει πρόσβαση σε αυτό μπορεί να χρησιμοποιήσει τα credits του OpenRouter σας"</string>
+    <string name="revanced_vot_http_error_message">"Η υπηρεσία μετάφρασης επέστρεψε σφάλμα HTTP <xliff:g id="arg1">%1$s</xliff:g>. Η διεύθυνση IP σας έχει πιθανώς περιοριστεί για έως και 24 ώρες\n\nΓια να συνεχίσετε να χρησιμοποιείτε μεταφράσεις, αλλάξτε σε έναν άλλο πάροχο μετάφρασης στις ρυθμίσεις ή χρησιμοποιήστε ένα VPN"</string>
+    <string name="revanced_vot_http_error_title">"Μετάφραση μη διαθέσιμη"</string>
+    <string name="revanced_vot_max_speech_rate_title">"Μέγιστη ταχύτητα ομιλίας"</string>
+    <string name="revanced_vot_mymemory_error">"Αποτυχία μετάφρασης MyMemory (κατάσταση <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_mymemory_quota_message_no_email">"Έχετε χρησιμοποιήσει το σημερινό δωρεάν ποσοστωτικό μετάφρασης MyMemory (5.000 χαρακτήρες). Προσθέστε ένα email MyMemory στις ρυθμίσεις για να αυξήσετε το ημερήσιο όριο σε 50.000 χαρακτήρες ή αλλάξτε σε μια άλλη υπηρεσία μετάφρασης"</string>
+    <string name="revanced_vot_mymemory_quota_message_with_email">"Έχετε χρησιμοποιήσει το σημερινό ποσοστωτικό μετάφρασης MyMemory (50.000 χαρακτήρες). Αλλάξτε σε μια άλλη υπηρεσία μετάφρασης ή δοκιμάστε ξανά αύριο"</string>
+    <string name="revanced_vot_mymemory_quota_next_available">"Επόμενος διαθέσιμος στις <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_mymemory_quota_title">"Επιτεύχθηκε το ημερήσιο όριο MyMemory"</string>
+    <string name="revanced_vot_openrouter_credits_message">"Έχετε φτάσει στο όριο πίστωσης OpenRouter σας. Προσθέστε χρήματα στο υπόλοιπό σας ή αυξήστε το όριο δαπανών του κλειδιού σας στο OpenRouter.ai"</string>
+    <string name="revanced_vot_openrouter_credits_title">"Επιτεύχθηκε το όριο πίστωσης OpenRouter"</string>
+    <string name="revanced_vot_openrouter_error">"Αποτυχία μετάφρασης OpenRouter (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
+    <string name="revanced_vot_openrouter_model_title">"Μοντέλο OpenRouter"</string>
+    <string name="revanced_vot_openrouter_not_configured_message">"Εισαγάγετε το κλειδί API OpenRouter σας στις ρυθμίσεις πριν επιλέξετε αυτόν τον πάροχο"</string>
+    <string name="revanced_vot_openrouter_not_configured_title">"Το OpenRouter δεν έχει διαμορφωθεί"</string>
+    <string name="revanced_vot_openrouter_open_website">"Άνοιγμα OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Ένταση αρχικού ήχου"</string>
+    <string name="revanced_vot_translation_service_title">"Πάροχος μετάφρασης"</string>
     <string name="revanced_vot_translation_volume_title">"Ένταση μετάφρασης"</string>
+    <string name="revanced_vot_tts_system">"Σύστημα"</string>
+    <string name="revanced_vot_tts_voice_type">"Φωνή"</string>
+    <string name="revanced_vot_voice_gender_female">"Γυναίκα"</string>
+    <string name="revanced_vot_voice_gender_female_multilingual">"Πολυγλωσσική γυναίκα"</string>
+    <string name="revanced_vot_voice_gender_male">"Άνδρας"</string>
+    <string name="revanced_vot_voice_gender_male_multilingual">"Πολυγλωσσικός άνδρας"</string>
     <string name="revanced_watch_history_about_status_blocked">"Το ιστορικό παρακολούθησης είναι αποκλεισμένο"</string>
     <string name="revanced_watch_history_about_status_original">"• Ακολουθούνται οι ρυθμίσεις ιστορικού παρακολούθησης του λογαριασμού Google σας\n• Το ιστορικό παρακολούθησης μπορεί να μη λειτουργεί λόγω του DNS σας ή χρήσης VPN"</string>
     <string name="revanced_watch_history_about_status_replaced">"• Ακολουθούνται οι ρυθμίσεις ιστορικού παρακολούθησης του λογαριασμού Google σας"</string>
@@ -2590,18 +2619,17 @@
     <string name="secondary_caption_language_dialog">Δευτερεύουσα γλώσσα υπότιτλων</string>
     <string name="secondary_caption_language_summary">Εμφανίζει μια δεύτερη γλώσσα μαζί με τους υπότιτλους και προσθέτει έναν διακόπτη Δίγλωσσων υπότιτλων στο μενού υπότιτλων</string>
     <string name="section_about_title">Σχετικά με</string>
-    <string name="section_morphe_aislist_submit_category_title">Αναφορά καναλιών AI</string>
-    <string name="section_morphe_captions_screen_title">Υπότιτλοι</string>
-    <string name="section_morphe_dearrow_submitting_title">Υποβολή τίτλων και μικρογραφιών</string>
-    <string name="section_morphe_explore_menu_screen_title">Μενού εξερεύνησης</string>
-    <string name="section_morphe_hide_aislist_blocklist_category_title">Μαύρη λίστα: Υψηλή βεβαιότητα</string>
-    <string name="section_morphe_hide_aislist_warnlist_category_title">Λίστα προειδοποίησης: Μέτρια βεβαιότητα</string>
-    <string name="section_morphe_live_chat_translate_screen_title">Μετάφραση ζωντανής συνομιλίας</string>
-    <string name="section_morphe_post_buttons_screen_title">Κουμπιά αναρτήσεων</string>
-    <string name="section_morphe_spoof_video_streams_screen_title">Πλαστογράφηση ροών βίντεο</string>
+    <string name="section_revanced_aislist_submit_category_title">Αναφορά καναλιών AI</string>
+    <string name="section_revanced_captions_screen_title">Υπότιτλοι</string>
     <string name="section_revanced_change_start_page_entry_shorts">Shorts</string>
     <string name="section_revanced_custom_filter_strings_title">Προσαρμοσμένο φίλτρο</string>
+    <string name="section_revanced_dearrow_submitting_title">Υποβολή τίτλων και μικρογραφιών</string>
+    <string name="section_revanced_explore_menu_screen_title">Μενού εξερεύνησης</string>
+    <string name="section_revanced_hide_aislist_blocklist_category_title">Μαύρη λίστα: Υψηλή βεβαιότητα</string>
+    <string name="section_revanced_hide_aislist_warnlist_category_title">Λίστα προειδοποίησης: Μέτρια βεβαιότητα</string>
+    <string name="section_revanced_live_chat_translate_screen_title">Μετάφραση ζωντανής συνομιλίας</string>
     <string name="section_revanced_overlay_button">Προσθήκη κουμπιών στην οθόνη αναπαραγωγής</string>
+    <string name="section_revanced_post_buttons_screen_title">Κουμπιά αναρτήσεων</string>
     <string name="section_revanced_preference_category_action_buttons">Κουμπιά ενεργειών</string>
     <string name="section_revanced_preference_category_additional_settings">Πρόσθετες ρυθμίσεις</string>
     <string name="section_revanced_preference_category_animation_feedback">Εφέ / Απόκριση</string>
@@ -2651,6 +2679,7 @@
     <string name="section_revanced_preference_screen_watch_history_title">Ιστορικό παρακολούθησης</string>
     <string name="section_revanced_sb_stats">Στατιστικά</string>
     <string name="section_revanced_search_settings_category_title">Αναζήτηση ρυθμίσεων</string>
+    <string name="section_revanced_spoof_video_streams_screen_title">Πλαστογράφηση ροών βίντεο</string>
     <string name="section_sb_appearance_title">Εμφάνιση</string>
     <string name="section_sb_create_segment_title">Δημιουργία νέων τμημάτων</string>
     <string name="section_sb_diff_segments_title">Αλλαγή συμπεριφοράς τμημάτων</string>

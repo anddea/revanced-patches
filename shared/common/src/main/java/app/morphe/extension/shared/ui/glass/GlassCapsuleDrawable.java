@@ -1,9 +1,14 @@
 /*
  * Copyright 2026 Morphe.
+ * Copyright (C) 2026 lavinhoque33
  * https://github.com/MorpheApp/morphe-patches/pull/4338
  * https://github.com/MorpheApp/morphe-patches/pull/4621
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Licensed under the GNU General Public License v3.0.
+ * Modified by lavinhoque33, 2026-11-18.
+ * Modified by lavinhoque33, 2026-12-04.
+ * Written by lavinhoque33, 2026-11-13.
  */
 
 package app.morphe.extension.shared.ui.glass;
@@ -71,13 +76,21 @@ public class GlassCapsuleDrawable extends Drawable {
             return false;
         }
 
-        /**
-         * @return If the capsule is drawn over a playing video, such as a miniplayer that shows the video
-         *         behind its controls. The capsule then has the colors it has over a dark player,
-         *         but nothing is drawn around it.
-         */
+        /** Uses the dark player glass colors without painting black outside the capsule. */
         default boolean isOverVideo() {
             return false;
+        }
+
+        /**
+         * Paints the bar around the capsule over a player that is always dark, see {@link #isOverDarkPlayer()}.
+         * By default the bar is black. A host that shows something behind the bar, such as the glow of the
+         * Shorts ambient mode, draws it here after the black, and the capsule is drawn over it.
+         *
+         * @param canvas The canvas of the bar, clipped to its bounds.
+         * @param bounds The bounds of the drawable, the size of the navigation bar.
+         */
+        default void drawDarkPlayerBar(Canvas canvas, Rect bounds) {
+            canvas.drawColor(Color.BLACK);
         }
 
         /**
@@ -92,6 +105,26 @@ public class GlassCapsuleDrawable extends Drawable {
          */
         default float getCornerRadius(RectF capsule) {
             return capsule.height() / 2;
+        }
+
+        /**
+         * @return The top of the area the selected tab indicator is drawn in, by default the top of the capsule.
+         *         A card that holds more than the bar, such as a miniplayer above it, keeps the indicator
+         *         in the part of the bar.
+         */
+        default float getIndicatorTop(RectF capsule) {
+            return capsule.top;
+        }
+
+        /**
+         * @param tab      The view of the selected button.
+         * @param hostView The view the drawable is the background of.
+         * @return The left of the selected button in the coordinates of the view the drawable is the background of,
+         *         by default measured through the views between them, or NaN if the button is not visible there.
+         *         A host whose bar is not inside that view measures the button in the window instead.
+         */
+        default float getSelectedTabLeft(View tab, View hostView) {
+            return GlassNavigationBarLayout.getLeftIn(tab, hostView);
         }
     }
 
@@ -110,7 +143,7 @@ public class GlassCapsuleDrawable extends Drawable {
     /**
      * The rim of the capsule, lit from outside, and the dark line inside it, which give the glass its thickness.
      */
-    private static final float RIM_WIDTH = Utils.dipToPixels(1.5f);
+    private static final float RIM_WIDTH = 1.5f * Dim.getMetrics().density;
     private static final float BEVEL_WIDTH = Dim.dp1;
 
     /**
@@ -488,7 +521,12 @@ public class GlassCapsuleDrawable extends Drawable {
     public void draw(@NonNull Canvas canvas) {
         try {
             host.getCapsule(getBounds(), capsule);
-            if (capsule.width() <= 0 || capsule.height() <= 0) return;
+            if (capsule.width() <= 0 || capsule.height() <= 0) {
+                // Nothing is drawn, such as while another surface draws the card, so the indicator starts
+                // from where it is next time instead of from where it was.
+                lastIndicatorValid = false;
+                return;
+            }
 
             final float radius = host.getCornerRadius(capsule);
             updateShaders();
@@ -497,7 +535,7 @@ public class GlassCapsuleDrawable extends Drawable {
             // would show around the capsule, which is white with the light theme.
             // The player is always dark, so the bar is kept black around the capsule.
             if (style == STYLE_DARK_PLAYER && !host.isOverVideo()) {
-                canvas.drawColor(Color.BLACK);
+                host.drawDarkPlayerBar(canvas, getBounds());
             }
 
             // Soft shadow below the capsule.
@@ -544,47 +582,7 @@ public class GlassCapsuleDrawable extends Drawable {
             }
             canvas.drawRoundRect(capsule, radius, radius, sheenPaint);
 
-            drawIndicator: {
-                lastIndicatorValid = false;
-
-                View tab = host.getSelectedTabView();
-                if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) break drawIndicator;
-
-                // The position of the tab inside the navigation bar.
-                final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, view);
-                if (Float.isNaN(tabLeft)) break drawIndicator;
-
-                final float minLeft = capsule.left + INDICATOR_INSET;
-                final float maxRight = capsule.right - INDICATOR_INSET;
-                float targetLeft = tabLeft + INDICATOR_INSET;
-                float targetRight = tabLeft + tab.getWidth() - INDICATOR_INSET;
-                if (targetRight - targetLeft > INDICATOR_MAX_WIDTH) {
-                    final float center = (targetLeft + targetRight) / 2;
-                    targetLeft = center - INDICATOR_MAX_WIDTH / 2f;
-                    targetRight = center + INDICATOR_MAX_WIDTH / 2f;
-                }
-                targetLeft = Math.max(targetLeft, minLeft);
-                targetRight = Math.min(targetRight, maxRight);
-
-                float left = targetLeft;
-                float right = targetRight;
-                if (animationFromValid && indicatorAnimator.isRunning()) {
-                    final float fraction = (float) indicatorAnimator.getAnimatedValue();
-                    left = animationFromLeft + (targetLeft - animationFromLeft) * fraction;
-                    right = animationFromRight + (targetRight - animationFromRight) * fraction;
-                }
-                if (right - left <= 0) break drawIndicator;
-
-                scratch.set(left, capsule.top + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
-                if (scratch.height() <= 0) break drawIndicator;
-                // The corners follow the corners of the capsule, half the height with a round capsule.
-                final float indicatorRadius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
-                canvas.drawRoundRect(scratch, indicatorRadius, indicatorRadius, indicatorPaint);
-
-                lastIndicatorLeft = left;
-                lastIndicatorRight = right;
-                lastIndicatorValid = true;
-            }
+            drawIndicator(canvas);
 
             if (rimScale <= 0) return;
 
@@ -606,9 +604,48 @@ public class GlassCapsuleDrawable extends Drawable {
         }
     }
 
-    /**
-     * @return The corner radius of the selected button indicator inside a capsule with this corner radius.
-     */
+    private void drawIndicator(Canvas canvas) {
+        lastIndicatorValid = false;
+
+        View tab = host.getSelectedTabView();
+        if (tab == null || tab.getVisibility() != View.VISIBLE || tab.getWidth() <= 0) return;
+
+        // The position of the tab inside the navigation bar.
+        final float tabLeft = host.getSelectedTabLeft(tab, view);
+        if (Float.isNaN(tabLeft)) return;
+
+        final float minLeft = capsule.left + INDICATOR_INSET;
+        final float maxRight = capsule.right - INDICATOR_INSET;
+        float targetLeft = tabLeft + INDICATOR_INSET;
+        float targetRight = tabLeft + tab.getWidth() - INDICATOR_INSET;
+        if (targetRight - targetLeft > INDICATOR_MAX_WIDTH) {
+            final float center = (targetLeft + targetRight) / 2;
+            targetLeft = center - INDICATOR_MAX_WIDTH / 2f;
+            targetRight = center + INDICATOR_MAX_WIDTH / 2f;
+        }
+        targetLeft = Math.max(targetLeft, minLeft);
+        targetRight = Math.min(targetRight, maxRight);
+
+        float left = targetLeft;
+        float right = targetRight;
+        if (animationFromValid && indicatorAnimator.isRunning()) {
+            final float fraction = (float) indicatorAnimator.getAnimatedValue();
+            left = animationFromLeft + (targetLeft - animationFromLeft) * fraction;
+            right = animationFromRight + (targetRight - animationFromRight) * fraction;
+        }
+        if (right - left <= 0) return;
+
+        scratch.set(left, Math.max(capsule.top, host.getIndicatorTop(capsule)) + INDICATOR_INSET,
+                right, capsule.bottom - INDICATOR_INSET);
+        if (scratch.height() <= 0) return;
+        final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
+        canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);
+
+        lastIndicatorLeft = left;
+        lastIndicatorRight = right;
+        lastIndicatorValid = true;
+    }
+
     public static float getIndicatorRadius(float capsuleRadius, float indicatorHeight) {
         return Math.max(0, Math.min(indicatorHeight / 2, capsuleRadius - INDICATOR_INSET));
     }

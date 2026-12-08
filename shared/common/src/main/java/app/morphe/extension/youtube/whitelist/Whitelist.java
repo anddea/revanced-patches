@@ -554,7 +554,7 @@ public class Whitelist {
     }
 
     public enum WhitelistType {
-        ADS(YouTubeSettingsStrings.INSTANCE::getMorpheAdsChannelWhitelistTitle),
+        ADS(YouTubeSettingsStrings.INSTANCE::getRevancedAdsChannelWhitelistTitle),
         PLAYBACK_SPEED(YouTubeSettingsStrings.INSTANCE::getRevancedPreferenceCategoryPlaybackSpeed),
         SPONSOR_BLOCK(YouTubeSettingsStrings.INSTANCE::getRevancedPreferenceGroupSbTitle);
 

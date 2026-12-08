@@ -93,9 +93,9 @@ public final class GoogleVotBottomSheet {
         final int fg = getAppForegroundColor();
 
         String[] langEntries = context.getResources().getStringArray(ResourceUtils
-                .getIdentifierOrThrow("morphe_vot_caption_language_entries", ResourceType.ARRAY));
+                .getIdentifierOrThrow("revanced_vot_caption_language_entries", ResourceType.ARRAY));
         String[] langValues = context.getResources().getStringArray(ResourceUtils
-                .getIdentifierOrThrow("morphe_vot_caption_language_entry_values", ResourceType.ARRAY));
+                .getIdentifierOrThrow("revanced_vot_caption_language_entry_values", ResourceType.ARRAY));
 
         if (langEntries.length > 1) {
             List<Pair<String, String>> list = new ArrayList<>();
@@ -111,18 +111,18 @@ public final class GoogleVotBottomSheet {
 
         final SheetBottomDialog.SlideDialog[] mainRef = {null};
 
-        LinearLayout engineRow = makeValueRow(context, fg, YouTubeSettingsStrings.INSTANCE.getMorpheVotTtsVoiceType());
+        LinearLayout engineRow = makeValueRow(context, fg, YouTubeSettingsStrings.INSTANCE.getRevancedVotTtsVoiceType());
         engineRow.setOnClickListener(v -> showEnginePicker(context, mainRef[0]));
         EdgeTtsVoiceRepository.load(context, () -> refreshEngineRow(engineRow));
         refreshEngineRow(engineRow);
 
-        LinearLayout translationRow = makeValueRow(context, fg, YouTubeSettingsStrings.INSTANCE.getMorpheVotTranslationServiceTitle());
+        LinearLayout translationRow = makeValueRow(context, fg, YouTubeSettingsStrings.INSTANCE.getRevancedVotTranslationServiceTitle());
         Runnable refreshTranslation = () -> ((TextView) translationRow.getTag())
                 .setText(translationServiceName(VoiceOverTranslationGoogleSettings.googleVotTranslationService.getValue()));
         translationRow.setOnClickListener(v -> showTranslationServicePicker(context, mainRef[0]));
         refreshTranslation.run();
 
-        TextView title = makeTitle(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotEnabledTitle(), fg);
+        TextView title = makeTitle(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotDialogTitle(), fg);
         ((LinearLayout.LayoutParams) title.getLayoutParams()).setMargins(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp16);
         root.addView(title);
 
@@ -132,7 +132,7 @@ public final class GoogleVotBottomSheet {
         content.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
         scroll.addView(content);
 
-        content.addView(makeLanguageRow(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotCaptionLanguageTitle(), fg,
+        content.addView(makeLanguageRow(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotCaptionLanguageTitle(), fg,
                 langEntries, langValues, mainRef));
         content.addView(translationRow);
         content.addView(engineRow);
@@ -154,7 +154,7 @@ public final class GoogleVotBottomSheet {
                     GoogleVoiceOverTranslationPatch.updatePlaybackVolume();
                 }));
         content.addView(makeFloatSliderRow(context,
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotMaxSpeechRateTitle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotMaxSpeechRateTitle(),
                 fg,
                 value -> SettingValues.save(VoiceOverTranslationGoogleSettings.googleVotMaxSpeechRate, value)));
 
@@ -210,32 +210,32 @@ public final class GoogleVotBottomSheet {
         VoiceCatalog.Voice voice = VoiceCatalog.getVoice(voiceId);
 
         if (VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()) {
-            valueView.setText(YouTubeSettingsStrings.INSTANCE.getMorpheVotTtsSystem());
+            valueView.setText(YouTubeSettingsStrings.INSTANCE.getRevancedVotTtsSystem());
         } else if (voice != null && (voice.languageTag.equalsIgnoreCase(VoiceCatalog.getIso639(lang)) || voice.isMultilingual)) {
             valueView.setText(voice.dialogDisplayName);
         } else {
             String defaultVoiceId = VoiceCatalog.resolve(lang, null);
             VoiceCatalog.Voice defaultVoice = VoiceCatalog.getVoice(defaultVoiceId);
             valueView.setText(defaultVoice != null ? defaultVoice.dialogDisplayName
-                    : YouTubeSettingsStrings.INSTANCE.getMorpheVotTtsSystem());
+                    : YouTubeSettingsStrings.INSTANCE.getRevancedVotTtsSystem());
         }
 
     }
 
     private static String translationServiceName(String service) {
         return switch (service) {
-            case "google" -> YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceGoogle();
-            case "openrouter" -> YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceOpenrouter();
-            case "mymemory" -> YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceMymemory();
-            default -> "morphe_vot_service_" + service;
+            case "google" -> YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceGoogle();
+            case "openrouter" -> YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceOpenrouter();
+            case "mymemory" -> YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceMymemory();
+            default -> "revanced_vot_service_" + service;
         };
     }
 
     private static void showTranslationServicePicker(Context context, SheetBottomDialog.SlideDialog mainDialog) {
         String[] entries = {
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceGoogle(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceMymemory(),
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotServiceOpenrouter()
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceGoogle(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceMymemory(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotServiceOpenrouter()
         };
         String[] values = { TRANSLATION_SERVICE_GOOGLE, TRANSLATION_SERVICE_MY_MEMORY, TRANSLATION_SERVICE_OPENROUTER };
 
@@ -243,7 +243,7 @@ public final class GoogleVotBottomSheet {
                 SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
         pickerRoot.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
         final int fg = getAppForegroundColor();
-        pickerRoot.addView(makeTitle(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotTranslationServiceTitle(), fg));
+        pickerRoot.addView(makeTitle(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotTranslationServiceTitle(), fg));
 
         LayoutInflater inflater = LayoutInflater.from(context);
         int checkmarkRes = USE_BOLD_ICONS ? DRAWABLE_CHECKMARK_BOLD : DRAWABLE_CHECKMARK;
@@ -304,8 +304,8 @@ public final class GoogleVotBottomSheet {
             row.setOnClickListener(v -> {
                 if (isOpenRouter && VoiceOverTranslationGoogleSettings.googleVotOpenrouterApiKey.getValue().trim().isEmpty()) {
                     CustomDialog.create(context,
-                                    YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterNotConfiguredTitle(),
-                                    YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterNotConfiguredMessage(),
+                                    YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterNotConfiguredTitle(),
+                                    YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterNotConfiguredMessage(),
                                     null, null, () -> {}, null,
                                     null, null, false)
                             .first.show();
@@ -333,7 +333,7 @@ public final class GoogleVotBottomSheet {
         SheetBottomDialog.DraggableLinearLayout pickerRoot =
                 SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
         pickerRoot.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-        pickerRoot.addView(makeTitle(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotTtsVoiceType(), fg));
+        pickerRoot.addView(makeTitle(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotTtsVoiceType(), fg));
         SheetBottomDialog.SlideDialog pickerDialog =
                 SheetBottomDialog.createSlideDialog(context, pickerRoot, fadeInDuration);
         ScrollView scroll = new ScrollView(context);
@@ -401,15 +401,15 @@ public final class GoogleVotBottomSheet {
         boolean maleHeaderAdded = false;
         boolean femaleHeaderAdded = false;
 
-        addVoiceRow(context, inflater, listLayout, TTS_ENGINE_SYSTEM, YouTubeSettingsStrings.INSTANCE.getMorpheVotTtsSystem(), true,
+        addVoiceRow(context, inflater, listLayout, TTS_ENGINE_SYSTEM, YouTubeSettingsStrings.INSTANCE.getRevancedVotTtsSystem(), true,
                 selectedValue, fg, rippleColor, checkmarkRes, speakerRes, pickerDialog);
 
         for (VoiceCatalog.Voice voice : nativeVoices) {
             if (!maleHeaderAdded && voice.isMale && maleCount > 1) {
-                listLayout.addView(makeSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotVoiceGenderMale(), fg));
+                listLayout.addView(makeSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotVoiceGenderMale(), fg));
                 maleHeaderAdded = true;
             } else if (!femaleHeaderAdded && !voice.isMale && femaleCount > 1) {
-                listLayout.addView(makeSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getMorpheVotVoiceGenderFemale(), fg));
+                listLayout.addView(makeSectionHeader(context, YouTubeSettingsStrings.INSTANCE.getRevancedVotVoiceGenderFemale(), fg));
                 femaleHeaderAdded = true;
             }
             addVoiceRow(context, inflater, listLayout, voice.id, voice.dialogDisplayName, false,
@@ -423,11 +423,11 @@ public final class GoogleVotBottomSheet {
             for (VoiceCatalog.Voice voice : multilingualVoices) {
                 if (!multiMaleHeaderAdded && voice.isMale) {
                     listLayout.addView(makeSectionHeader(context,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheVotVoiceGenderMaleMultilingual(), fg));
+                            YouTubeSettingsStrings.INSTANCE.getRevancedVotVoiceGenderMaleMultilingual(), fg));
                     multiMaleHeaderAdded = true;
                 } else if (!multiFemaleHeaderAdded && !voice.isMale) {
                     listLayout.addView(makeSectionHeader(context,
-                            YouTubeSettingsStrings.INSTANCE.getMorpheVotVoiceGenderFemaleMultilingual(), fg));
+                            YouTubeSettingsStrings.INSTANCE.getRevancedVotVoiceGenderFemaleMultilingual(), fg));
                     multiFemaleHeaderAdded = true;
                 }
                 addVoiceRow(context, inflater, listLayout, voice.id, voice.dialogDisplayName, false,

@@ -350,7 +350,7 @@ public final class NavigationBar {
     private static final int fillBellCairoBlack = ResourceUtils.getIdentifier(
             IS_20_31_OR_GREATER && !isSpoofingToLessThan("20.31.00")
                     ? "yt_fill_experimental_bell_vd_theme_24"
-                    : "morphe_fill_bell_cairo_black_24", ResourceType.DRAWABLE
+                    : "revanced_fill_bell_cairo_black_24", ResourceType.DRAWABLE
     );
 
     /**

@@ -55,8 +55,8 @@ internal val reloadVideoResourcePatch = patch {
             resources.copyResources(
                 "youtube/reloadbutton/default",
                 "drawable",
-                "morphe_reload_video.xml",
-                "morphe_reload_video_bold.xml",
+                "revanced_reload_video.xml",
+                "revanced_reload_video_bold.xml",
             )
         }
     }
@@ -119,8 +119,8 @@ val reloadVideoPatch = patch(RELOAD_VIDEO.title) {
         if (is_20_00_or_greater) {
             addTopControl(
                 "youtube/reloadbutton/shared",
-                "@+id/morphe_reload_video_button",
-                "@+id/morphe_reload_video_button"
+                "@+id/revanced_reload_video_button",
+                "@+id/revanced_reload_video_button"
             )
         }
     }

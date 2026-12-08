@@ -56,43 +56,43 @@ object GeneralNavigationBarSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("TRANSPARENT", YouTubeSettingsStrings.navigationBarStyleTransparent),
                     Choice("OPAQUE", YouTubeSettingsStrings.navigationBarStyleOpaque),
                 ),
-            key = "morphe_navigation_bar_style",
+            key = "revanced_navigation_bar_style",
         )
     val disableAutoHideNavigationBar by
-        toggle(default = false, key = "morphe_disable_auto_hide_navigation_bar")
+        toggle(default = false, key = "revanced_disable_auto_hide_navigation_bar")
     val disableIconOnlyNavigationButtons by
-        toggle(default = true, key = "morphe_disable_icon_only_navigation_buttons")
+        toggle(default = true, key = "revanced_disable_icon_only_navigation_buttons")
     val disableToolbarNavigationTabs by
-        toggle(default = true, key = "morphe_disable_toolbar_navigation_tabs")
-    val navigationBarGlass by toggle(default = false, key = "morphe_navigation_bar_glass")
+        toggle(default = true, key = "revanced_disable_toolbar_navigation_tabs")
+    val navigationBarGlass by toggle(default = false, key = "revanced_navigation_bar_glass")
     val navigationBarGlassOpacity by
         number(
             default = 20.0,
-            key = "morphe_navigation_bar_glass_opacity",
+            key = "revanced_navigation_bar_glass_opacity",
             slider = Slider(0.0, 100.0, 1.0, "%", dialog = true),
         )
     val navigationBarGlassHeight by
         number(
             default = 100.0,
-            key = "morphe_navigation_bar_glass_height",
+            key = "revanced_navigation_bar_glass_height",
             slider = Slider(60.0, 160.0, 5.0, "%"),
         )
     val navigationBarGlassWidth by
         number(
             default = 100.0,
-            key = "morphe_navigation_bar_glass_width",
+            key = "revanced_navigation_bar_glass_width",
             slider = Slider(50.0, 100.0, 5.0, "%"),
         )
     val navigationBarGlassButtonSpacing by
         number(
             default = 48.0,
-            key = "morphe_navigation_bar_glass_button_spacing",
+            key = "revanced_navigation_bar_glass_button_spacing",
             slider = Slider(8.0, 96.0, 4.0, "dp"),
         )
     val navigationBarGlassBottomSpacing by
         number(
             default = 14.0,
-            key = "morphe_navigation_bar_glass_bottom_spacing",
+            key = "revanced_navigation_bar_glass_bottom_spacing",
             slider = Slider(0.0, 96.0, 2.0, "dp"),
         )
     val enableNarrowNavigationButtons by
@@ -102,11 +102,11 @@ object GeneralNavigationBarSettings : SettingsGroup(YouTubeSettingsStrings) {
     val showSettingsButton by toggle(default = false, key = "revanced_show_settings_button")
     val showSettingsButtonType by
         toggle(default = false, key = "revanced_show_settings_button_type")
-    val showWatchLaterButton by toggle(default = false, key = "morphe_show_watch_later_button")
+    val showWatchLaterButton by toggle(default = false, key = "revanced_show_watch_later_button")
     val hideNavigationExploreButton by
         toggle(default = false, key = "revanced_hide_navigation_explore_button")
     val showSearchButton by toggle(default = false, key = "revanced_show_search_button")
     val navigationBarOrder by text(default = "", key = "revanced_navigation_bar_order")
     val navigationBarOrderDialog by action(key = "revanced_navigation_bar_order_dialog")
-    val navigationBarGlassSize by action(key = "morphe_navigation_bar_glass_height_dialog")
+    val navigationBarGlassSize by action(key = "revanced_navigation_bar_glass_height_dialog")
 }

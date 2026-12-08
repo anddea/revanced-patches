@@ -635,7 +635,7 @@ public final class CaptionTracks {
         Utils.runOnMainThread(() -> {
             synchronized (CaptionTracks.class) {
                 if (token == translatedToken) {
-                    Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheCaptionBlockTranslationFailed());
+                    Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedCaptionBlockTranslationFailed());
                 }
             }
         });

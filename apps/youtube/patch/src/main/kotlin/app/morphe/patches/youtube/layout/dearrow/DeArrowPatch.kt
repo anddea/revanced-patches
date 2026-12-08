@@ -41,13 +41,13 @@ import app.reseam.patch.settings.onAction
 internal val deArrowResourcePatch = patch {
     dependsOn(settingsPatch, playerControlsPatch)
     execute {
-        resources.copyResources("youtube/dearrowbutton", "drawable", "morphe_yt_dearrow.xml", "morphe_yt_dearrow_bold.xml")
+        resources.copyResources("youtube/dearrowbutton", "drawable", "revanced_yt_dearrow.xml", "revanced_yt_dearrow_bold.xml")
     }
     afterDependents {
         addTopControl(
             "youtube/dearrowbutton",
-            "@+id/morphe_dearrow_vote_button",
-            "@+id/morphe_dearrow_vote_button",
+            "@+id/revanced_dearrow_vote_button",
+            "@+id/revanced_dearrow_vote_button",
         )
     }
 }

@@ -110,7 +110,7 @@ public final class LyricsRimeDictDialog {
         final TextView guidance = new TextView(context);
         guidance.setTextSize(14);
         guidance.setTextColor(fg);
-        guidance.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictEmpty());
+        guidance.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictEmpty());
         guidance.setPadding(0, 0, 0, Dim.dp12);
         content.addView(guidance);
         // The download reports into this same hint, like the Local dictionary dialog does, so
@@ -118,13 +118,13 @@ public final class LyricsRimeDictDialog {
         final LyricsLocalRomanizationDownloads.ProgressSink sink = guidance::setText;
 
         final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictTitle(),
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> { },
                 () -> { },
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictAdd(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictAdd(),
                 // Closed first, so the list does not stay behind the form it opened.
                 () -> {
                     handover[0] = true;
@@ -152,7 +152,7 @@ public final class LyricsRimeDictDialog {
             row.addView(box);
             if (RimeDictStore.isReserved(code)) {
                 addNote(context, fg, row,
-                        MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictReservedRow());
+                        MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictReservedRow());
             } else {
                 addNote(context, fg, row, RimeDictStore.summaryFor(code));
             }
@@ -169,7 +169,7 @@ public final class LyricsRimeDictDialog {
 
         // Save writes the choice and closes; the fetch runs in the background and answers with a
         // toast, the same model the Local dictionary dialog uses.
-        final Button ok = ThemedInput.findButton(pair.second, MusicSettingsStrings.INSTANCE.getMorpheSettingsSave());
+        final Button ok = ThemedInput.findButton(pair.second, MusicSettingsStrings.INSTANCE.getRevancedSettingsSave());
         if (ok != null) {
             ok.setOnClickListener(v ->
                     save(rows, builtinCodes, customCodes, pair.first, sink, onChanged));
@@ -311,7 +311,7 @@ public final class LyricsRimeDictDialog {
             public void onDownload(String fileName, int percent) {
                 Utils.runOnMainThread(() -> {
                     if (sink != null) {
-                        sink.onHint(MusicSettingsStrings.INSTANCE.morpheMusicLyricsLocalRomanizationDictDownloading(fileName, percent));
+                        sink.onHint(MusicSettingsStrings.INSTANCE.revancedMusicLyricsLocalRomanizationDictDownloading(fileName, percent));
                     }
                 });
             }
@@ -320,7 +320,7 @@ public final class LyricsRimeDictDialog {
             public void onBuilding(int percent) {
                 Utils.runOnMainThread(() -> {
                     if (sink != null) {
-                        sink.onHint(MusicSettingsStrings.INSTANCE.morpheMusicLyricsRimeDictBuilding(percent));
+                        sink.onHint(MusicSettingsStrings.INSTANCE.revancedMusicLyricsRimeDictBuilding(percent));
                     }
                 });
             }
@@ -329,9 +329,9 @@ public final class LyricsRimeDictDialog {
             public void onReady(int entries) {
                 Utils.runOnMainThread(() -> {
                     if (sink != null) {
-                        sink.onHint(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictReady());
+                        sink.onHint(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictReady());
                     }
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsRimeDictReadyToast(entries));
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsRimeDictReadyToast(entries));
                 });
             }
 
@@ -339,9 +339,9 @@ public final class LyricsRimeDictDialog {
             public void onFailed() {
                 Utils.runOnMainThread(() -> {
                     if (sink != null) {
-                        sink.onHint(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFailed());
+                        sink.onHint(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFailed());
                     }
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFailed());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFailed());
                 });
             }
         });
@@ -384,21 +384,21 @@ public final class LyricsRimeDictDialog {
         final TextView hint = new TextView(context);
         hint.setTextSize(14);
         hint.setTextColor(fg);
-        hint.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictAddHint());
+        hint.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictAddHint());
         hint.setPadding(0, 0, 0, Dim.dp12);
         content.addView(hint);
 
         EditText codeInput = addField(context, content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldCode(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldCodeHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldCode(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldCodeHint());
         codeInput.setText(codeText);
         EditText labelInput = addField(context, content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldLabel(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldLabelHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldLabel(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldLabelHint());
         labelInput.setText(labelText);
         EditText urlInput = addField(context, content,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldUrl(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldUrlHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldUrl(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldUrlHint());
         urlInput.setText(urlText);
         urlInput.setSingleLine(true);
         urlInput.setInputType(InputType.TYPE_CLASS_TEXT
@@ -413,7 +413,7 @@ public final class LyricsRimeDictDialog {
             charSource[0] = nextCharSource(charSource[0]);
             charSourceValue.setText(charSourceLabel(charSource[0]));
         });
-        addLabel(context, content, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictFieldCharSource());
+        addLabel(context, content, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictFieldCharSource());
         content.addView(charSourceValue);
 
         // The accent button saves and closes; a refusal toasts the faulty field and reopens the
@@ -422,10 +422,10 @@ public final class LyricsRimeDictDialog {
         // The OK action runs after create() returns, so it reaches the dialog through a holder.
         final Pair<Dialog, LinearLayout>[] pairBox = new Pair[1];
         final Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictAddTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictAddTitle(),
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> {
                     final boolean ok = add(codeInput, labelInput, urlInput, charSource[0]);
                     outcome[0] = ok ? 1 : 2;
@@ -499,31 +499,31 @@ public final class LyricsRimeDictDialog {
         final String url = urlInput.getText().toString().trim();
 
         if (code.isEmpty() || label.isEmpty() || url.isEmpty()) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictIncomplete());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictIncomplete());
             return false;
         }
         if (!code.matches("[a-z]{2,3}")) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictBadCode());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictBadCode());
             return false;
         }
         if (!url.startsWith("https://") || url.length() <= "https://".length()) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictBadUrl());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictBadUrl());
             return false;
         }
         // The line format is pipe separated, so a pipe or a line break in either field would
         // shift the rest of the line.
         if (label.indexOf('|') >= 0 || url.indexOf('|') >= 0
                 || label.indexOf('\n') >= 0 || url.indexOf('\n') >= 0) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRimeDictBadField());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRimeDictBadField());
             return false;
         }
         if (RimeDictStore.hasLanguage(code)) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsRimeDictDuplicate(code));
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsRimeDictDuplicate(code));
             return false;
         }
         if (!RimeDictStore.canAddLanguage(code)) {
             // A language the build already reads keeps its own reading.
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsRimeDictReserved(code));
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsRimeDictReserved(code));
             return false;
         }
 
@@ -534,7 +534,7 @@ public final class LyricsRimeDictDialog {
 
         // The store parses the setting lazily, so the new row is seen on the next read.
         RimeDictStore.reset();
-        Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsRimeDictAdded(label));
+        Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsRimeDictAdded(label));
 
         // Nothing is fetched here: the new row comes back ticked, and the Save that keeps it is
         // what starts the download.
@@ -558,9 +558,9 @@ public final class LyricsRimeDictDialog {
     private static Pair<String[], String[]> charSourceOptions() {
         try {
             final String[] tokens = ResourceUtils.getStringArray(
-                    "morphe_music_lyrics_rime_char_source_values");
+                    "revanced_music_lyrics_rime_char_source_values");
             final String[] labels = ResourceUtils.getStringArray(
-                    "morphe_music_lyrics_rime_char_source_entries");
+                    "revanced_music_lyrics_rime_char_source_entries");
             if (tokens.length > 0 && tokens.length == labels.length) {
                 return new Pair<>(tokens, labels);
             }
@@ -568,7 +568,7 @@ public final class LyricsRimeDictDialog {
             Logger.printDebug(() -> "Could not read the character source list", ex);
         }
         return new Pair<>(new String[]{"AUTO"}, new String[]{
-                MusicSettingsStrings.INSTANCE.getMorpheRomanizeLanguageDefault()});
+                MusicSettingsStrings.INSTANCE.getRevancedRomanizeLanguageDefault()});
     }
 
     private static String nextCharSource(String current) {

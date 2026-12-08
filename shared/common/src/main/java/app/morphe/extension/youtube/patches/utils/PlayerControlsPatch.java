@@ -83,8 +83,8 @@ public class PlayerControlsPatch {
     }
 
     private static boolean isOverlayButtonsRow(@Nullable View row) {
-        return row != null && ("morphe_modern_overlay".equals(row.getTag())
-                || "morphe_legacy_overlay".equals(row.getTag()));
+        return row != null && ("revanced_modern_overlay".equals(row.getTag())
+                || "revanced_legacy_overlay".equals(row.getTag()));
     }
 
     /** The optional overlay mute button replaces YouTube's differently sized native control. */
@@ -111,7 +111,7 @@ public class PlayerControlsPatch {
         float offset = (fullscreenButton.getPaddingTop() - fullscreenButton.getPaddingBottom()) / 2f;
         for (String name : new String[]{"revanced_overlay_buttons_scroll_view", "timestamps_container", "time_bar_chapter_title_container"}) {
             View view = container.findViewById(ResourceUtils.getIdIdentifier(name));
-            if (view != null && "morphe_modern_overlay".equals(view.getTag())) {
+            if (view != null && "revanced_modern_overlay".equals(view.getTag())) {
                 view.setTranslationY(offset);
             }
         }
@@ -125,7 +125,7 @@ public class PlayerControlsPatch {
         if (!(fullscreenButton.getParent() instanceof ViewGroup container)) return;
 
         View row = container.findViewById(ResourceUtils.getIdIdentifier("revanced_overlay_buttons_scroll_view"));
-        if (row == null || !"morphe_legacy_overlay".equals(row.getTag())) return;
+        if (row == null || !"revanced_legacy_overlay".equals(row.getTag())) return;
 
         float rowCenter = row.getY() + row.getHeight() / 2f;
         float iconCenter = fullscreenButton.getTop() + (fullscreenButton.getHeight()

@@ -94,7 +94,7 @@ public class PoTokenProviderPatch {
      */
     @Export
     public static String summary() {
-        return (isPoTokenProviderAvailable() ? SharedSettingsStrings.INSTANCE.getMorphePotokenProviderSummary() : SharedSettingsStrings.INSTANCE.getMorphePotokenProviderUnavailableSummary());
+        return (isPoTokenProviderAvailable() ? SharedSettingsStrings.INSTANCE.getRevancedPotokenProviderSummary() : SharedSettingsStrings.INSTANCE.getRevancedPotokenProviderUnavailableSummary());
     }
 
     public static boolean isPoTokenProviderAvailable() {

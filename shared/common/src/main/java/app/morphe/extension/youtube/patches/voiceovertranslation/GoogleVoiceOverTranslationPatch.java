@@ -79,7 +79,7 @@ public class GoogleVoiceOverTranslationPatch {
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 activity,
                 null,
-                YouTubeSettingsStrings.INSTANCE.getMorpheVotExportApiKeyWarning(),
+                YouTubeSettingsStrings.INSTANCE.getRevancedVotExportApiKeyWarning(),
                 null,
                 null,
                 () -> {},
@@ -972,7 +972,7 @@ public class GoogleVoiceOverTranslationPatch {
     /** @return Short sample sentence in the current target language; used by voice preview. */
     public static String getTestString() {
         Locale locale = Locale.forLanguageTag(resolveTargetLang());
-        return ResourceUtils.getStringByLocale("morphe_vot_tts_sample", locale);
+        return ResourceUtils.getStringByLocale("revanced_vot_tts_sample", locale);
     }
 
     /**
@@ -1097,7 +1097,7 @@ public class GoogleVoiceOverTranslationPatch {
                 showOpenRouterCreditsDialog(activity);
             });
         } else {
-            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.morpheVotOpenrouterError(String.valueOf(httpCode)));
+            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.revancedVotOpenrouterError(String.valueOf(httpCode)));
         }
     }
 
@@ -1106,13 +1106,13 @@ public class GoogleVoiceOverTranslationPatch {
         try {
             Pair<Dialog, LinearLayout> pair = CustomDialog.create(
                     activity,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterCreditsTitle(),
-                    YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterCreditsMessage(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterCreditsTitle(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterCreditsMessage(),
                     null,
                     null,
                     () -> {},
                     null,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheVotOpenrouterOpenWebsite(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedVotOpenrouterOpenWebsite(),
                     () -> {
                         try {
                             activity.startActivity(
@@ -1142,7 +1142,7 @@ public class GoogleVoiceOverTranslationPatch {
                 showMyMemoryQuotaDialog(activity, nextAvailableAt);
             });
         } else {
-            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.morpheVotMymemoryError(String.valueOf(responseStatus)));
+            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.revancedVotMymemoryError(String.valueOf(responseStatus)));
         }
     }
 
@@ -1167,15 +1167,15 @@ public class GoogleVoiceOverTranslationPatch {
             // limit via an email - otherwise we'd suggest adding what's already there.
             final boolean emailSet = !VoiceOverTranslationGoogleSettings.googleVotMymemoryEmail.getValue().trim().isEmpty();
             String message = emailSet
-                    ? YouTubeSettingsStrings.INSTANCE.getMorpheVotMymemoryQuotaMessageWithEmail()
-                    : YouTubeSettingsStrings.INSTANCE.getMorpheVotMymemoryQuotaMessageNoEmail();
+                    ? YouTubeSettingsStrings.INSTANCE.getRevancedVotMymemoryQuotaMessageWithEmail()
+                    : YouTubeSettingsStrings.INSTANCE.getRevancedVotMymemoryQuotaMessageNoEmail();
             if (nextAvailableAt != null) {
-                message = YouTubeSettingsStrings.INSTANCE.morpheVotMymemoryQuotaNextAvailable(nextAvailableAt)
+                message = YouTubeSettingsStrings.INSTANCE.revancedVotMymemoryQuotaNextAvailable(nextAvailableAt)
                         + "\n\n" + message;
             }
             Pair<Dialog, LinearLayout> pair = CustomDialog.create(
                     activity,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheVotMymemoryQuotaTitle(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedVotMymemoryQuotaTitle(),
                     message,
                     null,
                     null,
@@ -1196,8 +1196,8 @@ public class GoogleVoiceOverTranslationPatch {
         try {
             Pair<Dialog, LinearLayout> pair = CustomDialog.create(
                     activity,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheVotHttpErrorTitle(),
-                    YouTubeSettingsStrings.INSTANCE.morpheVotHttpErrorMessage(String.valueOf(statusCode)),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedVotHttpErrorTitle(),
+                    YouTubeSettingsStrings.INSTANCE.revancedVotHttpErrorMessage(String.valueOf(statusCode)),
                     null,
                     null,
                     () -> { },
@@ -1218,7 +1218,7 @@ public class GoogleVoiceOverTranslationPatch {
 
     public static String formatOpenRouterCostPerHundredHours(float cost) {
         if (cost == 0) {
-            return YouTubeSettingsStrings.INSTANCE.getMorpheVotCostFree();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedVotCostFree();
         }
 
         String costString;
@@ -1234,7 +1234,7 @@ public class GoogleVoiceOverTranslationPatch {
             costString = String.format(Locale.US, format, cost);
         }
 
-        return YouTubeSettingsStrings.INSTANCE.morpheVotCostPerHour(costString);
+        return YouTubeSettingsStrings.INSTANCE.revancedVotCostPerHour(costString);
     }
 
     static void logError(Logger.LogMessage message, @Nullable Exception ex) {

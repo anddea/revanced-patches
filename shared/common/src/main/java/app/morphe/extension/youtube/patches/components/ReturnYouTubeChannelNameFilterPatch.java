@@ -2,6 +2,13 @@ package app.morphe.extension.youtube.patches.components;
 
 import app.morphe.extension.youtube.settings.ShortsExperimentalFlagsSettings;
 import java.net.URLDecoder;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -12,13 +19,25 @@ import app.morphe.extension.youtube.patches.utils.ReturnYouTubeChannelNamePatch;
 
 @SuppressWarnings({"unused", "CharsetObjectCanBeUsed"})
 public final class ReturnYouTubeChannelNameFilterPatch extends Filter {
-    private static final String DELIMITING_CHARACTER = "❙";
-    private static final String CHANNEL_ID_IDENTIFIER_CHARACTER = "UC";
-    private static final String CHANNEL_ID_IDENTIFIER_WITH_DELIMITING_CHARACTER =
-            DELIMITING_CHARACTER + CHANNEL_ID_IDENTIFIER_CHARACTER;
-    private static final String HANDLE_IDENTIFIER_CHARACTER = "@";
-    private static final String HANDLE_IDENTIFIER_WITH_DELIMITING_CHARACTER =
-            HANDLE_IDENTIFIER_CHARACTER + CHANNEL_ID_IDENTIFIER_CHARACTER;
+    private static final Pattern CHANNEL_ID = Pattern.compile("(?<![A-Za-z0-9_-])UC[A-Za-z0-9_-]{22}(?![A-Za-z0-9_-])");
+    private static final Pattern HANDLE_URL = Pattern.compile("/@([^\\s/?#\"<>]+)");
+
+    @Override public boolean useDirectBufferInLegacyBridge() { return true; }
+    @Override public boolean useModernFilterDataInLegacyBridge() { return true; }
+
+    private static final ByteArrayFilterGroup SHORTS_ELEMENTS = new ByteArrayFilterGroup(null,
+            "reel_channel_bar", "shorts_video_cell");
+    private static final ByteArrayFilterGroup HANDLE_LINKS = new ByteArrayFilterGroup(null, "/@");
+
+    @app.reseam.runtime.Export
+    public static byte[] onElementLoaded(byte[] buffer) {
+        if (ShortsExperimentalFlagsSettings.replaceChannelHandle.getValue()
+                && SHORTS_ELEMENTS.check(buffer).isFiltered() && HANDLE_LINKS.check(buffer).isFiltered()) {
+            // Observe identity before Litho creates the text, rather than after the row is rendered.
+            setLastShortsChannelId(buffer);
+        }
+        return buffer;
+    }
 
     private final ByteArrayFilterGroupList shortsChannelBarAvatarFilterGroup = new ByteArrayFilterGroupList();
 
@@ -41,63 +60,62 @@ public final class ReturnYouTubeChannelNameFilterPatch extends Filter {
         return false;
     }
 
-    private void setLastShortsChannelId(byte[] buffer) {
+    private static void setLastShortsChannelId(byte[] buffer) {
         try {
-            String[] splitArr;
-            final String bufferString = findAsciiStrings(buffer);
-            splitArr = bufferString.split(CHANNEL_ID_IDENTIFIER_WITH_DELIMITING_CHARACTER);
-            if (splitArr.length < 2) {
+            // Protobuf length/tag bytes can be printable punctuation. Read endpoint fields,
+            // rather than letting those bytes become part of a handle. A component may also
+            // contain several prefetched channels, each with its own endpoint.
+            List<ProtoNode> nodes = ProtoNode.parse(buffer);
+            if (nodes != null && !nodes.isEmpty()) {
+                Map<String, String> identities = new LinkedHashMap<>();
+                collectEndpointIdentities(nodes, identities);
+                identities.forEach((handle, channelId) -> {
+                    if (!channelId.isEmpty()) ReturnYouTubeChannelNamePatch.setLastShortsChannelId(handle, channelId);
+                });
                 return;
             }
-            final String splitedBufferString = CHANNEL_ID_IDENTIFIER_CHARACTER + splitArr[1];
-            splitArr = splitedBufferString.split(HANDLE_IDENTIFIER_WITH_DELIMITING_CHARACTER);
-            if (splitArr.length < 2) {
-                return;
+            // Legacy FlatBuffer payloads do not have protobuf fields.
+            // Keep protobuf separators: concatenating printable runs can pair unrelated fields.
+            String text = new String(buffer, StandardCharsets.UTF_8).replace('\uFFFD', ' ').replaceAll("[\\p{Cntrl}]", " ");
+            Matcher ids = CHANNEL_ID.matcher(text);
+            String channelId = null;
+            while (ids.find()) {
+                String candidate = ids.group();
+                if (channelId != null && !channelId.equals(candidate)) return;
+                channelId = candidate;
             }
-            splitArr = splitArr[1].split(DELIMITING_CHARACTER);
-            if (splitArr.length < 1) {
-                return;
+            Matcher handles = HANDLE_URL.matcher(text);
+            String handle = null;
+            while (handles.find()) {
+                // '+' is a literal path character, not a form-encoded space.
+                String candidate = "@" + URLDecoder.decode(handles.group(1).replace("+", "%2B"), "UTF-8");
+                if (handle != null && !handle.equals(candidate)) return;
+                handle = candidate;
             }
-            final String cachedHandle = HANDLE_IDENTIFIER_CHARACTER + splitArr[0];
-            splitArr = splitedBufferString.split(DELIMITING_CHARACTER);
-            if (splitArr.length < 1) {
-                return;
+            if (channelId != null && handle != null) {
+                ReturnYouTubeChannelNamePatch.setLastShortsChannelId(handle, channelId);
             }
-            final String channelId = splitArr[0].replaceAll("\"", "").trim();
-            final String handle = URLDecoder.decode(cachedHandle, "UTF-8").trim();
-
-            ReturnYouTubeChannelNamePatch.setLastShortsChannelId(handle, channelId);
         } catch (Exception ex) {
             Logger.printException(() -> "setLastShortsChannelId failed", ex);
         }
     }
 
-    private String findAsciiStrings(byte[] buffer) {
-        StringBuilder builder = new StringBuilder(Math.max(100, buffer.length / 2));
-        builder.append("");
-
-        // Valid ASCII values (ignore control characters).
-        final int minimumAscii = 32;  // 32 = space character
-        final int maximumAscii = 126; // 127 = delete character
-        final int minimumAsciiStringLength = 4; // Minimum length of an ASCII string to include.
-        String delimitingCharacter = "❙"; // Non ascii character, to allow easier log filtering.
-
-        final int length = buffer.length;
-        int start = 0;
-        int end = 0;
-        while (end < length) {
-            int value = buffer[end];
-            if (value < minimumAscii || value > maximumAscii || end == length - 1) {
-                if (end - start >= minimumAsciiStringLength) {
-                    for (int i = start; i < end; i++) {
-                        builder.append((char) buffer[i]);
-                    }
-                    builder.append(delimitingCharacter);
+    private static void collectEndpointIdentities(List<ProtoNode> nodes, Map<String, String> identities)
+            throws java.io.UnsupportedEncodingException {
+        for (ProtoNode node : nodes) {
+            if (node.children == null) continue;
+            if (node.getFieldNumber() == 48687626) {
+                ProtoNode id = ProtoNode.field(node.children, 2);
+                ProtoNode url = ProtoNode.field(node.children, 4);
+                if (id != null && id.isText() && CHANNEL_ID.matcher(id.getText()).matches()
+                        && url != null && url.isText() && url.getText().startsWith("/@")) {
+                    String handle = URLDecoder.decode(url.getText().substring(1).replace("+", "%2B"), "UTF-8");
+                    String previous = identities.putIfAbsent(handle, id.getText());
+                    if (previous != null && !previous.equals(id.getText())) identities.put(handle, "");
                 }
-                start = end + 1;
+            } else {
+                collectEndpointIdentities(node.children, identities);
             }
-            end++;
         }
-        return builder.toString();
     }
 }

@@ -3,6 +3,8 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3942
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ * Modified by lavinhoque33, 2026: bind every panel header and theme search icons.
+ * Adapted to Reseam, 2026-12-09.
  */
 
 package app.morphe.extension.youtube.patches.components;
@@ -47,7 +49,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.utils.Logger;
-import app.morphe.extension.shared.utils.ResourceType;
 import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.shared.patches.components.Filter;
@@ -57,6 +58,7 @@ import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.shared.VideoInformation;
 import app.morphe.extension.youtube.shared.EngagementPanel;
+import app.morphe.extension.youtube.utils.ThemeUtils;
 
 /**
  * Shows only the comments that contain the searched words.
@@ -69,7 +71,7 @@ import app.morphe.extension.youtube.shared.EngagementPanel;
 @SuppressWarnings("unused")
 public final class CommentsSearchFilter extends Filter {
 
-    private static final String SEARCH_BUTTON_TAG = "morphe_search_comments_button";
+    private static final String SEARCH_BUTTON_TAG = "revanced_search_comments_button";
 
     /**
      * Start of the ids of the comments panels of videos, posts and Shorts. Newer app versions use
@@ -84,9 +86,6 @@ public final class CommentsSearchFilter extends Filter {
             "shorts-comments-panel"
     };
 
-    private static final int ID_CLOSE_BUTTON =
-            ResourceUtils.getIdentifier(ResourceType.ID, "close_button");
-
     /**
      * Words and phrases of the search, all of which a comment must contain, or empty if not searching.
      */
@@ -97,13 +96,13 @@ public final class CommentsSearchFilter extends Filter {
      */
     private static volatile String searchVideoId = "";
 
-    private static final String COMMENT_THREAD_PATH = "comment_thread.eml";
+    private static final String COMMENT_THREAD_PATH = "comment_thread.e";
     /**
      * Older thread buffers contain only the wrapper and reply button. The nested comment
      * buffer owns the author and text, so rejecting the wrapper would hide every result.
      */
     private static final String COMMENT_PATH = IS_20_22_OR_GREATER
-            ? COMMENT_THREAD_PATH : "comment.eml";
+            ? COMMENT_THREAD_PATH : "comment.e";
 
     /**
      * Shortest text of a buffer that is taken as an id, such as the id of a comment
@@ -474,32 +473,44 @@ public final class CommentsSearchFilter extends Filter {
 
     /**
      * Injection point.
-     * Called on the main thread when the header of an engagement panel is shown.
+     * Called on the main thread for every engagement-panel header, including panels without a subheader.
      */
     @Export
-    public static void onPanelSubheaderShown(View subheader) {
-        if (subheader == null || !PlayerButtonsSettings.searchComments.getValue() || ID_CLOSE_BUTTON == 0) {
+    public static void onPanelHeaderBound(@Nullable View closeButton) {
+        if (closeButton == null || !(closeButton.getParent() instanceof ViewGroup header)) {
             return;
         }
 
-        // The panel is opened after its header is set up.
-        subheader.post(() -> {
+        // A recycled header must not keep the old panel's button while its new identity is being set.
+        View searchButton = header.findViewWithTag(SEARCH_BUTTON_TAG);
+        if (searchButton != null) {
+            searchButton.setVisibility(View.GONE);
+        }
+
+        if (!PlayerButtonsSettings.searchComments.getValue()) {
+            return;
+        }
+
+        // The panel is opened after its header is set up. Read the current ID when this runs,
+        // not the old ID at bind time, including when another panel replaces it before dispatch.
+        header.post(() -> {
             try {
-                updateSearchButton(subheader);
+                updateSearchButton(header, closeButton);
             } catch (Exception ex) {
                 Logger.printException(() -> "updateSearchButton failure", ex);
             }
         });
     }
 
-    private static void updateSearchButton(View subheader) {
-        View closeButton = findCloseButton(subheader);
-        if (closeButton == null || !(closeButton.getParent() instanceof ViewGroup header)) {
-            Logger.printDebug(() -> "Panel close button not found");
+    private static void updateSearchButton(ViewGroup header, View closeButton) {
+        View searchButton = header.findViewWithTag(SEARCH_BUTTON_TAG);
+        if (!PlayerButtonsSettings.searchComments.getValue() || !isCommentsPanel(EngagementPanel.getLastOpenedPanelId())) {
+            if (searchButton != null) {
+                searchButton.setVisibility(View.GONE);
+            }
             return;
         }
 
-        View searchButton = header.findViewWithTag(SEARCH_BUTTON_TAG);
         if (searchButton == null) {
             searchButton = createSearchButton(header, closeButton);
             if (searchButton == null) {
@@ -507,27 +518,15 @@ public final class CommentsSearchFilter extends Filter {
             }
         }
 
-        final boolean isCommentsPanel = StringUtils.startsWithAny(EngagementPanel.getLastOpenedPanelId(), COMMENTS_PANEL_ID_PREFIXES);
-        searchButton.setVisibility(isCommentsPanel ? View.VISIBLE : View.GONE);
-        if (isCommentsPanel) {
-            updateSearchButtonIcon(searchButton);
-        }
+        searchButton.setVisibility(View.VISIBLE);
+        updateSearchButtonIcon(searchButton);
     }
 
     /**
-     * The header of the panel holds the close button, and the subheader is below it.
+     * Replies intentionally retain their native header: only top-level comments can be searched.
      */
-    @Nullable
-    private static View findCloseButton(View subheader) {
-        ViewParent parent = subheader.getParent();
-        while (parent instanceof ViewGroup group) {
-            View closeButton = group.findViewById(ID_CLOSE_BUTTON);
-            if (closeButton != null) {
-                return closeButton;
-            }
-            parent = group.getParent();
-        }
-        return null;
+    static boolean isCommentsPanel(@Nullable String panelId) {
+        return StringUtils.startsWithAny(panelId, COMMENTS_PANEL_ID_PREFIXES);
     }
 
     @Nullable
@@ -547,7 +546,10 @@ public final class CommentsSearchFilter extends Filter {
         } else if (header instanceof RelativeLayout && closeButton.getId() != View.NO_ID) {
             RelativeLayout.LayoutParams relativeParams = new RelativeLayout.LayoutParams(Dim.dp48, Dim.dp48);
             relativeParams.addRule(RelativeLayout.START_OF, closeButton.getId());
-            relativeParams.addRule(RelativeLayout.CENTER_VERTICAL);
+            // The header can include a search/tag link above the title row. Align with
+            // the close button rather than centering across the entire expanded header.
+            relativeParams.addRule(RelativeLayout.ALIGN_TOP, closeButton.getId());
+            relativeParams.addRule(RelativeLayout.ALIGN_BOTTOM, closeButton.getId());
             params = relativeParams;
         } else {
             Logger.printDebug(() -> "Unsupported panel header layout: " + header.getClass().getName());
@@ -556,12 +558,12 @@ public final class CommentsSearchFilter extends Filter {
 
         FrameLayout button = new FrameLayout(context);
         button.setTag(SEARCH_BUTTON_TAG);
-        button.setContentDescription(YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsTitle());
+        button.setContentDescription(YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsTitle());
         button.setClickable(true);
         button.setFocusable(true);
 
         ImageView iconView = new ImageView(context);
-        iconView.setImageDrawable(icon.mutate());
+        iconView.setImageDrawable(icon);
         iconView.setScaleType(ImageView.ScaleType.FIT_CENTER);
         button.addView(iconView, new FrameLayout.LayoutParams(Dim.dp24, Dim.dp24, Gravity.CENTER));
         button.setOnClickListener(view -> showSearchDialog(view.getContext(), view));
@@ -571,16 +573,26 @@ public final class CommentsSearchFilter extends Filter {
     }
 
     /**
-     * Matches the icon style used by YouTube and the custom flyout actions in both search states.
+     * The icon of the icon style used by YouTube and the custom flyout actions, for both search states.
+     * The drawables are white, so the icon is tinted to the foreground color of the app theme,
+     * which keeps it visible in the light and the dark theme.
      */
     @Nullable
     private static Drawable getSearchButtonIcon(boolean active) {
-        String iconName = active ? "morphe_search_comments_button_active" : "morphe_search_comments_button";
-        return ResourceUtils.getDrawable(USE_BOLD_ICONS ? iconName + "_bold" : iconName);
+        String iconName = active ? "revanced_search_comments_button_active" : "revanced_search_comments_button";
+        Drawable icon = ResourceUtils.getDrawable(USE_BOLD_ICONS ? iconName + "_bold" : iconName);
+        if (icon == null) {
+            return null;
+        }
+
+        // Drawables of a resource share their state, so the tint is set on a copy.
+        icon = icon.mutate();
+        icon.setTint(ThemeUtils.getAppForegroundColor());
+        return icon;
     }
 
     /**
-     * Both icons stay white; a dot marks an active search so it's clear why comments are missing.
+     * A dot marks an active search, so it's clear why comments are missing.
      */
     private static void updateSearchButtonIcon(View searchButton) {
         if (searchButton instanceof ViewGroup group && group.getChildAt(0) instanceof ImageView iconView) {
@@ -594,7 +606,7 @@ public final class CommentsSearchFilter extends Filter {
     private static void showSearchDialog(Context context, View searchButton) {
         try {
             EditText editText = CustomDialog.createEditText(context);
-            editText.setHint(YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsHint());
+            editText.setHint(YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsHint());
             editText.setSingleLine(true);
             editText.setInputType(InputType.TYPE_CLASS_TEXT);
             String text = isSearching() ? searchText : "";
@@ -603,7 +615,7 @@ public final class CommentsSearchFilter extends Filter {
 
             Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                     context,
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsTitle(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsTitle(),
                     null,
                     editText,
                     YouTubeSettingsStrings.INSTANCE.getRevancedChangeStartPageEntrySearch(),
@@ -613,16 +625,16 @@ public final class CommentsSearchFilter extends Filter {
                         updateSearchButtonIcon(searchButton);
                         if (!reloadPanelList(searchButton)) {
                             // Such as only quotes, which are not a search.
-                            Utils.showToastLong((!isSearching() ? YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsCleared() : YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsApplied()));
+                            Utils.showToastLong((!isSearching() ? YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsCleared() : YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsApplied()));
                         }
                     },
                     () -> {},
-                    YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsClear(),
+                    YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsClear(),
                     () -> {
                         setSearch("");
                         updateSearchButtonIcon(searchButton);
                         if (!reloadPanelList(searchButton)) {
-                            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getMorpheSearchCommentsCleared());
+                            Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedSearchCommentsCleared());
                         }
                     },
                     true

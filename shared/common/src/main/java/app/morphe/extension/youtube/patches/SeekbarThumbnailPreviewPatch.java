@@ -100,7 +100,7 @@ public class SeekbarThumbnailPreviewPatch {
             THUMBNAIL_PREVIEW_CORNER_RADIUS_DP - THUMBNAIL_PREVIEW_BORDER_WIDTH_DP
     );
     private static final String heatMapPeakPointDescription =
-            YouTubeSettingsStrings.INSTANCE.getMorpheSeekbarThumbnailHeatmapPeakPoint();
+            YouTubeSettingsStrings.INSTANCE.getRevancedSeekbarThumbnailHeatmapPeakPoint();
     private static final ViewOutlineProvider heatMapPeakPointFullOutline =
             createRoundRectOutlineProvider(0);
     private static final ViewOutlineProvider heatMapPeakPointHalfOutline =

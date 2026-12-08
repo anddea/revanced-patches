@@ -84,7 +84,7 @@ final class LyricsSearchDialog {
             return;
         }
         if (!manager.hasSearchProviders()) {
-            callbacks.toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchNoProviders());
+            callbacks.toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchNoProviders());
             return;
         }
         if (context == null) {
@@ -92,9 +92,9 @@ final class LyricsSearchDialog {
         }
 
         AutoCompleteTextView titleInput = LyricsSearchUI.createSearchInput(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchTitleHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchTitleHint());
         AutoCompleteTextView artistInput = LyricsSearchUI.createSearchInput(context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchArtistHint());
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchArtistHint());
 
         String rawTitle = manager.getCurrentRawTitle();
         String rawArtist = manager.getCurrentRawArtist();
@@ -132,12 +132,12 @@ final class LyricsSearchDialog {
         googleParams.topMargin = Dim.dp16;
         content.addView(googleButton, googleParams);
 
-        googleButton.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchGoogle());
+        googleButton.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchGoogle());
         googleButton.setOnClickListener(view -> {
             String title = titleInput.getText().toString().trim();
             String artist = artistInput.getText().toString().trim();
             if (title.isEmpty() || artist.isEmpty()) {
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchEmpty());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchEmpty());
                 return;
             }
             try {
@@ -168,10 +168,10 @@ final class LyricsSearchDialog {
 
             Lyrics pendingAlignment = callbacks.getPendingAlignment();
             transcribeButton.setText(pendingAlignment != null
-                    ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeApplyAlign()
+                    ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeApplyAlign()
                     : QuickLrcClient.isRunning()
-                      ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeAligning()
-                      : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeAlign());
+                      ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeAligning()
+                      : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeAlign());
             callbacks.setDialogAlignButton(transcribeButton);
 
             transcribeButton.setOnClickListener(view -> {
@@ -191,7 +191,7 @@ final class LyricsSearchDialog {
                     text = joined.toString();
                 }
                 if (text == null || text.trim().isEmpty()) {
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeNoText());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeNoText());
                     text = null;
                 }
                 callbacks.startTranscription(text);
@@ -219,7 +219,7 @@ final class LyricsSearchDialog {
                 } else {
                     Lyrics current = callbacks.getCurrentLyrics();
                     if (current == null || current.isEmpty() || current == Lyrics.NOT_FOUND) {
-                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiSectionNoText());
+                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiSectionNoText());
                     } else {
                         manager.requestSectionDetection();
                     }
@@ -229,7 +229,7 @@ final class LyricsSearchDialog {
 
         Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchDialogTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchDialogTitle(),
                 null,
                 null,
                 null,
@@ -237,7 +237,7 @@ final class LyricsSearchDialog {
                     String title = titleInput.getText().toString().trim();
                     String artist = artistInput.getText().toString().trim();
                     if (title.isEmpty() || artist.isEmpty()) {
-                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSearchEmpty());
+                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSearchEmpty());
                         return;
                     }
                     boolean defaultTerms = title.equals(defaultTitle)

@@ -33,6 +33,7 @@ val toolBarHookPatch = patch {
         }.field("imageViewField")
 
         enumOrdinal.captureArgumentAs("buttonEnum", 1, "Ljava/lang/Enum;").before {
+            ToolBarPatch.hideToolbarMessagesButton(capture("buttonEnum"), param(0))
             ToolBarPatch.hookToolBarButton(capture("buttonEnum"), thisObject.field(imageViewField))
         }
     }

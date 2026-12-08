@@ -73,7 +73,7 @@ internal fun enableRowsLikeRvx() {
     enabledWhile(LiveChatTranslationSettings.liveChatTranslateProvider, LiveChatTranslationSettings.liveChatTranslate)
     enabledWhile(LiveChatTranslationSettings.liveChatTranslateStyle, LiveChatTranslationSettings.liveChatTranslate)
     enabledWhile(LiveChatTranslationSettings.liveChatTranslateUseColor, LiveChatTranslationSettings.liveChatTranslate)
-    enabledWhile(GeneralOverrideButtonsSettings.morpheMusicPackageName, GeneralOverrideButtonsSettings.overrideYoutubeMusicButtons)
+    enabledWhile(GeneralOverrideButtonsSettings.revancedMusicPackageName, GeneralOverrideButtonsSettings.overrideYoutubeMusicButtons)
     enabledWhile(LiveChatTranslationSettings.spoofVideoStreamsClientType, YouTubeSharedSettings.spoofVideoStreams)
     enabledWhile(PlaylistsSettings.swapSaveAndQueueActions, PlaylistsSettings.saveToWatchLaterButton)
     enabledWhile(VoiceOverTranslationGoogleSettings.googleVotAutoTranslate, VoiceOverTranslationGoogleSettings.googleVotEnabled)
@@ -224,187 +224,187 @@ internal fun enableRowsLikeRvx() {
     enabledWhile(YouTubeSharedSettings.skipSilenceMinimumPause, YouTubeSharedSettings.skipSilence)
     enabledWhile(YouTubeSharedSettings.spoofVideoStreamsStatsForNerds, YouTubeSharedSettings.spoofVideoStreams)
     onEnabled(YouTubeSharedSettings.customBrandingSplashAnimationSize) {
-        returnValue(RowAvailability.isEnabled(string("morphe_custom_branding_splash_animation_size")))
+        returnValue(RowAvailability.isEnabled(string("revanced_custom_branding_splash_animation_size")))
     }
     onEnabled(YouTubeSharedSettings.spoofVideoStreams) {
-        returnValue(RowAvailability.isEnabled(string("morphe_spoof_video_streams")))
+        returnValue(RowAvailability.isEnabled(string("revanced_spoof_video_streams")))
     }
     onEnabled(YouTubeSharedSettings.spoofVideoStreamsPlayerJsVariant) {
-        returnValue(RowAvailability.isEnabled(string("morphe_spoof_video_streams_player_js_variant")))
+        returnValue(RowAvailability.isEnabled(string("revanced_spoof_video_streams_player_js_variant")))
     }
     onEnabled(GeneralSettings.darkThemeCustomColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_dark_theme_custom_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_dark_theme_custom_color")))
     }
     onEnabled(AlternativeThumbnailsSettings.dearrowCasualModeMinVotes) {
-        returnValue(RowAvailability.isEnabled(string("morphe_dearrow_casual_mode_min_votes")))
+        returnValue(RowAvailability.isEnabled(string("revanced_dearrow_casual_mode_min_votes")))
     }
     onEnabled(AlternativeThumbnailsSettings.dearrowCleanUpTitles) {
-        returnValue(RowAvailability.isEnabled(string("morphe_dearrow_clean_up_titles")))
+        returnValue(RowAvailability.isEnabled(string("revanced_dearrow_clean_up_titles")))
     }
     onEnabled(GeneralNavigationBarSettings.disableAutoHideNavigationBar) {
-        returnValue(RowAvailability.isEnabled(string("morphe_disable_auto_hide_navigation_bar")))
+        returnValue(RowAvailability.isEnabled(string("revanced_disable_auto_hide_navigation_bar")))
     }
     onEnabled(GeneralNavigationBarSettings.disableIconOnlyNavigationButtons) {
-        returnValue(RowAvailability.isEnabled(string("morphe_disable_icon_only_navigation_buttons")))
+        returnValue(RowAvailability.isEnabled(string("revanced_disable_icon_only_navigation_buttons")))
     }
     onEnabled(PlayerAmbientModeSettings.enhancedAmbientMode) {
-        returnValue(RowAvailability.isEnabled(string("morphe_enhanced_ambient_mode")))
+        returnValue(RowAvailability.isEnabled(string("revanced_enhanced_ambient_mode")))
     }
     onEnabled(PlayerAmbientModeSettings.enhancedAmbientModeDimDuration) {
-        returnValue(RowAvailability.isEnabled(string("morphe_enhanced_ambient_mode_dim_duration")))
+        returnValue(RowAvailability.isEnabled(string("revanced_enhanced_ambient_mode_dim_duration")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideCoursesMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_courses_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_courses_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideFashionMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_fashion_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_fashion_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideGamingMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_gaming_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_gaming_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideHypeMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_hype_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_hype_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideLearningMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_learning_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_learning_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideLiveMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_live_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_live_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideMembershipsMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_memberships_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_memberships_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideMoviesMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_movies_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_movies_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideMusicMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_music_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_music_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideNewsMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_news_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_news_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hidePlayablesMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_playables_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_playables_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hidePodcastsMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_podcasts_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_podcasts_menu")))
     }
     onEnabled(FeedSettings.hidePostDislikeButton) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_post_dislike_button")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_post_dislike_button")))
     }
     onEnabled(ExploreMenuComponentsSettings.hidePrivacyTosFooter) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_privacy_tos_footer")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_privacy_tos_footer")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideShoppingMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_shopping_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_shopping_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideSportsMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_sports_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_sports_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubeCreateMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_create_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_create_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubeKidsMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_kids_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_kids_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubeMusicMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_music_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_music_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubePremiumMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_premium_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_premium_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubeStudioMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_studio_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_studio_menu")))
     }
     onEnabled(ExploreMenuComponentsSettings.hideYoutubeWorksMenu) {
-        returnValue(RowAvailability.isEnabled(string("morphe_hide_youtube_works_menu")))
+        returnValue(RowAvailability.isEnabled(string("revanced_hide_youtube_works_menu")))
     }
     onEnabled(GeneralSettings.lightThemeCustomColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_light_theme_custom_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_light_theme_custom_color")))
     }
     onEnabled(LiveChatTranslationSettings.liveChatTranslateColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_live_chat_translate_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_live_chat_translate_color")))
     }
     onEnabled(LiveChatTranslationSettings.liveChatTranslateDeeplApiKey) {
-        returnValue(RowAvailability.isEnabled(string("morphe_live_chat_translate_deepl_api_key")))
+        returnValue(RowAvailability.isEnabled(string("revanced_live_chat_translate_deepl_api_key")))
     }
     onEnabled(PlayerMiniplayerSettings.miniplayerGlass) {
-        returnValue(RowAvailability.isEnabled(string("morphe_miniplayer_glass")))
+        returnValue(RowAvailability.isEnabled(string("revanced_miniplayer_glass")))
     }
     onEnabled(PlayerMiniplayerSettings.miniplayerGlassBottomSpacing) {
-        returnValue(RowAvailability.isEnabled(string("morphe_miniplayer_glass_bottom_spacing")))
+        returnValue(RowAvailability.isEnabled(string("revanced_miniplayer_glass_bottom_spacing")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlass) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassBottomSpacing) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_bottom_spacing")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_bottom_spacing")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassButtonSpacing) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_button_spacing")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_button_spacing")))
     }
     onEnabled(PlayerMiniplayerSettings.navigationBarGlassEdge) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_edge")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_edge")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassHeight) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_height")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_height")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassSize) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_height")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_height")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassOpacity) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_opacity")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_opacity")))
     }
     onEnabled(PlayerMiniplayerSettings.navigationBarGlassRound) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_round")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_round")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarGlassWidth) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_glass_width")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_glass_width")))
     }
     onEnabled(GeneralNavigationBarSettings.navigationBarStyle) {
-        returnValue(RowAvailability.isEnabled(string("morphe_navigation_bar_style")))
+        returnValue(RowAvailability.isEnabled(string("revanced_navigation_bar_style")))
     }
     onEnabled(GeneralSettings.notificationDotColor) {
-        returnValue(RowAvailability.isEnabled(string("morphe_notification_dot_color")))
+        returnValue(RowAvailability.isEnabled(string("revanced_notification_dot_color")))
     }
     onEnabled(FeedVideoActionsSettings.pipFlyoutButton) {
-        returnValue(RowAvailability.isEnabled(string("morphe_pip_button_flyout")))
+        returnValue(RowAvailability.isEnabled(string("revanced_pip_button_flyout")))
     }
     onEnabled(FeedVideoActionsSettings.pipOverlayButton) {
-        returnValue(RowAvailability.isEnabled(string("morphe_pip_button_overlay")))
+        returnValue(RowAvailability.isEnabled(string("revanced_pip_button_overlay")))
     }
     onEnabled(YouTubeSharedSettings.potokenProvider) {
-        returnValue(RowAvailability.isEnabled(string("morphe_potoken_provider")))
+        returnValue(RowAvailability.isEnabled(string("revanced_potoken_provider")))
     }
     onEnabled(PlayerButtonsSettings.playerControlButtonsBackgroundOpacity) {
-        returnValue(RowAvailability.isEnabled(string("morphe_player_control_buttons_background_opacity")))
+        returnValue(RowAvailability.isEnabled(string("revanced_player_control_buttons_background_opacity")))
     }
     onEnabled(CoreSettings.secondaryCaptionLanguageDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_secondary_caption_language")))
+        returnValue(RowAvailability.isEnabled(string("revanced_secondary_caption_language")))
     }
     onEnabled(GeneralNavigationBarSettings.showWatchLaterButton) {
-        returnValue(RowAvailability.isEnabled(string("morphe_show_watch_later_button")))
+        returnValue(RowAvailability.isEnabled(string("revanced_show_watch_later_button")))
     }
     onEnabled(CaptionsSettings.spoofVideoStreamsAv1) {
-        returnValue(RowAvailability.isEnabled(string("morphe_spoof_video_streams_av1")))
+        returnValue(RowAvailability.isEnabled(string("revanced_spoof_video_streams_av1")))
     }
     onEnabled(CoreSettings.stableCaptionBlocks) {
-        returnValue(RowAvailability.isEnabled(string("morphe_stable_caption_blocks")))
+        returnValue(RowAvailability.isEnabled(string("revanced_stable_caption_blocks")))
     }
     onEnabled(GeneralSettings.themeColorChangeForeground) {
-        returnValue(RowAvailability.isEnabled(string("morphe_theme_color_change_foreground")))
+        returnValue(RowAvailability.isEnabled(string("revanced_theme_color_change_foreground")))
     }
     onEnabled(SwipeControlsSettings.volumeBoost) {
-        returnValue(RowAvailability.isEnabled(string("morphe_volume_boost")))
+        returnValue(RowAvailability.isEnabled(string("revanced_volume_boost")))
     }
     onEnabled(VoiceOverTranslationGoogleSettings.googleVotMymemoryEmail) {
-        returnValue(RowAvailability.isEnabled(string("morphe_vot_mymemory_email")))
+        returnValue(RowAvailability.isEnabled(string("revanced_vot_mymemory_email")))
     }
     onEnabled(VoiceOverTranslationGoogleSettings.googleVotOpenrouterApiKey) {
-        returnValue(RowAvailability.isEnabled(string("morphe_vot_openrouter_api_key")))
+        returnValue(RowAvailability.isEnabled(string("revanced_vot_openrouter_api_key")))
     }
     onEnabled(VoiceOverTranslationGoogleSettings.googleVotOpenrouterModelDialog) {
-        returnValue(RowAvailability.isEnabled(string("morphe_vot_openrouter_model")))
+        returnValue(RowAvailability.isEnabled(string("revanced_vot_openrouter_model")))
     }
     onEnabled(AlternativeThumbnailsSettings.dearrowApiUrl) {
         returnValue(RowAvailability.isEnabled(string("revanced_alt_thumbnail_dearrow_api_url")))
@@ -444,6 +444,9 @@ internal fun enableRowsLikeRvx() {
     }
     onEnabled(SwipeControlsSettings.fixSwipeTapAndHoldSpeed) {
         returnValue(RowAvailability.isEnabled(string("revanced_fix_swipe_tap_and_hold_speed")))
+    }
+    onEnabled(VideoCodecSettings.disableVp9Codec) {
+        returnValue(RowAvailability.isEnabled(string("revanced_disable_vp9_codec")))
     }
     onEnabled(VideoCodecSettings.forceHdrVideo) {
         returnValue(RowAvailability.isEnabled(string("revanced_force_hdr_video")))

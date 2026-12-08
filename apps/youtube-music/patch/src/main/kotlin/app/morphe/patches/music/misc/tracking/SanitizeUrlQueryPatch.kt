@@ -35,8 +35,8 @@ val sanitizeUrlQueryPatch = sanitizeSharingLinksPatch(
                 .hookQueryParameters()
         }
 
-        rows.addSwitchPreference(CategoryType.MISC, "morphe_sanitize_sharing_links")
-        rows.addSwitchPreference(CategoryType.MISC, "morphe_replace_music_with_youtube")
+        rows.addSwitchPreference(CategoryType.MISC, "revanced_sanitize_sharing_links")
+        rows.addSwitchPreference(CategoryType.MISC, "revanced_replace_music_with_youtube")
 
         SANITIZE_SHARING_LINKS.markIncluded()
     }

@@ -198,6 +198,7 @@ message CaptionTranslationLanguage {
 }
 
 message DownloadAudioTrack {
+  optional bool isAutoDubbed = 7;
   // The language name the app shows, such as "English (United States) original".
   optional string displayName = 4;
   optional string id = 5;

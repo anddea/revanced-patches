@@ -97,46 +97,7 @@ Limitation : Ne s'applique pas aux réponses aux commentaires"</string>
     <string name="icon_custom">Personnalisé</string>
     <string name="livestream_dvr">Activer le DVR des diffusions en direct</string>
     <string name="livestream_dvr_summary">Permet d\'afficher la barre de progression sur toutes les diffusions en directs, même ceux qui la restreignent normalement</string>
-    <string name="morphe_app_refresh_rate_default">"Par défaut"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
-    <string name="morphe_app_refresh_rate_title">"Taux de rafraîchissement de l\'application"</string>
-    <string name="morphe_glass_menus_screen_title">Menus en verre</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"Le menu \'Piste audio\' est masqué\n\nPour afficher le menu \'Piste audio\', changez \'Falsifier les flux vidéo\' et sélectionnez n\'importe quel client sauf \'Android Studio\' ou \'Android VR Downgraded\'"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"Aucune limite"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"Impossible de se connecter à VR : <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Impossible de se connecter à la VR, l\'authentification sur le site web n\'a pas été approuvée"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 est temporairement indisponible"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 est temporairement indisponible (statut <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"La connexion à \'Android VR\' a expiré, réessayez de vous connecter à VR"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 est temporairement indisponible (délai d\'attente de l\'API dépassé)"</string>
-    <string name="morphe_oauth2_toast_invalid">"Jeton de connexion à VR invalide, veuillez réessayer la connexion à VR"</string>
-    <string name="morphe_oauth2_toast_reset">"Déconnexion de \'Android VR\'"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"Désactivé"</string>
-    <string name="morphe_potoken_provider_summary">" Résout les problèmes de lecture grâce au fournisseur PoToken intégré (Expérimental)\n\nSi vous êtes abonné à YouTube Premium, ce paramètre n\'est peut-être pas nécessaire. "</string>
-    <string name="morphe_potoken_provider_unavailable_summary">" Résout les problèmes de lecture grâce au fournisseur PoToken intégré (Expérimental)\n\nPour utiliser cette fonctionnalité, désactivez l\'option \'Flux vidéo fictifs \' "</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"Ouvrez une fois l\'écran des paramètres standard de l\'application pour remplir la liste"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"Filtre du menu des paramètres"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"Impossible de récupérer les flux du client"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' nécessite une connexion distincte. Appuyez ici pour continuer"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Code d\'activation : <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Appuyez sur \'Ouvrir le site web\' ci-dessous pour ouvrir la page \'Connecter un appareil\'\n2. Collez depuis le presse-papiers (ou saisissez manuellement) le code d\'activation affiché ci-dessus\n3. Connectez-vous à Google si demandé. Si vous avez plusieurs comptes, choisissez celui associé à ce compte YouTube\n4. Appuyez sur \'Autoriser l\'accès YouTube VR\'\n5. Revenez à cette application une fois que le message \'Appareil connecté\' apparaît"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Instructions"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Se connecter à \'Android VR\' peut résoudre les problèmes de lecture pour certains utilisateurs\n\nPour vous connecter, appuyez sur continuer ci-dessous"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Se déconnecter"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Connexion à \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Authentification enregistrée\n\n• Vos paramètres RVX n\'importeront/exportent pas l\'authentification Android VR\n• Si cette application reste inutilisée pendant 6 mois, Google supprimera cette authentification\n• Vous devrez vous reconnecter si vous changez votre mot de passe Google ou si vous dissociez cet appareil de vos paramètres Google"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Connecté avec succès"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Échec de l\'obtention du code d\'activation"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Facultatif : connectez-vous au site Web YouTube pour lire des vidéos avec votre compte. Appuyez ici pour continuer"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Actuellement connecté à \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' lit les vidéos sans être connecté, ou en étant connecté au site YouTube\n\n• Une fois connecté, les vidéos nécessitant un compte peuvent être lues, comme les vidéos soumises à une restriction d\'âge\n• La page de connexion Google s\'ouvre dans cette application\n• La connexion est utilisée uniquement pour obtenir les vidéos que vous lisez\n• La connexion est enregistrée uniquement sur cet appareil\n\nPour vous connecter, appuyez sur continuer ci-dessous"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Connexion à \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Connexion enregistrée\n\n• Vos paramètres RVX n\'importeront/exporteront pas la connexion \'Mobile Web\'\n• Si Google met fin à la connexion, les vidéos seront lues sans connexion jusqu\'à ce que vous vous reconnectiez\n• La déconnexion déconnecte également cet appareil du site web YouTube"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"La connexion à Mobile Web a expiré, réessayez de vous connecter à \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Déconnecté de \'Mobile Web\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' n\'est pas disponible. Installez ou activez-le pour vous connecter"</string>
-    <string name="page_morphe_theme_settings_title">Paramètres du thème</string>
+    <string name="page_revanced_theme_settings_title">Paramètres du thème</string>
     <string name="potoken_provider">fournisseur PoToken</string>
     <string name="potoken_provider_summary">" Résout les problèmes de lecture grâce au fournisseur PoToken intégré (Expérimental)
 
@@ -162,6 +123,9 @@ Le quota journalier pour les clés API sur le plan gratuit est de 10 000, 1 quot
 Cliquez ici pour découvrir comment créer une clé API"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">Clé API des données YouTube</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">La clé de développeur pour utiliser YouTube Data API v3</string>
+    <string name="revanced_app_refresh_rate_default">"Par défaut"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="revanced_app_refresh_rate_title">"Taux de rafraîchissement de l\'application"</string>
     <string name="revanced_confirm_user_dialog_title">"Voulez-vous vraiment continuer ?"</string>
     <string name="revanced_debug_logs_clear_toast">"Journaux de débogage effacés"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"Journaux de débogage copiés"</string>
@@ -171,6 +135,8 @@ Cliquez ici pour découvrir comment créer une clé API"</string>
     <string name="revanced_debug_logs_failed_to_export">"Échec de l\'exportation des journaux de débogage : <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"Aucun journal de débogage trouvé"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"Les publicités en plein écran sont fermées"</string>
+    <string name="revanced_glass_menus_screen_title">Menus en verre</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"Le menu \'Piste audio\' est masqué\n\nPour afficher le menu \'Piste audio\', changez \'Falsifier les flux vidéo\' et sélectionnez n\'importe quel client sauf \'Android Studio\' ou \'Android VR Downgraded\'"</string>
     <string name="revanced_language">Langue de RVX</string>
     <string name="revanced_language_am">Amharique (አማርኛ)</string>
     <string name="revanced_language_ar">Arabe (العربية)</string>
@@ -230,6 +196,18 @@ Cliquez ici pour découvrir comment créer une clé API"</string>
     <string name="revanced_language_ur">Ourdou (اردو)</string>
     <string name="revanced_language_vi">Vietnamien (Tiếng Việt)</string>
     <string name="revanced_language_zh">Chinois (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"Aucune limite"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"Impossible de se connecter à VR : <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"Impossible de se connecter à la VR, l\'authentification sur le site web n\'a pas été approuvée"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 est temporairement indisponible"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 est temporairement indisponible (statut <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"La connexion à \'Android VR\' a expiré, réessayez de vous connecter à VR"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 est temporairement indisponible (délai d\'attente de l\'API dépassé)"</string>
+    <string name="revanced_oauth2_toast_invalid">"Jeton de connexion à VR invalide, veuillez réessayer la connexion à VR"</string>
+    <string name="revanced_oauth2_toast_reset">"Déconnexion de \'Android VR\'"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"Désactivé"</string>
+    <string name="revanced_potoken_provider_summary">" Résout les problèmes de lecture grâce au fournisseur PoToken intégré (Expérimental)\n\nSi vous êtes abonné à YouTube Premium, ce paramètre n\'est peut-être pas nécessaire. "</string>
+    <string name="revanced_potoken_provider_unavailable_summary">" Résout les problèmes de lecture grâce au fournisseur PoToken intégré (Expérimental)\n\nPour utiliser cette fonctionnalité, désactivez l\'option \'Flux vidéo fictifs \' "</string>
     <string name="revanced_queue_manager_queue">"File d\'attente"</string>
     <string name="revanced_reset_to_default_toast">"Réinitialiser les valeurs par défaut"</string>
     <string name="revanced_restart">"Redémarrer"</string>
@@ -238,11 +216,38 @@ Cliquez ici pour découvrir comment créer une clé API"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Allez sur &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Nouveau projet&lt;/a&gt;.&lt;br&gt;2. Cliquez sur le bouton &lt;b&gt; Créer&lt;/b&gt;.&lt;br&gt;3. Allez sur &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt;.&lt;br&gt;4. Cliquez sur le bouton &lt;b&gt;ACTIVER&lt;/b&gt;.&lt;br&gt;5. Cliquez sur le bouton &lt;b&gt;CRÉER DES IDENTIFIANTS&lt;/b&gt;.&lt;br&gt;6. Sélectionnez l\'option &lt;b&gt;Données Publiques&lt;/b&gt;.&lt;br&gt;7. Cliquez sur le bouton &lt;b&gt;SUIVANT&lt;/b&gt;.&lt;br&gt;8. Copiez la clé API.&lt;br&gt;&lt;br&gt;※ La clé API ne doit jamais être partagée avec d\'autres personnes, par conséquent, elle n\'est pas incluse dans les paramètres Importer / Exporter"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Obtenir une clé développeur pour YouTube Data API v3"</string>
     <string name="revanced_settings_import_copy">"Copier"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"Ouvrez une fois l\'écran des paramètres standard de l\'application pour remplir la liste"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"Filtre du menu des paramètres"</string>
     <string name="revanced_settings_reset">"Réinitialiser"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Code d\'activation copié dans le presse-papiers : <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Échec de l\'émission d\'un jeton d\'authentification"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Cliquez sur \'Réinitialiser\' et réessayez"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Réinitialisation du jeton d\'authentification et du code d\'activation"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s n'a pas fonctionné plusieurs fois d'affilée, contrairement à %2$s
+
+Définir %2$s comme client par défaut ?"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">Changer</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">Le client par défaut ne fonctionne pas</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"Impossible de récupérer les flux du client"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' nécessite une connexion distincte. Appuyez ici pour continuer"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Code d\'activation : <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Appuyez sur \'Ouvrir le site web\' ci-dessous pour ouvrir la page \'Connecter un appareil\'\n2. Collez depuis le presse-papiers (ou saisissez manuellement) le code d\'activation affiché ci-dessus\n3. Connectez-vous à Google si demandé. Si vous avez plusieurs comptes, choisissez celui associé à ce compte YouTube\n4. Appuyez sur \'Autoriser l\'accès YouTube VR\'\n5. Revenez à cette application une fois que le message \'Appareil connecté\' apparaît"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Instructions"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Se connecter à \'Android VR\' peut résoudre les problèmes de lecture pour certains utilisateurs\n\nPour vous connecter, appuyez sur continuer ci-dessous"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"Se déconnecter"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"Connexion à \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Authentification enregistrée\n\n• Vos paramètres RVX n\'importeront/exportent pas l\'authentification Android VR\n• Si cette application reste inutilisée pendant 6 mois, Google supprimera cette authentification\n• Vous devrez vous reconnecter si vous changez votre mot de passe Google ou si vous dissociez cet appareil de vos paramètres Google"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Connecté avec succès"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Échec de l\'obtention du code d\'activation"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"Facultatif : connectez-vous au site Web YouTube pour lire des vidéos avec votre compte. Appuyez ici pour continuer"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Actuellement connecté à \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'Mobile Web\' lit les vidéos sans être connecté, ou en étant connecté au site YouTube\n\n• Une fois connecté, les vidéos nécessitant un compte peuvent être lues, comme les vidéos soumises à une restriction d\'âge\n• La page de connexion Google s\'ouvre dans cette application\n• La connexion est utilisée uniquement pour obtenir les vidéos que vous lisez\n• La connexion est enregistrée uniquement sur cet appareil\n\nPour vous connecter, appuyez sur continuer ci-dessous"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"Connexion à \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"Connexion enregistrée\n\n• Vos paramètres RVX n\'importeront/exporteront pas la connexion \'Mobile Web\'\n• Si Google met fin à la connexion, les vidéos seront lues sans connexion jusqu\'à ce que vous vous reconnectiez\n• La déconnexion déconnecte également cet appareil du site web YouTube"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"La connexion à Mobile Web a expiré, réessayez de vous connecter à \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Déconnecté de \'Mobile Web\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\' n\'est pas disponible. Installez ou activez-le pour vous connecter"</string>
     <string name="revanced_webview_cookies">"Cookies"</string>
     <string name="revanced_webview_data_sync_id">"Id de synchronisation des données"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> copié dans le presse-papiers"</string>

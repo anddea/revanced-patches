@@ -3,6 +3,7 @@
 package app.morphe.extension.shared.settings
 
 import android.content.Context
+import java.io.File
 import app.morphe.extension.music.patches.lyrics.AiProviders
 import app.morphe.extension.music.patches.lyrics.MiniLyricsFormatter
 import app.morphe.extension.music.settings.LyricsSettings
@@ -49,14 +50,62 @@ fun moveMorpheYouTubeSettings(context: Context) = move(context, ::convertYouTube
 @Export
 fun moveMorpheMusicSettings(context: Context) = move(context) { _, stored -> convertMusic(stored) }
 
-/**
- * The keys are unchanged. Morphe stored booleans as booleans and every other value as text, which is
- * how Reseam stores toggles, text and choices.
- */
+// Read the former prefix only at migration and import boundaries.
+internal const val LEGACY_PREFIX = "morphe_"
+
+internal fun currentKey(key: String) =
+    if (key.startsWith(LEGACY_PREFIX)) "revanced_" + key.removePrefix(LEGACY_PREFIX) else key
+
+private fun migratePrefix(context: Context) {
+    val prefs = context.getSharedPreferences("reseam.${YouTubeSharedSettings.spoofVideoStreams.bundle}", Context.MODE_PRIVATE)
+    val marker = "rvx_prefix_migrated"
+    if (prefs.getBoolean(marker, false)) return
+    val editor = prefs.edit()
+    prefs.all.forEach { (key, value) ->
+        if (!key.startsWith(LEGACY_PREFIX)) return@forEach
+        val target = currentKey(key)
+        if (!prefs.contains(target)) {
+            when (value) {
+                is Boolean -> editor.putBoolean(target, value)
+                is String -> editor.putString(target, value)
+                else -> return@forEach
+            }
+        }
+        editor.remove(key)
+    }
+
+    // Offsets are user data. The voice catalog and casting files are disposable caches.
+    val offsets = context.getSharedPreferences(LEGACY_PREFIX + "lyrics_offsets", Context.MODE_PRIVATE)
+    if (offsets.all.isNotEmpty()) {
+        val target = context.getSharedPreferences("revanced_lyrics_offsets", Context.MODE_PRIVATE)
+        val changes = target.edit()
+        offsets.all.forEach { (key, value) ->
+            if (!target.contains(key)) when (value) {
+                is Int -> changes.putInt(key, value)
+                is String -> changes.putString(key, value)
+            }
+        }
+        changes.apply()
+    }
+    for (suffix in listOf("push_notifications.txt", "push_notifications_previous.txt", "custom_seekbar_thumb", "sb_offline")) {
+        val old = File(context.filesDir, LEGACY_PREFIX + suffix)
+        val target = File(context.filesDir, "revanced_$suffix")
+        if (old.exists() && !target.exists()) old.renameTo(target)
+    }
+    editor.putBoolean(marker, true).apply()
+}
+
 private fun move(context: Context, convert: (Context, Stored) -> Unit) {
+    migratePrefix(context)
     val morphe = context.getSharedPreferences(MORPHE_SETTINGS, Context.MODE_PRIVATE)
     if (morphe.getBoolean(MOVED_TO_RESEAM, false)) return
     val stored = morphe.all.toMutableMap()
+    for (key in stored.keys.toList()) {
+        if (key.startsWith(LEGACY_PREFIX)) {
+            val value = stored.remove(key)
+            if (currentKey(key) !in stored) stored[currentKey(key)] = value
+        }
+    }
     convert(context, stored)
     if (stored.isEmpty()) return
     convertShared(stored)
@@ -75,8 +124,7 @@ private fun move(context: Context, convert: (Context, Stored) -> Unit) {
 
 private fun convertShared(stored: Stored) {
     val sanitize = YouTubeSharedSettings.sanitizeSharingLinks
-    stored.moveChanged("revanced_sanitize_sharing_links", true, sanitize)
-    stored.moveChanged("morphe_sanitize_url_query", true, sanitize)
+    stored.moveChanged("revanced_sanitize_url_query", true, sanitize)
 
     // Stream spoofing wins over the PoToken provider when both are on.
     val spoof = YouTubeSharedSettings.spoofVideoStreams
@@ -103,12 +151,11 @@ private fun convertYouTube(context: Context, stored: Stored) {
     convertSwipeSwitchesToZones(stored)
 
     val musicButtons = GeneralOverrideButtonsSettings.overrideYoutubeMusicButtons
-    stored.moveChanged(DeprecatedSettings.deprecatedMorpheOverrideYoutubeMusicButton.key, false, musicButtons)
     stored.moveChanged(DeprecatedSettings.deprecatedRevancedOverrideYoutubeMusicButton.key, false, musicButtons)
     stored.moveChanged(
         DeprecatedSettings.deprecatedRevancedThirdPartyYoutubeMusicPackageName.key,
         PatchStatus.PackageNameYouTubeMusic(),
-        GeneralOverrideButtonsSettings.morpheMusicPackageName,
+        GeneralOverrideButtonsSettings.revancedMusicPackageName,
     )
 
     // The old size applied to vertical zones only, so it carries over to both directions.
@@ -213,20 +260,20 @@ private fun Context.moveOldStore(name: String, stored: Stored, keyOf: (String) -
 }
 
 private fun convertMusic(stored: Stored) {
-    if (stored.remove("morphe_music_lyrics_display_artist_first") == true) {
+    if (stored.remove("revanced_music_lyrics_display_artist_first") == true) {
         stored.setIfDefault(LyricsSettings.lyricsMiniTrackFormat, MiniLyricsFormatter.ARTIST_FIRST_TRACK_FORMAT)
     }
 
     // The switches of lyrics v2.0.0 became entries of the provider lists.
     val translation = LyricsSettings.lyricsTranslationProviders
     val romanization = LyricsSettings.lyricsRomanizationProviders
-    if (stored.remove("morphe_music_lyrics_use_ai_translation") == true) {
+    if (stored.remove("revanced_music_lyrics_use_ai_translation") == true) {
         stored.enableProvider(translation, AiProviders.TRANSLATION_ORDER, AiProviders.OPENAI_COMPATIBLE)
     }
-    if (stored.remove("morphe_music_lyrics_use_ai_romanization") == true) {
+    if (stored.remove("revanced_music_lyrics_use_ai_romanization") == true) {
         stored.enableProvider(romanization, AiProviders.ROMANIZATION_ORDER, AiProviders.OPENAI_COMPATIBLE)
     }
-    if (stored.remove("morphe_music_lyrics_local_romanization") == true) {
+    if (stored.remove("revanced_music_lyrics_local_romanization") == true) {
         stored.enableProvider(romanization, AiProviders.ROMANIZATION_ORDER, AiProviders.LOCAL)
     }
 }

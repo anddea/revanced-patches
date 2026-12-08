@@ -38,7 +38,7 @@ import app.reseam.runtime.Export;
  */
 public final class SponsorBlockOfflineStorage {
 
-    private static final String DIRECTORY_NAME = "morphe_sb_offline";
+    private static final String DIRECTORY_NAME = "revanced_sb_offline";
     private static final String JSON_KEY_CATEGORY = "category";
     private static final String JSON_KEY_UUID = "uuid";
     private static final String JSON_KEY_START = "start";

@@ -89,43 +89,6 @@
     <string name="icon_custom">自定义</string>
     <string name="livestream_dvr">启用直播 DVR 功能</string>
     <string name="livestream_dvr_summary">允许在所有直播中寻求，即使那些通常限制它的直播</string>
-    <string name="morphe_app_refresh_rate_default">"默认"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> 帧/秒"</string>
-    <string name="morphe_app_refresh_rate_title">"应用刷新率"</string>
-    <string name="morphe_glass_menus_screen_title">玻璃菜单</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"“音频轨道”菜单已隐藏\n\n要显示“音频轨道”菜单，请将“伪装视频流”更改为除“Android Studio”和“Android VR 降级”以外的任何客户端"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"无限制"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"无法登录 VR：<xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"无法登录VR，网站认证未批准"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 暂时不可用"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 暂时不可用 (状态 <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"“Android VR”登录已过期，请尝试重新登录 VR"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 暂时不可用（API 超时）"</string>
-    <string name="morphe_oauth2_toast_invalid">"无效的 VR 登录令牌，请重新登录 VR"</string>
-    <string name="morphe_oauth2_toast_reset">"已从“Android VR”登出"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"关闭"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"打开标准应用设置屏幕一次以填充列表"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"设置菜单筛选"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"无法获取任何客户端流"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' 需要单独登录。点击此处继续"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"要使用此功能，请将“默认客户端”更改为 \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"激活码：<xliff:g id="arg1">%1$s</xliff:g>\n\n1. 点击\'打开网站\'访问\'连接设备\'页面\n2. 粘贴（或输入）上方显示的激活码\n3. 如有提示，请使用 Google 登录。如果有多账户，请选择此 YouTube 账户\n4. 允许 YouTube VR 访问权限\n5. 等待显示\'设备已连接\'后返回应用"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"说明"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"登录“Android VR”可以解决部分用户的播放问题\n\n要登录，请点击下方继续"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"登出"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"登录“Android VR”"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"身份验证保存成功\n\n• 您的 RVX 设置将无法导出/导入 Android VR 认证\n• 长期未使用时，该认证可能被 Google 移除\n• 更改 Google 密码或在 Google 设置中注销本设备后，需重新登录"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"登录成功"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"无法获取激活码"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"可选：登录 YouTube 网站以使用您的账号播放视频。点击此处继续"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"要使用此功能，请将“默认客户端”更改为“Mobile Web”"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"当前已登录“Mobile Web”"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\"移动版网页\"在退出登录或登录 YouTube 网站时播放视频\n\n• 登录后可播放需要账号的视频，例如年龄限制视频\n• Google 登录页面将在本应用中打开\n• 登录仅用于获取您播放的视频\n• 登录信息仅保存在此设备上\n\n要登录，请点击下方继续"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"登录“Mobile Web”"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"登录信息已保存\n\n• 您的 RVX 设置将不会导入/导出\"移动版网页\"的登录信息\n• 如果 Google 终止登录，在您重新登录之前，视频将以退出登录状态播放\n• 退出登录同时也会使此设备退出 YouTube 网站的登录状态"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"移动版网页登录已过期，请尝试重新登录\"移动版网页\""</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"已退出\"移动版网页\"登录"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"无法使用“Android System WebView”。请安装或启用它以进行登录"</string>
     <string name="replace_links_with_shortener">将分享链接更改为 youtu.be</string>
     <string name="replace_links_with_shortener_summary">强制视频使用简短的“youtu.be”URL 格式</string>
     <string name="replace_music_links_with_youtube">将分享链接更改为 youtube.com</string>
@@ -147,6 +110,9 @@
 点击查看如何获取 API 密钥"</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key">YouTube Data API 密钥</string>
     <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">使用 YouTube Data API v3 的开发者密钥</string>
+    <string name="revanced_app_refresh_rate_default">"默认"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> 帧/秒"</string>
+    <string name="revanced_app_refresh_rate_title">"应用刷新率"</string>
     <string name="revanced_confirm_user_dialog_title">"你确定要继续吗？"</string>
     <string name="revanced_debug_logs_clear_toast">"调试日志已清除"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"调试日志已复制"</string>
@@ -156,6 +122,8 @@
     <string name="revanced_debug_logs_failed_to_export">"导出调试日志失败：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"未找到调试日志"</string>
     <string name="revanced_fullscreen_ads_closed_toast">"已关闭全屏广告。"</string>
+    <string name="revanced_glass_menus_screen_title">玻璃菜单</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"“音频轨道”菜单已隐藏\n\n要显示“音频轨道”菜单，请将“伪装视频流”更改为除“Android Studio”和“Android VR 降级”以外的任何客户端"</string>
     <string name="revanced_language">RVX 语言</string>
     <string name="revanced_language_am">阿姆哈拉语 (አማርኛ)</string>
     <string name="revanced_language_ar">阿拉伯语 (العربية)</string>
@@ -215,6 +183,16 @@
     <string name="revanced_language_ur">乌尔都语 (اردو)</string>
     <string name="revanced_language_vi">越南语 (Tiếng Việt)</string>
     <string name="revanced_language_zh">中文 (中文)</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"无限制"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"无法登录 VR：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"无法登录VR，网站认证未批准"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 暂时不可用"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 暂时不可用 (状态 <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"“Android VR”登录已过期，请尝试重新登录 VR"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 暂时不可用（API 超时）"</string>
+    <string name="revanced_oauth2_toast_invalid">"无效的 VR 登录令牌，请重新登录 VR"</string>
+    <string name="revanced_oauth2_toast_reset">"已从“Android VR”登出"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"关闭"</string>
     <string name="revanced_queue_manager_queue">"队列"</string>
     <string name="revanced_reset_to_default_toast">"已重置为默认值。"</string>
     <string name="revanced_restart">"重启"</string>
@@ -223,11 +201,38 @@
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. 前往 &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt; 创建一个新项目 &lt;/a&gt;.&lt;br&gt;2. 点击 &lt;b&gt; 创建 &lt;/b&gt; 按钮 &lt;br&gt;3. 前往 &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt; YouTube Data API v3 &lt;/a&gt;.&lt;br&gt;4. 点击 &lt;b&gt; 启用 &lt;/b&gt; 按钮 &lt;br&gt;5. 点击 &lt;b&gt; 创建凭据 &lt;/b&gt; 按钮 &lt;br&gt;6. 选择 &lt;b&gt; 公共数据 &lt;/b&gt; 选项 &lt;br&gt;7. 点击 &lt;b&gt; 下一步 &lt;/b&gt; 按钮 &lt;br&gt;8. 复制 API 密钥 &lt;br&gt;&lt;br&gt;※ API 密钥绝不可与他人分享，因此不包含在导入 / 导出设置中"</string>
     <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"获取 YouTube Data API v3 开发者密钥"</string>
     <string name="revanced_settings_import_copy">"复制"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"打开标准应用设置屏幕一次以填充列表"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"设置菜单筛选"</string>
     <string name="revanced_settings_reset">"重置"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"激活码已复制到剪贴板：<xliff:g id="arg1">%1$s</xliff:g>。"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"无法颁发身份验证令牌。"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"点击重置并重试。"</string>
     <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"身份验证令牌和激活码已重置。"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s 连续多次无法使用，但 %2$s 可以。
+
+要将 %2$s 设为默认客户端吗？"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">切换</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">默认客户端无法使用</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"无法获取任何客户端流"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\' 需要单独登录。点击此处继续"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"要使用此功能，请将“默认客户端”更改为 \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"激活码：<xliff:g id="arg1">%1$s</xliff:g>\n\n1. 点击\'打开网站\'访问\'连接设备\'页面\n2. 粘贴（或输入）上方显示的激活码\n3. 如有提示，请使用 Google 登录。如果有多账户，请选择此 YouTube 账户\n4. 允许 YouTube VR 访问权限\n5. 等待显示\'设备已连接\'后返回应用"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"说明"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"登录“Android VR”可以解决部分用户的播放问题\n\n要登录，请点击下方继续"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"登出"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"登录“Android VR”"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"身份验证保存成功\n\n• 您的 RVX 设置将无法导出/导入 Android VR 认证\n• 长期未使用时，该认证可能被 Google 移除\n• 更改 Google 密码或在 Google 设置中注销本设备后，需重新登录"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"登录成功"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"无法获取激活码"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"可选：登录 YouTube 网站以使用您的账号播放视频。点击此处继续"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"要使用此功能，请将“默认客户端”更改为“Mobile Web”"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"当前已登录“Mobile Web”"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\"移动版网页\"在退出登录或登录 YouTube 网站时播放视频\n\n• 登录后可播放需要账号的视频，例如年龄限制视频\n• Google 登录页面将在本应用中打开\n• 登录仅用于获取您播放的视频\n• 登录信息仅保存在此设备上\n\n要登录，请点击下方继续"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"登录“Mobile Web”"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"登录信息已保存\n\n• 您的 RVX 设置将不会导入/导出\"移动版网页\"的登录信息\n• 如果 Google 终止登录，在您重新登录之前，视频将以退出登录状态播放\n• 退出登录同时也会使此设备退出 YouTube 网站的登录状态"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"移动版网页登录已过期，请尝试重新登录\"移动版网页\""</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"已退出\"移动版网页\"登录"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"无法使用“Android System WebView”。请安装或启用它以进行登录"</string>
     <string name="revanced_webview_cookies">"Cookie"</string>
     <string name="revanced_webview_data_sync_id">"数据同步 ID"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> 已复制到剪贴板。"</string>

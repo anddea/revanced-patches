@@ -13,7 +13,7 @@ internal object SettingsScreen : ExtClass("app.reseam.runtime.SettingsScreenKt")
     val settingsPage by static(
         "Lapp/reseam/runtime/ReseamBundle;",
         "Lapp/reseam/runtime/ui/Ui;",
-        "Ljava/lang/String;",
+        "Lapp/reseam/runtime/OpenPage;",
         "Lapp/reseam/runtime/kotlin/jvm/functions/Function0;",
         "Lapp/reseam/runtime/kotlin/jvm/functions/Function1;",
         "Lapp/reseam/runtime/kotlin/jvm/functions/Function0;",

@@ -25,7 +25,7 @@ import app.morphe.extension.youtube.shared.PlayerControlButton;
 @SuppressWarnings("unused")
 public final class DeArrowVoteButton {
 
-    private static final String BUTTON_ID = "morphe_dearrow_vote_button";
+    private static final String BUTTON_ID = "revanced_dearrow_vote_button";
 
     private static PlayerControlButton instance;
 
@@ -46,9 +46,9 @@ public final class DeArrowVoteButton {
                     DeArrowVoteButton::showDialog,
                     null
             );
-            instance.setIcon("morphe_yt_dearrow");
+            instance.setIcon("revanced_yt_dearrow");
             Utils.getChildViewByResourceName(controlsView, BUTTON_ID)
-                    .setContentDescription(YouTubeSettingsStrings.INSTANCE.getMorpheDearrowVoteTitle());
+                    .setContentDescription(YouTubeSettingsStrings.INSTANCE.getRevancedDearrowVoteTitle());
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }

@@ -35,8 +35,8 @@ public final class AppRefreshRateDialog {
 
     private static String label(String value) {
         return value.equals(YouTubeSharedSettings.appRefreshRate.getDefault())
-                ? SharedSettingsStrings.INSTANCE.getMorpheAppRefreshRateDefault()
-                : SharedSettingsStrings.INSTANCE.morpheAppRefreshRateFps(value);
+                ? SharedSettingsStrings.INSTANCE.getRevancedAppRefreshRateDefault()
+                : SharedSettingsStrings.INSTANCE.revancedAppRefreshRateFps(value);
     }
 
     /** The override type only matters once a refresh rate is picked. */
@@ -55,7 +55,7 @@ public final class AppRefreshRateDialog {
         final List<String> values = values();
         final CharSequence[] entries = new CharSequence[values.size()];
         for (int i = 0; i < entries.length; i++) entries[i] = label(values.get(i));
-        CustomListDialog.createListDialog(context, SharedSettingsStrings.INSTANCE.getMorpheAppRefreshRateTitle(), entries,
+        CustomListDialog.createListDialog(context, SharedSettingsStrings.INSTANCE.getRevancedAppRefreshRateTitle(), entries,
                 values.toArray(new CharSequence[0]), YouTubeSharedSettings.appRefreshRate.getValue(),
                 index -> YouTubeSharedSettings.appRefreshRate.setValue(values.get(index))).show();
     }

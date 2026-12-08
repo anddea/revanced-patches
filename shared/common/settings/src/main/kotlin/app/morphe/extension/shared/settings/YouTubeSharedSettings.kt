@@ -16,10 +16,10 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
     val settingsNewIndicatorDays by
         number(
             default = 3.0,
-            key = "morphe_settings_new_indicator_days",
+            key = "revanced_settings_new_indicator_days",
             slider = Slider(0.0, 30.0, 1.0, minLabel = SharedSettingsStrings.settingsNewIndicatorDaysOff, dialog = true),
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = SharedPreferenceIcons.icon("morphe_settings_new_indicator_days"),
+            icon = SharedPreferenceIcons.icon("revanced_settings_new_indicator_days"),
         )
     val settingsUseAppTheme by
         toggle(
@@ -33,6 +33,14 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
             default = 0xFF9BE40B,
             key = "rvx_settings_accent_color",
             icon = SharedPreferenceIcons.icon("rvx_settings_accent_color"),
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val settingsCardShading by
+        number(
+            default = 100.0,
+            key = "rvx_settings_card_shading",
+            slider = Slider(0.0, 100.0, 1.0, "%", dialog = true),
+            icon = SharedPreferenceIcons.icon("rvx_settings_card_shading"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val settingsWinterStyle by
@@ -54,42 +62,42 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
                     Choice("MORPHING_TIME", SharedSettingsStrings.settingsNameEntry4),
                     Choice("CUSTOM", SharedSettingsStrings.iconCustom),
                 ),
-            key = "morphe_settings_name",
+            key = "revanced_settings_name",
         )
     val customBrandingIcon by
         choice(
             default = "original",
             choices = listOf(Choice("original", Verbatim("Stock"))),
-            key = "morphe_custom_branding_icon",
-            icon = SharedPreferenceIcons.icon("morphe_custom_branding_icon"),
+            key = "revanced_custom_branding_icon",
+            icon = SharedPreferenceIcons.icon("revanced_custom_branding_icon"),
         )
     val customBrandingName by
         choice(
             default = "1",
             choices = (1..4).map { Choice(it.toString(), Verbatim(it.toString())) },
-            key = "morphe_custom_branding_name",
-            icon = SharedPreferenceIcons.icon("morphe_custom_branding_name"),
+            key = "revanced_custom_branding_name",
+            icon = SharedPreferenceIcons.icon("revanced_custom_branding_name"),
         )
     val customBrandingUseAsSystemSplash by
-        toggle(default = false, key = "morphe_custom_branding_use_as_system_splash")
+        toggle(default = false, key = "revanced_custom_branding_use_as_system_splash")
     val customBrandingSplashAnimationSize by
         number(
             default = 100.0,
-            key = "morphe_custom_branding_splash_animation_size",
+            key = "revanced_custom_branding_splash_animation_size",
             slider = Slider(25.0, 200.0, 5.0, "%"),
         )
     val customBrandingApplyToRvxSettings by
-        toggle(default = false, key = "morphe_custom_branding_apply_to_rvx_settings")
+        toggle(default = false, key = "revanced_custom_branding_apply_to_rvx_settings")
     val skipSilence by
         toggle(
             default = false,
-            key = "morphe_skip_silence",
-            icon = SharedPreferenceIcons.icon("morphe_skip_silence"),
+            key = "revanced_skip_silence",
+            icon = SharedPreferenceIcons.icon("revanced_skip_silence"),
         )
     val skipSilenceMinimumPause by
         choice(
             default = "MS_700",
-            key = "morphe_skip_silence_minimum_pause",
+            key = "revanced_skip_silence_minimum_pause",
             choices =
                 listOf(
                     Choice("MS_500", SharedSettingsStrings.skipSilenceMinimumPauseMs500),
@@ -104,28 +112,34 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
     val forceOriginalAudio by
         toggle(
             default = true,
-            key = "morphe_force_original_audio",
+            key = "revanced_force_original_audio",
             icon = SharedPreferenceIcons.icon("revanced_hide_player_flyout_menu_audio_track"),
         )
-    val livestreamDvr by toggle(default = false, key = "morphe_livestream_dvr")
+    val livestreamDvr by toggle(default = false, key = "revanced_livestream_dvr")
     val expandLivestreamDvrDuration by
-        toggle(default = false, key = "morphe_expand_livestream_dvr_duration")
+        toggle(default = false, key = "revanced_expand_livestream_dvr_duration")
     val spoofVideoStreams by
         toggle(
             default = false,
-            key = "morphe_spoof_video_streams",
-            icon = SharedPreferenceIcons.icon("morphe_spoof_video_streams"),
+            key = "revanced_spoof_video_streams",
+            icon = SharedPreferenceIcons.icon("revanced_spoof_video_streams"),
         )
+    val spoofVideoStreamsClientFailingDialog by
+        toggle(default = false, key = "revanced_spoof_video_streams_client_failing_dialog", takesEffect = TakesEffect.IMMEDIATELY)
+    val spoofVideoStreamsClientFailingDialogLastShown by
+        text(default = "0", key = "revanced_spoof_video_streams_client_failing_dialog_last_shown", takesEffect = TakesEffect.IMMEDIATELY)
+    val spoofVideoStreamsWebviewDialog by
+        toggle(default = true, key = "revanced_spoof_video_streams_webview_dialog", takesEffect = TakesEffect.IMMEDIATELY)
     val spoofVideoStreamsStatsForNerds by
         toggle(
             default = true,
-            key = "morphe_spoof_video_streams_stats_for_nerds",
+            key = "revanced_spoof_video_streams_stats_for_nerds",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val spoofVideoStreamsPlayerJsVariant by
         choice(
             default = "HOUSE_BRAND",
-            key = "morphe_spoof_video_streams_player_js_variant",
+            key = "revanced_spoof_video_streams_player_js_variant",
             choices =
                 listOf(
                     Choice(
@@ -143,60 +157,60 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
                 ),
         )
     val spoofVideoStreamsPlayerJsHashValue by
-        text(default = "", key = "morphe_spoof_video_streams_player_js_hash_value")
+        text(default = "", key = "revanced_spoof_video_streams_player_js_hash_value")
     val spoofVideoStreamsPlayerJsSavedMilliseconds by
         text(
             default = "-1",
-            key = "morphe_spoof_video_streams_player_js_saved_milliseconds",
+            key = "revanced_spoof_video_streams_player_js_saved_milliseconds",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val oauth2RefreshToken by
         text(
             default = "",
-            key = "morphe_oauth2_refresh_token",
+            key = "revanced_oauth2_refresh_token",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val spoofVideoStreamsClientIds by
         text(
             default = "",
-            key = "morphe_spoof_video_streams_clent_id",
+            key = "revanced_spoof_video_streams_clent_id",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val potokenProvider by
         toggle(
             default = false,
-            key = "morphe_potoken_provider",
-            icon = SharedPreferenceIcons.icon("morphe_potoken_provider"),
+            key = "revanced_potoken_provider",
+            icon = SharedPreferenceIcons.icon("revanced_potoken_provider"),
         )
     val sanitizeSharingLinks by
         toggle(
             default = true,
-            key = "morphe_sanitize_sharing_links",
+            key = "revanced_sanitize_sharing_links",
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = SharedPreferenceIcons.icon("morphe_sanitize_sharing_links"),
+            icon = SharedPreferenceIcons.icon("revanced_sanitize_sharing_links"),
         )
     val replaceMusicLinksWithYoutube by
         toggle(
             default = false,
-            key = "morphe_replace_music_with_youtube",
+            key = "revanced_replace_music_with_youtube",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val replaceLinksWithShortener by
         toggle(
             default = false,
-            key = "morphe_replace_links_with_shortener",
+            key = "revanced_replace_links_with_shortener",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
-    val appRefreshRate by text(default = "DEFAULT", key = "morphe_app_refresh_rate")
+    val appRefreshRate by text(default = "DEFAULT", key = "revanced_app_refresh_rate")
     val appRefreshRateDialog by
         action(
-            key = "morphe_app_refresh_rate_dialog",
-            icon = SharedPreferenceIcons.icon("morphe_app_refresh_rate"),
+            key = "revanced_app_refresh_rate_dialog",
+            icon = SharedPreferenceIcons.icon("revanced_app_refresh_rate"),
         )
     val appRefreshRateType by
         choice(
             default = "ALWAYS",
-            key = "morphe_app_refresh_rate_type",
+            key = "revanced_app_refresh_rate_type",
             choices =
                 listOf(
                     Choice("ALWAYS", SharedSettingsStrings.appRefreshRateTypeAlways),
@@ -209,7 +223,7 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
                 ),
         )
     val spoofVideoStreamsSignInAndroidVrAbout by
-        action(key = "morphe_spoof_video_streams_sign_in_android_vr_about")
+        action(key = "revanced_spoof_video_streams_sign_in_android_vr_about")
     val spoofVideoStreamsSignInMwebAbout by
-        action(key = "morphe_spoof_video_streams_sign_in_mweb_about")
+        action(key = "revanced_spoof_video_streams_sign_in_mweb_about")
 }

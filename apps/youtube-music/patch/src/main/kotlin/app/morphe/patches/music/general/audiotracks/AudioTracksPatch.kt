@@ -30,7 +30,7 @@ val audioTracksPatch = audioTracksPatch(
         settings(musicSettings) { rows.sections() }
     },
     executeBlock = {
-        rows.addSwitchPreference(CategoryType.GENERAL, "morphe_force_original_audio")
+        rows.addSwitchPreference(CategoryType.GENERAL, "revanced_force_original_audio")
 
         FORCE_ORIGINAL_AUDIO.markIncluded()
     },

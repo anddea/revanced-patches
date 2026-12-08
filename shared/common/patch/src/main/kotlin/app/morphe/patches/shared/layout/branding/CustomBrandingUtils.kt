@@ -68,13 +68,13 @@ private const val SPLASHLESS_LAUNCHER_ACTIVITY_CLASS_NAME =
 private const val RVX_SETTINGS_ICON_FALLBACK_DRAWABLE_CLASS =
     $$"app.morphe.extension.shared.patches.CustomBrandingPatch$RvxSettingsIconFallbackDrawable"
 
-private const val GENERATED_RESOURCE_PREFIX = "morphe_"
+private const val GENERATED_RESOURCE_PREFIX = "revanced_"
 private const val CUSTOM_BRANDING_RESOURCE_PREFIX = "${GENERATED_RESOURCE_PREFIX}custom_branding_"
 private const val CUSTOM_ICON_KEY = "custom"
 private const val CUSTOM_ICON_LABEL = "Custom"
 private const val SYSTEM_SPLASH_ALIAS_SUFFIX = "_system"
 private const val SYSTEM_SPLASH_THEME_SEPARATOR = "__"
-private const val THEME_SPLASH_STYLE_PREFIX = "morphe_theme_splash_"
+private const val THEME_SPLASH_STYLE_PREFIX = "revanced_theme_splash_"
 private const val THEME_SPLASH_NO_ICON_SUFFIX = "_no_icon"
 private const val SPLASH_STYLE_QUALIFIER = "v31"
 
@@ -277,7 +277,7 @@ fun PatchRuntime.applyCustomBranding(
     }
 
     resources.copyResources("shared/custombranding", "drawable", "revanced_settings_custom_checkmark.xml")
-    resources.copyResources("shared/custombranding", "layout", "morphe_icon_list_item.xml")
+    resources.copyResources("shared/custombranding", "layout", "revanced_icon_list_item.xml")
 
     config.icons.filter { it.hasAdaptiveLayers }.forEach { icon ->
         copyAdaptiveLayers(config, icon)
@@ -368,7 +368,7 @@ fun PatchRuntime.applyCustomBranding(
         fun addAlias(icon: BrandingIcon, nameIndex: Int, useSystemSplash: Boolean) {
             val suffix = if (useSystemSplash) SYSTEM_SPLASH_ALIAS_SUFFIX else ""
             val alias = createElement("activity-alias").apply {
-                this["android:name"] = ".morphe_${icon.key}_$nameIndex$suffix"
+                this["android:name"] = ".revanced_${icon.key}_$nameIndex$suffix"
                 this["android:enabled"] =
                     (!useSystemSplash && icon.key == defaultIcon && nameIndex == defaultNameIndex).toString()
                 this["android:exported"] = "true"
@@ -1080,7 +1080,7 @@ fun PatchRuntime.installDynamicRvxSettingsIcon(settingsIconFileName: String) {
         $$"app.morphe.extension.shared.patches.CustomBrandingPatch$RvxSettingsIconDrawable"
     if (resources.xml("drawable", settingsIconFileName).use { it.root["class"] == drawableClass }) return
 
-    copyResourceFile("drawable", settingsIconFileName, "morphe_rvx_settings_icon_fallback")
+    copyResourceFile("drawable", settingsIconFileName, "revanced_rvx_settings_icon_fallback")
     addResourceFile("drawable", settingsIconFileName, "xml", drawableOfClass(drawableClass))
 }
 
@@ -1224,10 +1224,10 @@ private fun PatchRuntime.addBrandingResources(
     resources.addString(BrandingResource.ORIGINAL_LAUNCHER.resourceName, config.originalLauncherIconName)
     config.applicationNameKeys.forEach { key -> resources.addString(key, originalName) }
 
-    resources.setStringArray("morphe_custom_branding_name_entries", nameLabels)
-    resources.setStringArray("morphe_custom_branding_name_entry_values", nameLabels.indices.map { (it + 1).toString() })
-    resources.setStringArray("morphe_custom_branding_icon_entries", iconEntries.map { it.label })
-    resources.setStringArray("morphe_custom_branding_icon_entry_values", iconEntries.map { it.key })
+    resources.setStringArray("revanced_custom_branding_name_entries", nameLabels)
+    resources.setStringArray("revanced_custom_branding_name_entry_values", nameLabels.indices.map { (it + 1).toString() })
+    resources.setStringArray("revanced_custom_branding_icon_entries", iconEntries.map { it.label })
+    resources.setStringArray("revanced_custom_branding_icon_entry_values", iconEntries.map { it.key })
 }
 
 private fun iconResourceName(

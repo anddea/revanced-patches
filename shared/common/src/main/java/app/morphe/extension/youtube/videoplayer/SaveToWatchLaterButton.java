@@ -53,7 +53,7 @@ public class SaveToWatchLaterButton {
 
             instance = new PlayerControlButton(
                     controlsView,
-                    "morphe_save_to_watch_later_button",
+                    "revanced_save_to_watch_later_button",
                     false,
                     PlaylistsSettings.saveToWatchLaterButton::getValue,
                     v -> {
@@ -77,7 +77,7 @@ public class SaveToWatchLaterButton {
             if (swapSaveAndQueue && saveToWatchLaterResourceId != 0) {
                 imageView.setImageResource(saveToWatchLaterResourceId);
             } else {
-                instance.setIcon("morphe_save_to_watch_later_button");
+                instance.setIcon("revanced_save_to_watch_later_button");
             }
 
             // The host playlist drawable uses colorControlNormal, which can be black in light mode.

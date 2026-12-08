@@ -27,24 +27,18 @@ public class AlbumMusicVideoPatch {
         ON_LONG_CLICK
     }
 
-    private static final RedirectType REDIRECT_TYPE =
-            SettingValues.enumValue(MiscellaneousSettings.disableMusicVideoInAlbumRedirectType, RedirectType.class);
+    private static boolean isEnabled() {
+        return MiscellaneousSettings.disableMusicVideoInAlbum.getValue()
+                && !MiscellaneousSettings.playAlbumSongs.getValue();
+    }
 
-    private static final boolean DISABLE_MUSIC_VIDEO_IN_ALBUM =
-            MiscellaneousSettings.disableMusicVideoInAlbum.getValue();
-
-    private static final boolean REDIRECT = REDIRECT_TYPE == RedirectType.REDIRECT;
-
-    private static final boolean ON_CLICK = REDIRECT_TYPE == RedirectType.ON_CLICK;
-
-    private static final boolean ON_LONG_CLICK = REDIRECT_TYPE == RedirectType.ON_LONG_CLICK;
+    private static RedirectType redirectType() {
+        return SettingValues.enumValue(MiscellaneousSettings.disableMusicVideoInAlbumRedirectType, RedirectType.class);
+    }
 
     private static final String YOUTUBE_MUSIC_ALBUM_PREFIX = "OLAK";
 
     private static volatile boolean isVideoLaunched = false;
-
-    @NonNull
-    private static volatile String playerResponseVideoId = "";
 
     @NonNull
     private static volatile String currentVideoId = "";
@@ -75,22 +69,15 @@ public class AlbumMusicVideoPatch {
      */
     @Export
     public static void newPlayerResponse(@NonNull String videoId, @NonNull String playlistId, final int playlistIndex) {
-        if (!DISABLE_MUSIC_VIDEO_IN_ALBUM) {
+        if (!isEnabled()) {
             return;
         }
         if (!playlistId.startsWith(YOUTUBE_MUSIC_ALBUM_PREFIX)) {
             return;
         }
-        if (playlistIndex < 0) {
-            return;
-        }
-        if (playerResponseVideoId.equals(videoId)) {
-            return;
-        }
-        playerResponseVideoId = videoId;
 
         // Fetch.
-        PlaylistRequest.fetchRequestIfNeeded(videoId, playlistId, playlistIndex);
+        PlaylistRequest.fetchRequestIfNeeded(videoId, playlistId);
     }
 
     /**
@@ -98,44 +85,29 @@ public class AlbumMusicVideoPatch {
      */
     @Export
     public static void newVideoLoaded(@NonNull String videoId) {
-        if (!DISABLE_MUSIC_VIDEO_IN_ALBUM) {
+        if (!isEnabled()) {
             return;
         }
         if (currentVideoId.equals(videoId)) {
             return;
         }
         currentVideoId = videoId;
-        checkVideo(videoId);
+        PlaylistRequest.Song song = getSong(videoId);
+        if (song != null && redirectType() == RedirectType.REDIRECT) openMusic(videoId, song.getVideoId(), RedirectType.REDIRECT);
     }
 
-    private static void checkVideo(@NonNull String videoId) {
-        try {
-            PlaylistRequest request = PlaylistRequest.getRequestForVideoId(videoId);
-            if (request == null) {
-                return;
-            }
-            PlaylistRequest.Song song = request.getSong();
-            if (song == null || song.getVideoId().isEmpty()) {
-                Logger.printDebug(() -> "Official song not found, videoId: " + videoId);
-                return;
-            }
-            String songId = song.getVideoId();
-            boolean firstSeen;
-            synchronized (lastVideoIds) {
-                firstSeen = lastVideoIds.put(videoId, songId) == null;
-            }
-            synchronized (lastSongs) {
-                lastSongs.put(videoId, song);
-            }
-            LyricsManager.onAlbumSongResolved(videoId);
-            if (firstSeen) {
-                Logger.printDebug(() -> "Official song found, videoId: " + videoId + ", songId: " + songId);
-                if (REDIRECT) {
-                    openMusic(songId);
-                }
-            }
-        } catch (Exception ex) {
-            Logger.printException(() -> "check failure", ex);
+    /** Called by the lookup worker, regardless of whether the video-loaded hook ran first. */
+    public static void onSongResolved(@NonNull String videoId, @NonNull PlaylistRequest.Song song) {
+        if (!isEnabled()) return;
+        synchronized (lastVideoIds) {
+            lastVideoIds.put(videoId, song.getVideoId());
+        }
+        synchronized (lastSongs) {
+            lastSongs.put(videoId, song);
+        }
+        LyricsManager.onAlbumSongResolved(videoId);
+        if (currentVideoId.equals(videoId) && redirectType() == RedirectType.REDIRECT) {
+            openMusic(videoId, song.getVideoId(), RedirectType.REDIRECT);
         }
     }
 
@@ -143,7 +115,7 @@ public class AlbumMusicVideoPatch {
      * Returns album metadata already resolved for a music-video id.
      *
      * <p>The lyrics manager uses this non-blocking accessor on the main thread. The request itself
-     * is resolved by {@link #checkVideo(String)} before this method is called.
+     * is populated by the lookup worker when the album recording is resolved.
      */
     @Nullable
     public static PlaylistRequest.Song getSong(@NonNull String videoId) {
@@ -155,15 +127,14 @@ public class AlbumMusicVideoPatch {
     /**
      * Injection point.
      */
-    @Export
-    public static boolean openMusic() {
-        if (DISABLE_MUSIC_VIDEO_IN_ALBUM && ON_CLICK) {
+    private static boolean openMusic() {
+        if (isEnabled() && redirectType() == RedirectType.ON_CLICK) {
             try {
                 String videoId = VideoInformation.getVideoId();
                 synchronized (lastVideoIds) {
                     String songId = lastVideoIds.get(videoId);
                     if (songId != null) {
-                        openMusic(songId);
+                        openMusic(videoId, songId, RedirectType.ON_CLICK);
                         return true;
                     }
                 }
@@ -174,13 +145,18 @@ public class AlbumMusicVideoPatch {
         return false;
     }
 
-    private static void openMusic(@NonNull String songId) {
+    /** Rechecked when the delayed action runs, so a mode change cancels an old request. */
+    static boolean shouldRedirect(String sourceVideoId, RedirectType trigger) {
+        return isEnabled() && redirectType() == trigger && sourceVideoId.equals(currentVideoId)
+                && sourceVideoId.equals(VideoInformation.getVideoId());
+    }
+
+    private static void openMusic(@NonNull String sourceVideoId, @NonNull String songId, RedirectType trigger) {
         try {
-            // The newly opened video is not a music video.
-            // To prevent fetch requests from being sent, set the video id to the newly opened video
             VideoUtils.runOnMainThreadDelayed(() -> {
+                // A lookup or tap can complete after the user has moved to another track or mode.
+                if (!shouldRedirect(sourceVideoId, trigger)) return;
                 isVideoLaunched = true;
-                playerResponseVideoId = songId;
                 currentVideoId = songId;
                 VideoUtils.openInYouTubeMusic(songId);
                 VideoUtils.runOnMainThreadDelayed(() -> isVideoLaunched = false, 3000);
@@ -195,23 +171,28 @@ public class AlbumMusicVideoPatch {
      * Injection point.
      */
     @Export
-    public static void setAudioVideoSwitchToggleOnLongClickListener(View view) {
-        if (DISABLE_MUSIC_VIDEO_IN_ALBUM && ON_LONG_CLICK) {
-            view.setOnLongClickListener(v -> {
-                try {
-                    String videoId = VideoInformation.getVideoId();
-                    synchronized (lastVideoIds) {
-                        String songId = lastVideoIds.get(videoId);
-                        if (songId != null) {
-                            openMusic(songId);
-                        }
-                    }
-                } catch (Exception ex) {
-                    Logger.printException(() -> "onLongClickListener failure", ex);
-                }
-                return true;
+    public static void installAudioVideoSwitchListeners(View view, @Nullable View.OnClickListener original) {
+        // Synthetic listener classes are shared with other controls on 9.45. Wrap this view only.
+        if (original != null) {
+            view.setOnClickListener(v -> {
+                if (!openMusic()) original.onClick(v);
             });
         }
+        view.setOnLongClickListener(v -> {
+            if (!isEnabled() || redirectType() != RedirectType.ON_LONG_CLICK) return false;
+            try {
+                String videoId = VideoInformation.getVideoId();
+                synchronized (lastVideoIds) {
+                    String songId = lastVideoIds.get(videoId);
+                    if (songId == null) return false;
+                    openMusic(videoId, songId, RedirectType.ON_LONG_CLICK);
+                    return true;
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onLongClickListener failure", ex);
+                return false;
+            }
+        });
     }
 
     /**
@@ -219,7 +200,7 @@ public class AlbumMusicVideoPatch {
      */
     @Export
     public static boolean hideSnackBar() {
-        return DISABLE_MUSIC_VIDEO_IN_ALBUM && isVideoLaunched;
+        return isEnabled() && isVideoLaunched;
     }
 
 }

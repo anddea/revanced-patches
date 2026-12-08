@@ -11,6 +11,13 @@
 
 package app.morphe.patches.shared.gms
 
+import app.reseam.gmscore.bindings.GmsCoreDialogs
+import app.reseam.gmscore.bindings.Packages
+import app.reseam.gmscore.bindings.PlayServicesProvider
+import app.reseam.gmscore.bindings.SignInChoiceActivity
+import app.reseam.gmscore.bindings.GmsCoreSupport as SignInSupport
+import app.reseam.patches.gmscore.playServicesSignIn
+import app.reseam.patch.className
 import app.morphe.extension.shared.patches.bindings.GmsCoreSupport
 import app.morphe.extension.shared.patches.bindings.PatchStatus
 import app.morphe.extension.shared.settings.BaseAppSettings
@@ -26,9 +33,8 @@ import app.reseam.patch.MethodTarget
 import app.reseam.patch.PatchBuilder
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.XmlElement
-import app.reseam.patch.after
 import app.reseam.patch.alwaysReturn
-import app.reseam.patch.alwaysReturnNull
+import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.Opcode
@@ -48,10 +54,12 @@ private const val GMS_CORE_VANCED_VENDOR_GROUP_ID = "com.mgoogle"
 private const val GMS_CORE_RESEAM_VENDOR_GROUP_ID = "app.reseam"
 private const val CLONE_PACKAGE_NAME_YOUTUBE = "bill.youtube"
 private const val DEFAULT_PACKAGE_NAME_YOUTUBE = "anddea.youtube"
+private const val KEYRING_PACKAGE_NAME_YOUTUBE = "app.reseam.android.youtube"
 internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE = "com.google.android.youtube"
 
 private const val CLONE_PACKAGE_NAME_YOUTUBE_MUSIC = "bill.youtube.music"
 private const val DEFAULT_PACKAGE_NAME_YOUTUBE_MUSIC = "anddea.youtube.music"
+private const val KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC = "app.reseam.android.apps.youtube.music"
 internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE_MUSIC =
     "com.google.android.apps.youtube.music"
 
@@ -110,11 +118,12 @@ fun gmsCoreSupportPatch(
     val packageNameYouTubeOption = stringOption(
         key = "packageNameYouTube",
         title = SharedPatchStrings.packageNameYoutube,
-        description = SharedPatchStrings.packageNameDescription,
+        description = SharedPatchStrings.packageNameYoutubeDescription,
         default = DEFAULT_PACKAGE_NAME_YOUTUBE,
         presets = listOf(
             OptionPreset(SharedPatchStrings.packageNameYoutubeClone, CLONE_PACKAGE_NAME_YOUTUBE),
             OptionPreset(SharedPatchStrings.packageNameYoutubeDefault, DEFAULT_PACKAGE_NAME_YOUTUBE),
+            OptionPreset(SharedPatchStrings.packageNameKeyring, KEYRING_PACKAGE_NAME_YOUTUBE),
         ),
         required = true,
     )
@@ -122,11 +131,12 @@ fun gmsCoreSupportPatch(
     val packageNameYouTubeMusicOption = stringOption(
         key = "packageNameYouTubeMusic",
         title = SharedPatchStrings.packageNameYoutubeMusic,
-        description = SharedPatchStrings.packageNameDescription,
+        description = SharedPatchStrings.packageNameYoutubeMusicDescription,
         default = DEFAULT_PACKAGE_NAME_YOUTUBE_MUSIC,
         presets = listOf(
             OptionPreset(SharedPatchStrings.packageNameYoutubeMusicClone, CLONE_PACKAGE_NAME_YOUTUBE_MUSIC),
             OptionPreset(SharedPatchStrings.packageNameYoutubeMusicDefault, DEFAULT_PACKAGE_NAME_YOUTUBE_MUSIC),
+            OptionPreset(SharedPatchStrings.packageNameKeyring, KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC),
         ),
         required = true,
     )
@@ -227,16 +237,30 @@ fun gmsCoreSupportPatch(
 
         // region Strings
 
-        fun vendor(string: String) = string.replace("com.google", gmsCoreVendorGroupId)
-
         // TODO: Add this permission when bumping GmsCore
         // "android.media.MediaRouteProviderService" -> "$gmsCoreVendorGroupId.android.media.MediaRouteProviderService"
-        (setOf("com.google", "com.google.android.gms") + permissions + actions + authorities)
-            .forEach { bytecode.replaceAllStrings(it, vendor(it)) }
+        // Route Google names at runtime so both Play services and GmsCore remain available.
+        val servedNames = setOf("com.google", "com.google.android.gms") + permissions + actions + authorities
+        val servedUris = mutableSetOf<String>()
+        bytecode.replaceStringsStartingWith("content://") { value ->
+            if (authorities.any { value.startsWith("content://$it") }) servedUris += value
+            null
+        }
 
-        bytecode.replaceStringsStartingWith("content://") { string ->
-            authorities.firstOrNull { string.startsWith("content://$it") }
-                ?.let { string.replace("content://$it", "content://${vendor(it)}") }
+        GmsCoreDialogs.themedDialog.implement {
+            returnValue(GmsCoreSupport.createSignInDialog(param(0)))
+        }
+
+        Packages.vendorGroupId.implement { returnValue(string(gmsCoreVendorGroupId)) }
+        Packages.originalPackageName.implement { returnValue(string(fromPackageName)) }
+        val knownToKeyring = packageName == when (fromPackageName) {
+            ORIGINAL_PACKAGE_NAME_YOUTUBE -> KEYRING_PACKAGE_NAME_YOUTUBE
+            else -> KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC
+        }
+        Packages.isKnownToKeyring.implement { returnValue(bool(knownToKeyring)) }
+        playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring)
+        manifest.addActivity(className(SignInChoiceActivity.descriptor)) {
+            this["android:theme"] = "@android:style/Theme.Translucent.NoTitleBar"
         }
 
         listOf("$fromPackageName.SuggestionProvider", "$fromPackageName.fileprovider").forEach {
@@ -246,7 +270,6 @@ fun gmsCoreSupportPatch(
         // endregion
 
         val earlyReturnFingerprints = mutableListOf(
-            castContextFetchFingerprint,
             googlePlayUtilityFingerprint,
             serviceCheckFingerprint,
         )
@@ -264,11 +287,15 @@ fun gmsCoreSupportPatch(
 
         // Return these methods early to prevent the app from crashing.
         earlyReturnFingerprints.forEach {
-            when (it.returnType) {
-                "V" -> it.alwaysReturn()
-                "Z" -> it.alwaysReturn(false)
-                "I" -> it.alwaysReturn(0)
-                else -> it.alwaysReturnNull()
+            it.before {
+                whenTrue(PlayServicesProvider.usesGmsCore()) {
+                    when (it.returnType) {
+                        "V" -> returnVoid()
+                        "Z" -> returnValue(bool(false))
+                        "I" -> returnValue(int(0))
+                        else -> returnNull()
+                    }
+                }
             }
         }
 
@@ -302,8 +329,14 @@ fun gmsCoreSupportPatch(
         }
 
         // Verify GmsCore is installed and whitelisted for power optimizations and background usage.
-        if (options[checkGmsCoreOption]) {
-            addInMorpheOrder(mainActivityOnCreateFingerprint, GmsCoreSupport.checkGmsCore) { mainActivityOnCreateFingerprint.before { GmsCoreSupport.checkGmsCore(thisObject) } }
+        val checkGmsCore = options[checkGmsCoreOption]
+        addInMorpheOrder(mainActivityOnCreateFingerprint, GmsCoreSupport.checkGmsCore) {
+            mainActivityOnCreateFingerprint.before {
+                SignInSupport.check(thisObject)
+                if (checkGmsCore) {
+                    whenTrue(PlayServicesProvider.usesGmsCore()) { GmsCoreSupport.checkGmsCore(thisObject) }
+                }
+            }
         }
 
         // Change the vendor of GmsCore in the extension.
@@ -322,6 +355,24 @@ fun gmsCoreSupportPatch(
         }
 
         onAction(BaseAppSettings.gmsCoreSettings) { GmsCoreSupport.openGmsCoreSettings(activity) }
+
+        // Add after the package string rewriting, preserving the real Play services package.
+        methods("Cast route provider scan") {
+            returns("V"); params(); strings("android.media.MediaRouteProviderService")
+        }.points {
+            opcode(Opcode.IGET_OBJECT)
+            field { owner("Landroid/content/pm/ResolveInfo;"); name("serviceInfo"); type("Landroid/content/pm/ServiceInfo;") }
+            // The MediaRoute2 discovery loop also reads serviceInfo, but dereferences it
+            // without a null check. Only filter the legacy loop's guarded read.
+            then { opcode(Opcode.IF_EQZ) }
+        }.all.forEach { nullCheck ->
+            nullCheck.previous {
+                opcode(Opcode.IGET_OBJECT)
+                field { owner("Landroid/content/pm/ResolveInfo;"); name("serviceInfo"); type("Landroid/content/pm/ServiceInfo;") }
+            }.captureAs("service").after {
+                capture("service").assign(GmsCoreSupport.filterCastProvider(capture("service")))
+            }
+        }
 
         executeBlock(packageName, packageNameYouTube)
     }

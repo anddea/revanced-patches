@@ -44,7 +44,7 @@ public final class LyricsClearCache {
     }
 
     private static void measure() {
-        final String measured = MusicSettingsStrings.INSTANCE.morpheMusicLyricsClearCacheSummary(megabytes(LyricsCache.size()));
+        final String measured = MusicSettingsStrings.INSTANCE.revancedMusicLyricsClearCacheSummary(megabytes(LyricsCache.size()));
         if (measured.equals(summary)) return;
         summary = measured;
         Utils.runOnMainThread(() -> Reseam.bundle(BaseAppSettings.debug.getBundle()).refreshRows());
@@ -58,8 +58,8 @@ public final class LyricsClearCache {
             Utils.runOnMainThread(() -> {
                 try {
                     CustomDialog.create(context,
-                            MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsClearCacheTitle(),
-                            MusicSettingsStrings.INSTANCE.morpheMusicLyricsClearCacheSummary(size),
+                            MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsClearCacheTitle(),
+                            MusicSettingsStrings.INSTANCE.revancedMusicLyricsClearCacheSummary(size),
                             null,
                             null,
                             LyricsClearCache::clear,
@@ -79,7 +79,7 @@ public final class LyricsClearCache {
         Utils.runOnBackgroundThread(() -> {
             final String freed = megabytes(LyricsCache.clear());
             measure();
-            Utils.runOnMainThread(() -> Utils.showToastShort(MusicSettingsStrings.INSTANCE.morpheMusicLyricsClearCacheDone(freed)));
+            Utils.runOnMainThread(() -> Utils.showToastShort(MusicSettingsStrings.INSTANCE.revancedMusicLyricsClearCacheDone(freed)));
         });
     }
 

@@ -20,7 +20,11 @@ private const val BUNDLE = "Lapp/reseam/runtime/ReseamBundle;"
 private const val UI = "Lapp/reseam/runtime/ui/Ui;"
 private const val JSON = "Lorg/json/JSONObject;"
 private const val SLIDER_VIEW = "Lapp/reseam/runtime/ui/SliderView;"
-private const val LINEAR_LAYOUT = "Landroid/widget/LinearLayout;"
+private const val OPEN_PAGE = "Lapp/reseam/runtime/OpenPage;"
+
+private object SliderPicker : ExtClass("app.reseam.runtime.SliderPicker") {
+    val slider by field(SLIDER_VIEW)
+}
 
 private object AboutCard : ExtClass("app.reseam.runtime.AboutCardKt") {
     val aboutCard by static(UI, BUNDLE, returns = "Landroid/view/View;")
@@ -31,14 +35,9 @@ private object SettingsTransfer : ExtClass("app.reseam.runtime.SettingsTransferK
     val exportSettings by static("Landroid/app/Activity;", BUNDLE)
 }
 
-private object SliderPicker : ExtClass("app.reseam.runtime.SliderPicker") {
-    val slider by field(SLIDER_VIEW)
-    val view by field(LINEAR_LAYOUT)
-}
 
 /** The settings host links these controls before installing the RVX hooks. */
 fun PatchRuntime.installRvxSettingsUi(music: Boolean) {
-    installAppearancePreviews(music)
     installSettingsSearch()
     installRvxSettingsAccent()
     val winterLogo = addWinterLogo()
@@ -47,7 +46,7 @@ fun PatchRuntime.installRvxSettingsUi(music: Boolean) {
     SettingsScreen.settingsPage.target.point {
         invokeVirtual { owner(UI); name("topBar") }
     }.captureArgumentAs("title", 1).before {
-        capture("title").assign(RvxSettingsUi.settingsTitle(param(0), param(2), capture("title")))
+        capture("title").assign(RvxSettingsUi.settingsTitle(param(0), param(2).callVirtual(OPEN_PAGE, "getId", "()Ljava/lang/String;"), capture("title")))
     }
 
     AboutCard.aboutCard.target.after {
@@ -102,6 +101,6 @@ fun PatchRuntime.installRvxSettingsUi(music: Boolean) {
     slider.method("onDraw").before { PreciseSlider.drawTicks(thisObject, param(0)) }
 
     SliderPicker.target.method("<init>").after {
-        RvxSettingsUi.addSliderSteps(param(0), param(1), thisObject.field(SliderPicker.view), thisObject.field(SliderPicker.slider))
+        RvxSettingsUi.installPreciseSlider(param(0), param(1), thisObject.field(SliderPicker.slider))
     }
 }

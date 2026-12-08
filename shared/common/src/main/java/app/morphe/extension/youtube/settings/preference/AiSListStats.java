@@ -51,7 +51,7 @@ public final class AiSListStats {
     @Export
     public static String hiddenDaySummary() {
         final NumberFormat nf = numbers();
-        return YouTubeSettingsStrings.INSTANCE.morpheHideAislistStatsHiddenBreakdown(nf.format(AiSListFilter.hidesInLast24Hours(Source.HOME)), nf.format(AiSListFilter.hidesInLast24Hours(Source.SEARCH)), nf.format(AiSListFilter.hidesInLast24Hours()));
+        return YouTubeSettingsStrings.INSTANCE.revancedHideAislistStatsHiddenBreakdown(nf.format(AiSListFilter.hidesInLast24Hours(Source.HOME)), nf.format(AiSListFilter.hidesInLast24Hours(Source.SEARCH)), nf.format(AiSListFilter.hidesInLast24Hours()));
     }
 
     @Export
@@ -59,7 +59,7 @@ public final class AiSListStats {
         final NumberFormat nf = numbers();
         final long home = SettingValues.longValue(AisListSettings.aislistHideCountHome);
         final long search = SettingValues.longValue(AisListSettings.aislistHideCountSearch);
-        return YouTubeSettingsStrings.INSTANCE.morpheHideAislistStatsHiddenBreakdown(nf.format(home), nf.format(search), nf.format(home + search));
+        return YouTubeSettingsStrings.INSTANCE.revancedHideAislistStatsHiddenBreakdown(nf.format(home), nf.format(search), nf.format(home + search));
     }
 
     @Export
@@ -74,12 +74,12 @@ public final class AiSListStats {
 
     @Export
     public static void resetHiddenDay(Context context) {
-        confirm(context, YouTubeSettingsStrings.INSTANCE.getMorpheHideStatsHidden24hResetTitle(), AiSListFilter::resetHidesTracker);
+        confirm(context, YouTubeSettingsStrings.INSTANCE.getRevancedHideStatsHidden24hResetTitle(), AiSListFilter::resetHidesTracker);
     }
 
     @Export
     public static void resetHiddenAllTime(Context context) {
-        confirm(context, YouTubeSettingsStrings.INSTANCE.getMorpheHideStatsHiddenAllResetTitle(), () -> {
+        confirm(context, YouTubeSettingsStrings.INSTANCE.getRevancedHideStatsHiddenAllResetTitle(), () -> {
             AisListSettings.aislistHideCountHome.reset();
             AisListSettings.aislistHideCountSearch.reset();
             AiSListFilter.resetHidesTracker();
@@ -95,7 +95,7 @@ public final class AiSListStats {
         if (cache != null && !cache.isBlank()) {
             return numbers().format(countHandles(cache));
         }
-        return (listsRequested() ? YouTubeSettingsStrings.INSTANCE.getMorpheHideAislistStatsChannelsLoadingSummary() : YouTubeSettingsStrings.INSTANCE.getMorpheHideAislistStatsChannelsDisabledSummary());
+        return (listsRequested() ? YouTubeSettingsStrings.INSTANCE.getRevancedHideAislistStatsChannelsLoadingSummary() : YouTubeSettingsStrings.INSTANCE.getRevancedHideAislistStatsChannelsDisabledSummary());
     }
 
     private static boolean listsRequested() {

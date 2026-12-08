@@ -56,8 +56,6 @@ import app.morphe.patches.music.video.playerresponse.addPlayerResponseMethodHook
 import app.morphe.patches.music.video.playerresponse.playerResponseMethodHookPatch
 import app.reseam.patch.after
 import app.reseam.patch.before
-import app.reseam.patch.classTarget
-import app.reseam.patch.method
 import app.reseam.patch.patch
 
 private val rows = SettingsRows()
@@ -65,13 +63,12 @@ private val rows = SettingsRows()
 @Suppress("unused")
 val albumMusicVideoPatch = patch(DISABLE_MUSIC_VIDEO_IN_ALBUM.title) {
     description(DISABLE_MUSIC_VIDEO_IN_ALBUM.summary)
-    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC.copy(
-        versions = COMPATIBILITY_YOUTUBE_MUSIC.versions - setOf("6.20.51", "7.25.53")
-    ))
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
     enabledByDefault(false)
 
     dependsOn(
         settingsPatch,
+        playAlbumSongsQueuePatch,
         sharedResourceIdPatch,
         videoInformationPatch,
         playerResponseMethodHookPatch,
@@ -102,21 +99,16 @@ val albumMusicVideoPatch = patch(DISABLE_MUSIC_VIDEO_IN_ALBUM.title) {
 
         // region patch for setOnClick / setOnLongClick listener
 
-        audioVideoSwitchSetOnClickListener.captureArgumentAs("view", 0).after {
-            AlbumMusicVideoPatch.setAudioVideoSwitchToggleOnLongClickListener(capture("view"))
-        }
-
-        val onClickListenerSynthetic = audioVideoSwitchSetOnClickListener
-            .previous { invokeDirect { name("<init>") } }
-            .callee()
-        classTarget("audioVideoSwitchOnClickListener class") {
-            requireNotNull(bytecode.findClass(onClickListenerSynthetic.owner))
-        }.method("onClick").before {
-            whenTrue(AlbumMusicVideoPatch.openMusic()) { returnVoid() }
-        }
+        audioVideoSwitchSetOnClickListener
+            .captureArgumentAs("view", 0)
+            .captureArgumentAs("listener", 1)
+            .after {
+                AlbumMusicVideoPatch.installAudioVideoSwitchListeners(capture("view"), capture("listener"))
+            }
 
         // endregion
 
+        rows.addSwitchPreference(CategoryType.MISC, "revanced_music_play_album_songs")
         rows.addSwitchPreference(CategoryType.MISC, "revanced_disable_music_video_in_album")
         rows.addListPreference(CategoryType.MISC, "revanced_disable_music_video_in_album_redirect_type")
 

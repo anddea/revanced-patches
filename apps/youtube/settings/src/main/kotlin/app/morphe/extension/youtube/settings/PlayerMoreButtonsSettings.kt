@@ -6,12 +6,12 @@ import app.reseam.patch.settings.toggle
 
 object PlayerMoreButtonsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val unlockQueue by
-        toggle(default = true, key = "morphe_unlock_queue", takesEffect = TakesEffect.IMMEDIATELY)
+        toggle(default = true, key = "revanced_unlock_queue", takesEffect = TakesEffect.IMMEDIATELY)
     val reloadVideo by
         toggle(
             default = false,
-            key = "morphe_reload_video",
+            key = "revanced_reload_video",
             takesEffect = TakesEffect.IMMEDIATELY,
-            icon = PreferenceIcons.icon("morphe_reload_video"),
+            icon = PreferenceIcons.icon("revanced_reload_video"),
         )
 }

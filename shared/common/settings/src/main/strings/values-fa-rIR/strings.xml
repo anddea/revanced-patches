@@ -49,55 +49,60 @@
     <string name="hide_fullscreen_ads_summary_on">"تبلیغات تمام‌صفحه پنهان هستند"</string>
     <string name="livestream_dvr">فعال‌سازی قابلیت DVR برای پخش زنده</string>
     <string name="livestream_dvr_summary">امکان جابه‌جایی در زمان (seeking) را در تمام پخش‌های زنده فراهم می‌کند، حتی در مواردی که به‌طور معمول این قابلیت را محدود کرده‌اند</string>
-    <string name="morphe_app_refresh_rate_default">"پیش‌فرض"</string>
-    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> فریم‌برثانیه"</string>
-    <string name="morphe_app_refresh_rate_title">"نرخ نوسازی برنامه"</string>
-    <string name="morphe_glass_menus_screen_title">منوهای شیشه‌ای</string>
-    <string name="morphe_hide_player_flyout_audio_track_not_available">"منوی «مسیر صوتی» پنهان است\n\nبرای نمایش منوی «مسیر صوتی»، «جعل جریان‌های ویدئویی» را به هر کلاینتی به‌جز «Android Studio» و «Android VR Downgraded» تغییر دهید"</string>
-    <string name="morphe_live_chat_translate_max_length_no_limit">"بدون محدودیت"</string>
-    <string name="morphe_oauth2_connection_failure_auth_error">"نمی‌توان به VR وارد شد: <xliff:g id="arg1">%1$s</xliff:g>"</string>
-    <string name="morphe_oauth2_connection_failure_auth_not_approved">"نمی‌توان به VR وارد شد؛ احراز هویت وب‌سایت تأیید نشد"</string>
-    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 موقتاً در دسترس نیست"</string>
-    <string name="morphe_oauth2_connection_failure_status">"OAuth2 موقتاً در دسترس نیست (وضعیت <xliff:g id="arg1">%1$d</xliff:g>)"</string>
-    <string name="morphe_oauth2_connection_failure_status_400">"ورود به \'Android VR\' منقضی شده است، دوباره سعی کنید به VR وارد شوید"</string>
-    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 موقتاً در دسترس نیست (مهلت API تمام شد)"</string>
-    <string name="morphe_oauth2_toast_invalid">"توکن ورود به VR نامعتبر است؛ دوباره به VR وارد شوید"</string>
-    <string name="morphe_oauth2_toast_reset">"از \'Android VR\' خارج شدید"</string>
-    <string name="morphe_playback_in_feeds_entry_off">"خاموش"</string>
-    <string name="morphe_settings_menu_filter_picker_empty">"برای پرکردن فهرست، یک‌بار صفحهٔ استاندارد تنظیمات برنامه را باز کنید"</string>
-    <string name="morphe_settings_menu_filter_screen_title">"فیلتر منوی تنظیمات"</string>
-    <string name="morphe_spoof_video_streams_no_clients_toast">"نتوانست هیچ جریان کلاینتی دریافت کند"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"برای استفاده از این قابلیت، \"کلاینت پیش‌فرض\" را به \"Android VR\" تغییر دهید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"کد فعال‌سازی: <xliff:g id="arg1">%1$s</xliff:g>\n\n۱. برای بازکردن وب‌سایت «اتصال دستگاه»، روی «بازکردن وب‌سایت» در زیر ضربه بزنید\n۲. کد فعال‌سازی نمایش‌داده‌شده در بالا را از کلیپ‌بورد جای‌گذاری کنید (یا آن را تایپ کنید)\n۳. اگر درخواست شد، به Google وارد شوید. اگر چند حساب دارید، این حساب YouTube را انتخاب کنید\n۴. روی «اجازهٔ دسترسی به YouTube VR» ضربه بزنید\n۵. پس از رسیدن به پیام «دستگاه متصل شد»، به این برنامه برگردید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"دستورالعمل‌ها"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ورود به \'Android VR\' می‌تواند مشکلات پخش را برای برخی کاربران برطرف کند\n\nبرای ورود، دکمهٔ ادامه را در زیر فشار دهید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"خروج از حساب"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"ورود به \'Android VR\'"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"احراز هویت ذخیره شد\n\n• تنظیمات RVX شما احراز هویت Android VR را وارد یا صادر نمی‌کنند\n• اگر این برنامه به مدت ۶ ماه استفاده نشود، Google این احراز هویت را حذف می‌کند\n• اگر گذرواژهٔ Google خود را تغییر دهید یا این دستگاه را از تنظیمات Google لغو ثبت کنید، باید دوباره وارد شوید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"ورود با موفقیت انجام شد"</string>
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"صدور کد فعال‌سازی ناموفق بود"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"اختیاری: برای پخش ویدیوها با حساب کاربری خود، به وب‌سایت YouTube وارد شوید. برای ادامه اینجا را لمس کنید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به «وب موبایل» تغییر دهید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"در حال حاضر به \'Mobile Web\' وارد شده‌اید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"«وب موبایل» ویدیوها را در حالت خروج از حساب یا ورود به وب‌سایت YouTube پخش می‌کند\n\n• در حالت ورود، ویدیوهایی که نیاز به حساب کاربری دارند، مانند ویدیوهای دارای محدودیت سنی، قابل پخش هستند\n• صفحه ورود گوگل در همین برنامه باز می‌شود\n• ورود تنها برای دریافت ویدیوهایی که پخش می‌کنید استفاده می‌شود\n• اطلاعات ورود فقط روی این دستگاه ذخیره می‌شود\n\nبرای ورود، دکمه ادامه در پایین را فشار دهید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"ورود به «وب موبایل»"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"ورود ذخیره شد\n\n• تنظیمات RVX شما، ورود به \"وب موبایل\" را وارد/خارج نخواهد کرد\n• اگر گوگل اتصال را قطع کند، ویدیوها تا زمانی که دوباره وارد شوید، در حالت خارج از حساب پخش می‌شوند\n• خارج شدن از حساب، این دستگاه را از وب‌سایت YouTube نیز خارج می‌کند"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"ورود به وب موبایل منقضی شده است، دوباره سعی کنید به \"وب موبایل\" وارد شوید"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"خروج از \"وب موبایل\" انجام شد"</string>
-    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" در دسترس نیست. برای ورود، آن را نصب یا فعال کنید"</string>
     <string name="replace_links_with_shortener">تغییر پیوندهای اشتراک‌گذاری به youtu.be</string>
     <string name="replace_links_with_shortener_summary">ویدئوها را مجبور می‌کند از قالب URL کوتاه‌شدهٔ \'youtu.be\' استفاده کنند</string>
     <string name="replace_music_links_with_youtube">تغییر پیوندهای اشتراک‌گذاری به youtube.com</string>
+    <string name="revanced_app_refresh_rate_default">"پیش‌فرض"</string>
+    <string name="revanced_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> فریم‌برثانیه"</string>
+    <string name="revanced_app_refresh_rate_title">"نرخ نوسازی برنامه"</string>
     <string name="revanced_debug_logs_clear_toast">"گزارش‌های اشکال‌زدایی پاک شدند"</string>
     <string name="revanced_debug_logs_copied_to_clipboard">"گزارش‌های اشکال‌زدایی کپی شدند"</string>
     <string name="revanced_debug_logs_disabled">"ثبت گزارش اشکال‌زدایی غیرفعال است"</string>
     <string name="revanced_debug_logs_failed_to_export">"صادرکردن گزارش‌های اشکال‌زدایی ناموفق بود: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_debug_logs_none_found">"هیچ گزارش اشکال‌زدایی پیدا نشد"</string>
+    <string name="revanced_glass_menus_screen_title">منوهای شیشه‌ای</string>
+    <string name="revanced_hide_player_flyout_audio_track_not_available">"منوی «مسیر صوتی» پنهان است\n\nبرای نمایش منوی «مسیر صوتی»، «جعل جریان‌های ویدئویی» را به هر کلاینتی به‌جز «Android Studio» و «Android VR Downgraded» تغییر دهید"</string>
     <string name="revanced_language">زبان RVX</string>
     <string name="revanced_language_default">زبان برنامه</string>
+    <string name="revanced_live_chat_translate_max_length_no_limit">"بدون محدودیت"</string>
+    <string name="revanced_oauth2_connection_failure_auth_error">"نمی‌توان به VR وارد شد: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_oauth2_connection_failure_auth_not_approved">"نمی‌توان به VR وارد شد؛ احراز هویت وب‌سایت تأیید نشد"</string>
+    <string name="revanced_oauth2_connection_failure_generic">"OAuth2 موقتاً در دسترس نیست"</string>
+    <string name="revanced_oauth2_connection_failure_status">"OAuth2 موقتاً در دسترس نیست (وضعیت <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="revanced_oauth2_connection_failure_status_400">"ورود به \'Android VR\' منقضی شده است، دوباره سعی کنید به VR وارد شوید"</string>
+    <string name="revanced_oauth2_connection_failure_timeout">"OAuth2 موقتاً در دسترس نیست (مهلت API تمام شد)"</string>
+    <string name="revanced_oauth2_toast_invalid">"توکن ورود به VR نامعتبر است؛ دوباره به VR وارد شوید"</string>
+    <string name="revanced_oauth2_toast_reset">"از \'Android VR\' خارج شدید"</string>
+    <string name="revanced_playback_in_feeds_entry_off">"خاموش"</string>
     <string name="revanced_settings_import_copy">"کپی"</string>
+    <string name="revanced_settings_menu_filter_picker_empty">"برای پرکردن فهرست، یک‌بار صفحهٔ استاندارد تنظیمات برنامه را باز کنید"</string>
+    <string name="revanced_settings_menu_filter_screen_title">"فیلتر منوی تنظیمات"</string>
     <string name="revanced_settings_reset">"بازنشانی"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_message">"%1$s چند بار پیاپی کار نکرد، اما %2$s کار کرد
+
+%2$s را کلاینت پیش‌فرض کنیم؟"</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_switch">تعویض</string>
+    <string name="revanced_spoof_video_streams_client_failing_dialog_title">کلاینت پیش‌فرض کار نمی‌کند</string>
+    <string name="revanced_spoof_video_streams_no_clients_toast">"نتوانست هیچ جریان کلاینتی دریافت کند"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary">"\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"برای استفاده از این قابلیت، \"کلاینت پیش‌فرض\" را به \"Android VR\" تغییر دهید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"کد فعال‌سازی: <xliff:g id="arg1">%1$s</xliff:g>\n\n۱. برای بازکردن وب‌سایت «اتصال دستگاه»، روی «بازکردن وب‌سایت» در زیر ضربه بزنید\n۲. کد فعال‌سازی نمایش‌داده‌شده در بالا را از کلیپ‌بورد جای‌گذاری کنید (یا آن را تایپ کنید)\n۳. اگر درخواست شد، به Google وارد شوید. اگر چند حساب دارید، این حساب YouTube را انتخاب کنید\n۴. روی «اجازهٔ دسترسی به YouTube VR» ضربه بزنید\n۵. پس از رسیدن به پیام «دستگاه متصل شد»، به این برنامه برگردید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"دستورالعمل‌ها"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ورود به \'Android VR\' می‌تواند مشکلات پخش را برای برخی کاربران برطرف کند\n\nبرای ورود، دکمهٔ ادامه را در زیر فشار دهید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_reset">"خروج از حساب"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_dialog_title">"ورود به \'Android VR\'"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_message">"احراز هویت ذخیره شد\n\n• تنظیمات RVX شما احراز هویت Android VR را وارد یا صادر نمی‌کنند\n• اگر این برنامه به مدت ۶ ماه استفاده نشود، Google این احراز هویت را حذف می‌کند\n• اگر گذرواژهٔ Google خود را تغییر دهید یا این دستگاه را از تنظیمات Google لغو ثبت کنید، باید دوباره وارد شوید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_success_dialog_title">"ورود با موفقیت انجام شد"</string>
+    <string name="revanced_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"صدور کد فعال‌سازی ناموفق بود"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary">"اختیاری: برای پخش ویدیوها با حساب کاربری خود، به وب‌سایت YouTube وارد شوید. برای ادامه اینجا را لمس کنید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_disabled">"برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به «وب موبایل» تغییر دهید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"در حال حاضر به \'Mobile Web\' وارد شده‌اید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"«وب موبایل» ویدیوها را در حالت خروج از حساب یا ورود به وب‌سایت YouTube پخش می‌کند\n\n• در حالت ورود، ویدیوهایی که نیاز به حساب کاربری دارند، مانند ویدیوهای دارای محدودیت سنی، قابل پخش هستند\n• صفحه ورود گوگل در همین برنامه باز می‌شود\n• ورود تنها برای دریافت ویدیوهایی که پخش می‌کنید استفاده می‌شود\n• اطلاعات ورود فقط روی این دستگاه ذخیره می‌شود\n\nبرای ورود، دکمه ادامه در پایین را فشار دهید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_dialog_title">"ورود به «وب موبایل»"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_success_dialog_message">"ورود ذخیره شد\n\n• تنظیمات RVX شما، ورود به \"وب موبایل\" را وارد/خارج نخواهد کرد\n• اگر گوگل اتصال را قطع کند، ویدیوها تا زمانی که دوباره وارد شوید، در حالت خارج از حساب پخش می‌شوند\n• خارج شدن از حساب، این دستگاه را از وب‌سایت YouTube نیز خارج می‌کند"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"ورود به وب موبایل منقضی شده است، دوباره سعی کنید به \"وب موبایل\" وارد شوید"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"خروج از \"وب موبایل\" انجام شد"</string>
+    <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" در دسترس نیست. برای ورود، آن را نصب یا فعال کنید"</string>
     <string name="sanitize_sharing_links">پاک‌سازی پیوندهای اشتراک‌گذاری</string>
     <string name="settings_disable_bold_icons">غیرفعال کردن آیکون‌های پررنگ</string>
     <string name="settings_disable_bold_icons_summary">آیکون‌ها پررنگ نیستند</string>

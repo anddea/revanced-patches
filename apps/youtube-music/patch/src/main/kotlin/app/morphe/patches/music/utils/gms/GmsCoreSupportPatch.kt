@@ -1,5 +1,7 @@
 package app.morphe.patches.music.utils.gms
 
+import app.reseam.gmscore.settings.GmsCoreSettings
+
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.reseam.patch.settings.section
 import app.morphe.patches.music.utils.settings.musicSettings
@@ -42,6 +44,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
                 misc,
                 misc.title,
                 YouTubeSharedSettings.spoofVideoStreams.copy(default = true),
+                GmsCoreSettings.googleSignIn,
                 BaseAppSettings.gmsCoreSettings,
                 BaseAppSettings.gmsShowDialog,
             ),
@@ -50,6 +53,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     executeBlock = { packageName, packageNameYouTube ->
         fixFileProviderAuthority(packageNameYouTube, packageName)
         allowCastingToAudioOnlyDevices()
+        fixCastRoutesAndQueue()
         searchDeviceFilesWithMediaProvider()
 
         GMSCORE_SUPPORT.markIncluded()

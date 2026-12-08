@@ -74,7 +74,7 @@ final class LyricsFieldsDialog {
     void show(String title, Runnable onSave, Runnable onReset) {
         Pair<Dialog, LinearLayout> pair = CustomDialog.create(context,
                 title, null, null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(), onSave,
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(), onSave,
                 () -> {},
                 MusicSettingsStrings.INSTANCE.getRevancedSettingsReset(), onReset,
                 true);

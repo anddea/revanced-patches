@@ -23,7 +23,7 @@ import app.morphe.extension.shared.utils.Utils;
  * Reads completed native downloads using Morphe's OfflineVideoExporter stream lookup.
  * MediaStore only contains exported files, not songs in YouTube Music's offline cache.
  */
-final class NativeDownloadStatus {
+public final class NativeDownloadStatus {
     private static final String DATABASE_PREFIX = "offline.";
     private static final String DATABASE_SUFFIX = ".db";
     /**
@@ -37,7 +37,7 @@ final class NativeDownloadStatus {
     private NativeDownloadStatus() {
     }
 
-    static boolean isDownloaded(String videoId) {
+    public static boolean isDownloaded(String videoId) {
         for (File database : getDatabases()) {
             try (SQLiteDatabase db = SQLiteDatabase.openDatabase(
                     database.getPath(), null, SQLiteDatabase.OPEN_READONLY)) {

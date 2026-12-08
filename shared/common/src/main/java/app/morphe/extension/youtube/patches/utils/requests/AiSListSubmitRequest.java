@@ -131,7 +131,7 @@ public final class AiSListSubmitRequest {
 
             final int responseCode = connection.getResponseCode();
             if (responseCode == HttpURLConnection.HTTP_OK) {
-                return YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitSuccess();
+                return YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitSuccess();
             }
 
             String error = readErrorResponse(connection);
@@ -139,14 +139,14 @@ public final class AiSListSubmitRequest {
                     + " response: " + error);
 
             return switch (responseCode) {
-                case HttpURLConnection.HTTP_CONFLICT -> YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailedConflict();
-                case HTTP_TOO_MANY_REQUESTS -> YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailedRateLimit();
-                case HttpURLConnection.HTTP_BAD_REQUEST -> YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailedRejected();
-                default -> YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailed();
+                case HttpURLConnection.HTTP_CONFLICT -> YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailedConflict();
+                case HTTP_TOO_MANY_REQUESTS -> YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailedRateLimit();
+                case HttpURLConnection.HTTP_BAD_REQUEST -> YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailedRejected();
+                default -> YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailed();
             };
         } catch (Exception ex) {
             Logger.printInfo(() -> "submit failed for channel: " + handle, ex);
-            return YouTubeSettingsStrings.INSTANCE.getMorpheAislistSubmitFailed();
+            return YouTubeSettingsStrings.INSTANCE.getRevancedAislistSubmitFailed();
         } finally {
             if (connection != null) connection.disconnect();
         }

@@ -20,7 +20,7 @@ import app.morphe.extension.shared.utils.Utils;
 public class OverrideYouTubeMusicButtonsPatch {
 
     private static final String YOUTUBE_MUSIC_PACKAGE_NAME = "com.google.android.apps.youtube.music";
-    private static final String HIJACK_FLAG = "morphe_hijacked";
+    private static final String HIJACK_FLAG = "revanced_hijacked";
 
     @Export
     public static Intent overrideSetPackage(Intent intent, String packageName) {
@@ -35,7 +35,7 @@ public class OverrideYouTubeMusicButtonsPatch {
         }
 
         if (YOUTUBE_MUSIC_PACKAGE_NAME.equals(packageName)) {
-            String target = GeneralOverrideButtonsSettings.morpheMusicPackageName.getValue().trim();
+            String target = GeneralOverrideButtonsSettings.revancedMusicPackageName.getValue().trim();
 
             if (Utils.isNotEmpty(target) && isAppInstalled(target)) {
                 PackageManager pm = Utils.getContext().getPackageManager();
@@ -71,7 +71,7 @@ public class OverrideYouTubeMusicButtonsPatch {
         String uriString = uri.toString();
         if (uriString.contains(YOUTUBE_MUSIC_PACKAGE_NAME) || uriString.contains("music.youtube.com")) {
 
-            String target = GeneralOverrideButtonsSettings.morpheMusicPackageName.getValue().trim();
+            String target = GeneralOverrideButtonsSettings.revancedMusicPackageName.getValue().trim();
             if (Utils.isNotEmpty(target) && isAppInstalled(target)) {
 
                 Uri musicUri = Uri.parse("https://music.youtube.com/");

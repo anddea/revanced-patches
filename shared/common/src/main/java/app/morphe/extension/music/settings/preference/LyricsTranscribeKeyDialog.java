@@ -56,7 +56,7 @@ public final class LyricsTranscribeKeyDialog {
         content.setOrientation(LinearLayout.VERTICAL);
 
         final TextView instruction = new TextView(context);
-        instruction.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeyDialogInstruction());
+        instruction.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeyDialogInstruction());
         instruction.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
         instruction.setTextColor(BaseThemeUtils.getAppForegroundColor());
         final LinearLayout.LayoutParams instructionParams = new LinearLayout.LayoutParams(
@@ -77,7 +77,7 @@ public final class LyricsTranscribeKeyDialog {
                 LinearLayout.LayoutParams.WRAP_CONTENT));
 
         final Button getKeyButton = CustomDialog.createButton(context, null,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicTokenDialogGetToken(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicTokenDialogGetToken(),
                 () -> ThemedInput.openInBrowser(context, DASHBOARD_URL, "QuickLRC dashboard button"),
                 false, false);
         final LinearLayout.LayoutParams getKeyParams = new LinearLayout.LayoutParams(
@@ -87,16 +87,16 @@ public final class LyricsTranscribeKeyDialog {
 
         final Pair<Dialog, LinearLayout> dialogPair = CustomDialog.create(
                 context,
-                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeyTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeyTitle(),
                 null,
                 null,
-                MusicSettingsStrings.INSTANCE.getMorpheSettingsSave(),
+                MusicSettingsStrings.INSTANCE.getRevancedSettingsSave(),
                 () -> {
                     final String key = keyInput.getText().toString().trim();
                     if (key.isEmpty()) {
                         // Saving nothing clears it, which is also what the reset button does.
                         LyricsSettings.lyricsTranscribeKey.reset();
-                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeyCleared());
+                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeyCleared());
                         return;
                     }
                     // Checked before storing: a key that the service refuses is worth learning
@@ -104,11 +104,11 @@ public final class LyricsTranscribeKeyDialog {
                     QuickLrcClient.checkKey(key, result -> {
                         if (result == QuickLrcClient.KeyCheck.REJECTED) {
                             Utils.showToastShort(
-                                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeyRejected());
+                                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeyRejected());
                             return;
                         }
                         LyricsSettings.lyricsTranscribeKey.setValue(key);
-                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeySaved());
+                        Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeySaved());
                         if (onSaved != null) {
                             onSaved.run();
                         }
@@ -119,7 +119,7 @@ public final class LyricsTranscribeKeyDialog {
                 () -> {
                     LyricsSettings.lyricsTranscribeKey.reset();
                     keyInput.setText("");
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeKeyCleared());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeKeyCleared());
                 },
                 false
         );

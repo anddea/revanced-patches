@@ -131,15 +131,14 @@ public class SpoofVideoStreamsPatch {
             String urlClient = uri.getQueryParameter("c");
             MediaHttpRequest requestToStart = request;
             byte[] body = request.patch_getBody();
-            if (body != null) {
-                // The other TV clients that use SABR are the same client on another device.
-                if (ClientType.TV_SABR.clientName.equals(urlClient)) {
-                    byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
-                    requestToStart = request.patch_withBodyAndHeaders(
-                            SabrRequestBody.replaceClientInfo(body, clientInfo), request.patch_getHeaders());
-                } else if (ClientType.MWEB.clientName.equals(urlClient)) {
-                    requestToStart = MwebStream.onMediaRequest(request, uri, body, callbacks, getLocaleOverride());
-                }
+            if (ClientType.MWEB.clientName.equals(urlClient)) {
+                // Website session payloads must not reach the general SABR debug logger.
+                return body == null ? request : MwebStream.onMediaRequest(request, uri, body, callbacks);
+            }
+            if (body != null && ClientType.TV_SABR.clientName.equals(urlClient)) {
+                byte[] clientInfo = SabrRequestBody.buildClientInfo(ClientType.TV_SABR, getLocaleOverride());
+                requestToStart = request.patch_withBodyAndHeaders(
+                        SabrRequestBody.replaceClientInfo(body, clientInfo), request.patch_getHeaders());
             }
 
             if (SabrMediaLogger.isEnabled()) {
@@ -218,10 +217,11 @@ public class SpoofVideoStreamsPatch {
     }
 
     public static void setClientsToUse(List<ClientType> availableClients, ClientType client) {
-        preferredClient = Objects.requireNonNull(client);
+        ClientType selected = MwebSiteSession.selectAvailable(Objects.requireNonNull(client), ClientType.VISIONOS_1_02);
+        preferredClient = selected;
 
         if (SPOOF_VIDEO_STREAMS) {
-            StreamOrDetailsDataRequest.setClientOrderToUse(availableClients, client);
+            StreamOrDetailsDataRequest.setClientOrderToUse(availableClients, selected);
 
             Utils.runOnBackgroundThread(StreamOrDetailsDataRequest::prepareClients);
         }
@@ -264,7 +264,7 @@ public class SpoofVideoStreamsPatch {
     @Export
     public static String audioTrackMenuUnavailable() {
         return spoofingToClientWithNoMultiAudioStreams()
-                ? SharedSettingsStrings.INSTANCE.getMorpheHidePlayerFlyoutAudioTrackNotAvailable()
+                ? SharedSettingsStrings.INSTANCE.getRevancedHidePlayerFlyoutAudioTrackNotAvailable()
                 : null;
     }
 
@@ -547,6 +547,7 @@ public class SpoofVideoStreamsPatch {
             }
 
             try {
+                if (!Utils.isInternetReachable()) return null;
                 StreamOrDetailsDataRequest request = StreamOrDetailsDataRequest.getOrFetchRequest(videoId);
                 var buffers = (StreamOrDetailsDataRequest.StreamData) request.getStreamDetails();
                 // The player chooses SABR from the client of the streams it is given for this video.
@@ -573,6 +574,7 @@ public class SpoofVideoStreamsPatch {
     @Nullable
     public static byte[] getPlayerConfig(String videoId, @Nullable byte[] appPlayerConfig) {
         if (OfflineStreamSource.isServing(videoId)) return appPlayerConfig;
+        if (SPOOF_VIDEO_STREAMS && !Utils.isInternetReachable()) return null;
         if (SPOOF_VIDEO_STREAMS) {
             try {
                 StreamOrDetailsDataRequest request = StreamOrDetailsDataRequest.getStreamRequestForVideoId(videoId);

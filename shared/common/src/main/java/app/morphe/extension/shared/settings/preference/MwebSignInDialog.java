@@ -81,8 +81,8 @@ public final class MwebSignInDialog {
      */
     @Export
     public static String summary() {
-        if (!isEnabled()) return SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebAboutSummaryDisabled();
-        return (MwebSignIn.isSignedIn() ? SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebAboutSummarySignedIn() : SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebAboutSummary());
+        if (!isEnabled()) return SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebAboutSummaryDisabled();
+        return (MwebSignIn.isSignedIn() ? SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebAboutSummarySignedIn() : SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebAboutSummary());
     }
 
     @Export
@@ -96,13 +96,13 @@ public final class MwebSignInDialog {
         CustomDialog.create(
                 context,
                 // Title.
-                (signedIn ? SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebAboutSummarySignedIn() : SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebDialogTitle()),
+                (signedIn ? SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebAboutSummarySignedIn() : SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebDialogTitle()),
                 // Message.
-                BulletPoints.format((signedIn ? SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebSuccessDialogMessage() : SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebDialogNotSignedInMessage())),
+                BulletPoints.format((signedIn ? SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebSuccessDialogMessage() : SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebDialogNotSignedInMessage())),
                 // No EditText.
                 null,
                 // OK button text.
-                (signedIn ? SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrDialogReset() : SharedSettingsStrings.INSTANCE.getGmsCoreDialogContinueText()),
+                (signedIn ? SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrDialogReset() : SharedSettingsStrings.INSTANCE.getGmsCoreDialogContinueText()),
                 // OK button action.
                 signedIn
                         ? MwebSignIn::signOut
@@ -148,7 +148,7 @@ public final class MwebSignInDialog {
         } catch (Exception ex) {
             // WebView is missing or disabled.
             Logger.printException(() -> "Could not create the sign in WebView", ex);
-            Utils.showToastLong(SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebToastWebviewMissing());
+            Utils.showToastLong(SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebToastWebviewMissing());
             return;
         }
 
@@ -272,10 +272,10 @@ public final class MwebSignInDialog {
         CustomDialog.create(
                 context,
                 // Title.
-                SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle(),
+                SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInAndroidVrSuccessDialogTitle(),
                 // Message.
                 BulletPoints.format(
-                        SharedSettingsStrings.INSTANCE.getMorpheSpoofVideoStreamsSignInMwebSuccessDialogMessage()
+                        SharedSettingsStrings.INSTANCE.getRevancedSpoofVideoStreamsSignInMwebSuccessDialogMessage()
                 ),
                 // No EditText.
                 null,

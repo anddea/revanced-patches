@@ -35,8 +35,8 @@ internal val pictureinPictureButtonResourcePatch = patch {
         resources.copyResources(
             "youtube/pictureinpicturebutton",
             "drawable",
-            "morphe_pip_button.xml",
-            "morphe_pip_button_bold.xml",
+            "revanced_pip_button.xml",
+            "revanced_pip_button_bold.xml",
         )
 
         rows.addPreference(
@@ -81,8 +81,8 @@ val pictureinPictureButtonPatch = patch(PICTURE_IN_PICTURE_BUTTON.title) {
     afterDependents {
         addTopControl(
             "youtube/pictureinpicturebutton",
-            "@+id/morphe_pip_button",
-            "@+id/morphe_pip_button",
+            "@+id/revanced_pip_button",
+            "@+id/revanced_pip_button",
         )
     }
 }

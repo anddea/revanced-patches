@@ -94,7 +94,7 @@ public final class ShortsDownloadButton {
                 return nextButtonIndex;
             }
 
-            String text = YouTubeSettingsStrings.INSTANCE.getMorpheShortsDownloadFlyoutTitle();
+            String text = YouTubeSettingsStrings.INSTANCE.getRevancedShortsDownloadFlyoutTitle();
             // The menus leave out the download item of the app when its text is hidden
             // by "Hide feed flyout menu", so this item is left out as well.
             if (FeedFlyoutMenuSettings.hideFeedFlyoutMenu.getValue()

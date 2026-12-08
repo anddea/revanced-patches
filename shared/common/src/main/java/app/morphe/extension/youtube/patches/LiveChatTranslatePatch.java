@@ -276,7 +276,7 @@ public final class LiveChatTranslatePatch {
         @Override
         public void onClick(@NonNull View widget) {
             Utils.setClipboard(message);
-            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getMorpheLiveChatTranslateCopied());
+            Utils.showToastShort(YouTubeSettingsStrings.INSTANCE.getRevancedLiveChatTranslateCopied());
         }
 
         @Override

@@ -57,7 +57,7 @@ public final class MusicGlassMiniplayerDialog extends SeekBarsPreviewDialog {
 
     @Export
     public static void show(Context context) {
-        new MusicGlassMiniplayerDialog().show(context, MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassStyleTitle());
+        new MusicGlassMiniplayerDialog().show(context, MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassStyleTitle());
     }
 
     @Override
@@ -68,11 +68,11 @@ public final class MusicGlassMiniplayerDialog extends SeekBarsPreviewDialog {
     @Override
     protected String[] getTitles() {
         return new String[]{
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassCornerRadiusTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassArtworkPaddingTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassRimTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassOpacityTitle(),
-                MusicSettingsStrings.INSTANCE.getMorpheMusicMiniplayerGlassBottomSpacingTitle()
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassCornerRadiusTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassArtworkPaddingTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassRimTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassOpacityTitle(),
+                MusicSettingsStrings.INSTANCE.getRevancedMusicMiniplayerGlassBottomSpacingTitle()
         };
     }
 

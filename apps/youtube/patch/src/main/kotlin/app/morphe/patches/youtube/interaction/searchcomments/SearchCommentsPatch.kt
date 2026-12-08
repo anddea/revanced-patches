@@ -9,11 +9,9 @@ package app.morphe.patches.youtube.interaction.searchcomments
 
 import app.morphe.extension.youtube.patches.components.bindings.CommentsSearchFilter
 import app.morphe.extension.youtube.patches.components.bindings.SectionListAccess
-import app.morphe.patches.shared.addInMorpheOrder
 import app.morphe.patches.shared.copyResources
 import app.morphe.patches.shared.litho.addLithoFilter
 import app.morphe.patches.shared.mapping.resourceMappingPatch
-import app.morphe.patches.shared.morpheOrderPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.utils.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.utils.extension.sharedExtensionPatch
@@ -28,10 +26,11 @@ import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.reseam.patch.after
 import app.reseam.patch.before
+import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.field
 import app.reseam.patch.patch
-import app.reseam.patch.points
+import app.reseam.patch.point
 
 private val rows = SettingsRows()
 
@@ -40,10 +39,10 @@ internal val searchCommentsResourcesPatch = patch {
         resources.copyResources(
             "searchcomments",
             "drawable",
-            "morphe_search_comments_button.xml",
-            "morphe_search_comments_button_active.xml",
-            "morphe_search_comments_button_bold.xml",
-            "morphe_search_comments_button_active_bold.xml"
+            "revanced_search_comments_button.xml",
+            "revanced_search_comments_button_active.xml",
+            "revanced_search_comments_button_bold.xml",
+            "revanced_search_comments_button_active_bold.xml"
         )
     }
 }
@@ -52,7 +51,6 @@ internal val searchCommentsResourcesPatch = patch {
 val searchCommentsPatch = patch(SEARCH_COMMENTS.title) {
     description(SEARCH_COMMENTS.summary)
     dependsOn(
-        morpheOrderPatch,
         sharedExtensionPatch,
         resourceMappingPatch,
         settingsPatch,
@@ -78,13 +76,10 @@ val searchCommentsPatch = patch(SEARCH_COMMENTS.title) {
 
         addLithoFilter(CommentsSearchFilter.descriptor)
 
-        // The search button is added next to the close button of the comments panel.
-        addInMorpheOrder(PanelSubheaderFingerprint, CommentsSearchFilter.onPanelSubheaderShown, prepends = true) {
-            PanelSubheaderFingerprint.points { invokeVirtual { name("removeAllViews") } }.all.last()
-                .next { invokeVirtual { name("setVisibility") } }
-                .captureArgumentAs("subheader", 0)
-                .after { CommentsSearchFilter.onPanelSubheaderShown(capture("subheader")) }
-        }
+        // Lavin: every panel binds its close button, including Shorts without a subheader.
+        PanelSubheaderCloseButtonLookup.next { opcode(Opcode.MOVE_RESULT_OBJECT) }
+            .captureAs("closeButton", "Landroid/view/View;")
+            .after { CommentsSearchFilter.onPanelHeaderBound(capture("closeButton")) }
 
         // The comments are reloaded after a search, as when the sort order is changed,
         // so the search applies to all of them.

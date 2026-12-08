@@ -91,7 +91,7 @@ public class DrawableColorPatch {
     public static final String DEFAULT_DARK_THEME_CUSTOM_COLOR = "#FF000000";
     public static final String DEFAULT_NOTIFICATION_DOT_COLOR = "#FFFF0000";
 
-    private static final String SPLASH_THEME_PREFIX = "morphe_theme_splash_";
+    private static final String SPLASH_THEME_PREFIX = "revanced_theme_splash_";
     private static final String SPLASH_THEME_NO_ICON_SUFFIX = "_no_icon";
     private static final int PRECOMPILED_THEME_QUALIFIER_BASE = 801;
     private static final String[] PRECOMPILED_DARK_THEME_KEYS = {
@@ -466,20 +466,20 @@ public class DrawableColorPatch {
          * Runtime colors added by the patch, in the order of {@link #STOCK_DARK_THEME_COLORS}.
          */
         private static final String[] RUNTIME_COLOR_NAMES = {
-                "morphe_runtime_dark_theme_black0",
-                "morphe_runtime_dark_theme_black1",
-                "morphe_runtime_dark_theme_black1_opacity95",
-                "morphe_runtime_dark_theme_black1_opacity98",
-                "morphe_runtime_dark_theme_black2",
-                "morphe_runtime_dark_theme_black3",
-                "morphe_runtime_dark_theme_black4",
-                "morphe_runtime_dark_theme_black_pure",
-                "morphe_runtime_dark_theme_black_pure_opacity80",
-                "morphe_runtime_dark_theme_status_bar_background_dark",
-                "morphe_runtime_dark_theme_ytm_color_grey_11",
-                "morphe_runtime_dark_theme_ytm_color_grey_12",
-                "morphe_runtime_dark_theme_material_grey_800",
-                "morphe_runtime_dark_theme_material_grey_850",
+                "revanced_runtime_dark_theme_black0",
+                "revanced_runtime_dark_theme_black1",
+                "revanced_runtime_dark_theme_black1_opacity95",
+                "revanced_runtime_dark_theme_black1_opacity98",
+                "revanced_runtime_dark_theme_black2",
+                "revanced_runtime_dark_theme_black3",
+                "revanced_runtime_dark_theme_black4",
+                "revanced_runtime_dark_theme_black_pure",
+                "revanced_runtime_dark_theme_black_pure_opacity80",
+                "revanced_runtime_dark_theme_status_bar_background_dark",
+                "revanced_runtime_dark_theme_ytm_color_grey_11",
+                "revanced_runtime_dark_theme_ytm_color_grey_12",
+                "revanced_runtime_dark_theme_material_grey_800",
+                "revanced_runtime_dark_theme_material_grey_850",
         };
 
         private static final short RES_STRING_POOL_TYPE = 0x0001;

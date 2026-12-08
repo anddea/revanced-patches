@@ -11,6 +11,12 @@ import app.reseam.patch.settings.number
 import app.reseam.patch.settings.toggle
 
 object MiscellaneousSettings : SettingsGroup(YouTubeSettingsStrings) {
+    val clearCacheOnStartup by
+        toggle(
+            default = false,
+            key = "rvx_clear_cache_on_startup",
+            icon = PreferenceIcons.icon("rvx_clear_cache_on_startup"),
+        )
     val backButtonAlwaysExitsFeed by
         toggle(
             default = true,
@@ -20,8 +26,8 @@ object MiscellaneousSettings : SettingsGroup(YouTubeSettingsStrings) {
     val disableScrollingSpeed by
         toggle(
             default = true,
-            key = "morphe_disable_scrolling_speed_limit",
-            icon = PreferenceIcons.icon("morphe_disable_scrolling_speed_limit"),
+            key = "revanced_disable_scrolling_speed_limit",
+            icon = PreferenceIcons.icon("revanced_disable_scrolling_speed_limit"),
         )
     val autoPauseOnLock by
         choice(
@@ -32,7 +38,7 @@ object MiscellaneousSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("ALWAYS", YouTubeSettingsStrings.autoPauseOnLockAlways),
                     Choice("EXCEPT_WIRELESS_AUDIO", YouTubeSettingsStrings.autoPauseOnLockExceptWirelessAudio),
                 ),
-            key = "morphe_auto_pause_on_screen_lock",
+            key = "revanced_auto_pause_on_screen_lock",
             takesEffect = TakesEffect.IMMEDIATELY,
             icon = PreferenceIcons.icon("revanced_disable_resuming_miniplayer"),
         )
@@ -74,7 +80,7 @@ object MiscellaneousSettings : SettingsGroup(YouTubeSettingsStrings) {
         key = "revanced_debug_export_logs_to_file",
         icon = PreferenceIcons.icon("revanced_debug_export_logs_to_file"),
     )
-    val debugSavedPushNotifications by action(key = "morphe_debug_saved_push_notifications")
+    val debugSavedPushNotifications by action(key = "revanced_debug_saved_push_notifications")
     val watchHistoryAbout by note(key = "revanced_watch_history_about")
     val appName by note(key = "revanced_app_name")
     val appVersion by note(key = "revanced_app_version")

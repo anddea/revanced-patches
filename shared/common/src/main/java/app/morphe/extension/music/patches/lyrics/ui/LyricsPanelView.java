@@ -158,15 +158,15 @@ public final class LyricsPanelView extends FrameLayout
     private static final String APP_TRANSLATE_ICON = "yt_outline_experimental_translate_vd_theme_24";
 
     /** Shows the pronunciation above each line, which the app's own romanize icon does. */
-    private static final String APP_ROMANIZE_ICON = "morphe_yt_romanize";
+    private static final String APP_ROMANIZE_ICON = "revanced_yt_romanize";
 
     /** Own icon, because the app ships no crosshair icon of its own. */
-    private static final String APP_TARGET_ICON = "morphe_yt_crosshair";
+    private static final String APP_TARGET_ICON = "revanced_yt_crosshair";
 
     private static final String REFRESH_ICON = "ic_mtrl_arrow_circle";
 
     /** Own icon, because the app ships no copy icon of its own. */
-    private static final String COPY_ICON = "morphe_yt_copy_bold";
+    private static final String COPY_ICON = "revanced_yt_copy_bold";
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updateTranslateLabelRunnable = this::updateTranslateLabel;
@@ -549,7 +549,7 @@ public final class LyricsPanelView extends FrameLayout
                         .getSystemService(Context.CLIPBOARD_SERVICE);
                 if (clipboard != null) {
                     clipboard.setPrimaryClip(ClipData.newPlainText("songwriters", text.toString()));
-                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCopied());
+                    Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCopied());
                 }
             }
             return true;
@@ -707,7 +707,7 @@ public final class LyricsPanelView extends FrameLayout
         addView(buttonRow, buttonRowParams);
         jumpToCurrentView = new TextView(context);
         applyButtonStyle(jumpToCurrentView, APP_TARGET_ICON);
-        jumpToCurrentView.setContentDescription(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCurrent());
+        jumpToCurrentView.setContentDescription(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCurrent());
         jumpToCurrentView.setVisibility(GONE);
         jumpToCurrentView.setAlpha(0f);
         jumpToCurrentView.setElevation(Dim.dp(8));
@@ -941,7 +941,7 @@ public final class LyricsPanelView extends FrameLayout
         }
         String videoId = manager.skipSegmentsVideoId();
         if (videoId == null) {
-            toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSbNoVideo());
+            toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSbNoVideo());
             return;
         }
         sbRecording = true;
@@ -1133,7 +1133,7 @@ public final class LyricsPanelView extends FrameLayout
                         if (refreshInProgress) {
                             refreshInProgress = false;
                             flashButtonLabel(refreshView,
-                                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRefreshed(),
+                                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRefreshed(),
                                     refreshLabelResetRunnable, 1500);
                         }
                     }
@@ -2166,7 +2166,7 @@ public final class LyricsPanelView extends FrameLayout
             if (clipboard != null) {
                 clipboard.setPrimaryClip(
                         ClipData.newPlainText("lyric_line", textToCopy));
-                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCopied());
+                Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCopied());
             }
             return true;
         });
@@ -2653,7 +2653,7 @@ public final class LyricsPanelView extends FrameLayout
         if (songwriters != null) creditInputs.addAll(songwriters);
         if (credits != null) creditInputs.addAll(credits);
         if (hasAbout) creditInputs.add(about);
-        if (invitesContribution) creditInputs.add(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsContributeCredit());
+        if (invitesContribution) creditInputs.add(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsContributeCredit());
 
         if (!creditInputs.isEmpty()) {
             creditView.setText(formatSongwritersSpannable(creditInputs));
@@ -2843,7 +2843,7 @@ public final class LyricsPanelView extends FrameLayout
             LyricsSettings.lyricsTranslateOnly.setValue(false);
             translateInProgress = true;
             final int requestId = ++translateRequestId;
-            setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslating(), true);
+            setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslating(), true);
 
             LyricsTranslator.translate(track, current, current.providerName(),
                     (lines, fromGoogle, fromAI, model, skipped) -> {
@@ -2864,12 +2864,12 @@ public final class LyricsPanelView extends FrameLayout
                             translatedAiModel = model;
                         }
                         if (lines == null && !skipped) {
-                            toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateFailed());
+                            toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateFailed());
                         }
                         showLyrics(current);
                         if (translatedLines != null) {
                             flashButtonLabel(translateView,
-                                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateHide(),
+                                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateHide(),
                                     updateTranslateLabelRunnable, 3000);
                         }
                     });
@@ -2937,7 +2937,7 @@ public final class LyricsPanelView extends FrameLayout
                 applyOnlyModeState();
                 showLyrics(current);
                 flashButtonLabel(translateView,
-                        MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateOnly(),
+                        MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateOnly(),
                         updateTranslateLabelRunnable, 3000);
                 return;
             }
@@ -2977,7 +2977,7 @@ public final class LyricsPanelView extends FrameLayout
         cancelNormalTranslate();
         translateInProgress = true;
         final int requestId = ++translateRequestId;
-        setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslating(), true);
+        setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslating(), true);
 
         LyricsTranslator.translate(track, current, current.providerName(),
                 (lines, fromGoogle, fromAI, model, skipped) -> {
@@ -2999,7 +2999,7 @@ public final class LyricsPanelView extends FrameLayout
                     if (translatedLines == null) {
                         // Nothing to translate is not a failure.
                         if (!skipped) {
-                            toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateFailed());
+                            toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateFailed());
                         }
                         fallBackFromDualMode(false);
                         return;
@@ -3007,7 +3007,7 @@ public final class LyricsPanelView extends FrameLayout
                     if (!asOnly) {
                         showLyrics(current);
                         flashButtonLabel(translateView,
-                                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateHide(),
+                                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateHide(),
                                 updateTranslateLabelRunnable, 3000);
                         return;
                     }
@@ -3023,7 +3023,7 @@ public final class LyricsPanelView extends FrameLayout
                         return;
                     }
                     flashButtonLabel(translateView,
-                            MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateOnly(),
+                            MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateOnly(),
                             updateTranslateLabelRunnable, 3000);
                 });
     }
@@ -3033,7 +3033,7 @@ public final class LyricsPanelView extends FrameLayout
         LyricsSettings.lyricsTranslateOnly.setValue(false);
         translateInProgress = true;
         final int requestId = ++translateRequestId;
-        setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslating(), true);
+        setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslating(), true);
 
         LyricsTranslator.translate(track, current, current.providerName(),
                 (lines, fromGoogle, fromAI, model, skipped) -> {
@@ -3054,12 +3054,12 @@ public final class LyricsPanelView extends FrameLayout
                         translatedAiModel = model;
                     }
                     if (lines == null && !skipped) {
-                        toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateFailed());
+                        toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateFailed());
                     }
                     showLyrics(current);
                     if (translatedLines != null) {
                         flashButtonLabel(translateView,
-                                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslateHide(),
+                                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslateHide(),
                                 updateTranslateLabelRunnable, 3000);
                     }
                 });
@@ -3185,10 +3185,10 @@ public final class LyricsPanelView extends FrameLayout
         updateRomanizeLabel();
         // A survivor still fetching puts its loading text back.
         if (translateInProgress) {
-            setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranslating(), true);
+            setButtonLabel(translateView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranslating(), true);
         }
         if (romanizeInProgress) {
-            setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizing(), true);
+            setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizing(), true);
         }
     }
 
@@ -3520,8 +3520,8 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
             clipboard.setPrimaryClip(ClipData.newPlainText("lyrics", text.toString()));
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCopied());
-            setButtonLabel(copyView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsCopied(), true);
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCopied());
+            setButtonLabel(copyView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsCopied(), true);
             handler.postDelayed(() -> setButtonLabel(copyView, null, false), 1500);
         } catch (Exception ex) {
             Logger.printException(() -> "onCopyClicked failure", ex);
@@ -3568,7 +3568,7 @@ public final class LyricsPanelView extends FrameLayout
                         }
                         Utils.showToastShort("Saved to " + savedPath);
                         if (copyView != null) {
-                            setButtonLabel(copyView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsSaved(), true);
+                            setButtonLabel(copyView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsSaved(), true);
                             handler.postDelayed(() -> setButtonLabel(copyView, null, false), 1500);
                         }
                     });
@@ -3649,7 +3649,7 @@ public final class LyricsPanelView extends FrameLayout
             LyricsSettings.lyricsRomanizeOnly.setValue(false);
             romanizeInProgress = true;
             final int requestId = ++romanizeRequestId;
-            setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizing(), true);
+            setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizing(), true);
 
             LyricsRomanizer.romanize(track, target, target.providerName(),
                     (lines, fromGoogle, fromAI, model, perWord, localDictionary, fromEmbedded, skipped) -> {
@@ -3676,7 +3676,7 @@ public final class LyricsPanelView extends FrameLayout
                         // whole-line side came back empty would blank the line with nothing said.
                         perWordRomaji = perWord;
                         if (!romaOk && !perWord && !skipped) {
-                            toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeFailed());
+                            toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeFailed());
                         }
                         if (appliedRubyLanguage == null) {
                             applyRuby();
@@ -3685,7 +3685,7 @@ public final class LyricsPanelView extends FrameLayout
                         }
                         if (romaOk) {
                             flashButtonLabel(romanizeView,
-                                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeHide(),
+                                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeHide(),
                                     updateRomanizeLabelRunnable, 3000);
                         }
                     });
@@ -3746,7 +3746,7 @@ public final class LyricsPanelView extends FrameLayout
                 applyOnlyModeState();
                 showLyrics(current);
                 flashButtonLabel(romanizeView,
-                        MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeOnly(),
+                        MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeOnly(),
                         updateRomanizeLabelRunnable, 3000);
                 return;
             }
@@ -3786,7 +3786,7 @@ public final class LyricsPanelView extends FrameLayout
         cancelNormalRomanize();
         romanizeInProgress = true;
         final int requestId = ++romanizeRequestId;
-        setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizing(), true);
+        setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizing(), true);
 
         LyricsRomanizer.romanize(track, current, current.providerName(),
                 (lines, fromGoogle, fromAI, model, perWord, localDictionary, fromEmbedded, skipped) -> {
@@ -3811,7 +3811,7 @@ public final class LyricsPanelView extends FrameLayout
                     if (!romaOk && !perWord) {
                         // Nothing to romanize is not a failure.
                         if (!skipped) {
-                            toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeFailed());
+                            toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeFailed());
                         }
                         fallBackFromDualMode(true);
                         return;
@@ -3825,7 +3825,7 @@ public final class LyricsPanelView extends FrameLayout
                         }
                         if (romaOk) {
                             flashButtonLabel(romanizeView,
-                                    MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeHide(),
+                                    MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeHide(),
                                     updateRomanizeLabelRunnable, 3000);
                         }
                         return;
@@ -3847,7 +3847,7 @@ public final class LyricsPanelView extends FrameLayout
                         return;
                     }
                     flashButtonLabel(romanizeView,
-                            MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeOnly(),
+                            MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeOnly(),
                             updateRomanizeLabelRunnable, 3000);
                 });
     }
@@ -3857,7 +3857,7 @@ public final class LyricsPanelView extends FrameLayout
         LyricsSettings.lyricsRomanizeOnly.setValue(false);
         romanizeInProgress = true;
         final int requestId = ++romanizeRequestId;
-        setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizing(), true);
+        setButtonLabel(romanizeView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizing(), true);
 
         LyricsRomanizer.romanize(track, current, current.providerName(),
                 (lines, fromGoogle, fromAI, model, perWord, localDictionary, fromEmbedded, skipped) -> {
@@ -3884,7 +3884,7 @@ public final class LyricsPanelView extends FrameLayout
                     // whole-line side came back empty would blank the line with nothing said.
                     perWordRomaji = perWord;
                     if (!romaOk && !perWord && !skipped) {
-                        toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeFailed());
+                        toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeFailed());
                     }
                     if (appliedRubyLanguage == null) {
                         // Ruby follows the romanization, so make sure it is on for this reading.
@@ -3894,7 +3894,7 @@ public final class LyricsPanelView extends FrameLayout
                     }
                     if (romaOk) {
                         flashButtonLabel(romanizeView,
-                                MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRomanizeHide(),
+                                MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRomanizeHide(),
                                 updateRomanizeLabelRunnable, 3000);
                     }
                 });
@@ -3954,7 +3954,7 @@ public final class LyricsPanelView extends FrameLayout
             return;
         }
         refreshInProgress = true;
-        setButtonLabel(refreshView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRefreshing(), true);
+        setButtonLabel(refreshView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRefreshing(), true);
         LyricsManager.getInstance().fetchNextCandidate();
     }
 
@@ -3983,7 +3983,7 @@ public final class LyricsPanelView extends FrameLayout
         if (track == null) {
             return false;
         }
-        transcribePromptView.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribePrompt());
+        transcribePromptView.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribePrompt());
         transcribePromptView.setVisibility(VISIBLE);
         progressBar.setVisibility(GONE);
         return true;
@@ -4044,7 +4044,7 @@ public final class LyricsPanelView extends FrameLayout
         pendingAlignment = null;
         pendingAlignmentTrack = null;
         if (announce) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeCancelled());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeCancelled());
         }
         updateTranscribeAffordances();
     }
@@ -4055,7 +4055,7 @@ public final class LyricsPanelView extends FrameLayout
         TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
         String videoId = VideoInformation.getVideoId();
         if (track == null || videoId == null || videoId.isEmpty()) {
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeLocalUnsupported());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeLocalUnsupported());
             return;
         }
         if (!QuickLrcClient.isConfigured()) {
@@ -4075,13 +4075,13 @@ public final class LyricsPanelView extends FrameLayout
                     transcribeBusy = false;
                     if (failure != null) {
                         if (failure != QuickLrcClient.Failure.CANCELLED) {
-                            toastError((failure == QuickLrcClient.Failure.OUT_OF_CREDITS ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeOutOfCredits() : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeFailed()));
+                            toastError((failure == QuickLrcClient.Failure.OUT_OF_CREDITS ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeOutOfCredits() : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeFailed()));
                         }
                         updateTranscribeAffordances();
                         return;
                     }
                     if (result == null) {
-                        toastError(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeFailed());
+                        toastError(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeFailed());
                         updateTranscribeAffordances();
                         return;
                     }
@@ -4118,7 +4118,7 @@ public final class LyricsPanelView extends FrameLayout
         TrackInfo current = LyricsManager.getInstance().getCurrentTrack();
         if (track != null && current != null && !track.equals(current)) {
             // The track moved on while the answer was on its way, so it belongs to neither.
-            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeCancelled());
+            Utils.showToastShort(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeCancelled());
             updateTranscribeAffordances();
             return;
         }
@@ -4130,17 +4130,17 @@ public final class LyricsPanelView extends FrameLayout
     private void updateTranscribeAffordances() {
         final boolean running = transcribeBusy || QuickLrcClient.isRunning();
         if (transcribePromptView.getVisibility() == VISIBLE) {
-            transcribePromptView.setText((running ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeWorking() : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribePrompt()));
+            transcribePromptView.setText((running ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeWorking() : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribePrompt()));
         }
         // A pending result is offered in the search dialog; taking this tap instead made the
         // button read as dead.
         TextView alignButton = dialogAlignButton;
         if (alignButton != null) {
             alignButton.setText(pendingAlignment != null
-                    ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeApplyAlign()
+                    ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeApplyAlign()
                     : running
-                      ? MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeAligning()
-                      : MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsTranscribeAlign());
+                      ? MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeAligning()
+                      : MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsTranscribeAlign());
         }
         updateSectionButton();
     }
@@ -4153,11 +4153,11 @@ public final class LyricsPanelView extends FrameLayout
         }
         LyricsManager manager = LyricsManager.getInstance();
         if (manager.hasPendingSections()) {
-            button.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiSectionApply());
+            button.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiSectionApply());
         } else if (manager.isSectionDetecting()) {
-            button.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsAiSectionDetecting());
+            button.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsAiSectionDetecting());
         } else {
-            button.setText(MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsUseAiSectionTitle());
+            button.setText(MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsUseAiSectionTitle());
         }
     }
 
@@ -4196,7 +4196,7 @@ public final class LyricsPanelView extends FrameLayout
     @Override
     public void onConfirmSearch(String title, String artist, boolean defaultTerms) {
         refreshInProgress = true;
-        setButtonLabel(refreshView, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsRefreshing(), true);
+        setButtonLabel(refreshView, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsRefreshing(), true);
         LyricsManager.getInstance().searchWithCustomQuery(title, artist, defaultTerms);
     }
 
@@ -5985,7 +5985,7 @@ public final class LyricsPanelView extends FrameLayout
             pill.setScaleX(0.8f);
             pill.animate().alpha(1f).scaleX(1f)
                     .setDuration(BUTTON_STATE_FADE_MILLISECONDS).start();
-            flashButtonLabel(pill, MusicSettingsStrings.INSTANCE.getMorpheMusicLyricsDualOnly(),
+            flashButtonLabel(pill, MusicSettingsStrings.INSTANCE.getRevancedMusicLyricsDualOnly(),
                     this::settleDualPill, 3000);
         }, BUTTON_STATE_FADE_MILLISECONDS);
     }
@@ -6270,7 +6270,7 @@ public final class LyricsPanelView extends FrameLayout
 
         List<String> finalLines = new ArrayList<>();
         if (!writerNames.isEmpty()) {
-            finalLines.add(MusicSettingsStrings.INSTANCE.morpheMusicLyricsWrittenBy(String.join(", ", writerNames)));
+            finalLines.add(MusicSettingsStrings.INSTANCE.revancedMusicLyricsWrittenBy(String.join(", ", writerNames)));
         }
         finalLines.addAll(otherLines);
 

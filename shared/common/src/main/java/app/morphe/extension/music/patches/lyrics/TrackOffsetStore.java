@@ -29,7 +29,7 @@ import java.util.List;
  */
 public final class TrackOffsetStore {
 
-    private static final String PREFERENCES_NAME = "morphe_lyrics_offsets";
+    private static final String PREFERENCES_NAME = "revanced_lyrics_offsets";
 
     /** SharedPreferences never evicts, so entries are capped and the oldest go first. */
     private static final int MAX_ENTRIES = 1000;

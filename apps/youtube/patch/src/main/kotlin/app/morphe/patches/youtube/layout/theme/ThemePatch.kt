@@ -90,19 +90,18 @@ private val STATIC_WHITE_ATTRIBUTE_NAMES = setOf(
 /** Value of 'android.R.color.white'. A public id of the framework never changes. */
 private const val ANDROID_WHITE_COLOR_ID = 0x106000B
 
-private const val RUNTIME_LIGHT_THEME_COLOR = "morphe_runtime_light_theme_color"
-private const val RUNTIME_LIGHT_THEME_COLOR_OPACITY70 = "morphe_runtime_light_theme_color_opacity70"
+private const val RUNTIME_LIGHT_THEME_COLOR = "revanced_runtime_light_theme_color"
+private const val RUNTIME_LIGHT_THEME_COLOR_OPACITY70 = "revanced_runtime_light_theme_color_opacity70"
 private const val RUNTIME_DARK_THEME_FIRST_COLOR_ID = 0x7f062000u
 private const val RUNTIME_LIGHT_THEME_COLOR_ID = 0x7f06200fu
 private const val RUNTIME_LIGHT_THEME_COLOR_OPACITY70_ID = 0x7f062010u
-private const val PATCH_OPTION_DARK_THEME_COLOR = "morphe_patch_option_dark_theme_color"
-private const val PATCH_OPTION_LIGHT_THEME_COLOR = "morphe_patch_option_light_theme_color"
+private const val PATCH_OPTION_DARK_THEME_COLOR = "revanced_patch_option_dark_theme_color"
+private const val PATCH_OPTION_LIGHT_THEME_COLOR = "revanced_patch_option_light_theme_color"
 private const val PATCH_OPTION_THEME_KEY = "patch_option"
-private const val SPLASH_THEME_DARK_PREFIX = "morphe_theme_splash_dark_"
-private const val SPLASH_THEME_LIGHT_PREFIX = "morphe_theme_splash_light_"
+private const val SPLASH_THEME_DARK_PREFIX = "revanced_theme_splash_dark_"
+private const val SPLASH_THEME_LIGHT_PREFIX = "revanced_theme_splash_light_"
 private const val SPLASH_THEME_NO_ICON_SUFFIX = "_no_icon"
 private const val SPLASH_THEME_PARENT = "@style/Theme.YouTube.Home"
-private const val PRECOMPILED_THEME_MCC = 801
 private const val DEFAULT_LIGHT_THEME_COLOR = "#FFFFFFFF"
 private const val DEFAULT_CUSTOM_DARK_THEME_COLOR = "#FF000000"
 
@@ -178,7 +177,7 @@ private val youtube21_13LightThemeColorAliases = linkedMapOf(
 )
 
 private val runtimeDarkThemeResources = stockRuntimeDarkThemeColors.keys.associateWith { name ->
-    "morphe_runtime_dark_theme_${name.removePrefix("yt_")}"
+    "revanced_runtime_dark_theme_${name.removePrefix("yt_")}"
 }
 
 @Suppress("SameParameterValue")
@@ -191,55 +190,7 @@ private fun lightThemeColorWithOpacity70(color: String): String {
     }
 }
 
-/** Preserves each stock resource's alpha while replacing its RGB channels. */
-private fun darkThemeColorWithStockAlpha(color: String, stockColor: String): String {
-    val colorHex = color.removePrefix("#")
-    val stockHex = stockColor.removePrefix("#")
-    if (colorHex.length !in setOf(6, 8) || stockHex.length != 8) return color
-
-    return "#${stockHex.substring(0, 2)}${colorHex.takeLast(6)}"
-}
-
-/**
- * Writes one precompiled palette variant. Foreground-disabled variants deliberately contain only
- * the active app background palette, so the opposite palette falls back to YouTube's stock
- * resources instead of inheriting a selected theme color.
- */
-private fun PatchRuntime.writePrecompiledThemeVariant(
-    qualifiers: String,
-    darkThemeResources: Map<String, String>,
-    lightThemeResources: Iterable<String>,
-    selectedDarkColor: String?,
-    selectedLightColor: String,
-    includeDark: Boolean,
-    includeLight: Boolean,
-) {
-    if (includeDark) {
-        darkThemeResources.forEach { (stockName, stockColor) ->
-            val color = selectedDarkColor?.let { darkThemeColorWithStockAlpha(it, stockColor) } ?: stockColor
-            resources.addColor(stockName, color, qualifiers)
-        }
-    }
-    if (includeLight) {
-        lightThemeResources.forEach { name -> resources.addColor(name, selectedLightColor, qualifiers) }
-    }
-}
-
-private val darkThemeKeys = listOf(
-    "amoled_black", "material_you_neutral", "material_you_primary",
-    "material_you_secondary", "material_you_tertiary", "modern_youtube",
-    "classic_youtube", "catppuccin_mocha", "dark_pink", "dark_blue",
-    "dark_green", "dark_yellow", "dark_orange", "dark_red",
-)
-
-private val lightThemeKeys = listOf(
-    "white", "material_you_neutral", "material_you_primary",
-    "material_you_secondary", "material_you_tertiary", "catppuccin_latte",
-    "light_pink", "light_blue", "light_green", "light_yellow", "light_orange",
-    "light_red", "pale_blue", "pale_green", "pale_yellow",
-)
-
-private val precompiledDarkThemeColors = mapOf(
+private val presetDarkThemeColors = mapOf(
     "amoled_black" to "#FF000000",
     "modern_youtube" to "#FF0F0F0F",
     "classic_youtube" to "#FF212121",
@@ -252,7 +203,7 @@ private val precompiledDarkThemeColors = mapOf(
     "dark_red" to "#FF290000",
 )
 
-private val precompiledLightThemeColors = mapOf(
+private val presetLightThemeColors = mapOf(
     "white" to "#FFFFFFFF",
     "catppuccin_latte" to "#FFE6E9EF",
     "light_pink" to "#FFFCCFF3",
@@ -269,20 +220,20 @@ private val precompiledLightThemeColors = mapOf(
 /** Static colors used by Android's system process when it draws the starting window. */
 private val splashDarkThemeColors = linkedMapOf(
     "stock" to stockDarkThemeColors.getValue("yt_black3"),
-    "amoled_black" to precompiledDarkThemeColors.getValue("amoled_black"),
+    "amoled_black" to presetDarkThemeColors.getValue("amoled_black"),
     "material_you_neutral" to "@android:color/system_neutral1_900",
     "material_you_primary" to "@android:color/system_accent1_800",
     "material_you_secondary" to "@android:color/system_accent2_800",
     "material_you_tertiary" to "@android:color/system_accent3_800",
-    "modern_youtube" to precompiledDarkThemeColors.getValue("modern_youtube"),
-    "classic_youtube" to precompiledDarkThemeColors.getValue("classic_youtube"),
-    "catppuccin_mocha" to precompiledDarkThemeColors.getValue("catppuccin_mocha"),
-    "dark_pink" to precompiledDarkThemeColors.getValue("dark_pink"),
-    "dark_blue" to precompiledDarkThemeColors.getValue("dark_blue"),
-    "dark_green" to precompiledDarkThemeColors.getValue("dark_green"),
-    "dark_yellow" to precompiledDarkThemeColors.getValue("dark_yellow"),
-    "dark_orange" to precompiledDarkThemeColors.getValue("dark_orange"),
-    "dark_red" to precompiledDarkThemeColors.getValue("dark_red"),
+    "modern_youtube" to presetDarkThemeColors.getValue("modern_youtube"),
+    "classic_youtube" to presetDarkThemeColors.getValue("classic_youtube"),
+    "catppuccin_mocha" to presetDarkThemeColors.getValue("catppuccin_mocha"),
+    "dark_pink" to presetDarkThemeColors.getValue("dark_pink"),
+    "dark_blue" to presetDarkThemeColors.getValue("dark_blue"),
+    "dark_green" to presetDarkThemeColors.getValue("dark_green"),
+    "dark_yellow" to presetDarkThemeColors.getValue("dark_yellow"),
+    "dark_orange" to presetDarkThemeColors.getValue("dark_orange"),
+    "dark_red" to presetDarkThemeColors.getValue("dark_red"),
     // A custom color is resolved by the app process, so use the stock fallback for the system splash.
     "custom" to stockDarkThemeColors.getValue("yt_black3"),
 )
@@ -293,16 +244,16 @@ private val splashLightThemeColors = linkedMapOf(
     "material_you_primary" to "@android:color/system_accent1_200",
     "material_you_secondary" to "@android:color/system_accent2_200",
     "material_you_tertiary" to "@android:color/system_accent3_200",
-    "catppuccin_latte" to precompiledLightThemeColors.getValue("catppuccin_latte"),
-    "light_pink" to precompiledLightThemeColors.getValue("light_pink"),
-    "light_blue" to precompiledLightThemeColors.getValue("light_blue"),
-    "light_green" to precompiledLightThemeColors.getValue("light_green"),
-    "light_yellow" to precompiledLightThemeColors.getValue("light_yellow"),
-    "light_orange" to precompiledLightThemeColors.getValue("light_orange"),
-    "light_red" to precompiledLightThemeColors.getValue("light_red"),
-    "pale_blue" to precompiledLightThemeColors.getValue("pale_blue"),
-    "pale_green" to precompiledLightThemeColors.getValue("pale_green"),
-    "pale_yellow" to precompiledLightThemeColors.getValue("pale_yellow"),
+    "catppuccin_latte" to presetLightThemeColors.getValue("catppuccin_latte"),
+    "light_pink" to presetLightThemeColors.getValue("light_pink"),
+    "light_blue" to presetLightThemeColors.getValue("light_blue"),
+    "light_green" to presetLightThemeColors.getValue("light_green"),
+    "light_yellow" to presetLightThemeColors.getValue("light_yellow"),
+    "light_orange" to presetLightThemeColors.getValue("light_orange"),
+    "light_red" to presetLightThemeColors.getValue("light_red"),
+    "pale_blue" to presetLightThemeColors.getValue("pale_blue"),
+    "pale_green" to presetLightThemeColors.getValue("pale_green"),
+    "pale_yellow" to presetLightThemeColors.getValue("pale_yellow"),
     // A custom color is resolved by the app process, so use the stock fallback for the system splash.
     "custom" to DEFAULT_LIGHT_THEME_COLOR,
 )
@@ -437,13 +388,6 @@ val themePatch = patch(THEME.title) {
         required = true,
     )
 
-    val precompileLegacyThemesOption = boolOption(
-        key = "precompileLegacyThemes",
-        default = false,
-        title = YouTubePatchStrings.themePrecompileLegacyThemes,
-        description = YouTubePatchStrings.themePrecompileLegacyThemesDescription,
-    )
-
     dependsOn(
         sharedThemePatch,
         settingsPatch,
@@ -472,52 +416,6 @@ val themePatch = patch(THEME.title) {
             }
         }
 
-        // Keep YouTube's neutral player colors stock globally. The status-bar fallback shares the
-        // translucent entries, so its selected RGB is applied only at the bytecode fingerprint.
-        val youtube21_13DarkThemeResources = if (is_21_13_or_greater) {
-            youtube21_13DarkThemeColorAliases
-                .filterKeys(::hasColor)
-                .mapValues { (_, stockName) -> stockRuntimeDarkThemeColors.getValue(stockName) }
-        } else {
-            emptyMap()
-        }
-        val youtube21_13LightThemeResources = if (is_21_13_or_greater) {
-            youtube21_13LightThemeColorAliases.keys.filter(::hasColor)
-        } else {
-            emptySet()
-        }
-        val precompiledDarkThemeResources = (
-            stockRuntimeDarkThemeColors.filterKeys { name ->
-                name !in stockPlayerColorNames && hasColor(name)
-            } + setOf(
-                "yt_ref_color_constants_default_baseline_black_black1",
-                "yt_ref_color_constants_default_baseline_black_black3",
-                "yt_sys_color_baseline_dark_menu_background",
-                "yt_sys_color_baseline_dark_static_black",
-                "yt_sys_color_baseline_dark_raised_background",
-                "yt_sys_color_baseline_dark_base_background",
-                "yt_sys_color_baseline_light_inverted_background",
-                "yt_sys_color_baseline_light_static_black",
-            ).filter(::hasColor).associateWith { "#FF0F0F0F" }
-                + youtube21_13DarkThemeResources
-        )
-
-        val precompiledLightThemeResources = setOf(
-            "yt_white1",
-            "yt_white1_opacity95",
-            "yt_white1_opacity98",
-            "yt_white2",
-            "yt_white3",
-            "yt_white4",
-            "material_grey_50",
-            "material_grey_100",
-            "yt_sys_color_baseline_light_base_background",
-            "yt_sys_color_baseline_light_raised_background",
-            "yt_sys_color_baseline_light_menu_background",
-            "yt_sys_color_baseline_mobile_light_default_base_background",
-            "yt_sys_color_baseline_mobile_light_default_raised_background",
-            "yt_sys_color_baseline_light_default_menu_background",
-        ).filter(::hasColor) + youtube21_13LightThemeResources
         val youtube21_13RuntimeThemeAliases = if (is_21_13_or_greater) {
             youtube21_13DarkThemeColorAliases
                 .filterKeys(::hasColor)
@@ -549,7 +447,7 @@ val themePatch = patch(THEME.title) {
         }
         (2..4).forEach { shade ->
             resources.addAt(0x7f062014u + (shade - 2).toUInt(), "color",
-                "morphe_runtime_modern_white$shade", originalColor("yt_white$shade"))
+                "revanced_runtime_modern_white$shade", originalColor("yt_white$shade"))
         }
         if (hasColor("yt_ref_color_constants_default_grey5")) {
             val lightBackgroundAttributes = setOf(
@@ -562,51 +460,6 @@ val themePatch = patch(THEME.title) {
                         this[attribute] = "@color/$STATIC_WHITE_COLOR_NAME"
                     }
                 }
-        }
-
-        // Android 8–10 have no public ResourcesLoader API. Precompile every dark/light pair under
-        // one synthetic MCC and a pair-specific MNC, plus separate foreground-disabled MNCs for
-        // the app's dark and light appearances. A day/night qualifier cannot be used here because
-        // YouTube can force an appearance that differs from the device configuration. Keeping the
-        // MCC synthetic prevents these variants from matching real mobile networks on Android 11+,
-        // where the runtime loader remains authoritative.
-        if (options[precompileLegacyThemesOption] == true) {
-            val precompiledDarkThemeKeys = listOf("stock") + darkThemeKeys + PATCH_OPTION_THEME_KEY
-            val precompiledLightThemeKeys = lightThemeKeys + PATCH_OPTION_THEME_KEY
-            val precompiledThemePairCount =
-                precompiledDarkThemeKeys.size * precompiledLightThemeKeys.size
-            precompiledDarkThemeKeys.forEachIndexed { darkIndex, darkKey ->
-                val selectedDarkColor =
-                    when (darkKey) {
-                        "stock" -> null
-                        PATCH_OPTION_THEME_KEY -> customDarkThemeColor
-                        else -> precompiledDarkThemeColors[darkKey]
-                    }
-                precompiledLightThemeKeys.forEachIndexed { lightIndex, lightKey ->
-                    val selectedLightColor =
-                        if (lightKey == PATCH_OPTION_THEME_KEY) {
-                            customLightThemeColor
-                        } else {
-                            precompiledLightThemeColors[lightKey] ?: DEFAULT_LIGHT_THEME_COLOR
-                        }
-                    val mnc = darkIndex * precompiledLightThemeKeys.size + lightIndex + 1
-                    listOf(
-                        mnc to (true to true),
-                        mnc + precompiledThemePairCount to (true to false),
-                        mnc + precompiledThemePairCount * 2 to (false to true),
-                    ).forEach { (variantMnc, palettes) ->
-                        writePrecompiledThemeVariant(
-                            "mcc$PRECOMPILED_THEME_MCC-mnc${variantMnc.toString().padStart(3, '0')}",
-                            precompiledDarkThemeResources,
-                            precompiledLightThemeResources,
-                            selectedDarkColor,
-                            selectedLightColor,
-                            includeDark = palettes.first,
-                            includeLight = palettes.second,
-                        )
-                    }
-                }
-            }
         }
 
         // Runtime colors are deliberately defined only in the base configuration. A v31
@@ -656,7 +509,7 @@ val themePatch = patch(THEME.title) {
         // The stock colors the default and the Android 12 configuration define point at the runtime colors.
         runtimeThemeAliases.forEach { (name, runtimeName) ->
             val target = if (name in modernLightThemeAliases) {
-                "morphe_runtime_modern_${youtube21_13LightThemeColorAliases.getValue(name).removePrefix("yt_")}"
+                "revanced_runtime_modern_${youtube21_13LightThemeColorAliases.getValue(name).removePrefix("yt_")}"
             } else runtimeName
             listOf("", "v31").filter { resources.exists("color", name, it) }.forEach { qualifiers ->
                 resources.add("color", name, "@color/$target", qualifiers)

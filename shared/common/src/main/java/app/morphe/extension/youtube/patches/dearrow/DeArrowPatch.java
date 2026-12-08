@@ -313,8 +313,8 @@ public final class DeArrowPatch {
             timeToResumeDeArrowAPICalls = now + DEARROW_FAILURE_API_BACKOFF_MILLISECONDS;
             if (AlternativeThumbnailsSettings.dearrowConnectionToast.getValue()) {
                 String toastMessage = (statusCode != 0)
-                        ? YouTubeSettingsStrings.INSTANCE.morpheDearrowError(String.valueOf(statusCode))
-                        : YouTubeSettingsStrings.INSTANCE.getMorpheDearrowErrorGeneric();
+                        ? YouTubeSettingsStrings.INSTANCE.revancedDearrowError(String.valueOf(statusCode))
+                        : YouTubeSettingsStrings.INSTANCE.getRevancedDearrowErrorGeneric();
                 Utils.showToastLong(toastMessage);
             }
             // Load the DeArrow thumbnails again, which now use the fallback thumbnails.

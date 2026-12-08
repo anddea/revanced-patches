@@ -8,6 +8,7 @@
 package app.morphe.extension.youtube.patches;
 
 import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
+import app.morphe.extension.youtube.patches.player.BufferedSeekbarPatch;
 import app.morphe.extension.youtube.settings.PlayerSeekbarSettings;
 import app.morphe.extension.shared.settings.SettingValues;
 
@@ -52,8 +53,8 @@ public final class CustomSeekbarThumbPatch {
         ORIGINAL
     }
 
-    private static final String THUMB_FILE_NAME = "morphe_custom_seekbar_thumb";
-    private static final String TEMP_THUMB_FILE_NAME = "morphe_custom_seekbar_thumb.tmp";
+    private static final String THUMB_FILE_NAME = "revanced_custom_seekbar_thumb";
+    private static final String TEMP_THUMB_FILE_NAME = "revanced_custom_seekbar_thumb.tmp";
 
     /**
      * Largest width and height of the thumb.
@@ -117,7 +118,9 @@ public final class CustomSeekbarThumbPatch {
      */
     @Export
     public static void setSeekbarView(View view) {
-        if (PlayerSeekbarSettings.customSeekbarThumb.getValue() && seekbarViewRef.get() != view) {
+        if ((PlayerSeekbarSettings.customSeekbarThumb.getValue()
+                || PlayerSeekbarSettings.enableCustomSeekbarColor.getValue())
+                && seekbarViewRef.get() != view) {
             seekbarViewRef = new WeakReference<>(view);
         }
     }
@@ -129,7 +132,13 @@ public final class CustomSeekbarThumbPatch {
     @Export
     public static void drawCircle(Canvas canvas, float cx, float cy, float radius, Paint paint) {
         try {
-            if (PlayerSeekbarSettings.customSeekbarThumb.getValue() && radius >= Dim.dp(MIN_RADIUS_DP)) {
+            if (radius < Dim.dp(MIN_RADIUS_DP)) {
+                View seekbar = seekbarViewRef.get();
+                if (seekbar != null && PlayerSeekbarSettings.enableCustomSeekbarColor.getValue()
+                        && BufferedSeekbarPatch.isHiddenPortraitWatch(seekbar)) {
+                    return;
+                }
+            } else if (PlayerSeekbarSettings.customSeekbarThumb.getValue()) {
                 Drawable thumb = getThumbDrawable();
                 if (thumb != null) {
                     drawThumb(canvas, thumb, cx, cy, radius);
@@ -198,7 +207,7 @@ public final class CustomSeekbarThumbPatch {
             PlayerSeekbarSettings.customSeekbarThumbFile.reset();
             // Posted to the main thread, because the seekbar is drawing.
             Utils.runOnMainThread(() -> Utils.showToastShort(
-                    YouTubeSettingsStrings.INSTANCE.getMorpheCustomSeekbarThumbFileNotFound()));
+                    YouTubeSettingsStrings.INSTANCE.getRevancedCustomSeekbarThumbFileNotFound()));
             return null;
         }
 

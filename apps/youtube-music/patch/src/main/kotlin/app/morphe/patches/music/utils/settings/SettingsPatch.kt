@@ -46,6 +46,7 @@ import app.morphe.extension.music.settings.MiscellaneousSettings
 import app.morphe.extension.music.settings.bindings.ActivityHook
 import app.morphe.extension.music.settings.preference.bindings.AppInfoDialogBuilder
 import app.morphe.extension.shared.patches.bindings.SettingsNamePatch
+import app.morphe.extension.music.settings.GeneralSettings
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.morphe.extension.shared.settings.SharedSettingsStrings
 import app.morphe.extension.shared.settings.YouTubeSharedSettings
@@ -75,6 +76,7 @@ import app.morphe.patches.shared.settings.addSharedSettingsResources
 import app.morphe.patches.shared.settings.addTranslations
 import app.morphe.patches.shared.settings.addValues
 import app.morphe.patches.shared.settings.baseSettingsPatch
+import app.morphe.patches.shared.settings.previewAppearanceOptions
 import app.reseam.patch.after
 import app.reseam.patch.appEntry
 import app.reseam.patch.before
@@ -234,6 +236,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE_MUSIC.title) {
             SharedSettingsStrings.sectionRvxSettingsTitle,
             YouTubeSharedSettings.settingsUseAppTheme,
             YouTubeSharedSettings.settingsAccentColor,
+            YouTubeSharedSettings.settingsCardShading,
             YouTubeSharedSettings.settingsWinterStyle,
         ),
         section(
@@ -256,6 +259,7 @@ val settingsPatch = patch(SETTINGS_FOR_YOUTUBE_MUSIC.title) {
         enableRowsLikeRvx()
         summariseRowsLikeRvx()
         reactLikeRvxRows()
+        previewAppearanceOptions(YouTubeSharedSettings.customBrandingIcon, GeneralSettings.darkTheme, null, music = true)
 
         var insertKey = options[insertPosition]
 

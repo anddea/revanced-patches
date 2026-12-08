@@ -33,13 +33,13 @@ object GeneralSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("dark_red", YouTubeSettingsStrings.themeEntryDarkRed),
                     Choice("custom", YouTubeSettingsStrings.iconCustom),
                 ),
-            key = "morphe_dark_theme",
-            icon = PreferenceIcons.icon("morphe_dark_theme"),
+            key = "revanced_dark_theme",
+            icon = PreferenceIcons.icon("revanced_dark_theme"),
         )
     val darkThemeCustomColor by
         color(
             default = 0xFF000000,
-            key = "morphe_dark_theme_custom_color",
+            key = "revanced_dark_theme_custom_color",
         )
     val lightTheme by
         choice(
@@ -63,25 +63,25 @@ object GeneralSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("pale_yellow", YouTubeSettingsStrings.themeEntryPaleYellow),
                     Choice("custom", YouTubeSettingsStrings.iconCustom),
                 ),
-            key = "morphe_light_theme",
-            icon = PreferenceIcons.icon("morphe_light_theme"),
+            key = "revanced_light_theme",
+            icon = PreferenceIcons.icon("revanced_light_theme"),
         )
     val lightThemeCustomColor by
         color(
             default = 0xFFFFFFFF,
-            key = "morphe_light_theme_custom_color",
+            key = "revanced_light_theme_custom_color",
         )
     val notificationDotColor by
         color(
             default = 0xFFFF0000,
-            key = "morphe_notification_dot_color",
+            key = "revanced_notification_dot_color",
         )
     val themeColorChangeForeground by
-        toggle(default = false, key = "morphe_theme_color_change_foreground")
+        toggle(default = false, key = "revanced_theme_color_change_foreground")
     val themeLastUsedDarkMode by
         toggle(
             default = false,
-            key = "morphe_theme_last_used_dark_mode",
+            key = "revanced_theme_last_used_dark_mode",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val changeStartPage by
@@ -138,10 +138,10 @@ object GeneralSettings : SettingsGroup(YouTubeSettingsStrings) {
                     Choice("FPS_30_FIVE_SECOND", YouTubeSettingsStrings.splashScreenAnimationStyleFps30FiveSecond),
                     Choice("FPS_30_BLACK_AND_WHITE", YouTubeSettingsStrings.splashScreenAnimationStyleFps30BlackAndWhite),
                 ),
-            key = "morphe_splash_screen_animation_style",
-            icon = PreferenceIcons.icon("morphe_splash_screen_animation_style"),
+            key = "revanced_splash_screen_animation_style",
+            icon = PreferenceIcons.icon("revanced_splash_screen_animation_style"),
         )
-    val disableSystemSplash by toggle(default = false, key = "morphe_disable_system_splash")
+    val disableSystemSplash by toggle(default = false, key = "revanced_disable_system_splash")
     val enableGradientLoadingScreen by
         toggle(
             default = false,
@@ -160,7 +160,7 @@ object GeneralSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_hide_visual_spacer",
             icon = PreferenceIcons.icon("revanced_hide_visual_spacer"),
         )
-    val hideSyncButton by toggle(default = false, key = "morphe_hide_sync_button")
+    val hideSyncButton by toggle(default = false, key = "revanced_hide_sync_button")
     val removeViewerDiscretionDialog by
         toggle(
             default = false,
@@ -202,22 +202,22 @@ object GeneralSettings : SettingsGroup(YouTubeSettingsStrings) {
     val deprecatedTabletLayoutInPlayer by
         toggle(
             default = false,
-            key = "morphe_tablet_layout_in_player",
+            key = "revanced_tablet_layout_in_player",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val disableLayoutUpdates by toggle(default = false, key = "revanced_disable_layout_updates")
-    val hideStatusBar by toggle(default = false, key = "morphe_hide_status_bar")
-    val fixStatusBarLayout by toggle(default = true, key = "morphe_fix_status_bar_layout")
+    val hideStatusBar by toggle(default = false, key = "revanced_hide_status_bar")
+    val fixStatusBarLayout by toggle(default = true, key = "revanced_fix_status_bar_layout")
     val windowBelowStatusBar by
         toggle(
             default = false,
-            key = "morphe_window_below_status_bar",
+            key = "revanced_window_below_status_bar",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val windowAboveNavigationBar by
         toggle(
             default = false,
-            key = "morphe_window_above_navigation_bar",
+            key = "revanced_window_above_navigation_bar",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val statusBarTranslucency by
