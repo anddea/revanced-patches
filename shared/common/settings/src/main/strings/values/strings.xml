@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_refresh_rate">App refresh rate</string>
+    <string name="app_refresh_rate_default">Default</string>
+    <string name="app_refresh_rate_dialog">App refresh rate</string>
+    <string name="app_refresh_rate_type">Override refresh rate</string>
+    <string name="app_refresh_rate_type_always">Always</string>
+    <string name="app_refresh_rate_type_fullscreen">Playback fullscreen</string>
+    <string name="app_refresh_rate_type_portrait">Playback portrait</string>
+    <string name="app_refresh_rate_type_portrait_fullscreen">Playback portrait and fullscreen</string>
+    <string name="bypass_image_region_restrictions">Bypass image region restrictions</string>
+    <string name="bypass_image_region_restrictions_domain">Alternative domain</string>
+    <string name="bypass_image_region_restrictions_domain_summary">The domain to fetch images from\nNote: Only enter the domain name, i.e., without the \"https\:\/\/\" prefix</string>
+    <string name="bypass_image_region_restrictions_summary">Bypasses the domain that is blocked in some regions so that playlist thumbnails, channel avatars, etc. can be received</string>
+    <string name="bypass_image_region_restrictions_summary_off">"Using original image host\n\nEnabling this can fix missing images that are blocked in some regions"</string>
+    <string name="bypass_image_region_restrictions_summary_on">"Using image host yt4.ggpht.com"</string>
+    <string name="custom_branding_apply_to_rvx_settings">Use icon in RVX settings</string>
+    <string name="custom_branding_apply_to_rvx_settings_summary">Use the selected app icon for the RVX settings entry when available</string>
+    <string name="custom_branding_icon">App icon</string>
+    <string name="custom_branding_name">App name</string>
+    <string name="custom_branding_splash_animation_size">Splash animation size</string>
+    <string name="custom_branding_splash_animation_size_summary">Sets the size of the custom splash animation</string>
+    <string name="custom_branding_use_as_system_splash">Use as system splash</string>
+    <string name="custom_branding_use_as_system_splash_summary">Uses the selected animation as Android\'s system splash</string>
+    <string name="debug">Enable debug logging</string>
+    <string name="debug_protobuffer">Log protocol buffer</string>
+    <string name="debug_protobuffer_summary">Includes proto buffer in the debug log</string>
+    <string name="debug_protobuffer_summary_off">"Debug logs do not include proto buffer"</string>
+    <string name="debug_protobuffer_summary_on">"Debug logs include proto buffer"</string>
+    <string name="debug_spannable">Log spannable</string>
+    <string name="debug_spannable_summary">Includes spannable in the debug log</string>
+    <string name="debug_spannable_summary_off">"Debug logs do not include spannable"</string>
+    <string name="debug_spannable_summary_on">"Debug logs include spannable"</string>
+    <string name="debug_summary">Prints the debug log</string>
+    <string name="debug_summary_off">"Debug logs are disabled"</string>
+    <string name="debug_summary_on">"Debug logs are enabled"</string>
+    <string name="debug_toast_on_error">Show toast on RVX error</string>
+    <string name="debug_toast_on_error_summary">Toast is shown if error occurs</string>
+    <string name="debug_toast_on_error_summary_off">"Toast is not shown if error occurs"</string>
+    <string name="debug_toast_on_error_summary_on">"Toast is shown if error occurs"</string>
+    <string name="default_app_settings">Open default app settings</string>
+    <string name="default_app_settings_summary">To open YouTube links in RVX, enable Open supported links and enable all the Supported web addresses</string>
+    <string name="disable_auto_captions">Disable forced auto captions</string>
+    <string name="disable_auto_captions_summary">Disables auto captions from being forced on</string>
+    <string name="disable_auto_captions_summary_off">"Forced auto captions are enabled"</string>
+    <string name="disable_auto_captions_summary_on">"Forced auto captions are disabled"</string>
+    <string name="disable_drc_audio">Disable DRC audio</string>
+    <string name="disable_drc_audio_summary">Disables DRC (Dynamic Range Compression) applied to audio</string>
+    <string name="disable_drc_audio_summary_off">"DRC (Dynamic Range Compression) audio is enabled"</string>
+    <string name="disable_drc_audio_summary_on">"DRC (Dynamic Range Compression) audio is disabled"</string>
+    <string name="disable_quic_protocol">Disable QUIC protocol</string>
+    <string name="disable_quic_protocol_summary">"Disables CronetEngine's QUIC protocol"</string>
+    <string name="enable_comments_scroll_top">Enable scroll to top in comments</string>
+    <string name="enable_comments_scroll_top_summary">"Clicking on the comment panel title ('Comments') scrolls to the top
+
+Limitations: Does not apply to comment replies"</string>
+    <string name="enable_comments_scroll_top_summary_off">"Clicking on the comment panel title (\'Comments\') does nothing"</string>
+    <string name="enable_comments_scroll_top_summary_on">"Clicking on the comment panel title (\'Comments\') scrolls to the top\n\nLimitations:\n• Does not apply to comment replies\n• In \'Timed\', clicking the comment panel title (\'Comments\') scrolls to the bottom"</string>
+    <string name="enable_opus_codec">Enable OPUS codec</string>
+    <string name="enable_opus_codec_summary">Enables the OPUS codec if the player response includes it</string>
+    <string name="expand_livestream_dvr_duration">Expand livestream DVR duration</string>
+    <string name="expand_livestream_dvr_duration_summary">Allows you to rewind live broadcasts up to 7 days into the past</string>
+    <string name="force_original_audio">Force original audio language</string>
+    <string name="force_original_audio_summary">Always plays the video\'s original audio track instead of a dubbed version</string>
+    <string name="force_original_audio_summary_off">"Using default audio"</string>
+    <string name="force_original_audio_summary_on">"Using original audio language"</string>
+    <string name="glass_menus">Enable glass menus</string>
+    <string name="glass_menus_blur">Blur</string>
+    <string name="glass_menus_blur_summary">How much the content behind the menu is blurred</string>
+    <string name="glass_menus_dim">Dim</string>
+    <string name="glass_menus_dim_summary">How much the screen around a bottom sheet is darkened</string>
+    <string name="glass_menus_opacity">Glass opacity</string>
+    <string name="glass_menus_opacity_summary">How much the menu covers the blurred content (0 is clear, 100 is opaque)</string>
+    <string name="glass_menus_summary">Shows menus and bottom sheets as frosted glass, with the content behind them blurred on Android 12 and newer. Menus remain nearly opaque when neither system nor in-app blur is available</string>
+    <string name="glass_menus_video_rate">Video glass update rate</string>
+    <string name="glass_menus_video_rate_battery_saver">Battery saver</string>
+    <string name="glass_menus_video_rate_real_time">Real time (uses more battery)</string>
+    <string name="glass_menus_video_rate_smooth">Smooth</string>
+    <string name="glass_menus_video_rate_static">Static</string>
+    <string name="glass_menus_video_tint">Video color tint</string>
+    <string name="glass_menus_video_tint_summary">Tint menus over a video with its colors while keeping text readable</string>
+    <string name="gms_core_dialog_continue_text">"Continue"</string>
+    <string name="gms_core_dialog_dismiss_text">"Don\'t show again"</string>
+    <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"GmsCore battery optimizations must be disabled to prevent issues\n\nDisabling battery optimizations for GmsCore will not negatively affect battery usage\n\nTap the continue button and allow optimization changes"</string>
+    <string name="gms_core_dialog_open_website_text">"Open website"</string>
+    <string name="gms_core_dialog_title">"Action needed"</string>
+    <string name="gms_core_settings">Open GmsCore settings</string>
+    <string name="gms_core_settings_summary">To receive notifications in RVX, enable Cloud Messaging</string>
+    <string name="gms_core_toast_not_installed_message">"GmsCore is not installed. Install it"</string>
+    <string name="gms_show_dialog">Show optimization dialog for GMSCore</string>
+    <string name="gms_show_dialog_summary">Displays the optimization dialog for GMSCore at each application startup</string>
+    <string name="hide_comments_information_button">Hide information button</string>
+    <string name="hide_comments_information_button_summary">Hides the Information button in the comments panel</string>
+    <string name="hide_comments_information_button_summary_off">"Information button is shown"</string>
+    <string name="hide_comments_information_button_summary_on">"Information button is hidden"</string>
+    <string name="hide_fullscreen_ads">Hide fullscreen ads</string>
+    <string name="hide_fullscreen_ads_summary">"Hides fullscreen ads"</string>
+    <string name="hide_fullscreen_ads_summary_off">"Fullscreen ads are shown"</string>
+    <string name="hide_fullscreen_ads_summary_on">"Fullscreen ads are hidden"</string>
+    <string name="hide_promotion_alert_banner">Hide promotion alert banner</string>
+    <string name="hide_promotion_alert_banner_summary">Hides the promotion alert banner</string>
+    <string name="hide_promotion_alert_banner_summary_off">"Promotion alert banner is shown"</string>
+    <string name="hide_promotion_alert_banner_summary_on">"Promotion alert banner is hidden"</string>
+    <string name="icon_custom">Custom</string>
+    <string name="livestream_dvr">Enable livestream DVR</string>
+    <string name="livestream_dvr_summary">Allows seeking on all livestreams, even those that normally restrict it</string>
+    <string name="morphe_app_refresh_rate_default">"Default"</string>
+    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="morphe_app_refresh_rate_title">"App refresh rate"</string>
+    <string name="morphe_glass_menus_screen_title">Glass menus</string>
+    <string name="morphe_hide_player_flyout_audio_track_not_available">"\'Audio Track\' menu is hidden\n\nTo show the \'Audio Track\' menu, change \'Spoof video streams\' to any client except \'Android Studio\' and \'Android VR Downgraded\'"</string>
+    <string name="morphe_live_chat_translate_max_length_no_limit">"No limit"</string>
+    <string name="morphe_oauth2_connection_failure_auth_error">"Cannot sign in to VR: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="morphe_oauth2_connection_failure_auth_not_approved">"Cannot sign in to VR, website authentication was not approved"</string>
+    <string name="morphe_oauth2_connection_failure_generic">"OAuth2 is temporarily not available"</string>
+    <string name="morphe_oauth2_connection_failure_status">"OAuth2 is temporarily not available (status <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="morphe_oauth2_connection_failure_status_400">"Android VR sign in expired, try signing in to VR again"</string>
+    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2 is temporarily not available (API timed out)"</string>
+    <string name="morphe_oauth2_toast_invalid">"Invalid VR sign in token, try signing in to VR again"</string>
+    <string name="morphe_oauth2_toast_reset">"Logged out of Android VR"</string>
+    <string name="morphe_playback_in_feeds_entry_off">"Off"</string>
+    <string name="morphe_potoken_provider_summary">"Fixes playback issues using the built-in PoToken provider (Experimental)\n\nIf you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="morphe_potoken_provider_unavailable_summary">"Fixes playback issues using the built-in PoToken provider (Experimental)\n\nTo use this feature, turn off \'Spoof video streams\'"</string>
+    <string name="morphe_settings_menu_filter_picker_empty">"Open the standard app settings screen once to populate the list"</string>
+    <string name="morphe_settings_menu_filter_screen_title">"Settings menu filter"</string>
+    <string name="morphe_settings_name_entry_1" translatable="false">"ReVanced Extended"</string>
+    <string name="morphe_settings_name_entry_2" translatable="false">"Extras"</string>
+    <string name="morphe_settings_name_entry_3" translatable="false">"Tweaks"</string>
+    <string name="morphe_settings_name_entry_4" translatable="false">"Premium"</string>
+    <string name="morphe_spoof_video_streams_no_clients_toast">"Could not fetch any client streams"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"Android VR requires a separate sign-in. Tap here to continue"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"To use this feature, change \'Default client\' to Android VR"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"Activation code: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. Tap \'Open website\' below to open the \'Connect a device\' website\n2. Paste from the clipboard (or type out) the activation code shown above\n3. Sign in to Google if prompted. If you have multiple accounts then choose this YouTube account\n4. Tap \'Allow YouTube VR\' access\n5. Return to this app after reaching the \'Device connected\' message"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"Instructions"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Signing in to Android VR can fix playback issues for some users\n\nTo sign in, press continue below"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"Sign out"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"Sign in to Android VR"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"Authentication saved\n\n• Your RVX settings will not import/export Android VR authentication\n• If this app is unused for 6 months then Google will remove this authentication\n• You will need to sign in again if you change your Google password or deregister this device from your Google settings"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"Successfully signed in"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"Failed to issue an activation code"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"Optional: sign in to the YouTube website to play videos with your account. Tap here to continue"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"To use this feature, change \'Default client\' to Mobile Web"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"Currently signed into Mobile Web"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"Mobile Web plays videos signed out, or signed in to the YouTube website\n\n• Signed in, videos that need an account can be played, such as age-restricted videos\n• The Google sign-in page opens in this app\n• The sign-in is used only to get the videos you play\n• The sign-in is saved only on this device\n\nTo sign in, press continue below"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"Sign in to Mobile Web"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"Sign-in saved\n\n• Your RVX settings will not import/export the Mobile Web sign-in\n• If Google ends the sign-in, videos are played signed out until you sign in again\n• Signing out also signs this device out of the YouTube website"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"Mobile Web sign in expired, try signing in to Mobile Web again"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"Signed out of Mobile Web"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"Android System WebView is not available. Install or enable it to sign in"</string>
+    <string name="oauth2_refresh_token">OAuth2 refresh token</string>
+    <string name="page_morphe_theme_settings_title">Theme settings</string>
+    <string name="potoken_provider">PoToken provider</string>
+    <string name="potoken_provider_summary">"Fixes playback issues using the built-in PoToken provider (Experimental)
+
+If you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="replace_links_with_shortener">Change share links to youtu.be</string>
+    <string name="replace_links_with_shortener_summary">Forces live streams and Shorts to use the shortened youtu.be URL format</string>
+    <string name="replace_music_links_with_youtube">Change share links to youtube.com</string>
+    <string name="replace_music_links_with_youtube_summary">Shared links use youtube.com instead of music.youtube.com</string>
+    <string name="return_youtube_username_display_format">Display format</string>
+    <string name="return_youtube_username_display_format_handle_username">@handle (Username)</string>
+    <string name="return_youtube_username_display_format_summary">Select the username display format</string>
+    <string name="return_youtube_username_display_format_username_handle">Username (@handle)</string>
+    <string name="return_youtube_username_display_format_username_only">Username</string>
+    <string name="return_youtube_username_enabled">Enable Return YouTube Username</string>
+    <string name="return_youtube_username_enabled_summary">Replaces handles with usernames in comments</string>
+    <string name="return_youtube_username_enabled_summary_off">"Handle is used"</string>
+    <string name="return_youtube_username_enabled_summary_on">"Username is used"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about">About YouTube Data API key</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about_summary">"A YouTube Data API v3 Developer Key is required to replace handles with usernames
+
+The daily quota for API keys on the free plan is 10,000, and 1 quota is used to replace a handle with a username for 1 comment
+
+Click to see how to issue an API key"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key">YouTube Data API key</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">The developer key for using the YouTube Data API v3</string>
+    <string name="revanced_confirm_user_dialog_title">"Are you sure you want to proceed?"</string>
+    <string name="revanced_debug_logs_clear_toast">"Logs cleared"</string>
+    <string name="revanced_debug_logs_copied_to_clipboard">"Logs copied"</string>
+    <string name="revanced_debug_logs_disabled">"Debug logging is disabled"</string>
+    <string name="revanced_debug_logs_export_success">"Logs were successfully exported"</string>
+    <string name="revanced_debug_logs_failed_to_copy_to_clipboard">"Logs are too large to copy"</string>
+    <string name="revanced_debug_logs_failed_to_export">"Failed to export logs: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_logs_none_found">"No logs found"</string>
+    <string name="revanced_fullscreen_ads_closed_toast">"Fullscreen ads are closed"</string>
+    <string name="revanced_language">RVX language</string>
+    <string name="revanced_language_af">Afrikaans</string>
+    <string name="revanced_language_am">Amharic (አማርኛ)</string>
+    <string name="revanced_language_ar">Arabic (العربية)</string>
+    <string name="revanced_language_as">অসমীয়া</string>
+    <string name="revanced_language_az">Azerbaijani (Azərbaycan)</string>
+    <string name="revanced_language_be">Belarusian (беларуская)</string>
+    <string name="revanced_language_bg">Bulgarian (Български)</string>
+    <string name="revanced_language_bn">Bengali (বাংলা)</string>
+    <string name="revanced_language_bs">Bosanski</string>
+    <string name="revanced_language_ca">Catalan (Català)</string>
+    <string name="revanced_language_cs">Czech (Čeština)</string>
+    <string name="revanced_language_da">Danish (Dansk)</string>
+    <string name="revanced_language_de">German (Deutsch)</string>
+    <string name="revanced_language_default">App language</string>
+    <string name="revanced_language_el">Greek (Ελληνικά)</string>
+    <string name="revanced_language_en">English (English)</string>
+    <string name="revanced_language_es">Spanish (Español)</string>
+    <string name="revanced_language_et">Estonian (Eesti)</string>
+    <string name="revanced_language_eu">Euskara</string>
+    <string name="revanced_language_fa">Persian (فارسی)</string>
+    <string name="revanced_language_fi">Finnish (Suomi)</string>
+    <string name="revanced_language_fr">French (Français)</string>
+    <string name="revanced_language_ga">Gaeilge (Gaeilge)</string>
+    <string name="revanced_language_gl">Galego</string>
+    <string name="revanced_language_gu">Gujarati (ગુજરાતી)</string>
+    <string name="revanced_language_he">Hebrew (עברי)</string>
+    <string name="revanced_language_hi">Hindi (हिन्दी)</string>
+    <string name="revanced_language_hr">Croatian (Hrvatski)</string>
+    <string name="revanced_language_hu">Hungarian (Magyar)</string>
+    <string name="revanced_language_hy">Հայերեն</string>
+    <string name="revanced_language_id">Indonesian (Indonesia)</string>
+    <string name="revanced_language_is">Íslenska</string>
+    <string name="revanced_language_it">Italian (Italiano)</string>
+    <string name="revanced_language_ja">Japanese (日本語)</string>
+    <string name="revanced_language_ka">ქართული</string>
+    <string name="revanced_language_kk">Kazakh (Қазақ тілі)</string>
+    <string name="revanced_language_km">ខ្មែរ</string>
+    <string name="revanced_language_kn">ಕನ್ನಡ</string>
+    <string name="revanced_language_ko">Korean (한국어)</string>
+    <string name="revanced_language_ky">Кыргызча</string>
+    <string name="revanced_language_lo">ລາວ</string>
+    <string name="revanced_language_lt">Lithuanian (Lietuvių)</string>
+    <string name="revanced_language_lv">Latvian (Latviešu)</string>
+    <string name="revanced_language_mk">Macedonian (Македонски)</string>
+    <string name="revanced_language_ml">മലയാളം</string>
+    <string name="revanced_language_mn">Mongolian (Монгол)</string>
+    <string name="revanced_language_mr">Marathi (मराठी)</string>
+    <string name="revanced_language_ms">Malay (Melayu)</string>
+    <string name="revanced_language_my">Burmese (ဗမာ)</string>
+    <string name="revanced_language_nb">Norsk bokmål</string>
+    <string name="revanced_language_ne">नेपाली</string>
+    <string name="revanced_language_nl">Dutch (Nederlands)</string>
+    <string name="revanced_language_or">Odia (ଓଡ଼ିଆ)</string>
+    <string name="revanced_language_pa">Punjabi (ਪੰਜਾਬੀ)</string>
+    <string name="revanced_language_pl">Polish (Polski)</string>
+    <string name="revanced_language_pt">Portuguese (Português)</string>
+    <string name="revanced_language_ro">Romanian (Română)</string>
+    <string name="revanced_language_ru">Russian (Русский)</string>
+    <string name="revanced_language_si">සිංහල</string>
+    <string name="revanced_language_sk">Slovak (Slovenčina)</string>
+    <string name="revanced_language_sl">Slovene (Slovenščina)</string>
+    <string name="revanced_language_sq">Albanian (Shqip)</string>
+    <string name="revanced_language_sr">Serbian (Српски)</string>
+    <string name="revanced_language_sv">Swedish (Svenska)</string>
+    <string name="revanced_language_sw">Swahili (Kiswahili)</string>
+    <string name="revanced_language_ta">Tamil (தமிழ்)</string>
+    <string name="revanced_language_te">Telugu (తెలుగు)</string>
+    <string name="revanced_language_th">Thai (ไทย)</string>
+    <string name="revanced_language_tl">Filipino (Filipino)</string>
+    <string name="revanced_language_tr">Turkish (Türkçe)</string>
+    <string name="revanced_language_uk">Ukrainian (Українська)</string>
+    <string name="revanced_language_ur">Urdu (اردو)</string>
+    <string name="revanced_language_uz">Oʻzbekcha</string>
+    <string name="revanced_language_vi">Vietnamese (Tiếng Việt)</string>
+    <string name="revanced_language_zh">Chinese (中文)</string>
+    <string name="revanced_language_zu">isiZulu</string>
+    <string name="revanced_queue_manager_queue">"Queue"</string>
+    <string name="revanced_reset_to_default_toast">"Reset to default values"</string>
+    <string name="revanced_restart">"Restart"</string>
+    <string name="revanced_restart_dialog_message">"Restart the app for this change to take effect"</string>
+    <string name="revanced_restart_title">"Restart required"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. Go to &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;Create a new project&lt;/a&gt;.&lt;br&gt;2. Click the &lt;b&gt;CREATE&lt;/b&gt; button.&lt;br&gt;3. Go to &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt;.&lt;br&gt;4. Click the &lt;b&gt;ENABLE&lt;/b&gt; button.&lt;br&gt;5. Click the &lt;b&gt;CREATE CREDENTIALS&lt;/b&gt; button.&lt;br&gt;6. Select the &lt;b&gt;Public data&lt;/b&gt; option.&lt;br&gt;7. Click the &lt;b&gt;NEXT&lt;/b&gt; button.&lt;br&gt;8. Copy the API key.&lt;br&gt;&lt;br&gt;※ API key should never be shared with others, so it is not included in Import / Export settings"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"Issue YouTube Data API v3 developer key"</string>
+    <string name="revanced_settings_import_copy">"Copy"</string>
+    <string name="revanced_settings_reset">"Reset"</string>
+    <string name="revanced_settings_title" translatable="false">"RVX"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_success_dialog_message">"Authentication token saved\n\n- Authentication token issued through this process can only be used in YouTube (In RVX, it is used to fetch streaming data from YouTube)\n- Authentication token unused for more than 6 months will be revoked by Google servers\n- If you change your password, or deregister a device in your account settings, or uninstall the app, you will need to reissue the authentication token"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_success_dialog_title">"Signed in"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_no_sdk_toast_reset">"Authentication token reset"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"Activation code copied to clipboard: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"Failed to issue an authentication token"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"Click Reset and try again"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"Authentication token and activation code reset"</string>
+    <string name="revanced_webview_cookies">"Cookies"</string>
+    <string name="revanced_webview_data_sync_id">"Data Sync Id"</string>
+    <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> copied to clipboard"</string>
+    <string name="revanced_webview_toast_empty">"<xliff:g id="arg1">%1$s</xliff:g> is empty"</string>
+    <string name="revanced_webview_toast_no_network">"Please check your network connection"</string>
+    <string name="revanced_webview_toast_unavailable">"WebView is not available"</string>
+    <string name="revanced_webview_visitor_data" translatable="false">"Visitor Data"</string>
+    <string name="sanitize_sharing_links">Sanitize sharing links</string>
+    <string name="sanitize_sharing_links_summary">Removes tracking query parameters from shared links</string>
+    <string name="sanitize_sharing_links_summary_off">"Tracking query parameter is not removed from shared links"</string>
+    <string name="sanitize_sharing_links_summary_on">"Tracking query parameter is removed from shared links"</string>
+    <string name="section_app_theme_title">App Theme</string>
+    <string name="section_rvx_settings_title">RVX Settings</string>
+    <string name="settings_accent_color">Settings accent color</string>
+    <string name="settings_accent_color_summary">Choose a color for the RVX Settings accents and surfaces</string>
+    <string name="settings_disable_bold_icons">Disable bold icons</string>
+    <string name="settings_disable_bold_icons_summary">Icons are not bold</string>
+    <string name="settings_disable_bold_icons_summary_off">"Icons are bold"</string>
+    <string name="settings_disable_bold_icons_summary_on">"Icons are not bold"</string>
+    <string name="settings_initialized">Settings initialized</string>
+    <string name="settings_name">RVX settings name</string>
+    <string name="settings_name_entry_1" translatable="false">ReVanced Extended</string>
+    <string name="settings_name_entry_2" translatable="false">Extras</string>
+    <string name="settings_name_entry_3" translatable="false">Tweaks</string>
+    <string name="settings_name_entry_4" translatable="false">Premium</string>
+    <string name="settings_new_indicator_days">Highlight new settings</string>
+    <string name="settings_new_indicator_days_off">Off</string>
+    <string name="settings_new_indicator_days_summary">Maximum number of days new settings are highlighted. Dots fade after viewing</string>
+    <string name="settings_search_entries">Settings search entries</string>
+    <string name="settings_search_history">Show settings search history</string>
+    <string name="settings_search_history_clear_all">Clear all</string>
+    <string name="settings_search_history_remove">Remove from search history</string>
+    <string name="settings_search_history_summary">Save recent search queries to show them when the search bar is empty</string>
+    <string name="settings_search_history_summary_off">"Settings search history is not shown"</string>
+    <string name="settings_search_history_summary_on">"Settings search history is shown"</string>
+    <string name="settings_use_app_theme">Use app theme color</string>
+    <string name="settings_use_app_theme_summary">Match the RVX Settings background to the app theme color</string>
+    <string name="settings_winter_style">Winter style</string>
+    <string name="settings_winter_style_summary">Show the winter logo and snowfall in RVX Settings during December and January</string>
+    <string name="show_slider_summaries">Show summaries for slider settings</string>
+    <string name="show_slider_summaries_summary">Shows or hides summaries below slider settings</string>
+    <string name="show_slider_summaries_summary_off">"Summaries below slider settings are hidden"</string>
+    <string name="show_slider_summaries_summary_on">"Summaries below slider settings are shown"</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="skip_silence_minimum_pause">Minimum pause length</string>
+    <string name="skip_silence_minimum_pause_ms_500" translatable="false">0.5 seconds</string>
+    <string name="skip_silence_minimum_pause_ms_700" translatable="false">0.7 seconds</string>
+    <string name="skip_silence_minimum_pause_s_1" translatable="false">1 second</string>
+    <string name="skip_silence_minimum_pause_s_10" translatable="false">10 seconds</string>
+    <string name="skip_silence_minimum_pause_s_2" translatable="false">2 seconds</string>
+    <string name="skip_silence_minimum_pause_s_3" translatable="false">3 seconds</string>
+    <string name="skip_silence_minimum_pause_s_5" translatable="false">5 seconds</string>
+    <string name="skip_silence_minimum_pause_summary">Only pauses at least this long are shortened. Takes effect when the next video starts</string>
+    <string name="skip_silence_summary">Automatically skips silent pauses in video audio</string>
+    <string name="spoof_streaming_data">Spoof streaming data</string>
+    <string name="spoof_streaming_data_use_js">Use JavaScript client</string>
+    <string name="spoof_streaming_data_use_js_summary">JavaScript client added to the available clients</string>
+    <string name="spoof_video_streams">Spoof video streams</string>
+    <string name="spoof_video_streams_client_ids">Spoof video streams client IDs</string>
+    <string name="spoof_video_streams_player_js_hash_value">Player JavaScript hash</string>
+    <string name="spoof_video_streams_player_js_saved_milliseconds">Player JavaScript saved time</string>
+    <string name="spoof_video_streams_player_js_variant">Player JavaScript variant</string>
+    <string name="spoof_video_streams_player_js_variant_house_brand">House Brand</string>
+    <string name="spoof_video_streams_player_js_variant_phone">Phone</string>
+    <string name="spoof_video_streams_player_js_variant_tv_es6">TV ES6</string>
+    <string name="spoof_video_streams_player_js_variant_web">Web</string>
+    <string name="spoof_video_streams_player_js_variant_web_embed">Web Embed</string>
+    <string name="spoof_video_streams_player_js_variant_web_es6">Web ES6</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about">Android VR sign in</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about_summary">Android VR requires a separate sign-in. Tap here to continue</string>
+    <string name="spoof_video_streams_sign_in_mweb_about">Mobile Web sign in</string>
+    <string name="spoof_video_streams_sign_in_mweb_about_summary">Optional: sign in to the YouTube website to play videos with your account. Tap here to continue</string>
+    <string name="spoof_video_streams_stats_for_nerds">Show in Stats for nerds</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary">Client type is shown in Stats for nerds</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_off">"Client is hidden in Stats for nerds"</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_on">"Client type is shown in Stats for nerds"</string>
+    <string name="spoof_video_streams_summary">"Fixes playback issues for most users by requesting a compatible video stream
+
+If you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="spoof_video_streams_summary_off">"Video streams are not spoofed\n\nPlayback may not work\n\nTo use this feature, turn off \'PoToken provider\'"</string>
+    <string name="spoof_video_streams_summary_on">"Video streams are spoofed\n\nIf you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="watch_history_type">Watch history type</string>
+    <string name="watch_history_type_block">Block watch history</string>
+    <string name="watch_history_type_original">Original</string>
+    <string name="watch_history_type_replace">Replace domain</string>
+    <string name="watch_history_type_summary">"• Original: Follows the watch history settings of Google account, but watch history may not work due to DNS or VPN
+• Replace domain: Follows the watch history settings of Google account
+• Block watch history: Watch history is blocked"</string>
+</resources>

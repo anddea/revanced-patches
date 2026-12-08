@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="check_gms_core">Consulta GmsCore</string>
+    <string name="check_gms_core_description">Compruebe si GmsCore está instalado en el dispositivo y tiene desactivadas las optimizaciones de batería cuando se inicia la aplicación. Si GmsCore no está instalado, la aplicación no funcionará, por lo que no se recomienda desactivar esto</string>
+    <string name="disable_core_services">Desactivar Core Services</string>
+    <string name="disable_core_services_description">Para reproducir el problema de reproducción, varios servicios principales, incluido PoToken, están deshabilitados. No habilites esta opción a menos que estés probando a un nivel bajo</string>
+    <string name="gms_core_vendor_group_id">ID de grupo de proveedor GmsCore</string>
+    <string name="gms_core_vendor_group_id_description">El ID de grupo del proveedor para GmsCore. No cambie esta opción si no sabe lo que está haciendo</string>
+    <string name="gms_core_vendor_group_id_reseam_gmscore">Volver a GmsCore</string>
+    <string name="package_name_description">El nombre del paquete que se va a usar en el soporte de GmsCore</string>
+    <string name="package_name_youtube">Nombre del paquete de YouTube</string>
+    <string name="package_name_youtube_clone">Clonar</string>
+    <string name="package_name_youtube_default">Predeterminada</string>
+    <string name="package_name_youtube_music">Nombre del paquete de YouTube Music</string>
+    <string name="package_name_youtube_music_clone">Clonar</string>
+    <string name="package_name_youtube_music_default">Predeterminada</string>
+    <string name="patch_all_manifest">Parchear todos los componentes del manifiesto</string>
+    <string name="patch_all_manifest_description">Parchear todos los permisos, intenciones y autoridades de proveedores de contenido soportados por GmsCore</string>
+</resources>

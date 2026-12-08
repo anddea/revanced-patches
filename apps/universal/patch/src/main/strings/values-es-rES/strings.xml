@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change_installer_package_name">Cambiar el nombre del paquete del instalador</string>
+    <string name="change_installer_package_name_description">Suplantar el nombre del paquete instalador para que parezca que la aplicación se instaló desde Google Play Store</string>
+    <string name="change_version_code">Cambiar código de versión</string>
+    <string name="change_version_code_description">Cambia el código de versión de la aplicación al valor especificado en las opciones del parche. Excepto al montar, esto puede impedir que las tiendas de aplicaciones actualicen la aplicación y permitir que la aplicación se instale sobre una instalación existente que tenga un código de versión superior. Por defecto, se establece el código de versión más alto</string>
+    <string name="change_version_code_version_code">Código de versión</string>
+    <string name="change_version_code_version_code_description">El código de versión a utilizar (1 ~ 2147483647)</string>
+    <string name="change_version_code_version_code_highest">Más Alto</string>
+    <string name="change_version_code_version_code_lowest">Más Bajo</string>
+    <string name="disable_edge_to_edge_display">Desactivar la visualización de borde a borde</string>
+    <string name="disable_edge_to_edge_display_description">Desactiva la visualización forzada de borde a borde en Android 15+ cambiando la versión del SDK de destino de la app. Este parche no funciona si la app se instala mediante montaje</string>
+    <string name="override_certificate_pinning">Anular fijación de certificados</string>
+    <string name="override_certificate_pinning_description">Anula la fijación del certificado, permitiendo inspeccionar el tráfico mediante un proxy</string>
+    <string name="spoof_signature">Falsear firma</string>
+    <string name="spoof_signature_certificate_data">Datos del certificado</string>
+    <string name="spoof_signature_certificate_data_description">Cadena codificada en Base64 del certificado</string>
+    <string name="spoof_signature_description">Falsifica la firma de la aplicación</string>
+    <string name="spoof_signature_package_name">Nombre del paquete</string>
+    <string name="spoof_signature_package_name_description">Nombre del paquete</string>
+    <string name="spoof_wifi_connection">Falsificar una conexión Wi-Fi</string>
+    <string name="spoof_wifi_connection_description">Simula una conexión Wi-Fi existente</string>
+</resources>

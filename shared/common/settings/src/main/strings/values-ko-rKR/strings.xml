@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="app_refresh_rate">앱 주사율</string>
+    <string name="app_refresh_rate_default">기본값</string>
+    <string name="app_refresh_rate_dialog">앱 주사율</string>
+    <string name="app_refresh_rate_type">앱 주사율 재정의하기</string>
+    <string name="app_refresh_rate_type_always">항상</string>
+    <string name="app_refresh_rate_type_fullscreen">전체 화면 재생</string>
+    <string name="app_refresh_rate_type_portrait">세로 모드 재생</string>
+    <string name="app_refresh_rate_type_portrait_fullscreen">세로 모드 및 전체 화면 재생</string>
+    <string name="bypass_image_region_restrictions">이미지 표시 제한 지역 우회하기</string>
+    <string name="bypass_image_region_restrictions_domain">대체 이미지 도메인</string>
+    <string name="bypass_image_region_restrictions_domain_summary">이미지를 가져올 대체 도메인을 입력하세요.\n알림: \n• \'https\:\/\/\' 없이 도메인 이름만 입력해야 합니다</string>
+    <string name="bypass_image_region_restrictions_summary">이미지 도메인을 변경하여 일부 국가에서 차단된 재생목록 썸네일, 채널 프로필 사진, 커뮤니티 게시물 이미지 등을 수신할 수 있습니다</string>
+    <string name="bypass_image_region_restrictions_summary_off">"기본 이미지 호스트를 사용합니다\n\n이 기능을 활성화하면 일부 지역에서 차단된 이미지를 수신할 수 있습니다"</string>
+    <string name="bypass_image_region_restrictions_summary_on">"이미지 호스트로 \'yt4.ggpht.com\'를 사용합니다"</string>
+    <string name="custom_branding_apply_to_rvx_settings">RVX 설정에서 아이콘 사용하기</string>
+    <string name="custom_branding_apply_to_rvx_settings_summary">사용할 수 있는 경우에 선택한 앱 아이콘을 RVX 설정 항목에 사용합니다</string>
+    <string name="custom_branding_icon">앱 아이콘</string>
+    <string name="custom_branding_name">앱 이름</string>
+    <string name="custom_branding_splash_animation_size">스플래시 애니메이션 크기</string>
+    <string name="custom_branding_splash_animation_size_summary">사용자 정의 스플래시 애니메이션의 크기를 설정할 수 있습니다</string>
+    <string name="custom_branding_use_as_system_splash">시스템 스플래시로 사용하기</string>
+    <string name="custom_branding_use_as_system_splash_summary">선택한 애니메이션을 Android 시스템 스플래시로 사용합니다</string>
+    <string name="debug">디버그 로그 활성화하기</string>
+    <string name="debug_protobuffer">디버그 로그 프로토콜 버퍼</string>
+    <string name="debug_protobuffer_summary">개발자가 앱 구성 요소를 식별할 수 있도록 추가 로그 정보를 추가합니다</string>
+    <string name="debug_protobuffer_summary_off">"디버그 로그에 프로토콜 버퍼를 포함하지 않습니다"</string>
+    <string name="debug_protobuffer_summary_on">"디버그 로그에 프로토콜 버퍼를 포함합니다"</string>
+    <string name="debug_spannable">로그 스패너블</string>
+    <string name="debug_spannable_summary">디버그 로그에 스패너블을 포함합니다</string>
+    <string name="debug_spannable_summary_off">"디버그 로그에 스패너블을 포함하지 않습니다"</string>
+    <string name="debug_spannable_summary_on">"디버그 로그에 스패너블을 포함합니다"</string>
+    <string name="debug_summary">디버그 로그를 출력합니다</string>
+    <string name="debug_summary_off">"디버그 로그를 비활성화합니다"</string>
+    <string name="debug_summary_on">"디버그 로그를 활성화합니다"</string>
+    <string name="debug_toast_on_error">RVX 오류 메시지 표시하기</string>
+    <string name="debug_toast_on_error_summary">오류가 발생하면 팝업 메시지를 표시합니다</string>
+    <string name="debug_toast_on_error_summary_off">"오류가 발생하면 팝업 메시지를 표시하지 않습니다"</string>
+    <string name="debug_toast_on_error_summary_on">"오류가 발생하면 팝업 메시지를 표시합니다"</string>
+    <string name="default_app_settings">기본 앱 설정 열기</string>
+    <string name="default_app_settings_summary">다른 앱에서 YouTube 링크를 RVX로 열려면 \'지원되는 링크 열기\'를 활성화하고 지원되는 링크를 추가하세요. 링크 추가가 잠겨있다면 순정 YouTube 앱 정보 → \'기본적으로 열기\'에서 \'지원되는 링크 열기\'를 비활성화한 후에 추가할 수 있습니다</string>
+    <string name="disable_auto_captions">자동 자막 비활성화하기</string>
+    <string name="disable_auto_captions_summary">자동 자막이 강제로 활성화되지 않도록 설정합니다</string>
+    <string name="disable_auto_captions_summary_off">"자동 자막을 활성화합니다"</string>
+    <string name="disable_auto_captions_summary_on">"자동 자막을 비활성화합니다"</string>
+    <string name="disable_drc_audio">DRC 오디오 비활성화</string>
+    <string name="disable_drc_audio_summary">오디오에 적용된 DRC (Dynamic Range Compression)를 비활성화합니다</string>
+    <string name="disable_drc_audio_summary_off">"DRC 오디오를 활성화합니다"</string>
+    <string name="disable_drc_audio_summary_on">"DRC 오디오를 비활성화합니다"</string>
+    <string name="disable_quic_protocol">QUIC 프로토콜 비활성화</string>
+    <string name="disable_quic_protocol_summary">"CronetEngine's QUIC 프로토콜을 비활성화합니다"</string>
+    <string name="enable_comments_scroll_top">댓글에서 맨 위로 스크롤 활성화하기</string>
+    <string name="enable_comments_scroll_top_summary">"댓글 패널 제목(‘댓글’)을 탭하면 상단으로 스크롤됩니다
+
+제한 사항:
+• 댓글 답글에는 적용되지 않습니다"</string>
+    <string name="enable_comments_scroll_top_summary_off">"댓글 패널 제목(‘댓글’)을 탭해도 아무 효과가 없습니다"</string>
+    <string name="enable_comments_scroll_top_summary_on">"댓글 패널 제목(‘댓글’)을 탭하면 상단으로 스크롤됩니다\n\n제한 사항:\n• 댓글 답글에는 적용되지 않습니다\n• ‘시간순\'에서 댓글 패널 제목(\'댓글’)을 탭하면 하단으로 스크롤됩니다"</string>
+    <string name="enable_opus_codec">OPUS 코덱 활성화하기</string>
+    <string name="enable_opus_codec_summary">플레이어 응답에 OPUS 코덱이 포함된 경우에 OPUS 코덱을 활성화합니다</string>
+    <string name="expand_livestream_dvr_duration">실시간 스트림 DVR 탐색 구간 확장하기</string>
+    <string name="expand_livestream_dvr_duration_summary">실시간 스트림을 최대 7일 전까지 되감아 볼 수 있습니다</string>
+    <string name="force_original_audio">원본 오디오 언어 강제로 활성화하기</string>
+    <string name="force_original_audio_summary">더빙 버전 대신 동영상의 원본 오디오 트랙을 항상 재생합니다</string>
+    <string name="force_original_audio_summary_off">"기본 오디오 언어를 활성화합니다"</string>
+    <string name="force_original_audio_summary_on">"원본 오디오 언어를 활성화합니다"</string>
+    <string name="glass_menus">글래스 메뉴 활성화</string>
+    <string name="glass_menus_blur">흐림</string>
+    <string name="glass_menus_blur_summary">메뉴 뒤의 콘텐츠가 흐려지는 정도</string>
+    <string name="glass_menus_dim">어둡게 하기</string>
+    <string name="glass_menus_dim_summary">바텀 시트 주변 화면이 어두워지는 정도</string>
+    <string name="glass_menus_opacity">글래스 불투명도</string>
+    <string name="glass_menus_opacity_summary">메뉴가 흐려진 콘텐츠를 덮는 정도 (0은 투명, 100은 불투명)</string>
+    <string name="glass_menus_summary">메뉴와 바텀 시트를 불투명 유리를 통해 보는 것처럼 표시하며, 배경 콘텐츠를 흐리게 처리함. 흐림 효과는 Android 12 이상에서 사용할 수 있습니다. 시스템과 앱 내 흐림 효과를 모두 사용할 수 없으면 메뉴는 거의 불투명하게 유지됩니다</string>
+    <string name="gms_core_dialog_continue_text">계속</string>
+    <string name="gms_core_dialog_dismiss_text">"다시 보지 않기"</string>
+    <string name="gms_core_dialog_not_whitelisted_using_battery_optimizations_message">"MicroG 앱 배터리 최적화를 비활성화(제한 없음)하여 앱 문제를 방지할 수 있습니다
+
+MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배터리 사용량에 부정적인 영향을 미치지 않습니다
+
+앱 배터리 최적화를 비활성화(제한 없음)하려면 '계속' 버튼을 탭하세요"</string>
+    <string name="gms_core_dialog_open_website_text">"웹사이트 열기"</string>
+    <string name="gms_core_dialog_title">"필수 조치"</string>
+    <string name="gms_core_settings">GmsCore 설정 열기</string>
+    <string name="gms_core_settings_summary">RVX 알림 수신을 위한 클라우드 메시징 설정을 할 수 있습니다</string>
+    <string name="gms_core_toast_not_installed_message">"MicroG가 설치되어 있지 않습니다. 설치하세요"</string>
+    <string name="gms_show_dialog">GmsCore 최적화 대화 상자 표시하기</string>
+    <string name="gms_show_dialog_summary">앱을 시작할 때마다 GmsCore에 대한 배터리 최적화 대화 상자를 표시합니다</string>
+    <string name="hide_comments_information_button">정보 버튼 숨기기</string>
+    <string name="hide_comments_information_button_summary">댓글 패널에서 정보 버튼을 숨깁니다</string>
+    <string name="hide_comments_information_button_summary_off">"정보 버튼이 표시됩니다"</string>
+    <string name="hide_comments_information_button_summary_on">"정보 버튼이 숨겨집니다"</string>
+    <string name="hide_fullscreen_ads">전체 화면 광고 숨기기</string>
+    <string name="hide_fullscreen_ads_summary">"전체 화면 광고를 숨깁니다"</string>
+    <string name="hide_fullscreen_ads_summary_off">"전체 화면 광고가 표시됩니다"</string>
+    <string name="hide_fullscreen_ads_summary_on">"전체 화면 광고가 숨겨집니다"</string>
+    <string name="hide_promotion_alert_banner">프로모션 알림 배너 숨기기</string>
+    <string name="hide_promotion_alert_banner_summary">프로모션 알림 배너를 숨깁니다</string>
+    <string name="hide_promotion_alert_banner_summary_off">"프로모션 알림 배너가 표시됩니다"</string>
+    <string name="hide_promotion_alert_banner_summary_on">"프로모션 알림 배너가 숨겨집니다"</string>
+    <string name="icon_custom">사용자 정의</string>
+    <string name="livestream_dvr">실시간 스트림 DVR 활성화하기</string>
+    <string name="livestream_dvr_summary">재생바 탐색이 제한된 실시간 스트림에서도 탐색할 수 있도록 허용합니다</string>
+    <string name="morphe_app_refresh_rate_default">"기본값"</string>
+    <string name="morphe_app_refresh_rate_fps">"<xliff:g id="arg1">%1$s</xliff:g> FPS"</string>
+    <string name="morphe_app_refresh_rate_title">"앱 주사율"</string>
+    <string name="morphe_glass_menus_screen_title">글래스 메뉴</string>
+    <string name="morphe_hide_player_flyout_audio_track_not_available">"\'오디오 트랙\' 메뉴가 숨겨져 있습니다\n\n\'오디오 트랙\' 메뉴를 표시하려면, \'동영상 스트림 속이기\'에서 \'기본 클라이언트\'를 \'Android Studio\'와 \'Android VR Downgraded\'를 제외한 다른 클라이언트로 변경하세요"</string>
+    <string name="morphe_live_chat_translate_max_length_no_limit">"제한 없음"</string>
+    <string name="morphe_oauth2_connection_failure_auth_error">"VR에 로그인할 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="morphe_oauth2_connection_failure_auth_not_approved">"VR에 로그인할 수 없습니다. 웹사이트 인증이 승인되지 않았습니다"</string>
+    <string name="morphe_oauth2_connection_failure_generic">"OAuth2를 일시적으로 사용할 수 없습니다"</string>
+    <string name="morphe_oauth2_connection_failure_status">"OAuth2을 일시적으로 사용할 수 없습니다 (상태 코드: <xliff:g id="arg1">%1$d</xliff:g>)"</string>
+    <string name="morphe_oauth2_connection_failure_status_400">"\'Android VR\' 로그인이 만료되었습니다. VR에 다시 로그인하세요"</string>
+    <string name="morphe_oauth2_connection_failure_timeout">"OAuth2를 일시적으로 사용할 수 없습니다 (API 시간 초과)"</string>
+    <string name="morphe_oauth2_toast_invalid">"잘못된 VR 로그인 토큰입니다. 다시 VR에 로그인하세요"</string>
+    <string name="morphe_oauth2_toast_reset">"\'Android VR\'에서 로그아웃되었습니다"</string>
+    <string name="morphe_playback_in_feeds_entry_off">"사용 안함"</string>
+    <string name="morphe_potoken_provider_summary">"내부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
+
+YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+    <string name="morphe_potoken_provider_unavailable_summary">"내부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
+
+이 기능을 사용하려면, '동영상 스트림 속이기'를 비활성화하세요"</string>
+    <string name="morphe_settings_menu_filter_picker_empty">"목록을 생성하려면 일반 앱 설정 화면을 한 번 실행해야 합니다"</string>
+    <string name="morphe_settings_menu_filter_screen_title">"설정 메뉴 필터"</string>
+    <string name="morphe_spoof_video_streams_no_clients_toast">"클라이언트 스트림을 가져올 수 없습니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">"\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">"이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_message">"활성화 코드: <xliff:g id="arg1">%1$s</xliff:g>\n\n1. 아래에 있는 \'웹사이트 열기\'를 탭하여 \'기기 연결\' 웹사이트를 엽니다\n2. 위에 표시된 활성화 코드를 클립보드로부터 붙여넣거나 입력합니다\n3. 로그인이 요청되면 Google에 로그인합니다. 계정이 여러 개인 경우에는 RVX에서 사용하는 YouTube 계정을 선택합니다\n4. YouTube VR 액세스를 허용합니다\n5. \'기기에 연결됨\' 메시지가 표시되면 이 앱으로 돌아옵니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_activation_code_dialog_title">"설명서"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Android VR에 로그인하면 일부 사용자의 재생 문제가 해결될 수 있습니다
+
+로그인하려면 아래에 있는 '계속' 버튼을 탭하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_reset">"로그아웃"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">"\'Android VR\'에 로그인하기"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_message">"인증을 저장하였습니다\n\n• RVX 설정에서 Android VR 인증을 가져오거나 내보낼 수 없습니다\n• 이 앱을 6개월 동안 사용하지 않으면 Google에서 이 인증을 취소합니다\n• Google 암호를 변경하거나 Google 설정에서 이 기기 등록을 해제하면 다시 로그인해야 합니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_success_dialog_title">"로그인 성공"</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_toast_get_activation_code_failed">"활성화 코드를 발급할 수 없습니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary">"선택 사항: 계정으로 동영상을 재생하려면 YouTube 웹사이트에 로그인하세요. 여기를 탭하여 계속하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_disabled">"이 기능을 사용하려면 \'기본 클라이언트\'를 \'모바일 웹\'으로 변경하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_about_summary_signed_in">"현재 \'모바일 웹\'에 로그인되어 있습니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_not_signed_in_message">"\'모바일 웹\'은 로그아웃 상태 또는 YouTube 웹사이트에 로그인한 상태로 동영상을 재생합니다\n\n• 로그인하면 연령 제한 동영상과 같이 계정이 필요한 동영상을 재생할 수 있습니다\n• 이 앱에서 Google 로그인 페이지가 열립니다\n• 로그인은 재생할 동영상을 가져오는 용도로만 사용됩니다\n• 로그인 정보는 이 기기에만 저장됩니다\n\n로그인하려면 아래의 계속을 누르세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_dialog_title">"\'모바일 웹\'에 로그인"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_success_dialog_message">"로그인이 저장되었습니다\n\n• RVX 설정에서 \'모바일 웹\' 로그인은 가져오기/내보내기를 지원하지 않습니다\n• Google 로그인이 종료되면 다시 로그인할 때까지 로그아웃 상태로 동영상이 재생됩니다\n• 로그아웃하면 이 기기의 YouTube 웹사이트에서도 로그아웃됩니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">"모바일 웹 로그인이 만료되었습니다. \'모바일 웹\'에 다시 로그인하세요"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">"\'모바일 웹\'에서 로그아웃되었습니다"</string>
+    <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\'Android System WebView\'를 사용할 수 없습니다. 로그인하려면 설치하거나 활성화하세요"</string>
+    <string name="page_morphe_theme_settings_title">테마 설정</string>
+    <string name="potoken_provider">PoToken 제공자</string>
+    <string name="potoken_provider_summary">"내부 PoToken 제공자를 사용하여 재생 문제를 수정합니다 (실험 기능)
+
+YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+    <string name="replace_links_with_shortener">공유 링크를 youtu.be로 변경하기</string>
+    <string name="replace_links_with_shortener_summary">동영상이 단축된 \'youtu.be\' URL 형식을 사용하도록 강제합니다</string>
+    <string name="replace_music_links_with_youtube">공유 링크를 \'youtube.com\'으로 변경하기</string>
+    <string name="replace_music_links_with_youtube_summary">공유 링크에서 music.youtube.com을 youtube.com으로 변경합니다</string>
+    <string name="return_youtube_username_display_format">표시 형식</string>
+    <string name="return_youtube_username_display_format_handle_username">핸들 (사용자 이름)</string>
+    <string name="return_youtube_username_display_format_summary">사용자 이름 표시 형식을 선택하세요</string>
+    <string name="return_youtube_username_display_format_username_handle">사용자 이름 (핸들)</string>
+    <string name="return_youtube_username_display_format_username_only">사용자 이름</string>
+    <string name="return_youtube_username_enabled">Return YouTube Username 활성화하기</string>
+    <string name="return_youtube_username_enabled_summary">댓글에서 핸들(@사용자 아이디)이 아닌 사용자 이름을 표시합니다</string>
+    <string name="return_youtube_username_enabled_summary_off">"핸들(@사용자 아이디)을 사용합니다"</string>
+    <string name="return_youtube_username_enabled_summary_on">"사용자 이름을 사용합니다"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about">YouTube Data API Key에 대한 정보</string>
+    <string name="return_youtube_username_youtube_data_api_v3_about_summary">"핸들을 사용자 이름으로 변경하려면 YouTube Data API v3 Developer Key가 필요합니다
+
+무료 요금제에서 API Key의 일일 할당량은 10,000개이며, 1개의 할당량은 댓글 1개에 대해 핸들을 사용자 이름으로 변경하는 데 사용됩니다
+
+API Key를 발급받는 방법을 보려면 여기를 탭하세요"</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key">YouTube Data API Key</string>
+    <string name="return_youtube_username_youtube_data_api_v3_developer_key_summary">YouTube Data API v3를 사용하기 위한 Developer Key입니다</string>
+    <string name="revanced_confirm_user_dialog_title">"계속하시겠습니까?"</string>
+    <string name="revanced_debug_logs_clear_toast">"디버그 로그를 삭제하였습니다"</string>
+    <string name="revanced_debug_logs_copied_to_clipboard">"디버그 로그를 복사하였습니다"</string>
+    <string name="revanced_debug_logs_disabled">"디버그 로그가 비활성화되어 있습니다"</string>
+    <string name="revanced_debug_logs_export_success">"로그를 성공적으로 내보냈습니다"</string>
+    <string name="revanced_debug_logs_failed_to_copy_to_clipboard">"로그가 너무 커서 복사할 수 없습니다"</string>
+    <string name="revanced_debug_logs_failed_to_export">"디버그 로그를 내보낼 수 없습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_debug_logs_none_found">"디버그 로그를 찾을 수 없습니다"</string>
+    <string name="revanced_fullscreen_ads_closed_toast">"전체 화면 광고가 닫아졌습니다"</string>
+    <string name="revanced_language">RVX 언어</string>
+    <string name="revanced_language_am">암하라어 (አማርኛ)</string>
+    <string name="revanced_language_ar">아랍어 (العربية)</string>
+    <string name="revanced_language_az">아제르바이잔어 (Azərbaycan)</string>
+    <string name="revanced_language_be">벨라루스어 (беларуская)</string>
+    <string name="revanced_language_bg">불가리아어 (Български)</string>
+    <string name="revanced_language_bn">뱅골어 (বাংলা)</string>
+    <string name="revanced_language_ca">카탈로니아어 (Català)</string>
+    <string name="revanced_language_cs">체코어 (Čeština)</string>
+    <string name="revanced_language_da">덴마크어 (Dansk)</string>
+    <string name="revanced_language_de">독일어 (Deutsch)</string>
+    <string name="revanced_language_default">앱 언어</string>
+    <string name="revanced_language_el">그리스어 (Ελληνικά)</string>
+    <string name="revanced_language_en">영어 (English)</string>
+    <string name="revanced_language_es">스페인어 (Español)</string>
+    <string name="revanced_language_et">에스토니아어 (Eesti)</string>
+    <string name="revanced_language_fa">페르시아어 (فارسی)</string>
+    <string name="revanced_language_fi">핀란드어 (Suomi)</string>
+    <string name="revanced_language_fr">프랑스어 (Français)</string>
+    <string name="revanced_language_ga">게일어 (Gaeilge)</string>
+    <string name="revanced_language_gu">구자라트어 (ગુજરાતી)</string>
+    <string name="revanced_language_he">히브리어 (עברי)</string>
+    <string name="revanced_language_hi">힌디어 (हिन्दी)</string>
+    <string name="revanced_language_hr">크로아티아어 (Hrvatski)</string>
+    <string name="revanced_language_hu">헝가리어 (Magyar)</string>
+    <string name="revanced_language_id">인도네시아어 (Indonesia)</string>
+    <string name="revanced_language_it">이탈리아어 (Italiano)</string>
+    <string name="revanced_language_ja">일본어 (日本語)</string>
+    <string name="revanced_language_kk">카자흐어 (Қазақ тілі)</string>
+    <string name="revanced_language_ko">한국어 (한국어)</string>
+    <string name="revanced_language_lt">리투아니아어 (Lietuvių)</string>
+    <string name="revanced_language_lv">라트비아어 (Latviešu)</string>
+    <string name="revanced_language_mk">마케도니아어 (Македонски)</string>
+    <string name="revanced_language_mn">몽골어 (Монгол)</string>
+    <string name="revanced_language_mr">마라티어 (मराठी)</string>
+    <string name="revanced_language_ms">말레이어 (Melayu)</string>
+    <string name="revanced_language_my">버마어 (ဗမာ)</string>
+    <string name="revanced_language_nl">네덜란드어 (Nederlands)</string>
+    <string name="revanced_language_or">오리야어 (ଓଡ଼ିଆ)</string>
+    <string name="revanced_language_pa">펀잡어 (ਪੰਜਾਬੀ)</string>
+    <string name="revanced_language_pl">폴란드어 (Polski)</string>
+    <string name="revanced_language_pt">포르투갈어 (Português)</string>
+    <string name="revanced_language_ro">루마니아어 (Română)</string>
+    <string name="revanced_language_ru">러시아어 (Русский)</string>
+    <string name="revanced_language_sk">슬로바키아어 (Slovenčina)</string>
+    <string name="revanced_language_sl">슬로베니아어 (Slovenščina)</string>
+    <string name="revanced_language_sq">알바니아어 (Shqip)</string>
+    <string name="revanced_language_sr">세르비아어 (Српски)</string>
+    <string name="revanced_language_sv">스웨덴어 (Svenska)</string>
+    <string name="revanced_language_sw">스와힐리어 (Kiswahili)</string>
+    <string name="revanced_language_ta">타밀어 (தமிழ்)</string>
+    <string name="revanced_language_te">텔루구어 (తెలుగు)</string>
+    <string name="revanced_language_th">태국어 (ไทย)</string>
+    <string name="revanced_language_tl">필리핀어 (Filipino)</string>
+    <string name="revanced_language_tr">터키어 (Türkçe)</string>
+    <string name="revanced_language_uk">우크라이나어 (Українська)</string>
+    <string name="revanced_language_ur">우르두어 (اردو)</string>
+    <string name="revanced_language_vi">베트남어 (Tiếng Việt)</string>
+    <string name="revanced_language_zh">중국어 (中文)</string>
+    <string name="revanced_queue_manager_queue">"현재 재생목록"</string>
+    <string name="revanced_reset_to_default_toast">"기본값으로 초기화하였습니다"</string>
+    <string name="revanced_restart">"다시 시작"</string>
+    <string name="revanced_restart_dialog_message">"이 변경 사항을 적용하려면 앱을 다시 시작해야 합니다"</string>
+    <string name="revanced_restart_title">"앱을 다시 시작하세요"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_message">"1. &lt;a href=<xliff:g id="arg1">%1$s</xliff:g>&gt;새 프로젝트 만들기&lt;/a&gt; 로 이동합니다.&lt;br&gt;2. &lt;b&gt;만들기&lt;/b&gt; 버튼을 탭합니다.&lt;br&gt;3. &lt;a href=<xliff:g id="arg2">%2$s</xliff:g>&gt;YouTube Data API v3&lt;/a&gt; 로 이동합니다.&lt;br&gt;4. &lt;b&gt;사용&lt;/b&gt; 버튼을 탭합니다.&lt;br&gt;5. &lt;b&gt;사용자 인증 정보 만들기&lt;/b&gt; 버튼을 탭합니다.&lt;br&gt;6. &lt;b&gt;공개 데이터&lt;/b&gt; 옵션을 선택합니다.&lt;br&gt;7. &lt;b&gt;다음&lt;/b&gt; 버튼을 탭합니다.&lt;br&gt;8. API Key를 복사합니다.&lt;br&gt;&lt;br&gt;※ API Key는 다른 사람과 공유해서는 안 되므로 가져오기 / 내보내기 설정에 포함되지 않습니다"</string>
+    <string name="revanced_return_youtube_username_youtube_data_api_v3_dialog_title">"YouTube Data API v3 Developer Key 발급받기"</string>
+    <string name="revanced_settings_import_copy">"복사"</string>
+    <string name="revanced_settings_reset">"초기화"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_activation_code_toast_copy">"활성화 코드를 클립보드에 복사하였습니다: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed">"인증 토큰을 발급할 수 없습니다"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_failed_suggestion">"초기화를 탭하고 다시 시도하세요"</string>
+    <string name="revanced_spoof_streaming_data_sign_in_android_vr_toast_reset">"인증 토큰 및 활성화 코드를 초기화하였습니다"</string>
+    <string name="revanced_webview_cookies">"쿠키"</string>
+    <string name="revanced_webview_data_sync_id">"Data Sync ID"</string>
+    <string name="revanced_webview_toast_copy_success">\'<xliff:g id="arg1">%1$s</xliff:g>\'를 클립보드에 복사하였습니다</string>
+    <string name="revanced_webview_toast_empty">\'<xliff:g id="arg1">%1$s</xliff:g>\'가 비어 있습니다</string>
+    <string name="revanced_webview_toast_no_network">"네트워크 연결 상태를 확인하세요"</string>
+    <string name="revanced_webview_toast_unavailable">"WebView를 사용할 수 없습니다"</string>
+    <string name="sanitize_sharing_links">추적 쿼리를 제거한 링크 공유하기</string>
+    <string name="sanitize_sharing_links_summary">링크를 공유할 경우에 URL에서 추적 쿼리 매개변수를 제거합니다</string>
+    <string name="sanitize_sharing_links_summary_off">"링크를 공유할 경우에 URL에서 추적 쿼리 매개변수를 제거하지 않습니다"</string>
+    <string name="sanitize_sharing_links_summary_on">"링크를 공유할 경우에 URL에서 추적 쿼리 매개변수를 제거합니다"</string>
+    <string name="settings_disable_bold_icons">굵은 아이콘 비활성화하기</string>
+    <string name="settings_disable_bold_icons_summary">아이콘을 굵게 표시하지 않습니다</string>
+    <string name="settings_disable_bold_icons_summary_off">"아이콘을 굵게 표시합니다"</string>
+    <string name="settings_disable_bold_icons_summary_on">"아이콘을 굵게 표시하지 않습니다"</string>
+    <string name="settings_name">RVX 설정 이름</string>
+    <string name="settings_new_indicator_days">새 설정 강조 표시하기</string>
+    <string name="settings_new_indicator_days_off">사용 안함</string>
+    <string name="settings_new_indicator_days_summary">업데이트로 추가된 설정 및 옵션 옆에 점이 표시되는 기간을 지정할 수 있습니다 (일수)</string>
+    <string name="settings_search_history">설정 검색 기록 표시하기</string>
+    <string name="settings_search_history_clear_all">모두 지우기</string>
+    <string name="settings_search_history_remove">검색 기록에서 제거</string>
+    <string name="settings_search_history_summary">검색창이 비어 있을 경우에 검색 기록이 표시될 수 있도록 최근 검색 쿼리를 저장합니다</string>
+    <string name="settings_search_history_summary_off">"설정 검색 기록을 표시하지 않습니다"</string>
+    <string name="settings_search_history_summary_on">"설정 검색 기록을 표시합니다"</string>
+    <string name="show_slider_summaries">슬라이더 설정에 대한 요약 표시하기</string>
+    <string name="show_slider_summaries_summary">슬라이더 설정에 대한 요약을 표시하거나 숨길 수 있습니다</string>
+    <string name="show_slider_summaries_summary_off">"슬라이더 설정에 대한 요약이 숨겨집니다"</string>
+    <string name="show_slider_summaries_summary_on">"슬라이더 설정에 대한 요약이 표시됩니다"</string>
+    <string name="skip_silence">무음 건너뛰기</string>
+    <string name="skip_silence_minimum_pause">최소 일시 정지 길이</string>
+    <string name="skip_silence_minimum_pause_summary">최소 이 시간 이상 일시 정지하는 경우에만 단축됩니다. 다음 동영상이 시작될 때 적용됩니다</string>
+    <string name="skip_silence_summary">동영상 오디오에서 무음 구간을 자동으로 건너뜁니다</string>
+    <string name="spoof_streaming_data_use_js">JavaScript 클라이언트 사용하기</string>
+    <string name="spoof_streaming_data_use_js_summary">TV 및 TV Simply 클라이언트가 사용 가능한 클라이언트에 추가됩니다</string>
+    <string name="spoof_video_streams">동영상 스트림 속이기</string>
+    <string name="spoof_video_streams_player_js_variant">플레이어 자바스크립트 변형</string>
+    <string name="spoof_video_streams_player_js_variant_phone">폰</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about">\'Android\' VR 로그인</string>
+    <string name="spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
+    <string name="spoof_video_streams_sign_in_mweb_about">모바일 웹 로그인</string>
+    <string name="spoof_video_streams_sign_in_mweb_about_summary">선택 사항: 계정으로 동영상을 재생하려면 YouTube 웹사이트에 로그인하세요. 여기를 탭하여 계속하세요</string>
+    <string name="spoof_video_streams_stats_for_nerds">전문 통계에 속이기 정보 표시하기</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary">동영상 스트림을 가져오는 데 사용되는 클라이언트를 전문 통계에서 표시합니다</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_off">"동영상 스트림을 가져오는 데 사용되는 클라이언트를 전문 통계에서 표시하지 않습니다"</string>
+    <string name="spoof_video_streams_stats_for_nerds_summary_on">"동영상 스트림을 가져오는 데 사용되는 클라이언트를 전문 통계에서 표시합니다"</string>
+    <string name="spoof_video_streams_summary">"호환되는 동영상 스트림을 요청하여 대부분의 사용자의 재생 문제를 해결할 수 있습니다
+
+YouTube Premium 사용자는 이 설정이 필요하지 않을 수 있습니다"</string>
+    <string name="spoof_video_streams_summary_off">"동영상 스트림이 속여지지 않습니다\n\n재생 문제가 발생할 수 있습니다\n\n이 기능을 사용하려면, \'PoToken 제공자\'를 비활성화하세요"</string>
+    <string name="spoof_video_streams_summary_on">"동영상 스트림이 속여집니다\n\nYouTube Premium 사용자라면 이 설정은 필요하지 않을 수 있습니다"</string>
+    <string name="watch_history_type">시청 기록 유형</string>
+    <string name="watch_history_type_block">시청 기록 차단</string>
+    <string name="watch_history_type_original">기본값</string>
+    <string name="watch_history_type_replace">도메인 변경</string>
+    <string name="watch_history_type_summary">"• 원본: Google 계정의 시청 기록 설정을 따르지만 DNS 또는 VPN으로 인하여 시청 기록이 작동되지 않을 수 있습니다
+• 도메인 변경: Google 계정의 시청 기록 설정을 따릅니다
+• 시청 기록 차단: 시청 기록이 차단됩니다"</string>
+</resources>

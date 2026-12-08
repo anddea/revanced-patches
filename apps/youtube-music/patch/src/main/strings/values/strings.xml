@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_refresh_rate">App refresh rate</string>
+    <string name="app_refresh_rate_description">Adds an option to change the app refresh rate</string>
+    <string name="apple_music_animated_artwork">Apple Music animated artwork</string>
+    <string name="apple_music_animated_artwork_description">Adds an option to show animated Apple Music album covers in the player</string>
+    <string name="bitrate_default_value">Bitrate default value</string>
+    <string name="bitrate_default_value_description">Sets the audio quality to \'Always High\' when you first install the app</string>
+    <string name="bypass_image_region_restrictions">Bypass image region restrictions</string>
+    <string name="bypass_image_region_restrictions_description">Adds an option to use a different host for static images, so that images blocked in some countries can be received</string>
+    <string name="certificate_spoof">Certificate spoof</string>
+    <string name="certificate_spoof_description">Enables YouTube Music to work with Android Auto by spoofing the YouTube Music certificate</string>
+    <string name="change_share_sheet">Change share sheet</string>
+    <string name="change_share_sheet_description">Adds an option to change the in-app share sheet to the system share sheet</string>
+    <string name="change_start_page">Change start page</string>
+    <string name="change_start_page_description">Adds an option to set which page the app opens in instead of the homepage</string>
+    <string name="custom_branding_app_icon">App icon</string>
+    <string name="custom_branding_app_icon_afn_blue" translatable="false">AFN Blue</string>
+    <string name="custom_branding_app_icon_afn_red" translatable="false">AFN Red</string>
+    <string name="custom_branding_app_icon_custom">Custom</string>
+    <string name="custom_branding_app_icon_description">Icon used by Android and selected by default in the app. Choose Custom to use the Custom icon folder, or enter a resource folder path. Mounted (root) installs require patching again to change the launcher icon</string>
+    <string name="custom_branding_app_icon_mmt" translatable="false">MMT</string>
+    <string name="custom_branding_app_icon_mmt_blue" translatable="false">MMT Blue</string>
+    <string name="custom_branding_app_icon_mmt_green" translatable="false">MMT Green</string>
+    <string name="custom_branding_app_icon_mmt_orange" translatable="false">MMT Orange</string>
+    <string name="custom_branding_app_icon_mmt_pink" translatable="false">MMT Pink</string>
+    <string name="custom_branding_app_icon_mmt_turquoise" translatable="false">MMT Turquoise</string>
+    <string name="custom_branding_app_icon_mmt_yellow" translatable="false">MMT Yellow</string>
+    <string name="custom_branding_app_icon_revancify_blue" translatable="false">Revancify Blue</string>
+    <string name="custom_branding_app_icon_revancify_red" translatable="false">Revancify Red</string>
+    <string name="custom_branding_app_icon_stock">Stock</string>
+    <string name="custom_branding_app_icon_vanced_black" translatable="false">Vanced Black</string>
+    <string name="custom_branding_app_icon_vanced_light" translatable="false">Vanced Light</string>
+    <string name="custom_branding_app_icon_xisr_yellow" translatable="false">Xisr Yellow</string>
+    <string name="custom_branding_app_icon_youtube_music" translatable="false">YouTube Music</string>
+    <string name="custom_branding_app_name">App name</string>
+    <string name="custom_branding_app_name_description">Custom app name</string>
+    <string name="custom_branding_custom_icon">Custom icon</string>
+    <string name="custom_branding_custom_icon_description">Folder containing custom branding resources. The folder is scanned recursively, so Android resource folders can be placed at the root or grouped under folders such as \'launcher\', \'header\', \'splash\', \'monochrome\', and \'settings\'.\n\nEvery resource is optional. Icon resources accept XML or PNG files. A launcher icon is also used for the RVX settings entry when no dedicated settings icon is present. A complete \'drawable/avd_anim.xml\' splash takes priority over static splash images</string>
+    <string name="custom_branding_for_youtube_music">Custom branding for YouTube Music</string>
+    <string name="custom_branding_for_youtube_music_description">Adds in-app app-name, launcher-icon, header, splash, and settings-icon selection</string>
+    <string name="dark_theme">Theme</string>
+    <string name="dark_theme_dark_theme_color">Custom dark theme color</string>
+    <string name="dark_theme_dark_theme_color_amoled_black">Amoled Black</string>
+    <string name="dark_theme_dark_theme_color_catppuccin_mocha" translatable="false">Catppuccin Mocha</string>
+    <string name="dark_theme_dark_theme_color_classic_youtube">Classic Youtube</string>
+    <string name="dark_theme_dark_theme_color_dark_blue">Dark Blue</string>
+    <string name="dark_theme_dark_theme_color_dark_green">Dark Green</string>
+    <string name="dark_theme_dark_theme_color_dark_orange">Dark Orange</string>
+    <string name="dark_theme_dark_theme_color_dark_pink">Dark Pink</string>
+    <string name="dark_theme_dark_theme_color_dark_red">Dark Red</string>
+    <string name="dark_theme_dark_theme_color_dark_yellow">Dark Yellow</string>
+    <string name="dark_theme_dark_theme_color_description">Static system splash color for the in-app Custom dark theme. Can be a hex color (#AARRGGBB) or a color resource reference</string>
+    <string name="dark_theme_dark_theme_color_material_you_neutral">Material You (Neutral)</string>
+    <string name="dark_theme_dark_theme_color_material_you_primary">Material You - Primary</string>
+    <string name="dark_theme_dark_theme_color_material_you_secondary">Material You - Secondary</string>
+    <string name="dark_theme_dark_theme_color_material_you_tertiary">Material You - Tertiary</string>
+    <string name="dark_theme_dark_theme_color_modern_youtube">Modern Youtube</string>
+    <string name="dark_theme_dark_theme_color_stock">Stock</string>
+    <string name="dark_theme_description">Changes the app\'s dark theme to the values specified in patch options</string>
+    <string name="dark_theme_precompile_legacy_themes">Precompile legacy themes (Android 8–10)</string>
+    <string name="dark_theme_precompile_legacy_themes_description">Precompile 15 theme palettes into resources for Android 8–10 devices. Required for theme presets on Android 8–10. On Android 11+, leave this disabled to speed up patching and reduce APK size</string>
+    <string name="disable_cairo_splash_animation">Disable Cairo splash animation</string>
+    <string name="disable_cairo_splash_animation_description">Adds an option to disable Cairo splash animation</string>
+    <string name="disable_dislike_redirection">Disable dislike redirection</string>
+    <string name="disable_dislike_redirection_description">Adds an option to disable redirection to the next track when clicking the Dislike button</string>
+    <string name="disable_forced_auto_captions">Disable forced auto captions</string>
+    <string name="disable_forced_auto_captions_description">Adds an option to disable captions from being automatically enabled</string>
+    <string name="disable_music_video_in_album">Disable music video in album</string>
+    <string name="disable_music_video_in_album_description">Adds option to redirect music videos from albums for non-premium users</string>
+    <string name="disable_quic_protocol">Disable QUIC protocol</string>
+    <string name="disable_quic_protocol_description">Adds an option to disable CronetEngine\'s QUIC protocol</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_description">Adds support to download songs and playlists for offline playback in YouTube Music\'s own device files library and player</string>
+    <string name="enable_debug_logging">Enable debug logging</string>
+    <string name="enable_debug_logging_description">Adds an option for debugging</string>
+    <string name="enable_landscape_mode">Enable landscape mode</string>
+    <string name="enable_landscape_mode_description">Adds an option to enable landscape mode when rotating the screen on phones</string>
+    <string name="flyout_menu_components">Flyout menu components</string>
+    <string name="flyout_menu_components_description">Adds options to hide or change flyout menu components</string>
+    <string name="force_original_audio">Force original audio</string>
+    <string name="force_original_audio_description">Adds an option to disable audio tracks from being automatically enabled</string>
+    <string name="glass_menus">Glass menus</string>
+    <string name="glass_menus_description">Adds frosted glass menus and bottom sheets on Android 12 and newer</string>
+    <string name="gmscore_support">GmsCore support</string>
+    <string name="gmscore_support_description">Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services</string>
+    <string name="hide_account_components">Hide account components</string>
+    <string name="hide_account_components_description">Adds options to hide components related to the account menu</string>
+    <string name="hide_action_bar_components">Hide action bar components</string>
+    <string name="hide_action_bar_components_description">Adds options to hide action bar components and replace the offline download button with an external download button</string>
+    <string name="hide_ads">Hide ads</string>
+    <string name="hide_ads_description">Adds options to hide ads</string>
+    <string name="hide_layout_components">Hide layout components</string>
+    <string name="hide_layout_components_description">Adds options to hide general layout components</string>
+    <string name="hide_overlay_filter">Hide overlay filter</string>
+    <string name="hide_overlay_filter_description">Removes, at compile time, the dark overlay that appears when player flyout menus are open</string>
+    <string name="hide_player_overlay_filter">Hide player overlay filter</string>
+    <string name="hide_player_overlay_filter_description">Removes, at compile time, the dark overlay that appears when single-tapping in the player</string>
+    <string name="lyrics_section_display">Display</string>
+    <string name="lyrics_section_filters">Filters</string>
+    <string name="lyrics_section_panel">Panel</string>
+    <string name="lyrics_section_service">Lyrics service</string>
+    <string name="lyrics_section_sync">Synchronisation</string>
+    <string name="navigation_bar_components">Navigation bar components</string>
+    <string name="navigation_bar_components_description">Adds options to hide or change components related to the navigation bar</string>
+    <string name="player_components">Player components</string>
+    <string name="player_components_description">Adds options to hide or change components related to the player</string>
+    <string name="player_components_swipe_to_dismiss_miniplayer">Swipe to dismiss miniplayer</string>
+    <string name="player_components_swipe_to_dismiss_miniplayer_description">Adds an option to enable swipe to dismiss the miniplayer.\n\nIf this patch option is enabled, the empty miniplayer may not show when the miniplayer is dismissed</string>
+    <string name="potoken_provider">PoToken provider</string>
+    <string name="potoken_provider_description">Adds option to get PoToken using the built-in PoToken provider</string>
+    <string name="remove_background_playback_restrictions">Remove background playback restrictions</string>
+    <string name="remove_background_playback_restrictions_description">Removes restrictions on background playback, including for kids videos</string>
+    <string name="remove_viewer_discretion_dialog">Remove viewer discretion dialog</string>
+    <string name="remove_viewer_discretion_dialog_description">Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction</string>
+    <string name="restore_old_style_library_shelf">Restore old style library shelf</string>
+    <string name="restore_old_style_library_shelf_description">Adds an option to return the Library tab to the old style</string>
+    <string name="return_youtube_dislike" translatable="false">Return YouTube Dislike</string>
+    <string name="return_youtube_dislike_description">Adds an option to show the dislike count of songs using the Return YouTube Dislike API</string>
+    <string name="return_youtube_username" translatable="false">Return YouTube Username</string>
+    <string name="return_youtube_username_description">Adds an option to replace YouTube handles with usernames in comments using YouTube Data API v3</string>
+    <string name="rvx_settings_label">RVX settings label</string>
+    <string name="rvx_settings_label_description">The name of the RVX settings menu</string>
+    <string name="rvx_settings_label_revanced_extended" translatable="false">ReVanced Extended</string>
+    <string name="rvx_settings_label_rvx" translatable="false">RVX</string>
+    <string name="sanitize_sharing_links">Sanitize sharing links</string>
+    <string name="sanitize_sharing_links_description">Adds an option to sanitize sharing links by removing tracking query parameters</string>
+    <string name="settings_for_youtube_music">Settings for YouTube Music</string>
+    <string name="settings_for_youtube_music_description">Applies mandatory patches to implement ReVanced Extended settings into the application</string>
+    <string name="settings_insert_position">Insert position</string>
+    <string name="settings_insert_position_about_youtube_music">About YouTube Music</string>
+    <string name="settings_insert_position_data_saving">Data saving</string>
+    <string name="settings_insert_position_description">The settings menu name that the RVX settings menu should be above</string>
+    <string name="settings_insert_position_downloads_storage">Downloads &amp; storage</string>
+    <string name="settings_insert_position_general">General</string>
+    <string name="settings_insert_position_notifications">Notifications</string>
+    <string name="settings_insert_position_paid_memberships">Paid memberships</string>
+    <string name="settings_insert_position_parent_settings">Parent settings</string>
+    <string name="settings_insert_position_playback">Playback</string>
+    <string name="settings_insert_position_privacy_data">Privacy &amp; data</string>
+    <string name="settings_insert_position_recommendations">Recommendations</string>
+    <string name="settings_menu_filter">Settings menu filter</string>
+    <string name="settings_menu_filter_description">Adds an option to hide items on the standard YouTube Music settings screen by their visible name</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="skip_silence_description">Adds an option to automatically skip silent pauses in audio playback</string>
+    <string name="sponsorblock" translatable="false">SponsorBlock</string>
+    <string name="sponsorblock_description">Adds options to enable and configure SponsorBlock, which can skip undesired video segments, such as non-music sections</string>
+    <string name="spoof_app_version">Spoof app version</string>
+    <string name="spoof_app_version_description">Adds options to spoof the YouTube Music client version. This can be used to restore old UI elements and features</string>
+    <string name="spoof_app_version_for_lyrics">Spoof app version for lyrics</string>
+    <string name="spoof_app_version_for_lyrics_description">Adds options to spoof the YouTube Music client version. This can be used to restore old lyrics UI</string>
+    <string name="spoof_video_streams">Spoof video streams</string>
+    <string name="spoof_video_streams_description">Adds options to spoof the client video streams to fix playback</string>
+    <string name="third_party_lyrics">Third-party lyrics</string>
+    <string name="third_party_lyrics_description">Adds an option to show synced lyrics with experience enhancement from 19+ providers in the lyrics panel</string>
+    <string name="track_crossfade">Track crossfade</string>
+    <string name="track_crossfade_description">Adds a true dual-player crossfade between consecutive tracks. Requires YouTube Music 9.00 or newer; on older versions the patch is a no-op</string>
+    <string name="track_crossfade_section">Crossfade</string>
+    <string name="translations_for_youtube_music">Translations for YouTube Music</string>
+    <string name="translations_for_youtube_music_description">Add translations or remove string resources</string>
+    <string name="translations_selected_string_resources">String resources to keep</string>
+    <string name="translations_selected_string_resources_description">A list of string resources to be kept, separated by commas.\nString resources not in the list will be removed from the app.\n\nDefault string resource, English, is not removed</string>
+    <string name="video_playback">Video playback</string>
+    <string name="video_playback_description">Adds options to customize settings related to video playback, such as default video quality and playback speed</string>
+    <string name="visual_preferences_icons_apply_to_all">Apply to all settings menu</string>
+    <string name="visual_preferences_icons_apply_to_all_description">Whether to apply Visual preferences icons to all settings menus.\n\nIf true: icons are applied to the parent PreferenceScreen of YouTube settings, the parent PreferenceScreen of RVX settings and the RVX sub-settings (if supported).\n\nIf false: icons are applied only to the parent PreferenceScreen of YouTube settings and RVX settings</string>
+    <string name="visual_preferences_icons_for_youtube_music">Visual preferences icons for YouTube Music</string>
+    <string name="visual_preferences_icons_for_youtube_music_description">Adds icons to specific preferences in the settings</string>
+    <string name="visual_preferences_icons_settings_menu_icon">RVX settings menu icon</string>
+    <string name="visual_preferences_icons_settings_menu_icon_description">The icon for the RVX settings menu</string>
+    <string name="visual_preferences_icons_settings_menu_icon_extension">Extension</string>
+    <string name="visual_preferences_icons_settings_menu_icon_gear">Gear</string>
+    <string name="visual_preferences_icons_settings_menu_icon_revanced" translatable="false">ReVanced</string>
+    <string name="visual_preferences_icons_settings_menu_icon_revanced_colored" translatable="false">ReVanced Colored</string>
+    <string name="visual_preferences_icons_settings_menu_icon_rvx_letters">RVX Letters</string>
+    <string name="visual_preferences_icons_settings_menu_icon_rvx_letters_bold">RVX Letters Bold</string>
+    <string name="visual_preferences_icons_settings_menu_icon_yt_alt">YT alt</string>
+    <string name="watch_history">Watch history</string>
+    <string name="watch_history_description">Adds an option to change the domain of the watch history or check its status</string>
+</resources>

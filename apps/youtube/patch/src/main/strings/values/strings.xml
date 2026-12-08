@@ -1,0 +1,353 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ambient_mode_control">Ambient mode control</string>
+    <string name="ambient_mode_control_description">Adds Enhanced Ambient mode and options to force Ambient mode on, bypass its power saving restrictions, and disable it entirely or in fullscreen</string>
+    <string name="app_refresh_rate">App refresh rate</string>
+    <string name="app_refresh_rate_description">Adds an option to change the app refresh rate</string>
+    <string name="bypass_image_region_restrictions">Bypass image region restrictions</string>
+    <string name="bypass_image_region_restrictions_description">Adds an option to use a different host for static images, so that images blocked in some countries can be received</string>
+    <string name="bypass_url_redirects">Bypass URL redirects</string>
+    <string name="bypass_url_redirects_description">Adds an option to bypass URL redirects and open the original URL directly</string>
+    <string name="captions">Captions</string>
+    <string name="captions_description">Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, and show captions in stable blocks. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer</string>
+    <string name="change_form_factor">Change form factor</string>
+    <string name="change_form_factor_description">Adds an option to change the UI appearance to a phone, tablet, or automotive device</string>
+    <string name="change_player_flyout_menu_toggles">Change player flyout menu toggles</string>
+    <string name="change_player_flyout_menu_toggles_description">Adds an option to use text toggles instead of switch toggles within the additional settings menu</string>
+    <string name="change_share_sheet">Change share sheet</string>
+    <string name="change_share_sheet_description">Adds an option to change the in-app share sheet to the system share sheet</string>
+    <string name="change_start_page">Change start page</string>
+    <string name="change_start_page_description">Adds an option to set which page the app opens in instead of the homepage</string>
+    <string name="copy_text">Copy text</string>
+    <string name="copy_text_description">Adds options to copy the video title and comments, and to select text of video descriptions and posts, by tapping and holding them</string>
+    <string name="custom_branding_app_icon">App icon</string>
+    <string name="custom_branding_app_icon_afn_blue" translatable="false">AFN Blue</string>
+    <string name="custom_branding_app_icon_afn_red" translatable="false">AFN Red</string>
+    <string name="custom_branding_app_icon_custom">Custom</string>
+    <string name="custom_branding_app_icon_description">Icon used by Android and selected by default in the app. Choose custom to use the Custom icon folder, or enter a resource folder path. Mounted (root) installs require patching again to change the launcher icon</string>
+    <string name="custom_branding_app_icon_mmt" translatable="false">MMT</string>
+    <string name="custom_branding_app_icon_mmt_blue" translatable="false">MMT Blue</string>
+    <string name="custom_branding_app_icon_mmt_green" translatable="false">MMT Green</string>
+    <string name="custom_branding_app_icon_mmt_orange" translatable="false">MMT Orange</string>
+    <string name="custom_branding_app_icon_mmt_pink" translatable="false">MMT Pink</string>
+    <string name="custom_branding_app_icon_mmt_turquoise" translatable="false">MMT Turquoise</string>
+    <string name="custom_branding_app_icon_mmt_yellow" translatable="false">MMT Yellow</string>
+    <string name="custom_branding_app_icon_revancify_blue" translatable="false">Revancify Blue</string>
+    <string name="custom_branding_app_icon_revancify_red" translatable="false">Revancify Red</string>
+    <string name="custom_branding_app_icon_squid_game" translatable="false">Squid Game</string>
+    <string name="custom_branding_app_icon_stock">Stock</string>
+    <string name="custom_branding_app_icon_vanced_black" translatable="false">Vanced Black</string>
+    <string name="custom_branding_app_icon_vanced_light" translatable="false">Vanced Light</string>
+    <string name="custom_branding_app_icon_xisr_aurora" translatable="false">Xisr Aurora</string>
+    <string name="custom_branding_app_icon_xisr_evergreen" translatable="false">Xisr Evergreen</string>
+    <string name="custom_branding_app_icon_xisr_special" translatable="false">Xisr Special</string>
+    <string name="custom_branding_app_icon_xisr_white" translatable="false">Xisr White</string>
+    <string name="custom_branding_app_icon_xisr_winter" translatable="false">Xisr Winter</string>
+    <string name="custom_branding_app_icon_xisr_yellow" translatable="false">Xisr Yellow</string>
+    <string name="custom_branding_app_icon_youtube" translatable="false">YouTube</string>
+    <string name="custom_branding_app_icon_youtube_black" translatable="false">YouTube Black</string>
+    <string name="custom_branding_app_name">App name</string>
+    <string name="custom_branding_app_name_description">Custom app name</string>
+    <string name="custom_branding_custom_icon">Custom icon</string>
+    <string name="custom_branding_custom_icon_description">Folder containing custom branding resources. The folder is scanned recursively, so Android resource folders can be placed at the root or grouped under folders such as \'launcher\', \'header\', \'splash\', \'monochrome\', and \'settings\'. Every resource is optional. Icon resources accept XML or PNG files. A launcher icon is also used for the RVX settings entry when no dedicated settings icon is present. A complete \'drawable/avd_anim.xml\' splash takes priority over static splash images</string>
+    <string name="custom_branding_for_youtube">Custom branding for YouTube</string>
+    <string name="custom_branding_for_youtube_description">Adds in-app app-name, launcher-icon, header, splash, and settings-icon selection</string>
+    <string name="custom_double_tap_length">Custom double tap length</string>
+    <string name="custom_double_tap_length_arrays">Double-tap to seek values</string>
+    <string name="custom_double_tap_length_arrays_description">A list of custom Double-tap to seek lengths to be added, separated by commas</string>
+    <string name="custom_double_tap_length_description">Adds Double-tap to seek values that are specified in patch options</string>
+    <string name="custom_dpi">Custom DPI</string>
+    <string name="custom_dpi_description">Forces a higher display density for this app only, so the whole UI scales up without changing system density</string>
+    <string name="custom_shorts_action_buttons">Custom Shorts action buttons</string>
+    <string name="custom_shorts_action_buttons_description">Changes, at compile time, the icon of the action buttons of the Shorts player</string>
+    <string name="custom_shorts_action_buttons_icon_type">Shorts icon style</string>
+    <string name="custom_shorts_action_buttons_icon_type_cairo" translatable="false">Cairo</string>
+    <string name="custom_shorts_action_buttons_icon_type_description">The style of the icons for the action buttons in the Shorts player</string>
+    <string name="custom_shorts_action_buttons_icon_type_outline">Outline</string>
+    <string name="custom_shorts_action_buttons_icon_type_outlinecircle" translatable="false">OutlineCircle</string>
+    <string name="custom_shorts_action_buttons_icon_type_round">Round</string>
+    <string name="custom_shorts_action_buttons_icon_type_youtube" translatable="false">YouTube</string>
+    <string name="custom_shorts_action_buttons_icon_type_youtubeoutline" translatable="false">YoutubeOutline</string>
+    <string name="dearrow" translatable="false">DeArrow</string>
+    <string name="dearrow_description">Adds options to replace video thumbnails and titles using the DeArrow API, or replace video thumbnails with image captures from the video</string>
+    <string name="description_components">Description components</string>
+    <string name="description_components_description">Adds options to hide and disable description components</string>
+    <string name="disable_auto_feed_refresh">Disable auto feed refresh</string>
+    <string name="disable_auto_feed_refresh_description">Adds an option to stop feeds from refreshing automatically after they become outdated</string>
+    <string name="disable_forced_auto_captions">Disable forced auto captions</string>
+    <string name="disable_forced_auto_captions_description">Adds an option to disable captions from being automatically enabled</string>
+    <string name="disable_haptic_feedback">Disable haptic feedback</string>
+    <string name="disable_haptic_feedback_description">Adds options to disable haptic feedback when swiping in the video player</string>
+    <string name="disable_layout_updates">Disable layout updates</string>
+    <string name="disable_layout_updates_description">Adds an option to disable layout updates by server</string>
+    <string name="disable_playlist_autoplay">Disable playlist autoplay</string>
+    <string name="disable_playlist_autoplay_description">Adds an option to stop a playlist from automatically advancing to the next video</string>
+    <string name="disable_quic_protocol">Disable QUIC protocol</string>
+    <string name="disable_quic_protocol_description">Adds an option to disable CronetEngine\'s QUIC protocol</string>
+    <string name="disable_resuming_miniplayer_on_startup">Disable resuming Miniplayer on startup</string>
+    <string name="disable_resuming_miniplayer_on_startup_description">Adds an option to disable the Miniplayer \'Continue watching\' from resuming on app startup</string>
+    <string name="disable_resuming_shorts_on_startup">Disable resuming Shorts on startup</string>
+    <string name="disable_resuming_shorts_on_startup_description">Adds an option to disable the Shorts player from resuming on app startup when Shorts were last being watched</string>
+    <string name="disable_scrolling_speed_limit">Disable scrolling speed limit</string>
+    <string name="disable_scrolling_speed_limit_description">Adds an option to remove limits of how fast the home and subscription feed can be scrolled</string>
+    <string name="disable_sign_in_to_tv_popup">Disable sign in to TV popup</string>
+    <string name="disable_sign_in_to_tv_popup_description">Adds an option to disable the popup asking to sign into a TV on the same local network</string>
+    <string name="download_post_images">Download post images</string>
+    <string name="download_post_images_description">Adds a button and a menu item to download the images and GIFs of posts</string>
+    <string name="enable_debug_logging">Enable debug logging</string>
+    <string name="enable_debug_logging_description">Adds an option for debugging and exporting RVX logs to the clipboard</string>
+    <string name="enable_gradient_loading_screen">Enable gradient loading screen</string>
+    <string name="enable_gradient_loading_screen_description">Adds an option to enable the gradient loading screen</string>
+    <string name="feed_video_actions">Feed video actions</string>
+    <string name="feed_video_actions_description">Adds a Watch later button to video thumbnails in feeds, and opens the video menu by tapping and holding anywhere on a video</string>
+    <string name="force_original_audio">Force original audio</string>
+    <string name="force_original_audio_description">Adds an option to disable audio tracks from being automatically enabled</string>
+    <string name="fullscreen_components">Fullscreen components</string>
+    <string name="fullscreen_components_description">Adds options to hide or change components related to fullscreen</string>
+    <string name="fullscreen_video_scale">Fullscreen video scale</string>
+    <string name="fullscreen_video_scale_description">Adds options to stretch or zoom videos to fill the screen in fullscreen mode</string>
+    <string name="gemini" translatable="false">Gemini</string>
+    <string name="gemini_description">Adds options to use Gemini for video summaries, transcription, and settings search</string>
+    <string name="glass_menus">Glass menus</string>
+    <string name="glass_menus_description">Adds frosted glass menus and bottom sheets on Android 12 and newer</string>
+    <string name="gmscore_support">GmsCore support</string>
+    <string name="gmscore_support_description">Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services</string>
+    <string name="hide_accessibility_controls_dialog">Hide accessibility controls dialog</string>
+    <string name="hide_accessibility_controls_dialog_description">Removes, at compile time, accessibility controls dialog \'Turn on accessibility controls for the video player?\'</string>
+    <string name="hide_action_buttons">Hide action buttons</string>
+    <string name="hide_action_buttons_description">Adds options to hide action buttons under videos</string>
+    <string name="hide_ads">Hide ads</string>
+    <string name="hide_ads_description">Adds options to hide ads</string>
+    <string name="hide_comments_components">Hide comments components</string>
+    <string name="hide_comments_components_description">Adds options to hide components related to comments</string>
+    <string name="hide_feed_components">Hide feed components</string>
+    <string name="hide_feed_components_description">Adds options to hide components related to feeds</string>
+    <string name="hide_feed_flyout_menu">Hide feed flyout menu</string>
+    <string name="hide_feed_flyout_menu_description">Adds the ability to hide feed flyout menu components using a custom filter</string>
+    <string name="hide_layout_components">Hide layout components</string>
+    <string name="hide_layout_components_description">Adds options to hide general layout components</string>
+    <string name="hide_player_buttons">Hide player buttons</string>
+    <string name="hide_player_buttons_description">Adds options to hide buttons in the video player, and to hide or change the opacity of the player control buttons background</string>
+    <string name="hide_player_flyout_menu">Hide player flyout menu</string>
+    <string name="hide_player_flyout_menu_description">Adds options to hide player flyout menu components</string>
+    <string name="hide_shortcuts">Hide shortcuts</string>
+    <string name="hide_shortcuts_description">Remove, at compile time, the app shortcuts that appears when the app icon is long pressed</string>
+    <string name="hide_shortcuts_explore">Hide Explore</string>
+    <string name="hide_shortcuts_explore_description">Hide Explore from shortcuts</string>
+    <string name="hide_shortcuts_search">Hide Search</string>
+    <string name="hide_shortcuts_search_description">Hide Search from shortcuts</string>
+    <string name="hide_shortcuts_shorts">Hide Shorts</string>
+    <string name="hide_shortcuts_shorts_description">Hide Shorts from shortcuts</string>
+    <string name="hide_shortcuts_subscriptions">Hide Subscriptions</string>
+    <string name="hide_shortcuts_subscriptions_description">Hide Subscriptions from shortcuts</string>
+    <string name="hide_shorts_dimming">Hide Shorts dimming</string>
+    <string name="hide_shorts_dimming_description">Removes, at compile time, the dimming effect at the top and bottom of Shorts videos</string>
+    <string name="hook_download_actions">Hook download actions</string>
+    <string name="hook_download_actions_description">Adds support to download videos with the built-in downloader or an external downloader app, and an offline library for downloaded videos</string>
+    <string name="miniplayer">Miniplayer</string>
+    <string name="miniplayer_description">Adds options to change the in-app minimized player, and if patching target 19.16+ adds options to use modern miniplayers</string>
+    <string name="music_app_visibility">Custom music app visibility</string>
+    <string name="music_app_visibility_description">Allows Override YouTube Music buttons to find custom music apps by their launcher activity. Requires a standard install</string>
+    <string name="navigation_bar_components">Navigation bar components</string>
+    <string name="navigation_bar_components_description">Adds options to hide or change components related to the navigation bar</string>
+    <string name="offline_activity_manifest">Offline player activity compatibility</string>
+    <string name="offline_activity_manifest_description">Adjusts the offline library and player activity for intent handling, rotation, and back navigation. Requires a standard install</string>
+    <string name="open_channel_of_live_avatar">Open channel of live avatar</string>
+    <string name="open_channel_of_live_avatar_description">Adds an option to prevent a channel\'s current live video from opening when tapping its avatar</string>
+    <string name="open_links_externally">Open links externally</string>
+    <string name="open_links_externally_description">Adds an option to always open links in your browser instead of the in-app browser</string>
+    <string name="overlay_buttons">Overlay buttons</string>
+    <string name="overlay_buttons_bottom_margin">Bottom margin</string>
+    <string name="overlay_buttons_bottom_margin_default">Default</string>
+    <string name="overlay_buttons_bottom_margin_description">The bottom margin for the overlay buttons and timestamp</string>
+    <string name="overlay_buttons_bottom_margin_minimum">Minimum</string>
+    <string name="overlay_buttons_bottom_margin_wider">Wider</string>
+    <string name="overlay_buttons_change_top_buttons">Change top buttons</string>
+    <string name="overlay_buttons_change_top_buttons_description">Change the icons at the top of the player</string>
+    <string name="overlay_buttons_description">Adds options to display useful overlay buttons in the video player</string>
+    <string name="overlay_buttons_icon_type">Icon type</string>
+    <string name="overlay_buttons_icon_type_bold">Bold</string>
+    <string name="overlay_buttons_icon_type_description">The icon type</string>
+    <string name="overlay_buttons_icon_type_rounded">Rounded</string>
+    <string name="overlay_buttons_icon_type_thin">Thin</string>
+    <string name="overlay_buttons_wider_buttons_space">Wider between-buttons space</string>
+    <string name="overlay_buttons_wider_buttons_space_description">Prevent adjacent button presses by increasing the horizontal spacing between buttons</string>
+    <string name="override_youtube_music_buttons">Override YouTube Music buttons</string>
+    <string name="override_youtube_music_buttons_description">Overrides YouTube Music buttons to open RVX Music or any compatible third-party client</string>
+    <string name="picture_in_picture_button">Picture-in-picture button</string>
+    <string name="picture_in_picture_button_description">Adds an option to display a picture-in-picture button in the video player</string>
+    <string name="playback_buffer">Playback buffer</string>
+    <string name="playback_buffer_description">Adds an option to change the video playback buffer size</string>
+    <string name="playback_in_feeds">Playback in feeds</string>
+    <string name="playback_in_feeds_description">Adds the \'Playback in feeds\' setting of YouTube to the RVX settings, where it is always available even if YouTube hides it</string>
+    <string name="player_components">Player components</string>
+    <string name="player_components_description">Adds options to hide or change components related to the video player</string>
+    <string name="playlist_improvements">Playlist improvements</string>
+    <string name="playlist_improvements_description">Adds options to widen playlist drag handles, reorder videos by long press, and hide removal confirmations</string>
+    <string name="potoken_provider">PoToken provider</string>
+    <string name="potoken_provider_description">Adds option to get PoToken using the built-in PoToken provider</string>
+    <string name="preferred_caption_language">Preferred caption language</string>
+    <string name="preferred_caption_language_description">Adds an option to automatically select captions in your preferred language</string>
+    <string name="reload_video">Reload video</string>
+    <string name="reload_video_description">Adds an option to display a button in the video player to reload the current video</string>
+    <string name="remember_livestream_position">Remember livestream playback position</string>
+    <string name="remember_livestream_position_description">Adds an option to remember the playback position of ongoing livestreams and resume from there when reopening a livestream</string>
+    <string name="remove_background_playback_restrictions">Remove background playback restrictions</string>
+    <string name="remove_background_playback_restrictions_description">Removes restrictions on background playback, including for music and kids videos</string>
+    <string name="remove_viewer_discretion_dialog">Remove viewer discretion dialog</string>
+    <string name="remove_viewer_discretion_dialog_description">Adds an option to remove the dialog that appears when opening a video that has been age-restricted by accepting it automatically. This does not bypass the age restriction</string>
+    <string name="restore_original_titles">Restore original titles</string>
+    <string name="restore_original_titles_description">Adds an option to show the original video titles and descriptions instead of the auto-translated ones</string>
+    <string name="return_youtube_dislike" translatable="false">Return YouTube Dislike</string>
+    <string name="return_youtube_dislike_description">Adds an option to show the dislike count of videos using the Return YouTube Dislike API</string>
+    <string name="return_youtube_username" translatable="false">Return YouTube Username</string>
+    <string name="return_youtube_username_description">Adds an option to replace YouTube handles with usernames in comments using YouTube Data API v3</string>
+    <string name="rvx_settings_label">RVX settings label</string>
+    <string name="rvx_settings_label_description">The name of the RVX settings menu</string>
+    <string name="rvx_settings_label_revanced_extended" translatable="false">ReVanced Extended</string>
+    <string name="rvx_settings_label_rvx" translatable="false">RVX</string>
+    <string name="sanitize_sharing_links">Sanitize sharing links</string>
+    <string name="sanitize_sharing_links_description">Adds an option to sanitize sharing links by removing tracking query parameters</string>
+    <string name="save_to_watch_later">Save to Watch later</string>
+    <string name="save_to_watch_later_description">Adds options to save videos to Watch later from the video player or feed flyout menu</string>
+    <string name="search_comments">Search comments</string>
+    <string name="search_comments_description">Adds a button to the comments to show only the loaded comments that contain the searched words</string>
+    <string name="seekbar_components">Seekbar components</string>
+    <string name="seekbar_components_description">Adds options to hide or change components related to the seekbar</string>
+    <string name="set_transcript_cookies">Set transcript cookies</string>
+    <string name="set_transcript_cookies_description">Adds an option to set Cookies in YouTube Transcript API requests</string>
+    <string name="settings_for_youtube">Settings for YouTube</string>
+    <string name="settings_for_youtube_description">Applies mandatory patches to implement ReVanced Extended settings into the application</string>
+    <string name="settings_menu_filter">Settings menu filter</string>
+    <string name="settings_menu_filter_description">Adds an option to hide items on the standard YouTube settings screen by their visible name</string>
+    <string name="shorts_components">Shorts components</string>
+    <string name="shorts_components_description">Adds options to hide or change components related to YouTube Shorts</string>
+    <string name="skip_silence">Skip silence</string>
+    <string name="skip_silence_description">Adds an option to automatically skip silent pauses in audio playback</string>
+    <string name="snack_bar_apply_corner_radius_to_playlist_bottom_bar">Apply corner radius to playlist bottom bar</string>
+    <string name="snack_bar_apply_corner_radius_to_playlist_bottom_bar_description">Whether to apply the same corner radius to the bottom bar of the playlist as the snack bar</string>
+    <string name="snack_bar_components">Snack bar components</string>
+    <string name="snack_bar_components_description">Adds options to hide or change components related to the snack bar</string>
+    <string name="snack_bar_corner_radius">Corner radius</string>
+    <string name="snack_bar_corner_radius_description">Specify a corner radius for the snack bar</string>
+    <string name="snack_bar_dark_theme_background_color">Dark theme background color</string>
+    <string name="snack_bar_dark_theme_background_color_amoled_black">Amoled Black</string>
+    <string name="snack_bar_dark_theme_background_color_catppuccin_mocha" translatable="false">Catppuccin (Mocha)</string>
+    <string name="snack_bar_dark_theme_background_color_classic_old_youtube">Classic (Old YouTube)</string>
+    <string name="snack_bar_dark_theme_background_color_dark_blue">Dark Blue</string>
+    <string name="snack_bar_dark_theme_background_color_dark_green">Dark Green</string>
+    <string name="snack_bar_dark_theme_background_color_dark_orange">Dark Orange</string>
+    <string name="snack_bar_dark_theme_background_color_dark_pink">Dark Pink</string>
+    <string name="snack_bar_dark_theme_background_color_dark_red">Dark Red</string>
+    <string name="snack_bar_dark_theme_background_color_dark_yellow">Dark Yellow</string>
+    <string name="snack_bar_dark_theme_background_color_description">Specify a background color for the snack bar. You can specify hex color (#AARRGGBB) or color resource reference</string>
+    <string name="snack_bar_dark_theme_background_color_material_you_neutral">Material You (Neutral)</string>
+    <string name="snack_bar_dark_theme_background_color_material_you_primary">Material You - Primary</string>
+    <string name="snack_bar_dark_theme_background_color_material_you_secondary">Material You - Secondary</string>
+    <string name="snack_bar_dark_theme_background_color_material_you_tertiary">Material You - Tertiary</string>
+    <string name="snack_bar_dark_theme_background_color_modern_youtube">Modern YouTube</string>
+    <string name="snack_bar_dark_theme_background_color_youtube_dark">YouTube Dark</string>
+    <string name="snack_bar_light_theme_background_color">Light theme background color</string>
+    <string name="snack_bar_light_theme_background_color_catppuccin_latte" translatable="false">Catppuccin (Latte)</string>
+    <string name="snack_bar_light_theme_background_color_description">Specify a background color for the snack bar. You can specify hex color (#AARRGGBB) or color resource reference</string>
+    <string name="snack_bar_light_theme_background_color_light_blue">Light Blue</string>
+    <string name="snack_bar_light_theme_background_color_light_green">Light Green</string>
+    <string name="snack_bar_light_theme_background_color_light_orange">Light Orange</string>
+    <string name="snack_bar_light_theme_background_color_light_pink">Light Pink</string>
+    <string name="snack_bar_light_theme_background_color_light_red">Light Red</string>
+    <string name="snack_bar_light_theme_background_color_light_yellow">Light Yellow</string>
+    <string name="snack_bar_light_theme_background_color_material_you_neutral">Material You (Neutral)</string>
+    <string name="snack_bar_light_theme_background_color_material_you_primary">Material You - Primary</string>
+    <string name="snack_bar_light_theme_background_color_material_you_secondary">Material You - Secondary</string>
+    <string name="snack_bar_light_theme_background_color_material_you_tertiary">Material You - Tertiary</string>
+    <string name="snack_bar_light_theme_background_color_white">White</string>
+    <string name="snack_bar_light_theme_background_color_youtube_light">YouTube Light</string>
+    <string name="snack_bar_stroke_color">Stroke color</string>
+    <string name="snack_bar_stroke_color_blue">Blue</string>
+    <string name="snack_bar_stroke_color_chip">Chip</string>
+    <string name="snack_bar_stroke_color_description">Specify a stroke color for the snack bar. You can specify hex color</string>
+    <string name="snack_bar_stroke_color_none">None</string>
+    <string name="sponsorblock" translatable="false">SponsorBlock</string>
+    <string name="sponsorblock_description">Adds options to enable and configure SponsorBlock, which can skip undesired video segments, such as sponsored content</string>
+    <string name="sponsorblock_new_segment_alignment">New segment alignment</string>
+    <string name="sponsorblock_new_segment_alignment_description">Align new segment window</string>
+    <string name="sponsorblock_new_segment_alignment_left">Left</string>
+    <string name="sponsorblock_new_segment_alignment_right">Right</string>
+    <string name="spoof_app_version">Spoof app version</string>
+    <string name="spoof_app_version_description">Adds options to spoof the YouTube client version. This can be used to restore old UI elements and features</string>
+    <string name="spoof_video_streams">Spoof video streams</string>
+    <string name="spoof_video_streams_description">Adds options to spoof the client video streams to fix playback</string>
+    <string name="swipe_controls">Swipe controls</string>
+    <string name="swipe_controls_description">Adds options for controlling volume and brightness with swiping, and whether to enter fullscreen when swiping down below the player</string>
+    <string name="theme">Theme</string>
+    <string name="theme_dark_theme_color">Custom dark theme color</string>
+    <string name="theme_dark_theme_color_amoled_black">Amoled Black</string>
+    <string name="theme_dark_theme_color_catppuccin_mocha" translatable="false">Catppuccin Mocha</string>
+    <string name="theme_dark_theme_color_classic_youtube">Classic Youtube</string>
+    <string name="theme_dark_theme_color_dark_blue">Dark Blue</string>
+    <string name="theme_dark_theme_color_dark_green">Dark Green</string>
+    <string name="theme_dark_theme_color_dark_orange">Dark Orange</string>
+    <string name="theme_dark_theme_color_dark_pink">Dark Pink</string>
+    <string name="theme_dark_theme_color_dark_red">Dark Red</string>
+    <string name="theme_dark_theme_color_dark_yellow">Dark Yellow</string>
+    <string name="theme_dark_theme_color_description">Color for the in-app Patch option and its system splash theme. Can be a hex color (#AARRGGBB) or a color resource reference</string>
+    <string name="theme_dark_theme_color_material_you_neutral">Material You (Neutral)</string>
+    <string name="theme_dark_theme_color_material_you_primary">Material You - Primary</string>
+    <string name="theme_dark_theme_color_material_you_secondary">Material You - Secondary</string>
+    <string name="theme_dark_theme_color_material_you_tertiary">Material You - Tertiary</string>
+    <string name="theme_dark_theme_color_modern_youtube">Modern Youtube</string>
+    <string name="theme_dark_theme_color_stock">Stock</string>
+    <string name="theme_description">Adds options to change the app\'s themes and splash screen style</string>
+    <string name="theme_light_theme_color">Custom light theme color</string>
+    <string name="theme_light_theme_color_catppuccin_latte" translatable="false">Catppuccin Latte</string>
+    <string name="theme_light_theme_color_description">Color for the in-app Patch option and its system splash theme. Can be a hex color (#AARRGGBB) or a color resource reference</string>
+    <string name="theme_light_theme_color_light_blue">Light Blue</string>
+    <string name="theme_light_theme_color_light_green">Light Green</string>
+    <string name="theme_light_theme_color_light_orange">Light Orange</string>
+    <string name="theme_light_theme_color_light_pink">Light Pink</string>
+    <string name="theme_light_theme_color_light_red">Light Red</string>
+    <string name="theme_light_theme_color_light_yellow">Light Yellow</string>
+    <string name="theme_light_theme_color_material_you_neutral">Material You (Neutral)</string>
+    <string name="theme_light_theme_color_material_you_primary">Material You - Primary</string>
+    <string name="theme_light_theme_color_material_you_secondary">Material You - Secondary</string>
+    <string name="theme_light_theme_color_material_you_tertiary">Material You - Tertiary</string>
+    <string name="theme_light_theme_color_pale_blue">Pale Blue</string>
+    <string name="theme_light_theme_color_pale_green">Pale Green</string>
+    <string name="theme_light_theme_color_pale_yellow">Pale Yellow</string>
+    <string name="theme_light_theme_color_white">White</string>
+    <string name="theme_precompile_legacy_themes">Precompile legacy themes (Android 8–10)</string>
+    <string name="theme_precompile_legacy_themes_description">Precompile all 768 theme permutations into resources for Android 8–10 devices. Required for theme presets on Android 8–10. On Android 11+, leave this disabled to significantly speed up patching and reduce APK size</string>
+    <string name="toolbar_components">Toolbar components</string>
+    <string name="toolbar_components_description">Adds options to hide or change components located on the toolbar, such as the search bar, header, and toolbar buttons</string>
+    <string name="translate_live_chat">Translate live chat</string>
+    <string name="translate_live_chat_description">Adds an option to translate live chat and live chat replay messages</string>
+    <string name="translations_for_youtube">Translations for YouTube</string>
+    <string name="translations_for_youtube_description">Add translations or remove string resources</string>
+    <string name="translations_selected_string_resources">String resources to keep</string>
+    <string name="translations_selected_string_resources_description">A list of string resources to be kept, separated by commas.\nString resources not in the list will be removed from the app.\n\nDefault string resource, English, is not removed</string>
+    <string name="ungroup_notifications">Ungroup notifications</string>
+    <string name="ungroup_notifications_description">Adds an option to show every video of the notifications that YouTube groups by channel as its own notification</string>
+    <string name="unlock_queue">Unlock queue</string>
+    <string name="unlock_queue_description">Adds an option to unlock YouTube’s video queue</string>
+    <string name="video_playback">Video playback</string>
+    <string name="video_playback_description">Adds options to customize settings related to video playback, such as default video quality and playback speed</string>
+    <string name="visual_preferences_icons_apply_to_all">Apply to all settings menu</string>
+    <string name="visual_preferences_icons_apply_to_all_description">Whether to apply Visual preferences icons to all settings menus.\n\nIf true: icons are applied to the parent PreferenceScreen of YouTube settings, the parent PreferenceScreen of RVX settings and the RVX sub-settings (if supported).\n\nIf false: icons are applied only to the parent PreferenceScreen of YouTube settings and RVX settings</string>
+    <string name="visual_preferences_icons_for_youtube">Visual preferences icons for YouTube</string>
+    <string name="visual_preferences_icons_for_youtube_description">Adds icons to specific preferences in the settings</string>
+    <string name="visual_preferences_icons_settings_menu_icon">RVX settings menu icon</string>
+    <string name="visual_preferences_icons_settings_menu_icon_description">The icon for the RVX settings menu</string>
+    <string name="visual_preferences_icons_settings_menu_icon_extension">Extension</string>
+    <string name="visual_preferences_icons_settings_menu_icon_gear">Gear</string>
+    <string name="visual_preferences_icons_settings_menu_icon_revanced" translatable="false">ReVanced</string>
+    <string name="visual_preferences_icons_settings_menu_icon_revanced_colored" translatable="false">ReVanced Colored</string>
+    <string name="visual_preferences_icons_settings_menu_icon_rvx_letters">RVX Letters</string>
+    <string name="visual_preferences_icons_settings_menu_icon_rvx_letters_bold">RVX Letters Bold</string>
+    <string name="visual_preferences_icons_settings_menu_icon_yt_alt">YT alt</string>
+    <string name="voice_over_translation">Voice Over Translation</string>
+    <string name="voice_over_translation_description">Adds an option to enable Yandex voice-over translation of video audio tracks</string>
+    <string name="watch_history">Spoof watch history</string>
+    <string name="watch_history_description">Adds an option to change the domain of the watch history or check its status</string>
+    <string name="wide_search_bar">Wide search bar</string>
+    <string name="wide_search_bar_description">Adds a wide search bar to the top of the home and subscription feed</string>
+</resources>

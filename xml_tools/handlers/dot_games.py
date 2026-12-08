@@ -68,13 +68,9 @@ def process() -> None:
     settings = Settings()
 
     for app in APPS:
-        process_file(settings.get_resource_path(app, "settings/host/values/strings.xml"))
-
-        translations_path = settings.get_resource_path(app, "translations")
-        if not translations_path.is_dir():
-            logger.warning("Translations directory does not exist: %s", translations_path)
-            continue
-
-        resource_paths = (path for path in translations_path.rglob("*.xml") if path.name in RESOURCE_FILE_NAMES)
-        for path in sorted(resource_paths):
-            process_file(path)
+        for host_path, locales in settings.string_catalogs(app, include_translation_queues=True).values():
+            process_file(host_path)
+            for lang_dir in locales.values():
+                for path in sorted(lang_dir.glob("*.xml")):
+                    if path.name in RESOURCE_FILE_NAMES:
+                        process_file(path)
