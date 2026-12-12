@@ -132,6 +132,21 @@ val restoreOriginalTitlesPatch = patch(RESTORE_ORIGINAL_TITLES.title) {
                 )
             }
 
+        // Videos of a playlist that can be edited, such as Watch later, do not use Litho.
+        // The video id is found in the thumbnail urls of the renderer, which needs no fingerprint of its fields.
+        val playlistVideoPresenterTypes = PlaylistVideoPresenterFingerprint.all.map { it.owner }.distinct()
+        check(playlistVideoPresenterTypes.isNotEmpty()) { "No presenter of the videos of playlists that can be edited" }
+        playlistVideoPresenterTypes.forEach { presenterType ->
+            val bind = playlistVideoBindFingerprint(presenterType)
+            playlistVideoBindFingerprintMatch1(bind).captureArgumentAs("renderer", 0)
+                .next {
+                    invoke { returns("Landroid/text/Spanned;") }
+                    then(within = 20) { invoke { name("setText"); params("Ljava/lang/CharSequence;") } }
+                }
+                .captureArgumentAs("titleView", 0)
+                .after { RestoreOriginalTitlesPatch.restorePlaylistVideoTitle(capture("titleView"), capture("renderer")) }
+        }
+
         // The suggested video at the end of a video in fullscreen does not use Litho.
         val rendererGetter = SuggestedVideoEndScreenBindFingerprintMatch0.instruction.methodRef!!
         // Video id is the only string of the renderer.
