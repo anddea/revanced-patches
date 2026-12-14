@@ -288,8 +288,7 @@ public final class RestoreOriginalTitlesPatch {
      */
     private static final int MIN_TITLE_LENGTH = 8;
 
-    private static final Pattern THUMBNAIL_VIDEO_ID_PATTERN =
-            Pattern.compile("/vi(?:_webp)?/([A-Za-z0-9_-]{11})/");
+    private static final Pattern THUMBNAIL_VIDEO_ID_PATTERN = RendererVideoIds.THUMBNAIL_VIDEO_ID_PATTERN;
 
     /**
      * Entity keys are base64 encoded protos, and can include the video id as field 1 or 2.
@@ -946,6 +945,32 @@ public final class RestoreOriginalTitlesPatch {
             setViewTitleWhenFetched(new WeakReference<>(view), videoId, translatedTitle, shownTitle);
         } catch (Exception ex) {
             Logger.printException(() -> "restoreOriginalTitle failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Sets the original title of a video of a playlist that can be edited, such as Watch later,
+     * which does not use Litho. The fields of the renderer are obfuscated, so the video id
+     * is found in its thumbnail urls.
+     */
+    @Export
+    public static void restorePlaylistVideoTitle(TextView view, Object renderer) {
+        try {
+            if (!REPLACE_TITLES || view == null) {
+                return;
+            }
+            String videoId = RendererVideoIds.findThumbnailVideoId(renderer);
+            if (videoId == null) {
+                // The view is reused, and must not get the title of the video it was bound to before.
+                titleViewVideoIds.remove(view);
+                Logger.printDebug(() -> "Video id of playlist video not found");
+                return;
+            }
+            restoreOriginalTitle(view, videoId);
+        } catch (Exception ex) {
+            Logger.printException(() -> "restorePlaylistVideoTitle failure", ex);
         }
     }
 

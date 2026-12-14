@@ -45,6 +45,9 @@ private val nextVideoTitle
 private val floatyTitle
     get() = getResourceId(ResourceType.ID, "floaty_title")
 
+private val playlistVideoItem
+    get() = getResourceId(ResourceType.LAYOUT, "playlist_video_item")
+
 /**
  * Binds a video of the playlist panel (the queue of a playlist or mix on the watch page).
  * The panel has multiple layouts, each with its own bind method.
@@ -105,6 +108,36 @@ internal val CompactVideoBindFingerprintMatch4 = CompactVideoBindFingerprint.poi
     }
     then(within = ANYWHERE) { invoke { returns("Landroid/text/Spanned;") } }
     then(within = 3) { invoke { params("Ljava/lang/CharSequence;"); returns("V") } }
+}
+
+/**
+ * Creates a video of a playlist that can be edited, such as Watch later, which does not use Litho.
+ * Two presenters inflate the layout, one binds the renderer and the other an object that includes it.
+ */
+internal val PlaylistVideoPresenterFingerprint = methods("PlaylistVideoPresenterFingerprint") {
+    name("<init>")
+    literals(playlistVideoItem)
+}
+
+/**
+ * Binds a video of a playlist that can be edited.
+ */
+internal fun playlistVideoBindFingerprint(classType: String) = method("playlistVideoBindFingerprint") {
+    inClass(klass(classType))
+    returns("V")
+    paramsLike("L", "Ljava/lang/Object;")
+    opcode(Opcode.CHECK_CAST)
+    strings("nested_fragment_key")
+    calls { name("setText") }
+}
+
+/**
+ * The renderer is the only argument of the first call after the bound object is cast,
+ * whether the bound object is the renderer or includes it.
+ */
+internal fun playlistVideoBindFingerprintMatch1(fingerprint: MethodTarget) = fingerprint.point {
+    opcode(Opcode.CHECK_CAST)
+    then(within = 2) { invoke(Opcode.INVOKE_STATIC) { paramCount(1) } }
 }
 
 /**
