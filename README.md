@@ -19,6 +19,7 @@
 | `Bypass URL redirects` | Adds an option to bypass URL redirects and open the original URL directly | 21.45.90 ~ 19.28.42 |
 | `Bypass image region restrictions` | Adds an option to use a different host for static images, so that images blocked in some countries can be received | 21.45.90 ~ 19.28.42 |
 | `Captions` | Adds options to disable captions from being automatically enabled, select a preferred and a secondary caption language, add more auto-translate languages, and show captions in stable blocks. Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer | 21.45.90 ~ 19.28.42 |
+| `Casting` | Keep Cast sessions connected and cast without ads. Ad-free video casting requires YouTube 21.23 or newer | 21.45.90 ~ 19.28.42 |
 | `Change form factor` | Adds an option to change the UI appearance to a phone, tablet, or automotive device | 21.45.90 ~ 19.28.42 |
 | `Change player flyout menu toggles` | Adds an option to use text toggles instead of switch toggles within the additional settings menu | 21.45.90 ~ 19.28.42 |
 | `Change share sheet` | Adds an option to change the in-app share sheet to the system share sheet | 21.45.90 ~ 19.28.42 |
@@ -99,7 +100,7 @@
 | `Spoof video streams` | Adds options to spoof the client video streams to fix playback | 21.45.90 ~ 19.28.42 |
 | `Spoof watch history` | Adds an option to change the domain of the watch history or check its status | 21.45.90 ~ 19.28.42 |
 | `Swipe controls` | Adds options for controlling volume and brightness with swiping, and whether to enter fullscreen when swiping down below the player | 21.45.90 ~ 19.28.42 |
-| `Theme` | Adds options to change the app's themes and splash screen style | 21.45.90 ~ 19.28.42 |
+| `Theme` | Adds options to change the app's themes and splash screen style. Does not work on Android 8–10 | 21.45.90 ~ 19.28.42 |
 | `Toolbar components` | Adds options to hide or change components located on the toolbar, such as the search bar, header, and toolbar buttons | 21.45.90 ~ 19.28.42 |
 | `Translate live chat` | Adds an option to translate live chat and live chat replay messages | 21.45.90 ~ 19.28.42 |
 | `Translations for YouTube` | Add translations or remove string resources | 21.45.90 ~ 19.28.42 |
@@ -120,6 +121,7 @@
 | `Apple Music animated artwork` | Adds an option to show animated Apple Music album covers in the player | 9.45.51 ~ 9.15.51 |
 | `Bitrate default value` | Sets the audio quality to 'Always High' when you first install the app | 9.45.51 ~ 6.20.51 |
 | `Bypass image region restrictions` | Adds an option to use a different host for static images, so that images blocked in some countries can be received | 9.45.51 ~ 6.20.51 |
+| `Casting` | Cast without ads to Cast devices, Sonos and other UPnP speakers on the same Wi-Fi network | 9.45.51 ~ 6.20.51 |
 | `Certificate spoof` | Enables YouTube Music to work with Android Auto by spoofing the YouTube Music certificate | 9.45.51 ~ 6.20.51 |
 | `Change share sheet` | Adds an option to change the in-app share sheet to the system share sheet | 9.45.51 ~ 6.20.51 |
 | `Change start page` | Adds an option to set which page the app opens in instead of the homepage | 9.45.51 ~ 6.20.51 |
@@ -128,7 +130,7 @@
 | `Disable QUIC protocol` | Adds an option to disable CronetEngine's QUIC protocol | 9.45.51 ~ 6.20.51 |
 | `Disable dislike redirection` | Adds an option to disable redirection to the next track when clicking the Dislike button | 9.45.51 ~ 6.20.51 |
 | `Disable forced auto captions` | Adds an option to disable captions from being automatically enabled | 9.45.51 ~ 6.20.51 |
-| `Disable music video in album` | Adds option to redirect music videos from albums for non-premium users | 9.45.51 ~ 8.12.54 |
+| `Disable music video in album` | Adds option to redirect music videos from albums for non-premium users | 9.45.51 ~ 6.20.51 |
 | `Downloads` | Adds support to download songs and playlists for offline playback in YouTube Music's own device files library and player | 9.45.51 ~ 6.20.51 |
 | `Enable debug logging` | Adds an option for debugging | 9.45.51 ~ 6.20.51 |
 | `Enable landscape mode` | Adds an option to enable landscape mode when rotating the screen on phones | 9.45.51 ~ 6.20.51 |
@@ -162,6 +164,7 @@
 | `Third-party lyrics` | Adds an option to show synced lyrics with experience enhancement from 19+ providers in the lyrics panel | 9.45.51 ~ 9.15.51 |
 | `Track crossfade` | Adds a true dual-player crossfade between consecutive tracks. Requires YouTube Music 9.00 or newer; on older versions the patch is a no-op | 9.45.51 ~ 6.20.51 |
 | `Translations for YouTube Music` | Add translations or remove string resources | 9.45.51 ~ 6.20.51 |
+| `Unlock smart downloads` | Automatically saves songs as they play using native downloads on YouTube Music 7.25 or later | 9.45.51 ~ 7.25.53 |
 | `Video playback` | Adds options to customize settings related to video playback, such as default video quality and playback speed | 9.45.51 ~ 6.20.51 |
 | `Visual preferences icons for YouTube Music` | Adds icons to specific preferences in the settings | 9.45.51 ~ 6.20.51 |
 | `Watch history` | Adds an option to change the domain of the watch history or check its status | 9.45.51 ~ 6.20.51 |

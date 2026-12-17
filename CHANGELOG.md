@@ -1,3 +1,23 @@
+# [5.0.0-dev.4](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.3+rewrite...v5.0.0-dev.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* **YouTube - Hook download actions:** Open the offline library connections with the shared helper ([#1976](https://github.com/anddea/revanced-patches/issues/1976)) ([1a6c869](https://github.com/anddea/revanced-patches/commit/1a6c869634cc5fc5246006f649921e0dee26daee))
+* **YouTube - Restore original titles:** Replace titles of the videos of playlists that can be edited ([#1988](https://github.com/anddea/revanced-patches/issues/1988)) ([06033e4](https://github.com/anddea/revanced-patches/commit/06033e4519205bfeccf0197882ecb04b1d84d0ee))
+* **YouTube & YouTube Music:** Multiple bug fixes ([3f87d1a](https://github.com/anddea/revanced-patches/commit/3f87d1af34d64fc305579122d33dbace9e1cd6bb))
+
+
+### Features
+
+* **YouTube - Shorts components:** Add `Hide Lens button` setting ([86d8d6f](https://github.com/anddea/revanced-patches/commit/86d8d6fe12da677f248405c37e2f1d8a7421b99e))
+* **YouTube - Toolbar components:** Add `Hide Messages button` setting ([0930770](https://github.com/anddea/revanced-patches/commit/09307706c043e7d327b399089c6054898ee0f1b4))
+* **YouTube & YouTube Music - GmsCore support:** Allow to sign in with Google Services, without GmsCore ([ef1f35b](https://github.com/anddea/revanced-patches/commit/ef1f35ba90a4adb3e6e3e8f6b47f3fe294ed400c))
+* **YouTube & YouTube Music - Player components:** Add casting settings ([5264d64](https://github.com/anddea/revanced-patches/commit/5264d64500e93d2c6196dc20ad8ef5aec071ecf7))
+* **YouTube & YouTube Music - Theme:** Add `Settings card shading` setting ([feeb1e0](https://github.com/anddea/revanced-patches/commit/feeb1e0934fe6095dc51fcb754fbb9f8f46cc22f))
+* **YouTube Music:** Add `Unlock smart downloads` patch ([7ca3120](https://github.com/anddea/revanced-patches/commit/7ca31206a894565356f197a44c83624338be9b5a))
+* **YouTube:** Add `Video codec` setting ([15c1976](https://github.com/anddea/revanced-patches/commit/15c19764f3a7442d14b9d65da09ab066b1f7e31d))
+
 # [5.0.0-dev.2](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.1...v5.0.0-dev.2) (2026-12-07)
 
 
