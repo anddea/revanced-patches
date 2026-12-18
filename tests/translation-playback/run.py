@@ -3,10 +3,12 @@
 import argparse
 import hashlib
 import os
-from pathlib import Path
 import re
 import subprocess
 import urllib.request
+import xml.etree.ElementTree as ET
+from collections import Counter
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -34,23 +36,27 @@ KOTLIN_DEPENDENCIES = [
 ]
 EXTRACTED = {
     'YandexAudioMethods': ('VoiceOverTranslationPatch', [
-        'setVideoTime', 'pauseAudio', 'resumeAudio', 'startPlaybackAfterSeek', 'cancelPendingSeekStart',
+        'setVideoTime', 'pauseAudio', 'resumeAudio', 'startPlaybackAfterSeek', 'seekBeforeStart', 'cancelPendingSeekStart', 'resetAudioSync',
         'isCurrentTranslationRequest', 'isCurrentTranslationRequestGeneration',
         'shouldPlayTranslationAudio', 'applyPlaybackSpeedToPlayer', 'onAudioCompleted',
+    ]),
+    'GoogleAudioMethods': ('GoogleVoiceOverTranslationPatch', [
+        'speechStartMs', 'scheduleSegmentCheck', 'cancelSegmentCheck', 'isCurrentSpeechWindow', 'resumeCurrentSpeech', 'finishSynthesis', 'calculateSpeechRate',
     ]),
     'YandexRequestMethods': ('VoiceOverTranslationPatch', ['requestTranslation', 'pollTranslation', 'handleAudioRequested']),
     'NativePlaybackMethods': ('../../shared/VideoInformation', ['isPlayerPlaying']),
     'TtsPlaybackMethods': ('TtsEngine', ['pause', 'resume', 'startPlayer', 'setPlaybackRate', 'startPreparedPlayback', 'onPlaybackCompleted']),
     'GooglePauseMethods': ('GoogleVoiceOverTranslationPatch', [
-        'startAutomaticTranslation', 'clearNativeStartupAudio', 'checkStartupReady',
-        'onPlaybackPaused', 'onVoiceChanged', 'reloadTranscript', 'suspendTranslation',
-        'nativeStartupFinished', 'newVideoLoaded', 'toggleTranslation',
+        'prepareEdgeVoices', 'startAutomaticTranslation', 'clearNativeStartupAudio', 'checkStartupReady',
+        'cancelSegmentCheck', 'onPlaybackPaused', 'onVoiceChanged', 'reloadTranscript', 'suspendTranslation',
+        'onEdgeStartupFailure', 'stopUnavailableEdge', 'nativeStartupFinished', 'newVideoLoaded', 'toggleTranslation', 'resetAfterSeek',
     ]),
     'YandexPauseMethods': ('VoiceOverTranslationPatch', [
-        'clearPausedVideoState', 'invalidateTranslationRequest', 'isCurrentTranslationRequest',
+        'newVideoStarted', 'clearPausedVideoState', 'invalidateTranslationRequest', 'isCurrentTranslationRequest',
         'isCurrentTranslationRequestGeneration', 'pauseVideoForTranslation',
         'resumeVideoAfterTranslationReady', 'startTranslationRequest',
         'shouldPlayTranslationAudio', 'startAutomaticTranslation',
+        'startPlaybackAfterSeek', 'seekBeforeStart', 'cancelPendingSeekStart', 'resetAudioSync',
         'resumeAudio', 'pauseAudio', 'toggleTranslation', 'isTranslationRequested',
         'startTranslation', 'isOngoingLive', 'translationFailed', 'suspendTranslation',
     ]),
@@ -70,7 +76,7 @@ BOUNDARY_METHODS = [
 
 def extract_method(source, name):
     """Read the actual checked-out method on every run; never maintain a test copy."""
-    match = re.search(r'    (?:public |private |protected |static )*(?:void|boolean) '
+    match = re.search(r'    (?:public |private |protected |static )*(?:void|boolean|float|long|NextFetch) '
                       + re.escape(name) + r'\([^)]*\) \{', source)
     if match is None:
         raise ValueError(f'Production method not found: {name}')
@@ -88,15 +94,31 @@ def extract_method(source, name):
     return source[start:end].replace('private static', 'static').replace('private void', 'void')
 
 
+def check_mutations(report):
+    # PIT may exit successfully even if a worker died before testing its mutants.
+    counts = Counter(item.attrib['status'] for item in ET.parse(report).iter('mutation'))
+    if not counts:
+        raise RuntimeError('PIT reported no mutations')
+    errors = {status: count for status, count in counts.items()
+              if status not in {'KILLED', 'SURVIVED', 'NO_COVERAGE'}}
+    if errors:
+        raise RuntimeError(f'Incomplete PIT run: {errors}')
+    print(f'PIT: {counts["KILLED"]} killed, {counts["SURVIVED"]} survived, '
+          f'{counts["NO_COVERAGE"]} uncovered', flush=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--yandex-audio', action='store_true', help='Run the Yandex audio synchronization tests only')
-    parser.add_argument('--mutation', action='store_true')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--yandex-audio', action='store_true', help='Run the Yandex audio synchronization tests only')
+    scope.add_argument('--audio', action='store_true', help='Run Yandex, Google and shared TTS playback tests')
+    scope.add_argument('--mutation', action='store_true')
+    scope.add_argument('--compile-only', action='store_true', help='Check Java/Kotlin fixtures without running tests')
     parser.add_argument('--java-home', default=os.environ.get('JAVA_HOME'))
     parser.add_argument('--output', type=Path, default=ROOT / 'build/translation-playback-tests')
     args = parser.parse_args()
-    if args.yandex_audio and args.mutation:
-        parser.error('--yandex-audio cannot be combined with --mutation')
+    audio_only = args.audio or args.yandex_audio
+    reseam = 'id("app.reseam.workspace")' in (ROOT / 'settings.gradle.kts').read_text()
     java = str(Path(args.java_home) / 'bin/java') if args.java_home else 'java'
     javac = str(Path(args.java_home) / 'bin/javac') if args.java_home else 'javac'
     output = args.output.resolve()
@@ -107,60 +129,115 @@ def main():
         directory.mkdir(parents=True, exist_ok=True)
     jars = []
     required_jars = DEPENDENCIES[:None if args.mutation else 2]
-    if not args.yandex_audio:
+    if not audio_only:
         required_jars += KOTLIN_DEPENDENCIES
+        if reseam:
+            required_jars.append(('app/reseam/reseam-app-runtime/1.4.1/reseam-app-runtime-1.4.1.jar',
+                                  'd5e8ca4dbe6f4e8d4b3a68d05d95fe9f52d6d2838f27d21d4ccbf485222f9881'))
     for coordinate, expected_hash in required_jars:
         path = dependencies / Path(coordinate).name
         if not path.exists():
-            with urllib.request.urlopen('https://repo.maven.apache.org/maven2/' + coordinate) as response:
-                path.write_bytes(response.read())
-        if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
+            # Reuse Gradle's resolved artifacts, including the Reseam runtime
+            # when its package registry cannot be reached by the standalone JVM tests.
+            group, artifact, version, filename = coordinate.rsplit('/', 3)
+            gradle = Path(os.environ.get('GRADLE_USER_HOME', Path.home() / '.gradle'))
+            cache = gradle / 'caches/modules-2/files-2.1' / group.replace('/', '.') / artifact / version
+            cached = next((p for p in cache.glob(f'*/{filename}')
+                           if hashlib.sha256(p.read_bytes()).hexdigest() == expected_hash), None)
+            if cached is not None:
+                jars.append(cached)
+                continue
+            repository = ('https://git.reseam.app/api/packages/reseam/maven/' if coordinate.startswith('app/reseam/')
+                          else 'https://repo.maven.apache.org/maven2/')
+            with urllib.request.urlopen(repository + coordinate, timeout=60) as response:
+                data = response.read()
+            if hashlib.sha256(data).hexdigest() != expected_hash:
+                raise ValueError(f'Dependency checksum mismatch: {path.name}')
+            path.write_bytes(data)
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
             raise ValueError(f'Dependency checksum mismatch: {path.name}')
         jars.append(path)
-    targets = ('YandexAudioMethods',) if args.yandex_audio else EXTRACTED
+    targets = EXTRACTED
+    if args.audio:
+        targets = ('YandexAudioMethods', 'GoogleAudioMethods', 'TtsPlaybackMethods')
+    elif args.yandex_audio:
+        targets = ('YandexAudioMethods',)
     for target in targets:
         origin, methods = EXTRACTED[target]
         source = (MAIN / RELATIVE_PACKAGE / f'{origin}.java').read_text()
         body = '\n'.join(extract_method(source, method) for method in methods)
         if target == 'YandexAudioMethods':
-            for setup, method in (('fileCompletionSetup', 'startAudioPlaybackFromFile'),
+            fields = ('lastVideoTimeMs', 'lastAudioTimeMs', 'syncGeneration', 'lastCorrectionMs',
+                      'SYNC_SAMPLE_JITTER_MS', 'SYNC_RETRY_INTERVAL_MS', 'USER_SEEK_JUMP_MS',
+                      'PAUSE_DETECTION_TIMEOUT_MS')
+            declarations = [re.search(r'^    private static [^;\n]*\b' + name + r'\b[^;\n]*;',
+                                      source, re.MULTILINE).group().replace('private static', 'static')
+                            for name in fields]
+            body = '\n'.join([*declarations, body])
+            for setup, method in (('fileCompletionSetup', 'playProxyFile'),
                                   ('directCompletionSetup', 'startAudioPlaybackDirect')):
                 registration = re.search(r'mp\.setOnCompletionListener\([^;]+;', extract_method(source, method))
                 if registration is None:
                     raise ValueError(f'Missing completion listener: {method}')
                 body += '\n    static void ' + setup + '(MediaPlayer mp) { ' + registration.group().replace(origin + '::', target + '::') + ' }'
+        if target == 'GooglePauseMethods':
+            prefetch = (MAIN / RELATIVE_PACKAGE / 'TtsPrefetcher.java').read_text()
+            record = re.search(r'    private record NextFetch\(.*?\) \{\}', prefetch).group()
+            body += '\n' + record.replace('private record', 'record')
+            body += '\n' + extract_method(prefetch, 'findNextToFetch')
+        if target == 'GoogleAudioMethods':
+            body = body.replace('GoogleVoiceOverTranslationPatch::', 'GoogleAudioMethods::')
+            engine = (MAIN / RELATIVE_PACKAGE / 'TtsEngine.java').read_text()
+            body += '\n' + extract_method(engine, 'mp3DurationMs')
+            body = body.replace('TtsEngine.mp3DurationMs(', 'mp3DurationMs(')
+            for name in ('MIN_SPEECH_RATE',):
+                body += '\n' + re.search(rf'^    private static final \w+ {name} = .*?;', source, re.MULTILINE).group()
         if target == 'TtsPlaybackMethods':
             registration = re.search(r'mp\.setOnCompletionListener\([^;]+;', source)
             if registration is None:
                 raise ValueError('Missing TTS completion listener')
             body += '\n    void completionSetup(MediaPlayer mp, CountDownLatch latch) { ' + registration.group() + ' }'
         if target == 'YandexPauseMethods':
-            callbacks = re.findall(r'mp.setOnPreparedListener\(player -> Utils.runOnMainThread\(\(\) -> \{(.*?)\n            \}\)\);', source, re.S)
+            callbacks = re.findall(r'mp.setOnPreparedListener\(player -> Utils.runOnMainThread\(\(\) -> \{(.*?)\n            \}\)\);', source, re.DOTALL)
             if len(callbacks) != 2:
                 raise ValueError('Expected both Yandex preparation callbacks')
             for name, callback in zip(('filePrepared', 'directPrepared'), callbacks):
                 body += '\n    static void ' + name + '(MediaPlayer player, MediaPlayer mp, long requestId, String videoId) {' + callback + '\n    }'
         template = (HERE / f'{target}.java.in').read_text()
         (generated / f'{target}.java').write_text(template.replace('// PRODUCTION_METHODS', body))
-    if args.yandex_audio:
-        fixtures = HERE / 'fixtures' / Path(PACKAGE.replace('.', '/'))
-        sources = [generated / 'YandexAudioMethods.java', fixtures / 'YandexAudioMethodsTest.java']
+    if audio_only:
+        fixtures = HERE / 'fixtures' / RELATIVE_PACKAGE
+        sources = [generated / f'{target}.java' for target in targets]
+        sources += [fixtures / f'{target}Test.java' for target in targets]
+        sources += [MAIN / RELATIVE_PACKAGE / 'VotCbrAudio.java', TEST / RELATIVE_PACKAGE / 'VotCbrAudioTest.java']
+        sources.append(HERE / 'fixtures/app/morphe/extension/shared/utils/Utils.java')
         classpath = os.pathsep.join(map(str, [classes, *jars]))
         subprocess.run([javac, '-cp', classpath, '-d', str(classes), *map(str, sources)], check=True)
         subprocess.run([java, '-cp', classpath, 'org.junit.runner.JUnitCore',
-                        PACKAGE + '.YandexAudioMethodsTest'], check=True)
+                        f'{PACKAGE}.VotCbrAudioTest', *(f'{PACKAGE}.{target}Test' for target in targets)], check=True)
         return
-    preference = (MAIN / 'app/morphe/extension/shared/settings/preference/AbstractPreferenceFragment.java').read_text()
-    listener = re.search(r'    private final SharedPreferences.OnSharedPreferenceChangeListener listener = .*?\n    };', preference, re.S)
-    if listener is None:
-        raise ValueError('Production preference listener not found')
-    callback = extract_method((MAIN / 'app/morphe/extension/youtube/settings/preference/YouTubePreferenceFragment.java').read_text(), 'onSettingChanged')
-    template = (HERE / 'PreferenceChangeMethods.java.in').read_text()
-    (generated / 'PreferenceChangeMethods.java').write_text(template.replace('// PRODUCTION_LISTENER', listener.group()).replace('// PRODUCTION_CALLBACK', callback))
-    source_files = list((HERE / 'fixtures').rglob('*.java')) + list(generated.glob('*.java'))
+    source_files = list((HERE / 'fixtures').rglob('*.java')) + [generated / f'{name}.java' for name in targets]
+    if reseam:
+        # The legacy SharedPreferences listener no longer exists on Reseam.
+        source_files.remove(HERE / 'fixtures' / RELATIVE_PACKAGE / 'PreferenceChangeMethodsTest.java')
+    else:
+        preference = (MAIN / 'app/morphe/extension/shared/settings/preference/AbstractPreferenceFragment.java').read_text()
+        listener = re.search(r'    private final SharedPreferences.OnSharedPreferenceChangeListener listener = .*?\n    };', preference, re.DOTALL)
+        if listener is None:
+            raise ValueError('Production preference listener not found')
+        callback = extract_method((MAIN / 'app/morphe/extension/youtube/settings/preference/YouTubePreferenceFragment.java').read_text(), 'onSettingChanged')
+        template = (HERE / 'PreferenceChangeMethods.java.in').read_text()
+        (generated / 'PreferenceChangeMethods.java').write_text(template.replace('// PRODUCTION_LISTENER', listener.group()).replace('// PRODUCTION_CALLBACK', callback))
+        source_files.append(generated / 'PreferenceChangeMethods.java')
     source_files += [MAIN / RELATIVE_PACKAGE / f'{name}.java' for name in
-                     ('TranslationPlaybackState', 'TranslationPlaybackController')]
+                     ('TranslationPlaybackState', 'TranslationPlaybackController', 'VotCbrAudio', 'SpeechPcm', 'OriginalAudio', 'SpeechAlignment', 'GoogleSpeech', 'PreparedSpeech', 'TranslationMixer', 'EdgeFetchQueue')]
     source_files.append(TEST / RELATIVE_PACKAGE / 'TranslationPlaybackStateTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'VotCbrAudioTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'SpeechPcmTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'OriginalAudioTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'SpeechAlignmentTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'GoogleSpeechTest.java')
+    source_files.append(TEST / RELATIVE_PACKAGE / 'EdgeFetchQueueTest.java')
     classpath = os.pathsep.join(map(str, [classes, *jars]))
     button_test = HERE / 'fixtures' / RELATIVE_PACKAGE / 'YandexButtonMethodsTest.java'
     source_files.remove(button_test)
@@ -183,14 +260,22 @@ def main():
         bodies.append(button_source[start:end])
     button_file = generated / 'YandexButtonMethods.kt'
     button_file.write_text((HERE / 'YandexButtonMethods.kt.in').read_text().replace('// PRODUCTION_METHODS', '\n'.join(bodies)))
+    # Only the Java controller uses the Reseam runtime annotation. The button
+    # depends on the fixtures and Kotlin standard library.
+    button_classpath = os.pathsep.join(map(str, [classes, *(j for j in jars if j.name.startswith('kotlin-stdlib-'))]))
     subprocess.run([java, '-cp', classpath, 'org.jetbrains.kotlin.cli.jvm.K2JVMCompiler',
-                    '-no-stdlib', '-no-reflect', '-classpath', classpath,
+                    '-no-stdlib', '-no-reflect', '-classpath', button_classpath,
                     '-d', str(classes), str(button_file)], check=True)
     subprocess.run([javac, '-g', '-cp', classpath, '-d', str(classes), str(button_test)], check=True)
-    targets = ['TranslationPlaybackState', 'TranslationPlaybackController', *EXTRACTED]
-    tests = [PACKAGE + '.' + target + 'Test' for target in [*targets, 'PreferenceChangeMethods', 'YandexButtonMethods']]
+    if args.compile_only:
+        return
+    targets = ['TranslationPlaybackState', 'TranslationPlaybackController', 'VotCbrAudio', 'SpeechPcm', 'OriginalAudio', 'EdgeFetchQueue', *EXTRACTED]
+    tests = [PACKAGE + '.' + target + 'Test' for target in [*targets, 'YandexButtonMethods', 'TranslationMixer', 'GoogleSpeech', 'GoogleWindow', 'SpeechAlignment',
+            'AlignmentBoundary', 'AcousticWindow', 'OpeningLead', 'PhraseFit', 'RendererBoundary']]
+    if not reseam:
+        tests.append(PACKAGE + '.PreferenceChangeMethodsTest')
     subprocess.run([java, '-cp', classpath, 'org.junit.runner.JUnitCore', *tests], check=True)
-    if args.mutation:
+    if args.mutation and not reseam:
         # Exercise the two integration seams that a controller-only mutant cannot cover.
         preference_source = generated / 'PreferenceChangeMethods.java'
         original = preference_source.read_text()
@@ -204,7 +289,7 @@ def main():
                     raise ValueError(f'Preference mutation no longer matches: {name}')
                 preference_source.write_text(original.replace(before, after))
                 subprocess.run([javac, '-g', '-cp', classpath, '-d', str(classes), str(preference_source)], check=True)
-                result = subprocess.run([java, '-cp', classpath, 'org.junit.runner.JUnitCore', PACKAGE + '.PreferenceChangeMethodsTest'], capture_output=True, text=True)
+                result = subprocess.run([java, '-cp', classpath, 'org.junit.runner.JUnitCore', PACKAGE + '.PreferenceChangeMethodsTest'], check=False, capture_output=True, text=True)
                 (output / f'preference-mutant-{name}.txt').write_text(result.stdout + result.stderr)
                 if result.returncode == 0 or 'FAILURES!!!' not in result.stdout:
                     raise AssertionError(f'Preference mutant was not killed by assertions: {name}')
@@ -212,6 +297,7 @@ def main():
         finally:
             preference_source.write_text(original)
             subprocess.run([javac, '-g', '-cp', classpath, '-d', str(classes), str(preference_source)], check=True)
+    if args.mutation:
         subprocess.run([
             java, '-cp', classpath, 'org.pitest.mutationtest.commandline.MutationCoverageReport',
             '--reportDir', str(output / 'mutation-report'),
@@ -222,6 +308,7 @@ def main():
             '--timestampedReports=false', '--avoidCallsTo', 'app.morphe.extension.shared.utils.Logger',
             '--excludedMethods', ','.join(BOUNDARY_METHODS),
         ], check=True)
+        check_mutations(output / 'mutation-report/mutations.xml')
 
 
 if __name__ == '__main__':

@@ -3,6 +3,9 @@ package app.morphe.extension.shared.utils;
 import java.util.ArrayDeque;
 
 public class Utils {
+    public static String toast;
+    public static void showToastLong(String message) { toast = message; }
+
     public static class Context {
         public java.io.File getCacheDir() {
             java.io.File dir =

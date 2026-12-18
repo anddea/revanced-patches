@@ -1,12 +1,31 @@
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.settings.VoiceOverTranslationYandexSettings;
+import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
 import app.morphe.extension.youtube.shared.VideoInformation;
 import app.morphe.extension.shared.utils.Utils;
 
 import java.util.concurrent.atomic.*;
 
 class YandexPauseBoundaries {
+    static class SettingValues {
+        static int intValue(Settings.Volume volume) { return volume.get(); }
+    }
+    static final AtomicReference<String> currentTranslatedVideoId = new AtomicReference<>("a");
+    static MediaPlayer pendingSeekStartPlayer;
+    static long pendingVideoMs, pendingSampleMs;
+    static VotCbrAudio directSource;
+    static class VotCbrAudio {
+        int loads;
+        int rangeLoads() { return loads; }
+    }
+    static class SystemClock {
+        static long now;
+        static long elapsedRealtime() { return now; }
+    }
+    static long lastVideoTimeMs, lastAudioTimeMs, lastCorrectionMs, playbackRecoveryRequestId;
+    static int syncGeneration;
     static String pendingVideoId = "a", pendingVideoTitle = "title", toast;
     static long pendingVideoLength = 100000;
     static boolean pendingIsLive;
@@ -35,7 +54,19 @@ class YandexPauseBoundaries {
         int getDuration() { return 1000000; }
         void start() { starts++; playing = true; }
         void pause() { pauses++; playing = false; }
-        void seekTo(int time) { seeks++; position = time; }
+        java.util.function.Consumer<MediaPlayer> onSeekComplete;
+        boolean failSeek;
+        Runnable beforeSeekComplete = () -> {};
+        void setOnSeekCompleteListener(java.util.function.Consumer<MediaPlayer> listener) {
+            onSeekComplete = listener;
+        }
+        void seekTo(int time) {
+            seeks++;
+            if (failSeek) throw new IllegalStateException("seek failed");
+            position = time;
+            beforeSeekComplete.run();
+            if (onSeekComplete != null) onSeekComplete.accept(this);
+        }
         void setVolume(float left, float right) { volume = left; }
     }
 
@@ -46,6 +77,8 @@ class YandexPauseBoundaries {
     }
 
     static void stopAudioPlayback() {
+        directSource = null;
+        currentTranslatedVideoId.set("");
         if (mediaPlayer.get() != null) mediaPlayer.get().playing = false;
         mediaPlayer.set(null);
         active = false;
