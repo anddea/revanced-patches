@@ -1,6 +1,7 @@
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
-import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.settings.VoiceOverTranslationGoogleSettings;
+import app.morphe.extension.youtube.settings.YouTubeSettingsStrings;
 import app.morphe.extension.youtube.shared.VideoInformation;
 
 import app.morphe.extension.shared.utils.Utils;
@@ -16,6 +17,7 @@ public class GooglePauseMethods {
     static String currentVideoId = "a", lang = "ru", voice = "edge";
     static boolean sessionEnabled, ttsReady, isLoading;
     static long transcriptGeneration, lastVideoTimeMs;
+    static long scheduledCheckForSegmentStartMs = -1, segmentCheckGeneration;
     static boolean wasExplicitSeek, httpErrorDialogShownThisVideo;
     static int lastSpokenIndex, stopped, loads, resets, notifications, languages, cacheUpdates;
     static List<TranscriptSegment> segments = new ArrayList<>();
@@ -28,7 +30,26 @@ public class GooglePauseMethods {
     }
 
     static String resolveVoice(String l) {
-        return voice;
+        return VoiceCatalog.available ? voice : TTS_ENGINE_SYSTEM;
+    }
+
+    static boolean mixFailed, isTestSpeaking, mixerAvailable;
+    static int retries;
+
+    static boolean mixing;
+    static boolean mixingSpeech() { return mixing; }
+
+    static void stopTtsPreservingMultiplier() {
+        mixFailed = false;
+        stopTts();
+    }
+
+    static boolean startMix() {
+        retries++;
+        return mixerAvailable && !mixFailed && lastSpokenIndex < 0;
+    }
+    static void speechReady() {
+        TranslationPlaybackController.ready(TranslationPlaybackState.GOOGLE, currentVideoId);
     }
 
     static void ensureTts() {
@@ -63,7 +84,11 @@ public class GooglePauseMethods {
         isLoading = true;
     }
 
-    static void logError(Supplier<String> s, Exception e) {}
+    static Exception failure;
+    static void logError(Supplier<String> s, Exception e) {
+        if (s.get().isEmpty()) throw new AssertionError("Missing synthesis diagnostic");
+        failure = e;
+    }
 
     static class NativeStartupAudio {
         final String videoId, lang, text, utteranceId = "prepare";

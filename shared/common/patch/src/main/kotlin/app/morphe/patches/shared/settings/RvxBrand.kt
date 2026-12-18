@@ -109,3 +109,10 @@ val rvxAbout = About(
         Link(Verbatim("Credits"), "https://github.com/anddea/revanced-patches/wiki/Credits", Vector.lucide("users")),
     ),
 )
+
+val youtubeBrand = Brand(
+    name = "RVX",
+    light = rvxBrand.light,
+    dark = rvxBrand.dark,
+    logo = Logo(Vector.svg(RvxFiles::class.java.getResource("/rvx/logo_youtube.svg")!!.readText())),
+)

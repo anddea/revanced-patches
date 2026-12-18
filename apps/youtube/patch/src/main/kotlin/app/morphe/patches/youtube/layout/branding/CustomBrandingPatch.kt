@@ -74,6 +74,7 @@ import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.points
 import app.reseam.patch.OptionPreset
+import app.reseam.patch.settings.Choice
 
 private const val ADAPTIVE_ICON_BACKGROUND_FILE_NAME =
     "adaptiveproduct_youtube_background_color_108"
@@ -95,6 +96,19 @@ private val availableIcon = listOf(
     BrandingIcon("mmt_yellow", "MMT Yellow", true),
     BrandingIcon("revancify_blue", "Revancify Blue", true),
     BrandingIcon("revancify_red", "Revancify Red", true),
+    BrandingIcon(
+        "rvx_system", "RVX (System)", hasAdaptiveLayers = false, hasLauncherResource = true,
+        hasCustomHeader = false, systemVariants = BrandingIcon.SystemVariants(light = "rvx_white", dark = "rvx_black"),
+    ),
+    BrandingIcon("rvx_black", "RVX Black", hasAdaptiveLayers = true, hasMonochromeLayers = false, hasCustomHeader = false),
+    BrandingIcon("rvx_white", "RVX White", hasAdaptiveLayers = true, hasMonochromeLayers = false, hasCustomHeader = false),
+    BrandingIcon(
+        "rvx_newyear_system", "RVX Christmas (System)", hasAdaptiveLayers = false, hasLauncherResource = true,
+        hasCustomHeader = false,
+        systemVariants = BrandingIcon.SystemVariants(light = "rvx_newyear_white", dark = "rvx_newyear_black"),
+    ),
+    BrandingIcon("rvx_newyear_black", "RVX Christmas Black", hasAdaptiveLayers = true, hasMonochromeLayers = false, hasCustomHeader = false),
+    BrandingIcon("rvx_newyear_white", "RVX Christmas White", hasAdaptiveLayers = true, hasMonochromeLayers = false, hasCustomHeader = false),
     BrandingIcon("squid_game", "Squid Game", true),
     BrandingIcon("vanced_black", "Vanced Black", hasAdaptiveLayers = true, hasMonochromeLayers = false),
     BrandingIcon("vanced_light", "Vanced Light", hasAdaptiveLayers = true, hasMonochromeLayers = false),
@@ -120,6 +134,12 @@ private val iconOptionLabels = mapOf(
     "mmt_yellow" to YouTubePatchStrings.customBrandingAppIconMmtYellow,
     "revancify_blue" to YouTubePatchStrings.customBrandingAppIconRevancifyBlue,
     "revancify_red" to YouTubePatchStrings.customBrandingAppIconRevancifyRed,
+    "rvx_system" to YouTubePatchStrings.customBrandingAppIconRvxSystem,
+    "rvx_black" to YouTubePatchStrings.customBrandingAppIconRvxBlack,
+    "rvx_white" to YouTubePatchStrings.customBrandingAppIconRvxWhite,
+    "rvx_newyear_system" to YouTubePatchStrings.customBrandingAppIconRvxNewyearSystem,
+    "rvx_newyear_black" to YouTubePatchStrings.customBrandingAppIconRvxNewyearBlack,
+    "rvx_newyear_white" to YouTubePatchStrings.customBrandingAppIconRvxNewyearWhite,
     "squid_game" to YouTubePatchStrings.customBrandingAppIconSquidGame,
     "vanced_black" to YouTubePatchStrings.customBrandingAppIconVancedBlack,
     "vanced_light" to YouTubePatchStrings.customBrandingAppIconVancedLight,
@@ -224,7 +244,7 @@ val customBrandingPatch = patch(CUSTOM_BRANDING_FOR_YOUTUBE.title) {
     )
     val appIconOption = stringOption(
         key = "appIcon",
-        default = "original",
+        default = "rvx_system",
         presets = listOf(OptionPreset(YouTubePatchStrings.customBrandingAppIconStock, "original")) +
             availableIcon.map { OptionPreset(iconOptionLabels.getValue(it.key), it.key) } +
             OptionPreset(YouTubePatchStrings.customBrandingAppIconCustom, "custom"),
@@ -254,7 +274,14 @@ val customBrandingPatch = patch(CUSTOM_BRANDING_FOR_YOUTUBE.title) {
             options.getOrNull(customIconOption),
             options[appIconOption],
         )
-        rows.show(YouTubeSharedSettings.customBrandingIcon.copy(default = defaults.icon, choices = defaults.iconChoices))
+        val iconChoices = defaults.iconChoices.map { choice ->
+            if (choice.value.startsWith("rvx_newyear_")) {
+                Choice(choice.value, iconOptionLabels.getValue(choice.value))
+            } else {
+                choice
+            }
+        }
+        rows.show(YouTubeSharedSettings.customBrandingIcon.copy(default = defaults.icon, choices = iconChoices))
         rows.show(YouTubeSharedSettings.customBrandingName.copy(default = defaults.nameIndex.toString(), choices = defaults.nameChoices))
         rows.show(YouTubeSharedSettings.customBrandingApplyToRvxSettings.copy(default = defaults.icon != "original"))
         installYouTubeRvxSettingsIconLayout()
