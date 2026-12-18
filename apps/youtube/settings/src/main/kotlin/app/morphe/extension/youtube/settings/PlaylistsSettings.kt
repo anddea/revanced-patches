@@ -21,7 +21,7 @@ object PlaylistsSettings : SettingsGroup(YouTubeSettingsStrings) {
         )
     val playlistLongPressDrag by
         toggle(
-            default = false,
+            default = true,
             key = "revanced_playlist_long_press_drag",
             takesEffect = TakesEffect.IMMEDIATELY,
         )

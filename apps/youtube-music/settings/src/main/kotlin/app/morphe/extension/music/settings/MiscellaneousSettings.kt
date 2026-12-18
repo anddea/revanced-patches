@@ -147,7 +147,7 @@ object MiscellaneousSettings : SettingsGroup(MusicSettingsStrings) {
         )
     val smartDownloadsListened by
         toggle(
-            default = true,
+            default = false,
             key = "revanced_smart_downloads_listened",
             takesEffect = TakesEffect.IMMEDIATELY,
         )

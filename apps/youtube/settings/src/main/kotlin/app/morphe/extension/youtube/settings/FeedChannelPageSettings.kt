@@ -15,6 +15,7 @@ object FeedChannelPageSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideChannelTabFilterStrings by
         text(
             default = "",
+            multiline = true,
             key = "revanced_hide_channel_tab_filter_strings",
             showValue = false,
         )

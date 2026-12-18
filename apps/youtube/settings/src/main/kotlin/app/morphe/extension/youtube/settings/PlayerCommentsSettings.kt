@@ -15,6 +15,7 @@ object PlayerCommentsSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideCommentsCarouselFilterStrings by
         text(
             default = "",
+            multiline = true,
             key = "revanced_hide_comments_carousel_filter_strings",
             showValue = false,
         )

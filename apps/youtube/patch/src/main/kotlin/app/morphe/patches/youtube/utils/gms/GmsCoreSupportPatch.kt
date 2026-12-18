@@ -13,6 +13,7 @@ package app.morphe.patches.youtube.utils.gms
 import app.reseam.gmscore.settings.GmsCoreSettings
 
 import app.reseam.patch.settings.section
+import app.reseam.patch.settings.stored
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.utils.settings.YouTubeSettingsLayout
 import app.morphe.patches.youtube.utils.settings.YouTubeSettingsPages
@@ -30,7 +31,6 @@ import app.morphe.patches.youtube.utils.patch.PatchList.GMSCORE_SUPPORT
 import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.utils.settings.updatePackageName
 import app.reseam.patch.before
-import app.reseam.patch.point
 
 @Suppress("unused")
 val gmsCoreSupportPatch = gmsCoreSupportPatch(
@@ -39,7 +39,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     fromPackageName = YOUTUBE_PACKAGE_NAME,
     spoofedPackageSignature = "24bb24c05e47e0aefa68a58a766179d9b613a600",
     mainActivityOnCreateFingerprint = mainActivityFingerprint,
-    block = {
+    block = { knownToKeyring ->
         dependsOn(
             sharedExtensionPatch,
             deviceComplianceCheckPatch,
@@ -59,22 +59,19 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
                 YouTubeSettingsStrings.sectionRevancedSpoofVideoStreamsScreenTitle,
                 YouTubeSharedSettings.spoofVideoStreams.copy(default = true),
             ),
-            section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, GmsCoreSettings.googleSignIn),
             *YouTubeSettingsLayout.GMS_CORE_SETTINGS,
         )
+        settings(youtubeSettings) {
+            val signIn = GmsCoreSettings.googleSignIn
+            listOf(
+                if (knownToKeyring()) section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, signIn)
+                else stored(signIn),
+            )
+        }
     },
     executeBlock = { packageName, _ ->
         updatePackageName(packageName)
         GMSCORE_SUPPORT.markIncluded()
-
-        val version = requireNotNull(manifest.versionName).split('.').map { it.toInt() }
-        if (version[0] > 21 || version[0] == 21 && version[1] >= 30) {
-            initializeCastSdkClient.point {
-                invokeStatic { params("Landroid/content/Context;", "Ljava/util/concurrent/Executor;") }
-            }.captureArgumentAs("context", 0).before {
-                whenFalse(GmsCoreSupport.hasCastControllerService(capture("context"))) { returnVoid() }
-            }
-        }
 
         // GmsCore allows the capabilities it can not look up, which makes every account a supervised account.
         AccountHasCapabilitiesFingerprint.before {

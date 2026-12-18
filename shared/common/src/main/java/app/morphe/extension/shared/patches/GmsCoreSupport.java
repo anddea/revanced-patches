@@ -101,12 +101,14 @@ public class GmsCoreSupport {
     private static final String PACKAGE_NAME_YOUTUBE = "com.google.android.youtube";
     private static final String PACKAGE_NAME_YOUTUBE_MUSIC = "com.google.android.apps.youtube.music";
 
-    /** Morphe #5743: avoid initialization retries when this MicroG variant has no Cast service. */
+    private static final CastRequestGuard castRequests = new CastRequestGuard();
+
     @app.reseam.runtime.Export
-    public static boolean hasCastControllerService(Context context) {
-        if (!PlayServicesProvider.usesGmsCore()) return true;
-        Intent intent = new Intent(GMS_CORE_PACKAGE_NAME + ".cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE")
-                .setPackage(GMS_CORE_PACKAGE_NAME);
+    public static boolean beginCastRequest(Context context, Object client) {
+        if (!castRequests.allow(client, android.os.SystemClock.elapsedRealtime())) return false;
+        String controller = PlayServicesProvider.name("com.google.android.gms");
+        Intent intent = new Intent(controller + ".cast.service.BIND_CAST_DEVICE_CONTROLLER_SERVICE")
+                .setPackage(controller);
         return context.getPackageManager().resolveService(intent, 0) != null;
     }
 

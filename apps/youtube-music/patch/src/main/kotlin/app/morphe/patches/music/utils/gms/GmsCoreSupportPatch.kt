@@ -4,6 +4,7 @@ import app.reseam.gmscore.settings.GmsCoreSettings
 
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.reseam.patch.settings.section
+import app.reseam.patch.settings.stored
 import app.morphe.patches.music.utils.settings.musicSettings
 import app.morphe.patches.music.utils.settings.MusicSettingsPages
 import app.morphe.patches.music.utils.settings.CategoryType
@@ -26,7 +27,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
     fromPackageName = YOUTUBE_MUSIC_PACKAGE_NAME,
     spoofedPackageSignature = "afb0fed5eeaebdd86f56a97742f4b6b33ef59875",
     mainActivityOnCreateFingerprint = mainActivityFingerprint,
-    block = {
+    block = { knownToKeyring ->
         dependsOn(
             sharedExtensionPatch,
             spoofUserAgentPatch,
@@ -44,11 +45,17 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
                 misc,
                 misc.title,
                 YouTubeSharedSettings.spoofVideoStreams.copy(default = true),
-                GmsCoreSettings.googleSignIn,
                 BaseAppSettings.gmsCoreSettings,
                 BaseAppSettings.gmsShowDialog,
             ),
         )
+        settings(musicSettings) {
+            val signIn = GmsCoreSettings.googleSignIn
+            listOf(
+                if (knownToKeyring()) section(misc, misc.title, signIn)
+                else stored(signIn),
+            )
+        }
     },
     executeBlock = { packageName, packageNameYouTube ->
         fixFileProviderAuthority(packageNameYouTube, packageName)

@@ -38,6 +38,7 @@ object FeedVideoFilterSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideKeywordContentPhrases by
         text(
             default = "",
+            multiline = true,
             key = "revanced_hide_keyword_content_phrases",
             takesEffect = TakesEffect.IMMEDIATELY,
             showValue = false,

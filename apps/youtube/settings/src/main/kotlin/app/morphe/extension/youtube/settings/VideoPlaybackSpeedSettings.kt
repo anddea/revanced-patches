@@ -79,6 +79,7 @@ object VideoPlaybackSpeedSettings : SettingsGroup(YouTubeSettingsStrings) {
     val customPlaybackAudioPitches by
         text(
             default = "",
+            multiline = true,
             key = "revanced_custom_playback_audio_pitches",
             showValue = false,
         )

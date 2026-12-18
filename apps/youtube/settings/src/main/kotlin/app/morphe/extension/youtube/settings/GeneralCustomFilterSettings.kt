@@ -15,6 +15,7 @@ object GeneralCustomFilterSettings : SettingsGroup(YouTubeSettingsStrings) {
     val customFilterStrings by
         text(
             default = "",
+            multiline = true,
             key = "revanced_custom_filter_strings",
             showValue = false,
         )

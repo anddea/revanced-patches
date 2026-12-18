@@ -20,6 +20,7 @@ object FeedFlyoutMenuSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideFeedFlyoutMenuFilterStrings by
         text(
             default = "",
+            multiline = true,
             key = "revanced_hide_feed_flyout_menu_filter_strings",
             showValue = false,
         )

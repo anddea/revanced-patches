@@ -20,6 +20,7 @@ object GeneralAccountMenuSettings : SettingsGroup(YouTubeSettingsStrings) {
     val hideAccountMenuFilterStrings by
         text(
             default = "",
+            multiline = true,
             key = "revanced_hide_account_menu_filter_strings",
             showValue = false,
         )

@@ -28,6 +28,7 @@ object GeminiSettings : SettingsGroup(YouTubeSettingsStrings) {
     val geminiApiKey by
         text(
             default = "",
+            multiline = true,
             key = "revanced_overlay_button_gemini_summarize_api_key",
             showValue = false,
         )

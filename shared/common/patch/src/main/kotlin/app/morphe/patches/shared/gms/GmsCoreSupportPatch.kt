@@ -38,6 +38,7 @@ import app.reseam.patch.after
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.klass
 import app.reseam.patch.methods
 import app.reseam.patch.patch
 import app.reseam.patch.point
@@ -81,7 +82,7 @@ fun gmsCoreSupportPatch(
     fromPackageName: String,
     spoofedPackageSignature: String,
     mainActivityOnCreateFingerprint: MethodTarget,
-    block: PatchBuilder.() -> Unit = {},
+    block: PatchBuilder.(knownToKeyring: PatchRuntime.() -> Boolean) -> Unit,
     executeBlock: PatchRuntime.(packageName: String, packageNameYouTube: String) -> Unit = { _, _ -> },
 ) = patch(name) {
     description(description)
@@ -149,7 +150,13 @@ fun gmsCoreSupportPatch(
         required = true,
     )
 
-    block()
+    fun PatchRuntime.knownToKeyring() = when (fromPackageName) {
+        ORIGINAL_PACKAGE_NAME_YOUTUBE -> options[packageNameYouTubeOption] == KEYRING_PACKAGE_NAME_YOUTUBE
+        ORIGINAL_PACKAGE_NAME_YOUTUBE_MUSIC -> options[packageNameYouTubeMusicOption] == KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC
+        else -> error("Unknown package name: $fromPackageName")
+    }
+
+    block { knownToKeyring() }
 
     execute {
         val gmsCoreVendorGroupId = options[gmsCoreVendorGroupIdOption]
@@ -253,10 +260,7 @@ fun gmsCoreSupportPatch(
 
         Packages.vendorGroupId.implement { returnValue(string(gmsCoreVendorGroupId)) }
         Packages.originalPackageName.implement { returnValue(string(fromPackageName)) }
-        val knownToKeyring = packageName == when (fromPackageName) {
-            ORIGINAL_PACKAGE_NAME_YOUTUBE -> KEYRING_PACKAGE_NAME_YOUTUBE
-            else -> KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC
-        }
+        val knownToKeyring = knownToKeyring()
         Packages.isKnownToKeyring.implement { returnValue(bool(knownToKeyring)) }
         playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring)
         manifest.addActivity(className(SignInChoiceActivity.descriptor)) {
@@ -355,6 +359,24 @@ fun gmsCoreSupportPatch(
         }
 
         onAction(BaseAppSettings.gmsCoreSettings) { GmsCoreSupport.openGmsCoreSettings(activity) }
+
+        // Guard only the uncached CastContext request. Keep the successful
+        // completion handler and the existing session path intact.
+        methods("Cast SDK completion") {
+            strings("Error fetching CastContext.")
+        }.forEach {
+            val client = owner
+            methods("Initialize Cast SDK client") {
+                inClass(klass(client)); returns("V"); params()
+                calls { params("Landroid/content/Context;", "Ljava/util/concurrent/Executor;") }
+            }.points {
+                invokeStatic { params("Landroid/content/Context;", "Ljava/util/concurrent/Executor;") }
+            }.all.forEach { request ->
+                request.captureArgumentAs("context", 0).before {
+                    whenFalse(GmsCoreSupport.beginCastRequest(capture("context"), thisObject)) { returnVoid() }
+                }
+            }
+        }
 
         // Add after the package string rewriting, preserving the real Play services package.
         methods("Cast route provider scan") {
