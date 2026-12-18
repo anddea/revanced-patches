@@ -377,13 +377,15 @@ public class VideoQualityPatch {
     private static int getAvailableQualityResolution(int preferredQuality) {
         VideoQualityInterface[] qualities = currentQualities;
         if (qualities != null) {
-            // Ordered from largest to smallest, with index 0 being 'Auto'.
+            int best = 0;
             for (VideoQualityInterface quality : qualities) {
+                if (quality == null) continue;
                 final int resolution = quality.patch_getResolution();
-                if (resolution != AUTOMATIC_VIDEO_QUALITY_VALUE && resolution <= preferredQuality) {
-                    return resolution;
+                if (resolution > best && resolution <= preferredQuality) {
+                    best = resolution;
                 }
             }
+            if (best > 0) return best;
         }
 
         return preferredQuality;
