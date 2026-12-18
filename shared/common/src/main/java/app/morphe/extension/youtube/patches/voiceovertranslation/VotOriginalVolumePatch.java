@@ -43,11 +43,13 @@ package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import app.reseam.runtime.Export;
 
+import app.morphe.extension.youtube.settings.VoiceOverTranslationGoogleSettings;
 import app.morphe.extension.youtube.settings.VoiceOverTranslationYandexSettings;
 import app.morphe.extension.shared.settings.SettingValues;
 import android.media.AudioTrack;
 
 import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
 
 
 @SuppressWarnings("unused")
@@ -55,7 +57,43 @@ public final class VotOriginalVolumePatch {
     private static volatile WeakReference<AudioTrack> lastAudioTrackRef = new WeakReference<>(null);
     private static volatile float lastBaseVolume = 1.0f;
 
+    // At 48 kHz the extra output slots hold up to two seconds of
+    // stereo packets. Never wait for the decoder to fill this pool.
+    @Export
+    public static Object outputPool(Object value) {
+        if (!(value instanceof Object[] pool) || pool.length != 16) return value;
+        if ((VoiceOverTranslationYandexSettings.votEnabled.getValue()
+                && VoiceOverTranslationYandexSettings.votAutoTranslate.getValue())
+                || (VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue()
+                && VoiceOverTranslationGoogleSettings.googleVotAutoTranslate.getValue())
+                || TranslationPlaybackController.holdingAudio()) {
+            return java.util.Arrays.copyOf(pool, 104);
+        }
+        return value;
+    }
+
+    @Export
+    public static void finished(Object decoder) {
+        TranslationMixer.finished(decoder);
+    }
+
+    @Export
+    public static void decoded(Object decoder, ByteBuffer data, long pts, boolean reset) {
+        TranslationMixer.decoded(decoder, data, pts, reset);
+    }
+
+    @Export
+    public static boolean waitForSpeech(Object sink, ByteBuffer input, long timeUs) {
+        return TranslationMixer.waitForSpeech(sink, input, timeUs, lastAudioTrackRef.get());
+    }
+
+    @Export
+    public static ByteBuffer audioBuffer(ByteBuffer input) {
+        return TranslationMixer.buffer(input);
+    }
+
     private static float applyMultiplier(float volume) {
+        if (VoiceOverTranslationPatch.mixingSpeech() || GoogleVoiceOverTranslationPatch.mixingSpeech()) return volume;
         if (VoiceOverTranslationPatch.isTranslationActive()) {
             int percent = SettingValues.intValue(VoiceOverTranslationYandexSettings.votOriginalAudioVolume);
             float mult = percent / 100.0f;
@@ -82,6 +120,7 @@ public final class VotOriginalVolumePatch {
     @Export
     public static float applyVolumeMultiplier(AudioTrack audioTrack, float volume) {
         if (audioTrack != null) {
+            TranslationMixer.trackReady(audioTrack);
             lastAudioTrackRef = new WeakReference<>(audioTrack);
             GoogleVotOriginalVolumePatch.setAudioTrack(audioTrack);
         }

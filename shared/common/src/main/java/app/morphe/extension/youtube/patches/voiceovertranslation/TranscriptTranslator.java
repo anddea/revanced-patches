@@ -79,7 +79,7 @@ public final class TranscriptTranslator {
     // video is reported via printException (visible to the user), while subsequent batch
     // failures in the same session are downgraded to debug to avoid toast spam.
     private static volatile boolean reportNextTranslationError;
-    // Set to true when any batch returns HTTP 429, or when a new video is loaded while
+    // Set to true on a terminal translation error or when a new video is loaded while
     // translation is in progress. Remaining batches are skipped immediately.
     private static volatile boolean abortTranslation;
     // Held while an OpenRouter request is in flight (connecting, waiting for response, or reading
@@ -116,12 +116,94 @@ public final class TranscriptTranslator {
     private static final long SEEK_DEBOUNCE_MS = 350;
     private static final Handler seekHandler = new Handler(Looper.getMainLooper());
     private static volatile long pendingSeekTimeMs;
+    @Nullable private static volatile GoogleBatches googleBatches;
+
+    // Google Translate does not stream. A seek cannot interrupt the response
+    // but it can select the next batch before the UI clock catches up.
+    static final class GoogleBatches {
+        private long requested = -1;
+        private boolean stopped;
+
+        synchronized void seek(long timeMs) {
+            if (timeMs < 0) return;
+            requested = timeMs;
+            notifyAll();
+        }
+
+        @Nullable private HttpURLConnection connection;
+
+        synchronized boolean begin(HttpURLConnection next) {
+            if (stopped) return false;
+            connection = next;
+            return true;
+        }
+
+        synchronized void finish(HttpURLConnection completed) {
+            if (connection == completed) connection = null;
+        }
+
+        void stop() {
+            HttpURLConnection pending;
+            synchronized (this) {
+                stopped = true;
+                pending = connection;
+                connection = null;
+                notifyAll();
+            }
+            // A video change retires the POST. A seek only reorders the queue.
+            if (pending != null) pending.disconnect();
+        }
+
+        synchronized long nextPosition(long playhead) {
+            long target = requested;
+            requested = -1;
+            return target < 0 ? playhead : target;
+        }
+
+        static boolean distant(long playhead, long start, long end) {
+            return end <= playhead || start - playhead > 60_000;
+        }
+
+        // Keep a minute ahead at the normal request cadence. Pace only
+        // speculative work. A renderer demand can precede the UI tick.
+        synchronized void pace() throws InterruptedException {
+            if (!stopped && requested < 0) wait(10_000);
+        }
+
+        static boolean redirect(int status) {
+            return status == 300 || status == 301 || status == 302 || status == 303
+                    || status == 307 || status == 308;
+        }
+
+        static boolean rejected(int status) {
+            return redirect(status) || status == 401 || status == 402 || status == 403
+                    || status == HttpURLConnection.HTTP_BAD_METHOD || status == 429;
+        }
+    }
+
+    private static final class GoogleHttpError extends Exception {
+        final int status;
+
+        GoogleHttpError(int status) {
+            super("Google HTTP status: " + status);
+            this.status = status;
+        }
+    }
+
     private static final Runnable seekCutter = TranscriptTranslator::applySeekCut;
 
     /** Aborts any running translation and disconnects the in-flight HTTP request if any. */
     static void requestAbort() {
-        abortTranslation = true;
-        HttpURLConnection conn = activeConnection;
+        final GoogleBatches google;
+        final HttpURLConnection conn;
+        synchronized (liveSession) {
+            liveSession.incrementAndGet();
+            abortTranslation = true;
+            google = googleBatches;
+            conn = activeConnection;
+            clearSession();
+        }
+        if (google != null) google.stop();
         if (conn != null) conn.disconnect();
     }
 
@@ -129,9 +211,14 @@ public final class TranscriptTranslator {
      * Called from the player thread on a large seek. If a batch other than the one being
      * translated now sits under the play head and is still untranslated, the in-flight streaming
      * request is cut so the dispatcher can immediately re-pick the batch at the new position.
-     * Cheap no-op when nothing is streaming (idle, or a non-streaming service).
+     * A non-streaming Google request can only yield at the next batch boundary.
      */
     static void onSeek(long timeMs) {
+        GoogleBatches google = googleBatches;
+        if (google != null) {
+            google.seek(timeMs);
+            return;
+        }
         if (activeConnection == null) return; // Only an in-flight streaming request can be cut.
         pendingSeekTimeMs = timeMs;
         seekHandler.removeCallbacks(seekCutter);
@@ -206,9 +293,6 @@ public final class TranscriptTranslator {
         // wasting its first lines on segments already behind it.
         List<List<TranscriptSegment>> batches =
                 new ArrayList<>(splitByCharBudget(segments, maxBatchChars));
-        reportNextTranslationError = true;
-        abortTranslation = false;
-        reprioritize = false;
 
         List<TranscriptSegment> working = new ArrayList<>(segments);
 
@@ -225,11 +309,27 @@ public final class TranscriptTranslator {
 
         // Publish session state so onSeek()/isAwaitingTranslationAt() can see it. Snapshots
         // (not the mutable list) so main-thread readers never observe a mid-split state.
-        liveBatches = new ArrayList<>(batches);
-        liveBatchDone = toBoolArray(batchDone);
-        liveOriginals = segments;
-        translatingBatchIndex = -1;
-        final int mySession = liveSession.incrementAndGet();
+        GoogleBatches google = isMyMemory || isOpenRouter ? null : new GoogleBatches();
+        // Captions may finish after a video change, before the first POST.
+        // Never let a retired fetch replace the new session or clear its abort.
+        final int previous = liveSession.get();
+        if (cancelled(mainHandler, cancelled)) return segments;
+        final int mySession;
+        final GoogleBatches old;
+        synchronized (liveSession) {
+            if (previous != liveSession.get()) return segments;
+            mySession = liveSession.incrementAndGet();
+            reportNextTranslationError = true;
+            abortTranslation = false;
+            reprioritize = false;
+            liveBatches = new ArrayList<>(batches);
+            liveBatchDone = toBoolArray(batchDone);
+            liveOriginals = segments;
+            translatingBatchIndex = -1;
+            old = googleBatches;
+            googleBatches = google;
+        }
+        if (old != null) old.stop();
 
         // First completed batch snapshot, returned as a fallback only if onUpdate never runs.
         List<TranscriptSegment> initial = null;
@@ -238,11 +338,12 @@ public final class TranscriptTranslator {
         boolean firstBatchAfterReposition = true;
 
         try {
-            while (completed < batchDone.size()) {
+            while (mySession == liveSession.get() && completed < batchDone.size()) {
                 if (abortTranslation) break;
                 reprioritize = false;
 
-                final long timeMs = GoogleVoiceOverTranslationPatch.videoPositionHint;
+                long timeMs = GoogleVoiceOverTranslationPatch.videoPositionHint;
+                if (google != null) timeMs = google.nextPosition(timeMs);
                 int index = pickNextBatch(batches, batchDone, timeMs);
                 if (index < 0) break;
 
@@ -264,12 +365,18 @@ public final class TranscriptTranslator {
                 for (int b = 0; b < index; b++) offset += batches.get(b).size();
 
                 // Republish so consumers see the updated batch layout (a split changes indices).
-                liveBatches = new ArrayList<>(batches);
-
-                translatingBatchIndex = index;
-                final List<String> translated = translateBatchSafe(videoId, batch, targetLang,
+                synchronized (liveSession) {
+                    if (mySession != liveSession.get()) break;
+                    liveBatches = new ArrayList<>(batches);
+                    liveBatchDone = toBoolArray(batchDone);
+                    translatingBatchIndex = index;
+                }
+                final List<String> translated = translateBatchSafe(mySession, google, isMyMemory, videoId, batch, targetLang,
                         streamCallback(onUpdate, mainHandler, working, batch, offset, targetLang));
-                translatingBatchIndex = -1;
+                synchronized (liveSession) {
+                    if (mySession != liveSession.get()) break;
+                    translatingBatchIndex = -1;
+                }
 
                 // A seek cut this request short - drop the partial result and re-pick against the
                 // new play head without marking the batch done.
@@ -287,7 +394,7 @@ public final class TranscriptTranslator {
                 // are retried instead of permanently staying in the original language.
                 // The original batch is shrunk to the head so offset calculations for all
                 // subsequent batches (including the tail) stay correct.
-                if (translated != null && translated.size() < batch.size()) {
+                if (translated != null && !translated.isEmpty() && translated.size() < batch.size()) {
                     List<TranscriptSegment> tail = new ArrayList<>(batch.subList(translated.size(), batch.size()));
                     batches.set(index, new ArrayList<>(batch.subList(0, translated.size())));
                     batches.add(index + 1, tail);
@@ -302,7 +409,10 @@ public final class TranscriptTranslator {
                 // already be in liveBatches when the main thread sees the original batch marked done,
                 // so tail segments stay blocked (index >= done.length → awaiting) rather than spoken
                 // in the original language.
-                liveBatches = new ArrayList<>(batches);
+                synchronized (liveSession) {
+                    if (mySession != liveSession.get()) break;
+                    liveBatches = new ArrayList<>(batches);
+                }
 
                 // liveBatchDone must become visible on the main thread only after segments is
                 // updated; otherwise videoTimeChanged() can see done=true while segments still
@@ -313,31 +423,40 @@ public final class TranscriptTranslator {
                     mainHandler.post(() -> {
                         if (mySession != liveSession.get()) return;
                         onUpdate.accept(snapshot);
-                        liveBatchDone = newDone;
+                        synchronized (liveSession) {
+                            if (mySession == liveSession.get()) liveBatchDone = newDone;
+                        }
                     });
                 } else {
-                    liveBatchDone = newDone;
+                    synchronized (liveSession) {
+                        if (mySession == liveSession.get()) liveBatchDone = newDone;
+                    }
                 }
                 if (initial == null) initial = snapshot;
 
                 // Skip remaining work when the result is no longer needed (video changed).
-                if (cancelled != null) {
-                    FutureTask<Boolean> cancelCheck = new FutureTask<>(cancelled::getAsBoolean);
-                    mainHandler.post(cancelCheck);
-                    try {
-                        if (cancelCheck.get()) {
-                            Logger.printDebug(() -> "Translate batch canceled for: " + targetLang);
-                            return initial;
-                        }
-                    } catch (ExecutionException | InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
+                if (cancelled(mainHandler, cancelled)) return initial;
 
                 if (completed < batchDone.size() && batchDelay > 0) {
                     try {
                         //noinspection BusyWait
                         Thread.sleep(batchDelay);
+                        if (google != null && translated != null && !translated.isEmpty()
+                                && onUpdate != null && !abortTranslation && mySession == liveSession.get()) {
+                            long position = GoogleVoiceOverTranslationPatch.videoPositionHint;
+                            int next = pickNextBatch(batches, batchDone, position);
+                            // findBatchAtTime selects the *next* cue in a long
+                            // silence. Its index alone does not establish demand.
+                            if (next >= 0) {
+                                List<TranscriptSegment> lines = batches.get(next);
+                                if (GoogleBatches.distant(position, lines.get(0).startMs,
+                                        lines.get(lines.size() - 1).endMs)) {
+                                    google.pace();
+                                    if (mySession != liveSession.get() || abortTranslation
+                                            || cancelled(mainHandler, cancelled)) return initial;
+                                }
+                            }
+                        }
                     } catch (InterruptedException e) {
                         Thread.currentThread().interrupt();
                         return initial;
@@ -346,11 +465,18 @@ public final class TranscriptTranslator {
             }
             return initial != null ? initial : working;
         } finally {
-            liveBatches = null;
-            liveBatchDone = null;
-            liveOriginals = null;
-            translatingBatchIndex = -1;
+            synchronized (liveSession) {
+                if (mySession == liveSession.get()) clearSession();
+            }
         }
+    }
+
+    private static void clearSession() {
+        liveBatches = null;
+        liveBatchDone = null;
+        googleBatches = null;
+        liveOriginals = null;
+        translatingBatchIndex = -1;
     }
 
     private static boolean[] toBoolArray(List<Boolean> source) {
@@ -358,6 +484,20 @@ public final class TranscriptTranslator {
         boolean[] dst = new boolean[sourceSize];
         for (int i = 0; i < sourceSize; i++) dst[i] = source.get(i);
         return dst;
+    }
+
+    private static boolean cancelled(Handler handler, BooleanSupplier cancelled) {
+        if (cancelled == null) return false;
+        FutureTask<Boolean> check = new FutureTask<>(cancelled::getAsBoolean);
+        handler.post(check);
+        try {
+            return check.get();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            return true;
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     /**
@@ -470,28 +610,44 @@ public final class TranscriptTranslator {
     }
 
     @Nullable
-    private static List<String> translateBatchSafe(String videoId,
+    private static List<String> translateBatchSafe(int session, @Nullable GoogleBatches google,
+                                                   boolean isMyMemory, String videoId,
                                                    List<TranscriptSegment> batch, String targetLang,
                                                    @Nullable Consumer<List<String>> onLineStreamed) {
         try {
-            return translateBatch(videoId, batch, targetLang, onLineStreamed);
+            if (google != null) return translateBatchGoogle(google, videoId, batch, targetLang);
+            if (isMyMemory) {
+                return translateBatchMyMemory(videoId, batch, targetLang);
+            }
+            return translateBatchOpenRouter(videoId, batch, targetLang, onLineStreamed);
         } catch (Exception ex) {
-            if (abortTranslation || reprioritize) {
-                Logger.printDebug(() -> "Translation aborted: " + ex.getMessage());
-                return null;
-            }
-            String msg = ex.getMessage();
-            // FileNotFoundException from getInputStream() is Android's HttpURLConnection reporting
-            // a 4xx/5xx error when getResponseCode() incorrectly returned 200 in streaming mode.
-            if (ex instanceof FileNotFoundException
-                    || (msg != null && (msg.contains("402") || msg.contains("429") || msg.contains("401") || msg.contains("403")))) {
-                abortTranslation = true;
-            }
-            if (reportNextTranslationError) {
-                reportNextTranslationError = false;
-                GoogleVoiceOverTranslationPatch.logError(() -> "Translation failed: " + msg, ex);
-            } else {
-                Logger.printDebug(() -> "Batch failed", ex);
+            // An old HTTP response must not abort a replacement session or
+            // display the previous video's error over the new one.
+            synchronized (liveSession) {
+                if (session != liveSession.get() || abortTranslation || reprioritize) return null;
+                if (ex instanceof GoogleHttpError error) {
+                    if (GoogleBatches.rejected(error.status)) abortTranslation = true;
+                    int status = error.status;
+                    Utils.runOnMainThread(() -> {
+                        if (session == liveSession.get()) {
+                            GoogleVoiceOverTranslationPatch.notifyHttpError(videoId, status);
+                        }
+                    });
+                    return null;
+                }
+                String msg = ex.getMessage();
+                // FileNotFoundException from getInputStream() is Android's HttpURLConnection reporting
+                // a 4xx/5xx error when getResponseCode() incorrectly returned 200 in streaming mode.
+                if (ex instanceof FileNotFoundException
+                        || (msg != null && (msg.contains("402") || msg.contains("429") || msg.contains("401") || msg.contains("403")))) {
+                    abortTranslation = true;
+                }
+                if (reportNextTranslationError) {
+                    reportNextTranslationError = false;
+                    GoogleVoiceOverTranslationPatch.logError(() -> "Translation failed: " + msg, ex);
+                } else {
+                    Logger.printDebug(() -> "Batch failed", ex);
+                }
             }
             return null;
         }
@@ -525,20 +681,6 @@ public final class TranscriptTranslator {
         }
         if (!batch.isEmpty()) batches.add(batch);
         return batches;
-    }
-
-    private static List<String> translateBatch(String videoId,
-                                               List<TranscriptSegment> segments,
-                                               String targetLang,
-                                               @Nullable Consumer<List<String>> onLineStreamed) throws Exception {
-        String service = VoiceOverTranslationGoogleSettings.googleVotTranslationService.getValue();
-        if (service.equals(TRANSLATION_SERVICE_MY_MEMORY)) {
-            return translateBatchMyMemory(videoId, segments, targetLang);
-        }
-        if (service.equals(TRANSLATION_SERVICE_OPENROUTER)) {
-            return translateBatchOpenRouter(videoId, segments, targetLang, onLineStreamed);
-        }
-        return translateBatchGoogle(videoId, segments, targetLang);
     }
 
     private static boolean parseLine(String line, List<String> result, int segmentCount) {
@@ -607,7 +749,7 @@ public final class TranscriptTranslator {
         return lines.size() == segmentCount ? lines : null;
     }
 
-    private static List<String> translateBatchGoogle(String videoId,
+    private static List<String> translateBatchGoogle(GoogleBatches google, String videoId,
                                                      List<TranscriptSegment> segments,
                                                      String targetLang) throws Exception {
         Utils.verifyOffMainThread();
@@ -621,6 +763,9 @@ public final class TranscriptTranslator {
         }
 
         HttpURLConnection conn = Requester.openHttpConnection(GOOGLE_TRANSLATE_URL + targetLang);
+        // Never forward the transcript. Read a redirect as the service
+        // response so the queue can stop before sending more batches.
+        conn.setInstanceFollowRedirects(false);
         conn.setRequestMethod("POST");
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);
@@ -632,20 +777,20 @@ public final class TranscriptTranslator {
         byte[] bodyBytes = ("q=" + URLEncoder.encode(joined.toString(), StandardCharsets.UTF_8.name()))
                 .getBytes(StandardCharsets.UTF_8);
         conn.setFixedLengthStreamingMode(bodyBytes.length);
-        try (OutputStream os = conn.getOutputStream()) {
-            os.write(bodyBytes);
+        final JSONArray sentences;
+        try {
+            if (!google.begin(conn)) return null;
+            try (OutputStream os = conn.getOutputStream()) {
+                os.write(bodyBytes);
+            }
+            int code = conn.getResponseCode();
+            if (code != 200) throw new GoogleHttpError(code);
+            sentences = new JSONArray(Requester.parseString(conn)).getJSONArray(0);
+        } finally {
+            google.finish(conn);
+            conn.disconnect();
         }
-
-        final int code = conn.getResponseCode();
-        if (code != 200) {
-            GoogleVoiceOverTranslationPatch.notifyHttpError(code);
-            throw new Exception("Google HTTP status: " + code + " language: " + targetLang
-                    + " response: " + Requester.parseString(conn));
-        }
-
-        // Response: [[["translated","original",...],...],null,"src_lang",...]
         // Google splits into sentences; concatenating restores the newline-delimited lines we sent.
-        JSONArray sentences = new JSONArray(Requester.parseString(conn)).getJSONArray(0);
         StringBuilder translatedJoined = new StringBuilder();
         for (int i = 0, length = sentences.length(); i < length; i++) {
             translatedJoined.append(sentences.getJSONArray(i).getString(0));

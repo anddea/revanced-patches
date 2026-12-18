@@ -92,6 +92,30 @@ public class TranslationPlaybackControllerTest {
         Utils.drain();
     }
 
+    @Test public void sinkHoldTracksSelectionNotJustStartupPreference() {
+        yandex();
+        init();
+        assertFalse(TranslationPlaybackController.holdingAudio());
+        load("a");
+        assertTrue(TranslationPlaybackController.holdingAudio());
+        ready(YANDEX);
+        assertFalse(TranslationPlaybackController.holdingAudio());
+        VoiceOverTranslationPatch.active = false;
+        load("b");
+        assertTrue(TranslationPlaybackController.holdingAudio());
+        TranslationPlaybackController.failed(YANDEX, "b");
+        assertFalse(TranslationPlaybackController.holdingAudio());
+    }
+
+    @Test public void googleBufferHoldEndsOnCancellation() {
+        google();
+        init();
+        load("a");
+        assertTrue(TranslationPlaybackController.holdingAudio());
+        TranslationPlaybackController.cancelAndResume(GOOGLE, "a");
+        assertFalse(TranslationPlaybackController.holdingAudio());
+    }
+
     @Test
     public void automaticYandexStartsOnceAfterMetadata() {
         yandex();
@@ -1262,5 +1286,17 @@ public class TranslationPlaybackControllerTest {
         Utils.drain();
         assertEquals(1, VoiceOverTranslationPatch.starts);
         assertFalse(TranslationPlaybackController.isWaiting(YANDEX, "a"));
+    }
+
+    @Test public void startupHandleExistsOnlyWhileTheVideoIsHeld() {
+        assertNull(TranslationPlaybackController.pendingPlayer());
+        google();
+        init();
+        Object held = TranslationPlaybackController.pendingPlayer();
+        assertNotNull(held);
+        load("a");
+        assertSame(held, TranslationPlaybackController.pendingPlayer());
+        ready(GOOGLE);
+        assertNull(TranslationPlaybackController.pendingPlayer());
     }
 }
