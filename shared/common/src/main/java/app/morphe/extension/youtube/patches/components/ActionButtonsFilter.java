@@ -50,8 +50,6 @@ import androidx.annotation.NonNull;
 
 import com.google.protobuf.MessageLite;
 
-import org.apache.commons.lang3.StringUtils;
-
 import java.lang.ref.WeakReference;
 
 import java.util.ArrayList;
@@ -268,7 +266,7 @@ public final class ActionButtonsFilter extends Filter {
     }
 
     private static boolean isVideoActionBar(@NonNull String identifier) {
-        return StringUtils.startsWithAny(identifier, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
+        return identifier.startsWith(COMPACTIFY_VIDEO_ACTION_BAR_PREFIX) || identifier.startsWith(VIDEO_ACTION_BAR_PREFIX);
     }
 
     private static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
@@ -296,12 +294,9 @@ public final class ActionButtonsFilter extends Filter {
     public boolean isFiltered(String path, String identifier, String allValue, byte[] buffer,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
         if (matchedGroup == likeSubscribeGlow) {
-            return StringUtils.startsWithAny(
-                    path,
-                    COMPACT_CHANNEL_BAR_PREFIX,
-                    COMPACTIFY_VIDEO_ACTION_BAR_PREFIX,
-                    VIDEO_ACTION_BAR_PREFIX
-            );
+            return path.startsWith(COMPACT_CHANNEL_BAR_PREFIX)
+                    || path.startsWith(COMPACTIFY_VIDEO_ACTION_BAR_PREFIX)
+                    || path.startsWith(VIDEO_ACTION_BAR_PREFIX);
         }
         if (matchedGroup == moreButton) {
             return true;
