@@ -11,6 +11,7 @@
 package app.morphe.extension.youtube.patches.components;
 
 import app.morphe.extension.youtube.settings.PlayerFlyoutMenuSettings;
+import app.morphe.extension.youtube.utils.ExtendedUtils;
 import static app.morphe.extension.youtube.utils.ExtendedUtils.IS_20_31_OR_GREATER;
 
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
@@ -41,6 +42,12 @@ public final class PlayerFlyoutMenuFilter extends Filter {
     private final ByteArrayFilterGroup shortsPlayerSettingsCaptionsButton = new ByteArrayFilterGroup(
             null,
             "closed_captions"
+    );
+    private final ByteArrayFilterGroup additionalSettingsButton = new ByteArrayFilterGroup(
+            null,
+            new String[]{"yt_outline_gear_", "yt_outline_experimental_gear_"},
+            // The 21.x submenu command (field 469660771) can appear without an icon name.
+            new byte[]{(byte) 0x9A, (byte) 0xC6, (byte) 0xCE, (byte) 0xFF, 0x0D}
     );
     private final ByteArrayFilterGroup flyoutLoopVideoButton;
     private final ByteArrayFilterGroup qualityMenuButton;
@@ -158,16 +165,6 @@ public final class PlayerFlyoutMenuFilter extends Filter {
                         "playback_rate_selector_menu_sheet"
                 ),
                 new ByteArrayFilterGroup(
-                        PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAdditionalSettings,
-                        new String[]{
-                                "yt_outline_gear_",
-                                "yt_outline_experimental_gear_"
-                        },
-                        // 21.x: Command that opens the submenu (field 469660771),
-                        // when the icon has no name in the buffer.
-                        new byte[]{(byte) 0x9A, (byte) 0xC6, (byte) 0xCE, (byte) 0xFF, 0x0D}
-                ),
-                new ByteArrayFilterGroup(
                         PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuReport,
                         "yt_outline_experimental_flag_",
                         "yt_outline_flag_"
@@ -213,6 +210,22 @@ public final class PlayerFlyoutMenuFilter extends Filter {
         );
     }
 
+    private static boolean hideAdditionalSettings() {
+        // Older panels reuse the gear for quality. The sleep timer setting starts at 19.30.
+        return !ExtendedUtils.isSpoofingToLessThan("18.22.00")
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAmbient.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStableVolume.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuYtMusic.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuWatchInVr.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuHelp.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStatsForNerds.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPip.getValue()
+                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPremiumControls.getValue()
+                && (!ExtendedUtils.IS_19_30_OR_GREATER
+                    || PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuSleepTimer.getValue());
+    }
+
     @Override
     public boolean isFiltered(String path, String identifier, String allValue, byte[] buffer,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
@@ -254,6 +267,10 @@ public final class PlayerFlyoutMenuFilter extends Filter {
             }
 
             if (PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop.getValue() && flyoutLoopVideoButton.check(buffer).isFiltered()) {
+                return true;
+            }
+
+            if (additionalSettingsButton.check(buffer).isFiltered() && hideAdditionalSettings()) {
                 return true;
             }
 
