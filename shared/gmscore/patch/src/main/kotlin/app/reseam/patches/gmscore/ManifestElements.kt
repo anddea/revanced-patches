@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.patches.gmscore
@@ -20,6 +21,10 @@ internal fun XmlDocument.application(): XmlElement =
 
 internal fun XmlDocument.queryPackage(name: String) {
     queries().appendChild(createElement("package").apply { this["android:name"] = name })
+}
+
+internal fun XmlDocument.queryIntent(action: String) {
+    queries().appendChild(createElement("intent").apply { appendChild(action(action)) })
 }
 
 internal fun XmlDocument.action(name: String): XmlElement = createElement("action").apply { this["android:name"] = name }

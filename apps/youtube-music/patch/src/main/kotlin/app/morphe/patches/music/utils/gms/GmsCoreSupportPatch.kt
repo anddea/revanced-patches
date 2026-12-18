@@ -4,7 +4,6 @@ import app.reseam.gmscore.settings.GmsCoreSettings
 
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.reseam.patch.settings.section
-import app.reseam.patch.settings.stored
 import app.morphe.patches.music.utils.settings.musicSettings
 import app.morphe.patches.music.utils.settings.MusicSettingsPages
 import app.morphe.patches.music.utils.settings.CategoryType
@@ -50,10 +49,12 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
             ),
         )
         settings(musicSettings) {
-            val signIn = GmsCoreSettings.googleSignIn
+            val baseSignIn = GmsCoreSettings.googleSignIn
+            val signIn = if (knownToKeyring()) baseSignIn else baseSignIn.copy(
+                default = "gmscore", choices = baseSignIn.choices.filter { it.value != "play_services" },
+            )
             listOf(
-                if (knownToKeyring()) section(misc, misc.title, signIn)
-                else stored(signIn),
+                section(misc, misc.title, signIn),
             )
         }
     },

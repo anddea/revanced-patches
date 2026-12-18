@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 @file:JvmName("GmsCoreSupport")
@@ -14,22 +15,25 @@ import app.reseam.gmscore.signin.askToAllowKeyring
 import app.reseam.gmscore.signin.askToSignInAgain
 import app.reseam.gmscore.signin.showSignInBar
 import app.reseam.gmscore.signin.updateKeyring
+import app.reseam.gmscore.signin.askForWebViewCredentials
 import app.reseam.runtime.Export
 
 @Export
-fun check(activity: Activity) {
-    val gmsCore = gmsCorePackageName()
+fun check(activity: Activity): Boolean {
     showSignInBar(activity)
-    // Only someone with GmsCore installed has a choice to make; the rest keep the default, which settings can change.
-    if (!isSignInChosen(activity) && canUsePlayServices(activity) && isInstalled(activity, gmsCore)) {
+    // Offer alternatives on a fresh install before enforcing the selected GmsCore requirement.
+    if (needsProviderChoice(isSignInChosen(activity), savedSignInChoice(), isKnownToKeyring()) && canUsePlayServices(activity)) {
         askSignIn(activity.application)
-        return
+        return true
     }
-    if (!usesGmsCore()) {
+    if (usesKeyring()) {
         askToAllowKeyring(activity)
         updateKeyring(activity)
-        return askToSignInAgain(activity)
+        askToSignInAgain(activity)
+    } else if (usesWebView()) {
+        askForWebViewCredentials(activity)
     }
+    return false
 }
 
 internal fun Activity.openScreen(intent: Intent) {

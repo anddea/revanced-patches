@@ -11,10 +11,11 @@ import app.reseam.patch.settings.choice
 object GmsCoreSettings : SettingsGroup(GmsCoreStrings) {
     val googleSignIn by
         choice(
-            default = "play_services",
+            default = "gmscore",
             choices = listOf(
-                Choice("play_services", GmsCoreStrings.googleSignInKeyring),
                 Choice("gmscore", GmsCoreStrings.googleSignInGmscore),
+                Choice("play_services", GmsCoreStrings.googleSignInKeyring),
+                Choice("webview", GmsCoreStrings.googleSignInWebview),
             ),
             icon = Vector.lucide("key-round"),
         )

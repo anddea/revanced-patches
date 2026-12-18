@@ -262,7 +262,7 @@ fun gmsCoreSupportPatch(
         Packages.originalPackageName.implement { returnValue(string(fromPackageName)) }
         val knownToKeyring = knownToKeyring()
         Packages.isKnownToKeyring.implement { returnValue(bool(knownToKeyring)) }
-        playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring)
+        playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring, spoofedPackageSignature)
         manifest.addActivity(className(SignInChoiceActivity.descriptor)) {
             this["android:theme"] = "@android:style/Theme.Translucent.NoTitleBar"
         }
@@ -336,9 +336,12 @@ fun gmsCoreSupportPatch(
         val checkGmsCore = options[checkGmsCoreOption]
         addInMorpheOrder(mainActivityOnCreateFingerprint, GmsCoreSupport.checkGmsCore) {
             mainActivityOnCreateFingerprint.before {
-                SignInSupport.check(thisObject)
                 if (checkGmsCore) {
-                    whenTrue(PlayServicesProvider.usesGmsCore()) { GmsCoreSupport.checkGmsCore(thisObject) }
+                    whenFalse(SignInSupport.check(thisObject)) {
+                        whenTrue(PlayServicesProvider.usesGmsCore()) { GmsCoreSupport.checkGmsCore(thisObject) }
+                    }
+                } else {
+                    SignInSupport.check(thisObject)
                 }
             }
         }

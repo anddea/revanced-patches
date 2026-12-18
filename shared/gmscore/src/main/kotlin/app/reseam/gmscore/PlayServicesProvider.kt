@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 @file:JvmName("PlayServicesProvider")
@@ -12,10 +13,12 @@ import app.reseam.gmscore.settings.GmsCoreSettings
 import app.reseam.gmscore.signin.TokenService
 import app.reseam.gmscore.signin.builtInName
 import app.reseam.runtime.Export
+import app.reseam.runtime.Reseam
 
 private const val GOOGLE = "com.google"
 internal const val CHOICE_PLAY_SERVICES = "play_services"
 internal const val CHOICE_GMSCORE = "gmscore"
+internal const val CHOICE_WEBVIEW = "webview"
 private const val TOKEN_SERVICE = "com.google.android.gms.auth.GetToken"
 
 @Volatile private var application: Context? = null
@@ -24,15 +27,41 @@ private const val TOKEN_SERVICE = "com.google.android.gms.auth.GetToken"
  * Who serves the app's Play services calls. Read once per process: names the app already resolved
  * cannot move, so a new choice applies on the next start.
  */
-private val servedByGmsCore: Boolean by lazy {
-    servesGmsCore(application ?: error("Play services were used before the app started"), GmsCoreSettings.googleSignIn.value)
+internal enum class SignInProvider { KEYRING, WEBVIEW, GMSCORE }
+
+internal fun resolveSignInProvider(choice: String, hasPlayServices: Boolean, knownToKeyring: Boolean): SignInProvider = when {
+    !hasPlayServices -> SignInProvider.GMSCORE
+    choice == CHOICE_WEBVIEW -> SignInProvider.WEBVIEW
+    choice == CHOICE_PLAY_SERVICES && knownToKeyring -> SignInProvider.KEYRING
+    else -> SignInProvider.GMSCORE
 }
 
-// Without usable Google Play services or a package name Reseam Keyring knows, GmsCore is the only way the app can sign in.
-internal fun servesGmsCore(context: Context, choice: String, knownToKeyring: Boolean = isKnownToKeyring()): Boolean =
-    choice == CHOICE_GMSCORE || !knownToKeyring || !hasPlayServices(context)
+// A previously saved Keyring selection cannot work under a custom package name.
+internal fun needsProviderChoice(chosen: Boolean, choice: String, knownToKeyring: Boolean): Boolean =
+    !chosen || (choice == CHOICE_PLAY_SERVICES && !knownToKeyring)
 
-internal fun canUsePlayServices(context: Context): Boolean = isKnownToKeyring() && hasPlayServices(context)
+// ChoiceValue normalizes an option omitted by this package to its default. Read the stored text
+// only for migration detection, so an old Keyring choice can be distinguished from explicit GmsCore.
+internal fun savedSignInChoice(): String {
+    val choice = GmsCoreSettings.googleSignIn
+    return if (Reseam.isStarted) Reseam.bundle(choice.bundle).settings.getString(choice.key, choice.default)
+    else choice.value
+}
+
+private val selectedProvider: SignInProvider by lazy {
+    providerForChoice(application ?: error("Play services were used before the app started"), GmsCoreSettings.googleSignIn.value)
+}
+
+internal fun providerForChoice(context: Context, choice: String): SignInProvider =
+    resolveSignInProvider(choice, hasPlayServices(context), isKnownToKeyring())
+
+internal fun servesGmsCore(context: Context, choice: String, knownToKeyring: Boolean = isKnownToKeyring()): Boolean =
+    resolveSignInProvider(choice, hasPlayServices(context), knownToKeyring) == SignInProvider.GMSCORE
+
+internal fun canUsePlayServices(context: Context): Boolean = hasPlayServices(context)
+internal fun usesWebView(): Boolean = selectedProvider == SignInProvider.WEBVIEW
+internal fun usesKeyring(): Boolean = selectedProvider == SignInProvider.KEYRING
+internal fun currentSignInProvider(): SignInProvider = selectedProvider
 
 private fun hasPlayServices(context: Context): Boolean =
     try {
@@ -47,7 +76,7 @@ fun init(app: Application) {
 }
 
 @Export
-fun usesGmsCore(): Boolean = servedByGmsCore
+fun usesGmsCore(): Boolean = selectedProvider == SignInProvider.GMSCORE
 
 /**
  * A Play services package, permission, account type or authority, as the serving app names it. A
@@ -56,7 +85,7 @@ fun usesGmsCore(): Boolean = servedByGmsCore
 @Export
 fun name(google: String): String = when {
     !google.startsWith(GOOGLE) -> google
-    servedByGmsCore -> vendorGroupId() + google.removePrefix(GOOGLE)
+    usesGmsCore() -> vendorGroupId() + google.removePrefix(GOOGLE)
     else -> builtInName(google)
 }
 
@@ -68,10 +97,10 @@ fun uri(google: String): String {
 }
 
 @Export
-fun tokenServicePackage(): String = if (servedByGmsCore) gmsCorePackageName() else application!!.packageName
+fun tokenServicePackage(): String = if (usesGmsCore()) gmsCorePackageName() else application!!.packageName
 
 @Export
-fun tokenServiceClass(): String = if (servedByGmsCore) TOKEN_SERVICE else TokenService::class.java.name
+fun tokenServiceClass(): String = if (usesGmsCore()) TOKEN_SERVICE else TokenService::class.java.name
 
 internal fun isInstalled(context: Context, packageName: String): Boolean =
     try {

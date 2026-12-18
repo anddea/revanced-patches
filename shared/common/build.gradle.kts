@@ -190,3 +190,13 @@ abstract class RelocatePcmRuntime : DefaultTask() {
         return changes
     }
 }
+
+// Retain the shared WebKit APIs used by the isolated Google WebView login without duplicate dex.
+tasks.named("shrinkDependencies") {
+    dependsOn(":shared:gmscore:relocateKotlin")
+    withGroovyBuilder {
+        (getProperty("roots") as ConfigurableFileCollection).from(
+            project(":shared:gmscore").layout.buildDirectory.dir("reseam/relocated")
+        )
+    }
+}

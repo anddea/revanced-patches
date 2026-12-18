@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.gmscore.signin
@@ -9,6 +10,7 @@ import android.accounts.AccountsException
 import android.content.Context
 import android.os.Bundle
 import java.io.IOException
+import app.reseam.gmscore.usesWebView
 
 private const val KEY_ERROR = "Error"
 private const val NETWORK_ERROR = "NetworkError"
@@ -28,13 +30,19 @@ internal class AppToken(val value: String, val expiresAt: Long?, val scopes: Lis
 /** The accounts Reseam Keyring lets this app use, and the tokens it gives for them. */
 internal class GoogleAccounts(private val context: Context) {
     private val manager = AccountManager.get(context)
+    private val webViewAccounts by lazy { WebViewAccounts(context) }
 
-    fun signedIn(): Array<Account> = manager.getAccountsByType(ACCOUNT_TYPE)
+    fun signedIn(): Array<Account> = if (usesWebView()) webViewAccounts.list() else manager.getAccountsByType(ACCOUNT_TYPE)
 
     fun idToken(account: Account, serverClientId: String, nonce: String?): String =
-        token(account, "audience:server:client_id:$serverClientId", nonce).value
+        if (usesWebView()) webViewAccounts.idToken(account, serverClientId, nonce)
+        else token(account, "audience:server:client_id:$serverClientId", nonce).value
 
     fun token(account: Account, type: String, nonce: String? = null): AppToken {
+        if (usesWebView()) {
+            val token = webViewAccounts.token(account, type, nonce)
+            return AppToken(token.value, token.expiresAt, token.scopes)
+        }
         val options = Bundle().apply { putString(OPTION_NONCE, nonce) }
         val token = try {
             context.withKeyringOnline { manager.getAuthToken(account, type, options, false, null, null).result }
@@ -48,11 +56,11 @@ internal class GoogleAccounts(private val context: Context) {
         )
     }
 
-    fun invalidate(token: String) = manager.invalidateAuthToken(ACCOUNT_TYPE, token)
+    fun invalidate(token: String) = if (usesWebView()) webViewAccounts.invalidate(token) else manager.invalidateAuthToken(ACCOUNT_TYPE, token)
 
-    fun accountsResult() = Bundle().apply { putParcelableArray("accounts", signedIn() + accountsToMove(context).map { Account(it, ACCOUNT_TYPE) }) }
+    fun accountsResult(): Bundle = if (usesWebView()) webViewAccounts.accountsResult() else Bundle().apply { putParcelableArray("accounts", signedIn() + accountsToMove(context).map { Account(it, ACCOUNT_TYPE) }) }
 
-    fun tokenResult(account: Account, type: String): Bundle = Bundle().apply {
+    fun tokenResult(account: Account, type: String): Bundle = if (usesWebView()) webViewAccounts.tokenResult(account, type) else Bundle().apply {
         putString(AccountManager.KEY_ACCOUNT_NAME, account.name)
         putString(AccountManager.KEY_ACCOUNT_TYPE, account.type)
         // Google's apps crash or close on a refusal they can't send the user to fix, but put up with a missing connection.

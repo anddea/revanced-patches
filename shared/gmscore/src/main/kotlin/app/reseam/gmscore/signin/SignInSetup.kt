@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 @file:JvmName("SignInSetup")
@@ -15,6 +16,7 @@ import android.os.Bundle
 import android.os.Handler
 import app.reseam.gmscore.compat.mainThreadHandler
 import app.reseam.runtime.Export
+import app.reseam.gmscore.usesKeyring
 
 /**
  * Takes the place of the app's AccountManager.addAccount calls. Reseam Keyring, the app that holds
@@ -32,7 +34,7 @@ fun addAccount(
     handler: Handler?,
 ): AccountManagerFuture<Bundle> {
     val add = { manager.addAccount(type, tokenType, features, options, activity, callback, handler) }
-    if (type != ACCOUNT_TYPE || activity == null) return add()
+    if (!usesKeyring() || type != ACCOUNT_TYPE || activity == null) return add()
     val account = AccountAfterSetup(add) { canceled -> callback?.let { (handler ?: mainThreadHandler()).post { it.run(canceled) } } }
     val askFirst = { screen: Class<out Activity> ->
         waitingAccount = account

@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.patches.gmscore
@@ -7,6 +8,7 @@ import app.reseam.gmscore.bindings.PlayServicesProvider
 import app.reseam.gmscore.signin.bindings.AccountsProvider
 import app.reseam.gmscore.signin.bindings.GoogleSignIn
 import app.reseam.gmscore.signin.bindings.TokenService
+import app.reseam.gmscore.signin.bindings.SignInAgainActivity
 import app.reseam.patch.ExtMethod
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.Type
@@ -34,14 +36,16 @@ fun PatchRuntime.playServicesSignIn(
     permissions: Collection<String>,
     newPackage: String,
     knownToKeyring: Boolean,
+    signature: String,
 ) {
     val accountsAuthority = "$newPackage.auth.accounts"
 
     appEntry { PlayServicesProvider.init(application) }
     if (knownToKeyring) {
         keyringSetup(newPackage)
-        replaceAppLogins(newPackage)
+        addRequestActivity(SignInAgainActivity)
     }
+    webViewSignIn(newPackage, signature)
     val routed = loadsThrough(servedNames, PlayServicesProvider.name) + loadsThrough(servedUris, PlayServicesProvider.uri)
     log.info("Routed $routed Play services constants through the app's provider choice")
     // The token service is the one the app serves itself; name routing leaves non-Google names alone.

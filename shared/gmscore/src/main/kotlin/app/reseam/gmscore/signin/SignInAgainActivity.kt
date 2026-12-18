@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.gmscore.signin
@@ -12,11 +13,12 @@ import app.reseam.gmscore.themedDialog
 import app.reseam.gmscore.clearSystemBars
 import app.reseam.gmscore.settings.GmsCoreStrings
 import app.reseam.runtime.Export
+import app.reseam.gmscore.usesKeyring
 
 private var asked = false
 
 /** Whether the app still holds the account of an earlier login, but Reseam Keyring has none for it. */
-internal fun isSignedOut(context: Context) = accountsToMove(context).isNotEmpty() && GoogleAccounts(context).signedIn().isEmpty()
+internal fun isSignedOut(context: Context) = usesKeyring() && accountsToMove(context).isNotEmpty() && GoogleAccounts(context).signedIn().isEmpty()
 
 /** Asks at every start while no account works, as the app then has nothing but its downloads to show. */
 internal fun askToSignInAgain(activity: Activity) {

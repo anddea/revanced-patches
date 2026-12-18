@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.gmscore.signin
@@ -19,7 +20,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import app.reseam.gmscore.restartApp
 import app.reseam.gmscore.settings.GmsCoreStrings
-import app.reseam.gmscore.usesGmsCore
+import app.reseam.gmscore.usesKeyring
 
 private const val MARGIN_DP = 8f
 private const val TABS = "pivot_bar"
@@ -61,7 +62,7 @@ internal fun showSignInBar(main: Activity) = main.application.registerActivityLi
 )
 
 private fun barFor(main: Activity): SignInBar? {
-    if (usesGmsCore()) return null
+    if (!usesKeyring()) return null
     return when {
         isSignedOut(main) -> SignInBar(main, GmsCoreStrings.signedOut, GmsCoreStrings.signInAgainSignIn) {
             addAccount(AccountManager.get(main), ACCOUNT_TYPE, null, null, null, main, null, null)

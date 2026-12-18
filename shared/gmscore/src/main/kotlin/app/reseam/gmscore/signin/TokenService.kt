@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.gmscore.signin
@@ -25,7 +26,7 @@ class TokenService : Service() {
 }
 
 private val HANDLERS = mapOf<Int, GoogleAccounts.(Parcel) -> Bundle>(
-    GET_TOKEN to { tokenResult(Account(it.readString()!!, ACCOUNT_TYPE), it.readString()!!) },
+    GET_TOKEN to { tokenResult(Account(it.readString()!!, activeAccountType()), it.readString()!!) },
     GET_TOKEN_WITH_ACCOUNT to { tokenResult(it.readTypedObject(Account.CREATOR)!!, it.readString()!!) },
     CLEAR_TOKEN to {
         invalidate(it.readString()!!)

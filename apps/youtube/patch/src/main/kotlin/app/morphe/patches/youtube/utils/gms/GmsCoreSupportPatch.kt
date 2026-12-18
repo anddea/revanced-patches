@@ -13,7 +13,6 @@ package app.morphe.patches.youtube.utils.gms
 import app.reseam.gmscore.settings.GmsCoreSettings
 
 import app.reseam.patch.settings.section
-import app.reseam.patch.settings.stored
 import app.morphe.patches.youtube.utils.settings.youtubeSettings
 import app.morphe.patches.youtube.utils.settings.YouTubeSettingsLayout
 import app.morphe.patches.youtube.utils.settings.YouTubeSettingsPages
@@ -62,10 +61,12 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
             *YouTubeSettingsLayout.GMS_CORE_SETTINGS,
         )
         settings(youtubeSettings) {
-            val signIn = GmsCoreSettings.googleSignIn
+            val baseSignIn = GmsCoreSettings.googleSignIn
+            val signIn = if (knownToKeyring()) baseSignIn else baseSignIn.copy(
+                default = "gmscore", choices = baseSignIn.choices.filter { it.value != "play_services" },
+            )
             listOf(
-                if (knownToKeyring()) section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, signIn)
-                else stored(signIn),
+                section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, signIn),
             )
         }
     },

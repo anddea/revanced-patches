@@ -1,4 +1,5 @@
 // SPDX-FileCopyrightText: 2026 Reseam contributors <https://reseam.app>
+// SPDX-FileCopyrightText: 2026 anddea
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 package app.reseam.gmscore
@@ -18,7 +19,9 @@ import java.lang.ref.WeakReference
 private const val PREFERENCES = "reseam_gmscore"
 private const val CHOSEN = "sign_in_chosen"
 
-private val CHOICES = listOf(CHOICE_PLAY_SERVICES, CHOICE_GMSCORE)
+internal fun signInChoices(knownToKeyring: Boolean): List<String> = if (knownToKeyring)
+    listOf(CHOICE_GMSCORE, CHOICE_PLAY_SERVICES, CHOICE_WEBVIEW)
+else listOf(CHOICE_GMSCORE, CHOICE_WEBVIEW)
 
 private var settled = false
 private var shown = WeakReference<SignInChoiceActivity>(null)
@@ -61,12 +64,20 @@ class SignInChoiceActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         shown = WeakReference(this)
+        val choices = signInChoices(isKnownToKeyring())
+        val labels = choices.map {
+            when (it) {
+                CHOICE_PLAY_SERVICES -> GmsCoreStrings.googleSignInKeyring
+                CHOICE_WEBVIEW -> GmsCoreStrings.googleSignInWebview
+                else -> GmsCoreStrings.googleSignInGmscore
+            }
+        }.toTypedArray()
         themedDialog()
             .setTitle(GmsCoreStrings.googleSignInChoiceTitle(applicationInfo.loadLabel(packageManager).toString()))
             .setSingleChoiceItems(
-                arrayOf(GmsCoreStrings.googleSignInKeyring, GmsCoreStrings.googleSignInGmscore),
-                CHOICES.indexOf(GmsCoreSettings.googleSignIn.value),
-            ) { dialog, index -> choose(CHOICES[index]); dialog.dismiss() }
+                labels,
+                choices.indexOf(GmsCoreSettings.googleSignIn.value).let { if (it >= 0) it else choices.indexOf(CHOICE_GMSCORE) },
+            ) { dialog, index -> choose(choices[index]); dialog.dismiss() }
             .setOnDismissListener {
                 if (!covered) settled = true
                 finish()
@@ -87,10 +98,11 @@ class SignInChoiceActivity : Activity() {
     }
 
     private fun choose(choice: String) {
+        val firstChoice = needsProviderChoice(isSignInChosen(this), savedSignInChoice(), isKnownToKeyring())
         GmsCoreSettings.googleSignIn.value = choice
         preferences().edit().putBoolean(CHOSEN, true).apply()
-        restart = servesGmsCore(this, choice) != usesGmsCore()
-        if (!restart && !usesGmsCore()) askToSignInAgain(this)
+        restart = firstChoice || providerForChoice(this, choice) != currentSignInProvider()
+        if (!restart && usesKeyring()) askToSignInAgain(this)
     }
 }
 
