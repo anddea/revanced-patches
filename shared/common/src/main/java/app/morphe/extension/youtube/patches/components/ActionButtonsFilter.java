@@ -271,7 +271,7 @@ public final class ActionButtonsFilter extends Filter {
         return StringUtils.startsWithAny(identifier, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
     }
 
-    private static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
+    public static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
         // Buttons without an icon name have the number of their icon. The number is checked first,
         // as the classic layout gives a button without an icon name the icon of another button,
         // such as the flag of the Report button to the Stop ads button.
