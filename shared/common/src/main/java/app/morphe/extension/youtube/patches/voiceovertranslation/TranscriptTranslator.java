@@ -182,6 +182,8 @@ public final class TranscriptTranslator {
     }
 
     private static final class GoogleHttpError extends Exception {
+        private static final long serialVersionUID = 1L;
+
         final int status;
 
         GoogleHttpError(int status) {
