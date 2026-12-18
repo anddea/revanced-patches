@@ -307,8 +307,8 @@ public class SponsorBlockUtils {
                 AlertDialog.Builder builder = new AlertDialog.Builder(SponsorBlockViewController.getOverLaysViewGroupContext())
                         .setTitle(YouTubeSettingsStrings.INSTANCE.getRevancedSbNewSegmentConfirmTitle())
                         .setMessage(YouTubeSettingsStrings.INSTANCE.revancedSbNewSegmentConfirmContents(formatSegmentTime(newSponsorSegmentStartMillis), formatSegmentTime(newSponsorSegmentEndMillis), getTimeSavedString(segmentLength)))
-                        .setNegativeButton(android.R.string.no, null)
-                        .setPositiveButton(android.R.string.yes, segmentReadyDialogButtonListener);
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(android.R.string.ok, segmentReadyDialogButtonListener);
                 setAlertDialogThemeAndShow(builder);
             }
         } catch (Exception ex) {
