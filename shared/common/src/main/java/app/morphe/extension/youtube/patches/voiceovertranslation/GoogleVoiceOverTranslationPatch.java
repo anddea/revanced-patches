@@ -115,8 +115,10 @@ public class GoogleVoiceOverTranslationPatch {
     // Duck is held until this time so TTS that extends into the gap before the
     // next segment does not prematurely restore the original audio volume.
     private static long ttsEndVideoTimeMs;
+    private static long currentSpeechStartMs = Long.MAX_VALUE;
     // Deduplicates lookahead wake-ups so a tight tick loop does not flood the main looper.
     private static long scheduledCheckForSegmentStartMs = -1;
+    private static long segmentCheckGeneration;
     // Tracks slot-fit rate and the playback speed in effect when the active utterance
     // started, so a mid-utterance video speed change can be re-applied to MediaPlayer.
     // lastAppliedPlaybackSpeed = -1 means nothing is playing.
@@ -124,17 +126,69 @@ public class GoogleVoiceOverTranslationPatch {
     private static float lastAppliedPlaybackSpeed = -1f;
 
     private static List<TranscriptSegment> segments = new ArrayList<>();
-    // Volatile so background threads can read the active segment without
-    // taking a lock. Writes still happen only on the main thread.
-    private static volatile int lastSpokenIndex = -1;
-
-    /** @return Index of the segment whose audio is mid-playback, or -1. Safe off-main-thread. */
-    static int getLastSpokenIndex() {
-        return lastSpokenIndex;
-    }
+    private static int lastSpokenIndex = -1;
     private static String currentVideoId = "";
     private static boolean isLoading;
     private static long transcriptGeneration;
+    private static volatile GoogleSpeech speech;
+    private static boolean mixFailed;
+
+    static boolean mixingSpeech() {
+        return TranslationMixer.active(speech);
+    }
+
+    private static boolean startMix() {
+        if (mixingSpeech()) return true;
+        if (mixFailed || !sessionEnabled || segments.isEmpty()
+                || lastSpokenIndex >= 0 || isTestSpeaking || VoiceOverTranslationPatch.isTranslationActive()) return false;
+        String lang = resolveTargetLang();
+        String voice = resolveVoice(lang);
+        if (voice == null) return false;
+        SystemSpeech system = null;
+        if (TTS_ENGINE_SYSTEM.equals(voice)) {
+            ensureTts();
+            if (!ttsReady || tts == null) return false;
+            updateTtsLanguage();
+            tts.setSpeechRate(1.0f);
+            NativeStartupAudio first = nativeStartupAudio;
+            system = first != null && first.generation == transcriptGeneration && first.lang.equals(lang)
+                    ? new SystemSpeech(tts, first.index, first.text, first.bytes)
+                    : new SystemSpeech(tts, -1, "", null);
+        }
+        GoogleSpeech audio = new GoogleSpeech(currentVideoId, lang, voice, system, segments,
+                () -> VoiceOverTranslationGoogleSettings.googleVotMaxSpeechRate.getValue());
+        speech = audio;
+        GoogleVotOriginalVolumePatch.clearAudioMultiplier();
+        TranslationMixer.start(audio, currentVideoId,
+                SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotOriginalAudioVolume) / 100f,
+                SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotTranslationVolume) / 100f,
+                () -> {
+                    if (audio != speech) return;
+                    if (stopUnavailableEdge(voice, lang)) return;
+                    speech = null;
+                    mixFailed = true;
+                    // Starting the fallback is not a new seek, even if the
+                    // player advanced while the last request was pending.
+                    lastVideoTimeMs = VideoInformation.getVideoTime();
+                    wasExplicitSeek = true;
+                    triggerNextSegmentCheck();
+                });
+        return true;
+    }
+
+    private static void updateMix() {
+        if (!mixingSpeech()) return;
+        speech.update(segments);
+        TranslationMixer.volume(speech,
+                SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotOriginalAudioVolume) / 100f,
+                SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotTranslationVolume) / 100f);
+    }
+
+    private static void speechReady() {
+        startMix();
+        TranslationPlaybackController.ready(TranslationPlaybackState.GOOGLE, currentVideoId);
+    }
+
     private static NativeStartupAudio nativeStartupAudio;
 
     private static final class NativeStartupAudio {
@@ -162,8 +216,25 @@ public class GoogleVoiceOverTranslationPatch {
         notifyStateChanged();
     }
 
+    // Manual requests can arrive before either the automatic startup path
+    // or the voice picker has populated the Edge catalog.
+    private static void prepareEdgeVoices(String videoId) {
+        if (VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()) return;
+        String lang = resolveTargetLang();
+        boolean missing = VoiceCatalog.resolve(lang, null) == null;
+        EdgeTtsVoiceRepository.load(Utils.getContext(), () -> {
+            if (missing && sessionEnabled && videoId.equals(currentVideoId)
+                    && !VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()
+                    && VoiceCatalog.resolve(resolveTargetLang(), null) != null) {
+                TtsPrefetcher.triggerRescan();
+            }
+        });
+        if (missing && TTS_ENGINE_SYSTEM.equals(resolveVoice(lang))) ensureTts();
+    }
+
     static void startAutomaticTranslation() {
         if (!VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue()) return;
+        if (!sessionEnabled) prepareEdgeVoices(currentVideoId);
         sessionEnabled = true;
         VoiceOverTranslationGoogleSettings.googleVotSessionEnabled.setValue(true);
         TranslationPlaybackController.select(TranslationPlaybackState.GOOGLE, currentVideoId);
@@ -192,7 +263,7 @@ public class GoogleVoiceOverTranslationPatch {
         }
         for (int i = 0; i < segments.size(); i++) {
             TranscriptSegment seg = segments.get(i);
-            if (seg.playbackEndMs <= position) continue;
+            if (seg.endMs <= position) continue;
             if (TranscriptFetcher.isSpokenLanguageDifferent(lang, seg.lang)
                     || TranscriptTranslator.isAwaitingTranslationAt(i, seg.startMs, seg.text)) {
                 if (!isLoading) TranslationPlaybackController.failed(TranslationPlaybackState.GOOGLE, currentVideoId);
@@ -204,7 +275,7 @@ public class GoogleVoiceOverTranslationPatch {
                 NativeStartupAudio prepared = nativeStartupAudio;
                 if (prepared != null && prepared.generation == transcriptGeneration && prepared.index == i
                         && prepared.lang.equals(lang) && prepared.text.equals(seg.text)) {
-                    if (prepared.bytes != null) TranslationPlaybackController.ready(TranslationPlaybackState.GOOGLE, currentVideoId);
+                    if (prepared.bytes != null) speechReady();
                     return;
                 }
                 clearNativeStartupAudio();
@@ -224,11 +295,41 @@ public class GoogleVoiceOverTranslationPatch {
                     logError(() -> "Native startup synthesis failed", ex);
                 }
             } else if (TtsCache.get(currentVideoId, i, voice, lang, seg.text) != null) {
-                TranslationPlaybackController.ready(TranslationPlaybackState.GOOGLE, currentVideoId);
+                speechReady();
+            } else {
+                stopUnavailableEdge(voice, lang);
             }
             return;
         }
         if (!isLoading) TranslationPlaybackController.failed(TranslationPlaybackState.GOOGLE, currentVideoId);
+    }
+
+    private static boolean stopUnavailableEdge(String voice, String lang) {
+        if (!sessionEnabled || !TtsPrefetcher.unavailable(currentVideoId, voice, lang)) return false;
+        toggleTranslation();
+        Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedVotHttpErrorTitle());
+        return true;
+    }
+
+    /** Release only the hold that needs this failed Edge request. */
+    static void onEdgeStartupFailure(String videoId, TranscriptSegment failed, String voice, String lang) {
+        Utils.verifyOnMainThread();
+        if (!sessionEnabled || !videoId.equals(currentVideoId) || !videoId.equals(VideoInformation.getVideoId())
+                || !TranslationPlaybackController.isWaiting(TranslationPlaybackState.GOOGLE, videoId)
+                || !lang.equals(resolveTargetLang()) || !voice.equals(resolveVoice(lang))) return;
+
+        long position = Math.max(0, VideoInformation.getVideoTime());
+        for (int i = 0; i < segments.size(); i++) {
+            TranscriptSegment seg = segments.get(i);
+            if (seg.endMs <= position) continue;
+            if (seg == failed && TtsCache.get(videoId, i, voice, lang, seg.text) == null) {
+                // Use the same cancellation path as the overlay button. A user
+                // pause stays paused, and a retry can reuse the transcript.
+                toggleTranslation();
+                Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedVotHttpErrorTitle());
+            }
+            return;
+        }
     }
 
     private static void nativeStartupFinished(String utteranceId, boolean success) {
@@ -307,19 +408,41 @@ public class GoogleVoiceOverTranslationPatch {
                 onPlaybackPaused();
             } else if (state == VideoState.PLAYING) {
                 TranslationPlaybackController.enforcePause();
-                if (!TranslationPlaybackController.isWaiting(TranslationPlaybackState.GOOGLE, currentVideoId)) ttsEngine.resume();
+                if (!TranslationPlaybackController.isWaiting(TranslationPlaybackState.GOOGLE, currentVideoId)) {
+                    resumeCurrentSpeech(VideoInformation.getVideoTime());
+                }
             } else if (state == VideoState.ENDED) {
                 Logger.printDebug(() -> "Stopping TTS prefetch and abandoning ducking: " + state);
-                // Do not stop TTS to allow any currently playing TTS to finish.
-                GoogleVotOriginalVolumePatch.clearAudioMultiplier();
+                if (!isTestSpeaking) stopTts();
                 TtsPrefetcher.clear();
             }
             return kotlin.Unit.INSTANCE;
         });
     }
 
+    // Keep the accepted start across pauses. A later cache or rate change cannot
+    // move speech that has started, nor can it extend the caption deadline.
+    private static boolean isCurrentSpeechWindow(long timeMs) {
+        if (lastSpokenIndex < 0 || lastSpokenIndex >= segments.size()) return false;
+        TranscriptSegment segment = segments.get(lastSpokenIndex);
+        return timeMs >= Math.min(currentSpeechStartMs, segment.startMs) && timeMs < segment.endMs;
+    }
+
+    private static void resumeCurrentSpeech(long timeMs) {
+        if (isTestSpeaking || lastSpokenIndex < 0 || timeMs < 0) return;
+        if (VideoInformation.isAtEndOfVideo()) {
+            stopTts();
+        } else if (!isCurrentSpeechWindow(timeMs)) {
+            stopTtsPreservingMultiplier();
+        } else if (VideoInformation.isPlayerPlaying()) {
+            ttsEngine.resume();
+        }
+    }
+
     static void onPlaybackPaused() {
         Utils.verifyOnMainThread();
+        cancelSegmentCheck();
+        if (mixingSpeech()) return;
         // File synthesis is silent preparation and must survive a pause request.
         if (tts != null && tts.isSpeaking()
                 && (nativeStartupAudio == null || nativeStartupAudio.bytes != null)) stopTts();
@@ -331,6 +454,7 @@ public class GoogleVoiceOverTranslationPatch {
      */
     @Export
     public static void newVideoLoaded(String videoId) {
+        cancelSegmentCheck();
         // Always reset so seek detection fires correctly on the first videoTimeChanged
         // and so the first segment at the new position is spoken even when the same
         // video is reopened at a different timestamp (e.g. chapter links, continue watching).
@@ -355,16 +479,7 @@ public class GoogleVoiceOverTranslationPatch {
         if (!VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue() || !sessionEnabled) return;
         if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return;
         TranslationPlaybackController.select(TranslationPlaybackState.GOOGLE, videoId);
-        if (!VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()) {
-            final boolean missingVoices = VoiceCatalog.resolve(resolveTargetLang(), null) == null;
-            EdgeTtsVoiceRepository.load(Utils.getContext(), () -> {
-                if (missingVoices && videoId.equals(currentVideoId)
-                        && VoiceCatalog.resolve(resolveTargetLang(), null) != null) {
-                    TtsPrefetcher.triggerRescan();
-                }
-            });
-            if (missingVoices) ensureTts(); // System TTS can speak until Edge voices arrive.
-        }
+        prepareEdgeVoices(videoId);
         TtsPrefetcher.updateVideo(videoId, segments);
         loadTranscript(videoId);
 
@@ -392,7 +507,10 @@ public class GoogleVoiceOverTranslationPatch {
         }
         Utils.verifyOnMainThread();
 
-        propagatePlaybackSpeedIfChanged();
+        if (VideoInformation.isAtEndOfVideo()) {
+            if (!isTestSpeaking && lastSpokenIndex >= 0) stopTts();
+            return;
+        }
 
         PlayerType currentPlayerType = PlayerType.getCurrent();
         if (!currentPlayerType.isMaximizedOrFullscreen()
@@ -411,13 +529,17 @@ public class GoogleVoiceOverTranslationPatch {
             return; // paused, ended, or loading
         }
 
-        ttsEngine.resume();
         TtsPrefetcher.updateTime(timeMs);
 
         final long prevVideoTimeMs = lastVideoTimeMs;
         lastVideoTimeMs = timeMs;
 
         if (segments.isEmpty()) return;
+
+        if (startMix()) {
+            if (Math.abs(timeMs - prevVideoTimeMs) > SEEK_JUMP_THRESHOLD_MS) TranscriptTranslator.onSeek(timeMs);
+            return;
+        }
 
         if (prevVideoTimeMs > 0) {
             final long timeSinceLastUpdate = Math.abs(timeMs - prevVideoTimeMs);
@@ -428,26 +550,18 @@ public class GoogleVoiceOverTranslationPatch {
             if (timeSinceLastUpdate > jumpThreshold) {
                 // Small jumps within the same segment are handled by speak()'s startTime logic.
                 Logger.printDebug(() -> "videoTimeChanged jump detected: " + timeSinceLastUpdate + "ms");
-                wasExplicitSeek = true;
-                stopTtsPreservingMultiplier();
-                lastSpokenIndex = -1;
-                // Re-target translation at the new position so a seek into an untranslated region
-                // is translated next instead of waiting for the sequential dispatch to reach it.
-                TranscriptTranslator.onSeek(timeMs);
+                if (resetAfterSeek(timeMs)) return;
             }
         }
 
-        // Amount of time to look ahead for the next segment to schedule it.
-        final long lookaheadMs = 900;
-        // Small delay added to scheduled segments to ensure the video time has definitely
-        // reached the segment start time before the check runs.
-        final long schedulingDelayMs = 10;
+        resumeCurrentSpeech(timeMs);
+        propagatePlaybackSpeedIfChanged();
 
         for (int i = 0, size = segments.size(); i < size; i++) {
             TranscriptSegment seg = segments.get(i);
-            final long segPlaybackStartMs = seg.playbackStartMs;
-            if (timeMs >= segPlaybackStartMs) {
-                if (timeMs < seg.playbackEndMs) {
+            final long startMs = speechStartMs(i, timeMs);
+            if (timeMs >= startMs) {
+                if (timeMs < seg.endMs) {
                     if (i != lastSpokenIndex) {
                         if (TranscriptTranslator.isAwaitingTranslationAt(i, seg.startMs, seg.text)) {
                             final int segIdx = i;
@@ -464,6 +578,7 @@ public class GoogleVoiceOverTranslationPatch {
                         }
                         if (!ttsEngine.isSpeaking() || wasExplicitSeek) {
                             lastSpokenIndex = i;
+                            currentSpeechStartMs = Math.min(timeMs, seg.startMs);
                             Logger.printDebug(() -> "Found segment: " + lastSpokenIndex
                                     + " videoTime: " + timeMs);
                             speak(seg, i);
@@ -471,19 +586,8 @@ public class GoogleVoiceOverTranslationPatch {
                     }
                     break;
                 }
-            } else if (i > lastSpokenIndex && segPlaybackStartMs <= timeMs + lookaheadMs) {
-                // Next segment starts between now and the next update to this method.
-                // Schedule a call to recheck TTS playback when the segment will start.
-                if (segPlaybackStartMs != scheduledCheckForSegmentStartMs) {
-                    final float speed = Math.max(0.1f, VideoInformation.getPlaybackSpeed());
-                    final long delayMs = (long) ((segPlaybackStartMs - timeMs + schedulingDelayMs) / speed);
-                    Logger.printDebug(() -> "Scheduling next segment check in " + delayMs + "ms");
-                    scheduledCheckForSegmentStartMs = segPlaybackStartMs;
-                    Utils.runOnMainThreadDelayed(() -> {
-                        scheduledCheckForSegmentStartMs = -1;
-                        videoTimeChanged(VideoInformation.getVideoTime());
-                    }, delayMs);
-                }
+            } else if (i > lastSpokenIndex) {
+                scheduleSegmentCheck(timeMs, startMs);
                 break;
             }
         }
@@ -496,11 +600,55 @@ public class GoogleVoiceOverTranslationPatch {
         }
     }
 
+    // A caption gap is only a candidate. The original must be quiet throughout.
+    // Never infer a lead from text length, a pending synthesis or an old voice.
+    private static long speechStartMs(int index, long timeMs) {
+        TranscriptSegment line = segments.get(index);
+        long start = line.startMs;
+        if (timeMs >= start || index == 0 || index <= lastSpokenIndex || wasExplicitSeek
+                || isTestSpeaking || ttsEngine.isSpeaking() || line.endMs <= start) return start;
+        long previousEnd = segments.get(index - 1).endMs;
+        if (previousEnd >= start || previousEnd < 0) return start;
+        String lang = resolveTargetLang();
+        String voice = resolveVoice(lang);
+        if (voice == null || TTS_ENGINE_SYSTEM.equals(voice)) return start;
+        long duration = TtsCache.getDuration(currentVideoId, index, voice, lang, line.text);
+        if (duration <= 0) return start;
+        float limit = SettingValues.floatValue(VoiceOverTranslationGoogleSettings.googleVotMaxSpeechRate);
+        if (!Float.isFinite(limit) || limit < MIN_SPEECH_RATE) return start;
+        long earliest = SpeechPcm.earliestStart(previousEnd, start, line.endMs, duration);
+        return TranslationMixer.quietStart(currentVideoId, earliest, start);
+    }
+
+    private static void scheduleSegmentCheck(long positionMs, long startMs) {
+        if (startMs <= positionMs || startMs == scheduledCheckForSegmentStartMs) return;
+        float speed = VideoInformation.getPlaybackSpeed();
+        if (!(speed > 0) || !Float.isFinite(speed)) return;
+
+        // Round up to the first whole millisecond at the caption boundary. A timer
+        // cannot prove the video moved while it was paused or waiting for data.
+        long delayMs = (long) Math.ceil((startMs - positionMs) / (double) speed);
+        long generation = ++segmentCheckGeneration;
+        scheduledCheckForSegmentStartMs = startMs;
+        Utils.runOnMainThreadDelayed(() -> {
+            if (generation != segmentCheckGeneration) return;
+            scheduledCheckForSegmentStartMs = -1;
+            long current = VideoInformation.getVideoTime();
+            if (current >= startMs && VideoInformation.isPlayerPlaying()) videoTimeChanged(current);
+        }, delayMs);
+    }
+
+    private static void cancelSegmentCheck() {
+        segmentCheckGeneration++;
+        scheduledCheckForSegmentStartMs = -1;
+    }
+
     /**
      * Updates the volatile cache used by {@link #isTranslationActive()}.
      * Must be called on the main thread whenever enabled/session/segments state changes.
      */
     private static void updateTranslationActiveCache() {
+        updateMix();
         translationActiveCache = VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue() && sessionEnabled && !segments.isEmpty();
     }
 
@@ -526,11 +674,20 @@ public class GoogleVoiceOverTranslationPatch {
             sessionEnabled = !sessionEnabled;
             VoiceOverTranslationGoogleSettings.googleVotSessionEnabled.setValue(sessionEnabled);
             if (!sessionEnabled) {
+                if (isLoading) {
+                    // A partial transcript still contains untranslated lines.
+                    // A manual retry must fetch the missing text.
+                    transcriptGeneration++;
+                    TranscriptTranslator.requestAbort();
+                    segments = new ArrayList<>();
+                }
+                TtsPrefetcher.clear();
                 clearNativeStartupAudio();
                 stopTts();
                 lastSpokenIndex = -1;
                 TranslationPlaybackController.cancelAndResume(TranslationPlaybackState.GOOGLE, currentVideoId);
             } else {
+                prepareEdgeVoices(currentVideoId);
                 TranslationPlaybackController.select(TranslationPlaybackState.GOOGLE, currentVideoId);
                 if (!currentVideoId.isEmpty() && segments.isEmpty() && !isLoading) {
                     loadTranscript(currentVideoId);
@@ -545,6 +702,7 @@ public class GoogleVoiceOverTranslationPatch {
     /** Re-prepare the selected engine at the current position without reopening the video. */
     public static void onVoiceChanged() {
         Utils.verifyOnMainThread();
+        TtsPrefetcher.clear();
         clearNativeStartupAudio();
         stopTts();
         lastSpokenIndex = -1;
@@ -563,28 +721,24 @@ public class GoogleVoiceOverTranslationPatch {
         stopTts();
     }
 
-    /**
-     * Resets every segment's playback window to its original caption timing and asks the
-     * prefetcher to re-evaluate. Used by the bottom-sheet "reset" action.
-     */
+    /** A new voice invalidates durations, never the timing of neighboring captions. */
     public static void resetPlaybackState() {
+        updateMix();
         Utils.verifyOnMainThread();
-        for (TranscriptSegment seg : segments) {
-            seg.playbackStartMs = seg.startMs;
-            seg.playbackEndMs = seg.endMs;
-            seg.durationMs = -1;
-        }
+        for (TranscriptSegment seg : segments) seg.durationMs = -1;
         TtsPrefetcher.triggerRescan();
     }
 
     /** Applies the current voice volume setting to the active playback. */
     public static void updatePlaybackVolume() {
+        updateMix();
         Utils.verifyOnMainThread();
         ttsEngine.setVolume(SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotTranslationVolume) / 100.0f);
     }
 
     /** Re-applies the ducking multiplier so a Settings change takes effect immediately. */
     public static void updateOriginalAudioMultiplier() {
+        updateMix();
         Utils.verifyOnMainThread();
         if (ttsEngine.isSpeaking() || isTestSpeaking) {
             GoogleVotOriginalVolumePatch.setAudioMultiplier(SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotOriginalAudioVolume) / 100.0f);
@@ -727,6 +881,7 @@ public class GoogleVoiceOverTranslationPatch {
 
                 @Override
                 public void onDone(String utteranceId) {
+                    if (SystemSpeech.complete(utteranceId, true)) return;
                     if (utteranceId != null && utteranceId.startsWith("vot_prepare_")) {
                         nativeStartupFinished(utteranceId, true);
                         return;
@@ -756,6 +911,7 @@ public class GoogleVoiceOverTranslationPatch {
 
                 @Override
                 public void onError(String utteranceId) {
+                    if (SystemSpeech.complete(utteranceId, false)) return;
                     if (utteranceId != null && utteranceId.startsWith("vot_prepare_")) {
                         nativeStartupFinished(utteranceId, false);
                         return;
@@ -788,8 +944,14 @@ public class GoogleVoiceOverTranslationPatch {
         String voice = resolveVoice(lang);
         if (voice == null) return;
 
-        final long speakFromMs = Math.max(lastVideoTimeMs, seg.playbackStartMs);
-        final long availableMs = seg.playbackEndMs - speakFromMs;
+        byte[] cached = TtsCache.get(currentVideoId, index, voice, lang, seg.text);
+        if (lastVideoTimeMs < seg.startMs && cached == null) {
+            // Eviction between planning and playback must not start a new request early.
+            lastSpokenIndex = -1;
+            return;
+        }
+        final long speakFromMs = lastVideoTimeMs;
+        final long availableMs = seg.endMs - speakFromMs;
 
         // Exact if cached, otherwise estimated from char count.
         final long speechDurationMs = getSpeechDurationMs(seg, index, voice, lang);
@@ -797,7 +959,7 @@ public class GoogleVoiceOverTranslationPatch {
         // Calculate if we should seek into the audio (e.g. after a short seek within segment).
         long startTimeMs = 0;
         if (wasExplicitSeek) {
-            final long timeIntoSegment = lastVideoTimeMs - seg.playbackStartMs;
+            final long timeIntoSegment = lastVideoTimeMs - seg.startMs;
             if (timeIntoSegment > SEEK_INTO_THRESHOLD_MS) {
                 // Approximate audio position assuming natural speed. The TTS clip is usually
                 // shorter than the video segment, so clamp to its length to avoid seeking past
@@ -851,7 +1013,6 @@ public class GoogleVoiceOverTranslationPatch {
         GoogleVotOriginalVolumePatch.setAudioMultiplier(SettingValues.intValue(VoiceOverTranslationGoogleSettings.googleVotOriginalAudioVolume) / 100.0f);
         // Multiply by playback speed so TTS keeps pace with non-1.0x video.
         final float playbackRate = rate * VideoInformation.getPlaybackSpeed();
-        byte[] cached = TtsCache.get(currentVideoId, index, voice, lang, seg.text);
         if (cached != null) {
             final long playbackId = ttsEngine.markBusy();
             ttsEngine.play(cached, volume, playbackRate, startTimeMs, playbackId,
@@ -859,6 +1020,8 @@ public class GoogleVoiceOverTranslationPatch {
             return;
         }
 
+        // The native fallback must not restart an unavailable Edge session.
+        if (stopUnavailableEdge(voice, lang)) return;
         // Synthesize at natural speed so the result can be cached and reused at any rate;
         // playback rate is applied by MediaPlayer instead.
         final long playbackId = ttsEngine.markBusy();
@@ -870,24 +1033,49 @@ public class GoogleVoiceOverTranslationPatch {
                 data = ttsEngine.prefetch(seg.text, voice, lang);
             } catch (Exception ex) {
                 logError(() -> "On-demand synthesis failed for segment " + index, ex);
-                Utils.runOnMainThread(GoogleVoiceOverTranslationPatch::triggerNextSegmentCheck);
+                Utils.runOnMainThread(() -> {
+                    if (playbackId != ttsEngine.getPlaybackId() || !sessionEnabled
+                            || !videoIdSnapshot.equals(currentVideoId)) return;
+                    toggleTranslation();
+                    Utils.showToastLong(YouTubeSettingsStrings.INSTANCE.getRevancedVotHttpErrorTitle());
+                });
                 return;
             }
             if (data.length > 0) {
                 TtsCache.put(videoIdSnapshot, index, voice, lang, seg.text, data);
             }
-            final byte[] finalData = data;
-            Utils.runOnMainThread(() -> {
-                if (finalData.length > 0 && playbackId == ttsEngine.getPlaybackId()) {
-                    // Re-read playback speed in case it changed during synthesis.
-                    final float playbackRateNow = rate * VideoInformation.getPlaybackSpeed();
-                    ttsEngine.play(finalData, volume, playbackRateNow, startTimeMsSnapshot, playbackId,
-                            GoogleVoiceOverTranslationPatch::triggerNextSegmentCheck);
-                } else {
-                    triggerNextSegmentCheck();
-                }
-            });
+            Utils.runOnMainThread(() -> finishSynthesis(playbackId, index, data, volume, startTimeMsSnapshot));
         });
+    }
+
+    private static void finishSynthesis(long playbackId, int index, byte[] data, float volume, long offsetMs) {
+        if (playbackId != ttsEngine.getPlaybackId()) return;
+        long time = VideoInformation.getVideoTime();
+        if (data == null || data.length == 0 || lastSpokenIndex != index
+                || VideoInformation.isAtEndOfVideo() || !isCurrentSpeechWindow(time)) {
+            ttsEngine.clearBusy(playbackId);
+            ttsEndVideoTimeMs = 0;
+            triggerNextSegmentCheck();
+            return;
+        }
+        // The video can advance while Edge is synthesizing. Fit the returned audio to
+        // the remaining part of this window, respecting the configured rate limit.
+        long remaining = Math.max(0, TtsEngine.mp3DurationMs(data.length) - offsetMs);
+        currentTtsBaseRate = calculateSpeechRate(remaining, segments.get(index).endMs - time);
+        lastAppliedPlaybackSpeed = VideoInformation.getPlaybackSpeed();
+        ttsEndVideoTimeMs = time + (long) (remaining / currentTtsBaseRate);
+        ttsEngine.play(data, volume, currentTtsBaseRate * lastAppliedPlaybackSpeed, offsetMs, playbackId,
+                GoogleVoiceOverTranslationPatch::triggerNextSegmentCheck);
+    }
+
+    // A timeout at the old position should not pin the rest of this
+    // video to independent player clocks. Stop the old player first.
+    private static boolean resetAfterSeek(long timeMs) {
+        boolean retryMixer = mixFailed && !isTestSpeaking;
+        wasExplicitSeek = true;
+        stopTtsPreservingMultiplier();
+        TranscriptTranslator.onSeek(timeMs);
+        return retryMixer && startMix();
     }
 
     private static void triggerNextSegmentCheck() {
@@ -916,7 +1104,9 @@ public class GoogleVoiceOverTranslationPatch {
      * Never slows below normal speed and is capped by the user-configured max rate.
      */
     private static float calculateSpeechRate(long speechDurationMs, long availableMs) {
-        final float maxRate = SettingValues.floatValue(VoiceOverTranslationGoogleSettings.googleVotMaxSpeechRate);
+        float configured = SettingValues.floatValue(VoiceOverTranslationGoogleSettings.googleVotMaxSpeechRate);
+        float maxRate = Float.isFinite(configured)
+                ? Math.max(MIN_SPEECH_RATE, Math.min(SpeechPcm.MAX_RATE, configured)) : MIN_SPEECH_RATE;
         if (availableMs <= 0) return maxRate;
         return Math.max(MIN_SPEECH_RATE, Math.min(maxRate, speechDurationMs / (float) availableMs));
     }
@@ -946,6 +1136,7 @@ public class GoogleVoiceOverTranslationPatch {
     public static void onVideoSeeked() {
         Logger.printDebug(() -> "onVideoSeeked");
         Utils.verifyOnMainThread();
+        cancelSegmentCheck();
         wasExplicitSeek = true;
 
         // If no segment is mid-playback there is nothing to stop or preserve. This also
@@ -958,7 +1149,7 @@ public class GoogleVoiceOverTranslationPatch {
         boolean insideSameSegment = false;
         if (lastSpokenIndex < segments.size()) {
             TranscriptSegment seg = segments.get(lastSpokenIndex);
-            if (lastVideoTimeMs >= seg.playbackStartMs && lastVideoTimeMs < seg.playbackEndMs) {
+            if (lastVideoTimeMs >= seg.startMs && lastVideoTimeMs < seg.endMs) {
                 insideSameSegment = true;
             }
         }
@@ -1044,6 +1235,9 @@ public class GoogleVoiceOverTranslationPatch {
     }
 
     private static void stopTtsInternal() {
+        TranslationMixer.stop(speech);
+        speech = null;
+        mixFailed = false;
         Utils.verifyOnMainThread();
         Logger.printDebug(() -> "stopTts");
         isTestSpeaking = false;
@@ -1051,7 +1245,8 @@ public class GoogleVoiceOverTranslationPatch {
         if (tts != null) tts.stop();
         lastSpokenIndex = -1;
         ttsEndVideoTimeMs = 0;
-        scheduledCheckForSegmentStartMs = -1;
+        currentSpeechStartMs = Long.MAX_VALUE;
+        cancelSegmentCheck();
         currentTtsBaseRate = 1.0f;
         lastAppliedPlaybackSpeed = -1f;
     }
@@ -1075,16 +1270,16 @@ public class GoogleVoiceOverTranslationPatch {
         return edgeVoice != null ? edgeVoice : TTS_ENGINE_SYSTEM;
     }
 
-    static void notifyHttpError(int statusCode) {
-        if (statusCode < 400 || statusCode >= 500) return;
+    static void notifyHttpError(String videoId, int statusCode) {
+        Utils.verifyOnMainThread();
+        if (!sessionEnabled || !videoId.equals(currentVideoId) || httpErrorDialogShownThisVideo) return;
+        if ((statusCode < 400 || statusCode >= 500)
+                && !TranscriptTranslator.GoogleBatches.redirect(statusCode)) return;
         if (!VoiceOverTranslationGoogleSettings.googleVotShowHttpErrorDialog.getValue()) return;
-        if (httpErrorDialogShownThisVideo) return;
+        Activity activity = Utils.getActivity();
+        if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
         httpErrorDialogShownThisVideo = true;
-        Utils.runOnMainThread(() -> {
-            Activity activity = Utils.getActivity();
-            if (activity == null || activity.isFinishing() || activity.isDestroyed()) return;
-            showHttpErrorDialog(activity, statusCode);
-        });
+        showHttpErrorDialog(activity, statusCode);
     }
 
     static void notifyOpenRouterError(int httpCode, String errorBody) {
@@ -1194,10 +1389,18 @@ public class GoogleVoiceOverTranslationPatch {
     private static void showHttpErrorDialog(Activity activity, int statusCode) {
         Utils.verifyOnMainThread();
         try {
+            String message;
+            if (TranscriptTranslator.GoogleBatches.redirect(statusCode)) {
+                message = YouTubeSettingsStrings.INSTANCE.revancedVotGoogleRedirectMessage(String.valueOf(statusCode));
+            } else if (statusCode == 429) {
+                message = YouTubeSettingsStrings.INSTANCE.revancedVotHttpErrorMessage(String.valueOf(statusCode));
+            } else {
+                message = "Google Translate (HTTP " + statusCode + ")";
+            }
             Pair<Dialog, LinearLayout> pair = CustomDialog.create(
                     activity,
                     YouTubeSettingsStrings.INSTANCE.getRevancedVotHttpErrorTitle(),
-                    YouTubeSettingsStrings.INSTANCE.revancedVotHttpErrorMessage(String.valueOf(statusCode)),
+                    message,
                     null,
                     null,
                     () -> { },

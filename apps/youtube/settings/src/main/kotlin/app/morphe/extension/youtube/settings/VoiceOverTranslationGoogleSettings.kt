@@ -141,7 +141,7 @@ object VoiceOverTranslationGoogleSettings : SettingsGroup(YouTubeSettingsStrings
         number(
             default = 1.5,
             key = "revanced_vot_max_speech_rate",
-            slider = Slider(1.0, 2.5, 0.1, "x"),
+            slider = Slider(1.0, 1.5, 0.1, "x"),
             takesEffect = TakesEffect.IMMEDIATELY,
         )
     val googleVotTranslationService by
