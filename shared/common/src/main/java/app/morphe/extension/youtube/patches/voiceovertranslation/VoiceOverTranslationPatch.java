@@ -54,6 +54,7 @@ import static app.morphe.extension.shared.utils.Utils.showToastShort;
 
 import android.content.Context;
 import android.media.AudioAttributes;
+import android.media.MediaDataSource;
 import android.media.MediaPlayer;
 import android.media.PlaybackParams;
 import android.os.Handler;
@@ -61,10 +62,12 @@ import android.os.Looper;
 import android.os.SystemClock;
 
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -96,13 +99,19 @@ public class VoiceOverTranslationPatch {
     private static long playbackRecoveryRequestId = -1L;
     /** Player whose delayed seek is allowed to start speech, guarded by request generation. */
     private static MediaPlayer pendingSeekStartPlayer;
+    private static long pendingVideoMs, pendingSampleMs;
     private static volatile long translationWaitStartedAtMs = 0L;
     private static volatile long translationWaitDurationMs = 0L;
     private static volatile boolean isPaused = false;
     private static volatile boolean shortsPlaybackPaused = false;
     private static float lastAppliedPlaybackSpeed = 1.0f;
     private static volatile long lastVideoTimeMs = -1;
-    private static final long SEEK_DRIFT_THRESHOLD_MS = 20000;
+    private static long lastAudioTimeMs = -1;
+    private static int syncGeneration;
+    private static long lastCorrectionMs = -1;
+    // Position reads are asynchronous. Do not chase individual decoder frames or UI jitter.
+    private static final long SYNC_SAMPLE_JITTER_MS = 100;
+    private static final long SYNC_RETRY_INTERVAL_MS = 3000;
     private static final long USER_SEEK_JUMP_MS = 3000;
 
     private static final Runnable pauseCheckRunnable = () -> {
@@ -128,6 +137,7 @@ public class VoiceOverTranslationPatch {
     }
 
     private static volatile String tempProxyFile = null;
+    private static VotCbrAudio directSource;
 
     private static volatile String pendingVideoId = "";
     private static volatile String pendingVideoTitle = "";
@@ -163,15 +173,14 @@ public class VoiceOverTranslationPatch {
             long videoLength, boolean isLive
     ) {
         String newId = videoId != null ? videoId : "";
+        // The translated ID stays empty during audio preparation. Repeated metadata for
+        // the same video must keep that source alive so its callback can release the pause.
         if (!newId.equals(pendingVideoId)) {
             invalidateTranslationRequest(false);
         }
         if (!VoiceOverTranslationYandexSettings.votEnabled.getValue()) {
             TranslationPlaybackController.metadataLoaded(newId);
             return;
-        }
-        if (!newId.equals(currentTranslatedVideoId.get())) {
-            stopAudioPlayback();
         }
         if (RootView.isShortsActive() && !newId.equals(pendingVideoId)) {
             shortsPlaybackPaused = false;
@@ -269,7 +278,36 @@ public class VoiceOverTranslationPatch {
         });
     }
 
+    private static volatile YandexSpeech speech;
+
+    static boolean mixingSpeech() {
+        return TranslationMixer.active(speech);
+    }
+
+    private static void updateMix() {
+        TranslationMixer.volume(speech,
+                SettingValues.intValue(VoiceOverTranslationYandexSettings.votOriginalAudioVolume) / 100f,
+                SettingValues.intValue(VoiceOverTranslationYandexSettings.votTranslationVolume) / 100f);
+    }
+
+    private static void startMix(long requestId, String videoId, YandexSpeech audio, Runnable fallback) {
+        speech = audio.until(VideoInformation::getVideoLength);
+        currentTranslatedVideoId.set(videoId);
+        TranslationMixer.start(audio, videoId,
+                SettingValues.intValue(VoiceOverTranslationYandexSettings.votOriginalAudioVolume) / 100f,
+                SettingValues.intValue(VoiceOverTranslationYandexSettings.votTranslationVolume) / 100f,
+                () -> {
+                    if (speech != audio || !isCurrentTranslationRequest(requestId, videoId)) return;
+                    speech = null;
+                    fallback.run();
+                });
+        refreshOriginalAudioVolume();
+        notifyTranslationStateChanged();
+        resumeVideoAfterTranslationReady(videoId, requestId);
+    }
+
     public static boolean isTranslationActive() {
+        if (mixingSpeech()) return true;
         MediaPlayer mp = mediaPlayer.get();
         if (mp == null) return false;
         return currentTranslatedVideoId.get() != null && !currentTranslatedVideoId.get().isEmpty();
@@ -404,6 +442,7 @@ public class VoiceOverTranslationPatch {
      * without reloading the video.
      */
     public static void refreshOriginalAudioVolumeIfActive() {
+        if (mixingSpeech()) updateMix();
         if (!VoiceOverTranslationYandexSettings.votEnabled.getValue()) return;
         if (!isTranslationActive()) return;
         refreshOriginalAudioVolume();
@@ -450,13 +489,27 @@ public class VoiceOverTranslationPatch {
 
     @Export
     public static void setVideoTime(long videoTimeMillis) {
+        // This hook is installed for both providers, including Google-only sessions.
+        TranslationMixer.onProgress(videoTimeMillis);
         if (!VoiceOverTranslationYandexSettings.votEnabled.getValue()) return;
         MediaPlayer mp = mediaPlayer.get();
         if (mp == null) return;
-        if (isPaused) {
-            final long time = videoTimeMillis;
+        final int generation = syncGeneration;
+        final long sampledAt = SystemClock.elapsedRealtime();
+        if (mp == pendingSeekStartPlayer && videoTimeMillis >= 0) {
+            pendingVideoMs = videoTimeMillis;
+            pendingSampleMs = sampledAt;
+        }
+        if (isPaused && mp != pendingSeekStartPlayer) {
+            // The fallback waits for the backend to settle. Its sample is
+            // already that much older when the network seek begins.
             mainHandler.postDelayed(() -> {
-                if (mediaPlayer.get() == mp) resumeAudio(time);
+                if (generation != syncGeneration || mediaPlayer.get() != mp) return;
+                long age = SystemClock.elapsedRealtime() - sampledAt;
+                if (age >= PAUSE_DETECTION_TIMEOUT_MS) return;
+                float speed = VideoInformation.getPlaybackSpeed();
+                resumeAudio(videoTimeMillis < 0 ? -1
+                        : videoTimeMillis + Math.round(age * (speed > 0 ? speed : 1)));
             }, 80);
         }
         mainHandler.removeCallbacks(pauseCheckRunnable);
@@ -465,7 +518,7 @@ public class VoiceOverTranslationPatch {
         final long time = videoTimeMillis;
         mainHandler.post(() -> {
             MediaPlayer p = mediaPlayer.get();
-            if (p != mp) return;
+            if (p != mp || generation != syncGeneration) return;
             if (!shouldPlayTranslationAudio()) {
                 pauseAudio();
                 return;
@@ -473,14 +526,39 @@ public class VoiceOverTranslationPatch {
             if (!p.isPlaying()) return;
             applyPlaybackSpeedToPlayer(p);
             try {
-                int audioPos = p.getCurrentPosition();
-                long drift = Math.abs(audioPos - time);
-                long prev = lastVideoTimeMs;
+                long now = SystemClock.elapsedRealtime();
+                if (time < 0 || now - sampledAt > SYNC_SAMPLE_JITTER_MS) return;
+                long audio = p.getCurrentPosition();
+                long prevVideo = lastVideoTimeMs;
+                long prevAudio = lastAudioTimeMs;
                 lastVideoTimeMs = time;
-                boolean userSeeked = prev >= 0 && (time < prev - 500 || time > prev + USER_SEEK_JUMP_MS);
-                if (userSeeked || drift > SEEK_DRIFT_THRESHOLD_MS) {
-                    p.seekTo((int) time);
+                lastAudioTimeMs = audio;
+                boolean jumped = prevVideo >= 0
+                        && (time < prevVideo - 500 || time > prevVideo + USER_SEEK_JUMP_MS);
+                if (!jumped) {
+                    // A seek can complete seconds before the first decoded audio reaches the
+                    // renderer. Re-seeking a frozen stream only restarts buffering. Confirm
+                    // the same signed error on two samples and wait for both clocks to move.
+                    if (prevAudio < 0 || audio <= prevAudio || time <= prevVideo) return;
+                    long drift = time - audio;
+                    long previousDrift = prevVideo - prevAudio;
+                    boolean late = drift > SYNC_SAMPLE_JITTER_MS && previousDrift > SYNC_SAMPLE_JITTER_MS;
+                    boolean early = drift < -SYNC_SAMPLE_JITTER_MS && previousDrift < -SYNC_SAMPLE_JITTER_MS;
+                    if (!late && !early) return;
+                    if (lastCorrectionMs >= 0 && now - lastCorrectionMs < SYNC_RETRY_INTERVAL_MS) return;
                 }
+                int duration = p.getDuration();
+                if (duration > 0 && time >= duration) return;
+                // A correction may queue behind an in-flight read even
+                // when its target is already in the previous window.
+                if (directSource != null && (jumped || directSource.isLoading())) {
+                    p.pause();
+                    startPlaybackAfterSeek(p, time, translationRequestGeneration.get(), currentTranslatedVideoId.get());
+                    return;
+                }
+                lastAudioTimeMs = -1;
+                lastCorrectionMs = now;
+                p.seekTo((int) time);
             } catch (IllegalStateException ignored) { }
         });
     }
@@ -752,13 +830,14 @@ public class VoiceOverTranslationPatch {
             final Context ctxFinal = ctx;
             Utils.runOnBackgroundThread(() -> {
                 String localPath = fetchProxyAudioToTemp(audioUrl, ctxFinal);
+                VotCbrAudio.Layout layout = localPath == null ? VotCbrAudio.Layout.UNKNOWN : proxyAudioLayout(localPath);
                 Utils.runOnMainThread(() -> {
                     if (!isCurrentTranslationRequest(requestId, videoId)) {
                         if (localPath != null) new File(localPath).delete();
                         return;
                     }
                     if (localPath != null) {
-                        startAudioPlaybackFromFile(requestId, videoId, localPath);
+                        startAudioPlaybackFromFile(requestId, videoId, localPath, layout);
                     } else if (fallbackUrl != null && !fallbackUrl.isEmpty()) {
                         startAudioPlayback(requestId, videoId, fallbackUrl, null);
                     } else {
@@ -768,7 +847,43 @@ public class VoiceOverTranslationPatch {
             });
             return;
         }
-        startAudioPlaybackDirect(requestId, videoId, audioUrl, fallbackUrl);
+        // Probe the same resource we will play. Keep the first range for prepareAsync.
+        VotCbrAudio source = new VotCbrAudio(() -> Requester.openHttpConnection(audioUrl));
+        directSource = source;
+        Utils.runOnBackgroundThread(() -> {
+            boolean supported;
+            try {
+                supported = source.prepare();
+            } catch (IOException | RuntimeException ignored) {
+                supported = false;
+            }
+            final boolean useSource = supported;
+            Utils.runOnMainThread(() -> {
+                if (directSource != source || !isCurrentTranslationRequest(requestId, videoId)) {
+                    source.close();
+                    if (directSource == source) directSource = null;
+                    return;
+                }
+                if (!useSource) {
+                    source.close();
+                    directSource = null;
+                }
+                if (useSource) {
+                    startMix(requestId, videoId, new YandexSpeech(source::readFrames, source.size(), source.layout()),
+                            () -> startAudioPlaybackDirect(requestId, videoId, audioUrl, fallbackUrl, source));
+                } else {
+                    startAudioPlaybackDirect(requestId, videoId, audioUrl, fallbackUrl, directSource);
+                }
+            });
+        });
+    }
+
+    private static VotCbrAudio.Layout proxyAudioLayout(String path) {
+        try {
+            return VotCbrAudio.parse(new File(path));
+        } catch (IOException ignored) {
+            return VotCbrAudio.Layout.UNKNOWN;
+        }
     }
 
     private static String fetchProxyAudioToTemp(String proxyUrl, Context ctx) {
@@ -778,7 +893,7 @@ public class VoiceOverTranslationPatch {
             HttpURLConnection conn = null;
             FileOutputStream fos = null;
             try {
-                URL url = new URL(urlToFetch);
+                URL url = URI.create(urlToFetch).toURL();
                 conn = Requester.openHttpConnection(url);
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("Range", "bytes=0-");
@@ -836,18 +951,40 @@ public class VoiceOverTranslationPatch {
         return null;
     }
 
-    private static void startAudioPlaybackFromFile(long requestId, String videoId, String filePath) {
+    private static void startAudioPlaybackFromFile(long requestId, String videoId, String filePath,
+                                                    VotCbrAudio.Layout layout) {
+        int offset = layout.offset;
         if (!isCurrentTranslationRequest(requestId, videoId)) return;
         stopAudioPlayback();
         tempProxyFile = filePath;
+        if (offset > 0) {
+            YandexSpeech audio = new YandexSpeech((position, bytes, start, count) -> {
+                try (java.io.RandomAccessFile file = new java.io.RandomAccessFile(filePath, "r")) {
+                    file.seek(offset + position);
+                    return file.read(bytes, start, count);
+                }
+            }, new File(filePath).length() - offset, layout);
+            startMix(requestId, videoId, audio, () -> playProxyFile(requestId, videoId, filePath, offset));
+            return;
+        }
+        playProxyFile(requestId, videoId, filePath, offset);
+    }
+
+    private static void playProxyFile(long requestId, String videoId, String filePath, int offset) {
+        MediaPlayer mp = new MediaPlayer();
         try {
-            MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(
                     new AudioAttributes.Builder()
                             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                             .setUsage(AudioAttributes.USAGE_MEDIA)
                             .build());
-            mp.setDataSource(filePath);
+            if (offset == 0) {
+                mp.setDataSource(filePath);
+            } else {
+                try (FileInputStream file = new FileInputStream(filePath)) {
+                    mp.setDataSource(file.getFD(), offset, file.getChannel().size() - offset);
+                }
+            }
             mp.setOnPreparedListener(player -> Utils.runOnMainThread(() -> {
                 if (!isCurrentTranslationRequest(requestId, videoId) || mediaPlayer.get() != mp) {
                     if (mediaPlayer.get() == mp) stopAudioPlayback();
@@ -884,7 +1021,9 @@ public class VoiceOverTranslationPatch {
             refreshOriginalAudioVolume();
             notifyTranslationStateChanged();
             mp.prepareAsync();
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
+            if (mediaPlayer.get() == mp) stopAudioPlayback();
+            else mp.release();
             Logger.printException(() -> "startAudioPlaybackFromFile failed", e);
             deleteTempProxyFile();
             if (isCurrentTranslationRequest(requestId, videoId)) {
@@ -915,16 +1054,36 @@ public class VoiceOverTranslationPatch {
         deleteTempProxyFile();
     }
 
-    private static void startAudioPlaybackDirect(long requestId, String videoId, String audioUrl, String fallbackUrl) {
+    private static void startAudioPlaybackDirect(long requestId, String videoId, String audioUrl,
+                                                 String fallbackUrl, VotCbrAudio source) {
         if (!isCurrentTranslationRequest(requestId, videoId)) return;
+        MediaPlayer mp = new MediaPlayer();
         try {
-            MediaPlayer mp = new MediaPlayer();
             mp.setAudioAttributes(
                     new AudioAttributes.Builder()
                             .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                             .setUsage(AudioAttributes.USAGE_MEDIA)
                             .build());
-            mp.setDataSource(audioUrl);
+            if (source == null) {
+                mp.setDataSource(audioUrl);
+            } else {
+                mp.setDataSource(new MediaDataSource() {
+                    @Override
+                    public int readAt(long position, byte[] buffer, int offset, int size) throws IOException {
+                        return source.readAt(position, buffer, offset, size);
+                    }
+
+                    @Override
+                    public long getSize() {
+                        return source.size();
+                    }
+
+                    @Override
+                    public void close() {
+                        source.close();
+                    }
+                });
+            }
             mp.setOnCompletionListener(VoiceOverTranslationPatch::onAudioCompleted);
             final String fallback = fallbackUrl;
             mp.setOnPreparedListener(player -> Utils.runOnMainThread(() -> {
@@ -978,7 +1137,9 @@ public class VoiceOverTranslationPatch {
                 mainHandler.postDelayed(proxyPrepareTimeoutRunnable, PROXY_PREPARE_TIMEOUT_MS);
             }
             mp.prepareAsync();
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
+            if (mediaPlayer.get() == mp) stopAudioPlayback();
+            else mp.release();
             Logger.printException(() -> "startAudioPlayback failed for videoId: " + videoId, e);
             Utils.runOnMainThread(() -> {
                 if (!isCurrentTranslationRequest(requestId, videoId)) return;
@@ -995,15 +1156,40 @@ public class VoiceOverTranslationPatch {
     private static void startPlaybackAfterSeek(
             MediaPlayer mp, long position, long requestId, String videoId) {
         if (mp == null || pendingSeekStartPlayer == mp) return;
+        resetAudioSync(position);
         pendingSeekStartPlayer = mp;
         isPaused = true;
-        // These players are created on the main thread, so their seek callbacks arrive there too.
+        seekBeforeStart(mp, position, requestId, videoId, directSource);
+    }
+
+    private static void seekBeforeStart(MediaPlayer mp, long position, long requestId,
+                                        String videoId, VotCbrAudio source) {
+        final int generation = syncGeneration;
+        final int loads = source == null ? 0 : source.rangeLoads();
+        pendingVideoMs = position;
+        pendingSampleMs = SystemClock.elapsedRealtime();
+        // Seek completion runs on the main thread, as do pause and replacement.
         mp.setOnSeekCompleteListener(player -> {
-            if (pendingSeekStartPlayer != player || mediaPlayer.get() != player) return;
+            if (generation != syncGeneration || pendingSeekStartPlayer != player || mediaPlayer.get() != player) return;
             pendingSeekStartPlayer = null;
-            if (!isCurrentTranslationRequest(requestId, videoId) || !shouldPlayTranslationAudio()) {
-                isPaused = true;
-                return;
+            if (!isCurrentTranslationRequest(requestId, videoId) || !shouldPlayTranslationAudio()) return;
+
+            // A cold range can take most of a second. Never start its stale first
+            // frame and wait for the periodic drift detector to notice. Re-anchor
+            // once inside the newly cached data, before speed changes can start audio.
+            if (source != null && source.rangeLoads() != loads) {
+                float speed = VideoInformation.getPlaybackSpeed();
+                if (!(speed > 0)) speed = 1;
+                long elapsed = SystemClock.elapsedRealtime() - pendingSampleMs;
+                long target = pendingVideoMs + Math.round(elapsed * speed);
+                int duration = player.getDuration();
+                if (duration > 0 && target >= duration) return;
+                if (target != position) {
+                    resetAudioSync(target);
+                    pendingSeekStartPlayer = player;
+                    seekBeforeStart(player, target, requestId, videoId, null);
+                    return;
+                }
             }
             applyPlaybackSpeedToPlayer(player);
             player.start();
@@ -1016,15 +1202,28 @@ public class VoiceOverTranslationPatch {
         }
     }
 
+    private static void resetAudioSync(long position) {
+        syncGeneration++;
+        lastVideoTimeMs = position;
+        lastAudioTimeMs = -1;
+        lastCorrectionMs = -1;
+    }
+
     private static void cancelPendingSeekStart() {
+        resetAudioSync(-1);
         pendingSeekStartPlayer = null;
     }
 
     public static void stopAudioPlayback() {
         cancelPendingSeekStart();
+        VotCbrAudio source = directSource;
+        directSource = null;
+        if (source != null) source.close();
         mainHandler.removeCallbacks(pauseCheckRunnable);
         mainHandler.removeCallbacks(proxyPrepareTimeoutRunnable);
         boolean wasActive = isTranslationActive();
+        TranslationMixer.stop(speech);
+        speech = null;
         deleteTempProxyFile();
         MediaPlayer mp = mediaPlayer.getAndSet(null);
         if (mp != null) {
@@ -1037,7 +1236,6 @@ public class VoiceOverTranslationPatch {
         notifyTranslationStateChanged();
         isPaused = false;
         lastAppliedPlaybackSpeed = 1.0f;
-        lastVideoTimeMs = -1;
         if (wasActive) refreshOriginalAudioVolume();
     }
 
@@ -1079,6 +1277,7 @@ public class VoiceOverTranslationPatch {
      * Call this when the user changes the volume in the bottom sheet.
      */
     public static void applyVolumeToCurrentPlayer() {
+        if (mixingSpeech()) updateMix();
         MediaPlayer mp = mediaPlayer.get();
         if (mp == null) return;
         float vol = SettingValues.intValue(VoiceOverTranslationYandexSettings.votTranslationVolume) / 100.0f;

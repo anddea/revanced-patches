@@ -2,6 +2,7 @@ package app.morphe.patches.youtube.utils.settings
 
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.morphe.extension.shared.settings.SharedSettingsStrings
+import app.morphe.extension.shared.settings.YouTubeAccent
 import app.morphe.extension.shared.settings.YouTubeSharedSettings
 import app.morphe.extension.youtube.settings.AdsSettings
 import app.morphe.extension.youtube.settings.AisListSettings
@@ -67,7 +68,7 @@ import app.reseam.patch.settings.stored
 
 /** Where RVX's settings screen put each row, which the settings host keeps. */
 internal val YOUTUBE_SETTINGS_ORDER: Array<SettingsContribution> = arrayOf(
-        section(YouTubeSettingsPages.themeSettings, SharedSettingsStrings.sectionRvxSettingsTitle, YouTubeSharedSettings.settingsUseAppTheme, YouTubeSharedSettings.settingsAccentColor, YouTubeSharedSettings.settingsCardShading, YouTubeSharedSettings.settingsWinterStyle),
+        section(YouTubeSettingsPages.themeSettings, SharedSettingsStrings.sectionRvxSettingsTitle, YouTubeSharedSettings.settingsUseAppTheme, YouTubeAccent.settingsAccentColor, YouTubeSharedSettings.settingsCardShading, YouTubeSharedSettings.settingsWinterStyle),
         section(YouTubeSettingsPages.themeSettings, SharedSettingsStrings.sectionAppThemeTitle, YouTubeSharedSettings.customBrandingName, YouTubeSharedSettings.settingsName, YouTubeSharedSettings.customBrandingIcon, YouTubeSharedSettings.customBrandingSplashAnimationSize, YouTubeSharedSettings.customBrandingUseAsSystemSplash, YouTubeSharedSettings.customBrandingApplyToRvxSettings, GeneralSettings.darkTheme, GeneralSettings.darkThemeCustomColor, GeneralSettings.lightTheme, GeneralSettings.lightThemeCustomColor, GeneralSettings.notificationDotColor, GeneralSettings.themeColorChangeForeground, GeneralSettings.splashScreenAnimationStyle, GeneralSettings.disableSystemSplash, FeedSettings.customDpi),
         section(YouTubeSettingsPages.accountMenu, GeneralAccountMenuSettings.hideAccountMenu, GeneralAccountMenuSettings.hideAccountMenuFilterType, GeneralAccountMenuSettings.hideAccountMenuFilterStrings, GeneralAccountMenuSettings.hideHandle),
         section(YouTubeSettingsPages.customFilter, GeneralCustomFilterSettings.customFilter, GeneralCustomFilterSettings.customFilterStrings),

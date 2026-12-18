@@ -22,6 +22,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
 import java.time.Duration;
+import java.util.Arrays;
 import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
@@ -168,16 +169,11 @@ public class SponsorBlockUtils {
             Logger.printException(() -> "editByHandDialogListener failure", ex);
         }
     };
-    private static final DialogInterface.OnClickListener segmentVoteClickListener = (dialog, which) -> {
+    private static void showVoteOptions(DialogInterface dialog, SponsorSegment segment) {
         try {
             final Context context = ((AlertDialog) dialog).getContext();
-            SponsorSegment[] segments = SegmentPlaybackController.getSegments();
-            if (segments == null || segments.length == 0) {
-                // should never be reached
-                Logger.printException(() -> "Segment is no longer available on the client");
-                return;
-            }
-            SponsorSegment segment = segments[which];
+            SponsorSegment[] current = SegmentPlaybackController.getSegments();
+            if (current == null || Arrays.stream(current).noneMatch(item -> item == segment)) return;
 
             SegmentVote[] voteOptions = (segment.category == SegmentCategory.HIGHLIGHT)
                     ? SegmentVote.voteTypesWithoutCategoryChange // Highlight segments cannot change category.
@@ -212,9 +208,9 @@ public class SponsorBlockUtils {
             });
             setAlertDialogThemeAndShow(builder);
         } catch (Exception ex) {
-            Logger.printException(() -> "segmentVoteClickListener failure", ex);
+            Logger.printException(() -> "showVoteOptions failure", ex);
         }
-    };
+    }
 
     private SponsorBlockUtils() {
     }
@@ -307,8 +303,8 @@ public class SponsorBlockUtils {
                 AlertDialog.Builder builder = new AlertDialog.Builder(SponsorBlockViewController.getOverLaysViewGroupContext())
                         .setTitle(YouTubeSettingsStrings.INSTANCE.getRevancedSbNewSegmentConfirmTitle())
                         .setMessage(YouTubeSettingsStrings.INSTANCE.revancedSbNewSegmentConfirmContents(formatSegmentTime(newSponsorSegmentStartMillis), formatSegmentTime(newSponsorSegmentEndMillis), getTimeSavedString(segmentLength)))
-                        .setNegativeButton(android.R.string.no, null)
-                        .setPositiveButton(android.R.string.yes, segmentReadyDialogButtonListener);
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(android.R.string.ok, segmentReadyDialogButtonListener);
                 setAlertDialogThemeAndShow(builder);
             }
         } catch (Exception ex) {
@@ -319,8 +315,11 @@ public class SponsorBlockUtils {
     public static void onVotingClicked(Context context) {
         try {
             Utils.verifyOnMainThread();
-            SponsorSegment[] segments = SegmentPlaybackController.getSegments();
-            if (segments == null || segments.length == 0) {
+            SponsorSegment[] current = SegmentPlaybackController.getSegments();
+            final SponsorSegment[] segments = current == null ? new SponsorSegment[0]
+                    : Arrays.stream(current).filter(s -> s.category != SegmentCategory.UNSUBMITTED)
+                            .toArray(SponsorSegment[]::new);
+            if (segments.length == 0) {
                 // Button is hidden if no segments exist.
                 // But if prior video had segments, and current video does not,
                 // then the button persists until the overlay fades out (this is intentional, as abruptly hiding the button is jarring).
@@ -332,9 +331,6 @@ public class SponsorBlockUtils {
             CharSequence[] titles = new CharSequence[numberOfSegments];
             for (int i = 0; i < numberOfSegments; i++) {
                 SponsorSegment segment = segments[i];
-                if (segment.category == SegmentCategory.UNSUBMITTED) {
-                    continue;
-                }
 
                 SpannableStringBuilder spannableBuilder = new SpannableStringBuilder();
 
@@ -360,7 +356,8 @@ public class SponsorBlockUtils {
                 titles[i] = spannableBuilder;
             }
 
-            AlertDialog.Builder builder = new AlertDialog.Builder(context).setItems(titles, segmentVoteClickListener);
+            AlertDialog.Builder builder = new AlertDialog.Builder(context).setItems(titles,
+                    (dialog, which) -> showVoteOptions(dialog, segments[which]));
             setAlertDialogThemeAndShow(builder);
         } catch (Exception ex) {
             Logger.printException(() -> "onVotingClicked failure", ex);
@@ -397,7 +394,10 @@ public class SponsorBlockUtils {
                 SegmentPlaybackController.addUnsubmittedSegment(
                         new SponsorSegment(SegmentCategory.UNSUBMITTED, null,
                                 newSponsorSegmentStartMillis, newSponsorSegmentEndMillis, false));
-                VideoInformation.seekTo(newSponsorSegmentStartMillis - 2000, SegmentPlaybackController.getVideoLength());
+                if (!VideoInformation.seekTo(Math.max(0, newSponsorSegmentStartMillis - 2000),
+                        SegmentPlaybackController.getVideoLength())) {
+                    SegmentPlaybackController.removeUnsubmittedSegments();
+                }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPreviewClicked failure", ex);

@@ -16,8 +16,7 @@ import java.util.List;
 import java.util.Objects;
 
 /**
- * One caption line, post-translation. Holds the original video timing plus the (possibly
- * adjusted) window during which the TTS audio is allowed to play.
+ * One translated line. The player can use a preceding gap without editing caption times.
  */
 public final class TranscriptSegment {
     /** BCP-47 language tag of {@link #text} (e.g. {@code uk-UA}). */
@@ -28,11 +27,7 @@ public final class TranscriptSegment {
     public final long startMs;
     public final long endMs;
 
-    /**
-     * Playback window for the TTS audio. Initially equal to {@link #startMs}/{@link #endMs}
-     * but may be shifted by {@link TtsEngine#adjustPlaybackTimes} once the actual audio
-     * length is known, so longer-than-slot speech can borrow time from neighboring gaps.
-     */
+    /** Optional display window for word highlighting. It does not move speech. */
     public volatile long playbackStartMs;
     public volatile long playbackEndMs;
     /** Actual TTS audio duration in ms; -1 until the audio has been synthesized. */

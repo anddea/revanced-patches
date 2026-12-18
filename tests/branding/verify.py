@@ -2,11 +2,11 @@
 """Verify patch-option branding in a built APK, including source PNG identity."""
 import argparse
 import json
-from pathlib import Path
 import re
 import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
+from pathlib import Path
 
 
 def nodes(value):
@@ -60,6 +60,24 @@ def verify(apk, aapt2, icon, source, music=False, launcher_only=False):
             if match and re.search(r"android:enabled[^\n]*=true", alias):
                 enabled.append(match[1])
                 assert launcher_ref in alias
+        if icon == "rvx_system" and not music:
+            # A custom app name can change the suffix, but exactly one alias must be active.
+            assert len(enabled) == 1 and re.fullmatch(r"\.revanced_rvx_system_\d+", enabled[0]), enabled
+            choices = settings["revanced_custom_branding_icon"]["choices"]
+            for prefix in ("rvx_", "rvx_newyear_"):
+                assert {prefix + suffix for suffix in ("system", "black", "white")} <= {item["value"] for item in choices}
+                for qualifier, preset in (("", prefix + "white"), ("-night", prefix + "black")):
+                    launcher = xml(f"res/mipmap{qualifier}-anydpi/revanced_launcher_{prefix}system.xml")
+                    manual = xml(f"res/mipmap-anydpi/revanced_launcher_{preset}.xml")
+                    for role in ("foreground", "background"):
+                        layer = ref(f"mipmap/revanced_adaptive_{role}_{preset}")
+                        assert layer in launcher and layer in manual
+                    for role in ("custom_branding_splash", "notification_icon"):
+                        wrapper = xml(f"res/drawable{qualifier}/revanced_{role}_{prefix}system.xml")
+                        assert ref(f"drawable/revanced_{role}_{preset}") in wrapper
+                    assert f"res/mipmap-night-anydpi/revanced_launcher_{preset}.xml" not in names
+            return {"apk": str(apk), "icon": icon, "status": "pass", "automatic": True, "manual": True}
+
         assert enabled == [f".revanced_{icon}_1"], enabled
 
         if not launcher_only:
@@ -129,8 +147,8 @@ def verify(apk, aapt2, icon, source, music=False, launcher_only=False):
         assert "RvxSettingsIconFallbackDrawable" in settings_icon or "E: vector" in settings_icon
         ref(f"drawable/revanced_notification_icon_{icon}")
 
-    return dict(apk=str(apk), icon=icon, status="pass", launcher=True, headers=True,
-                splash=True, settings=True, monochrome=not launcher_only, notification=True)
+    return {"apk": str(apk), "icon": icon, "status": "pass", "launcher": True, "headers": True,
+                "splash": True, "settings": True, "monochrome": not launcher_only, "notification": True}
 
 
 def main():

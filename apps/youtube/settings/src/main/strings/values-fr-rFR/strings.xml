@@ -11,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">La boîte de dialogue personnalisée est utilisée</string>
     <string name="advanced_video_quality_menu_type_summary_off">"L\'ancien style du menu déroulant est utilisé"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"La boîte de dialogue personnalisée est utilisée"</string>
+    <string name="aislist_blocklist_cache">Cache de liste de blocage de listes</string>
     <string name="aislist_blocklist_channels">Chaînes de la liste de blocage</string>
     <string name="aislist_hidden_all_time">Vidéos masquées, depuis toujours</string>
     <string name="aislist_hidden_day">Vidéos masquées, ces 24 dernières heures</string>
+    <string name="aislist_hide_count_home">Liste de cachette de la maison</string>
+    <string name="aislist_hide_count_search">Recherche de compte de cache</string>
+    <string name="aislist_hides24h">La liste de glace se cache 24h</string>
+    <string name="aislist_last_fetch_ms">Liste des dernières recettes ms</string>
     <string name="aislist_submit_flyout_menu">Ajouter l\'option de signalement au menu vidéo</string>
     <string name="aislist_submit_flyout_menu_summary">Ajouter une entrée au menu vidéo pour signaler la chaîne d\'une vidéo à AiSList</string>
     <string name="aislist_submit_username">Nom du soumetteur</string>
     <string name="aislist_submit_username_summary">Nom affiché à côté de vos signalements dans le classement public d\'AiSList. Les signalements sont indisponibles tant que ce champ est vide</string>
+    <string name="aislist_warnlist_cache">Liste de mise en cache</string>
     <string name="aislist_warnlist_channels">Chaînes de la liste d\'avertissement</string>
     <string name="alt_thumbnail_stills_about">Miniatures alternatives extraites de la vidéo</string>
     <string name="alt_thumbnail_stills_about_summary">Les miniatures peuvent être capturées du début, du milieu ou de la fin de chaque vidéo. Les miniatures sont intégrées à YouTube, aucune API externe n\'est utilisée</string>
+    <string name="always_repeat">Répétez toujours</string>
+    <string name="always_repeat_pause">Toujours répéter la pause</string>
     <string name="animation_type">Animation lors du double appui</string>
     <string name="animation_type_heart">Cœur</string>
     <string name="animation_type_heart_tint">Cœur (Teinte)</string>
@@ -53,6 +61,7 @@ Appuyez longuement pour modifier le type d\'information ajouté"</string>
     <string name="auto_captions_style">Visibilité des sous-titres automatiques</string>
     <string name="auto_captions_style_both_disabled">Ne jamais afficher</string>
     <string name="auto_captions_style_both_enabled">Toujours afficher</string>
+    <string name="auto_captions_style_migrated">Style de légendes automatiques migré</string>
     <string name="auto_captions_style_with_volume_only">Afficher quand non coupé</string>
     <string name="auto_captions_style_without_volume_only">Afficher quand coupé</string>
     <string name="auto_pause_on_lock">Mettre en pause automatiquement lorsque l\'appareil est verrouillé</string>
@@ -83,6 +92,7 @@ Appuyez longuement pour modifier le type d\'information ajouté"</string>
     <string name="change_form_factor_small">Téléphone</string>
     <string name="change_form_factor_small_width_dp">Tablette</string>
     <string name="change_form_factor_unknown">Inconnu</string>
+    <string name="change_form_factor_wearable">Les appareils de communication</string>
     <string name="change_player_flyout_menu_toggle">Type de bouton à bascule</string>
     <string name="change_player_flyout_menu_toggle_summary">Les boutons à bascule avec textes sont utilisés</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Les boutons à bascule sont utilisés"</string>
@@ -110,12 +120,12 @@ Appuyez longuement pour modifier le type d\'information ajouté"</string>
     <string name="change_start_page_movie">Films</string>
     <string name="change_start_page_music">Musique</string>
     <string name="change_start_page_news">Actualités</string>
-    <string name="change_start_page_notifications">Notifications</string>
-    <string name="change_start_page_playlists">Playlists</string>
+    <string name="change_start_page_notifications">Les notifications</string>
+    <string name="change_start_page_playlists">Liste de lecture</string>
     <string name="change_start_page_search">Rechercher</string>
-    <string name="change_start_page_shopping">Shopping</string>
+    <string name="change_start_page_shopping">Les achats</string>
     <string name="change_start_page_shorts">Shorts</string>
-    <string name="change_start_page_sports">Sports</string>
+    <string name="change_start_page_sports">Les sports</string>
     <string name="change_start_page_subscriptions">Abonnements</string>
     <string name="change_start_page_trending">Tendances</string>
     <string name="change_start_page_type">Type de modification de la page de démarrage</string>
@@ -131,6 +141,8 @@ Limitation : Le bouton Retour de la barre d\'outils peut ne pas fonctionner"</st
     <string name="change_youtube_header_summary">L\'en-tête YouTube Premium est activé</string>
     <string name="change_youtube_header_summary_off">"L\'en-tête original est activé"</string>
     <string name="change_youtube_header_summary_on">"L\'en-tête YouTube Premium est activé"</string>
+    <string name="clear_cache_on_startup">Effacer le cache au démarrage</string>
+    <string name="clear_cache_on_startup_summary">Effacer les fichiers temporaires de l\'application une fois par début froid. Ça peut aider avec les problèmes de lecture DRM. Applique au prochain démarrage à froid et peut ralentir le démarrage</string>
     <string name="codecs">Codecs vidéo</string>
     <string name="codecs_summary">Les codecs récents offrent une meilleure qualité et des résolutions plus élevées, mais les anciens appareils \'Caster\' peuvent ne pas les lire</string>
     <string name="copy_comments">Copier les commentaires</string>
@@ -147,6 +159,8 @@ Limitation : Le bouton Retour de la barre d\'outils peut ne pas fonctionner"</st
     <string name="custom_filter_summary">Les filtres personnalisés sont activés</string>
     <string name="custom_filter_summary_off">"Les filtres personnalisés sont désactivés"</string>
     <string name="custom_filter_summary_on">"Les filtres personnalisés sont activés"</string>
+    <string name="custom_playback_audio_pitches">Modifier les préréglages de son</string>
+    <string name="custom_playback_audio_pitches_summary">Ajouter des préréglages de ton audio tels que 0.85x ou 1.3x, séparés par des espaces ou de nouvelles lignes (0.05x à 8x)</string>
     <string name="custom_playback_speed_menu_type">Personnaliser le menu \'Vitesse de lecture\'</string>
     <string name="custom_playback_speed_menu_type_custom_legacy">Personnalisé (Legacy)</string>
     <string name="custom_playback_speed_menu_type_custom_modern">Personnalisé (Moderne)</string>
@@ -190,6 +204,7 @@ Les vidéos sont recherchées à l\'aide d\'un court préfixe de l\'identifiant 
     <string name="dearrow_connection_toast_summary_on">"Message toast affiché si DeArrow n\'est pas disponible"</string>
     <string name="dearrow_guidelines">Directives</string>
     <string name="dearrow_guidelines_summary">Les directives contiennent des règles et des conseils pour soumettre et voter pour des titres et des miniatures</string>
+    <string name="dearrow_seen_guidelines">Les directives de la Commission</string>
     <string name="dearrow_thumbnail_home">Pour l\'onglet \'Accueil\'</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow &amp; miniatures originales</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow &amp; captures d\'écran</string>
@@ -222,6 +237,7 @@ Les vidéos sont recherchées à l\'aide d\'un court préfixe de l\'identifiant 
     <string name="dearrow_titles">Titres DeArrow</string>
     <string name="dearrow_titles_icon">Afficher l\'icône DeArrow</string>
     <string name="dearrow_titles_icon_summary">Affiche l\'icône DeArrow sur les titres des vidéos dont le titre ou la miniature a été proposés par la communauté. Appuyez sur l\'icône pour afficher le titre et la miniature d\'origine</string>
+    <string name="dearrow_titles_summary">Remplacer les titres vidéo avec les titres en masse soumis à DeArrow</string>
     <string name="dearrow_vote_button">Afficher un bouton DeArrow</string>
     <string name="dearrow_vote_button_summary">Ajoute un bouton en haut du lecteur vidéo permettant de voter pour les titres et miniatures DeArrow, ou d\'en soumettre de nouveaux</string>
     <string name="dearrow_vote_time_step">Pas d\'ajustement du temps</string>
@@ -252,10 +268,25 @@ Les vidéos sont recherchées à l\'aide d\'un court préfixe de l\'identifiant 
     <string name="deprecated_restore_old_video_action_bar_summary">"Corrige l\'impossibilité de masquer les boutons d\'action vidéo
 
 Limitation : Rétablit l\'ancien style de l\'overlay \'Plus de vidéos\'"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">Bouton de musique youtube déprécié</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">Nom de paquet de musique youtube de tiers déprécié</string>
+    <string name="deprecated_sb_category_filler_opacity">Obsolète sb catégorie de remplissage opacité</string>
+    <string name="deprecated_sb_category_highlight_opacity">Obsolète sb opacité de la catégorie de surbrillance</string>
+    <string name="deprecated_sb_category_hook_opacity">Obsolète sb catégorie de crochet opacité</string>
+    <string name="deprecated_sb_category_interaction_opacity">Obsolète sb opacité d\'interaction de catégorie</string>
+    <string name="deprecated_sb_category_intro_opacity">Opacité d\'introduction de la catégorie sb dépréciée</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">Obscence hors sujet de la musique de catégorie sb dépréciée</string>
+    <string name="deprecated_sb_category_outro_opacity">Dépréciation de la catégorie sb autre opacité</string>
+    <string name="deprecated_sb_category_preview_opacity">Obsolète sb opacité de la catégorie d\'aperçu</string>
+    <string name="deprecated_sb_category_self_promo_opacity">Obsolète sb catégorie auto-promo opacité</string>
+    <string name="deprecated_sb_category_sponsor_opacity">Obsolète sb opacité de sponsor de catégorie</string>
+    <string name="deprecated_swipe_overlay_rect_size">Taille de la rectitude de la couche de dépôt dépréciée</string>
     <string name="deprecated_tablet_layout_in_player">Activer la mise en page pour tablette dans le lecteur</string>
     <string name="deprecated_tablet_layout_in_player_summary">"Restaure l\'ancienne mise en page du lecteur
 
 Limitation : Si \'Restaurer l\'ancienne barre d\'actions vidéo\' est désactivé, l\'overlay \'Plus de vidéos\' peut ne pas être disponible"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">Reste à l\'écart de la barre de décapage</string>
+    <string name="deprecated_watch_later_wide_drag_handles">Montres dépréciées plus tard, poignées de traction larges</string>
     <string name="disable_ambient_mode">Désactiver le mode Ambiant</string>
     <string name="disable_ambient_mode_in_fullscreen">Désactiver le Mode ambiant en plein écran</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">Le mode ambiant est désactivé en plein écran</string>
@@ -389,6 +420,8 @@ Note :
     <string name="disable_swipe_to_exit_fullscreen_mode_summary">Glisser vers le bas en mode plein écran ne permet pas de sortir du mode plein écran</string>
     <string name="disable_swipe_to_exit_fullscreen_mode_summary_off">"Glisser vers le bas en plein écran permets de sortir du mode plein écran"</string>
     <string name="disable_swipe_to_exit_fullscreen_mode_summary_on">"Glisser vers le bas en mode plein écran ne permet pas de sortir du mode plein écran"</string>
+    <string name="disable_system_splash">Désactiver le système</string>
+    <string name="disable_system_splash_summary">Rend l\'icône de démarrage du système statique transparente</string>
     <string name="disable_toolbar_navigation_tabs">Désactiver les onglets de navigation de la barre d\'outils</string>
     <string name="disable_toolbar_navigation_tabs_summary">Affiche \'Abonnements\' dans la barre de navigation, si YouTube les déplace vers un onglet en haut de \'Accueil\'</string>
     <string name="disable_video_description_interaction">Désac. interaction avec la description vidéo</string>
@@ -404,6 +437,9 @@ Note :
 • Le codec VP9 est également utilisé pour les vidéos HDR"</string>
     <string name="disable_vp9_codec_summary_off">"Le codec VP9 est activé"</string>
     <string name="disable_vp9_codec_summary_on">"Le codec VP9 est désactivé\n\n• La résolution maximale est en 1080p\n• La lecture vidéo utilisera plus de données internet que le VP9\n• Le codec VP9 est également utilisé pour les vidéos HDR"</string>
+    <string name="double_back_to_close_timeout">Retour à la fermeture du temps</string>
+    <string name="double_tap_seek_backward">Double tap pour chercher en arrière</string>
+    <string name="double_tap_seek_forward">Double tap pour aller de l\'avant</string>
     <string name="download_force4k">Forcer la disponibilité du téléchargement en 4K</string>
     <string name="download_force4k_summary">Propose des téléchargements en 1440p et 4K même si YouTube décide que cet appareil ne peut pas les lire</string>
     <string name="dual_captions_enabled">Sous-titres bilingues</string>
@@ -524,6 +560,7 @@ Vous → Afficher la chaîne → Menu → Paramètres"</string>
     <string name="feed_download_flyout_button_summary">Ajoute un élément de téléchargement aux menus des vidéos du flux qui n\'en ont pas</string>
     <string name="feed_long_press_menu">Appuyez longuement pour ouvrir le menu vidéo</string>
     <string name="feed_long_press_menu_summary">Appuyer longuement n\'importe où sur une vidéo du flux ouvre son menu</string>
+    <string name="feed_menu_button_description">Définition du bouton de menu</string>
     <string name="feed_watch_later_button">Afficher le bouton \'À regarder plus tard\' sur les miniatures</string>
     <string name="feed_watch_later_button_summary">Un bouton \'À regarder plus tard\' s\'affiche sur les miniatures des vidéos du flux, avec une coche si la vidéo a été enregistrée. Appuyez dessus pour enregistrer ou supprimer la vidéo. Appuyez longuement pour ouvrir \'Enregistrer dans une playlist\'</string>
     <string name="fix_hype_button_icon">Corriger l\'icône du bouton \'Booster\'</string>
@@ -542,6 +579,7 @@ Problème connu : Il arrive que l\'interface de balayage s\'affiche avant le pa
     <string name="fix_transcript_summary">La transcription est disponible</string>
     <string name="fix_transcript_summary_off">"La transcription peut ne pas être disponible en raison d’un échec de la vérification d’une condition préalable"</string>
     <string name="fix_transcript_summary_on">"La transcription est disponible"</string>
+    <string name="force_avc_codec">Forcer le codec AVC</string>
     <string name="force_hdr_video">Forcer la vidéo HDR</string>
     <string name="force_hdr_video_summary">Force l\'application à reconnaître cet appareil comme compatible HDR</string>
     <string name="fullscreen_large_seekbar">Activer la barre de progression large en plein écran</string>
@@ -555,6 +593,12 @@ Problème connu : Il arrive que l\'interface de balayage s\'affiche avant le pa
     <string name="fullscreen_video_scale_zoom">Zoom (recadrer pour remplir)</string>
     <string name="gemini_api_key">Clé API Gemini</string>
     <string name="gemini_api_key_summary">"Obtenez votre clé API sur https://aistudio.google.com/apikey"</string>
+    <string name="gemini_google_search">Sur le terrain avec Google Recherche</string>
+    <string name="gemini_google_search_summary">Laissez Gemini rechercher sur le web des résumés et des réponses de chat, avec des liens de source. Gemini 3 Le suivi de la recherche nécessite un paiement Gemini API Accès limité avec quota disponible. Les plans d\'abonnement à l\'IA Google ne comprennent pas l\'accès payant API, la facturation API est séparée. Des frais supplémentaires API peuvent s\'appliquer</string>
+    <string name="gemini_highlight_words">Mettez en évidence les mots prononcés</string>
+    <string name="gemini_highlight_words_summary">Mettre en évidence chaque mot dit dans les sous-titres vidéo</string>
+    <string name="gemini_models">Cascade modèle</string>
+    <string name="gemini_models_summary">Entrez un identifiant de modèle par ligne, dans l\'ordre de la réaction. Toutes les clés API sont testées pour chaque modèle avant de passer à la suivante. Laissez vide pour utiliser la cascade par défaut, ou utilisez Réset pour la restaurer</string>
     <string name="gemini_settings_search">Paramètres de recherche avec Gemini</string>
     <string name="gemini_settings_search_summary">Gemini est utilisé lorsque la recherche dans les paramètres locaux ne trouve aucun résultat</string>
     <string name="gemini_settings_search_summary_off">"Gemini n\'est pas utilisé pour la recherche de paramètres"</string>
@@ -564,8 +608,13 @@ Problème connu : Il arrive que l\'interface de balayage s\'affiche avant le pa
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG n\'a pas l\'autorisation de fonctionner en arrière-plan\n\nSuivez le guide \"Don\'t kill my app\" pour votre téléphone et appliquez les instructions à votre installation de MicroG\n\nCela est nécessaire pour que l\'application fonctionne correctement"</string>
     <string name="gms_core_dialog_open_website_text">"Ouvrir le site web"</string>
     <string name="gms_core_offline_account_login_error">"Si vous avez récemment modifié les informations de connexion de votre compte, désinstallez et réinstallez GmsCore"</string>
+    <string name="google_vot_auto_translate">Translations automatiques de vidéos</string>
+    <string name="google_vot_auto_translate_summary">Google traduction démarre automatiquement pour chaque vidéo</string>
+    <string name="google_vot_auto_translate_summary_off">"Appuyez sur le bouton de traduction pour démarrer la traduction Google"</string>
+    <string name="google_vot_auto_translate_summary_on">"Google traduction démarre automatiquement pour chaque vidéo"</string>
     <string name="google_vot_caption_language">Langue</string>
     <string name="google_vot_enabled">Traduction en voix off</string>
+    <string name="google_vot_hide_export_warning">Google avis d\'exportation</string>
     <string name="google_vot_max_speech_rate">Vitesse d\'élocution maximale</string>
     <string name="google_vot_max_speech_rate_summary">Multiplicateur maximal de vitesse pour adapter la parole à la durée du sous-titre</string>
     <string name="google_vot_mymemory_email">E-mail MyMemory</string>
@@ -574,13 +623,19 @@ Problème connu : Il arrive que l\'interface de balayage s\'affiche avant le pa
     <string name="google_vot_openrouter_api_key_summary">Votre clé API OpenRouter. Créez une clé sur OpenRouter.ai &gt; Espace de travail &gt; Clés API</string>
     <string name="google_vot_openrouter_model">Modèle OpenRouter</string>
     <string name="google_vot_openrouter_model_dialog">Modèle OpenRouter</string>
+    <string name="google_vot_original_audio_volume">Google voix volume audio original</string>
     <string name="google_vot_original_audio_volume_summary">Volume de l\'audio original YouTube pendant la lecture de la traduction</string>
     <string name="google_vot_pause_while_preparing">Mettez la vidéo en pause pendant la préparation de la traduction</string>
     <string name="google_vot_pause_while_preparing_summary">La vidéo se met en pause jusqu\'à ce que la traduction audio soit prête</string>
     <string name="google_vot_pause_while_preparing_summary_off">"La vidéo continue de se lire pendant que la traduction est en cours de préparation"</string>
     <string name="google_vot_pause_while_preparing_summary_on">"La vidéo se met en pause jusqu\'à ce que la traduction audio soit prête"</string>
+    <string name="google_vot_session_enabled">Google séance de vote activée</string>
+    <string name="google_vot_show_http_error_dialog">Voir le dialogue d\'erreur http Google</string>
     <string name="google_vot_translation_service">Fournisseur de traduction</string>
+    <string name="google_vot_translation_volume">Google volume de traduction</string>
     <string name="google_vot_translation_volume_summary">Volume de la voix doublée de la traduction</string>
+    <string name="google_vot_tts_voice_type">Type de voix Google</string>
+    <string name="google_vot_use_native_tts">Google utilisation des tts natifs</string>
     <string name="gradient_seekbar_positions">Limite du dégradé de la barre de progression</string>
     <string name="gradient_seekbar_positions_summary">Positions de début et de fin du dégradé comprises entre 0 et 1 séparées par une virgule</string>
     <string name="hide_account_menu">Activer le filtre des menus \'Bibliothèque\' / \'Vous\'</string>
@@ -666,6 +721,9 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
     <string name="hide_carousel_shelf_subscriptions_summary_off">"Affiché dans le flux \'Abonnements\'"</string>
     <string name="hide_carousel_shelf_subscriptions_summary_on">"Masqué dans le flux \'Abonnements\'"</string>
     <string name="hide_category_bar_in_comments">Masquer dans les commentaires</string>
+    <string name="hide_category_bar_in_comments_summary">Caché dans les commentaires</string>
+    <string name="hide_category_bar_in_comments_summary_off">"Affiché dans les commentaires"</string>
+    <string name="hide_category_bar_in_comments_summary_on">"Caché dans les commentaires"</string>
     <string name="hide_category_bar_in_feed">Masquer dans les flux</string>
     <string name="hide_category_bar_in_feed_summary">Masqué dans les flux</string>
     <string name="hide_category_bar_in_feed_summary_off">"Affiché dans les flux"</string>
@@ -725,6 +783,10 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
     <string name="hide_comments_carousel">Activer le filtre du carrousel de commentaires</string>
     <string name="hide_comments_carousel_filter_strings">Filtre du carrousel de commentaires</string>
     <string name="hide_comments_carousel_filter_strings_summary">Entrez les noms des carrousels de commentaires à filtrer, séparés par des sauts de ligne</string>
+    <string name="hide_comments_carousel_filter_type">Type de filtre de carrosse des commentaires</string>
+    <string name="hide_comments_carousel_filter_type_summary">Filtre si elle contient.\n\nEntrez dans la communauté pour cacher chaque carrosse dont le titre contient ce texte. Le match est sensible au cas. Les cartes sauvages ne sont pas nécessaires</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"Filtre si elle correspond.\n\nEntrez le titre complet du carrosse pour le cacher"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"Filtre si elle contient.\n\nEntrez dans la communauté pour cacher chaque carrosse dont le titre contient ce texte. Le match est sensible au cas. Les cartes sauvages ne sont pas nécessaires"</string>
     <string name="hide_comments_create_a_short_button">Masquer le bouton \'Créer un Short\'</string>
     <string name="hide_comments_create_a_short_button_summary">Le bouton \"Créer un Short\" est masqué</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Le bouton \"Créer un Short\" est affiché"</string>
@@ -733,6 +795,10 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Le sélecteur d\'émoji et l\'horodatage sont masqués</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Le sélecteur d\'émoji et l\'horodatage sont affichés"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Le sélecteur d\'émoji et l\'horodatage sont masqués"</string>
+    <string name="hide_comments_gifs_and_images">Masquer les GIF et les images dans les commentaires</string>
+    <string name="hide_comments_gifs_and_images_summary">Les GIF et les images dans les commentaires et les réponses sont masqués</string>
+    <string name="hide_comments_gifs_and_images_summary_off">Les GIF et les images dans les commentaires et les réponses sont affichés</string>
+    <string name="hide_comments_gifs_and_images_summary_on">Les GIF et les images dans les commentaires et les réponses sont masqués</string>
     <string name="hide_comments_highlighted_search_links">Marquer les liens de recherche en surbrillance</string>
     <string name="hide_comments_highlighted_search_links_summary">"Les liens de recherche mis en surbrillance sont masqués
 
@@ -1041,6 +1107,7 @@ Les mots-clés peuvent être n\'importe quel texte apparaissant dans les titres 
     <string name="hide_navigation_bar_summary_on">"La barre de navigation est masquée"</string>
     <string name="hide_navigation_create_button">Masquer le bouton \'Créer\'</string>
     <string name="hide_navigation_create_button_summary">Le bouton \'Créer\' est masqué</string>
+    <string name="hide_navigation_explore_button">Masquer le bouton d\'exploration de navigation</string>
     <string name="hide_navigation_home_button">Masquer le bouton \'Accueil\'</string>
     <string name="hide_navigation_home_button_summary">Le bouton \'Accueil\' est masqué</string>
     <string name="hide_navigation_label">Masquer les noms des catégories</string>
@@ -1089,6 +1156,7 @@ Les mots-clés peuvent être n\'importe quel texte apparaissant dans les titres 
     <string name="hide_player_control_buttons_background_summary">L\'arrière-plan des commandes du lecteur est masqué</string>
     <string name="hide_player_control_buttons_background_summary_off">"L\'arrière-plan des commandes du lecteur est affiché"</string>
     <string name="hide_player_control_buttons_background_summary_on">"L\'arrière-plan des commandes du lecteur est masqué"</string>
+    <string name="hide_player_flyout_menu_additional_settings">Configuration supplémentaire du menu de sortie du lecteur</string>
     <string name="hide_player_flyout_menu_ambient">Masquer le menu \'Mode Ambiant\'</string>
     <string name="hide_player_flyout_menu_ambient_summary">Le menu \'Mode Ambiant\' est masqué</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"Le menu \'Mode Ambiant\' est affiché"</string>
@@ -1199,7 +1267,10 @@ Limitation : Tous les boutons superposés peuvent être masqués après la fin d
     <string name="hide_post_like_dislike_buttons">Masquer les boutons \'J\'aime\' et \'Je n\'aime pas\'</string>
     <string name="hide_post_share_button">Masquer le bouton \'Partager\'</string>
     <string name="hide_post_share_button_summary">Le bouton de téléchargement des images du post est affiché à côté du bouton \'Partager\', il est donc également masqué</string>
+    <string name="hide_posts_menu">Menu de messages cachés</string>
     <string name="hide_preview_comment">Masquer l\'aperçu des commentaires</string>
+    <string name="hide_preview_comment_new_method">Commenter la vue d\'avance de la nouvelle méthode</string>
+    <string name="hide_preview_comment_old_method">Cacher le commentaire d\' avant-première ancienne méthode</string>
     <string name="hide_preview_comment_summary">L\'aperçu des commentaires est masqué</string>
     <string name="hide_preview_comment_summary_off">"L\'aperçu des commentaires est affiché"</string>
     <string name="hide_preview_comment_summary_on">"L\'aperçu des commentaires est masqué"</string>
@@ -1373,6 +1444,8 @@ Info :
     <string name="hide_shorts_join_button_summary">Le bouton \'Rejoindre\' est masqué</string>
     <string name="hide_shorts_join_button_summary_off">"Le bouton \'Rejoindre\' est affiché"</string>
     <string name="hide_shorts_join_button_summary_on">"Le bouton \'Rejoindre\' est masqué"</string>
+    <string name="hide_shorts_lens_button">Bouton de disque</string>
+    <string name="hide_shorts_lens_button_summary">Cache le bouton Lens pendant qu\'un court est interrompu</string>
     <string name="hide_shorts_like_button">Masquer le bouton « J’aime »</string>
     <string name="hide_shorts_like_button_summary">Le bouton « J’aime » est caché</string>
     <string name="hide_shorts_like_button_summary_off">"Le bouton « J’aime » est affiché"</string>
@@ -1586,6 +1659,8 @@ Effet secondaire : Les fiches officielles dans les résultats de recherche sont 
     <string name="hide_toolbar_create_button_summary">Le bouton \'Créer\' est masqué</string>
     <string name="hide_toolbar_create_button_summary_off">"Le bouton \'Créer\' est affiché"</string>
     <string name="hide_toolbar_create_button_summary_on">"Le bouton \'Créer\' est masqué"</string>
+    <string name="hide_toolbar_messages_button">Bouton Masquer les messages</string>
+    <string name="hide_toolbar_messages_button_summary">Cache le bouton Messages de la barre d\' outils lorsque YouTube le montre</string>
     <string name="hide_toolbar_notification_button">Masquer le bouton \'Notifications\'</string>
     <string name="hide_toolbar_notification_button_summary">Le bouton \'Notifications\' est masqué</string>
     <string name="hide_toolbar_notification_button_summary_off">"Le bouton \'Notifications\' est affiché"</string>
@@ -1676,6 +1751,14 @@ Problème connu : lorsque ce paramètre est activé, les Doodles YouTube ne son
     <string name="hide_zoom_overlay_summary_on">"Le voile du zoom est masqué"</string>
     <string name="icon_custom">Personnalisé</string>
     <string name="icon_default">Officiel</string>
+    <string name="in_app_downloader">Télécharger intégré</string>
+    <string name="in_app_downloader_summary">"Les boutons de téléchargement vidéo télécharger avec le téléchargeur intégré et enregistrer à Movies/RVX
+
+Le sélecteur de qualité est affiché pour chaque téléchargement"</string>
+    <string name="in_app_downloader_summary_off">"Les boutons de téléchargement vidéo utilisent votre téléchargeur externe"</string>
+    <string name="in_app_downloader_summary_on">"Les boutons de téléchargement vidéo télécharger avec le téléchargeur intégré et enregistrer à Movies/RVX\n\nLe sélecteur de qualité est affiché pour chaque téléchargement"</string>
+    <string name="innertube_cold_config_data">Données de configuration du froid interne</string>
+    <string name="innertube_cold_hash_data">Données de hachage à froid Innertube</string>
     <string name="invert_snack_bar_theme">Inverser le thème de la snack bar</string>
     <string name="invert_snack_bar_theme_summary">Le thème de la snack bar est inversé</string>
     <string name="invert_snack_bar_theme_summary_off">"Le thème de la snack bar n\'est pas inversé"</string>
@@ -1693,7 +1776,7 @@ Problème connu : lorsque ce paramètre est activé, les Doodles YouTube ne son
     <string name="language_fr">Français\n<small>Français</small></string>
     <string name="language_it">Italien\n<small>Italiano</small></string>
     <string name="language_ja">Japonais\n<small>日本語</small></string>
-    <string name="language_kk">Kazakh\n<small>Қазақ тілі</small></string>
+    <string name="language_kk">Le Kazakhstan\nҚазақ тілі</string>
     <string name="language_ko">Coréen\n<small>한국어</small></string>
     <string name="language_ru">Russe\n<small>Română</small></string>
     <string name="language_zh">Chinois\n<small>中文</small></string>
@@ -1723,6 +1806,9 @@ Problème connu : lorsque ce paramètre est activé, les Doodles YouTube ne son
     <string name="live_chat_translate_summary">Traduit les messages du chat en direct et ceux du replay du chat en direct dès qu\'ils apparaissent à l\'écran</string>
     <string name="live_chat_translate_use_color">Couleur personnalisée du texte traduit</string>
     <string name="live_chat_translate_use_color_summary">Applique une couleur personnalisée au texte traduit</string>
+    <string name="mark_downloads_as_watched">Les téléchargements de marque tels que regardés</string>
+    <string name="mark_downloads_as_watched_summary_off">Les vidéos téléchargées ne sont pas ajoutées à votre historique de lecture</string>
+    <string name="mark_downloads_as_watched_summary_on">"Une vidéo est ajoutée à votre historique de lecture YouTube lorsque son téléchargement est enregistré. Pas fait lorsque vous êtes déconnecté, en mode incognito, en mode fantôme ou lorsque l\'historique de visionnage est bloqué"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Mettre la lecture en pause lors d\'un glissement horizontal</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">La lecture se mettra en pause lorsque le mini-lecteur sera déplacé hors de l\'écran</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"La lecture continue même lorsque le mini-lecteur est déplacé hors de l\'écran"</string>
@@ -1745,6 +1831,8 @@ Le minilecteur peut être déplacé dans tous les coins de l\'écran"</string>
     <string name="miniplayer_drag_and_drop_summary_off">"Le glisser-déposer est désactivé"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"Le gliser-déposer est activé\n\nLe minilecteur peut être déplacé dans tous les coins de l\'écran"</string>
     <string name="miniplayer_glass">Mini-lecteur en verre</string>
+    <string name="miniplayer_glass_bottom_spacing">Département de fond du minijoueur en verre</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">Définir l\'écart sous le minijoueur en verre</string>
     <string name="miniplayer_glass_summary">Affiche le mini-lecteur sous forme de verre translucide aux coins arrondis, comme la barre de navigation en verre. Nécessite la barre de navigation en verre</string>
     <string name="miniplayer_hide_overlay_buttons">Masquer l\'overlay des boutons</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"Les boutons sont masqués
@@ -1778,17 +1866,23 @@ Le minilecteur peut être glissé hors de l\'écran vers la gauche ou la droite"
     <string name="miniplayer_type_disabled">Désactivé</string>
     <string name="miniplayer_type_minimal">Minimaliste</string>
     <string name="miniplayer_type_minimal_2">Minimaliste 2</string>
+    <string name="miniplayer_type_minimal_bar">Barre minimale</string>
+    <string name="miniplayer_type_minimal_bar_2">Barre minimale 2</string>
     <string name="miniplayer_type_modern_1">Moderne 1</string>
     <string name="miniplayer_type_modern_2">Moderne 2</string>
     <string name="miniplayer_type_modern_3">Moderne 3</string>
     <string name="miniplayer_type_modern_4">Moderne 4</string>
+    <string name="miniplayer_type_modern_5">Moderne 5</string>
     <string name="miniplayer_type_phone">Téléphone</string>
     <string name="miniplayer_type_tablet">Automobile</string>
     <string name="miniplayer_width_dip">Taille par défaut</string>
     <string name="miniplayer_width_dip_summary">Définir la taille initiale à l\'écran, en pixels</string>
+    <string name="native_downloads">Des téléchargements natifs</string>
+    <string name="native_downloads_summary">Enregistrer des vidéos et des listes de lecture à l\'aide de YouTube téléchargements. Désactiver l\'utilisation du téléchargeur configuré</string>
     <string name="navigation_bar_animations">Activer les animations de la barre de navigation</string>
     <string name="navigation_bar_animations_summary">Anime les transitions lors du passage d\'un onglet à un autre</string>
     <string name="navigation_bar_glass">Activer la barre de navigation en verre</string>
+    <string name="navigation_bar_glass_bottom_spacing">Distance au fond</string>
     <string name="navigation_bar_glass_button_spacing">Espacement des boutons</string>
     <string name="navigation_bar_glass_edge">Contour en verre de la barre de navigation</string>
     <string name="navigation_bar_glass_edge_summary">Dessine le contour lumineux autour de la barre de navigation en verre</string>
@@ -1801,21 +1895,71 @@ Le minilecteur peut être glissé hors de l\'écran vers la gauche ou la droite"
     <string name="navigation_bar_glass_size_summary">Ajustez la hauteur, la largeur et l\'espacement des boutons de la barre de navigation en verre, avec un aperçu. Les boutons qui ne tiennent pas dans la largeur de l\'écran sont masqués</string>
     <string name="navigation_bar_glass_summary">Affiche la barre de navigation sous la forme d\'une capsule flottante, arrondie et translucide. Non disponible avec le style de barre de navigation opaque</string>
     <string name="navigation_bar_glass_width">Largeur maximale</string>
+    <string name="navigation_bar_order">Valeur de commande de la barre de navigation</string>
     <string name="navigation_bar_order_dialog">Ordre de la barre de navigation</string>
     <string name="navigation_bar_order_dialog_summary">Faites glisser les éléments de navigation dans l\'ordre où ils doivent apparaître</string>
+    <string name="navigation_bar_order_summary">L\'ordre enregistré des éléments de la barre de navigation, sous forme de liste séparée par la virgule. Les éléments de la barre de navigation l\'éditent</string>
     <string name="navigation_bar_style">Style de la barre de navigation</string>
     <string name="navigation_bar_style_default">Par défaut</string>
-    <string name="navigation_bar_style_opaque">Opaque</string>
+    <string name="navigation_bar_style_opaque">Les produits de l\'industrie</string>
     <string name="navigation_bar_style_translucent">Translucide</string>
     <string name="navigation_bar_style_transparent">Transparent</string>
     <string name="notification_dot_color">couleur du point de notification</string>
     <string name="notification_dot_color_summary">Modifie la couleur des points de notification</string>
+    <string name="offline_aspect_mode">Le rapport de l\'aspect du joueur hors ligne</string>
+    <string name="offline_audio_aac">M4A Audio</string>
+    <string name="offline_audio_aac_summary_off">Les téléchargements audio seulement M4A sont cachés</string>
+    <string name="offline_audio_aac_summary_on">Des téléchargements audio seulement M4A (AAC) sont proposés</string>
+    <string name="offline_audio_folder">Dossier audio</string>
+    <string name="offline_audio_folder_summary">Dossier dans Musique pour le téléchargement audio</string>
+    <string name="offline_audio_opus">Opus Audio</string>
+    <string name="offline_audio_opus_summary_off">Opus téléchargements audio seulement sont cachés</string>
+    <string name="offline_audio_opus_summary_on">Opus téléchargements audio seulement sont proposés</string>
+    <string name="offline_codec_av1">AV1 Vidéo</string>
+    <string name="offline_codec_av1_summary_off">AV1 qualités sont cachées</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) des qualités sont proposées</string>
+    <string name="offline_codec_h264">H.264 Vidéo</string>
+    <string name="offline_codec_h264_summary_off">H.264 qualités sont cachées</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) des qualités sont proposées</string>
+    <string name="offline_codec_vp9">VP9 Vidéo</string>
+    <string name="offline_codec_vp9_summary_off">VP9 qualités sont cachées</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) des qualités sont proposées</string>
+    <string name="offline_file_name_video_id">Inclure l\' identifiant vidéo dans les noms de fichiers</string>
+    <string name="offline_file_name_video_id_summary_off">"Les fichiers sont appelés comme le titre. Un numéro est ajouté lorsque ce nom est pris"</string>
+    <string name="offline_file_name_video_id_summary_on">"Les fichiers sont nommés comme titre [videoId]"</string>
+    <string name="offline_library_sort">Titre</string>
+    <string name="offline_max_height">La plus haute qualité</string>
+    <string name="offline_min_height">Qualité la plus faible</string>
+    <string name="offline_remaining_time">Afficher le temps restant</string>
+    <string name="offline_save_thumbnail">Enregistrer la miniature avec les téléchargements</string>
+    <string name="offline_save_thumbnail_summary_off">Seule la vidéo ou l\'audio téléchargée est enregistrée</string>
+    <string name="offline_save_thumbnail_summary_on">Chaque téléchargement sauvegarde également la miniature de la vidéo dans le dossier miniature</string>
+    <string name="offline_show_format_ids">Afficher les ID de format</string>
+    <string name="offline_show_format_ids_summary_off">Les ID de format sont masqués</string>
+    <string name="offline_show_format_ids_summary_on">Le sélecteur de qualité affiche l\'ID de format de chaque flux</string>
+    <string name="offline_show_option_icons">Afficher les icônes de l\'option téléchargement</string>
+    <string name="offline_show_option_icons_summary">Afficher les icônes en plus des options du téléchargement intégré : sous-titres, SponsorBlock, langage audio et voix-over</string>
+    <string name="offline_sponsorblock_include">Inclure SponsorBlock</string>
+    <string name="offline_subtitles_format">Format de sous-titres</string>
+    <string name="offline_subtitles_include">Incluez des sous-titres</string>
+    <string name="offline_subtitles_languages">Langues de sous-titres</string>
+    <string name="offline_subtitles_style">Style de sous-titres</string>
+    <string name="offline_thumbnail_folder">Dossier de thumbnail</string>
+    <string name="offline_thumbnail_folder_summary">Fiche à l\'intérieur des images pour les miniatures sauvées</string>
+    <string name="offline_use_youtube_player">Les téléchargements de jeu dans le lecteur YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">Les téléchargements ouverts dans le lecteur intégré</string>
+    <string name="offline_use_youtube_player_summary_on">"Les téléchargements sont ouverts sur la page vidéo de YouTube, avec des commentaires, SponsorBlock et des boutons de lecture. Il faut une connexion Internet, sinon le lecteur intégré s\'ouvre"</string>
+    <string name="offline_video_folder">Dossier vidéo</string>
+    <string name="offline_video_folder_summary">Dossier dans Films pour les vidéos téléchargées</string>
+    <string name="offline_voice_over_include">Inclure une traduction vocale</string>
     <string name="open_channel_of_live_avatar">Ouvrir la chaîne depuis l\'avatar du direct</string>
     <string name="open_channel_of_live_avatar_summary">Empêche l\'ouverture du direct lorsqu\'on appuie sur l\'avatar de la chaîne</string>
     <string name="open_links_externally">Ouvrir les liens en externe</string>
     <string name="open_links_externally_summary">Ouvre les liens dans le navigateur externe</string>
     <string name="open_links_externally_summary_off">"Ouvre les liens dans le navigateur de l\'application"</string>
     <string name="open_links_externally_summary_on">"Ouvre les liens dans le navigateur externe"</string>
+    <string name="open_offline_library">Ouvrez une bibliothèque hors ligne</string>
+    <string name="open_offline_library_summary">Vidéos téléchargées avec le téléchargeur intégré</string>
     <string name="open_videos_fullscreen">Ouvrir les vidéos en mode plein écran</string>
     <string name="open_videos_fullscreen_disabled">Désactivé</string>
     <string name="open_videos_fullscreen_landscape">Paysage uniquement</string>
@@ -1882,6 +2026,8 @@ Appuyez longuement pour revenir à la vitesse de lecture à 1.0x. Appuyez longue
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Personnalisé (Sans thème)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube Legacy</string>
     <string name="overlay_button_whitelist">Afficher le bouton \'Liste blanche\'</string>
+    <string name="overlay_button_whitelist_playback_speed">Vitesse de lecture de la liste blanche de boutons de superposition</string>
+    <string name="overlay_button_whitelist_sponsorblock">Bouton de superposition Liste blanche de sponsors bloc</string>
     <string name="overlay_button_whitelist_summary">Appuyez pour ouvrir la liste blanche
 Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="overlay_buttons_max_landscape">Nombre maximal de boutons en mode paysage</string>
@@ -1971,7 +2117,7 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="page_revanced_preference_screen_shorts_player_summary">Masque ou affiche des éléments dans le lecteur Shorts</string>
     <string name="page_revanced_preference_screen_shorts_player_title">Lecteur Shorts</string>
     <string name="page_revanced_preference_screen_snack_bar_summary">Masquer ou modifier les éléments relatifs a la snack bar</string>
-    <string name="page_revanced_preference_screen_snack_bar_title">Snack bar</string>
+    <string name="page_revanced_preference_screen_snack_bar_title">Bar à collation</string>
     <string name="page_revanced_preference_screen_swipe_controls_title">Contrôles par gestes</string>
     <string name="page_revanced_preference_screen_toolbar_summary">Masque ou change les éléments situés dans la barre d\'outils, tels que les boutons de la barre d\'outils, la barre de recherche, l\'en-tête</string>
     <string name="page_revanced_preference_screen_toolbar_title">Barre d\'outils</string>
@@ -1988,9 +2134,11 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="patch_information_custom_branding">Image de marque personnalisée</string>
     <string name="patch_information_settings">"Paramètres"</string>
     <string name="patch_information_translations">"Traductions"</string>
+    <string name="patch_information_visual_preferences_icons">Icônes de préférences visuelles</string>
     <string name="patched_date">Date du patch</string>
     <string name="patches_excluded"><font color="#EA4335">Exclus</font></string>
     <string name="patches_included"><font color="#4CAF50">Appliqué</font></string>
+    <string name="patches_version">RVX Parches</string>
     <string name="pip_flyout_button">Afficher un menu \'Image dans l\'image\'</string>
     <string name="pip_overlay_button">Afficher un bouton \'Image dans l\'image\'</string>
     <string name="playback_audio_time_stretching">Étirement temporel audio</string>
@@ -2031,6 +2179,7 @@ Appuyez longuement pour ouvrir les paramètres de la liste blanche</string>
     <string name="reload_video_summary_on">"Le bouton \'Recharger la vidéo\' est affiché"</string>
     <string name="remember_livestream_position">Mémoriser la position de lecture des diffusions en direct</string>
     <string name="remember_livestream_position_summary">Pour les diffusions en direct en cours, mémorise et reprend votre position de lecture au lieu de vous faire accéder directement à la position en direct actuelle</string>
+    <string name="remember_livestream_position_times">Rappelez-vous les temps de position en direct</string>
     <string name="remember_playback_speed_last_selected">Mémoriser la vitesse de lecture</string>
     <string name="remember_playback_speed_last_selected_summary">Les changements de vitesse de lecture s\'appliquent à toutes les vidéos</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Les changements de vitesse de lecture s\'appliquent uniquement à la vidéo actuelle"</string>
@@ -2075,6 +2224,10 @@ Info :
     <string name="replace_channel_handle_summary">Le nom de la chaîne est utilisé</string>
     <string name="replace_channel_handle_summary_off">"L\'identifiant de la chaîne est utilisé"</string>
     <string name="replace_channel_handle_summary_on">"Le nom de la chaîne est utilisé"</string>
+    <string name="replace_downloads_page">Remplacer la page Téléchargements</string>
+    <string name="replace_downloads_page_summary">La page téléchargements de YouTube ouvre la bibliothèque hors ligne</string>
+    <string name="replace_downloads_page_summary_off">"La page téléchargements YouTube est affichée"</string>
+    <string name="replace_downloads_page_summary_on">"La page téléchargements de YouTube ouvre la bibliothèque hors ligne"</string>
     <string name="replace_time_stamp_action">Modifie l\'action de l\'horodatage</string>
     <string name="replace_time_stamp_action_summary">Appuyez pour ouvrir le menu déroulant de la vitesse de lecture ou de la qualité vidéo</string>
     <string name="replace_time_stamp_action_summary_off">"Appuyez pour afficher le temps restant"</string>
@@ -2127,14 +2280,14 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_cast_ad_free_quality_title">Qualité vidéo</string>
     <string name="revanced_cast_ad_free_stop">Arrêter le casting</string>
     <string name="revanced_cast_screen_summary">Maintenez la session \'Caster\' connectée et diffusez sans publicité</string>
-    <string name="revanced_cast_screen_title">Casting</string>
+    <string name="revanced_cast_screen_title">Le casting</string>
     <string name="revanced_change_form_factor_user_dialog_message">"Les changements incluent :\n\nMise en page pour tablette\n• Les posts destinés à la communauté sont masquées\n• Le paramètre de lecture dans les flux n\'est pas disponible\n• Le bouton \'Remixer\' et le bouton \'Son\' ne sont pas disponibles dans les Shorts\n• L\'overlay \'Plus de vidéos\' peut ne pas être disponible\n• L\'ancienne barre d\'actions vidéo non réduite est affichée\n• Les éléments du menu déroulant peuvent ne pas fonctionner correctement\n\nMise en page pour automobile\n• Le flux est organisé par topics et chaînes\n• Le paramètre de lecture dans les flux n\'est pas disponible\n• Le bouton \'Remixer\' et le bouton \'Son\' ne sont pas disponibles dans les Shorts\n• L\'overlay \'Plus de vidéos\' peut ne pas être disponible\n• Les Shorts s\'ouvrent dans le lecteur normal\n• L\'ancienne barre d’actions vidéo non réduite est affichée"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"Certaines snack bar utilisent un thème défini côté serveur, et non le thème de l\'application\n\nModifiez la couleur d\'arrière-plan de ces snack bar\n\nSi des modifications sont apportées côté serveur, il se peut que la couleur d\'arrière-plan de la snack bar ne change pas"</string>
     <string name="revanced_change_start_page_entry_create">"Créer"</string>
     <string name="revanced_change_start_page_entry_explore">"Explorer"</string>
     <string name="revanced_change_start_page_entry_home">"Accueil"</string>
     <string name="revanced_change_start_page_entry_library">"Bibliothèque"</string>
-    <string name="revanced_change_start_page_entry_notifications">"Notifications"</string>
+    <string name="revanced_change_start_page_entry_notifications">"Les notifications"</string>
     <string name="revanced_change_start_page_entry_search">"Rechercher"</string>
     <string name="revanced_change_start_page_entry_settings">"Paramètres"</string>
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
@@ -2147,6 +2300,8 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_copy_select_text_success">"Texte copié dans le presse-papiers"</string>
     <string name="revanced_copy_video_title_success">"Titre de la vidéo copié dans le presse-papiers"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Filtre personnalisé invalide : <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_custom_playback_audio_pitches_invalid">"Les tonnes d\'audio personnalisées doivent être comprises entre <xliff:g id="arg1">%1$s</xliff:g>x et <xliff:g id="arg2">%2$s</xliff:g>x"</string>
+    <string name="revanced_custom_playback_audio_pitches_parse_exception">"Des tonnes d\'audio personnalisées invalides"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Les vitesses de lecture personnalisées doivent être inférieures à <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Vitesses de lecture personnalisées invalides"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"Couleur de la barre de progression invalide"</string>
@@ -2180,7 +2335,7 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_dearrow_vote_no_titles">"Aucun titre pour le moment. Soumettez-en un pour être le premier"</string>
     <string name="revanced_dearrow_vote_original_thumbnail">"Miniature originale"</string>
     <string name="revanced_dearrow_vote_original_title">"Titre d\'origine"</string>
-    <string name="revanced_dearrow_vote_score">"Score: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_dearrow_vote_score">"Étiquette : <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_dearrow_vote_submit">"Soumettre"</string>
     <string name="revanced_dearrow_vote_thumbnail_time">"Image à <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_dearrow_vote_thumbnails">"Miniatures"</string>
@@ -2200,6 +2355,9 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Activer cette fonction désactivera le passage automatique à YouTube Mix lors de la lecture de musique lorsque la lecture automatique est activée"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"La mise en page de l\'application revient à la mise en page utilisée lors de sa première installation\n\nCertaines mises en page côté serveur peuvent ne pas revenir à leur état initial\n\nLes changements incluent :\n• Les vidéos suggérées en plein écran peuvent ne pas fonctionner\n• Les composants du menu déroulant du lecteur (ou des paramètres associés) peuvent ne pas fonctionner\n• La section \'Musique\' de la description vidéo peut ne pas fonctionner\n• Les éléments du menu déroulant du lecteur ne peuvent pas être masqués\n• Les statistiques en temps réel ne sont pas animées\n• Le bouton \'Changer de compte\' peut ne pas apparaître dans l\'onglet \'Bibliothèque\'"</string>
     <string name="revanced_dismiss_player_not_available_toast">"L\'identifiant de la vidéo est indisponible. Veuillez rouvrir la vidéo manuellement"</string>
+    <string name="revanced_double_tap_seek_backward_title">Double tap pour chercher en arrière</string>
+    <string name="revanced_double_tap_seek_forward_title">Double tap pour aller de l\'avant</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Utiliser le réglage YouTube</string>
     <string name="revanced_dual_captions_enabled_title">"Sous-titres bilingues"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Ce paramètre impose un délai avant le chargement de l\'interface utilisateur du lecteur\n\nCela peut être utilisé pour tester quelque chose sur le MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Activer ce paramètre désactive le bouton \'Paramètres\' dans l\'onglet \'Vous\'\n\nDans ce cas, vous devez utiliser le chemin suivant pour accéder aux paramètres :\nVous → Afficher la chaîne → Menu → Paramètres"</string>
@@ -2252,19 +2410,255 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_live_chat_translate_copied">"Message copié dans le presse-papier"</string>
     <string name="revanced_livestream_dvr_not_available">"\'Activer le DVR des diffusions en direct\' peut ne pas être disponible\n\nPour corriger cela, activez \'Falsifier les flux vidéo\' et définissez \'Client par défaut\' en \'TV Simply\' ou \'visionOS\'"</string>
     <string name="revanced_livestream_dvr_summary">"Permet d\'afficher la barre de progression sur toutes les diffusions en directs, même ceux qui la restreignent normalement"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">Les vidéos téléchargées ne sont pas ajoutées à votre historique de lecture</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"Une vidéo est ajoutée à votre historique de lecture YouTube lorsque son téléchargement est enregistré. Pas fait lorsque vous êtes déconnecté, en mode incognito, en mode fantôme ou lorsque l\'historique de visionnage est bloqué"</string>
+    <string name="revanced_mark_downloads_as_watched_title">Les téléchargements de marque tels que regardés</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"La taille en pixels doit être comprise entre <xliff:g id="arg1">%1$s</xliff:g> et <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_music_package_name">Nom du paquet de l\'application musicale</string>
     <string name="revanced_music_package_name_summary">Nom du paquet de votre application musicale installée</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Distance au fond"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"Espacement des boutons"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"Boutons affichés : <xliff:g id="arg1">%1$d</xliff:g> sur <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="revanced_navigation_bar_glass_size_height">"Hauteur"</string>
     <string name="revanced_navigation_bar_glass_size_title">"Taille de la barre de navigation en verre"</string>
     <string name="revanced_navigation_bar_glass_size_width">"Largeur maximale"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Faites glisser pour réorganiser"</string>
+    <string name="revanced_navigation_bar_order_hide">"Couverture <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_navigation_bar_order_instructions">"Appuyez sur un objet pour le montrer ou le cacher, puis faites glisser sa poignée pour le réorganiser. Créer et Notifications partagent un emplacement. Explore est disponible uniquement dans les mises en page YouTube prises en charge"</string>
+    <string name="revanced_navigation_bar_order_show">"Affichage <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_title">"Ordre de la barre de navigation"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"Ce style peut ne pas être pris en charge par votre appareil ou votre version de YouTube, et peut entraîner des problèmes de mise en page ou des plantages"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"Appuyez sur un objet pour le montrer ou le cacher. Créer et Notifications partagent un emplacement. Les modifications s\'appliquent après le redémarrage"</string>
+    <string name="revanced_offline_action_delete">"Supprimer"</string>
+    <string name="revanced_offline_action_open_youtube">"Ouvert sur YouTube"</string>
+    <string name="revanced_offline_action_play_background">"Jouer en arrière-plan"</string>
+    <string name="revanced_offline_action_play_builtin">Jouer dans le joueur intégré</string>
+    <string name="revanced_offline_action_share">"Partager"</string>
+    <string name="revanced_offline_already_downloaded">"Cette vidéo est déjà téléchargée"</string>
+    <string name="revanced_offline_already_downloading">"Cette vidéo est déjà téléchargée"</string>
+    <string name="revanced_offline_aspect_fit">Adapter</string>
+    <string name="revanced_offline_aspect_original">D’origine (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Étirer</string>
+    <string name="revanced_offline_aspect_zoom">Zoom</string>
+    <string name="revanced_offline_audio_aac_summary_off">Les téléchargements audio seulement M4A sont cachés</string>
+    <string name="revanced_offline_audio_aac_summary_on">Des téléchargements audio seulement M4A (AAC) sont proposés</string>
+    <string name="revanced_offline_audio_aac_title">M4A Audio</string>
+    <string name="revanced_offline_audio_folder_summary">Dossier dans Musique pour le téléchargement audio</string>
+    <string name="revanced_offline_audio_folder_title">Dossier audio</string>
+    <string name="revanced_offline_audio_label">Audio · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Opus téléchargements audio seulement sont cachés</string>
+    <string name="revanced_offline_audio_opus_summary_on">Opus téléchargements audio seulement sont proposés</string>
+    <string name="revanced_offline_audio_opus_title">Opus Audio</string>
+    <string name="revanced_offline_audio_track">Langue audio</string>
+    <string name="revanced_offline_audio_track_hint">Choisissez une piste audio</string>
+    <string name="revanced_offline_av1_unplayable_toast">Cet appareil peut ne pas être en mesure de lire cette vidéo AV1. L\'image peut rester vide</string>
+    <string name="revanced_offline_batch_audio">Uniquement audio</string>
+    <string name="revanced_offline_batch_best">Le meilleur disponible</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> vidéos</string>
+    <string name="revanced_offline_batch_download_selected">Téléchargement (sélectionné <xliff:g id="arg1">%1$d</xliff:g>)</string>
+    <string name="revanced_offline_batch_edit">Modifier</string>
+    <string name="revanced_offline_batch_footer">Choisissez seulement des vidéos ou de l\'audio par article. Le codec détermine le conteneur; pas de transcodation. Les articles déjà téléchargés sont omis</string>
+    <string name="revanced_offline_batch_global_quality">Qualité vidéo maximale: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">Ce n\'est pas un lien ou un id de playlist</string>
+    <string name="revanced_offline_batch_input_message">Passez un lien ou un identifiant de la liste de lecture. Un lien de liste de lecture copié est rempli</string>
+    <string name="revanced_offline_batch_loading">Je charge la liste de lecture...</string>
+    <string name="revanced_offline_batch_menu">Télécharger la liste de lecture</string>
+    <string name="revanced_offline_batch_no_quality">Aucune qualité dans la limite</string>
+    <string name="revanced_offline_batch_nothing_new">Chaque vidéo de cette liste de lecture est déjà téléchargée ou téléchargés</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> déjà téléchargé</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> annulé</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> téléchargés</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> échec</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> articles en file d\'attente</string>
+    <string name="revanced_offline_batch_range">Variété de qualité dans les options de téléchargement: <xliff:g id="arg1">%1$s</xliff:g> à <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Tout sélectionner</string>
+    <string name="revanced_offline_batch_select_none">Tout désélectionner</string>
+    <string name="revanced_offline_batch_subtitle">Qualité maximale</string>
+    <string name="revanced_offline_batch_subtitles_limited">Sous-titres limités; les demandes de sous-titres restantes ignorées</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> pistes de sous-titres enregistrées</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> chansons sous-titrées saisies</string>
+    <string name="revanced_offline_batch_title">Playlist</string>
+    <string name="revanced_offline_batch_unavailable">Cette liste de lecture ne peut pas être chargée, ou elle ne contient pas de vidéos</string>
+    <string name="revanced_offline_batch_video">Vidéo · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Annuler</string>
+    <string name="revanced_offline_cancel_all">Annuler tout</string>
+    <string name="revanced_offline_cancel_all_message">Annuler <xliff:g id="arg1">%1$d</xliff:g> queued et les téléchargements en cours?</string>
+    <string name="revanced_offline_category_file_names">Nom des fichiers</string>
+    <string name="revanced_offline_category_folders">Des dossiers</string>
+    <string name="revanced_offline_category_formats">Les formats</string>
+    <string name="revanced_offline_category_quality">Éventail de qualité</string>
+    <string name="revanced_offline_category_thumbnails">Miniatures</string>
+    <string name="revanced_offline_category_watch_history">Historique de visionnage</string>
+    <string name="revanced_offline_close">"Fermer"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 qualités sont cachées</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) des qualités sont proposées</string>
+    <string name="revanced_offline_codec_av1_title">AV1 Vidéo</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 qualités sont cachées</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) des qualités sont proposées</string>
+    <string name="revanced_offline_codec_h264_title">H.264 Vidéo</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 qualités sont cachées</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) des qualités sont proposées</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 Vidéo</string>
+    <string name="revanced_offline_codecs_all_off">Tous les codecs vidéo sont désactivés dans les options de téléchargement, donc tous les codecs sont utilisés</string>
+    <string name="revanced_offline_delete_message">"Supprimer \"<xliff:g id="arg1">%1$s</xliff:g>\" de cet appareil?"</string>
+    <string name="revanced_offline_delete_title">"Supprimer le téléchargement"</string>
     <string name="revanced_offline_download_complete">"Téléchargement terminé"</string>
+    <string name="revanced_offline_download_complete_toast">"Téléchargés: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_failed">"Téléchargement échoué: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_merging">"La fusion vidéo et audio..."</string>
+    <string name="revanced_offline_download_options_summary">Codecs, gamme de qualité, dossiers, noms de fichiers, miniatures et historique de la téléchargement intégré</string>
+    <string name="revanced_offline_download_options_title">Options de téléchargement</string>
+    <string name="revanced_offline_download_pause">Téléchargement de pause</string>
+    <string name="revanced_offline_download_paused">Arrêtée</string>
+    <string name="revanced_offline_download_pausing">Je fais une pause...</string>
+    <string name="revanced_offline_download_preparing">"Je prépare le téléchargement..."</string>
+    <string name="revanced_offline_download_progress">"Téléchargement <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_offline_download_queued">"En file d\'attente"</string>
+    <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> rangée"</string>
+    <string name="revanced_offline_download_resume">Téléchargement de résumé</string>
+    <string name="revanced_offline_download_saving">Je vous économise...</string>
     <string name="revanced_offline_download_started">"Téléchargement démarré"</string>
+    <string name="revanced_offline_download_starting">"Je commence..."</string>
+    <string name="revanced_offline_download_unavailable">"Cette vidéo ne peut pas être téléchargée"</string>
+    <string name="revanced_offline_download_waiting">En attendant la connexion...</string>
+    <string name="revanced_offline_error_forbidden">"Le serveur vidéo a refusé le téléchargement"</string>
+    <string name="revanced_offline_error_space">"Pas assez de place libre, <xliff:g id="arg1">%1$s</xliff:g> nécessaire"</string>
+    <string name="revanced_offline_error_time_limit">"Le délai de téléchargement de fond de Android a été atteint"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Les fichiers sont appelés comme le titre. Un numéro est ajouté lorsque ce nom est pris"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Les fichiers sont nommés comme titre [videoId]"</string>
+    <string name="revanced_offline_file_name_video_id_title">Inclure l\' identifiant vidéo dans les noms de fichiers</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
+    <string name="revanced_offline_library_empty">"Aucune vidéo téléchargée"</string>
+    <string name="revanced_offline_library_no_results">"Aucun téléchargement ne correspond à votre recherche"</string>
+    <string name="revanced_offline_library_resume">"Résumé au <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_library_search">"Des téléchargements de recherche"</string>
+    <string name="revanced_offline_library_sort">"Une sorte"</string>
+    <string name="revanced_offline_library_sort_newest">Le plus récent</string>
+    <string name="revanced_offline_library_sort_oldest">Le plus ancien d\'abord</string>
+    <string name="revanced_offline_library_sort_size">Le plus grand d\'abord</string>
+    <string name="revanced_offline_library_sort_title">"Titre"</string>
+    <string name="revanced_offline_library_title">"Des téléchargements"</string>
+    <string name="revanced_offline_loading_formats">"- Les qualités disponibles..."</string>
+    <string name="revanced_offline_max_height_title">La plus haute qualité</string>
+    <string name="revanced_offline_min_height_title">Qualité la plus faible</string>
+    <string name="revanced_offline_next">"Suivant"</string>
+    <string name="revanced_offline_no_formats">"Aucune qualité téléchargeable n\'a été trouvée pour cette vidéo"</string>
+    <string name="revanced_offline_nothing_playing">"Rien ne joue"</string>
+    <string name="revanced_offline_notification_channel_downloads">"Vidéos téléchargées"</string>
+    <string name="revanced_offline_notification_channel_playback">"Reprise hors ligne"</string>
+    <string name="revanced_offline_pause">"Pause"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Uniquement audio</string>
+    <string name="revanced_offline_picker_av1_hint">"Fichier plus petit"</string>
+    <string name="revanced_offline_picker_av1_unplayable">"Je ne peux pas jouer sur cet appareil"</string>
+    <string name="revanced_offline_picker_footer">"Les vidéos sont enregistrées à <xliff:g id="arg1">%1$s</xliff:g>
+L\' audio est enregistré à <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">numéro : <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_picker_h264_hint">"On joue partout"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">Fichier M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 avec AAC audio</string>
+    <string name="revanced_offline_picker_no_video_match">Aucune qualité vidéo ne correspond aux codecs et à la gamme de qualité dans les options de téléchargement</string>
+    <string name="revanced_offline_picker_opus_hint">Fichier Ogg</string>
+    <string name="revanced_offline_picker_subtitle">"Qualité du téléchargement"</string>
+    <string name="revanced_offline_picker_thumbnail">Image en miniature</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Taille originale, enregistrée à <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Une miniature</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM avec Opus audio</string>
+    <string name="revanced_offline_play">"Lire"</string>
+    <string name="revanced_offline_playback_error">"Cette vidéo ne peut pas être jouée"</string>
+    <string name="revanced_offline_player_aspect">Ratio d\'aspect</string>
+    <string name="revanced_offline_player_fullscreen">Plein écran</string>
+    <string name="revanced_offline_player_repeat">Répétez toujours</string>
+    <string name="revanced_offline_player_repeat_pause">Répétez toujours, puis faites une pause</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Vitesse de lecture</string>
+    <string name="revanced_offline_player_speed_normal">Normalement</string>
+    <string name="revanced_offline_player_speed_unsupported">Ce téléchargement ne peut pas être joué à <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_playing_background">"Jouer en arrière-plan"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"Précédent"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Seule la vidéo ou l\'audio téléchargée est enregistrée</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Chaque téléchargement sauvegarde également la miniature de la vidéo dans le dossier miniature</string>
+    <string name="revanced_offline_save_thumbnail_title">Enregistrer la miniature avec les téléchargements</string>
+    <string name="revanced_offline_share_unsupported">"Le partage n\'est pas pris en charge sur cette version Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Les ID de format sont masqués</string>
+    <string name="revanced_offline_show_format_ids_summary_on">Le sélecteur de qualité affiche l\'ID de format de chaque flux</string>
+    <string name="revanced_offline_show_format_ids_title">Afficher les ID de format</string>
+    <string name="revanced_offline_show_option_icons_summary">Afficher les icônes en plus des options du téléchargement intégré : sous-titres, SponsorBlock, langage audio et voix-over</string>
+    <string name="revanced_offline_show_option_icons_title">Afficher les icônes de l\'option téléchargement</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock recherche échouée</string>
+    <string name="revanced_offline_sponsorblock_include">Inclure SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">Je vérifie SponsorBlock segments...</string>
+    <string name="revanced_offline_sponsorblock_none">N° SponsorBlock des segments disponibles</string>
+    <string name="revanced_offline_sponsorblock_summary">Sautez les interruptions sélectionnées dans le lecteur intégré en utilisant vos paramètres de catégorie SponsorBlock</string>
+    <string name="revanced_offline_subtitles_background">Opacité de fond</string>
+    <string name="revanced_offline_subtitles_bottom">Le fond</string>
+    <string name="revanced_offline_subtitles_cap">Choisissez jusqu\'à <xliff:g id="arg1">%1$d</xliff:g> pistes sous-titrées</string>
+    <string name="revanced_offline_subtitles_cc">Sous-titres</string>
+    <string name="revanced_offline_subtitles_colour">Couleur</string>
+    <string name="revanced_offline_subtitles_custom">Pour les coutumes...</string>
+    <string name="revanced_offline_subtitles_custom_colour">Douane (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Couleur des sous-titres personnalisée</string>
+    <string name="revanced_offline_subtitles_cyan">Cyan</string>
+    <string name="revanced_offline_subtitles_delete_failed">Un fichier de sous-titres ne peut pas être supprimé</string>
+    <string name="revanced_offline_subtitles_done">Fin de l\'année</string>
+    <string name="revanced_offline_subtitles_extra_large">Extrêmement gros</string>
+    <string name="revanced_offline_subtitles_failed">La vidéo est sauvegardée. Je n\'ai pas pu télécharger <xliff:g id="arg1">%1$s</xliff:g> sous-titres</string>
+    <string name="revanced_offline_subtitles_font">Fonte</string>
+    <string name="revanced_offline_subtitles_font_casual">Le casse-tête</string>
+    <string name="revanced_offline_subtitles_font_condensed">Condensés</string>
+    <string name="revanced_offline_subtitles_font_cursive">Le mot de passe</string>
+    <string name="revanced_offline_subtitles_font_default">Défaut ( sans sérif )</string>
+    <string name="revanced_offline_subtitles_font_medium">Médium sans serif</string>
+    <string name="revanced_offline_subtitles_font_monospace">Monoparent</string>
+    <string name="revanced_offline_subtitles_font_serif">Je suis le shérif</string>
+    <string name="revanced_offline_subtitles_footer">Les sous-titres (si disponibles) sont enregistrés à Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">Formats : <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Format de sous-titres</string>
+    <string name="revanced_offline_subtitles_green">Le vert</string>
+    <string name="revanced_offline_subtitles_include">Incluez des sous-titres</string>
+    <string name="revanced_offline_subtitles_languages">Langues (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> sélectionnées)</string>
+    <string name="revanced_offline_subtitles_languages_title">Langues de sous-titres</string>
+    <string name="revanced_offline_subtitles_large">Grand</string>
+    <string name="revanced_offline_subtitles_limited">Vidéo enregistrée. <xliff:g id="arg1">%1$s</xliff:g> sous-titres limités; les pistes restantes saisies</string>
+    <string name="revanced_offline_subtitles_medium">Moyen</string>
+    <string name="revanced_offline_subtitles_middle">Le milieu</string>
+    <string name="revanced_offline_subtitles_none">Aucun sous-titre à télécharger</string>
+    <string name="revanced_offline_subtitles_off">Désactivé</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Position</string>
+    <string name="revanced_offline_subtitles_preparing">Enregistrement des sous-titres (traduction automatique peut prendre environ une minute)...</string>
+    <string name="revanced_offline_subtitles_preview">Prévisualisation de l\'apparence des sous-titres</string>
+    <string name="revanced_offline_subtitles_reset">Réinitialiser</string>
+    <string name="revanced_offline_subtitles_size">Taille</string>
+    <string name="revanced_offline_subtitles_small">Petit</string>
+    <string name="revanced_offline_subtitles_style">Style de sous-titres</string>
+    <string name="revanced_offline_subtitles_top">Le haut</string>
+    <string name="revanced_offline_subtitles_translated">Traduction automatique</string>
+    <string name="revanced_offline_subtitles_vertical_position">Position verticale (de haut au centre)</string>
+    <string name="revanced_offline_subtitles_white">Blanc</string>
+    <string name="revanced_offline_subtitles_yellow">Le jaune</string>
+    <string name="revanced_offline_thumbnail_failed">La miniature n\' a pas pu être sauvegardée</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Fiche à l\'intérieur des images pour les miniatures sauvées</string>
+    <string name="revanced_offline_thumbnail_folder_title">Dossier de thumbnail</string>
+    <string name="revanced_offline_thumbnail_saved">Miniature enregistrée à <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Les téléchargements ouverts dans le lecteur intégré</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"Les téléchargements sont ouverts sur la page vidéo de YouTube, avec des commentaires, SponsorBlock et des boutons de lecture. Il faut une connexion Internet, sinon le lecteur intégré s\'ouvre"</string>
+    <string name="revanced_offline_use_youtube_player_title">Les téléchargements de jeu dans le lecteur YouTube</string>
+    <string name="revanced_offline_video_folder_summary">Dossier dans Films pour les vidéos téléchargées</string>
+    <string name="revanced_offline_video_folder_title">Dossier vidéo</string>
+    <string name="revanced_offline_video_missing">"Ce téléchargement n\' existe plus"</string>
+    <string name="revanced_offline_voice_over_failed">La voix-over n\' a pas été enregistrée: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Inclure une traduction vocale</string>
+    <string name="revanced_offline_voice_over_preparing">Je prépare la traduction vocale...</string>
+    <string name="revanced_offline_voice_over_same_language">La vidéo est déjà dans la langue de traduction</string>
+    <string name="revanced_offline_voice_over_saved">Le message de voix enregistré à <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Je garde la traduction vocale...</string>
+    <string name="revanced_offline_voice_over_summary">Enregistre également la traduction Yandex en MP3 dans le dossier audio</string>
+    <string name="revanced_offline_voice_over_too_long">La vidéo est trop longue pour être traduite</string>
+    <string name="revanced_offline_voice_over_waiting">En attendant la traduction vocale...</string>
     <string name="revanced_overlay_button_gemini_summarize">"Résumer"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Segment de boucle effacé"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL du segment de boucle copiée"</string>
@@ -2393,7 +2787,7 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_sb_segments_preview_sum">"Collection de clips qui présentent ce qui va suivre ou ce qui s\'est passé dans la vidéo ou dans d\'autres vidéos d\'une série, où toutes les informations sont répétées ailleurs"</string>
     <string name="revanced_sb_segments_selfpromo">"Non Rémunérée / Auto-promotion"</string>
     <string name="revanced_sb_segments_selfpromo_sum">"Catégorie similaire à Sponsor, sauf qu\'elle est destinée aux promotions non rémunérées et à l\'autopromotion. Cela inclut les sections à propos des produits dérivés, des dons ou des personnalités invitées"</string>
-    <string name="revanced_sb_segments_sponsor">"Sponsor"</string>
+    <string name="revanced_sb_segments_sponsor">"Parrainage"</string>
     <string name="revanced_sb_segments_sponsor_sum">"Promotions rémunérées, parrainages rémunérés et simples publicités. Non destinée à l\'autopromotion ou aux simples mentions de causes/créateurs/sites Web/produits"</string>
     <string name="revanced_sb_settings_export_failed">"Échec de l\'exportation : <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_sb_settings_ie_sum">"Votre configuration SponsorBlock au format JSON qui peut être importée/exportée vers ReVanced et les autres plateformes SponsorBlock"</string>
@@ -2544,6 +2938,7 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_vot_dialog_title">"Traduction en voix off"</string>
     <string name="revanced_vot_enabled_title">"Traduction en voix off"</string>
     <string name="revanced_vot_export_api_key_warning">"Vos paramètres contiennent une clé API OpenRouter\n\nVotre clé API ne doit jamais être partagée. Toute personne ayant accès à celle-ci peut utiliser vos crédits OpenRouter"</string>
+    <string name="revanced_vot_google_redirect_message">"Google Traduction a redirigé la requête (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX a arrêté la traduction pour éviter d’envoyer le texte à une autre adresse."</string>
     <string name="revanced_vot_http_error_message">"Le service de traduction a renvoyé une erreur HTTP <xliff:g id="arg1">%1$s</xliff:g>. Il est probable que votre adresse IP ait été limitée temporairement jusqu\'à 24 heures\n\nPour continuer à utiliser les traductions, changez de fournisseur de traduction dans les paramètres ou utilisez un VPN"</string>
     <string name="revanced_vot_http_error_title">"Traduction indisponible"</string>
     <string name="revanced_vot_live_voices_unavailable">"Voix en direct indisponibles, utilisant la norme"</string>
@@ -2583,7 +2978,7 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_vot_stream_requesting">"Demander une traduction pour le flux..."</string>
     <string name="revanced_vot_stream_waiting">"En attente... ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_stream_waiting_status">"La traduction est toujours en cours de traitement…"</string>
-    <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> sec"</string>
+    <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> s"</string>
     <string name="revanced_vot_translation_service_title">"Fournisseur de traduction"</string>
     <string name="revanced_vot_translation_volume_title">"Volume de la traduction"</string>
     <string name="revanced_vot_tts_system">"Système"</string>
@@ -2637,6 +3032,35 @@ Pas de marges en haut et en bas du lecteur"</string>
     <string name="revanced_yandex_status_subs_found">"Sous-titres trouvés, en cours de récupération..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"La transcription est légèrement retardée"</string>
     <string name="revanced_yandex_status_youtube_specific">"Traitement de la demande audio YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> de <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">Export annulé. <xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées ont été conservées à destination</string>
+    <string name="rvx_export_cancelling">Annulation... <xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées traitées · <xliff:g id="arg3">%3$d</xliff:g> exportées</string>
+    <string name="rvx_export_choose_folder">Choisir le dossier</string>
+    <string name="rvx_export_cleanup_failed">Le fournisseur n\'a pas pu retirer <xliff:g id="arg1">%1$d</xliff:g> éléments incomplets. Vérifiez la destination</string>
+    <string name="rvx_export_complete">Export complet: <xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées</string>
+    <string name="rvx_export_destination_failed">Le dossier est devenu indisponible ou ne pouvait pas être écrit. <xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées ont été exportées. Choisissez un dossier pour recommencer; les copies remplies ne seront pas supprimées</string>
+    <string name="rvx_export_file">Fichier d\'exportation</string>
+    <string name="rvx_export_folder">Dossier: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">L\'exportation a été interrompue. Retournez à partir de vos téléchargements</string>
+    <string name="rvx_export_list_failed">Pas pu lire les fichiers de l\'appareil</string>
+    <string name="rvx_export_loading">Trouver des fichiers de périphériques publiés...</string>
+    <string name="rvx_export_lookup_failed">Je ne pouvais pas lire les informations de la playlist. Vérifiez le lien et la connexion Internet</string>
+    <string name="rvx_export_lookup_message">Pour une liste de lecture non répertoriée ici, entrez son lien ou son identifiant. Il recherche la commande en ligne et exporte uniquement les fichiers déjà dans vos téléchargements</string>
+    <string name="rvx_export_lookup_playlist">Trouver la liste de lecture par lien</string>
+    <string name="rvx_export_missing">Fichiers source non disponibles: <xliff:g id="arg1">%1$d</xliff:g> entrées</string>
+    <string name="rvx_export_no_files">Aucun fichier de dispositif publié n\'est disponible pour l\'exportation</string>
+    <string name="rvx_export_no_grant">L\'autorisation de dossier est manquante. Choisissez à nouveau un dossier écrit</string>
+    <string name="rvx_export_no_playlists">Aucune liste de lecture avec des fichiers de périphériques publiés n\'est disponible pour l\'exportation</string>
+    <string name="rvx_export_no_sources">Aucun dossier n\'a été exporté (<xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées)</string>
+    <string name="rvx_export_partial">Export partiel: <xliff:g id="arg1">%1$d</xliff:g> des <xliff:g id="arg2">%2$d</xliff:g> entrées</string>
+    <string name="rvx_export_picker_failed">Pas pu ouvrir le choix du dossier système</string>
+    <string name="rvx_export_picking">Choisissez un dossier écrit dans le sélecteur de fichiers</string>
+    <string name="rvx_export_playlist">Liste de lecture d\'exportation</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> entrées)</string>
+    <string name="rvx_export_playlist_not_written">La liste de lecture M3U8 n\' a pas été écrite</string>
+    <string name="rvx_export_progress"><xliff:g id="arg1">%1$d</xliff:g> transformés sur <xliff:g id="arg2">%2$d</xliff:g> entrées · <xliff:g id="arg3">%3$d</xliff:g> exportés</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> entrées à copier. Les fichiers originaux restent en place</string>
+    <string name="rvx_export_use_previous">Utilisez le dossier précédent</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike rétablit le nombre de \'Je n\'aime pas\' que YouTube a masqué en 2021. Les chiffres proviennent de données archivées avant la suppression et sont estimés pour les vidéos plus récentes à partir des votes de ses utilisateurs. Ils sont donc approximatifs et sont mis à jour tous les quelques jours
 
@@ -2661,6 +3085,7 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="ryd_toast_on_connection_error_summary">Un message toast est affiché si Return YouTube Dislike n\'est pas disponible</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Aucun message toast affiché si Return YouTube Dislike n\'est pas disponible"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Un message toast est affiché si Return YouTube Dislike n\'est pas disponible"</string>
+    <string name="ryd_user_id">Identifiant de l\'utilisateur Ryd</string>
     <string name="sanitize_comments_category_bar">Nettoyer la barre de catégories</string>
     <string name="sanitize_comments_category_bar_summary">Les boutons de catégorie, sauf \'Les plus populaires\' et \'Les plus récents\' sont masqués dans la barre de catégories des commentaires</string>
     <string name="sanitize_comments_category_bar_summary_off">"Les boutons de catégorie sont affichés dans la barre de catégories des commentaires"</string>
@@ -2726,10 +3151,12 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="sb_category_self_promo_color">Non Rémunérée / Auto-promotion</string>
     <string name="sb_category_self_promo_color_summary">Catégorie similaire à Sponsor, sauf qu\'elle est destinée aux promotions non rémunérées et à l\'autopromotion. Cela inclut les sections à propos des produits dérivés, des dons ou des personnalités invitées</string>
     <string name="sb_category_self_promo_summary">Catégorie similaire à Sponsor, sauf qu\'elle est destinée aux promotions non rémunérées et à l\'autopromotion. Cela inclut les sections à propos des produits dérivés, des dons ou des personnalités invitées</string>
-    <string name="sb_category_sponsor">Sponsor</string>
-    <string name="sb_category_sponsor_color">Sponsor</string>
+    <string name="sb_category_sponsor">Parrainage</string>
+    <string name="sb_category_sponsor_color">Parrainage</string>
     <string name="sb_category_sponsor_color_summary">Promotions rémunérées, parrainages rémunérés et simples publicités. Non destinée à l\'autopromotion ou aux simples mentions de causes/créateurs/sites Web/produits</string>
     <string name="sb_category_sponsor_summary">Promotions rémunérées, parrainages rémunérés et simples publicités. Non destinée à l\'autopromotion ou aux simples mentions de causes/créateurs/sites Web/produits</string>
+    <string name="sb_category_unsubmitted">Catégorie Sb non soumis</string>
+    <string name="sb_category_unsubmitted_color">Sb catégorie non soumise couleur</string>
     <string name="sb_compact_skip_button">Utiliser le bouton Passer compact</string>
     <string name="sb_compact_skip_button_summary">Bouton Passer optimisé pour minimiser la largeur</string>
     <string name="sb_compact_skip_button_summary_off">"Bouton Passer optimisé pour l\'apparence"</string>
@@ -2744,10 +3171,18 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="sb_enabled_summary">SponsorBlock est un système collaboratif permettant d\'ignorer les passages indésirables des vidéos YouTube</string>
     <string name="sb_guidelines">Consignes de soumission</string>
     <string name="sb_guidelines_summary">Les directives contiennent des règles et des conseils pour la création de segments</string>
+    <string name="sb_hide_export_warning">Sb avertissement d\'exportation</string>
     <string name="sb_import_export">Importer / Exporter les paramètres</string>
     <string name="sb_import_export_summary">Votre configuration SponsorBlock au format JSON qui peut être importée/exportée vers ReVanced et les autres plateformes SponsorBlock</string>
+    <string name="sb_last_vip_check">Sb dernière vérification VIP</string>
+    <string name="sb_local_time_saved_milliseconds">Heure locale enregistrée en millisecondes</string>
+    <string name="sb_local_time_saved_number_segments">Sb segments de numéro enregistrés en heure locale</string>
+    <string name="sb_new_segment_panel_position">Sb nouvelle position du panneau de segment</string>
+    <string name="sb_offline_segments">Segments hors ligne</string>
+    <string name="sb_offline_segments_summary">Enregistrer SponsorBlock segments pour les vidéos téléchargées</string>
     <string name="sb_private_user_id">Votre ID utilisateur privé</string>
     <string name="sb_private_user_id_summary">Le même ID utilisateur que sur SponsorBlock. Ceci doit rester privé. C\'est comme un mot de passe et ne doit être partagé avec personne. Si quelqu\'un l\'obtient, il peut se faire passer pour vous</string>
+    <string name="sb_seen_guidelines">Sb orientations vues</string>
     <string name="sb_segment_min_duration">Durée minimale d\'un segment</string>
     <string name="sb_segment_min_duration_summary">Les segments dont la durée est inférieure à cette valeur (en secondes) ne seront ni affichés ni ignorés</string>
     <string name="sb_skip_automatically">Passer automatiquement</string>
@@ -2784,6 +3219,7 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="sb_track_skip_count_summary">Permet à SponsorBlock d\'afficher sur son classement le temps total épargné à ses utilisateurs. Un message est envoyé au classement à chaque fois qu\'un segment est ignoré</string>
     <string name="sb_track_skip_count_summary_off">"Le comptage des segments ignorés n\'est pas activé"</string>
     <string name="sb_track_skip_count_summary_on">"Permet à SponsorBlock d\'afficher sur son classement le temps total épargné à ses utilisateurs. Un message est envoyé au classement à chaque fois qu\'un segment est ignoré"</string>
+    <string name="sb_user_is_vip">L\' utilisateur Sb est vip</string>
     <string name="sb_video_length_without_segments">Afficher la durée de la vidéo sans les segments</string>
     <string name="sb_video_length_without_segments_summary">La durée de la vidéo moins tous les segments est affichée sur la barre de progression</string>
     <string name="sb_video_length_without_segments_summary_off">"La durée totale de la vidéo est affichée"</string>
@@ -2854,7 +3290,7 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="section_revanced_preference_screen_seekbar_title">Barre de progression</string>
     <string name="section_revanced_preference_screen_settings_menu_title">Menu paramètre</string>
     <string name="section_revanced_preference_screen_shorts_player_title">Lecteur Shorts</string>
-    <string name="section_revanced_preference_screen_snack_bar_title">Snack bar</string>
+    <string name="section_revanced_preference_screen_snack_bar_title">Bar à collation</string>
     <string name="section_revanced_preference_screen_swipe_controls_title">Contrôles par gestes</string>
     <string name="section_revanced_preference_screen_toolbar_title">Barre d\'outils</string>
     <string name="section_revanced_preference_screen_video_description_title">Description vidéo</string>
@@ -2877,6 +3313,8 @@ L\'identifiant de la vidéo que vous regardez est envoyé à l\'API de Return Yo
     <string name="set_transcript_cookies_summary_off">"Les Cookies de transcription ne sont pas définis"</string>
     <string name="set_transcript_cookies_summary_on">"Les Cookies de transcription sont définis"</string>
     <string name="settings_menu_filter">Filtre du menu des paramètres</string>
+    <string name="settings_menu_filter_discovered">Le filtre de menu des paramètres découvert</string>
+    <string name="settings_menu_filter_strings">Filtres de chaînes de menu de réglages</string>
     <string name="settings_menu_filter_summary">Masquer les éléments de l\'écran des paramètres standard de l\'application en fonction de leur nom visible</string>
     <string name="shorts_autoplay">État de répétition</string>
     <string name="shorts_autoplay_background">Lecture automatique en arrière-plan</string>
@@ -2929,6 +3367,10 @@ La plupart des bugs ne peuvent pas être corrigés en raison des limitations cô
     <string name="shorts_player_type_regular_player">Le lecteur normal</string>
     <string name="shorts_player_type_regular_player_fullscreen">Lecteur normal en plein écran</string>
     <string name="shorts_player_type_shorts_player">Lecteur Shorts</string>
+    <string name="show_offline_library_button">Bouton de téléchargement dans l\'onglet Vous</string>
+    <string name="show_offline_library_button_summary">Un bouton téléchargements à côté des paramètres dans l\'onglet Vous ouvre la bibliothèque hors ligne</string>
+    <string name="show_offline_library_button_summary_off">"Ne pas télécharger le bouton dans l\'onglet Vous"</string>
+    <string name="show_offline_library_button_summary_on">"Un bouton téléchargements à côté des paramètres dans l\'onglet Vous ouvre la bibliothèque hors ligne"</string>
     <string name="show_search_button">Afficher un bouton \'Rechercher\'</string>
     <string name="show_settings_button">Afficher un bouton \'Paramètres\'</string>
     <string name="show_settings_button_summary">Le bouton Paramètres s\'affiche</string>
@@ -2942,6 +3384,10 @@ La plupart des bugs ne peuvent pas être corrigés en raison des limitations cô
     <string name="show_toolbar_settings_button_summary_off">"Le bouton Paramètres n\'est pas affiché dans la barre d\'outils"</string>
     <string name="show_toolbar_settings_button_summary_on">"Le bouton Paramètres est affiché dans la barre d\'outils"</string>
     <string name="show_toolbar_settings_button_type">Action du bouton \'Paramètres\'</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab">Appliquer à vous</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary">L\'action du bouton Paramètres est appliquée à l\'onglet Vous</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_off">"L\'action du bouton de paramètres d\'origine est conservée dans la barre Vous"</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_on">"L\'action du bouton Paramètres est appliquée à l\'onglet Vous"</string>
     <string name="show_toolbar_settings_button_type_summary">"Appuyez pour ouvrir les paramètres RVX
 Appuyez longuement pour ouvrir les paramètres YouTube"</string>
     <string name="show_toolbar_settings_button_type_summary_off">"Appuyez pour ouvrir les paramètres YouTube\nAppuyez longuement pour ouvrir les paramètres RVX"</string>
@@ -2950,6 +3396,7 @@ Appuyez longuement pour ouvrir les paramètres YouTube"</string>
     <string name="show_video_title_section_summary">"Affiche la section du titre de la vidéo en plein écran
 
 Limitation : Le titre de la vidéo disparaît lorsque vous cliquez dessus"</string>
+    <string name="show_watch_later_button">Afficher le bouton de montre plus tard</string>
     <string name="skip_autoplay_countdown">Ignorer le compteur lecture auto</string>
     <string name="skip_autoplay_countdown_summary">Si la lecture automatique est activée, la vidéo suivante sera lue immédiatement</string>
     <string name="skip_autoplay_countdown_summary_off">"Si la lecture automatique est activée, la vidéo suivante sera lue après la fin du compte à rebours"</string>
@@ -2958,8 +3405,14 @@ Limitation : Le titre de la vidéo disparaît lorsque vous cliquez dessus"</stri
     <string name="speed_overlay_value_summary">La valeur de vitesse de lecture doit être comprise entre 0-8.0</string>
     <string name="splash_screen_animation_style">Animation de démarrage</string>
     <string name="splash_screen_animation_style_disabled">Désactivé</string>
-    <string name="splash_screen_animation_style_fps_60_black_and_white">Monochrome</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 noir et blanc</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 s</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 s</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 s</string>
+    <string name="splash_screen_animation_style_fps_60_black_and_white">Les produits de la même couleur</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 s</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Coloré</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 s</string>
     <string name="spoof_app_version">Falsifier la version de l\'application</string>
     <string name="spoof_app_version_summary">Version falsifiée</string>
     <string name="spoof_app_version_summary_off">"Version non falsifiée"</string>
@@ -2979,11 +3432,13 @@ La lecture peut présenter des saccades ou des pertes d’images
     <string name="spoof_video_streams_client_type">Client par défaut</string>
     <string name="stable_caption_blocks">Blocs de sous-titres stables</string>
     <string name="stable_caption_blocks_summary">Regroupe les sous-titres automatiques dans une seule langue en blocs stables et lisibles. Les sous-titres bilingues utilisent toujours des blocs. Certains mots peuvent apparaître avant d\'être prononcés</string>
+    <string name="status_bar_translucency">Translucence de la barre de statut</string>
     <string name="status_bar_translucency_default">Par défaut</string>
-    <string name="status_bar_translucency_opaque">Opaque</string>
+    <string name="status_bar_translucency_opaque">Les produits de l\'industrie</string>
     <string name="status_bar_translucency_transparent">Transparent</string>
     <string name="swap_save_and_queue_actions">Inverser les actions \'Enregistrer\' et \'File d\'attente\'</string>
     <string name="swap_save_and_queue_actions_summary">Appuyez pour afficher les options de la file d\'attente, appuyez longuement pour enregistrer dans \'À regarder plus tard</string>
+    <string name="swipe_bottom_zone">Gestion de la barre du bas</string>
     <string name="swipe_bottom_zone_brightness">Luminosité</string>
     <string name="swipe_bottom_zone_off">Désactivé</string>
     <string name="swipe_bottom_zone_seek">Chercher</string>
@@ -2995,6 +3450,7 @@ La lecture peut présenter des saccades ou des pertes d’images
     <string name="swipe_brightness_summary">"Le geste de contrôle de la luminosité en plein écran est activé
 
 Réglez la luminosité en faisant glisser verticalement sur le côté gauche de l\'écran"</string>
+    <string name="swipe_brightness_value">Valor de la luminosité</string>
     <string name="swipe_delay">Délai des gestes de balayage</string>
     <string name="swipe_delay_summary">"Le délai, en millisecondes, avant qu\'un balayage soit reconnu. Augmentez cette valeur si cela interfère avec le geste de pincement pour zoomer"</string>
     <string name="swipe_haptic_feedback">Activer le retour haptique</string>
@@ -3019,6 +3475,8 @@ Réglez la luminosité en faisant glisser verticalement sur le côté gauche de 
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"Balayer vers le bas jusqu\'à la valeur minimum du geste de contrôle de la luminosité active la luminosité automatique"</string>
     <string name="swipe_magnitude_threshold">Seuil de magnitude du balayage</string>
     <string name="swipe_magnitude_threshold_summary">Définir la distance de balayage nécessaire avant qu\'un ajustement ne soit déclenché</string>
+    <string name="swipe_navigation">Balayez pour basculer entre les onglets de navigation</string>
+    <string name="swipe_navigation_summary">Faites glisser à gauche ou à droite n\'importe où sur l\'écran pour passer entre les éléments de navigation visibles, y compris les onglets personnalisés</string>
     <string name="swipe_overlay_brightness_color">Couleur de l\'overlay du balayage de luminosité</string>
     <string name="swipe_overlay_brightness_color_summary">Définir la couleur de la barre de progression des contrôles de luminosité</string>
     <string name="swipe_overlay_opacity">Opacité de l\'arrière-plan de l\'overlay de balayage</string>
@@ -3117,19 +3575,30 @@ Réglez le volume en balayant verticalement sur le côté droit de l\'écran"</s
     <string name="theme_entry_pale_green">Vert clair</string>
     <string name="theme_entry_pale_yellow">Jaune clair</string>
     <string name="theme_entry_white">Blanc</string>
+    <string name="theme_last_used_dark_mode">Thème utilisé en dernier</string>
     <string name="thumbnail_preview">Activer les miniatures sur la barre de progression</string>
     <string name="thumbnail_preview_summary">Affiche une miniature de la vidéo lors du déplacement sur la barre de progression</string>
-    <string name="transcript_cookies">Transcript Cookies</string>
+    <string name="transcript_cookies">Cookies de transcription</string>
     <string name="transcript_cookies_about">À propos de Cookies Transcript</string>
     <string name="transcript_cookies_about_summary">Cliquez ici pour savoir comment obtenir des Cookies</string>
     <string name="transcript_cookies_summary">Cookies à utiliser dans les requêtes API Transcript</string>
     <string name="ungroup_notifications">Dissocier les notifications</string>
     <string name="ungroup_notifications_summary">Affiche chaque vidéo des mises en ligne groupées d\'une chaîne comme sa propre notification</string>
+    <string name="unlock_queue">Résultats de la sélection</string>
+    <string name="unlock_queue_summary">Débloquer la file d\'attente vidéo YouTube</string>
     <string name="video_action_bar_layout">Mise en page de la barre d\'actions vidéo</string>
     <string name="video_action_bar_layout_classic">Classique sur une seule ligne</string>
     <string name="video_action_bar_layout_classic_two_rows">Classique sur deux lignes</string>
     <string name="video_action_bar_layout_default">Par défaut</string>
     <string name="video_action_bar_layout_minimal">Minimaliste</string>
+    <string name="video_codec">Codec vidéo</string>
+    <string name="video_codec_summary">"Désactiver automatiquement AV1 si l\'appareil n\'a pas de décodeur matériel AV1
+VP9: toujours désactivé AV1
+Par défaut: Permet à YouTube de choisir le codec vidéo
+
+Les vidéos peuvent toujours utiliser AVC (H.264). Ces options fonctionnent même lorsque l\'usurpation de flux est désactivée
+
+Désactiver AV1 peut améliorer la douceur de lecture, mais peut utiliser plus de données"</string>
     <string name="video_quality_prioritize">Prioriser la qualité vidéo</string>
     <string name="video_quality_prioritize_summary">Privilégie la qualité vidéo la plus élevée disponible plutôt que l\'efficacité du codec</string>
     <string name="video_quality_prioritize_summary_off">"Privilégie la qualité vidéo la plus élevée disponible plutôt que l\'efficacité du codec"</string>
@@ -3146,6 +3615,10 @@ L\'autorisation est requise</string>
     <string name="vot_audio_proxy_enabled_summary">Le flux audio est fourni par le travailleur</string>
     <string name="vot_audio_proxy_enabled_summary_off">"Le flux audio utilise l\'URL directe"</string>
     <string name="vot_audio_proxy_enabled_summary_on">"Le flux audio est fourni par le travailleur"</string>
+    <string name="vot_auto_translate">Translations automatiques de vidéos</string>
+    <string name="vot_auto_translate_summary">Yandex traduction démarre automatiquement pour chaque vidéo</string>
+    <string name="vot_auto_translate_summary_off">"Appuyez sur le bouton de traduction pour démarrer la traduction Yandex"</string>
+    <string name="vot_auto_translate_summary_on">"Yandex traduction démarre automatiquement pour chaque vidéo"</string>
     <string name="vot_credits">Crédits</string>
     <string name="vot_credits_summary">Implémentation de Yandex VOT par anddea, COOLak, Jav1x et sashade8-ship-it. Basée sur ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">Traduction en voix off</string>
@@ -3153,9 +3626,11 @@ L\'autorisation est requise</string>
     <string name="vot_enabled_summary_off">"La traduction en voix off de Yandex est désactivée"</string>
     <string name="vot_enabled_summary_on">"La traduction en voix off de Yandex est activée"</string>
     <string name="vot_lang_auto">Détection automatique</string>
+    <string name="vot_oauth_display_name">Nom de l\'affichage du vote</string>
     <string name="vot_oauth_sign_in">Jeton OAuth Yandex</string>
     <string name="vot_oauth_sign_in_summary">Nécessaire pour les voix en direct</string>
     <string name="vot_oauth_token">Jeton OAuth Yandex</string>
+    <string name="vot_oauth_token_expires_at">Le jeton de vote expire à</string>
     <string name="vot_oauth_token_summary">Nécessaire pour les voix en direct</string>
     <string name="vot_original_audio_volume">Volume audio original</string>
     <string name="vot_original_audio_volume_summary">Volume de l\'audio original YouTube pendant la lecture de la traduction</string>
@@ -3185,6 +3660,8 @@ L\'autorisation est requise</string>
     <string name="webview_summary">Ouvrez WebView pour obtenir des Cookies</string>
     <string name="whitelist_settings">Liste blanche des chaînes</string>
     <string name="whitelist_settings_summary">Vérifier ou supprimer les chaînes ajoutés à la liste blanche</string>
+    <string name="window_above_navigation_bar">Fenêtre au-dessus de la barre de navigation</string>
+    <string name="window_below_status_bar">Fenêtre au-dessous de la barre d\'état</string>
     <string name="yandex_transcribe_subtitles">Transcription Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Langue Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex peut transcrire des vidéos dans n\'importe quelle langue, mais le résultat n\'est disponible qu\'en anglais (en), russe (ru) et kazakh (kk). Si vous entrez un autre code de langue ou utilisez \'app\' (qui correspond à la langue par défaut de l\'application), Gemini sera utilisé pour traduire (une clé API est requise)"</string>

@@ -14,6 +14,7 @@ import org.json.JSONObject;
 
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
@@ -233,8 +234,6 @@ final class TranscriptFetcher {
     private static final int MAX_SENTENCE_CHARS = 300;
     // A silence gap longer than this between lines starts a new utterance even mid-sentence.
     private static final long MAX_SENTENCE_GAP_MS = 1_500;
-    // Small gaps between segments are closed when they are below this threshold.
-    private static final long CLOSE_GAP_THRESHOLD_MS = 2_500;
     // Minimum duration for a merged segment to avoid being skipped by the playback polling.
     private static final long MIN_SEGMENT_DURATION_MS = 2_000;
 
@@ -294,7 +293,7 @@ final class TranscriptFetcher {
         // dDurationMs is display time: with ASR a line stays on screen while the next
         // line is already spoken, so ranges overlap. Clamp each end to the next start
         // so segments represent actual speech time instead of caption visibility.
-        // Small gaps are closed so TTS flows without pauses between segments.
+        // Preserve gaps. Only the player knows whether the next recording needs more time.
         for (int i = 0, last = lines.size() - 1; i < last; i++) {
             TranscriptSegment cur = lines.get(i);
             TranscriptSegment next = lines.get(i + 1);
@@ -303,10 +302,6 @@ final class TranscriptFetcher {
             final long nextStartMs = next.startMs;
             if (curEndMs > nextStartMs) {
                 lines.set(i, new TranscriptSegment(cur.startMs, nextStartMs, cur.text, cur.lang));
-            } else if (nextStartMs - curEndMs <= CLOSE_GAP_THRESHOLD_MS) {
-                final long mid = (curEndMs + nextStartMs) / 2;
-                lines.set(i, new TranscriptSegment(cur.startMs, mid, cur.text, cur.lang));
-                lines.set(i + 1, new TranscriptSegment(mid, next.endMs, next.text, next.lang));
             }
         }
 
@@ -346,7 +341,7 @@ final class TranscriptFetcher {
                 if (punctuated) {
                     flush = endsSentence(text)
                             || text.length() >= MAX_SENTENCE_CHARS
-                            || (gap > MAX_SENTENCE_GAP_MS && text.length() > 80);
+                            || gap > MAX_SENTENCE_GAP_MS;
                 } else {
                     flush = gap > UNPUNCTUATED_GAP_MS
                             || (gap > UNPUNCTUATED_SOFT_GAP_MS
@@ -449,7 +444,7 @@ final class TranscriptFetcher {
     }
 
     private static String fetchUrl(String urlStr) throws Exception {
-        URL url = new URL(urlStr);
+        URL url = URI.create(urlStr).toURL();
         HttpURLConnection conn = Requester.openHttpConnection(url);
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
         conn.setReadTimeout(READ_TIMEOUT_MS);

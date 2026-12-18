@@ -228,6 +228,16 @@ public final class TranslationPlaybackController {
         return pauseEnabled(provider) && state.isWaiting(provider, videoId);
     }
 
+    // The weak-reference object changes on every player initialization.
+    // It can identify a startup without retaining the native player.
+    static Object pendingPlayer() {
+        return state.isWaiting() ? nativePlayer : null;
+    }
+
+    static boolean holdingAudio() {
+        return state.isWaiting() && state.hasRequest();
+    }
+
     static boolean ready(int provider, String videoId) {
         Utils.verifyOnMainThread();
         if (!videoId.equals(VideoInformation.getVideoId())) return false;

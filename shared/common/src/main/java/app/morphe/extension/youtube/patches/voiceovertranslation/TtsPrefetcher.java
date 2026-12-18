@@ -59,6 +59,10 @@ final class TtsPrefetcher {
     @GuardedBy("lock")
     private static long currentVideoTimeMs;
     @GuardedBy("lock")
+    private static long revision;
+    @GuardedBy("lock")
+    private static long rescan;
+    @GuardedBy("lock")
     private static boolean running;
     @GuardedBy("lock")
     private static boolean waiting;
@@ -67,7 +71,8 @@ final class TtsPrefetcher {
     @GuardedBy("lock")
     private static volatile CountDownLatch loadingLatch;
 
-    private static final TtsEngine engine = TtsEngine.INSTANCE;
+    @GuardedBy("lock")
+    private static final EdgeFetchQueue requests = new EdgeFetchQueue(DISTANCE_PREFETCH_IGNORE);
 
     private record NextFetch(int index, int distance, TranscriptSegment seg) {}
 
@@ -75,10 +80,15 @@ final class TtsPrefetcher {
         synchronized (lock) {
             if (!videoId.equals(currentVideoId)) {
                 loadingLatch = new CountDownLatch(1);
+                revision++;
+                currentVideoTimeMs = 0;
+                currentBackoffMs = 0;
             }
+            // Later translation batches replace the list while the same
+            // utterance is in flight. Keep its position and server backoff.
+            rescan++;
             currentVideoId = videoId;
             currentSegments = Collections.unmodifiableList(segments);
-            currentVideoTimeMs = 0;
             if (running) {
                 lock.notifyAll();
             } else {
@@ -93,6 +103,8 @@ final class TtsPrefetcher {
                 loadingLatch.countDown();
                 loadingLatch = null;
             }
+            revision++;
+            rescan++;
             currentVideoId = "";
             currentSegments = Collections.emptyList();
             currentVideoTimeMs = 0;
@@ -109,8 +121,22 @@ final class TtsPrefetcher {
         }
     }
 
+    static boolean fetching(String video, int index, long start, String voice, String lang, String text) {
+        synchronized (lock) {
+            return index >= 0 && index < currentSegments.size() && text.equals(currentSegments.get(index).text)
+                    && requests.fetching(new EdgeFetchQueue.Job(revision, video, index, start, voice, lang, text));
+        }
+    }
+
+    static boolean unavailable(String videoId, String voice, String lang) {
+        synchronized (lock) {
+            return requests.unavailable(revision, videoId, voice, lang);
+        }
+    }
+
     static void triggerRescan() {
         synchronized (lock) {
+            rescan++;
             if (running) {
                 lock.notifyAll();
             }
@@ -132,29 +158,25 @@ final class TtsPrefetcher {
     }
 
     private static void runPrefetchLoop() {
-        long lastFetchTimeMs = 0;
-        String lastVideoId = "";
 
         while (!Thread.currentThread().isInterrupted()) {
             String videoId;
             List<TranscriptSegment> segments;
             final long timeMs;
+            final long requestRevision, scan;
             synchronized (lock) {
                 videoId = currentVideoId;
                 segments = currentSegments;
                 timeMs = currentVideoTimeMs;
-            }
-
-            if (!videoId.equals(lastVideoId)) {
-                lastVideoId = videoId;
-                lastFetchTimeMs = 0;
+                requestRevision = revision;
+                scan = rescan;
             }
 
             if (videoId.isEmpty() || segments.isEmpty()
                     || !VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue()
                     || !VoiceOverTranslationGoogleSettings.googleVotSessionEnabled.getValue()
                     || VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()) {
-                if (waitOnLock(DELAY_IDLE_MS)) return;
+                if (waitOnLock(DELAY_IDLE_MS, scan)) return;
                 continue;
             }
 
@@ -162,17 +184,23 @@ final class TtsPrefetcher {
             String voice = VoiceCatalog.resolve(voiceLang, VoiceOverTranslationGoogleSettings.googleVotTtsVoiceType.getValue());
 
             if (voice == null) {
-                if (waitOnLock(DELAY_IDLE_MS)) return;
+                if (waitOnLock(DELAY_IDLE_MS, scan)) return;
                 continue;
             }
 
             NextFetch next = findNextToFetch(videoId, segments, timeMs, voice, voiceLang);
             if (next == null) {
-                if (waitOnLock(DELAY_IDLE_MS)) return;
+                if (waitOnLock(DELAY_IDLE_MS, scan)) return;
             } else {
-                final int delay;
+                EdgeFetchQueue.Job job = new EdgeFetchQueue.Job(requestRevision, videoId, next.index,
+                        next.seg.startMs, voice, voiceLang, next.seg.text);
+                final long remaining;
+                final int slot;
                 synchronized (lock) {
-                    final long distanceMs = Math.abs(next.seg.startMs - timeMs);
+                    final int delay;
+                    if (scan != rescan) continue;
+                    boolean requested = GoogleSpeech.requestedIndex(videoId, segments, voice, voiceLang) == next.index;
+                    final long distanceMs = requested ? 0 : Math.abs(next.seg.startMs - timeMs);
                     if (currentBackoffMs > 0) {
                         delay = currentBackoffMs;
                     } else if (distanceMs <= DISTANCE_IMMEDIATE_MS) {
@@ -195,43 +223,76 @@ final class TtsPrefetcher {
                             loadingLatch = null;
                         }
                     }
+                    long now = System.nanoTime() / 1_000_000;
+                    remaining = requests.waitMs(now, delay);
+                    boolean urgent = requested && currentBackoffMs == 0;
+                    slot = remaining == 0 ? requests.claim(job, urgent, now) : -1;
                 }
-
-                final long now = System.currentTimeMillis();
-                final long elapsed = now - lastFetchTimeMs;
-
-                if (elapsed < delay) {
-                    if (waitOnLock(delay - elapsed)) return;
+                if (slot < 0) {
+                    // Completion and a new renderer demand both invalidate the scan.
+                    if (waitOnLock(remaining > 0 ? remaining : DELAY_IDLE_MS, scan)) return;
                     continue;
                 }
+                Utils.runOnBackgroundThread(() -> runFetch(slot, job, next.seg));
+            }
+        }
+    }
 
-                final boolean success = fetch(videoId, segments, segments.get(next.index),
-                        next.index, voice, voiceLang);
-                lastFetchTimeMs = System.currentTimeMillis();
+    @GuardedBy("lock")
+    private static boolean current(EdgeFetchQueue.Job job, TranscriptSegment segment) {
+        return job.revision() == revision && job.videoId().equals(currentVideoId)
+                && job.index() < currentSegments.size() && segment.equals(currentSegments.get(job.index()));
+    }
 
+    private static void runFetch(int slot, EdgeFetchQueue.Job job, TranscriptSegment segment) {
+        boolean success = false;
+        try {
+            synchronized (lock) {
+                if (!current(job, segment) || unavailable(job.videoId(), job.voice(), job.lang())) return;
+            }
+            TtsEngine engine = slot == 0 ? TtsEngine.INSTANCE : TtsEngine.SEEK;
+            success = fetch(engine, job, segment);
+            if (!success) {
                 synchronized (lock) {
-                    // An old request must not release the new video's latch or alter its backoff.
-                    if (!isCurrentSnapshot(videoId, segments)) continue;
+                    if (!current(job, segment)) return;
+                    requests.fail(slot, job);
+                }
+                Utils.runOnMainThread(() -> {
+                    final TranscriptSegment failed;
+                    synchronized (lock) {
+                        if (!current(job, segment)) return;
+                        failed = currentSegments.get(job.index());
+                    }
+                    GoogleVoiceOverTranslationPatch.onEdgeStartupFailure(job.videoId(), failed, job.voice(), job.lang());
+                });
+            }
+        } finally {
+            synchronized (lock) {
+                requests.complete(slot, job, System.nanoTime() / 1_000_000);
+                rescan++;
+                lock.notifyAll();
+                if (current(job, segment)) {
                     if (loadingLatch != null) {
-                        Logger.printDebug(() -> "Releasing loading latch");
                         loadingLatch.countDown();
                         loadingLatch = null;
                     }
                     if (success) {
                         currentBackoffMs = Math.max(0, currentBackoffMs - 500);
+                    } else if (currentBackoffMs == 0) {
+                        currentBackoffMs = BACKOFF_MIN_MS;
                     } else {
-                        if (currentBackoffMs == 0) currentBackoffMs = BACKOFF_MIN_MS;
-                        else currentBackoffMs = (int) Math.min(BACKOFF_MAX_MS, currentBackoffMs * BACKOFF_FACTOR);
+                        currentBackoffMs = (int) Math.min(BACKOFF_MAX_MS, currentBackoffMs * BACKOFF_FACTOR);
                     }
                 }
             }
         }
     }
 
-
     /** @return true if interrupted (caller should stop the loop). */
-    private static boolean waitOnLock(long millis) {
+    private static boolean waitOnLock(long millis, long scan) {
         synchronized (lock) {
+            // A seek may request a specific line between the scan and wait.
+            if (scan != rescan) return false;
             waiting = true;
             try {
                 lock.wait(millis);
@@ -249,13 +310,16 @@ final class TtsPrefetcher {
     @Nullable
     private static NextFetch findNextToFetch(String videoId, List<TranscriptSegment> segments,
                                              long timeMs, String voice, String lang) {
+        int wanted = GoogleSpeech.requestedIndex(videoId, segments, voice, lang);
+        if (wanted >= 0) return new NextFetch(wanted, 0, segments.get(wanted));
         final int segmentsSize = segments.size();
         int firstFutureIndex = segmentsSize;
 
-        // Priority 1: Future segments, closest first.
+        // A seek can land inside the caption that is holding playback. Use the
+        // same boundary as checkStartupReady so it cannot wait behind later lines.
         for (int i = 0; i < segmentsSize; i++) {
             TranscriptSegment seg = segments.get(i);
-            if (seg.startMs >= timeMs) {
+            if (seg.endMs > timeMs) {
                 if (firstFutureIndex == segmentsSize) {
                     firstFutureIndex = i;
                 }
@@ -280,21 +344,16 @@ final class TtsPrefetcher {
         return null;
     }
 
-    @GuardedBy("lock")
-    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    private static boolean isCurrentSnapshot(String videoId, List<TranscriptSegment> segments) {
-        return videoId.equals(currentVideoId) && segments == currentSegments;
-    }
-
-    private static boolean fetch(String videoId, List<TranscriptSegment> segments,
-                                 TranscriptSegment seg, int index, String voice, String lang) {
+    private static boolean fetch(TtsEngine engine, EdgeFetchQueue.Job job, TranscriptSegment seg) {
+        String videoId = job.videoId(), voice = job.voice(), lang = job.lang();
+        int index = job.index();
         try {
             final long start = System.currentTimeMillis();
             final byte[] data = engine.prefetch(seg.text, voice, lang);
             if (data.length > 0) {
                 synchronized (lock) {
-                    // Drop stale results; only the current transcript may have its timings changed.
-                    if (!isCurrentSnapshot(videoId, segments)
+                    // Drop stale results; only the current transcript may receive cached audio.
+                    if (!current(job, seg)
                             || !VoiceOverTranslationGoogleSettings.googleVotEnabled.getValue() || !VoiceOverTranslationGoogleSettings.googleVotSessionEnabled.getValue()
                             || VoiceOverTranslationGoogleSettings.googleVotUseNativeTts.getValue()
                             || !lang.equals(GoogleVoiceOverTranslationPatch.resolveTargetLang())
@@ -302,14 +361,11 @@ final class TtsPrefetcher {
                         return true; // Not a server failure: do not increase retry backoff.
                     }
                     TtsCache.put(videoId, index, voice, lang, seg.text, data);
-                    seg.durationMs = TtsEngine.mp3DurationMs(data.length);
-                    engine.adjustPlaybackTimes(segments, index,
-                            GoogleVoiceOverTranslationPatch.getLastSpokenIndex(),
-                            videoId, voice, lang);
+                    currentSegments.get(index).durationMs = TtsEngine.mp3DurationMs(data.length);
                 }
                 final int textSubstringLength = 30;
                 Logger.printDebug(() -> "prefetched TTS: " + videoId
-                        + " segment: " + index + "/" + segments.size() + " fetchTime: "
+                        + " segment: " + index + " fetchTime: "
                         + (System.currentTimeMillis() - start) + "ms text: "
                         + (seg.text.length() > textSubstringLength ? seg.text
                         .substring(0, textSubstringLength).concat("...") : seg.text));
