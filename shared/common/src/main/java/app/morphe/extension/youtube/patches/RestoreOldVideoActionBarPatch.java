@@ -6,6 +6,7 @@
  */
 package app.morphe.extension.youtube.patches;
 
+import app.morphe.extension.youtube.patches.components.ActionButtonsFilter.ActionButton;
 import app.morphe.extension.youtube.settings.PlayerActionButtonsSettings;
 import app.morphe.extension.youtube.settings.GeneralSettings;
 import app.morphe.extension.shared.settings.SettingValues;
@@ -584,6 +585,46 @@ public class RestoreOldVideoActionBarPatch {
         ButtonViewModel map(ButtonViewModel button, boolean toggled);
     }
 
+    private static boolean hideMenuItem(VideoActionBarItemContent item) {
+        if (item.hasSaveButton()) return ActionButton.PLAYLIST.shouldHide;
+        if (item.hasClipButton()) return ActionButton.CLIP.shouldHide;
+        return item.hasAccountLinkButton() && ActionButton.CONNECT.shouldHide;
+    }
+
+    // The More button has one shared Litho buffer. Filter its menu before YouTube
+    // binds it, keeping shownItems (the copies of the action bar buttons) intact.
+    private static VideoActionBarViewModel filterOverflow(VideoActionBarViewModel bar) {
+        if (PlayerActionButtonsSettings.hideActionButtonIndex.getValue()) return bar;
+
+        VideoActionBarViewModel.Builder result = null;
+        for (int i = bar.getActionsCount() - 1; i >= 0; i--) {
+            VideoActionBarItem action = bar.getActions(i);
+            VideoActionBarItemContent content = action.getContent();
+            if (!content.hasOverflow()) continue;
+
+            VideoActionBarOverflow menu = content.getOverflow();
+            VideoActionBarOverflow.Builder filtered = null;
+            boolean hasAction = false;
+            for (int j = menu.getMenuItemsCount() - 1; j >= 0; j--) {
+                VideoActionBarItemContent item = menu.getMenuItems(j);
+                if (hideMenuItem(item)) {
+                    if (filtered == null) filtered = menu.toBuilder();
+                    filtered.removeMenuItems(j);
+                } else if (!item.hasMenuHeader()) {
+                    hasAction = true;
+                }
+            }
+            if (filtered == null) continue;
+            if (result == null) result = bar.toBuilder();
+            if (hasAction) {
+                result.setActions(i, action.toBuilder().setContent(content.toBuilder().setOverflow(filtered)));
+            } else {
+                result.removeActions(i);
+            }
+        }
+        return result == null ? bar : result.build();
+    }
+
     /**
      * Buttons without an icon get the icon that the server sent for the same button,
      * or a fallback icon of the app.
@@ -601,7 +642,7 @@ public class RestoreOldVideoActionBarPatch {
             return button;
         });
 
-        return mapButtons(actionBar, (button, toggled) -> {
+        return mapButtons(filterOverflow(actionBar), (button, toggled) -> {
             String targetId = button.getTargetId();
             if (!button.getIconName().isEmpty() || targetId.isEmpty()) {
                 return button;
