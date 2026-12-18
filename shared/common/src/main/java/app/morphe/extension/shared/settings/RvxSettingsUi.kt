@@ -36,7 +36,7 @@ object RvxSettingsUi {
 
     @JvmStatic
     @Export
-    fun centerAbout(card: View, bundle: ReseamBundle, winterLogo: Int, winterHat: Int) {
+    fun centerAbout(card: View, bundle: ReseamBundle, ui: Ui, winterLight: Int, winterDark: Int, winterHat: Int) {
         if (!owns(bundle.name) || card !is LinearLayout) return
 
         val identity = card.getChildAt(0) as? LinearLayout ?: return
@@ -59,7 +59,7 @@ object RvxSettingsUi {
         brand.orientation = LinearLayout.VERTICAL
         brand.gravity = Gravity.CENTER_HORIZONTAL
         (brand.getChildAt(0) as? ImageView)?.apply {
-            RvxWinterStyle.bindLogo(this, bundle, winterLogo, winterHat)
+            RvxWinterStyle.bindLogo(this, bundle, ui.theme.dark, winterLight, winterDark, winterHat)
             scaleType = ImageView.ScaleType.FIT_CENTER
             (layoutParams as? LinearLayout.LayoutParams)?.apply {
                 width = (72 * card.resources.displayMetrics.density + 0.5f).toInt()

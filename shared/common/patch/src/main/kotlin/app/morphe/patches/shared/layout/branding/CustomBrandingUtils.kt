@@ -149,7 +149,12 @@ data class BrandingIcon(
     val hasAdaptiveLayers: Boolean,
     val hasMonochromeLayers: Boolean = hasAdaptiveLayers,
     val hasLauncherResource: Boolean = hasAdaptiveLayers,
-)
+    val hasCustomHeader: Boolean = true,
+    val systemVariants: SystemVariants? = null,
+) {
+    /** Existing adaptive presets referenced by one stable launcher alias. */
+    data class SystemVariants(val light: String, val dark: String)
+}
 
 /** Application-specific details shared by the YouTube and Music branding wrappers. */
 data class CustomBrandingConfig(
@@ -301,6 +306,9 @@ fun PatchRuntime.applyCustomBranding(
         }
     }
     copyDynamicBrandingResources(config)
+    config.icons.forEach { icon ->
+        icon.systemVariants?.let { addSystemIcon(config, icon.key, it) }
+    }
 
     val originalName = findOriginalAppName(config)
     addBrandingResources(config, originalName, customName, brandingIcon != null, defaultIcon)
@@ -660,17 +668,20 @@ private fun PatchRuntime.addCustomIconFallbacks(config: CustomBrandingConfig) {
 }
 
 /** Keeps a drawable resource ID for consumers that cannot resolve a mipmap directly. */
-private fun PatchRuntime.addBrandingDrawableFallback(name: String, reference: String) =
-    addResourceFile(
-        "drawable",
-        name,
-        "xml",
-        """<?xml version="1.0" encoding="utf-8"?>
-            <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-                <item android:drawable="$reference" />
-            </layer-list>
-        """.trimIndent().encodeToByteArray(),
-    )
+private fun PatchRuntime.addBrandingDrawableFallback(
+    name: String,
+    reference: String,
+    directory: String = "drawable",
+) = addResourceFile(
+    directory,
+    name,
+    "xml",
+    """<?xml version="1.0" encoding="utf-8"?>
+        <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item android:drawable="$reference" />
+        </layer-list>
+    """.trimIndent().encodeToByteArray(),
+)
 
 /**
  * Copies a complete custom animated-vector graph to stable names.
@@ -800,10 +811,50 @@ private fun PatchRuntime.copyAdaptiveLayers(
     )
 }
 
-private fun PatchRuntime.addAdaptiveIcon(name: String, background: String, foreground: String, monochrome: String?) {
+// Let Android resolve night mode even when the app process is stopped.
+// Both configurations share the exact artwork used by the manual presets.
+private fun PatchRuntime.addSystemIcon(
+    config: CustomBrandingConfig,
+    key: String,
+    variants: BrandingIcon.SystemVariants,
+) {
+    fun add(source: String, qualifier: String) {
+        val preset = config.icons.single { it.key == source && it.hasAdaptiveLayers }
+        val foreground = IconResource.ADAPTIVE_FOREGROUND.named(source)
+        addAdaptiveIcon(
+            IconResource.LAUNCHER.named(key),
+            IconResource.ADAPTIVE_BACKGROUND.named(source),
+            foreground,
+            IconResource.ADAPTIVE_MONOCHROME.named(source).takeIf { preset.hasMonochromeLayers },
+            "mipmap$qualifier-anydpi",
+        )
+        addBrandingDrawableFallback(
+            IconResource.NOTIFICATION.named(key),
+            "@drawable/${IconResource.NOTIFICATION.named(source)}",
+            "drawable$qualifier",
+        )
+        if (config.dynamicSplashResourceName != null) {
+            addBrandingDrawableFallback(
+                IconResource.SPLASH.named(key),
+                "@drawable/${IconResource.SPLASH.named(source)}",
+                "drawable$qualifier",
+            )
+        }
+    }
+    add(variants.light, "")
+    add(variants.dark, "-night")
+}
+
+private fun PatchRuntime.addAdaptiveIcon(
+    name: String,
+    background: String,
+    foreground: String,
+    monochrome: String?,
+    directory: String = "mipmap-anydpi",
+) {
     val monochromeLayer = monochrome?.let { "<monochrome android:drawable=\"@drawable/$it\" />" }.orEmpty()
     addResourceFile(
-        "mipmap-anydpi",
+        directory,
         name,
         "xml",
         """<?xml version="1.0" encoding="utf-8"?>
@@ -819,7 +870,7 @@ private fun PatchRuntime.addAdaptiveIcon(name: String, background: String, foreg
 /** Copies icon-specific header and splash resources to stable names consumed by the extension. */
 private fun PatchRuntime.copyDynamicBrandingResources(config: CustomBrandingConfig) {
     val dynamicHeaderIcons = config.icons.filter {
-        it.hasAdaptiveLayers && it.key != config.originalSettingsIconKey
+        it.hasAdaptiveLayers && it.hasCustomHeader && it.key != config.originalSettingsIconKey
     }
 
     dynamicHeaderIcons.forEach { icon ->
@@ -848,7 +899,7 @@ private fun PatchRuntime.copyDynamicBrandingResources(config: CustomBrandingConf
     }
 
     val splashResourceName = config.dynamicSplashResourceName ?: return
-    config.icons.forEach { icon ->
+    config.icons.filter { it.systemVariants == null }.forEach { icon ->
         val splashDirectory = "${config.resourceRoot}/branding/${icon.key}/splash"
         val animatedVector = bundledResourceOrNull(splashDirectory, "drawable/avd_anim.xml")
 

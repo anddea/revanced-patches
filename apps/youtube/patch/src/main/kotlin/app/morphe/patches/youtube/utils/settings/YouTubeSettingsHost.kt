@@ -5,7 +5,7 @@ import app.morphe.patches.shared.settings.installNewSettingsIndicator
 import app.morphe.patches.shared.settings.installRvxSettingsUi
 import app.morphe.patches.shared.settings.openSettingsFromPreferenceIntents
 import app.morphe.patches.shared.settings.rvxAbout
-import app.morphe.patches.shared.settings.rvxBrand
+import app.morphe.patches.shared.settings.youtubeBrand
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.settings.opensSettings
@@ -13,7 +13,7 @@ import app.reseam.patch.settings.settingsHost
 
 val youtubeSettings = settingsHost("youtube") {
     compatibleWith(COMPATIBILITY_YOUTUBE)
-    brand(rvxBrand)
+    brand(youtubeBrand)
     about(rvxAbout)
     settings(*YouTubeSettingsLayout.BASE)
     layout(*YOUTUBE_SETTINGS_ORDER)
