@@ -786,6 +786,7 @@ public final class PostImageDownloadPatch {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated // Still abstract in Drawable, including on API 36.
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
