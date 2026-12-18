@@ -7,6 +7,7 @@ public class Settings {
         public String value;
         Text(String value) { this.value = value; }
         public String get() { return value; }
+        public String getValue() { return value; }
     }
     public static final Text VOT_SOURCE_LANGUAGE = new Text("auto");
     public static final Text VOT_TARGET_LANGUAGE = new Text("ru");
@@ -27,6 +28,10 @@ public class Settings {
         public boolean get() {
             return value;
         }
+
+        public boolean getValue() { return value; }
+        public void setValue(boolean v) { save(v); }
+        public String getKey() { return key; }
 
         public void save(boolean v) {
             value = v;

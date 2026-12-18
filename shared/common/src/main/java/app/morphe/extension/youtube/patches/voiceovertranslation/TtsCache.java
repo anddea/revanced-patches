@@ -44,6 +44,7 @@ final class TtsCache {
     static synchronized void put(String videoId, int segmentIndex, String voice, String lang, String text, byte[] data) {
         if (TTS_ENGINE_SYSTEM.equals(voice)) return;
         cache.put(key(videoId, segmentIndex, voice, lang, text), data);
+        TtsCache.class.notifyAll();
     }
 
     static long getDuration(String videoId, int segmentIndex, String voice, String lang, String text) {
