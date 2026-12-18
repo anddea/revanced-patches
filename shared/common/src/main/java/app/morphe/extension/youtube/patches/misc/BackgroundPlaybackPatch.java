@@ -29,7 +29,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.shared.ShortsPlayerState;
+import app.morphe.extension.youtube.shared.RootView;
 import app.morphe.extension.youtube.shared.VideoState;
 import app.reseam.runtime.Export;
 
@@ -124,16 +124,11 @@ public class BackgroundPlaybackPatch {
     @Export
     public static boolean isBackgroundPlaybackAllowed(boolean original) {
         if (original) return true;
-        return ShortsPlayerState.getCurrent().isClosed() &&
-                // 1. Shorts background playback is enabled.
-                // 2. Autoplay in feed is turned on.
-                // 3. Play Shorts from feed.
-                // 4. Media controls appear in status bar.
-                // (For unpatched YouTube with Premium accounts, media controls do not appear in the status bar)
-                //
-                // This is just a visual bug and does not affect Shorts background play in any way.
-                // To fix this, just check PlayerType.
-                PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL;
+        // A feed preview must not create media controls in the status bar.
+        if (PlayerType.getCurrent() == PlayerType.INLINE_MINIMAL) return false;
+        // A regular video can be opened over Shorts. Only apply the Shorts preference
+        // while that player is actually in front.
+        return !RootView.isShortsActive() || isBackgroundShortsPlaybackAllowed(original);
     }
 
     /**
