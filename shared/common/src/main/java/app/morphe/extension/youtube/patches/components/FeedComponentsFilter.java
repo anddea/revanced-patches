@@ -586,7 +586,8 @@ public final class FeedComponentsFilter extends Filter {
         if (RootView.isPlayerActive()) {
             return hideHomeAndOthers
                     && !EngagementPanel.isDescription()
-                    && NavigationButton.getSelectedNavigationButton() != NavigationButton.LIBRARY;
+                    && (PlayerType.getCurrent().isMaximizedOrFullscreen()
+                    || NavigationButton.getSelectedNavigationButton() != NavigationButton.LIBRARY);
         }
 
         // Must check second, as search can be from any tab.
@@ -601,6 +602,8 @@ public final class FeedComponentsFilter extends Filter {
         if (StringUtils.equalsAny(currentBrowseId, BROWSE_ID_LIBRARY, BROWSE_ID_LIBRARY_PLAYLIST)) {
             return false;
         }
+        if (BROWSE_ID_HOME.equals(currentBrowseId)) return hideHomeAndOthers;
+        if (BROWSE_ID_SUBSCRIPTION.equals(currentBrowseId)) return hideSubscriptions;
         // The pages of the Explore menu show their videos in horizontal shelves, so hiding the shelves
         // left them empty (https://github.com/MorpheApp/morphe-patches/issues/1362).
         if (EXPLORE_PAGE_BROWSE_IDS.contains(currentBrowseId)
