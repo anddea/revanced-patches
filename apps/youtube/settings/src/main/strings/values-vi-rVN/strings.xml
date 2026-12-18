@@ -11,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">Hộp thoại tuỳ chỉnh được sử dụng</string>
     <string name="advanced_video_quality_menu_type_summary_off">"Trình đơn tuỳ chọn kiểu cũ được sử dụng"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"Hộp thoại tuỳ chỉnh được sử dụng"</string>
+    <string name="aislist_blocklist_cache">Cache danh sách ngăn chặn</string>
     <string name="aislist_blocklist_channels">Kênh trong ds chặn</string>
     <string name="aislist_hidden_all_time">Số video đã ẩn từ trước đến nay</string>
     <string name="aislist_hidden_day">Số video đã ẩn trong 24 giờ qua</string>
+    <string name="aislist_hide_count_home">Nhớ về nhà</string>
+    <string name="aislist_hide_count_search">Tìm kiếm số cache danh sách</string>
+    <string name="aislist_hides24h">Nhìn lại</string>
+    <string name="aislist_last_fetch_ms">Danh sách chờ lấy ms cuối</string>
     <string name="aislist_submit_flyout_menu">Thêm mục báo cáo vào menu video</string>
     <string name="aislist_submit_flyout_menu_summary">Thêm một mục vào menu video để báo cáo kênh của video lên AiSList</string>
     <string name="aislist_submit_username">Tên người gửi</string>
     <string name="aislist_submit_username_summary">Tên được hiển thị bên cạnh các báo cáo của bạn trên bảng xếp hạng công khai của AiSList. Không thể báo cáo khi trường này trống</string>
+    <string name="aislist_warnlist_cache">Cache danh sách cảnh báo</string>
     <string name="aislist_warnlist_channels">Kênh trong ds cảnh báo</string>
     <string name="alt_thumbnail_stills_about">Hình thu nhỏ tự động</string>
     <string name="alt_thumbnail_stills_about_summary">Chụp tĩnh là lấy từ đầu/giữa/cuối của mỗi video. Những hình ảnh này được dựng sẵn trong Youtube và không dùng API bên ngoài</string>
+    <string name="always_repeat">Luôn lặp lại</string>
+    <string name="always_repeat_pause">Luôn lặp lại nghỉ ngơi</string>
     <string name="animation_type">Hoạt ảnh chạm 2 lần</string>
     <string name="animation_type_heart">Trái tim</string>
     <string name="animation_type_heart_tint">Trái tim (Đỏ)</string>
@@ -53,6 +61,7 @@ Nhấn và giữ để chuyển loại thông tin cần thêm vào"</string>
     <string name="auto_captions_style">Tự động hiển thị phụ đề</string>
     <string name="auto_captions_style_both_disabled">Không bao giờ hiện</string>
     <string name="auto_captions_style_both_enabled">Luôn hiển thị</string>
+    <string name="auto_captions_style_migrated">Auto caption style di chuyển</string>
     <string name="auto_captions_style_with_volume_only">Hiển thị khi bật tiếng</string>
     <string name="auto_captions_style_without_volume_only">Hiển thị khi tắt tiếng</string>
     <string name="auto_pause_on_lock">Tạm dừng khi khóa thiết bị</string>
@@ -83,6 +92,7 @@ Nhấn và giữ để chuyển loại thông tin cần thêm vào"</string>
     <string name="change_form_factor_small">Điện thoại</string>
     <string name="change_form_factor_small_width_dp">Máy tính bảng</string>
     <string name="change_form_factor_unknown">Không xác định</string>
+    <string name="change_form_factor_wearable">Dùng thiết bị</string>
     <string name="change_player_flyout_menu_toggle">Đổi kiểu bật/tắt tuỳ chọn</string>
     <string name="change_player_flyout_menu_toggle_summary">Đang sử dụng kiểu bật/tắt tuỳ chọn dạng văn bản</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Đang sử dụng kiểu bật/tắt tuỳ chọn dạng công tắc"</string>
@@ -131,6 +141,8 @@ Hạn chế: Nút Quay lại trên thanh công cụ có thể không hoạt đ�
     <string name="change_youtube_header_summary">Tiêu đề Premium được áp dụng</string>
     <string name="change_youtube_header_summary_off">"Tiêu đề YouTube mặc định được áp dụng"</string>
     <string name="change_youtube_header_summary_on">"Tiêu đề Premium được áp dụng"</string>
+    <string name="clear_cache_on_startup">Xoá bộ nhớ tạm khi khởi động</string>
+    <string name="clear_cache_on_startup_summary">Xóa các tệp ứng dụng tạm thời một lần mỗi lần khởi động lạnh. Có thể giúp đỡ với DRM vấn đề phát lại. Tác dụng khi khởi động lạnh tiếp theo và có thể làm chậm khởi động</string>
     <string name="codecs">Codec video</string>
     <string name="codecs_summary">Các codec mới hơn mang lại chất lượng tốt hơn và độ phân giải cao hơn, nhưng các thiết bị Truyền cũ hơn có thể không phát được</string>
     <string name="copy_comments">Sao chép bình luận</string>
@@ -192,6 +204,7 @@ Video được yêu cầu bằng một tiền tố ngắn của ID video đã b�
     <string name="dearrow_connection_toast_summary_on">"Thông báo ngắn sẽ hiện nếu DeArrow không khả dụng"</string>
     <string name="dearrow_guidelines">Hướng dẫn</string>
     <string name="dearrow_guidelines_summary">Hướng dẫn bao gồm các quy tắc và mẹo để gửi và bình chọn cho tiêu đề và hình thu nhỏ</string>
+    <string name="dearrow_seen_guidelines">Các hướng dẫn được xem xét</string>
     <string name="dearrow_thumbnail_home">Dành cho thẻ Trang chủ</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow &amp; Hình thu nhỏ gốc</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow &amp; Chụp tĩnh</string>
@@ -255,10 +268,25 @@ Video được yêu cầu bằng một tiền tố ngắn của ID video đã b�
     <string name="deprecated_restore_old_video_action_bar_summary">"Khắc phục lỗi không thể ẩn các nút hành động video
 
 Hạn chế: Trở về lớp phủ \'Xem thêm video\' kiểu cũ"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">Nút nhạc youtube đã bị bỏ qua</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">Tên gói nhạc youtube bên thứ ba đã bị giảm giá</string>
+    <string name="deprecated_sb_category_filler_opacity">Độ mờ của bộ lấp phân loại sb đã bị bỏ qua</string>
+    <string name="deprecated_sb_category_highlight_opacity">Độ mờ nhạt tô sáng phân loại sb đã lỗi thời</string>
+    <string name="deprecated_sb_category_hook_opacity">Độ mờ của móc danh mục sb đã lỗi thời</string>
+    <string name="deprecated_sb_category_interaction_opacity">Độ mờ tương tác phân loại sb đã lỗi thời</string>
+    <string name="deprecated_sb_category_intro_opacity">Độ mờ giới thiệu danh mục sb đã lỗi thời</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">Nhạc loại sb giảm đi không rõ ràng</string>
+    <string name="deprecated_sb_category_outro_opacity">Độ mờ của phần cuối của danh mục sb đã bị bỏ qua</string>
+    <string name="deprecated_sb_category_preview_opacity">Độ mờ xem trước phân loại sb đã lỗi thời</string>
+    <string name="deprecated_sb_category_self_promo_opacity">Đã bỏ qua độ mờ tự động của danh mục sb</string>
+    <string name="deprecated_sb_category_sponsor_opacity">Độ mờ của nhà tài trợ danh mục sb đã bị bỏ qua</string>
+    <string name="deprecated_swipe_overlay_rect_size">Kích thước đường thẳng của lớp phủ xoay giảm</string>
     <string name="deprecated_tablet_layout_in_player">Bật bố cục máy tính bảng trong trình phát</string>
     <string name="deprecated_tablet_layout_in_player_summary">"Khôi phục bố cục trình phát cũ
 
 Hạn chế: Nếu tùy chọn \"Khôi phục thanh thao tác video cũ\" bị tắt, lớp phủ \"Thêm video\" có thể không xuất hiện"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">Không còn dùng nữa, xem sau ẩn thanh bổ sung</string>
+    <string name="deprecated_watch_later_wide_drag_handles">Đồng hồ bị suy giảm sau đó cầm kéo rộng</string>
     <string name="disable_ambient_mode">Tắt chế độ môi trường xung quanh</string>
     <string name="disable_ambient_mode_in_fullscreen">Tắt chế độ môi trường xung quanh khi toàn màn hình</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">Chế độ môi trường xung quanh đã tắt ở chế độ toàn màn hình</string>
@@ -410,6 +438,9 @@ Chi tiết:
 • Codec VP9 vẫn được sử dụng cho video HDR"</string>
     <string name="disable_vp9_codec_summary_off">"Codec VP9 được kích hoạt"</string>
     <string name="disable_vp9_codec_summary_on">"Codec VP9 đã bị vô hiệu hóa\n\nChi tiết:\n• Độ phân giải tối đa lúc này là 1080p\n• Phát video sẽ sử dụng nhiều dữ liệu di động hơn so với VP9\n• Codec VP9 vẫn được sử dụng cho video HDR"</string>
+    <string name="double_back_to_close_timeout">Lần hai trở lại để đóng thời gian</string>
+    <string name="double_tap_seek_backward">Nhấn hai lần để tìm lại</string>
+    <string name="double_tap_seek_forward">Nhấp hai lần để tìm về phía trước</string>
     <string name="download_force4k">Bắt buộc khả dụng tải xuống 4K</string>
     <string name="download_force4k_summary">Cung cấp tùy chọn tải xuống 1440p và 4K ngay cả khi YouTube quyết định thiết bị này không thể phát được</string>
     <string name="dual_captions_enabled">Phụ đề song ngữ</string>
@@ -530,6 +561,7 @@ Thẻ Bạn → Xem kênh → Trình đơn → Cài đặt"</string>
     <string name="feed_download_flyout_button_summary">Thêm mục tải xuống vào menu của các video trong feed chưa có mục này</string>
     <string name="feed_long_press_menu">Chạm và giữ để mở menu video</string>
     <string name="feed_long_press_menu_summary">Chạm và giữ ở bất kỳ đâu trên video nguồn sẽ mở menu của video đó</string>
+    <string name="feed_menu_button_description">Mô tả nút menu cấp dữ liệu</string>
     <string name="feed_watch_later_button">Hiển thị nút Xem sau trên hình thu nhỏ</string>
     <string name="feed_watch_later_button_summary">Nút Xem sau được hiển thị trên hình thu nhỏ của các video trong nguồn cấp dữ liệu, với dấu kiểm nếu video đã được lưu. Nhấn vào nút này để lưu hoặc xóa video, và nhấn giữ để mở Lưu vào danh sách phát</string>
     <string name="fix_hype_button_icon">Sữa lỗi nút Khuấy động</string>
@@ -548,6 +580,7 @@ Hạn chế: Đôi khi lớp phủ vuốt hiển thị trước khi chuyển san
     <string name="fix_transcript_summary">Có sẵn bản chép lời</string>
     <string name="fix_transcript_summary_off">"Không có bản chép lời do lỗi kiểm tra điều kiện trước"</string>
     <string name="fix_transcript_summary_on">"Có sẵn bản chép lời"</string>
+    <string name="force_avc_codec">Buộc mã hóa AVC</string>
     <string name="force_hdr_video">Ép phát video HDR</string>
     <string name="force_hdr_video_summary">Buộc ứng dụng nhận diện thiết bị hỗ trợ HDR</string>
     <string name="fullscreen_large_seekbar">Phóng to thanh tiến trình khi bật toàn màn hình</string>
@@ -561,8 +594,12 @@ Hạn chế: Đôi khi lớp phủ vuốt hiển thị trước khi chuyển san
     <string name="fullscreen_video_scale_zoom">Thu phóng (cắt để lấp đầy)</string>
     <string name="gemini_api_key">Khoá API Gemini</string>
     <string name="gemini_api_key_summary">"Tạo khoá API tại https://aistudio.google.com/apikey"</string>
+    <string name="gemini_google_search">Địa điểm với Google Tìm kiếm</string>
+    <string name="gemini_google_search_summary">Hãy để Gemini tìm kiếm trên web cho các bản tóm tắt và câu trả lời trò chuyện, với các liên kết nguồn. Gemini 3 Tìm kiếm cần phải trả tiền Gemini API truy cập với số lượng có sẵn. Google kế hoạch đăng ký AI không bao gồm truy cập trả API, hóa đơn API là riêng biệt. Các khoản phí bổ sung API có thể áp dụng</string>
     <string name="gemini_highlight_words">Làm nổi bật các từ được nói ra</string>
     <string name="gemini_highlight_words_summary">Làm nổi bật từng từ được nói trong phụ đề video</string>
+    <string name="gemini_models">Mô hình thủy triều</string>
+    <string name="gemini_models_summary">Nhập một ID mô hình mỗi dòng, theo thứ tự ngược lại. Tất cả các khóa API được thử nghiệm cho mỗi mô hình trước khi chuyển sang mô hình tiếp theo. Để trống để sử dụng các dòng tiền mặc định, hoặc sử dụng Reset để khôi phục nó</string>
     <string name="gemini_settings_search">Cài đặt tìm kiếm với Gemini</string>
     <string name="gemini_settings_search_summary">Gemini được sử dụng khi tính năng tìm kiếm trong các thiết lập cục bộ không tìm thấy kết quả nào</string>
     <string name="gemini_settings_search_summary_off">"Gemini không được sử dụng để tìm kiếm trong phần cài đặt"</string>
@@ -572,11 +609,13 @@ Hạn chế: Đôi khi lớp phủ vuốt hiển thị trước khi chuyển san
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"microG không có quyền chạy nền\n\nHãy làm theo hướng dẫn \"Don\'t kill my app\" dành cho điện thoại của bạn và áp dụng các bước đó cho cài đặt microG\n\nĐiều này cần thiết để ứng dụng hoạt động"</string>
     <string name="gms_core_dialog_open_website_text">"Mở trang web"</string>
     <string name="gms_core_offline_account_login_error">"Nếu gần đây bạn đã cập nhật thông tin tài khoản của mình, hãy gỡ và cài lại GmsCore"</string>
+    <string name="google_vot_auto_translate">Tự động dịch video</string>
     <string name="google_vot_auto_translate_summary">Tính năng dịch của Google tự động bắt đầu đối với mỗi video</string>
     <string name="google_vot_auto_translate_summary_off">"Nhấn nút dịch để bắt đầu sử dụng tính năng dịch của Google"</string>
     <string name="google_vot_auto_translate_summary_on">"Tính năng dịch của Google tự động bắt đầu đối với mỗi video"</string>
     <string name="google_vot_caption_language">Ngôn ngữ</string>
     <string name="google_vot_enabled">Dịch giọng nói</string>
+    <string name="google_vot_hide_export_warning">Google cảnh báo xuất khẩu</string>
     <string name="google_vot_max_speech_rate">Tốc độ đọc tối đa</string>
     <string name="google_vot_max_speech_rate_summary">Hệ số tốc độ tối đa khi điều chỉnh giọng nói để khớp thời lượng phụ đề</string>
     <string name="google_vot_mymemory_email">Email MyMemory</string>
@@ -585,9 +624,19 @@ Hạn chế: Đôi khi lớp phủ vuốt hiển thị trước khi chuyển san
     <string name="google_vot_openrouter_api_key_summary">Khóa API OpenRouter của bạn. Tạo khóa tại OpenRouter.ai &gt; Workspace &gt; API Keys</string>
     <string name="google_vot_openrouter_model">Mô hình OpenRouter</string>
     <string name="google_vot_openrouter_model_dialog">Mô hình OpenRouter</string>
+    <string name="google_vot_original_audio_volume">Google phiếu âm thanh gốc</string>
     <string name="google_vot_original_audio_volume_summary">Âm lượng của âm thanh gốc trên YouTube khi bản dịch đang phát</string>
+    <string name="google_vot_pause_while_preparing">Hỗng đoạn video trong khi chuẩn bị dịch</string>
+    <string name="google_vot_pause_while_preparing_summary">Video dừng lại khi yêu cầu dịch và tiếp tục khi âm thanh được dịch sẵn sàng</string>
+    <string name="google_vot_pause_while_preparing_summary_off">"Video tiếp tục phát trong khi dịch thuật được chuẩn bị"</string>
+    <string name="google_vot_pause_while_preparing_summary_on">"Video dừng lại khi yêu cầu dịch và tiếp tục khi âm thanh được dịch sẵn sàng"</string>
+    <string name="google_vot_session_enabled">Google cuộc bầu cử được kích hoạt</string>
+    <string name="google_vot_show_http_error_dialog">Vote hiển thị lỗi đường thoại http Google</string>
     <string name="google_vot_translation_service">Dịch vụ dịch thuật</string>
+    <string name="google_vot_translation_volume">Google số lượng dịch</string>
     <string name="google_vot_translation_volume_summary">Âm lượng của giọng lồng tiếng bản dịch</string>
+    <string name="google_vot_tts_voice_type">Tiểu giọng nói Google</string>
+    <string name="google_vot_use_native_tts">Google sử dụng tiếng Việt</string>
     <string name="gradient_seekbar_positions">Vị trí màu nhấn trong thanh tiến trình</string>
     <string name="gradient_seekbar_positions_summary">Nhập vị trí bắt đầu và kết thúc của màu nhấn nằm trong khoảng từ 0 đến 1 và được phân tách bằng dấu phẩy</string>
     <string name="hide_account_menu">Bật bộ lọc menu trong thẻ Thư viện / Bạn ở dưới cùng</string>
@@ -735,6 +784,10 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
     <string name="hide_comments_carousel">Bật bộ lọc bình luận</string>
     <string name="hide_comments_carousel_filter_strings">Cài đặt bộ lọc</string>
     <string name="hide_comments_carousel_filter_strings_summary">Nhập tên mục bình luận mà bạn muốn lọc, mỗi dòng một mục</string>
+    <string name="hide_comments_carousel_filter_type">Commentary loại bộ lọc carousel</string>
+    <string name="hide_comments_carousel_filter_type_summary">Trình nếu có chứa.\n\nNhập cộng đồng để che giấu mọi carousel có tiêu đề chứa văn bản đó. Sự phù hợp là rất nhạy cảm. Không cần thẻ hoang dã</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"Trình nếu phù hợp.\n\nNhập tiêu đề đầy đủ của vòng quay để ẩn nó"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"Trình nếu có chứa.\n\nNhập cộng đồng để che giấu mọi carousel có tiêu đề chứa văn bản đó. Sự phù hợp là rất nhạy cảm. Không cần thẻ hoang dã"</string>
     <string name="hide_comments_create_a_short_button">Ẩn nút \"Tạo video ngắn\"</string>
     <string name="hide_comments_create_a_short_button_summary">Nút Tạo video ngắn đã bị ẩn</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Nút Tạo video ngắn được hiển thị"</string>
@@ -743,6 +796,10 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Biểu tượng cảm xúc và nút dấu thời gian đã ẩn</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Biểu tượng cảm xúc và nút dấu thời gian được hiển thị"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Biểu tượng cảm xúc và nút dấu thời gian đã ẩn"</string>
+    <string name="hide_comments_gifs_and_images">Cất giấu GIF và hình ảnh trong bình luận</string>
+    <string name="hide_comments_gifs_and_images_summary">GIF và hình ảnh trong bình luận và câu trả lời được ẩn</string>
+    <string name="hide_comments_gifs_and_images_summary_off">GIF và hình ảnh trong các bình luận và câu trả lời được hiển thị</string>
+    <string name="hide_comments_gifs_and_images_summary_on">GIF và hình ảnh trong bình luận và câu trả lời được ẩn</string>
     <string name="hide_comments_highlighted_search_links">Ẩn bình luận chữ xanh</string>
     <string name="hide_comments_highlighted_search_links_summary">"Các bình luận chữ xanh đã ẩn
 
@@ -1052,6 +1109,7 @@ Từ khóa có thể là bất kỳ văn bản nào hiển thị trong tiêu đ�
     <string name="hide_navigation_bar_summary_on">"Thanh điều hướng đang ẩn"</string>
     <string name="hide_navigation_create_button">Ẩn nút Tạo</string>
     <string name="hide_navigation_create_button_summary">Nút Tạo đã ẩn</string>
+    <string name="hide_navigation_explore_button">Hình ẩn nút điều hướng</string>
     <string name="hide_navigation_home_button">Ẩn nút Trang chủ</string>
     <string name="hide_navigation_home_button_summary">Nút Trang chủ đã ẩn</string>
     <string name="hide_navigation_label">Ẩn tên thẻ</string>
@@ -1100,6 +1158,7 @@ Từ khóa có thể là bất kỳ văn bản nào hiển thị trong tiêu đ�
     <string name="hide_player_control_buttons_background_summary">Nền điều khiển trình phát bị ẩn</string>
     <string name="hide_player_control_buttons_background_summary_off">"Nền điều khiển trình phát được hiện"</string>
     <string name="hide_player_control_buttons_background_summary_on">"Nền điều khiển trình phát bị ẩn"</string>
+    <string name="hide_player_flyout_menu_additional_settings">Ẩn các thiết lập bổ sung của trình đơn nhảy của người chơi</string>
     <string name="hide_player_flyout_menu_ambient">Ẩn mục Chế độ môi trường xung quanh</string>
     <string name="hide_player_flyout_menu_ambient_summary">Mục Chế độ môi trường xung quanh đã ẩn</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"Mục Chế độ môi trường xung quanh được hiển thị"</string>
@@ -1210,7 +1269,10 @@ Hạn chế: Toàn bộ nút trên lớp phủ có thể bị ẩn sau khi video
     <string name="hide_post_like_dislike_buttons">Ẩn nút Thích và Không thích</string>
     <string name="hide_post_share_button">Ẩn nút Chia sẻ</string>
     <string name="hide_post_share_button_summary">Nút tải xuống hình ảnh của bài viết được vẽ cạnh nút Chia sẻ, vì vậy nó cũng bị ẩn</string>
+    <string name="hide_posts_menu">Menu ẩn bài</string>
     <string name="hide_preview_comment">Ẩn phần Xem trước bình luận</string>
+    <string name="hide_preview_comment_new_method">Hình trước ẩn bình luận phương pháp mới</string>
+    <string name="hide_preview_comment_old_method">Hình trước ẩn bình luận phương pháp cũ</string>
     <string name="hide_preview_comment_summary">Phần Xem trước bình luận đã ẩn</string>
     <string name="hide_preview_comment_summary_off">"Phần Xem trước bình luận được hiển thị"</string>
     <string name="hide_preview_comment_summary_on">"Phần Xem trước bình luận đã ẩn"</string>
@@ -1382,6 +1444,8 @@ Chi tiết: Cài đặt này dường như đã bị máy chủ loại bỏ. Tha
     <string name="hide_shorts_join_button_summary">Nút tham gia đã ẩn</string>
     <string name="hide_shorts_join_button_summary_off">"Nút tham gia được hiển thị"</string>
     <string name="hide_shorts_join_button_summary_on">"Nút tham gia đã ẩn"</string>
+    <string name="hide_shorts_lens_button">Ẩn nút thấu kính</string>
+    <string name="hide_shorts_lens_button_summary">Ẩn nút Chụp khi một hình ảnh ngắn bị tạm dừng</string>
     <string name="hide_shorts_like_button">Ẩn tên nút Like</string>
     <string name="hide_shorts_like_button_summary">Nút Like bị ẩn</string>
     <string name="hide_shorts_like_button_summary_off">"Nút Like được hiển thị"</string>
@@ -1594,6 +1658,8 @@ Hạn chế: Tiêu đề chính thức trong kết quả tìm kiếm cũng sẽ 
     <string name="hide_toolbar_create_button_summary">Nút Tạo đã ẩn</string>
     <string name="hide_toolbar_create_button_summary_off">"Nút Tạo được hiển thị"</string>
     <string name="hide_toolbar_create_button_summary_on">"Nút Tạo đã ẩn"</string>
+    <string name="hide_toolbar_messages_button">Bấm ẩn thông điệp</string>
+    <string name="hide_toolbar_messages_button_summary">Cất dấu nút Thông điệp từ thanh công cụ khi YouTube hiển thị nó</string>
     <string name="hide_toolbar_notification_button">Ẩn nút Thông báo</string>
     <string name="hide_toolbar_notification_button_summary">Nút Thông báo đã ẩn</string>
     <string name="hide_toolbar_notification_button_summary_off">"Nút Thông báo được hiển thị"</string>
@@ -1684,11 +1750,14 @@ Hạn chế: Không nhấn được vào YouTube Doodles"</string>
     <string name="hide_zoom_overlay_summary_on">"Lớp phủ khi chụm để thu phóng đã ẩn"</string>
     <string name="icon_custom">Tùy chỉnh</string>
     <string name="icon_default">Nguyên bản</string>
+    <string name="in_app_downloader">Tải xuống tích hợp</string>
     <string name="in_app_downloader_summary">"Các nút tải xuống video sẽ thực hiện tải thông qua trình tải xuống tích hợp sẵn và lưu tệp vào thư mục Movies/RVX
 
 Tùy chọn chọn chất lượng sẽ hiển thị mỗi khi thực hiện tải xuống"</string>
     <string name="in_app_downloader_summary_off">"Các nút tải xuống video sử dụng trình tải xuống bên ngoài của bạn"</string>
     <string name="in_app_downloader_summary_on">"Các nút tải xuống video sẽ thực hiện tải thông qua trình tải xuống tích hợp sẵn và lưu tệp vào thư mục Movies/RVX\n\nTùy chọn chọn chất lượng sẽ hiển thị mỗi khi thực hiện tải xuống"</string>
+    <string name="innertube_cold_config_data">Dữ liệu cấu hình lạnh trong ống</string>
+    <string name="innertube_cold_hash_data">Dữ liệu băm lạnh Innertube</string>
     <string name="invert_snack_bar_theme">Đảo ngược chủ đề</string>
     <string name="invert_snack_bar_theme_summary">Chủ đề của thanh thông báo nhanh đã được đảo ngược</string>
     <string name="invert_snack_bar_theme_summary_off">"Chủ đề của thanh thông báo nhanh như mặc định"</string>
@@ -1710,6 +1779,7 @@ Tùy chọn chọn chất lượng sẽ hiển thị mỗi khi thực hiện t�
     <string name="language_ko">Tiếng Hàn\n<small>한국어</small></string>
     <string name="language_ru">Tiếng Nga\n<small>Русский</small></string>
     <string name="language_zh">Tiếng Trung\n<small>中文</small></string>
+    <string name="light_theme">Chủ đề ánh sáng</string>
     <string name="light_theme_custom_color">Tùy chỉnh cho giao diện sáng</string>
     <string name="light_theme_custom_color_summary">Màu sắc chủ đề tối tùy chỉnh</string>
     <string name="live_chat_translate">Dịch trò chuyện trực tiếp</string>
@@ -1735,6 +1805,9 @@ Tùy chọn chọn chất lượng sẽ hiển thị mỗi khi thực hiện t�
     <string name="live_chat_translate_summary">Dịch các tin nhắn trò chuyện trực tiếp và phát lại trò chuyện trực tiếp khi chúng xuất hiện trên màn hình</string>
     <string name="live_chat_translate_use_color">Màu văn bản dịch tùy chỉnh</string>
     <string name="live_chat_translate_use_color_summary">Áp dụng màu tùy chỉnh cho văn bản dịch</string>
+    <string name="mark_downloads_as_watched">Tải xuống dấu như xem</string>
+    <string name="mark_downloads_as_watched_summary_off">Các video tải xuống không được thêm vào lịch sử xem của bạn</string>
+    <string name="mark_downloads_as_watched_summary_on">"Một video được thêm vào lịch sử xem của bạn YouTube khi tải xuống được lưu. Không được thực hiện khi đăng ký ra, trong chế độ ẩn danh, trong chế biến Phù thủy hoặc trong khi lịch sử xem bị chặn"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Dừng phát khi vuốt ngang</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">Quá trình phát tạm dừng khi trình phát thu nhỏ được kéo ra khỏi màn hình</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"Quá trình phát vẫn tiếp tục khi trình phát thu nhỏ được kéo ra khỏi màn hình"</string>
@@ -1757,6 +1830,8 @@ Trình phát thu nhỏ có thể được kéo đến bất kỳ góc nào trên
     <string name="miniplayer_drag_and_drop_summary_off">"Kéo và thả đã tắt"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"Kéo và thả được bật\n\nTrình phát thu nhỏ có thể được kéo đến bất kỳ góc nào trên màn hình"</string>
     <string name="miniplayer_glass">Trình phát thu nhỏ dạng kính</string>
+    <string name="miniplayer_glass_bottom_spacing">Trải chân máy chơi kính nhỏ</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">Đặt khoảng cách dưới máy chơi nhỏ thủy tinh</string>
     <string name="miniplayer_glass_summary">Hiển thị trình phát thu nhỏ dưới dạng kính mờ với các góc bo tròn, giống như thanh điều hướng kính. Yêu cầu thanh điều hướng kính</string>
     <string name="miniplayer_hide_overlay_buttons">Ẩn nút lớp phủ</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"Các nút đã bị ẩn
@@ -1790,17 +1865,23 @@ Trình phát thu nhỏ có thể được kéo vào rìa bên trái hoặc phả
     <string name="miniplayer_type_disabled">Tắt</string>
     <string name="miniplayer_type_minimal">Tối giản</string>
     <string name="miniplayer_type_minimal_2">Tối giản 2</string>
+    <string name="miniplayer_type_minimal_bar">Dấu ít nhất</string>
+    <string name="miniplayer_type_minimal_bar_2">Đường tối thiểu 2</string>
     <string name="miniplayer_type_modern_1">Hiện đại 1</string>
     <string name="miniplayer_type_modern_2">Hiện đại 2</string>
     <string name="miniplayer_type_modern_3">Hiện đại 3</string>
     <string name="miniplayer_type_modern_4">Hiện đại 4</string>
+    <string name="miniplayer_type_modern_5">Tương đương 5</string>
     <string name="miniplayer_type_phone">Điện thoại</string>
     <string name="miniplayer_type_tablet">Màn hình ô tô</string>
     <string name="miniplayer_width_dip">Kích thước mặc định</string>
     <string name="miniplayer_width_dip_summary">Đặt kích thước ban đầu của màn hình, tính bằng pixel</string>
+    <string name="native_downloads">Các tải xuống bản địa</string>
+    <string name="native_downloads_summary">Bảo lưu video và danh sách phát bằng cách tải xuống YouTube. Thiết lập để sử dụng trình tải xuống được cấu hình</string>
     <string name="navigation_bar_animations">Bật hiệu ứng thanh điều hướng</string>
     <string name="navigation_bar_animations_summary">Tạo hoạt ảnh khi chuyển tab</string>
     <string name="navigation_bar_glass">Bật thanh điều hướng dạng kính</string>
+    <string name="navigation_bar_glass_bottom_spacing">Khoảng cách đáy</string>
     <string name="navigation_bar_glass_button_spacing">Khoảng cách nút</string>
     <string name="navigation_bar_glass_edge">Cạnh thanh điều hướng dạng kính</string>
     <string name="navigation_bar_glass_edge_summary">Vẽ cạnh sáng xung quanh thanh điều hướng dạng kính</string>
@@ -1813,8 +1894,10 @@ Trình phát thu nhỏ có thể được kéo vào rìa bên trái hoặc phả
     <string name="navigation_bar_glass_size_summary">Điều chỉnh chiều cao, chiều rộng và khoảng cách nút của thanh điều hướng dạng kính, kèm theo bản xem trước. Các nút không vừa với chiều rộng của màn hình sẽ bị ẩn</string>
     <string name="navigation_bar_glass_summary">Hiển thị thanh điều hướng dưới dạng một viên nang mờ, bo góc và nổi. Không khả dụng với kiểu thanh điều hướng Đục</string>
     <string name="navigation_bar_glass_width">Chiều rộng tối đa</string>
+    <string name="navigation_bar_order">Giá trị lệnh thanh điều hướng</string>
     <string name="navigation_bar_order_dialog">Thứ tự thanh điều hướng</string>
     <string name="navigation_bar_order_dialog_summary">Kéo các mục điều hướng vào đúng thứ tự hiển thị mong muốn</string>
+    <string name="navigation_bar_order_summary">Trật tự lưu của các mục thanh điều hướng, như một danh sách phân biệt bằng dấu ngoặc. Các mục thanh điều hướng chỉnh sửa nó</string>
     <string name="navigation_bar_style">Kiểu thanh điều hướng</string>
     <string name="navigation_bar_style_default">Mặc định</string>
     <string name="navigation_bar_style_opaque">Đục</string>
@@ -1822,6 +1905,52 @@ Trình phát thu nhỏ có thể được kéo vào rìa bên trái hoặc phả
     <string name="navigation_bar_style_transparent">Trong suốt</string>
     <string name="notification_dot_color">Màu sắc chấm thông báo</string>
     <string name="notification_dot_color_summary">Thay đổi màu sắc của các chấm thông báo</string>
+    <string name="offline_aspect_mode">Tỷ lệ tính năng của người chơi ngoại tuyến</string>
+    <string name="offline_audio_aac">M4A Âm thanh</string>
+    <string name="offline_audio_aac_summary_off">Các tải xuống M4A chỉ âm thanh được ẩn</string>
+    <string name="offline_audio_aac_summary_on">Chỉ có âm thanh M4A (AAC) tải xuống được cung cấp</string>
+    <string name="offline_audio_folder">Dữ liệu âm thanh</string>
+    <string name="offline_audio_folder_summary">Thư mục bên trong Âm nhạc cho âm thanh tải về</string>
+    <string name="offline_audio_opus">Opus Âm thanh</string>
+    <string name="offline_audio_opus_summary_off">Chỉ có Opus tải xuống âm thanh được ẩn</string>
+    <string name="offline_audio_opus_summary_on">Chỉ có Opus bản tải xuống được cung cấp</string>
+    <string name="offline_codec_av1">AV1 Video</string>
+    <string name="offline_codec_av1_summary_off">AV1 phẩm chất được giấu</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) chất lượng được cung cấp</string>
+    <string name="offline_codec_h264">H.264 Video</string>
+    <string name="offline_codec_h264_summary_off">H.264 phẩm chất được giấu</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) chất lượng được cung cấp</string>
+    <string name="offline_codec_vp9">VP9 Video</string>
+    <string name="offline_codec_vp9_summary_off">VP9 phẩm chất được giấu</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) chất lượng được cung cấp</string>
+    <string name="offline_file_name_video_id">Gồm ID video trong tên tập tin</string>
+    <string name="offline_file_name_video_id_summary_off">"Các file được đặt tên như tiêu đề. Một số được thêm vào khi tên đó được lấy"</string>
+    <string name="offline_file_name_video_id_summary_on">"Các tệp được đặt tên như Title [videoId]"</string>
+    <string name="offline_library_sort">Tiêu đề</string>
+    <string name="offline_max_height">Chất lượng cao nhất</string>
+    <string name="offline_min_height">Chất lượng thấp nhất</string>
+    <string name="offline_remaining_time">Khán giả thời gian còn lại</string>
+    <string name="offline_save_thumbnail">Cung cấp hình ảnh nhỏ với các tải xuống</string>
+    <string name="offline_save_thumbnail_summary_off">Chỉ có video hoặc âm thanh được tải xuống được lưu</string>
+    <string name="offline_save_thumbnail_summary_on">Mỗi tải xuống cũng lưu hình ảnh nhỏ của video vào thư mục hình ảnh nhỏ</string>
+    <string name="offline_show_format_ids">Khải thị ID định dạng</string>
+    <string name="offline_show_format_ids_summary_off">Các dạng dạng ID bị ẩn</string>
+    <string name="offline_show_format_ids_summary_on">Bộ chọn chất lượng hiển thị ID định dạng của mỗi dòng</string>
+    <string name="offline_show_option_icons">Hiển thị biểu tượng tùy chọn tải xuống</string>
+    <string name="offline_show_option_icons_summary">Hiển thị biểu tượng bên cạnh các tùy chọn của trình tải nội dung: phụ đề, SponsorBlock, ngôn ngữ âm thanh và giọng nói</string>
+    <string name="offline_sponsorblock_include">Bao gồm SponsorBlock</string>
+    <string name="offline_subtitles_format">Phương thức phụ đề</string>
+    <string name="offline_subtitles_include">Bao gồm phụ đề</string>
+    <string name="offline_subtitles_languages">Ngôn ngữ phụ đề</string>
+    <string name="offline_subtitles_style">Phong cách phụ đề</string>
+    <string name="offline_thumbnail_folder">Dữ liệu ảnh nhỏ</string>
+    <string name="offline_thumbnail_folder_summary">Dữ liệu bên trong Hình ảnh cho hình ảnh nhỏ được lưu</string>
+    <string name="offline_use_youtube_player">Chơi tải xuống trong trình phát YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">Tải xuống mở trong game thủ tích hợp</string>
+    <string name="offline_use_youtube_player_summary_on">"Các tải xuống mở trên trang video của YouTube, với bình luận, SponsorBlock và nút phát. Cần kết nối internet, nếu không người chơi tích hợp sẽ mở"</string>
+    <string name="offline_video_folder">Dữ liệu video</string>
+    <string name="offline_video_folder_summary">Dữ liệu trong phim cho video tải xuống</string>
+    <string name="offline_voice_over_include">Bao gồm dịch tiếng nói</string>
     <string name="open_channel_of_live_avatar">Mở kênh khi bấm vào ảnh đại diện có sự kiện trực tiếp</string>
     <string name="open_channel_of_live_avatar_summary">Không mở video phát trực tiếp khi bấm vào ảnh đại diện của kênh</string>
     <string name="open_links_externally">Mở liên kết trong trình duyệt</string>
@@ -1859,6 +1988,7 @@ Nhấn và giữ để chép lời
 
 Kết quả tóm tắt và bản chép lời sẽ được lưu trừ phi bạn đóng ứng dụng hoặc dùng Gemini trên video khác. Nhấn lần nữa để xem kết quả"</string>
     <string name="overlay_button_loop_segment">Hiển thị nút Lặp đoạn</string>
+    <string name="overlay_button_loop_segment_marker_size">Kích thước A &amp; B</string>
     <string name="overlay_button_loop_segment_marker_size_summary">Điều chỉnh kích thước các điểm đánh dấu A và B trên thanh tìm kiếm (seekbar)</string>
     <string name="overlay_button_loop_segment_seekbar">Phân đoạn lặp</string>
     <string name="overlay_button_loop_segment_seekbar_summary">Hiển thị phạm vi lặp trên thanh tìm kiếm bằng các điểm đánh dấu A và B</string>
@@ -1897,6 +2027,8 @@ Nhấn và giữ lần nữa để đặt lại về tốc độ mặc định"<
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Tuỳ chỉnh (Không chủ đề)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube cũ</string>
     <string name="overlay_button_whitelist">Nút Danh sách trắng</string>
+    <string name="overlay_button_whitelist_playback_speed">Tốc độ chơi nhạc danh sách trắng nút phủ</string>
+    <string name="overlay_button_whitelist_sponsorblock">Nút Overlay danh sách trắng sponsorblock</string>
     <string name="overlay_button_whitelist_summary">Nhấn để mở hộp thoại Danh sách trắng
 Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string>
     <string name="overlay_buttons_max_landscape">Số nút tối đa chế độ ngang màn hình</string>
@@ -2003,9 +2135,11 @@ Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string
     <string name="patch_information_custom_branding">Thương hiệu tùy chỉnh</string>
     <string name="patch_information_settings">"Cài đặt thay đổi trang khởi động trong revanced"</string>
     <string name="patch_information_translations">"Bản dịch"</string>
+    <string name="patch_information_visual_preferences_icons">Dấu hiệu tùy chọn hình ảnh</string>
     <string name="patched_date">Ngày vá</string>
     <string name="patches_excluded"><font color="#EA4335">Đã loại trừ</font></string>
     <string name="patches_included"><font color="#4CAF50">Đã bao gồm</font></string>
+    <string name="patches_version">RVX Vẻ nhăn</string>
     <string name="pip_flyout_button">Hiển thị menu Hình trong hình</string>
     <string name="pip_overlay_button">Hiển thị nút Hình trong hình</string>
     <string name="playback_audio_time_stretching">Kéo dãn thời gian âm thanh</string>
@@ -2046,6 +2180,7 @@ Nhấn và giữ để mở hộp thoại cài đặt Danh sách trắng</string
     <string name="reload_video_summary_on">"Nút tải lại video đã được hiển thị"</string>
     <string name="remember_livestream_position">Ghi nhớ vị trí phát trên luồng phát trực tiếp</string>
     <string name="remember_livestream_position_summary">Đối với các luồng phát trực tiếp đang diễn ra, tính năng này sẽ ghi nhớ vị trí phát của bạn và tiếp tục phát từ đó thay vì tua đến vị trí hiện tại của luồng trực tiếp</string>
+    <string name="remember_livestream_position_times">Nhớ thời gian vị trí trực tiếp</string>
     <string name="remember_playback_speed_last_selected">Nhớ tốc độ phát</string>
     <string name="remember_playback_speed_last_selected_summary">Thay đổi tốc độ phát áp dụng cho tất cả video</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Thay đổi tốc độ phát chỉ áp dụng cho video hiện tại"</string>
@@ -2220,6 +2355,9 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Bật tính năng này sẽ tắt việc tự động chuyển sang YouTube Mix khi phát nhạc trong khi chế độ phát tự động cũng đang bật"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Giao diện ứng dụng sẽ trở về như lúc mới cài đặt\n\nMột số bố cục phía máy chủ có thể không được hoàn tác\n\nCác thay đổi bao gồm:\n• Gợi ý video toàn màn hình có thể bị lỗi\n• Các thành phần trong menu tùy chọn của trình phát (hoặc các cài đặt liên quan) có thể không hoạt động\n• Phần âm nhạc trong mô tả video có thể không hoạt động\n• Không thể ẩn các mục trong menu tùy chọn của trình phát\n• Không có hiệu ứng số cuộn\n• Nút chuyển đổi tài khoản có thể không xuất hiện trong thẻ Thư viện"</string>
     <string name="revanced_dismiss_player_not_available_toast">"ID video không khả dụng. Vui lòng tự mở lại video"</string>
+    <string name="revanced_double_tap_seek_backward_title">Nhấn hai lần để tìm lại</string>
+    <string name="revanced_double_tap_seek_forward_title">Nhấp hai lần để tìm về phía trước</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Sử dụng thiết lập YouTube</string>
     <string name="revanced_dual_captions_enabled_title">"Phụ đề song ngữ"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Cài đặt này thêm một khoảng trễ trước khi giao diện trình phát được tải\n\nCó thể sử dụng để thử nghiệm gì đó trên MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Bật cài đặt này sẽ làm ẩn nút Cài đặt trong thẻ Bạn\n\nTrong trường hợp đó, bạn cần thao tác theo đường dẫn sau để vào Cài đặt:\nThẻ Bạn → Xem kênh → Trình đơn → Cài đặt"</string>
@@ -2272,53 +2410,255 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_live_chat_translate_copied">"Đã sao chép tin nhắn vào bảng nhớ tạm"</string>
     <string name="revanced_livestream_dvr_not_available">"Việc bật \'DVR phát trực tiếp\' có thể không khả dụng\n\nĐể khắc phục, hãy bật \'Giả mạo luồng video\' và thay đổi \'Máy khách mặc định\' thành \'TV Simply\' hoặc \'visionOS\'"</string>
     <string name="revanced_livestream_dvr_summary">"Cho phép tua trên mọi buổi phát trực tiếp, kể cả khi bình thường không được phép"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">Các video tải xuống không được thêm vào lịch sử xem của bạn</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"Một video được thêm vào lịch sử xem của bạn YouTube khi tải xuống được lưu. Không được thực hiện khi đăng ký ra, trong chế độ ẩn danh, trong chế biến Phù thủy hoặc trong khi lịch sử xem bị chặn"</string>
+    <string name="revanced_mark_downloads_as_watched_title">Tải xuống dấu như xem</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Pixel phải nằm giữa <xliff:g id="arg1">%1$s</xliff:g> và <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_music_package_name">Tên gói ứng dụng âm nhạc</string>
     <string name="revanced_music_package_name_summary">Tên gói của ứng dụng nhạc đã cài đặt của bạn</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Khoảng cách đáy"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"Khoảng cách nút"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"Số nút hiển thị: <xliff:g id="arg1">%1$d</xliff:g> trên <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="revanced_navigation_bar_glass_size_height">"Chiều cao"</string>
     <string name="revanced_navigation_bar_glass_size_title">"Kích thước thanh điều hướng dạng kính"</string>
     <string name="revanced_navigation_bar_glass_size_width">"Chiều rộng tối đa"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Kéo để sắp xếp lại"</string>
+    <string name="revanced_navigation_bar_order_hide">"<xliff:g id="arg1">%1$s</xliff:g> ẩn"</string>
+    <string name="revanced_navigation_bar_order_instructions">"Nhấn vào một mục để hiển thị hoặc ẩn nó, và kéo tay của nó để sắp xếp lại. Tạo và Thông báo chia sẻ một khe. Explore chỉ có sẵn trong các bố cục YouTube được hỗ trợ"</string>
+    <string name="revanced_navigation_bar_order_show">"Tạo ra <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_title">"Thứ tự thanh điều hướng"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"Kiểu này có thể không được thiết bị hoặc phiên bản YouTube của bạn hỗ trợ, và có thể gây ra sự cố bố cục hoặc treo ứng dụng"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"Nhấp vào một mục để hiển thị hoặc ẩn nó. Tạo và Thông báo chia sẻ một khe. Thay đổi áp dụng sau khi khởi động lại"</string>
     <string name="revanced_offline_action_delete">"Xóa"</string>
     <string name="revanced_offline_action_open_youtube">"Mở trong YouTube"</string>
     <string name="revanced_offline_action_play_background">"Phát nền"</string>
+    <string name="revanced_offline_action_play_builtin">Chơi trong player tích hợp</string>
     <string name="revanced_offline_action_share">"Chia sẻ"</string>
     <string name="revanced_offline_already_downloaded">"Video này đã được tải xuống rồi"</string>
+    <string name="revanced_offline_already_downloading">"Video này đã được tải xuống"</string>
+    <string name="revanced_offline_aspect_fit">Vừa màn hình</string>
+    <string name="revanced_offline_aspect_original">Gốc (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Kéo giãn</string>
+    <string name="revanced_offline_aspect_zoom">Thu phóng</string>
+    <string name="revanced_offline_audio_aac_summary_off">Các tải xuống M4A chỉ âm thanh được ẩn</string>
+    <string name="revanced_offline_audio_aac_summary_on">Chỉ có âm thanh M4A (AAC) tải xuống được cung cấp</string>
+    <string name="revanced_offline_audio_aac_title">M4A Âm thanh</string>
+    <string name="revanced_offline_audio_folder_summary">Thư mục bên trong Âm nhạc cho âm thanh tải về</string>
+    <string name="revanced_offline_audio_folder_title">Dữ liệu âm thanh</string>
+    <string name="revanced_offline_audio_label">Âm thanh · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Chỉ có Opus tải xuống âm thanh được ẩn</string>
+    <string name="revanced_offline_audio_opus_summary_on">Chỉ có Opus bản tải xuống được cung cấp</string>
+    <string name="revanced_offline_audio_opus_title">Opus Âm thanh</string>
+    <string name="revanced_offline_audio_track">Ngôn ngữ âm thanh</string>
+    <string name="revanced_offline_audio_track_hint">Chọn một bản nhạc âm thanh</string>
+    <string name="revanced_offline_av1_unplayable_toast">Thiết bị này có thể không thể phát video AV1. Hình ảnh có thể không có gì</string>
+    <string name="revanced_offline_batch_audio">Chỉ có âm thanh</string>
+    <string name="revanced_offline_batch_best">Tốt nhất có sẵn</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> video</string>
+    <string name="revanced_offline_batch_download_selected">Tải xuống (<xliff:g id="arg1">%1$d</xliff:g> chọn)</string>
+    <string name="revanced_offline_batch_edit">Chỉnh sửa</string>
+    <string name="revanced_offline_batch_footer">Chọn video hoặc âm thanh chỉ cho mỗi mục. Các codec xác định container; không có mã hóa. Các mục đã tải xuống đã bị bỏ qua</string>
+    <string name="revanced_offline_batch_global_quality">Chất lượng video tối đa: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">Đây không phải là liên kết hay ID của bản nhạc</string>
+    <string name="revanced_offline_batch_input_message">Dán liên kết hoặc ID của bản nhạc. Một liên kết playlist sao chép được điền vào</string>
+    <string name="revanced_offline_batch_loading">Đạp playlist...</string>
+    <string name="revanced_offline_batch_menu">Tải xuống bản nhạc</string>
+    <string name="revanced_offline_batch_no_quality">Không có chất lượng trong giới hạn</string>
+    <string name="revanced_offline_batch_nothing_new">Mỗi video trong danh sách phát này đã được tải xuống hoặc tải xuống</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> đã tải xuống</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> bị hủy bỏ</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> tải xuống</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> thất bại</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> mục xếp hàng</string>
+    <string name="revanced_offline_batch_range">Phạm vi chất lượng trong các tùy chọn tải xuống: <xliff:g id="arg1">%1$s</xliff:g> đến <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Chọn tất cả</string>
+    <string name="revanced_offline_batch_select_none">Bỏ chọn tất cả</string>
+    <string name="revanced_offline_batch_subtitle">Chất lượng tối đa</string>
+    <string name="revanced_offline_batch_subtitles_limited">Tốc độ phụ đề bị giới hạn; yêu cầu phụ đề còn lại bị bỏ qua</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> bản nhạc phụ đề được lưu</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> bài hát phụ đề bị bỏ qua</string>
+    <string name="revanced_offline_batch_title">Danh sách phát</string>
+    <string name="revanced_offline_batch_unavailable">Danh sách phát này không thể tải, hoặc nó không có video</string>
+    <string name="revanced_offline_batch_video">Video · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Hủy</string>
+    <string name="revanced_offline_cancel_all">Tháo tất cả</string>
+    <string name="revanced_offline_cancel_all_message">Tháo <xliff:g id="arg1">%1$d</xliff:g> xếp hàng và chạy tải xuống?</string>
+    <string name="revanced_offline_category_file_names">Tên tập tin</string>
+    <string name="revanced_offline_category_folders">Dữ liệu</string>
+    <string name="revanced_offline_category_formats">Các định dạng</string>
+    <string name="revanced_offline_category_quality">Phạm vi chất lượng</string>
+    <string name="revanced_offline_category_thumbnails">Hình thu nhỏ</string>
+    <string name="revanced_offline_category_watch_history">Nhật ký xem</string>
+    <string name="revanced_offline_close">"Đóng"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 phẩm chất được giấu</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) chất lượng được cung cấp</string>
+    <string name="revanced_offline_codec_av1_title">AV1 Video</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 phẩm chất được giấu</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) chất lượng được cung cấp</string>
+    <string name="revanced_offline_codec_h264_title">H.264 Video</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 phẩm chất được giấu</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) chất lượng được cung cấp</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 Video</string>
+    <string name="revanced_offline_codecs_all_off">Mỗi codec video bị tắt trong tùy chọn tải xuống, vì vậy tất cả codec được sử dụng</string>
+    <string name="revanced_offline_delete_message">"Xóa \"<xliff:g id="arg1">%1$s</xliff:g>\" khỏi thiết bị này?"</string>
+    <string name="revanced_offline_delete_title">"Xóa tải xuống"</string>
+    <string name="revanced_offline_download_complete">"Download hoàn chỉnh"</string>
     <string name="revanced_offline_download_complete_toast">"Đã tải xuống: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_failed">"Tải xuống thất bại: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_merging">"Đang hợp nhất video và âm thanh…"</string>
+    <string name="revanced_offline_download_options_summary">Codec, phạm vi chất lượng, thư mục, tên tệp, hình ảnh nhỏ và lịch sử xem của trình tải nội dung</string>
+    <string name="revanced_offline_download_options_title">Các tùy chọn tải xuống</string>
+    <string name="revanced_offline_download_pause">Tạm thời download</string>
+    <string name="revanced_offline_download_paused">Đỗ ngưng</string>
+    <string name="revanced_offline_download_pausing">- Hơi dừng lại...</string>
     <string name="revanced_offline_download_preparing">"Đang chuẩn bị tải xuống…"</string>
     <string name="revanced_offline_download_progress">"Đang tải xuống <xliff:g id="arg1">%1$d</xliff:g> %%"</string>
     <string name="revanced_offline_download_queued">"Đã xếp hàng"</string>
     <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> mục đang chờ"</string>
+    <string name="revanced_offline_download_resume">Tải lại bản thắc mắc</string>
     <string name="revanced_offline_download_saving">"Đang lưu vào Movies/RVX…"</string>
     <string name="revanced_offline_download_started">"Đã bắt đầu tải xuống"</string>
     <string name="revanced_offline_download_starting">"Đang bắt đầu…"</string>
     <string name="revanced_offline_download_unavailable">"Video này không thể tải xuống"</string>
+    <string name="revanced_offline_download_waiting">Chờ kết nối...</string>
     <string name="revanced_offline_error_forbidden">"Máy chủ video đã từ chối việc tải xuống"</string>
     <string name="revanced_offline_error_space">"Không đủ dung lượng trống, cần <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"Đã đạt đến giới hạn thời gian tải xuống trong nền của Android"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Các file được đặt tên như tiêu đề. Một số được thêm vào khi tên đó được lấy"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Các tệp được đặt tên như Title [videoId]"</string>
+    <string name="revanced_offline_file_name_video_id_title">Gồm ID video trong tên tập tin</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Chưa có video nào được tải xuống"</string>
     <string name="revanced_offline_library_no_results">"Không có tệp tải xuống nào khớp với tìm kiếm của bạn"</string>
     <string name="revanced_offline_library_resume">"Tiếp tục tại <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_library_search">"Tìm kiếm tệp tải xuống"</string>
+    <string name="revanced_offline_library_sort">"Một loại"</string>
+    <string name="revanced_offline_library_sort_newest">Đầu tiên mới nhất</string>
+    <string name="revanced_offline_library_sort_oldest">Đầu tiên là lâu đời nhất</string>
+    <string name="revanced_offline_library_sort_size">Đầu tiên lớn nhất</string>
+    <string name="revanced_offline_library_sort_title">"Tiêu đề"</string>
+    <string name="revanced_offline_library_title">"Các tải xuống"</string>
     <string name="revanced_offline_loading_formats">"Đang tải các chất lượng khả dụng…"</string>
+    <string name="revanced_offline_max_height_title">Chất lượng cao nhất</string>
+    <string name="revanced_offline_min_height_title">Chất lượng thấp nhất</string>
+    <string name="revanced_offline_next">"Tiếp theo"</string>
     <string name="revanced_offline_no_formats">"Không tìm thấy chất lượng nào có thể tải xuống cho video này"</string>
     <string name="revanced_offline_nothing_playing">"Không có gì đang phát"</string>
+    <string name="revanced_offline_notification_channel_downloads">"Video tải xuống"</string>
     <string name="revanced_offline_notification_channel_playback">"Phát ngoại tuyến"</string>
+    <string name="revanced_offline_pause">"Tạm dừng"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Chỉ có âm thanh</string>
+    <string name="revanced_offline_picker_av1_hint">"Dữ liệu nhỏ hơn"</string>
     <string name="revanced_offline_picker_av1_unplayable">"không thể phát trên thiết bị này"</string>
+    <string name="revanced_offline_picker_footer">"Video được lưu vào <xliff:g id="arg1">%1$s</xliff:g>
+Âm thanh được lưu vào <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">Số lượng: <xliff:g id="arg1">%1$d</xliff:g></string>
     <string name="revanced_offline_picker_h264_hint">"Phát ở mọi nơi"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">Dữ liệu M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 với AAC âm thanh</string>
+    <string name="revanced_offline_picker_no_video_match">Không có chất lượng video nào phù hợp với codec và phạm vi chất lượng trong các tùy chọn tải xuống</string>
+    <string name="revanced_offline_picker_opus_hint">Dữ liệu Ogg</string>
     <string name="revanced_offline_picker_subtitle">"Chất lượng tải xuống"</string>
+    <string name="revanced_offline_picker_thumbnail">Hình ảnh miniatur</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Kích thước ban đầu, lưu đến <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Hình ảnh nhỏ</string>
     <string name="revanced_offline_picker_vp9_hint">"Phát trên thiết bị này"</string>
     <string name="revanced_offline_play">"Phát"</string>
     <string name="revanced_offline_playback_error">"Video này không thể phát được"</string>
+    <string name="revanced_offline_player_aspect">Tỷ lệ khía cạnh</string>
+    <string name="revanced_offline_player_fullscreen">Toàn màn hình</string>
+    <string name="revanced_offline_player_repeat">Luôn lặp lại</string>
+    <string name="revanced_offline_player_repeat_pause">Luôn lặp lại, sau đó dừng lại</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Tốc độ phát</string>
+    <string name="revanced_offline_player_speed_normal">Bình thường</string>
+    <string name="revanced_offline_player_speed_unsupported">Việc tải xuống này không thể phát được ở số <xliff:g id="arg1">%1$s</xliff:g></string>
     <string name="revanced_offline_playing_background">"Đang phát trong nền"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"Trước"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Chỉ có video hoặc âm thanh được tải xuống được lưu</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Mỗi tải xuống cũng lưu hình ảnh nhỏ của video vào thư mục hình ảnh nhỏ</string>
+    <string name="revanced_offline_save_thumbnail_title">Cung cấp hình ảnh nhỏ với các tải xuống</string>
     <string name="revanced_offline_share_unsupported">"Tính năng chia sẻ không được hỗ trợ trên phiên bản Android này"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Các dạng dạng ID bị ẩn</string>
+    <string name="revanced_offline_show_format_ids_summary_on">Bộ chọn chất lượng hiển thị ID định dạng của mỗi dòng</string>
+    <string name="revanced_offline_show_format_ids_title">Khải thị ID định dạng</string>
+    <string name="revanced_offline_show_option_icons_summary">Hiển thị biểu tượng bên cạnh các tùy chọn của trình tải nội dung: phụ đề, SponsorBlock, ngôn ngữ âm thanh và giọng nói</string>
+    <string name="revanced_offline_show_option_icons_title">Hiển thị biểu tượng tùy chọn tải xuống</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock tìm kiếm thất bại</string>
+    <string name="revanced_offline_sponsorblock_include">Bao gồm SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">- Đánh giá SponsorBlock đoạn...</string>
+    <string name="revanced_offline_sponsorblock_none">Số SponsorBlock phân đoạn có sẵn</string>
+    <string name="revanced_offline_sponsorblock_summary">Trượt các sự gián đoạn được chọn trong trình phát tích hợp bằng cách sử dụng cài đặt hạng mục SponsorBlock của bạn</string>
+    <string name="revanced_offline_subtitles_background">Độ không sáng của nền</string>
+    <string name="revanced_offline_subtitles_bottom">Dưới</string>
+    <string name="revanced_offline_subtitles_cap">Chọn đến <xliff:g id="arg1">%1$d</xliff:g> bài hát phụ đề</string>
+    <string name="revanced_offline_subtitles_cc">Phụ đề</string>
+    <string name="revanced_offline_subtitles_colour">Màu sắc</string>
+    <string name="revanced_offline_subtitles_custom">- Thường vụ...</string>
+    <string name="revanced_offline_subtitles_custom_colour">Hải quan (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Màu phụ phụ theo yêu cầu</string>
+    <string name="revanced_offline_subtitles_cyan">Xanh dương</string>
+    <string name="revanced_offline_subtitles_delete_failed">Một tệp phụ đề không thể xóa</string>
+    <string name="revanced_offline_subtitles_done">Được làm</string>
+    <string name="revanced_offline_subtitles_extra_large">Tự lớn</string>
+    <string name="revanced_offline_subtitles_failed">Video đã được lưu. Không thể tải xuống <xliff:g id="arg1">%1$s</xliff:g> phụ đề</string>
+    <string name="revanced_offline_subtitles_font">Phụ chữ</string>
+    <string name="revanced_offline_subtitles_font_casual">Thường vụ</string>
+    <string name="revanced_offline_subtitles_font_condensed">Tăng</string>
+    <string name="revanced_offline_subtitles_font_cursive">Tầm chữ</string>
+    <string name="revanced_offline_subtitles_font_default">Lời bài hát: Sani-Serif</string>
+    <string name="revanced_offline_subtitles_font_medium">Môi trường không cần thiết</string>
+    <string name="revanced_offline_subtitles_font_monospace">Món không gian</string>
+    <string name="revanced_offline_subtitles_font_serif">Thị trưởng</string>
+    <string name="revanced_offline_subtitles_footer">Các phụ đề (nếu có) được lưu vào Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">Tự hình: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Phương thức phụ đề</string>
+    <string name="revanced_offline_subtitles_green">Sơn xanh</string>
+    <string name="revanced_offline_subtitles_include">Bao gồm phụ đề</string>
+    <string name="revanced_offline_subtitles_languages">Các ngôn ngữ (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> chọn)</string>
+    <string name="revanced_offline_subtitles_languages_title">Ngôn ngữ phụ đề</string>
+    <string name="revanced_offline_subtitles_large">Tự lớn</string>
+    <string name="revanced_offline_subtitles_limited">Đoạn phim đã được lưu. <xliff:g id="arg1">%1$s</xliff:g> phụ đề bị giới hạn; các đoạn còn lại bị bỏ qua</string>
+    <string name="revanced_offline_subtitles_medium">Trung bình</string>
+    <string name="revanced_offline_subtitles_middle">Trung tâm</string>
+    <string name="revanced_offline_subtitles_none">Không có phụ đề để tải xuống</string>
+    <string name="revanced_offline_subtitles_off">Tắt</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Tầm nhìn</string>
+    <string name="revanced_offline_subtitles_preparing">Tiết kiệm phụ đề (tự động dịch có thể mất khoảng một phút)...</string>
+    <string name="revanced_offline_subtitles_preview">Xem trước hình ảnh phụ đề</string>
+    <string name="revanced_offline_subtitles_reset">Đặt lại</string>
+    <string name="revanced_offline_subtitles_size">Kích thước</string>
+    <string name="revanced_offline_subtitles_small">Tự động</string>
+    <string name="revanced_offline_subtitles_style">Phong cách phụ đề</string>
+    <string name="revanced_offline_subtitles_top">Tối cao</string>
+    <string name="revanced_offline_subtitles_translated">Bản dịch tự động</string>
+    <string name="revanced_offline_subtitles_vertical_position">Vị trí thẳng đứng (trung tâm từ trên)</string>
+    <string name="revanced_offline_subtitles_white">Trắng</string>
+    <string name="revanced_offline_subtitles_yellow">Màu vàng</string>
+    <string name="revanced_offline_thumbnail_failed">Hình ảnh nhỏ không thể được lưu</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Dữ liệu bên trong Hình ảnh cho hình ảnh nhỏ được lưu</string>
+    <string name="revanced_offline_thumbnail_folder_title">Dữ liệu ảnh nhỏ</string>
+    <string name="revanced_offline_thumbnail_saved">Thumbnail lưu vào <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Tải xuống mở trong game thủ tích hợp</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"Các tải xuống mở trên trang video của YouTube, với bình luận, SponsorBlock và nút phát. Cần kết nối internet, nếu không người chơi tích hợp sẽ mở"</string>
+    <string name="revanced_offline_use_youtube_player_title">Chơi tải xuống trong trình phát YouTube</string>
+    <string name="revanced_offline_video_folder_summary">Dữ liệu trong phim cho video tải xuống</string>
+    <string name="revanced_offline_video_folder_title">Dữ liệu video</string>
     <string name="revanced_offline_video_missing">"Tệp tải xuống này không còn tồn tại nữa"</string>
+    <string name="revanced_offline_voice_over_failed">- Không được lưu: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Bao gồm dịch tiếng nói</string>
+    <string name="revanced_offline_voice_over_preparing">Chuẩn bị dịch giọng nói...</string>
+    <string name="revanced_offline_voice_over_same_language">Video đã có trong ngôn ngữ dịch</string>
+    <string name="revanced_offline_voice_over_saved">Voiceover được lưu vào <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Chăm lại tiếng nói dịch...</string>
+    <string name="revanced_offline_voice_over_summary">Ngoài ra lưu phiên bản Yandex như là MP3 trong thư mục âm thanh</string>
+    <string name="revanced_offline_voice_over_too_long">Video quá dài để dịch</string>
+    <string name="revanced_offline_voice_over_waiting">Chờ đợi phiên dịch giọng nói...</string>
     <string name="revanced_overlay_button_gemini_summarize">"Tóm tắt"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Đoạn vòng lặp được xóa bỏ"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Đoạn vòng lặp đã được sao chép liên kết"</string>
@@ -2330,6 +2670,7 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Không thể tạo danh sách phát do ID kênh không trùng khớp"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Đã đặt lại Tốc độ phát: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_pip_button_flyout_name">"Chuyển sang Hình trong hình"</string>
+    <string name="revanced_playback_audio_pitch_sync">"Tích hợp"</string>
     <string name="revanced_playback_audio_pitch_title">"Cao độ âm thanh"</string>
     <string name="revanced_playback_in_feeds_entry_off">"Tắt"</string>
     <string name="revanced_playback_speed_normal">"Bình thường"</string>
@@ -2597,6 +2938,7 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_vot_dialog_title">"Dịch giọng nói"</string>
     <string name="revanced_vot_enabled_title">"Dịch giọng nói"</string>
     <string name="revanced_vot_export_api_key_warning">"Cài đặt của bạn đang chứa khóa API OpenRouter\n\nTuyệt đối không được chia sẻ khoá API. Bởi vì, bất kỳ ai có được nó đều có thể sử dụng số dư OpenRouter của bạn"</string>
+    <string name="revanced_vot_google_redirect_message">"Google Dịch đã chuyển hướng yêu cầu (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX đã dừng dịch để tránh gửi văn bản đến địa chỉ khác."</string>
     <string name="revanced_vot_http_error_message">"Dịch vụ dịch trả về lỗi HTTP <xliff:g id="arg1">%1$s</xliff:g>. Có thể địa chỉ IP của bạn đã bị giới hạn tốc độ truy cập trong tối đa 24 giờ\n\nĐể tiếp tục sử dụng, hãy chọn một dịch vụ dịch khác trong phần Cài đặt hoặc dùng VPN"</string>
     <string name="revanced_vot_http_error_title">"Bản dịch không khả dụng"</string>
     <string name="revanced_vot_live_voices_unavailable">"Hiện không có giọng nói trực tiếp, sử dụng tiêu chuẩn"</string>
@@ -2627,12 +2969,15 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_vot_openrouter_open_website">"Truy cập OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"Âm lượng âm thanh gốc"</string>
     <string name="revanced_vot_playback_error">"Không thể phát âm thanh bản dịch"</string>
+    <string name="revanced_vot_proxy_url_fetch_failed">"Không thể lấy người chủ nhân đại diện của công nhân VOT"</string>
+    <string name="revanced_vot_proxy_url_fetch_success">"Máy ủy nhiệm VOT được cập nhật lên <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_started">"Quá trình dịch bắt đầu"</string>
     <string name="revanced_vot_stopped">"Quá trình dịch đã dừng"</string>
     <string name="revanced_vot_stream_not_ready">"Bản dịch chưa sẵn sàng. Vui lòng sử dụng nút này để kích hoạt khi bản dịch hoàn tất"</string>
     <string name="revanced_vot_stream_ready">"Bản dịch đã sẵn sàng, đang phát"</string>
     <string name="revanced_vot_stream_requesting">"Đang yêu cầu dịch thuật cho luồng phát trực tiếp…"</string>
     <string name="revanced_vot_stream_waiting">"Đang chờ… ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_stream_waiting_status">"Việc dịch vẫn đang được xử lý..."</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> giây"</string>
     <string name="revanced_vot_translation_service_title">"Dịch vụ dịch thuật"</string>
     <string name="revanced_vot_translation_volume_title">"Âm lượng bản dịch"</string>
@@ -2687,6 +3032,35 @@ Không còn lề trên và dưới trong trình phát"</string>
     <string name="revanced_yandex_status_subs_found">"Đã tìm thấy phụ đề, đang tải..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"Quá trình chép lời bị chậm"</string>
     <string name="revanced_yandex_status_youtube_specific">"Đang xử lý yêu cầu âm thanh từ YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> của <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">Xuất khẩu bị hủy bỏ. <xliff:g id="arg1">%1$d</xliff:g> trong số <xliff:g id="arg2">%2$d</xliff:g> mục nhập đã được giữ tại điểm đến</string>
+    <string name="rvx_export_cancelling">Tháo lại... <xliff:g id="arg1">%1$d</xliff:g> sản phẩm được xử lý trong số <xliff:g id="arg2">%2$d</xliff:g> sản phẩm · <xliff:g id="arg3">%3$d</xliff:g> sản phẩm được xuất khẩu</string>
+    <string name="rvx_export_choose_folder">Chọn thư mục</string>
+    <string name="rvx_export_cleanup_failed">Nhà cung cấp không thể loại bỏ <xliff:g id="arg1">%1$d</xliff:g> mục không hoàn chỉnh. Kiểm tra điểm đến</string>
+    <string name="rvx_export_complete">Xuất khẩu hoàn chỉnh: <xliff:g id="arg1">%1$d</xliff:g> trong số <xliff:g id="arg2">%2$d</xliff:g> mục</string>
+    <string name="rvx_export_destination_failed">Dữ liệu không có sẵn hoặc không thể viết được. <xliff:g id="arg1">%1$d</xliff:g> trong số <xliff:g id="arg2">%2$d</xliff:g> mục đã được xuất khẩu. Chọn thư mục để khởi động lại; các bản sao đã hoàn thành sẽ không được xóa</string>
+    <string name="rvx_export_file">Dữ liệu xuất khẩu</string>
+    <string name="rvx_export_folder">Dữ liệu: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">Xuất khẩu bị gián đoạn. Bắt đầu lại từ các tải xuống của bạn</string>
+    <string name="rvx_export_list_failed">Không thể đọc các tập tin thiết bị</string>
+    <string name="rvx_export_loading">Tìm các tập tin thiết bị được công bố...</string>
+    <string name="rvx_export_lookup_failed">Không thể đọc thông tin danh sách phát. Kiểm tra liên kết và kết nối Internet</string>
+    <string name="rvx_export_lookup_message">Đối với danh sách phát không được liệt kê ở đây, nhập liên kết hoặc ID của nó. Nó tìm kiếm đơn hàng trực tuyến và chỉ xuất các tệp đã trong các Download của bạn</string>
+    <string name="rvx_export_lookup_playlist">Tìm playlist theo liên kết</string>
+    <string name="rvx_export_missing">Dữ liệu nguồn không có sẵn: <xliff:g id="arg1">%1$d</xliff:g> mục</string>
+    <string name="rvx_export_no_files">Không có các tập tin thiết bị được xuất bản có sẵn để xuất khẩu</string>
+    <string name="rvx_export_no_grant">Chỗ nhượng quyền thư mục bị mất. Chọn thư mục có thể viết lại</string>
+    <string name="rvx_export_no_playlists">Không có danh sách phát với các tệp thiết bị được xuất bản có sẵn để xuất khẩu</string>
+    <string name="rvx_export_no_sources">Không có tập tin xuất khẩu (<xliff:g id="arg1">%1$d</xliff:g> trong số <xliff:g id="arg2">%2$d</xliff:g> mục)</string>
+    <string name="rvx_export_partial">Xuất khẩu một phần: <xliff:g id="arg1">%1$d</xliff:g> trong số <xliff:g id="arg2">%2$d</xliff:g> mục</string>
+    <string name="rvx_export_picker_failed">Không thể mở bộ chọn thư mục hệ thống</string>
+    <string name="rvx_export_picking">Chọn thư mục có thể viết trong bộ chọn tệp</string>
+    <string name="rvx_export_playlist">Danh sách chơi xuất khẩu</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> mục)</string>
+    <string name="rvx_export_playlist_not_written">Danh sách chơi M3U8 không được viết</string>
+    <string name="rvx_export_progress"><xliff:g id="arg1">%1$d</xliff:g> sản phẩm được chế biến trong số <xliff:g id="arg2">%2$d</xliff:g> mục · <xliff:g id="arg3">%3$d</xliff:g> xuất khẩu</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> mục để sao chép. Các tập tin gốc vẫn ở chỗ</string>
+    <string name="rvx_export_use_previous">Sử dụng thư mục trước</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike khôi phục số lượt không thích mà YouTube đã ẩn vào năm 2021. Số liệu đến từ dữ liệu được lưu trữ trước khi gỡ bỏ và được ước tính cho các video mới hơn dựa trên phiếu bầu của người dùng, vì vậy chúng chỉ là gần đúng và được cập nhật sau mỗi vài ngày
 
@@ -2711,6 +3085,7 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="ryd_toast_on_connection_error_summary">Thông báo ngắn sẽ hiện nếu Return YouTube Dislike không khả dụng</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Thông báo ngắn không hiện nếu Return YouTube Dislike không khả dụng"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Thông báo ngắn sẽ hiện nếu Return YouTube Dislike không khả dụng"</string>
+    <string name="ryd_user_id">ID người dùng Ryd</string>
     <string name="sanitize_comments_category_bar">Thu gọn thanh danh mục</string>
     <string name="sanitize_comments_category_bar_summary">Các nút danh mục, trừ \"Nổi bật nhất\" và \"Mới nhất\", đã bị ẩn trong thanh danh mục của bảng bình luận</string>
     <string name="sanitize_comments_category_bar_summary_off">"Các nút danh mục được hiển thị trong thanh danh mục của bảng bình luận"</string>
@@ -2780,6 +3155,8 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="sb_category_sponsor_color">Tài trợ</string>
     <string name="sb_category_sponsor_color_summary">Quảng cáo trả phí, giới thiệu trả phí và quảng cáo trực tiếp. Không phải tự quảng cáo hoặc quảng bá miễn phí cho các tổ chức/nhà sáng tạo/trang web/sản phẩm mà họ yêu thích</string>
     <string name="sb_category_sponsor_summary">Quảng cáo trả phí, giới thiệu trả phí và quảng cáo trực tiếp. Không phải tự quảng cáo hoặc quảng bá miễn phí cho các tổ chức/nhà sáng tạo/trang web/sản phẩm mà họ yêu thích</string>
+    <string name="sb_category_unsubmitted">Sb loại không được gửi</string>
+    <string name="sb_category_unsubmitted_color">Sb loại màu chưa được gửi</string>
     <string name="sb_compact_skip_button">Dùng nút Bỏ qua thu gọn</string>
     <string name="sb_compact_skip_button_summary">Nút Bỏ qua được thiết kế để tối ưu độ rộng</string>
     <string name="sb_compact_skip_button_summary_off">"Nút bỏ qua phân đoạn được thiết kế để tối ưu ngoại hình tốt nhất"</string>
@@ -2794,10 +3171,18 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="sb_enabled_summary">SponsorBlock là một hệ thống dựa trên đóng góp bởi cộng đồng để bỏ qua các phần gây khó chịu trong video YouTube</string>
     <string name="sb_guidelines">Hướng dẫn sử dụng</string>
     <string name="sb_guidelines_summary">Hướng dẫn bao gồm các quy tắc và mẹo về cách tạo phân đoạn mới</string>
+    <string name="sb_hide_export_warning">Sb ẩn cảnh báo xuất khẩu</string>
     <string name="sb_import_export">Nhập/Xuất cài đặt</string>
     <string name="sb_import_export_summary">Cấu hình JSON SponsorBlock của bạn có thể được nhập/xuất vào ReVanced và các nền tảng SponsorBlock khác</string>
+    <string name="sb_last_vip_check">Sb kiểm tra vip cuối cùng</string>
+    <string name="sb_local_time_saved_milliseconds">Thời gian cục bộ được tiết kiệm</string>
+    <string name="sb_local_time_saved_number_segments">Sb thời gian địa phương lưu số phân đoạn</string>
+    <string name="sb_new_segment_panel_position">Vị trí thanh phân đoạn mới</string>
+    <string name="sb_offline_segments">Các phân khúc không liên kết</string>
+    <string name="sb_offline_segments_summary">Tự lưu SponsorBlock đoạn cho video tải xuống</string>
     <string name="sb_private_user_id">Mã người dùng riêng tư</string>
     <string name="sb_private_user_id_summary">Cùng ID người dùng với SponsorBlock. Thông tin này nên được giữ bí mật. Nó giống như một mật khẩu và không nên chia sẻ với bất kỳ ai. Nếu ai đó có được mã này, họ có thể mạo danh bạn</string>
+    <string name="sb_seen_guidelines">Sb hướng dẫn được xem</string>
     <string name="sb_segment_min_duration">Thời lượng phân đoạn tối thiểu</string>
     <string name="sb_segment_min_duration_summary">Các phân đoạn ngắn hơn giá trị này (bằng giây) sẽ không được hiển thị hoặc bị bỏ qua</string>
     <string name="sb_skip_automatically">Tự động bỏ qua</string>
@@ -2834,6 +3219,7 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="sb_track_skip_count_summary">Cho phép bảng xếp hạng SponsorBlock biết đã tiết kiệm được bao nhiêu thời gian. Một tin nhắn được gửi đến bảng xếp hạng mỗi khi một phân đoạn bị bỏ qua</string>
     <string name="sb_track_skip_count_summary_off">"Theo dõi số lần bỏ qua không được bật"</string>
     <string name="sb_track_skip_count_summary_on">"Cho phép bảng xếp hạng SponsorBlock biết đã tiết kiệm được bao nhiêu thời gian. Một tin nhắn được gửi đến bảng xếp hạng mỗi khi một phân đoạn bị bỏ qua"</string>
+    <string name="sb_user_is_vip">Người dùng Sb là vip</string>
     <string name="sb_video_length_without_segments">Hiện thời lượng video không có phân đoạn</string>
     <string name="sb_video_length_without_segments_summary">Thời lượng video đã trừ đi tất cả các phân đoạn được hiển thị trên thanh tiến trình</string>
     <string name="sb_video_length_without_segments_summary_off">"Thời lượng đầy đủ của video được hiển thị"</string>
@@ -2927,6 +3313,8 @@ ID của video bạn xem được gửi đến API Return YouTube Dislike, và l
     <string name="set_transcript_cookies_summary_off">"Cookie cho Transcript chưa được thiết lập"</string>
     <string name="set_transcript_cookies_summary_on">"Cookie cho Transcript đã được thiết lập"</string>
     <string name="settings_menu_filter">Bộ lọc menu Cài đặt</string>
+    <string name="settings_menu_filter_discovered">Bộ lọc menu cài đặt được phát hiện</string>
+    <string name="settings_menu_filter_strings">Menu cài đặt chuỗi lọc</string>
     <string name="settings_menu_filter_summary">Ẩn các mục trên màn hình cài đặt theo tên hiển thị</string>
     <string name="shorts_autoplay">Trạng thái lặp lại</string>
     <string name="shorts_autoplay_background">Tự động phát trong nền</string>
@@ -2996,6 +3384,10 @@ Hầu hết các lỗi không thể sửa được do hạn chế tới từ ph�
     <string name="show_toolbar_settings_button_summary_off">"Nút Cài đặt không hiển thị trên thanh công cụ"</string>
     <string name="show_toolbar_settings_button_summary_on">"Nút Cài đặt được hiển thị trên thanh công cụ"</string>
     <string name="show_toolbar_settings_button_type">Thao tác nút cài đặt</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab">Đưa vào bạn</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary">Hành động nút Cài đặt được áp dụng cho thẻ Bạn</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_off">"Hành động nút Cài đặt gốc được giữ trong thẻ Bạn"</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_on">"Hành động nút Cài đặt được áp dụng cho thẻ Bạn"</string>
     <string name="show_toolbar_settings_button_type_summary">"Nhấn để mở cài đặt RVX
 Nhấn và giữ để mở cài đặt YouTube"</string>
     <string name="show_toolbar_settings_button_type_summary_off">"Nhấn để mở cài đặt YouTube\nNhấn và giữ để mở cài đặt RVX"</string>
@@ -3004,6 +3396,7 @@ Nhấn và giữ để mở cài đặt YouTube"</string>
     <string name="show_video_title_section_summary">"Hiển thị phần tiêu đề video ở chế độ toàn màn hình
 
 Hạn chế: Tiêu đề video sẽ biến mất khi nhấn vào"</string>
+    <string name="show_watch_later_button">Xem thêm nút sau</string>
     <string name="skip_autoplay_countdown">Bỏ qua thời gian đếm ngược trước khi phát</string>
     <string name="skip_autoplay_countdown_summary">Nếu tính năng Tự động phát được bật, video tiếp theo sẽ được phát ngay lập tức mà không cần đếm ngược</string>
     <string name="skip_autoplay_countdown_summary_off">"Nếu tính năng Tự động phát được bật, video tiếp theo sẽ được phát sau khi đếm ngược kết thúc"</string>
@@ -3012,8 +3405,14 @@ Hạn chế: Tiêu đề video sẽ biến mất khi nhấn vào"</string>
     <string name="speed_overlay_value_summary">Nhập tốc độ phát khi nhấn và giữ trong khoảng từ 0 đến 8.0</string>
     <string name="splash_screen_animation_style">Hoạt ảnh khởi động</string>
     <string name="splash_screen_animation_style_disabled">Tắt</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 đen trắng</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 giây</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 giây</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 giây</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Đơn sắc</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 giây</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Màu</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 giây</string>
     <string name="spoof_app_version">Giả mạo phiên bản ứng dụng</string>
     <string name="spoof_app_version_summary">Phiên bản đã được giả mạo</string>
     <string name="spoof_app_version_summary_off">"Phiên bản không được giả mạo"</string>
@@ -3032,11 +3431,13 @@ Quá trình phát có thể bị giật hoặc tụt khung hình"</string>
     <string name="spoof_video_streams_client_type">Client mặc định</string>
     <string name="stable_caption_blocks">Các khối phụ đề ổn định</string>
     <string name="stable_caption_blocks_summary">Nhóm các phụ đề tự động đơn ngôn ngữ thành các khối ổn định, dễ đọc. Phụ đề song ngữ luôn sử dụng các khối. Một số từ có thể xuất hiện trước khi được nói</string>
+    <string name="status_bar_translucency">Tấm thông qua thanh trạng thái</string>
     <string name="status_bar_translucency_default">Mặc định</string>
     <string name="status_bar_translucency_opaque">Đục</string>
     <string name="status_bar_translucency_transparent">Trong suốt</string>
     <string name="swap_save_and_queue_actions">Đổi chỗ Lưu và tùy chọn Hàng chờ</string>
     <string name="swap_save_and_queue_actions_summary">Chạm để xem các tùy chọn hàng đợi, chạm và giữ để lưu vào Xem sau</string>
+    <string name="swipe_bottom_zone">Hành động xoay xuống</string>
     <string name="swipe_bottom_zone_brightness">Độ sáng</string>
     <string name="swipe_bottom_zone_off">Tắt</string>
     <string name="swipe_bottom_zone_seek">Tìm kiếm</string>
@@ -3048,6 +3449,7 @@ Quá trình phát có thể bị giật hoặc tụt khung hình"</string>
     <string name="swipe_brightness_summary">"Vuốt độ sáng toàn màn hình đã được bật
 
 Điều chỉnh độ sáng bằng cách vuốt dọc ở bên trái màn hình"</string>
+    <string name="swipe_brightness_value">Giá trị độ sáng quét</string>
     <string name="swipe_delay">Trì hoãn cử chỉ vuốt</string>
     <string name="swipe_delay_summary">Độ trễ tính bằng mili giây trước khi thao tác vuốt được nhận diện. Hãy tăng giá trị này nếu nó xung đột với cử chỉ chụm để thu phóng</string>
     <string name="swipe_haptic_feedback">Bật phản hồi xúc giác</string>
@@ -3072,6 +3474,8 @@ Quá trình phát có thể bị giật hoặc tụt khung hình"</string>
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"Vuốt xuống đến giá trị thấp nhất của cử chỉ độ sáng bật độ sáng tự động"</string>
     <string name="swipe_magnitude_threshold">Độ rộng ngưỡng vuốt</string>
     <string name="swipe_magnitude_threshold_summary">Đặt khoảng cách tối thiếu để vuốt có ý nghĩa</string>
+    <string name="swipe_navigation">Nhấn để chuyển thẻ duyệt</string>
+    <string name="swipe_navigation_summary">Chuyển sang trái hoặc phải bất kỳ nơi nào trên màn hình để chuyển giữa các mục duyệt hiển thị, bao gồm cả thẻ tùy chỉnh</string>
     <string name="swipe_overlay_brightness_color">Màu lớp phủ vuốt độ sáng</string>
     <string name="swipe_overlay_brightness_color_summary">Đặt màu cho thanh điều khiển độ sáng</string>
     <string name="swipe_overlay_opacity">Độ mờ nền phủ vuốt</string>
@@ -3147,9 +3551,30 @@ Tua video bằng cách vuốt ngang nửa trên màn hình"</string>
 • Tắt tuỳ chọn này có thể hiển thị quảng cáo dạng video"</string>
     <string name="theme_color_change_foreground">Thay đổi màu tiền cảnh</string>
     <string name="theme_color_change_foreground_summary">Sử dụng màu chủ đề cho văn bản và biểu tượng</string>
+    <string name="theme_entry_amoled_black">Đen đun</string>
+    <string name="theme_entry_classic_youtube">(Triệu cổ điển YouTube)</string>
+    <string name="theme_entry_dark_blue">Màu xanh Đen</string>
+    <string name="theme_entry_dark_green">Đen xanh</string>
+    <string name="theme_entry_dark_orange">Màu xanh lá cây tối</string>
+    <string name="theme_entry_dark_pink">Màu hồng tối</string>
+    <string name="theme_entry_dark_red">Đỏ đen</string>
+    <string name="theme_entry_dark_yellow">Màu vàng tối</string>
+    <string name="theme_entry_light_blue">Màu xanh tươi</string>
+    <string name="theme_entry_light_green">Sơn xanh</string>
+    <string name="theme_entry_light_orange">Màu xanh lá cây</string>
+    <string name="theme_entry_light_pink">Màu hồng sáng</string>
+    <string name="theme_entry_light_red">Màu đỏ sáng</string>
+    <string name="theme_entry_light_yellow">Ánh sáng vàng</string>
+    <string name="theme_entry_material_you_neutral">Thuật liệu bạn (không trung lập)</string>
+    <string name="theme_entry_material_you_primary">Thuật liệu bạn - Nhóm chính</string>
+    <string name="theme_entry_material_you_secondary">Thuật liệu bạn - thứ cấp</string>
+    <string name="theme_entry_material_you_tertiary">Thuật liệu Bạn - cấp thứ ba</string>
+    <string name="theme_entry_modern_youtube">Tương đương YouTube</string>
+    <string name="theme_entry_pale_blue">Màu xanh nhạt</string>
     <string name="theme_entry_pale_green">Xanh nhạt</string>
     <string name="theme_entry_pale_yellow">Vàng nhạt</string>
     <string name="theme_entry_white">Trắng</string>
+    <string name="theme_last_used_dark_mode">Chủ đề được sử dụng chế độ tối cuối cùng</string>
     <string name="thumbnail_preview">Bật hình thu nhỏ trên thanh tiến trình</string>
     <string name="thumbnail_preview_summary">Hiển thị hình thu nhỏ trong khi vuốt để tua trên thanh tiến trình</string>
     <string name="transcript_cookies">Cookie cho Transcript</string>
@@ -3158,11 +3583,21 @@ Tua video bằng cách vuốt ngang nửa trên màn hình"</string>
     <string name="transcript_cookies_summary">Cookie để dùng trong yêu cầu API Transcript</string>
     <string name="ungroup_notifications">Hủy nhóm thông báo</string>
     <string name="ungroup_notifications_summary">Hiển thị mọi video trong các bản tải lên được nhóm của một kênh thành một thông báo riêng biệt</string>
+    <string name="unlock_queue">Thống khóa</string>
+    <string name="unlock_queue_summary">Tự khóa YouTube ′s video hàng</string>
     <string name="video_action_bar_layout">Bố cục thanh thao tác video</string>
     <string name="video_action_bar_layout_classic">Một hàng Cổ điển</string>
     <string name="video_action_bar_layout_classic_two_rows">Hai hàng cổ điển</string>
     <string name="video_action_bar_layout_default">Mặc định</string>
     <string name="video_action_bar_layout_minimal">Tối giản</string>
+    <string name="video_codec">Codec video</string>
+    <string name="video_codec_summary">"Tự động: Tắt AV1 nếu thiết bị không có bộ nhớ phần cứng AV1
+VP9: luôn vô hiệu hóa AV1
+Tiểu định: YouTube cho phép chọn codec video
+
+Video vẫn có thể sử dụng AVC (H.264). Những tùy chọn này hoạt động ngay cả khi tắt giả mạo dòng
+
+Thiết lập AV1 có thể cải thiện độ dễ dàng phát lại, nhưng có thể sử dụng nhiều dữ liệu hơn"</string>
     <string name="video_quality_prioritize">Ưu tiên chất lượng video</string>
     <string name="video_quality_prioritize_summary">Ưu tiên chất lượng video cao nhất hơn là tối ưu codec</string>
     <string name="video_quality_prioritize_summary_off">"Ưu tiên chất lượng video cao nhất hơn là tối ưu codec"</string>
@@ -3179,7 +3614,11 @@ Cần có sự cho phép để yêu cầu dịch thuật kèm giọng nói trự
     <string name="vot_audio_proxy_enabled_summary">Luồng âm thanh được chuyển tiếp qua máy chủ xử lý</string>
     <string name="vot_audio_proxy_enabled_summary_off">"Luồng âm thanh dùng URL trực tiếp"</string>
     <string name="vot_audio_proxy_enabled_summary_on">"Luồng âm thanh được chuyển tiếp qua máy chủ xử lý"</string>
-    <string name="vot_credits">Kai</string>
+    <string name="vot_auto_translate">Tự động dịch video</string>
+    <string name="vot_auto_translate_summary">Yandex phiên dịch bắt đầu tự động cho mỗi video</string>
+    <string name="vot_auto_translate_summary_off">"Nhấn nút dịch để bắt đầu dịch Yandex"</string>
+    <string name="vot_auto_translate_summary_on">"Yandex phiên dịch bắt đầu tự động cho mỗi video"</string>
+    <string name="vot_credits">Những người đóng góp</string>
     <string name="vot_credits_summary">Ứng dụng Yandex VOT được triển khai bởi Jav1x và anddea. Dựa trên giọng dịch thuật âm thanh ilyhalight</string>
     <string name="vot_enabled">Dịch giọng nói</string>
     <string name="vot_enabled_summary">Yandex Dịch Lồng Tiếng đã bật</string>
@@ -3187,13 +3626,21 @@ Cần có sự cho phép để yêu cầu dịch thuật kèm giọng nói trự
     <string name="vot_enabled_summary_on">"Yandex Dịch Lồng Tiếng đã bật"</string>
     <string name="vot_lang_auto">
 Tự động phát hiện</string>
+    <string name="vot_oauth_display_name">Tên hiển thị quyền chọn</string>
     <string name="vot_oauth_sign_in">Mã thông báo OAuth của Yandex</string>
     <string name="vot_oauth_sign_in_summary">Yêu cầu cho giọng nói trực tiếp</string>
     <string name="vot_oauth_token">Mã thông báo OAuth của Yandex</string>
+    <string name="vot_oauth_token_expires_at">Điểm biểu tượng quyền bỏ phiếu hết hạn vào ngày</string>
     <string name="vot_oauth_token_summary">Yêu cầu cho giọng nói trực tiếp</string>
     <string name="vot_original_audio_volume">Âm lượng âm thanh gốc</string>
     <string name="vot_original_audio_volume_summary">Âm lượng của âm thanh gốc trên YouTube khi bản dịch đang phát</string>
+    <string name="vot_pause_video_while_preparing_translation">Hỗng đoạn video trong khi chuẩn bị dịch</string>
+    <string name="vot_pause_video_while_preparing_translation_summary">Video dừng lại khi yêu cầu dịch và tiếp tục khi âm thanh được dịch sẵn sàng</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_off">"Video tiếp tục phát trong khi dịch thuật được chuẩn bị"</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_on">"Video dừng lại khi yêu cầu dịch và tiếp tục khi âm thanh được dịch sẵn sàng"</string>
     <string name="vot_proxy_url">Máy chủ Proxy</string>
+    <string name="vot_proxy_url_fetch">Đưa máy chủ đại diện mới nhất</string>
+    <string name="vot_proxy_url_fetch_summary">Mang người chủ nhân đại diện hiện tại về. Nó không bao giờ được cập nhật tự động</string>
     <string name="vot_proxy_url_summary">Máy chủ proxy VOT. Mặc định: tự phát hiện</string>
     <string name="vot_source_language">Nguồn ngôn ngữ</string>
     <string name="vot_source_language_summary">Chọn ngôn ngữ của âm thanh</string>
@@ -3213,6 +3660,8 @@ Tự động phát hiện</string>
     <string name="webview_summary">Mở WebView để lấy Cookie</string>
     <string name="whitelist_settings">Danh sách trắng</string>
     <string name="whitelist_settings_summary">Kiểm tra hoặc xóa các kênh đã thêm vào Danh sách trắng</string>
+    <string name="window_above_navigation_bar">Chiếc cửa sổ trên thanh điều hướng</string>
+    <string name="window_below_status_bar">Bảng dưới thanh trạng thái</string>
     <string name="yandex_transcribe_subtitles">Bản chép lời Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Ngôn ngữ Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex có thể chép lời video ở mọi ngôn ngữ, nhưng chỉ xuất ra bằng tiếng Anh (en), tiếng Nga (ru) và tiếng Kazakh (kk). Nếu nhập mã ngôn ngữ khác hoặc dùng \'app\' (ngôn ngữ mặc định của ứng dụng), Gemini sẽ được dùng để dịch (yêu cầu khoá API)"</string>

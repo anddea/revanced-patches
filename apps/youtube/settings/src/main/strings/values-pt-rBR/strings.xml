@@ -87,8 +87,8 @@ Toque e segure para trocar o tipo de informação adicionada"</string>
     <string name="change_form_factor">Fator de forma do layout</string>
     <string name="change_form_factor_automotive">Automotivo</string>
     <string name="change_form_factor_default">Padrão</string>
-    <string name="change_form_factor_large">Tablet</string>
-    <string name="change_form_factor_large_width_dp">Tablet (Min 600 dp)</string>
+    <string name="change_form_factor_large">Tableta</string>
+    <string name="change_form_factor_large_width_dp">Tableta (Min 600 dp)</string>
     <string name="change_form_factor_small">Telefone</string>
     <string name="change_form_factor_small_width_dp">Telefone (Max 480 dp)</string>
     <string name="change_form_factor_unknown">Desconhecido</string>
@@ -121,9 +121,9 @@ Toque e segure para trocar o tipo de informação adicionada"</string>
     <string name="change_start_page_music">Música</string>
     <string name="change_start_page_news">Notícias</string>
     <string name="change_start_page_notifications">Notificações</string>
-    <string name="change_start_page_playlists">Playlists</string>
+    <string name="change_start_page_playlists">Lista de reprodução</string>
     <string name="change_start_page_search">Procurar</string>
-    <string name="change_start_page_shopping">Shopping</string>
+    <string name="change_start_page_shopping">Compras</string>
     <string name="change_start_page_shorts">Shorts</string>
     <string name="change_start_page_sports">Esportes</string>
     <string name="change_start_page_subscriptions">Inscrições</string>
@@ -141,6 +141,8 @@ Limitação: O botão voltar na barra de ferramentas pode não funcionar"</strin
     <string name="change_youtube_header_summary">O cabeçalho premium está ativado</string>
     <string name="change_youtube_header_summary_off">"Cabeçalhos genéricos estão ativados"</string>
     <string name="change_youtube_header_summary_on">"O cabeçalho premium está ativado"</string>
+    <string name="clear_cache_on_startup">Limpar cache na inicialização</string>
+    <string name="clear_cache_on_startup_summary">Limpar os arquivos temporários de aplicativos uma vez por início frio. Pode ajudar com DRM problemas de reprodução. Aplica-se no próximo início a frio e pode retardar o início</string>
     <string name="codecs">Codecs de vídeo</string>
     <string name="codecs_summary">Codecs mais recentes oferecem melhor qualidade e resoluções mais altas, mas dispositivos de transmissão mais antigos podem não reproduzi-los</string>
     <string name="copy_comments">Copiar comentários</string>
@@ -794,6 +796,10 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Os botões de marcação de tempo e emoji estão ocultos</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Os botões de marcação de tempo e emoji serão exibidos"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Os botões de marcação de tempo e emoji estão ocultos"</string>
+    <string name="hide_comments_gifs_and_images">Ocultar GIFs e imagens em comentários</string>
+    <string name="hide_comments_gifs_and_images_summary">GIFs e imagens em comentários e respostas estão escondidos</string>
+    <string name="hide_comments_gifs_and_images_summary_off">São exibidos GIFs e imagens nos comentários e respostas</string>
+    <string name="hide_comments_gifs_and_images_summary_on">GIFs e imagens em comentários e respostas estão escondidos</string>
     <string name="hide_comments_highlighted_search_links">Ocultar links de pesquisa destacados</string>
     <string name="hide_comments_highlighted_search_links_summary">"Os links de pesquisa destacados ficam ocultos
 
@@ -1260,6 +1266,7 @@ As palavras-chave podem ser qualquer texto exibido nos títulos dos vídeos. A p
     <string name="hide_post_like_dislike_buttons">Ocultar botões Gostei e Não gostei</string>
     <string name="hide_post_share_button">Ocultar botão Compartilhar</string>
     <string name="hide_post_share_button_summary">O botão de download das imagens da postagem é desenhado ao lado do botão Compartilhar, portanto, ele também é ocultado</string>
+    <string name="hide_posts_menu">Menu de postagens ocultos</string>
     <string name="hide_preview_comment">Ocultar prévia de comentário</string>
     <string name="hide_preview_comment_new_method">Ocultar pré-visualização do comentário novo método</string>
     <string name="hide_preview_comment_old_method">Ocultar pré-visualização do comentário método antigo</string>
@@ -1432,6 +1439,8 @@ As palavras-chave podem ser qualquer texto exibido nos títulos dos vídeos. A p
     <string name="hide_shorts_join_button_summary">O botão Seja Membro está oculto</string>
     <string name="hide_shorts_join_button_summary_off">"O botão Seja Membro será exibido"</string>
     <string name="hide_shorts_join_button_summary_on">"O botão Seja Membro está oculto"</string>
+    <string name="hide_shorts_lens_button">O botão de Esconde-lo</string>
+    <string name="hide_shorts_lens_button_summary">Esconde o botão Lens enquanto um curto é interrompido</string>
     <string name="hide_shorts_like_button">Ocultar botão Curtir</string>
     <string name="hide_shorts_like_button_summary">O botão Curtir está oculto</string>
     <string name="hide_shorts_like_button_summary_off">"O botão Curtir é exibido"</string>
@@ -1643,6 +1652,8 @@ Limitação: Os cabeçalhos oficiais nos resultados da pesquisa serão ocultados
     <string name="hide_toolbar_create_button_summary">O botão de criação está oculto</string>
     <string name="hide_toolbar_create_button_summary_off">"O botão de criação será exibido"</string>
     <string name="hide_toolbar_create_button_summary_on">"O botão de criação está oculto"</string>
+    <string name="hide_toolbar_messages_button">Botão Esconde Mensagens</string>
+    <string name="hide_toolbar_messages_button_summary">Esconde o botão Mensagens da barra de ferramentas quando YouTube mostra</string>
     <string name="hide_toolbar_notification_button">Ocultar botão de notificações</string>
     <string name="hide_toolbar_notification_button_summary">O botão de notificações está oculto</string>
     <string name="hide_toolbar_notification_button_summary_off">"O botão de notificações será exibido"</string>
@@ -1854,7 +1865,7 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="miniplayer_type_modern_4">Moderno 4</string>
     <string name="miniplayer_type_modern_5">Moderno 5</string>
     <string name="miniplayer_type_phone">Telefone</string>
-    <string name="miniplayer_type_tablet">Tablet</string>
+    <string name="miniplayer_type_tablet">Tableta</string>
     <string name="miniplayer_width_dip">Tamanho padrão</string>
     <string name="miniplayer_width_dip_summary">Defina o tamanho inicial na tela, em pixels</string>
     <string name="native_downloads">"Downloads nativos"</string>
@@ -1926,6 +1937,12 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="offline_subtitles_style">Estilo de legenda</string>
     <string name="offline_thumbnail_folder">Pasta de miniaturas</string>
     <string name="offline_thumbnail_folder_summary">Pasta dentro de Imagens para miniaturas salvas</string>
+    <string name="offline_use_youtube_player">Descargas de jogo no player do YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">Descarregamentos abertos no jogador incorporado</string>
+    <string name="offline_use_youtube_player_summary_on">"Descargas abertas na página de vídeo de YouTube, com comentários, SponsorBlock e botões de reprodução. Precisa de uma conexão com a Internet, caso contrário o player embuído abre"</string>
+    <string name="offline_video_folder">Módulo de vídeo</string>
+    <string name="offline_video_folder_summary">Pasta dentro de Filmes para vídeos baixados</string>
+    <string name="offline_voice_over_include">Incluir tradução por voz</string>
     <string name="open_channel_of_live_avatar">Não abrir live ao tocar no avatar do canal</string>
     <string name="open_channel_of_live_avatar_summary">Impedir a abertura de transmissões ao vivo ao tocar no avatar do canal</string>
     <string name="open_links_externally">Abrir links no navegador</string>
@@ -2000,6 +2017,8 @@ Toque e segure novamente para redefinir para a velocidade padrão"</string>
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Personalizado (Sem tema)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube antigo</string>
     <string name="overlay_button_whitelist">Exibir botão de lista branca</string>
+    <string name="overlay_button_whitelist_playback_speed">Pressão de reprodução de botões de sobreposição</string>
+    <string name="overlay_button_whitelist_sponsorblock">Botão de sobreposição lista branca patrocinador bloqueio</string>
     <string name="overlay_button_whitelist_summary">Toque para abrir a caixa de diálogo da lista branca
 Toque e segure para abrir a caixa de diálogo de configuração da lista branca</string>
     <string name="overlay_buttons_max_landscape">Botões máximos no modo paisagem</string>
@@ -2106,9 +2125,11 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="patch_information_custom_branding">Identidade visual personalizada</string>
     <string name="patch_information_settings">"Configurações"</string>
     <string name="patch_information_translations">"Traduções"</string>
+    <string name="patch_information_visual_preferences_icons">Icones de preferências visuais</string>
     <string name="patched_date">Data da atualização</string>
     <string name="patches_excluded"><font color="#EA4335">Excluído</font></string>
     <string name="patches_included"><font color="#4CAF50">Incluído</font></string>
+    <string name="patches_version">RVX Parches</string>
     <string name="pip_flyout_button">Mostrar o menu Picture-in-Picture</string>
     <string name="pip_overlay_button">Mostrar o botão Picture-in-Picture</string>
     <string name="playback_audio_time_stretching">Alongamento temporal de áudio</string>
@@ -2149,6 +2170,7 @@ Toque e segure para abrir a caixa de diálogo de configuração da lista branca<
     <string name="reload_video_summary_on">"Botão de recarregar vídeo está visível"</string>
     <string name="remember_livestream_position">Lembrar posição de reprodução da transmissão ao vivo</string>
     <string name="remember_livestream_position_summary">Para transmissões ao vivo em andamento, lembra e retoma sua posição de reprodução em vez de buscar a posição atual ao vivo</string>
+    <string name="remember_livestream_position_times">Lembre-se de tempo de posição de transmissão ao vivo</string>
     <string name="remember_playback_speed_last_selected">Lembrar velocidade de reprodução</string>
     <string name="remember_playback_speed_last_selected_summary">Mudanças de velocidade de reprodução se aplicam a todos os vídeos</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Mudanças na velocidade de reprodução só se aplicam ao vídeo atual"</string>
@@ -2345,6 +2367,9 @@ As mudanças incluem:
 • A seção de música da descrição do vídeo pode não funcionar
 • O botão de alternar conta pode não aparecer na guia Biblioteca"</string>
     <string name="revanced_dismiss_player_not_available_toast">"O ID do vídeo está indisponível. Por favor, recarregue o vídeo manualmente"</string>
+    <string name="revanced_double_tap_seek_backward_title">Toque duas vezes para retroceder</string>
+    <string name="revanced_double_tap_seek_forward_title">Toque duas vezes para avançar</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Usar configuração YouTube</string>
     <string name="revanced_dual_captions_enabled_title">"Legendas bilíngues"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Esta configuração força um atraso antes do carregamento da interface do player
 
@@ -2422,28 +2447,103 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_action_delete">"Apagar"</string>
     <string name="revanced_offline_action_open_youtube">"Abrir no YouTube"</string>
     <string name="revanced_offline_action_play_background">"Reproduzir em segundo plano"</string>
+    <string name="revanced_offline_action_play_builtin">Jogar em player embuilt</string>
     <string name="revanced_offline_action_share">"Compartilhar"</string>
     <string name="revanced_offline_already_downloaded">"Este vídeo já foi baixado"</string>
     <string name="revanced_offline_already_downloading">"Este vídeo já está sendo baixado"</string>
+    <string name="revanced_offline_aspect_fit">Ajustar</string>
+    <string name="revanced_offline_aspect_original">Original (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Esticar</string>
+    <string name="revanced_offline_aspect_zoom">Zoom</string>
+    <string name="revanced_offline_audio_aac_summary_off">Os downloads de arquivos M4A somente de áudio estão ocultos</string>
+    <string name="revanced_offline_audio_aac_summary_on">São oferecidos downloads apenas de áudio em formato M4A (AAC)</string>
+    <string name="revanced_offline_audio_aac_title">Áudio M4A</string>
+    <string name="revanced_offline_audio_folder_summary">Pasta dentro da pasta Música para áudio baixado</string>
+    <string name="revanced_offline_audio_folder_title">Pasta de áudio</string>
+    <string name="revanced_offline_audio_label">Áudio · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Os downloads do Opus apenas em áudio estão ocultos</string>
+    <string name="revanced_offline_audio_opus_summary_on">São oferecidos downloads do Opus apenas em formato de áudio</string>
+    <string name="revanced_offline_audio_opus_title">Eu ouço trabalho</string>
+    <string name="revanced_offline_audio_track">Língua de áudio</string>
+    <string name="revanced_offline_audio_track_hint">Escolha uma faixa de áudio</string>
     <string name="revanced_offline_av1_unplayable_toast">"Este dispositivo pode não ser capaz de reproduzir este vídeo AV1. A imagem pode permanecer em branco"</string>
+    <string name="revanced_offline_batch_audio">Somente áudio</string>
+    <string name="revanced_offline_batch_best">Melhor disponível</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> vídeos</string>
+    <string name="revanced_offline_batch_download_selected">Descarga (<xliff:g id="arg1">%1$d</xliff:g> selecionados)</string>
+    <string name="revanced_offline_batch_edit">Editar</string>
+    <string name="revanced_offline_batch_footer">Escolha vídeos ou áudio apenas por item. O codec determina o recipiente; não há transcodificação. Os itens já baixados são ignorados</string>
+    <string name="revanced_offline_batch_global_quality">Qualidade máxima do vídeo: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">Este não é um link ou id de playlist</string>
+    <string name="revanced_offline_batch_input_message">Cole um link ou id de playlist. Um link de lista de reprodução copiado é preenchido</string>
+    <string name="revanced_offline_batch_loading">A carregar a lista de reprodução...</string>
+    <string name="revanced_offline_batch_menu">Descarregar lista de reprodução</string>
+    <string name="revanced_offline_batch_no_quality">Não há qualidade dentro do limite</string>
+    <string name="revanced_offline_batch_nothing_new">Todos os vídeos desta lista de reprodução já estão sendo baixados ou baixados</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> já descarregado</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> cancelada</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> download</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> falhou</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> pontos em fila</string>
+    <string name="revanced_offline_batch_range">Intervalo de qualidade em opções de download: <xliff:g id="arg1">%1$s</xliff:g> a <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Selecionar tudo</string>
+    <string name="revanced_offline_batch_select_none">Desmarcar tudo</string>
+    <string name="revanced_offline_batch_subtitle">Qualidade máxima</string>
+    <string name="revanced_offline_batch_subtitles_limited">Subtítulos limitados; restantes pedidos de subtítulos ignorados</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> trilhas de subtítulos salvas</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> faixas de subtítulos saltadas</string>
+    <string name="revanced_offline_batch_title">Playlist</string>
+    <string name="revanced_offline_batch_unavailable">Esta lista de reprodução não pode ser carregada, ou não tem vídeos</string>
+    <string name="revanced_offline_batch_video">Vídeo · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Cancelar</string>
+    <string name="revanced_offline_cancel_all">Cancelar tudo</string>
+    <string name="revanced_offline_cancel_all_message">Cancelar <xliff:g id="arg1">%1$d</xliff:g> fileiras e downloads em execução?</string>
+    <string name="revanced_offline_category_file_names">Nomes de arquivo</string>
+    <string name="revanced_offline_category_folders">Folhas</string>
+    <string name="revanced_offline_category_formats">Formas</string>
+    <string name="revanced_offline_category_quality">Intervalo de qualidade</string>
+    <string name="revanced_offline_category_thumbnails">Miniaturas</string>
+    <string name="revanced_offline_category_watch_history">Histórico de exibição</string>
     <string name="revanced_offline_close">"Fechar"</string>
+    <string name="revanced_offline_codec_av1_summary_off">As qualidades do AV1 estão ocultas</string>
+    <string name="revanced_offline_codec_av1_summary_on">São oferecidas qualidades AV1 (MP4)</string>
+    <string name="revanced_offline_codec_av1_title">Vídeo AV1</string>
+    <string name="revanced_offline_codec_h264_summary_off">As qualidades do H.264 estão ocultas</string>
+    <string name="revanced_offline_codec_h264_summary_on">São oferecidas qualidades H.264 (MP4)</string>
+    <string name="revanced_offline_codec_h264_title">Vídeo H.264</string>
+    <string name="revanced_offline_codec_vp9_summary_off">As qualidades do VP9 estão ocultas</string>
+    <string name="revanced_offline_codec_vp9_summary_on">São oferecidas qualidades VP9 (WebM)</string>
+    <string name="revanced_offline_codec_vp9_title">Vídeo Vp9</string>
+    <string name="revanced_offline_codecs_all_off">Todos os codecs de vídeo são desligados nas opções de download, então todos os codecs são usados</string>
     <string name="revanced_offline_delete_message">"Excluir \"<xliff:g id="arg1">%1$s</xliff:g>\" deste dispositivo?"</string>
     <string name="revanced_offline_delete_title">"Excluir download"</string>
     <string name="revanced_offline_download_complete">"Baixar completo"</string>
     <string name="revanced_offline_download_complete_toast">"Baixado: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_failed">"Download falhou: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_download_merging">"Fusão de vídeo e áudio…"</string>
+    <string name="revanced_offline_download_options_summary">Códecs, gama de qualidade, pastas, nomes de arquivos, miniaturas e histórico de observação do download embuído</string>
+    <string name="revanced_offline_download_options_title">Opções de download</string>
+    <string name="revanced_offline_download_pause">Pausa de download</string>
+    <string name="revanced_offline_download_paused">Pausa</string>
+    <string name="revanced_offline_download_pausing">- Fazer uma pausa...</string>
     <string name="revanced_offline_download_preparing">"Preparando o download…"</string>
     <string name="revanced_offline_download_progress">"Baixando <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
     <string name="revanced_offline_download_queued">"Em fila"</string>
     <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> enfileirado"</string>
+    <string name="revanced_offline_download_resume">Descarga de resumo</string>
     <string name="revanced_offline_download_saving">"Salvar em Filmes/RVX…"</string>
     <string name="revanced_offline_download_started">"Download iniciado"</string>
     <string name="revanced_offline_download_starting">"Começando..."</string>
     <string name="revanced_offline_download_unavailable">"Este vídeo não pode ser baixado"</string>
+    <string name="revanced_offline_download_waiting">À espera da ligação...</string>
     <string name="revanced_offline_error_forbidden">"O servidor de vídeo recusou o download"</string>
     <string name="revanced_offline_error_space">"Espaço livre insuficiente, <xliff:g id="arg1">%1$s</xliff:g> necessário"</string>
     <string name="revanced_offline_error_time_limit">"O limite de tempo para downloads em segundo plano do Android \' foi atingido"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Os arquivos são nomeados como Título. Um número é adicionado quando esse nome já está em uso"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Os arquivos são nomeados como Título [videoId]"</string>
+    <string name="revanced_offline_file_name_video_id_title">Inclua o ID do vídeo nos nomes dos arquivos</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Nenhum vídeo baixado ainda"</string>
     <string name="revanced_offline_library_no_results">"Nenhum download corresponde à sua pesquisa"</string>
     <string name="revanced_offline_library_resume">"Retomar em <xliff:g id="arg1">%1$s</xliff:g>"</string>
@@ -2453,24 +2553,127 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_library_sort_oldest">"Mais antigo"</string>
     <string name="revanced_offline_library_sort_size">"Tamanho"</string>
     <string name="revanced_offline_library_sort_title">"Título"</string>
+    <string name="revanced_offline_library_title">"Descargas"</string>
     <string name="revanced_offline_loading_formats">"Carregando as qualidades disponíveis…"</string>
+    <string name="revanced_offline_max_height_title">Qualidade superior</string>
+    <string name="revanced_offline_min_height_title">Qualidade mais baixa</string>
     <string name="revanced_offline_next">"Próximo"</string>
     <string name="revanced_offline_no_formats">"Não foi encontrada nenhuma qualidade para download deste vídeo"</string>
     <string name="revanced_offline_nothing_playing">"Nada está tocando"</string>
     <string name="revanced_offline_notification_channel_downloads">"Downloads de vídeo"</string>
     <string name="revanced_offline_notification_channel_playback">"Reprodução offline"</string>
     <string name="revanced_offline_pause">"Pausa"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Somente áudio</string>
     <string name="revanced_offline_picker_av1_hint">"Arquivo menor"</string>
     <string name="revanced_offline_picker_av1_unplayable">"Não \' consigo reproduzir neste dispositivo"</string>
+    <string name="revanced_offline_picker_footer">"Os vídeos são salvos para <xliff:g id="arg1">%1$s</xliff:g>
+Áudio é guardado para <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">Número: <xliff:g id="arg1">%1$d</xliff:g></string>
     <string name="revanced_offline_picker_h264_hint">"Apresenta-se em todos os lugares"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">Arquivo M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 com AAC áudio</string>
+    <string name="revanced_offline_picker_no_video_match">Nenhuma qualidade de vídeo coincide com os codecs e a faixa de qualidade nas opções de download</string>
+    <string name="revanced_offline_picker_opus_hint">Arquivo Ogg</string>
     <string name="revanced_offline_picker_subtitle">"Qualidade do download"</string>
+    <string name="revanced_offline_picker_thumbnail">Imagem de miniatura</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Dimensão original, salvada para <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Miniatura</string>
     <string name="revanced_offline_picker_vp9_hint">"Funciona neste dispositivo"</string>
     <string name="revanced_offline_play">"Reproduzir"</string>
     <string name="revanced_offline_playback_error">"Este vídeo não pode ser reproduzido"</string>
+    <string name="revanced_offline_player_aspect">Relação de aspectos</string>
+    <string name="revanced_offline_player_fullscreen">Tela cheia</string>
+    <string name="revanced_offline_player_repeat">Sempre repita</string>
+    <string name="revanced_offline_player_repeat_pause">Repita sempre, depois pausa</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Velocidade de reprodução</string>
+    <string name="revanced_offline_player_speed_normal">Normal</string>
+    <string name="revanced_offline_player_speed_unsupported">Este download não pode ser reproduzido em <xliff:g id="arg1">%1$s</xliff:g></string>
     <string name="revanced_offline_playing_background">"Tocando ao fundo"</string>
+    <string name="revanced_offline_premium">Premium</string>
     <string name="revanced_offline_previous">"Anterior"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Somente o vídeo ou áudio baixado é salvo</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Cada download também salva a miniatura do vídeo na pasta de miniaturas</string>
+    <string name="revanced_offline_save_thumbnail_title">Salvar miniatura com downloads</string>
     <string name="revanced_offline_share_unsupported">"O compartilhamento não é compatível com esta versão do Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Os IDs de formato estão ocultos</string>
+    <string name="revanced_offline_show_format_ids_summary_on">O seletor de qualidade exibe o ID do formato de cada fluxo</string>
+    <string name="revanced_offline_show_format_ids_title">Exibir IDs de formato</string>
+    <string name="revanced_offline_show_option_icons_summary">Exibir ícones ao lado das opções do programa de download integrado: legendas, bloqueio de conteúdo patrocinado, idioma do áudio e narração</string>
+    <string name="revanced_offline_show_option_icons_title">Exibir ícones de opção de downloads</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock falha na procura</string>
+    <string name="revanced_offline_sponsorblock_include">Incluir SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">Verificando os segmentos SponsorBlock...</string>
+    <string name="revanced_offline_sponsorblock_none">No SponsorBlock segmentos disponíveis</string>
+    <string name="revanced_offline_sponsorblock_summary">Esqueça interrupções selecionadas no player integrado usando as configurações de categoria SponsorBlock</string>
+    <string name="revanced_offline_subtitles_background">Opacidade de fundo</string>
+    <string name="revanced_offline_subtitles_bottom">- A parte inferior</string>
+    <string name="revanced_offline_subtitles_cap">Escolha até <xliff:g id="arg1">%1$d</xliff:g> faixas de subtítulos</string>
+    <string name="revanced_offline_subtitles_cc">Legendas</string>
+    <string name="revanced_offline_subtitles_colour">Coloração</string>
+    <string name="revanced_offline_subtitles_custom">- Como costume...</string>
+    <string name="revanced_offline_subtitles_custom_colour">Alfandegário (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Coloração de subtítulos personalizados</string>
+    <string name="revanced_offline_subtitles_cyan">Ciano</string>
+    <string name="revanced_offline_subtitles_delete_failed">Um ficheiro de subtítulos não pode ser excluído</string>
+    <string name="revanced_offline_subtitles_done">Feito</string>
+    <string name="revanced_offline_subtitles_extra_large">Extra grande</string>
+    <string name="revanced_offline_subtitles_failed">O vídeo guardado. Não conseguiu baixar <xliff:g id="arg1">%1$s</xliff:g> subtítulos</string>
+    <string name="revanced_offline_subtitles_font">Fonte</string>
+    <string name="revanced_offline_subtitles_font_casual">Casualidade</string>
+    <string name="revanced_offline_subtitles_font_condensed">Condensados</string>
+    <string name="revanced_offline_subtitles_font_cursive">Cursiva</string>
+    <string name="revanced_offline_subtitles_font_default">Padrão (sans serif)</string>
+    <string name="revanced_offline_subtitles_font_medium">Mediante sem serif</string>
+    <string name="revanced_offline_subtitles_font_monospace">Monospaço</string>
+    <string name="revanced_offline_subtitles_font_serif">- O serif</string>
+    <string name="revanced_offline_subtitles_footer">Subtítulos (se disponíveis) são salvos para Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">Formatos: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Formato de legenda</string>
+    <string name="revanced_offline_subtitles_green">Verde</string>
+    <string name="revanced_offline_subtitles_include">Incluir legendas</string>
+    <string name="revanced_offline_subtitles_languages">Línguas (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> selecionadas)</string>
+    <string name="revanced_offline_subtitles_languages_title">Idiomas das legendas</string>
+    <string name="revanced_offline_subtitles_large">Grande</string>
+    <string name="revanced_offline_subtitles_limited">Video salvado. <xliff:g id="arg1">%1$s</xliff:g> subtítulos limitados; as faixas restantes foram ignoradas</string>
+    <string name="revanced_offline_subtitles_medium">Médio</string>
+    <string name="revanced_offline_subtitles_middle">Meio</string>
+    <string name="revanced_offline_subtitles_none">Não há subtítulos para download</string>
+    <string name="revanced_offline_subtitles_off">Desligado</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Posição</string>
+    <string name="revanced_offline_subtitles_preparing">Salvando legendas (a tradução automática pode levar cerca de um minuto)…</string>
+    <string name="revanced_offline_subtitles_preview">Subtítulo: Aparição Previsão</string>
+    <string name="revanced_offline_subtitles_reset">Resetar</string>
+    <string name="revanced_offline_subtitles_size">Dimensão</string>
+    <string name="revanced_offline_subtitles_small">Pequeno</string>
+    <string name="revanced_offline_subtitles_style">Estilo de legenda</string>
+    <string name="revanced_offline_subtitles_top">- No topo</string>
+    <string name="revanced_offline_subtitles_translated">Tradução automática</string>
+    <string name="revanced_offline_subtitles_vertical_position">Posição vertical (centro de cima)</string>
+    <string name="revanced_offline_subtitles_white">Branco</string>
+    <string name="revanced_offline_subtitles_yellow">Amarelo</string>
+    <string name="revanced_offline_thumbnail_failed">A miniatura não foi salva</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Pasta dentro de Imagens para miniaturas salvas</string>
+    <string name="revanced_offline_thumbnail_folder_title">Pasta de miniaturas</string>
+    <string name="revanced_offline_thumbnail_saved">Miniatura guardada para <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Descarregamentos abertos no jogador incorporado</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"Descargas abertas na página de vídeo de YouTube, com comentários, SponsorBlock e botões de reprodução. Precisa de uma conexão com a Internet, caso contrário o player embuído abre"</string>
+    <string name="revanced_offline_use_youtube_player_title">Descargas de jogo no player do YouTube</string>
+    <string name="revanced_offline_video_folder_summary">Pasta dentro de Filmes para vídeos baixados</string>
+    <string name="revanced_offline_video_folder_title">Módulo de vídeo</string>
     <string name="revanced_offline_video_missing">"Este download não está mais disponível"</string>
+    <string name="revanced_offline_voice_over_failed">A voz não foi guardada: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Incluir tradução por voz</string>
+    <string name="revanced_offline_voice_over_preparing">Preparando a tradução de voz...</string>
+    <string name="revanced_offline_voice_over_same_language">O vídeo já está na língua de tradução</string>
+    <string name="revanced_offline_voice_over_saved">Voz-over guardado para <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Salvar a tradução de voz...</string>
+    <string name="revanced_offline_voice_over_summary">Também salva a tradução Yandex como um MP3 na pasta de áudio</string>
+    <string name="revanced_offline_voice_over_too_long">O vídeo é muito longo para ser traduzido</string>
+    <string name="revanced_offline_voice_over_waiting">À espera da tradução de voz...</string>
     <string name="revanced_overlay_button_gemini_summarize">"Resumir"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Segmento do loop limpo"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL do segmento do loop copiada"</string>
@@ -2480,6 +2683,7 @@ Pergunte sobre este Video</string>
     <string name="revanced_overlay_button_loop_segment_start_toast">"Início do loop selecionado: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"Toque e segure para alterar o estado do botão"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Não é possível gerar a lista de reprodução devido a incompatibilidade de id do canal"</string>
+    <string name="revanced_overlay_button_speed_dialog_reset">"Reset de velocidade de reprodução: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_pip_button_flyout_name">"Mudar para Picture-in-Picture"</string>
     <string name="revanced_playback_audio_pitch_sync">"Sincronizar"</string>
     <string name="revanced_playback_audio_pitch_title">"Tom de áudio"</string>
@@ -2757,6 +2961,7 @@ Entre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
     <string name="revanced_vot_dialog_title">"Tradução por voz"</string>
     <string name="revanced_vot_enabled_title">"Tradução por voz"</string>
     <string name="revanced_vot_export_api_key_warning">"Suas configurações contêm uma chave de API OpenRouter\n\nSua chave de API nunca deve ser compartilhada. Qualquer pessoa com acesso a ela pode usar seus créditos OpenRouter"</string>
+    <string name="revanced_vot_google_redirect_message">"O Google Tradutor redirecionou a solicitação (HTTP <xliff:g id="arg1">%1$s</xliff:g>). O RVX interrompeu a tradução para evitar o envio do texto a outro endereço."</string>
     <string name="revanced_vot_http_error_message">"O serviço de tradução retornou um erro HTTP <xliff:g id="arg1">%1$s</xliff:g>. Seu endereço IP provavelmente foi limitado por até 24 horas\n\nPara continuar usando as traduções, altere para um provedor de tradução diferente nas configurações ou use uma VPN"</string>
     <string name="revanced_vot_http_error_title">"Tradução não disponível"</string>
     <string name="revanced_vot_live_voices_unavailable">"revanced_vot_live_voices_unavailable"</string>
@@ -2794,6 +2999,7 @@ Entre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
     <string name="revanced_vot_stream_not_ready">"Tradução ainda não está pronta. Use o botão para habilitá-la quando estiver pronta"</string>
     <string name="revanced_vot_stream_ready">"Tradução pronta, tocando"</string>
     <string name="revanced_vot_stream_requesting">"Solicitar tradução para a transmissão…"</string>
+    <string name="revanced_vot_stream_waiting">"Aguardando... ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_stream_waiting_status">"A tradução ainda está sendo processada…"</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> seg"</string>
     <string name="revanced_vot_translation_service_title">"Provedor de tradução"</string>
@@ -2849,6 +3055,35 @@ Entre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
     <string name="revanced_yandex_status_subs_found">"Legendas encontradas, buscando..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"A transcrição está ligeiramente atrasada"</string>
     <string name="revanced_yandex_status_youtube_specific">"Manipulando solicitação de áudio do YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> dos <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">Exportação cancelada. <xliff:g id="arg1">%1$d</xliff:g> das <xliff:g id="arg2">%2$d</xliff:g> entradas foram mantidas no destino</string>
+    <string name="rvx_export_cancelling">Anulação... <xliff:g id="arg1">%1$d</xliff:g> de <xliff:g id="arg2">%2$d</xliff:g> entradas processadas · <xliff:g id="arg3">%3$d</xliff:g> exportadas</string>
+    <string name="rvx_export_choose_folder">Escolha o cartão</string>
+    <string name="rvx_export_cleanup_failed">O fornecedor não conseguiu remover <xliff:g id="arg1">%1$d</xliff:g> itens incompletos. Verificar o destino</string>
+    <string name="rvx_export_complete">Exportação completa: <xliff:g id="arg1">%1$d</xliff:g> das <xliff:g id="arg2">%2$d</xliff:g> entradas</string>
+    <string name="rvx_export_destination_failed">A pasta ficou indisponível ou não pôde ser escrita. <xliff:g id="arg1">%1$d</xliff:g> das <xliff:g id="arg2">%2$d</xliff:g> entradas foram exportadas. Escolha uma pasta para recomeçar; cópias completas não serão removidas</string>
+    <string name="rvx_export_file">Arquivo de exportação</string>
+    <string name="rvx_export_folder">Folha: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">A exportação foi interrompida. Inicie-o novamente a partir dos seus downloads</string>
+    <string name="rvx_export_list_failed">Não consegui ler os arquivos do dispositivo</string>
+    <string name="rvx_export_loading">Encontrar ficheiros de dispositivos publicados...</string>
+    <string name="rvx_export_lookup_failed">Não consegui ler a informação da lista de reprodução. Verifique o link e a conexão com a Internet</string>
+    <string name="rvx_export_lookup_message">Para uma lista de reprodução não listada aqui, digite o seu link ou ID. Isto procura a encomenda online e exporta apenas os ficheiros que já estão no seu computador</string>
+    <string name="rvx_export_lookup_playlist">Encontrar playlist por link</string>
+    <string name="rvx_export_missing">Arquivos de origem não disponíveis: <xliff:g id="arg1">%1$d</xliff:g> entradas</string>
+    <string name="rvx_export_no_files">Nenhum ficheiro de dispositivo publicado está disponível para exportação</string>
+    <string name="rvx_export_no_grant">A autorização de pasta está faltando. Escolha novamente uma pasta de escrita</string>
+    <string name="rvx_export_no_playlists">Não há listas de reprodução com arquivos de dispositivo publicados disponíveis para exportação</string>
+    <string name="rvx_export_no_sources">Nenhum arquivo exportado (<xliff:g id="arg1">%1$d</xliff:g> das <xliff:g id="arg2">%2$d</xliff:g> entradas)</string>
+    <string name="rvx_export_partial">Exportação parcial: <xliff:g id="arg1">%1$d</xliff:g> das <xliff:g id="arg2">%2$d</xliff:g> entradas</string>
+    <string name="rvx_export_picker_failed">Não consegui abrir o selector de pastas do sistema</string>
+    <string name="rvx_export_picking">Escolha uma pasta de roteiro no selector de arquivos</string>
+    <string name="rvx_export_playlist">Lista de reprodução de exportação</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> entradas)</string>
+    <string name="rvx_export_playlist_not_written">A lista de reprodução M3U8 não foi escrita</string>
+    <string name="rvx_export_progress"><xliff:g id="arg1">%1$d</xliff:g> de <xliff:g id="arg2">%2$d</xliff:g> entradas processadas · <xliff:g id="arg3">%3$d</xliff:g> exportadas</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> entradas para copiar. Os arquivos originais permanecem no lugar</string>
+    <string name="rvx_export_use_previous">Usar pasta anterior</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike restaura as contagens de dislikes que o YouTube escondeu em 2021. As contagens vêm de dados arquivados antes da remoção e são estimadas para vídeos mais novos a partir dos votos dos seus usuários, por isso são aproximadas e atualizadas a cada poucos dias
 
@@ -2873,6 +3108,7 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="ryd_toast_on_connection_error_summary">Notificação flutuante vai ser exibida se o Return YouTube Dislike não estiver disponível</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Notificação flutuante não vai ser exibida se o Return YouTube Dislike não estiver disponível"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Notificação flutuante vai ser exibida se o Return YouTube Dislike não estiver disponível"</string>
+    <string name="ryd_user_id">ID de utilizador Ryd</string>
     <string name="sanitize_comments_category_bar">Limpar barra de categoria</string>
     <string name="sanitize_comments_category_bar_summary">Botões de categoria, exceto \'Top\' e \'Mais recentes\', são ocultados na barra de categoria de comentários</string>
     <string name="sanitize_comments_category_bar_summary_off">"Botões de categoria são exibidos na barra de categoria de comentários"</string>
@@ -2942,6 +3178,8 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="sb_category_sponsor_color">Patrocinador</string>
     <string name="sb_category_sponsor_color_summary">Promoção paga, indicações pagas e anúncios diretos. Não é para autopromoção ou anúncio gratuitos para causas/criadores/websites/produtos que eles gostam</string>
     <string name="sb_category_sponsor_summary">Promoção paga, indicações pagas e anúncios diretos. Não é para autopromoção ou anúncio gratuitos para causas/criadores/websites/produtos que eles gostam</string>
+    <string name="sb_category_unsubmitted">Categoria Sb não submetida</string>
+    <string name="sb_category_unsubmitted_color">Sb categoria não submetida cor</string>
     <string name="sb_compact_skip_button">Usar botão de pular compacto</string>
     <string name="sb_compact_skip_button_summary">Botão pular estilizado para largura mínima</string>
     <string name="sb_compact_skip_button_summary_off">"Botão pular estilizado para a melhor aparência"</string>
@@ -2956,12 +3194,18 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="sb_enabled_summary">SponsorBlock é um sistema de crowdsourcing para pular partes irritantes de vídeos do YouTube</string>
     <string name="sb_guidelines">Diretrizes de envio</string>
     <string name="sb_guidelines_summary">Diretrizes contêm regras e dicas para criar segmentos</string>
+    <string name="sb_hide_export_warning">Sb esconder aviso de exportação</string>
     <string name="sb_import_export">Importar / Exportar configurações</string>
     <string name="sb_import_export_summary">Sua configuração JSON do SponsorBlock que pode ser importada/exportada para ReVanced e outras plataformas do SponsorBlock</string>
+    <string name="sb_last_vip_check">Sb último VIP verificação</string>
+    <string name="sb_local_time_saved_milliseconds">Tempo local salvou milésimos de segundos</string>
+    <string name="sb_local_time_saved_number_segments">Segmentos de números salvos em hora local</string>
+    <string name="sb_new_segment_panel_position">Sb nova posição do painel de segmento</string>
     <string name="sb_offline_segments">"Segmentos offline"</string>
     <string name="sb_offline_segments_summary">"Sabe sponsorblock segmentos for downloaded vídeos"</string>
     <string name="sb_private_user_id">Seu id privado de usuário</string>
     <string name="sb_private_user_id_summary">O mesmo ID de usuário do SponsorBlock. Isso deve ser mantido em particular. Isto é como uma senha e não deve ser compartilhado com ninguém. Se alguém tiver isso, poderá se passar por você</string>
+    <string name="sb_seen_guidelines">Sb orientações</string>
     <string name="sb_segment_min_duration">Duração mínima de segmento</string>
     <string name="sb_segment_min_duration_summary">Segmentos menores que este valor (em segundos) não serão mostrados ou pulados</string>
     <string name="sb_skip_automatically">Pular automaticamente</string>
@@ -2998,6 +3242,7 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="sb_track_skip_count_summary">Vamos o placar do Patrocinador saber quanto tempo foi salvo. Uma mensagem é enviada para o placar cada vez que um segmento é pulado</string>
     <string name="sb_track_skip_count_summary_off">"Rastreamento de contagem de pulos não está ativado"</string>
     <string name="sb_track_skip_count_summary_on">"Vamos o placar do Patrocinador saber quanto tempo foi salvo. Uma mensagem é enviada para o placar cada vez que um segmento é pulado"</string>
+    <string name="sb_user_is_vip">Usuário Sb é vip</string>
     <string name="sb_video_length_without_segments">Mostrar duração do vídeo sem segmentos</string>
     <string name="sb_video_length_without_segments_summary">O comprimento do vídeo menos todos os segmentos é mostrado na barra de busca</string>
     <string name="sb_video_length_without_segments_summary_off">"Mostrar duração total do vídeo"</string>
@@ -3091,6 +3336,8 @@ O ID do vídeo que você assiste é enviado para a API do Return YouTube Dislike
     <string name="set_transcript_cookies_summary_off">"Os Cookies de transcrição não estão definidos"</string>
     <string name="set_transcript_cookies_summary_on">"Os Cookies de transcrição estão definidos"</string>
     <string name="settings_menu_filter">Filtro do menu de configurações</string>
+    <string name="settings_menu_filter_discovered">Filtro de menu de configurações descoberto</string>
+    <string name="settings_menu_filter_strings">Manuais de configuração de filtros</string>
     <string name="settings_menu_filter_summary">Ocultar itens na tela de configurações do aplicativo padrão pelo nome visível</string>
     <string name="shorts_autoplay">Estado de repetição</string>
     <string name="shorts_autoplay_background">Reprodução automática em segundo plano</string>
@@ -3172,6 +3419,7 @@ Toque e segure para abrir as Configurações do YouTube"</string>
     <string name="show_video_title_section_summary">"Exibe a seção de título do vídeo em tela cheia
 
 Limitação: Título do vídeo desaparece quando clicado"</string>
+    <string name="show_watch_later_button">Aplicar o botão de verão posterior</string>
     <string name="skip_autoplay_countdown">Pular contagem regressiva de reprodução automática</string>
     <string name="skip_autoplay_countdown_summary">Se a reprodução automática estiver ativada, o próximo vídeo será reproduzido sem uma contagem regressiva</string>
     <string name="skip_autoplay_countdown_summary_off">"Se a reprodução automática estiver ativada, o próximo vídeo será reproduzido após a contagem regressiva terminar"</string>
@@ -3180,8 +3428,14 @@ Limitação: Título do vídeo desaparece quando clicado"</string>
     <string name="speed_overlay_value_summary">Valor da sobreposição de velocidade entre 0-8.0</string>
     <string name="splash_screen_animation_style">Animação de inicialização</string>
     <string name="splash_screen_animation_style_disabled">Desativado</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 preto e branco</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 s</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 s</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 s</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Monocromático</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 s</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Cor</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 s</string>
     <string name="spoof_app_version">Falsificar versão do aplicativo</string>
     <string name="spoof_app_version_summary">Versão falsificada</string>
     <string name="spoof_app_version_summary_off">"Versão não falsificada"</string>
@@ -3223,6 +3477,7 @@ A reprodução pode engasgar ou perder quadros"</string>
     <string name="swipe_brightness_summary">"O gesto de brilho em tela cheia está ativado
 
 Ajuste o brilho deslizando verticalmente no lado esquerdo da tela"</string>
+    <string name="swipe_brightness_value">Valor de brilho de deslizar</string>
     <string name="swipe_delay">Atraso dos gestos de deslizar</string>
     <string name="swipe_delay_summary">O atraso em milissegundos antes que um deslize seja reconhecido. Aumente este valor caso interfira no gesto de zoom por pinça</string>
     <string name="swipe_haptic_feedback">Ativar resposta tátil</string>
@@ -3347,6 +3602,7 @@ Ajuste o volume deslizando verticalmente no lado direito da tela"</string>
     <string name="theme_entry_pale_green">Verde claro</string>
     <string name="theme_entry_pale_yellow">Amarelo pálido</string>
     <string name="theme_entry_white">Branco</string>
+    <string name="theme_last_used_dark_mode">Tema último modo de sombrio usado</string>
     <string name="thumbnail_preview">Ativar thumbnails na barra de progresso</string>
     <string name="thumbnail_preview_summary">Mostra uma thumbnail do vídeo ao arrastar a barra de progresso</string>
     <string name="transcript_cookies">Cookies de transcrição</string>
@@ -3362,6 +3618,14 @@ Ajuste o volume deslizando verticalmente no lado direito da tela"</string>
     <string name="video_action_bar_layout_classic_two_rows">Duas Linhas Clássicas</string>
     <string name="video_action_bar_layout_default">Padrão</string>
     <string name="video_action_bar_layout_minimal">Mínimo</string>
+    <string name="video_codec">Códec de vídeo</string>
+    <string name="video_codec_summary">"Desativa automaticamente AV1 se o dispositivo não tiver o decodificador AV1
+VP9: Desativa sempre AV1
+Default: permite YouTube escolher o codec de vídeo
+
+Os vídeos ainda podem usar AVC (H.264). Estas opções funcionam mesmo quando a paródia de fluxo está desativada
+
+Desativar AV1 pode melhorar a suavidade da reprodução, mas pode usar mais dados"</string>
     <string name="video_quality_prioritize">Priorizar a qualidade do vídeo</string>
     <string name="video_quality_prioritize_summary">Prioriza a maior qualidade de vídeo disponível em vez da eficiência do codec</string>
     <string name="video_quality_prioritize_summary_off">"Prioriza a maior qualidade de vídeo disponível em vez da eficiência do codec"</string>
@@ -3384,16 +3648,18 @@ O fluxo de áudio é encaminhado por meio do worker.m</string>
     <string name="vot_auto_translate_summary">A tradução pelo Yandex é iniciada automaticamente para cada vídeo</string>
     <string name="vot_auto_translate_summary_off">"Toque no botão de tradução para iniciar a tradução pelo Yandex"</string>
     <string name="vot_auto_translate_summary_on">"A tradução pelo Yandex é iniciada automaticamente para cada vídeo"</string>
-    <string name="vot_credits">créditos</string>
+    <string name="vot_credits">Créditos</string>
     <string name="vot_credits_summary">Implementação do Yandex VOT por anddea, COOLak, Jav1x e sashade8-ship-it. Baseado em ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">Tradução por voz</string>
     <string name="vot_enabled_summary">A tradução por voz do Yandex está ativada</string>
     <string name="vot_enabled_summary_off">"A tradução de voz do Yandex está desativada"</string>
     <string name="vot_enabled_summary_on">"A tradução por voz do Yandex está ativada"</string>
     <string name="vot_lang_auto">Detecção automática</string>
+    <string name="vot_oauth_display_name">Nome do exibição do voto</string>
     <string name="vot_oauth_sign_in">Token OAuth do Yandex</string>
     <string name="vot_oauth_sign_in_summary">Necessário para gravações ao vivo</string>
     <string name="vot_oauth_token">Token OAuth do Yandex</string>
+    <string name="vot_oauth_token_expires_at">O token de votação expira em</string>
     <string name="vot_oauth_token_summary">Necessário para gravações ao vivo</string>
     <string name="vot_original_audio_volume">Volume do áudio original</string>
     <string name="vot_original_audio_volume_summary">Volume do áudio original do YouTube enquanto a tradução está sendo reproduzida</string>
@@ -3423,8 +3689,10 @@ O fluxo de áudio é encaminhado por meio do worker.m</string>
     <string name="webview_summary">Abra o WebView para obter Cookies</string>
     <string name="whitelist_settings">Lista branca de canais</string>
     <string name="whitelist_settings_summary">Verifique ou remova a lista de canais adicionados à lista branca</string>
+    <string name="window_above_navigation_bar">Janela acima da barra de navegação</string>
+    <string name="window_below_status_bar">Janela abaixo da barra de status</string>
     <string name="yandex_transcribe_subtitles">Transcrição do Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Idioma do Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"O Yandex pode transcrever vídeos de qualquer idioma, mas a saída está disponível apenas em inglês (en), russo (ru) e cazaque (kk). Se você inserir qualquer outro código de idioma ou usar \'app\' (que significa o idioma padrão do aplicativo), o Gemini será solicitado a traduzir (é necessária uma chave de API)"</string>
-    <string name="yandex_transcribe_subtitles_summary">Use Yandex transcription instead of Gemini. Yandex is faster and more reliable. No API key is required</string>
+    <string name="yandex_transcribe_subtitles_summary">Use a transcrição Yandex em vez de Gemini. Yandex é mais rápido e mais confiável. É necessário a chave n.o API</string>
 </resources>
