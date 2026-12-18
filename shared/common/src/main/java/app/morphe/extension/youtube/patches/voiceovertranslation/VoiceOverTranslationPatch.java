@@ -65,6 +65,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -778,7 +779,7 @@ public class VoiceOverTranslationPatch {
             HttpURLConnection conn = null;
             FileOutputStream fos = null;
             try {
-                URL url = new URL(urlToFetch);
+                URL url = URI.create(urlToFetch).toURL();
                 conn = Requester.openHttpConnection(url);
                 conn.setRequestMethod("GET");
                 conn.setRequestProperty("Range", "bytes=0-");
