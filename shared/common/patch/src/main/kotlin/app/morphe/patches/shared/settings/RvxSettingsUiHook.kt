@@ -39,7 +39,7 @@ private object SettingsTransfer : ExtClass("app.reseam.runtime.SettingsTransferK
 /** The settings host links these controls before installing the RVX hooks. */
 fun PatchRuntime.installRvxSettingsUi(music: Boolean) {
     installSettingsSearch()
-    installRvxSettingsAccent()
+    installRvxSettingsAccent(music)
     val (winterLight, winterDark) = addWinterCardLogos(music)
     val winterHat = addWinterHat()
 

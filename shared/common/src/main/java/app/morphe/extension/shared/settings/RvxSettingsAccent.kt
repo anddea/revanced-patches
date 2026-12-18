@@ -102,9 +102,9 @@ object RvxSettingsAccent {
 
     @JvmStatic
     @Export
-    fun palette(bundle: ReseamBundle, ui: Ui): JSONObject? {
+    fun palette(bundle: ReseamBundle, ui: Ui, music: Boolean): JSONObject? {
         if (!RvxSettingsUi.owns(bundle.name)) return null
-        val accent = YouTubeSharedSettings.settingsAccentColor
+        val accent = if (music) YouTubeSharedSettings.settingsAccentColor else YouTubeAccent.settingsAccentColor
         val seed = bundle.settings.getColor(accent.key, accent.default)
         val appTheme = YouTubeSharedSettings.settingsUseAppTheme
         val useAppTheme = bundle.settings.getBoolean(appTheme.key, appTheme.default)
