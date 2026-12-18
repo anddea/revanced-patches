@@ -1872,6 +1872,7 @@ class OutlineSymbolDrawable extends Drawable {
         paint.setColorFilter(colorFilter);
     }
 
+    @Deprecated // Still abstract in Drawable, including on API 36.
     @Override
     public int getOpacity() {
         return PixelFormat.TRANSLUCENT;
