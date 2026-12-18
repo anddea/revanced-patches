@@ -11,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">使用自定义对话框。</string>
     <string name="advanced_video_quality_menu_type_summary_off">"使用旧版样式的弹出菜单。"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"使用自定义对话框。"</string>
+    <string name="aislist_blocklist_cache">列表封锁列表缓存</string>
     <string name="aislist_blocklist_channels">屏蔽频道</string>
     <string name="aislist_hidden_all_time">所有时间隐藏的视频</string>
     <string name="aislist_hidden_day">过去 24 小时内隐藏的视频</string>
+    <string name="aislist_hide_count_home">冰箱藏身数量</string>
+    <string name="aislist_hide_count_search">隐藏列表查询</string>
+    <string name="aislist_hides24h">冰清单隐藏24h</string>
+    <string name="aislist_last_fetch_ms">阿里斯特 最后一刻 梅斯</string>
     <string name="aislist_submit_flyout_menu">将举报条目添加到视频菜单</string>
     <string name="aislist_submit_flyout_menu_summary">向视频菜单添加一个可将视频频道举报到 AiSList 的条目</string>
     <string name="aislist_submit_username">提交者名称</string>
     <string name="aislist_submit_username_summary">此名称会显示在公开 AiSList 排行榜中你的举报旁边。此项为空时无法举报。</string>
+    <string name="aislist_warnlist_cache">列表警告列表缓存</string>
     <string name="aislist_warnlist_channels">警告名单频道</string>
     <string name="alt_thumbnail_stills_about">静态视频捕获</string>
     <string name="alt_thumbnail_stills_about_summary">静止截图从每个视频的开头/中间/结尾截取。这些图像内置于 YouTube，不使用任何外部 API</string>
+    <string name="always_repeat">总是重复</string>
+    <string name="always_repeat_pause">总是重复暂停</string>
     <string name="animation_type">双击动画</string>
     <string name="animation_type_heart">心形</string>
     <string name="animation_type_heart_tint">心形(着色)</string>
@@ -50,6 +58,7 @@
     <string name="auto_captions_style">自动字幕可见性</string>
     <string name="auto_captions_style_both_disabled">从不显示</string>
     <string name="auto_captions_style_both_enabled">始终显示</string>
+    <string name="auto_captions_style_migrated">移动自动标题风格</string>
     <string name="auto_captions_style_with_volume_only">取消静音时显示</string>
     <string name="auto_captions_style_without_volume_only">显示静音时的字幕</string>
     <string name="auto_pause_on_lock">设备锁定时自动暂停</string>
@@ -59,6 +68,9 @@
     <string name="auto_translate_additional_languages">额外的自动翻译语言</string>
     <string name="auto_translate_additional_languages_summary">在自动翻译菜单中添加更多语言</string>
     <string name="back_button_always_exits_feed">返回按钮退出信息流</string>
+    <string name="back_button_always_exits_feed_summary">按下后面,总是离开传输/应用程序</string>
+    <string name="back_button_always_exits_feed_summary_off">"按回滚动到输送器的顶部"</string>
+    <string name="back_button_always_exits_feed_summary_on">"按下后面,总是离开传输/应用程序"</string>
     <string name="bypass_ambient_mode_restrictions">绕过氛围模式限制</string>
     <string name="bypass_ambient_mode_restrictions_summary">已绕过电源节能的氛围模式限制</string>
     <string name="bypass_ambient_mode_restrictions_summary_off">"未绕过电源节能的氛围模式限制"</string>
@@ -77,6 +89,7 @@
     <string name="change_form_factor_small">手机</string>
     <string name="change_form_factor_small_width_dp">平板电脑</string>
     <string name="change_form_factor_unknown">未知</string>
+    <string name="change_form_factor_wearable">穿戴式</string>
     <string name="change_player_flyout_menu_toggle">更改切换类型</string>
     <string name="change_player_flyout_menu_toggle_summary">使用文本切换</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"使用开关切换"</string>
@@ -125,6 +138,8 @@
     <string name="change_youtube_header_summary">高级标题已启用</string>
     <string name="change_youtube_header_summary_off">"默认标题已启用"</string>
     <string name="change_youtube_header_summary_on">"高级标题已启用"</string>
+    <string name="clear_cache_on_startup">启动时清除缓存</string>
+    <string name="clear_cache_on_startup_summary">清除每次冷启动的临时应用文件. 能帮助你解决DRM个播放问题. 适用于下一次冷启动,可能会缓慢启动</string>
     <string name="codecs">视频编解码器</string>
     <string name="codecs_summary">较新的编解码器可提供更好的质量和更高的分辨率，但较旧的投放设备可能无法播放</string>
     <string name="copy_comments">复制评论</string>
@@ -133,12 +148,16 @@
     <string name="copy_select_text_summary">长按视频描述或帖子，即可选择并复制其中任何部分</string>
     <string name="copy_video_title">复制视频标题</string>
     <string name="copy_video_title_summary">点按并按住视频标题即可复制</string>
+    <string name="custom_dpi">定制 DPI</string>
+    <string name="custom_dpi_summary">强制显示密度仅为此应用程序的点/英寸 (0 =系统默认)</string>
     <string name="custom_filter">启用自定义过滤器</string>
     <string name="custom_filter_strings">自定义过滤器</string>
     <string name="custom_filter_strings_summary">用于过滤的组件路径生成器字符串列表，按换行符分隔</string>
     <string name="custom_filter_summary">自定义筛选器已启用</string>
     <string name="custom_filter_summary_off">"自定义筛选器已禁用"</string>
     <string name="custom_filter_summary_on">"自定义筛选器已启用"</string>
+    <string name="custom_playback_audio_pitches">编辑自定义音频音调预设</string>
+    <string name="custom_playback_audio_pitches_summary">添加音频音调预设,如0.85x或1.3x,分开通过空格或新线 (0.05x至8x)</string>
     <string name="custom_playback_speed_menu_type">自定义播放速度菜单类型</string>
     <string name="custom_playback_speed_menu_type_custom_legacy">自定义（传统）</string>
     <string name="custom_playback_speed_menu_type_custom_modern">自定义（现代）</string>
@@ -161,6 +180,9 @@
     <string name="custom_seekbar_thumb_scale_type_fit_seekbar">适应进度条</string>
     <string name="custom_seekbar_thumb_scale_type_original">原始大小</string>
     <string name="custom_seekbar_thumb_summary">将进度条滑块替换为自定义图像或动画 GIF</string>
+    <string name="dark_theme">黑暗的主题</string>
+    <string name="dark_theme_custom_color">定制的暗色主题</string>
+    <string name="dark_theme_custom_color_summary">使用当选择定制时</string>
     <string name="dearrow_about_summary">"DeArrow 会用更准确、更不耸人听闻的众包标题和缩略图来替换点击诱饵标题和缩略图。标题由社区撰写并投票决定，缩略图则是从视频中截取的帧
 
 视频通过视频 ID 哈希值的一小段前缀来请求，因此服务器无法确切知道您正在观看的是哪个视频。如果某个视频没有 DeArrow 缩略图，则会显示原始缩略图或静态帧"</string>
@@ -179,6 +201,7 @@
     <string name="dearrow_connection_toast_summary_on">"如果 DeArrow 不可用，则显示提示"</string>
     <string name="dearrow_guidelines">准则</string>
     <string name="dearrow_guidelines_summary">准则包含提交和投票标题及缩略图的规则和技巧</string>
+    <string name="dearrow_seen_guidelines">已见的指南</string>
     <string name="dearrow_thumbnail_home">供主页标签使用</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow &amp; 原始封面</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow &amp; 视频截图</string>
@@ -211,6 +234,7 @@
     <string name="dearrow_titles">DeArrow 标题</string>
     <string name="dearrow_titles_icon">显示DeArrow图标</string>
     <string name="dearrow_titles_icon_summary">在具有众包标题或缩略图的视频标题上显示 DeArrow 图标。点击该图标可显示原始标题和缩略图</string>
+    <string name="dearrow_titles_summary">取代视频标题与DeArrow提交的众包标题</string>
     <string name="dearrow_vote_button">显示 DeArrow 按钮</string>
     <string name="dearrow_vote_button_summary">在视频播放器顶部添加一个按钮，用于对 DeArrow 标题和缩略图进行投票，或提交新的内容</string>
     <string name="dearrow_vote_time_step">时间调整步长</string>
@@ -225,6 +249,8 @@
     <string name="debug_save_push_notifications_summary">将接收到的推送通知保存到应用数据文件中。该文件可能包含私密信息，例如通知文本和频道名称</string>
     <string name="debug_saved_push_notifications">导出已保存的推送通知</string>
     <string name="debug_saved_push_notifications_summary">导出或清除已保存的推送通知</string>
+    <string name="default_playback_audio_pitch">默认播放音频音调</string>
+    <string name="default_playback_audio_pitch_dialog">默认播放音频音调</string>
     <string name="default_playback_speed">默认播放速度</string>
     <string name="default_playback_speed_dialog">默认播放速度</string>
     <string name="default_playback_speed_shorts">Shorts 的默认播放速度</string>
@@ -233,14 +259,31 @@
     <string name="default_video_quality_mobile_shorts">移动网络上 Shorts 的默认画质</string>
     <string name="default_video_quality_wifi">WLAN 网络的默认视频画质</string>
     <string name="default_video_quality_wifi_shorts">WLAN 网络的默认 Shorts 画质</string>
+    <string name="deprecated_disable_translucent_navigation_bar">禁用透明导航条</string>
+    <string name="deprecated_disable_translucent_navigation_bar_summary">导航行是不透明的</string>
     <string name="deprecated_restore_old_video_action_bar">恢复旧版视频操作栏</string>
     <string name="deprecated_restore_old_video_action_bar_summary">"修复视频操作按钮无法隐藏的问题
 
 限制：恢复旧版“更多视频”叠加层"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">退缩的转换过置YouTube音乐按键</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">退休的第三方YouTube音乐包名称</string>
+    <string name="deprecated_sb_category_filler_opacity">减值 sb类填料不透明度</string>
+    <string name="deprecated_sb_category_highlight_opacity">减弱 sb类别突出不透明度</string>
+    <string name="deprecated_sb_category_hook_opacity">减弱的 sb类型的吊片不透明度</string>
+    <string name="deprecated_sb_category_interaction_opacity">减弱的 sb类别相互作用不透明度</string>
+    <string name="deprecated_sb_category_intro_opacity">减值 sb类别的入口不透明度</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">低调的 sb类别音乐非主题模糊性</string>
+    <string name="deprecated_sb_category_outro_opacity">减弱的 sb类别其他不透明度</string>
+    <string name="deprecated_sb_category_preview_opacity">减值 sb类别预览不透明度</string>
+    <string name="deprecated_sb_category_self_promo_opacity">低调的 sb类别自助推广不透明度</string>
+    <string name="deprecated_sb_category_sponsor_opacity">减弱的 sb类别赞助商不透明度</string>
+    <string name="deprecated_swipe_overlay_rect_size">变化滑鼠覆盖直径大小</string>
     <string name="deprecated_tablet_layout_in_player">在播放器中启用平板电脑布局</string>
     <string name="deprecated_tablet_layout_in_player_summary">"恢复旧版播放器布局
 
 限制：如果关闭“恢复旧版视频操作栏”选项，则“更多视频”叠加层可能不可用"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">退化后表隐藏取消零食吧</string>
+    <string name="deprecated_watch_later_wide_drag_handles">后面宽的拖拉手柄</string>
     <string name="disable_ambient_mode">禁用氛围模式</string>
     <string name="disable_ambient_mode_in_fullscreen">在全屏时禁用氛围模式</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">全屏下氛围模式已禁用</string>
@@ -278,6 +321,9 @@
     <string name="disable_engagement_panel_summary_off">"启用互动面板"</string>
     <string name="disable_engagement_panel_summary_on">"禁用互动面板"</string>
     <string name="disable_fullscreen_zoom_gesture">禁用捏合缩放手势</string>
+    <string name="disable_fullscreen_zoom_gesture_summary">关键到放大手势已被禁用</string>
+    <string name="disable_fullscreen_zoom_gesture_summary_off">"按点击到放大手势启用"</string>
+    <string name="disable_fullscreen_zoom_gesture_summary_on">"关键到放大手势已被禁用"</string>
     <string name="disable_haptic_feedback_chapters">禁用章节触感反馈</string>
     <string name="disable_haptic_feedback_chapters_summary">已禁用章节触感反馈</string>
     <string name="disable_haptic_feedback_chapters_summary_off">"已启用章节触感反馈"</string>
@@ -321,6 +367,9 @@
     <string name="disable_like_dislike_glow_summary_off">"点赞和点踩按钮点击时有动效"</string>
     <string name="disable_like_dislike_glow_summary_on">"点赞和点踩按钮点击时无动效"</string>
     <string name="disable_playlist_autoplay">禁用播放列表自动播放</string>
+    <string name="disable_playlist_autoplay_summary">播放列表被阻止自动转移到下一个视频</string>
+    <string name="disable_playlist_autoplay_summary_off">"播放列表自动向下一个视频转移"</string>
+    <string name="disable_playlist_autoplay_summary_on">"播放列表被阻止自动转移到下一个视频"</string>
     <string name="disable_resuming_miniplayer">禁用恢复迷你播放器</string>
     <string name="disable_resuming_miniplayer_summary">继续观看将在应用启动时不恢复。</string>
     <string name="disable_resuming_miniplayer_summary_off">"<b>继续观看</b>将在应用启动时恢复。\n\n信息：\n• <b>继续观看</b>是YouTube Premium功能。\n• 此设置不会强制启用<b>继续观看</b>。"</string>
@@ -368,6 +417,8 @@
     <string name="disable_swipe_to_exit_fullscreen_mode_summary">在全屏时向下滑动将不会退出全屏模式。</string>
     <string name="disable_swipe_to_exit_fullscreen_mode_summary_off">"在全屏时向下滑动将退出全屏模式。"</string>
     <string name="disable_swipe_to_exit_fullscreen_mode_summary_on">"在全屏时向下滑动将不会退出全屏模式。"</string>
+    <string name="disable_system_splash">禁用系统喷射</string>
+    <string name="disable_system_splash_summary">让静态系统喷雾图标透明</string>
     <string name="disable_toolbar_navigation_tabs">禁用工具栏导航标签</string>
     <string name="disable_toolbar_navigation_tabs_summary">如果 YouTube 将“订阅”移至主页顶部的标签页，则在导航栏中显示“订阅”</string>
     <string name="disable_video_description_interaction">禁用视频描述交互</string>
@@ -383,6 +434,9 @@
 要获取 HDR 播放，HDR 视频仍使用VP9 编解码器"</string>
     <string name="disable_vp9_codec_summary_off">"VP9 编解码器已启用"</string>
     <string name="disable_vp9_codec_summary_on">"VP9 编解码器已禁用\n\n• 最大分辨率是 1080p\n• 视频播放将使用比 VP9 更多的网络数据\n要获取 HDR 播放，HDR 视频仍使用VP9 编解码器"</string>
+    <string name="double_back_to_close_timeout">两次回来,结束时间</string>
+    <string name="double_tap_seek_backward">双击,以寻找后面</string>
+    <string name="double_tap_seek_forward">双击查看前进</string>
     <string name="download_force4k">强制 4K 下载可用性</string>
     <string name="download_force4k_summary">即使 YouTube 认为此设备无法播放，仍提供 1440p 和 4K 下载</string>
     <string name="dual_captions_enabled">双语字幕</string>
@@ -407,6 +461,9 @@
     <string name="enable_narrow_navigation_buttons_summary_off">"导航按钮之间的间距不会变窄"</string>
     <string name="enable_narrow_navigation_buttons_summary_on">"导航按钮之间的间距变窄"</string>
     <string name="enable_playback_audio_pitch">启用音频音高控制</string>
+    <string name="enable_playback_audio_pitch_summary">音频音调控制启用</string>
+    <string name="enable_playback_audio_pitch_summary_off">"音频音调控制功能已关闭"</string>
+    <string name="enable_playback_audio_pitch_summary_on">"音频音调控制启用"</string>
     <string name="enable_seekbar_tapping">启用进度条点击</string>
     <string name="enable_seekbar_tapping_summary">进度条点击已启用</string>
     <string name="enable_seekbar_tapping_summary_off">"进度条点击已禁用"</string>
@@ -500,6 +557,7 @@
     <string name="feed_download_flyout_button_summary">为没有下载项的 feed 视频菜单添加下载项</string>
     <string name="feed_long_press_menu">长按打开视频菜单</string>
     <string name="feed_long_press_menu_summary">在信息流视频中任意位置长按可打开其菜单</string>
+    <string name="feed_menu_button_description">输送菜单按键描述</string>
     <string name="feed_watch_later_button">在缩略图上显示稍后观看按钮</string>
     <string name="feed_watch_later_button_summary">在 Feed 视频的缩略图上显示“稍后观看”按钮，如果视频已保存则显示勾选标记。点击可保存或移除视频，长按可打开“保存到播放列表”</string>
     <string name="fix_hype_button_icon">修复热门按钮图标</string>
@@ -518,6 +576,7 @@
     <string name="fix_transcript_summary">文本可用</string>
     <string name="fix_transcript_summary_off">"由于预检失败，文本可能无法使用"</string>
     <string name="fix_transcript_summary_on">"文本可用"</string>
+    <string name="force_avc_codec">强力 AVC编程</string>
     <string name="force_hdr_video">强制 HDR 视频</string>
     <string name="force_hdr_video_summary">强制应用将此设备识别为 HDR 兼容设备</string>
     <string name="fullscreen_large_seekbar">启用全屏大进度条</string>
@@ -531,13 +590,28 @@
     <string name="fullscreen_video_scale_zoom">缩放（裁剪填充）</string>
     <string name="gemini_api_key">Gemini API 密钥</string>
     <string name="gemini_api_key_summary">“在 https://aistudio.google.com/apikey 获取 API 密钥”</string>
+    <string name="gemini_google_search">地面与Google 搜索</string>
+    <string name="gemini_google_search_summary">让Gemini在网上搜索总结和聊天答案, Gemini 3 搜索需要付费 Gemini API 提供可用配额的访问. Google AI 订阅计划不包括付费 API 访问, API 发票是单独的。 额外的API费用可能适用</string>
+    <string name="gemini_highlight_words">突出说话的词</string>
+    <string name="gemini_highlight_words_summary">在视频字幕中突出每一个发言的词</string>
+    <string name="gemini_models">模型水产品</string>
+    <string name="gemini_models_summary">按回归顺序输入每行一个模型身份证. 在转向下一个模型之前,每个模型都会尝试所有API键. 设置为空,以使用默认的缓存,或使用重置恢复</string>
+    <string name="gemini_settings_search">搜索设置与Gemini</string>
+    <string name="gemini_settings_search_summary">当本地设置搜索没有结果时使用Gemini</string>
+    <string name="gemini_settings_search_summary_off">"Gemini 不用于设置搜索"</string>
+    <string name="gemini_settings_search_summary_on">"当本地设置搜索没有结果时使用Gemini"</string>
     <string name="gemini_transcribe_subtitles_font_size">字幕字体大小</string>
     <string name="gemini_transcribe_subtitles_font_size_summary">转录的视频字幕的字体大小。点击字幕框将其隐藏，或长按将其拖动到其他位置。</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG 没有权限在后台运行。\n\n请按照 \"Don\'t kill my app\" 指南操作您的手机，并将说明应用到您的 MicroG 安装中。\n\n这是应用程序正常运行所必需的"</string>
     <string name="gms_core_dialog_open_website_text">"打开网站"</string>
     <string name="gms_core_offline_account_login_error">"如果您最近更改了帐户登录信息，请卸载并重新安装GmsCore。"</string>
+    <string name="google_vot_auto_translate">自动翻译视频</string>
+    <string name="google_vot_auto_translate_summary">Google 翻译自动启动每个视频</string>
+    <string name="google_vot_auto_translate_summary_off">"按翻译按?? 启动Google翻译"</string>
+    <string name="google_vot_auto_translate_summary_on">"Google 翻译自动启动每个视频"</string>
     <string name="google_vot_caption_language">语言</string>
     <string name="google_vot_enabled">语音旁白翻译</string>
+    <string name="google_vot_hide_export_warning">Google 投票隐藏出口警告</string>
     <string name="google_vot_max_speech_rate">最大语速</string>
     <string name="google_vot_max_speech_rate_summary">将语音适应字幕时，最大语速倍数</string>
     <string name="google_vot_mymemory_email">MyMemory 邮箱</string>
@@ -546,9 +620,19 @@
     <string name="google_vot_openrouter_api_key_summary">您的 OpenRouter API 密钥。在 OpenRouter.ai &gt; 工作区 &gt; API 密钥处创建密钥</string>
     <string name="google_vot_openrouter_model">OpenRouter 模型</string>
     <string name="google_vot_openrouter_model_dialog">OpenRouter 模型</string>
+    <string name="google_vot_original_audio_volume">Google 音频原音量</string>
     <string name="google_vot_original_audio_volume_summary">翻译语音播放时原始 YouTube 音频的音量</string>
+    <string name="google_vot_pause_while_preparing">在编写翻译时暂停视频</string>
+    <string name="google_vot_pause_while_preparing_summary">视频在翻译请求时停下来,并在翻译音频准备时恢复</string>
+    <string name="google_vot_pause_while_preparing_summary_off">"在翻译准备时,视频继续播放"</string>
+    <string name="google_vot_pause_while_preparing_summary_on">"视频在翻译请求时停下来,并在翻译音频准备时恢复"</string>
+    <string name="google_vot_session_enabled">第Google章 投票</string>
+    <string name="google_vot_show_http_error_dialog">投票显示 http 错误对话框 Google</string>
     <string name="google_vot_translation_service">翻译提供商</string>
+    <string name="google_vot_translation_volume">Google 票转换量</string>
     <string name="google_vot_translation_volume_summary">配音翻译语音的音量</string>
+    <string name="google_vot_tts_voice_type">投票类型 Google</string>
+    <string name="google_vot_use_native_tts">Google 投票使用原生</string>
     <string name="gradient_seekbar_positions">渐变进度条边界</string>
     <string name="gradient_seekbar_positions_summary">渐变的起始和结束位置从0到1用逗号分隔。</string>
     <string name="hide_account_menu">启用资料库/您底部的菜单筛选</string>
@@ -634,6 +718,9 @@
     <string name="hide_carousel_shelf_subscriptions_summary_off">"已在订阅动态中显示。"</string>
     <string name="hide_carousel_shelf_subscriptions_summary_on">"已在订阅动态中隐藏。"</string>
     <string name="hide_category_bar_in_comments">在评论中隐藏</string>
+    <string name="hide_category_bar_in_comments_summary">隐藏在评论中</string>
+    <string name="hide_category_bar_in_comments_summary_off">"在评论中显示"</string>
+    <string name="hide_category_bar_in_comments_summary_on">"隐藏在评论中"</string>
     <string name="hide_category_bar_in_feed">在新闻源中隐藏</string>
     <string name="hide_category_bar_in_feed_summary">在新闻源中隐藏</string>
     <string name="hide_category_bar_in_feed_summary_off">"在新闻源中显示"</string>
@@ -693,6 +780,10 @@
     <string name="hide_comments_carousel">启用评论轮播过滤</string>
     <string name="hide_comments_carousel_filter_strings">评论轮播过滤器</string>
     <string name="hide_comments_carousel_filter_strings_summary">输入要过滤的评论轮播图名称，以换行符分隔，每行一个</string>
+    <string name="hide_comments_carousel_filter_type">评论车轮过?? 类型</string>
+    <string name="hide_comments_carousel_filter_type_summary">如果包含,请过??.\n\n进入社区,隐藏所有包含该文本的标题. 匹配是个案例敏感的. 没有需要的卡片</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"如果匹配,请过??.\n\n输入完整的车轮标题,以隐藏它"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"如果包含,请过??.\n\n进入社区,隐藏所有包含该文本的标题. 匹配是个案例敏感的. 没有需要的卡片"</string>
     <string name="hide_comments_create_a_short_button">隐藏“创作短视频”按钮</string>
     <string name="hide_comments_create_a_short_button_summary">“创建Shorts”按钮已隐藏</string>
     <string name="hide_comments_create_ashort_button_summary_off">"“创建Shorts”按钮已显示"</string>
@@ -701,6 +792,10 @@
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">时间戳和表情按钮已隐藏</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"时间戳和表情按钮已显示"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"时间戳和表情按钮已隐藏"</string>
+    <string name="hide_comments_gifs_and_images">在评论中隐藏GIF和图像</string>
+    <string name="hide_comments_gifs_and_images_summary">在评论和回复中隐藏的GIF和图像</string>
+    <string name="hide_comments_gifs_and_images_summary_off">在评论和回复中显示GIF和图像</string>
+    <string name="hide_comments_gifs_and_images_summary_on">在评论和回复中隐藏的GIF和图像</string>
     <string name="hide_comments_highlighted_search_links">隐藏高亮搜索链接</string>
     <string name="hide_comments_highlighted_search_links_summary">"“高亮搜索链接已隐藏。
 
@@ -736,8 +831,17 @@
     <string name="hide_community_posts_subscriptions_summary_off">"已在订阅动态中显示。"</string>
     <string name="hide_community_posts_subscriptions_summary_on">"已在订阅动态中隐藏。"</string>
     <string name="hide_connect_button">隐藏关联按钮</string>
+    <string name="hide_connect_button_summary">连接按?? 隐藏</string>
+    <string name="hide_connect_button_summary_off">"显示连接按??"</string>
+    <string name="hide_connect_button_summary_on">"连接按?? 隐藏"</string>
     <string name="hide_corrections_section">隐藏“更正”部分</string>
+    <string name="hide_corrections_section_summary">修改部分隐藏</string>
+    <string name="hide_corrections_section_summary_off">"显示了修正部分"</string>
+    <string name="hide_corrections_section_summary_on">"修改部分隐藏"</string>
     <string name="hide_course_progress_section">隐藏“课程进度”部分</string>
+    <string name="hide_course_progress_section_summary">课程进展部分隐藏</string>
+    <string name="hide_course_progress_section_summary_off">"课程进展部分显示"</string>
+    <string name="hide_course_progress_section_summary_on">"课程进展部分隐藏"</string>
     <string name="hide_courses_menu">隐藏课程菜单</string>
     <string name="hide_creator_store_shelf">隐藏创作者商店专区</string>
     <string name="hide_creator_store_shelf_summary">视频播放器下方的创作者商店内容架已隐藏</string>
@@ -748,6 +852,9 @@
     <string name="hide_crowdfunding_box_summary_off">"众筹框已隐藏"</string>
     <string name="hide_crowdfunding_box_summary_on">"众筹箱已隐藏"</string>
     <string name="hide_dislike_button">"隐藏点踩按钮"</string>
+    <string name="hide_dislike_button_summary">不喜欢按键隐藏</string>
+    <string name="hide_dislike_button_summary_off">"显示不喜欢按??"</string>
+    <string name="hide_dislike_button_summary_on">"不喜欢按键隐藏"</string>
     <string name="hide_double_tap_overlay_filter">隐藏双击叠加层过滤器</string>
     <string name="hide_double_tap_overlay_filter_summary">双击叠加层过滤器已隐藏</string>
     <string name="hide_double_tap_overlay_filter_summary_off">"双击叠加层过滤器已显示"</string>
@@ -780,18 +887,30 @@
     <string name="hide_expandable_shelf_summary_on">"扩展边框已隐藏"</string>
     <string name="hide_explore_button">隐藏探索按钮</string>
     <string name="hide_explore_course_section">隐藏“探索此课程”部分</string>
+    <string name="hide_explore_course_section_summary">探索这个课程部分是隐藏的</string>
+    <string name="hide_explore_course_section_summary_off">"探索这个课程部分显示"</string>
+    <string name="hide_explore_course_section_summary_on">"探索这个课程部分是隐藏的"</string>
     <string name="hide_explore_podcast_section">隐藏“探索播客”部分</string>
     <string name="hide_explore_podcast_section_summary">“浏览播客”部分已隐藏</string>
     <string name="hide_explore_podcast_section_summary_off">"“浏览播客”部分已显示"</string>
     <string name="hide_explore_podcast_section_summary_on">"“浏览播客”部分已隐藏"</string>
     <string name="hide_explore_section">隐藏“探索”部分</string>
+    <string name="hide_explore_section_summary">探索这个课程,探索隐藏的播客部分</string>
+    <string name="hide_explore_section_summary_off">"探索本课程,探索播客部分"</string>
+    <string name="hide_explore_section_summary_on">"探索这个课程,探索隐藏的播客部分"</string>
     <string name="hide_fashion_menu">隐藏“时尚与美妆”菜单</string>
     <string name="hide_featured_channels_section">隐藏精选频道版块</string>
+    <string name="hide_featured_channels_section_summary">功能频道部分隐藏</string>
+    <string name="hide_featured_channels_section_summary_off">"显示出特色频道部分"</string>
+    <string name="hide_featured_channels_section_summary_on">"功能频道部分隐藏"</string>
     <string name="hide_featured_links_section">隐藏“精选链接”部分</string>
     <string name="hide_featured_links_section_summary">特色链接部分已隐藏</string>
     <string name="hide_featured_links_section_summary_off">"特色链接部分已显示"</string>
     <string name="hide_featured_links_section_summary_on">"特色链接部分已隐藏"</string>
     <string name="hide_featured_playlists_section">隐藏精选播放列表部分</string>
+    <string name="hide_featured_playlists_section_summary">功能播放列表部分隐藏</string>
+    <string name="hide_featured_playlists_section_summary_off">"显示出功能播放列表部分"</string>
+    <string name="hide_featured_playlists_section_summary_on">"功能播放列表部分隐藏"</string>
     <string name="hide_featured_videos_section">隐藏“精选视频”部分</string>
     <string name="hide_featured_videos_section_summary">精选视频部分已隐藏</string>
     <string name="hide_featured_videos_section_summary_off">"精选视频部分已显示"</string>
@@ -837,6 +956,9 @@
     <string name="hide_handle_summary_off">"控制列已显示"</string>
     <string name="hide_handle_summary_on">"控制列已隐藏"</string>
     <string name="hide_hashtag_section">隐藏话题标签部分</string>
+    <string name="hide_hashtag_section_summary">标签部分隐藏</string>
+    <string name="hide_hashtag_section_summary_off">"显示标签部分"</string>
+    <string name="hide_hashtag_section_summary_on">"标签部分隐藏"</string>
     <string name="hide_how_this_was_made_section">隐藏\'这是如何制作的\'部分</string>
     <string name="hide_how_this_was_made_section_summary">内容制作说明部分已隐藏</string>
     <string name="hide_how_this_was_made_section_summary_off">"「内容制作说明」部分已显示"</string>
@@ -926,6 +1048,10 @@
     <string name="hide_latest_videos_button_summary_off">"最新视频按钮已显示"</string>
     <string name="hide_latest_videos_button_summary_on">"最新视频按钮已隐藏"</string>
     <string name="hide_learning_menu">隐藏学习菜单</string>
+    <string name="hide_like_button">隐藏 像按??</string>
+    <string name="hide_like_button_summary">按键是隐藏的</string>
+    <string name="hide_like_button_summary_off">"按键显示"</string>
+    <string name="hide_like_button_summary_on">"按键是隐藏的"</string>
     <string name="hide_like_dislike_button">隐藏点赞和点踩</string>
     <string name="hide_like_dislike_button_summary">点赞与点踩按钮已隐藏</string>
     <string name="hide_like_dislike_button_summary_off">"点赞与点踩按钮已显示"</string>
@@ -963,6 +1089,9 @@
     <string name="hide_mix_playlists_summary_off">"合辑播放列表已显示"</string>
     <string name="hide_mix_playlists_summary_on">"合辑播放列表已隐藏"</string>
     <string name="hide_more_button">隐藏更多按钮</string>
+    <string name="hide_more_button_summary">更多的按键隐藏</string>
+    <string name="hide_more_button_summary_off">"显示更多按??"</string>
+    <string name="hide_more_button_summary_on">"更多的按键隐藏"</string>
     <string name="hide_movie_shelf">隐藏电影栏</string>
     <string name="hide_movie_shelf_summary">电影面板已隐藏</string>
     <string name="hide_movie_shelf_summary_off">"电影面板已显示"</string>
@@ -975,6 +1104,7 @@
     <string name="hide_navigation_bar_summary_on">"导航栏已隐藏"</string>
     <string name="hide_navigation_create_button">隐藏创建按钮</string>
     <string name="hide_navigation_create_button_summary">创建按钮已隐藏</string>
+    <string name="hide_navigation_explore_button">隐藏导航探索按??</string>
     <string name="hide_navigation_home_button">隐藏首页按钮</string>
     <string name="hide_navigation_home_button_summary">首页按钮已隐藏</string>
     <string name="hide_navigation_label">隐藏导航栏</string>
@@ -1023,6 +1153,7 @@
     <string name="hide_player_control_buttons_background_summary">播放器控件背景已隐藏</string>
     <string name="hide_player_control_buttons_background_summary_off">"播放器控件背景已显示"</string>
     <string name="hide_player_control_buttons_background_summary_on">"播放器控件背景已隐藏"</string>
+    <string name="hide_player_flyout_menu_additional_settings">隐藏播放器的飞行菜单的额外设置</string>
     <string name="hide_player_flyout_menu_ambient">隐藏氛围模式菜单</string>
     <string name="hide_player_flyout_menu_ambient_summary">氛围模式菜单已隐藏</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"氛围模式菜单已显示"</string>
@@ -1131,7 +1262,10 @@
     <string name="hide_post_like_dislike_buttons">隐藏「顶」和「踩」按钮</string>
     <string name="hide_post_share_button">隐藏分享按钮</string>
     <string name="hide_post_share_button_summary">帖子图片的下载按钮绘制在分享按钮旁边，因此它也会被隐藏</string>
+    <string name="hide_posts_menu">隐藏帖子菜单</string>
     <string name="hide_preview_comment">隐藏预览评论</string>
+    <string name="hide_preview_comment_new_method">隐藏预览评论新方法</string>
+    <string name="hide_preview_comment_old_method">隐藏预览评论旧方法</string>
     <string name="hide_preview_comment_summary">预览评论已隐藏</string>
     <string name="hide_preview_comment_summary_off">"预览评论已显示"</string>
     <string name="hide_preview_comment_summary_on">"预览评论已隐藏"</string>
@@ -1150,11 +1284,21 @@
     <string name="hide_quick_actions_comment_button_summary_off">"评论按钮已显示"</string>
     <string name="hide_quick_actions_comment_button_summary_on">"评论按钮已隐藏"</string>
     <string name="hide_quick_actions_dislike_button">"隐藏点踩按钮"</string>
+    <string name="hide_quick_actions_dislike_button_summary">不喜欢按键隐藏</string>
+    <string name="hide_quick_actions_dislike_button_summary_off">"显示不喜欢按??"</string>
+    <string name="hide_quick_actions_dislike_button_summary_on">"不喜欢按键隐藏"</string>
+    <string name="hide_quick_actions_like_button">隐藏 像按??</string>
+    <string name="hide_quick_actions_like_button_summary">按键是隐藏的</string>
+    <string name="hide_quick_actions_like_button_summary_off">"按键显示"</string>
+    <string name="hide_quick_actions_like_button_summary_on">"按键是隐藏的"</string>
     <string name="hide_quick_actions_live_chat_button">隐藏“实时聊天”按钮</string>
     <string name="hide_quick_actions_live_chat_button_summary">实时聊天按钮已隐藏</string>
     <string name="hide_quick_actions_live_chat_button_summary_off">"实时聊天按钮已显示"</string>
     <string name="hide_quick_actions_live_chat_button_summary_on">"实时聊天按钮已隐藏"</string>
     <string name="hide_quick_actions_more_button">隐藏更多按钮</string>
+    <string name="hide_quick_actions_more_button_summary">更多的按键隐藏</string>
+    <string name="hide_quick_actions_more_button_summary_off">"显示更多按??"</string>
+    <string name="hide_quick_actions_more_button_summary_on">"更多的按键隐藏"</string>
     <string name="hide_quick_actions_open_mix_playlist_button">隐藏打开混合播放列表按钮</string>
     <string name="hide_quick_actions_open_mix_playlist_button_summary">打开混合播放列表按钮已隐藏</string>
     <string name="hide_quick_actions_open_mix_playlist_button_summary_off">"打开混合播放列表按钮已显示"</string>
@@ -1194,7 +1338,14 @@
     <string name="hide_rewards_button_summary">奖励按钮已隐藏</string>
     <string name="hide_rewards_button_summary_off">"奖励按钮已显示"</string>
     <string name="hide_rewards_button_summary_on">"奖励按钮已隐藏"</string>
+    <string name="hide_search_bar_back_button">隐藏搜索条后方按??</string>
+    <string name="hide_search_bar_back_button_summary">搜索键背面隐藏</string>
+    <string name="hide_search_bar_back_button_summary_off">"显示搜索键"</string>
+    <string name="hide_search_bar_back_button_summary_on">"搜索键背面隐藏"</string>
     <string name="hide_search_inside_this_video_section">隐藏“视频内搜索”部分</string>
+    <string name="hide_search_inside_this_video_section_summary">搜索该视频部分隐藏</string>
+    <string name="hide_search_inside_this_video_section_summary_off">"在此视频部分中搜索显示"</string>
+    <string name="hide_search_inside_this_video_section_summary_on">"搜索该视频部分隐藏"</string>
     <string name="hide_search_term_thumbnail">隐藏搜索词缩略图</string>
     <string name="hide_search_term_thumbnail_summary">搜索词历史记录中的缩略图已隐藏</string>
     <string name="hide_search_term_thumbnail_summary_off">"搜索词历史记录中的缩略图已显示"</string>
@@ -1288,6 +1439,12 @@
     <string name="hide_shorts_join_button_summary">加入按钮已隐藏</string>
     <string name="hide_shorts_join_button_summary_off">"加入按钮已显示"</string>
     <string name="hide_shorts_join_button_summary_on">"加入按钮已隐藏"</string>
+    <string name="hide_shorts_lens_button">隐藏镜头按键</string>
+    <string name="hide_shorts_lens_button_summary">隐藏镜头按键,而短暂暂暂停</string>
+    <string name="hide_shorts_like_button">隐藏 像按??</string>
+    <string name="hide_shorts_like_button_summary">按键是隐藏的</string>
+    <string name="hide_shorts_like_button_summary_off">"按键显示"</string>
+    <string name="hide_shorts_like_button_summary_on">"按键是隐藏的"</string>
     <string name="hide_shorts_live_header">隐藏实时聊天栏</string>
     <string name="hide_shorts_live_header_summary">实时聊天栏已隐藏\n\n其中的返回按钮不会隐藏</string>
     <string name="hide_shorts_live_header_summary_off">"实时聊天栏已显示\n\n其中的返回按钮不会隐藏"</string>
@@ -1495,6 +1652,8 @@
     <string name="hide_toolbar_create_button_summary">创建按钮已隐藏</string>
     <string name="hide_toolbar_create_button_summary_off">"创建按钮已显示"</string>
     <string name="hide_toolbar_create_button_summary_on">"创建按钮已隐藏"</string>
+    <string name="hide_toolbar_messages_button">隐藏消息按??</string>
+    <string name="hide_toolbar_messages_button_summary">YouTube显示时隐藏了消息按??</string>
     <string name="hide_toolbar_notification_button">隐藏通知按钮</string>
     <string name="hide_toolbar_notification_button_summary">通知按钮已隐藏</string>
     <string name="hide_toolbar_notification_button_summary_off">"通知按钮已显示"</string>
@@ -1530,6 +1689,9 @@
     <string name="hide_video_by_view_counts_subscriptions_summary_off">"订阅视频不会根据关键字进行过滤"</string>
     <string name="hide_video_by_view_counts_subscriptions_summary_on">"订阅视频将会根据关键字进行过滤"</string>
     <string name="hide_video_details_section">隐藏“视频详情”部分</string>
+    <string name="hide_video_details_section_summary">视频详细部分隐藏</string>
+    <string name="hide_video_details_section_summary_off">"视频详情部分显示"</string>
+    <string name="hide_video_details_section_summary_on">"视频详细部分隐藏"</string>
     <string name="hide_video_recommendation_labels">隐藏视频推荐标签</string>
     <string name="hide_video_recommendation_labels_summary">搜索结果中“观看者还观看了”和“你可能也喜欢”标签已显示</string>
     <string name="hide_video_recommendation_labels_summary_off">"搜索结果中“观看者还观看了”和“你可能也喜欢”标签已显示"</string>
@@ -1582,6 +1744,14 @@
     <string name="hide_zoom_overlay_summary_on">"缩放叠加层已隐藏"</string>
     <string name="icon_custom">自定义</string>
     <string name="icon_default">原版</string>
+    <string name="in_app_downloader">嵌入式下载器</string>
+    <string name="in_app_downloader_summary">"视频下载按键下载与内置下载器,并保存到Movies/RVX
+
+显示每个下载的质量选项"</string>
+    <string name="in_app_downloader_summary_off">"视频下载按键使用外部下载器"</string>
+    <string name="in_app_downloader_summary_on">"视频下载按键下载与内置下载器,并保存到Movies/RVX\n\n显示每个下载的质量选项"</string>
+    <string name="innertube_cold_config_data">内部冷调节数据</string>
+    <string name="innertube_cold_hash_data">内部冷式哈希数据</string>
     <string name="invert_snack_bar_theme">反转提示栏主题</string>
     <string name="invert_snack_bar_theme_summary">提示栏的主题已反转。</string>
     <string name="invert_snack_bar_theme_summary_off">"提示栏的主题未反转。"</string>
@@ -1603,6 +1773,9 @@
     <string name="language_ko">韩语\n<small>한국어</small></string>
     <string name="language_ru">俄语\n<small>Русский</small></string>
     <string name="language_zh">中文\n<small>中文</small></string>
+    <string name="light_theme">灯光主题</string>
+    <string name="light_theme_custom_color">定制的光主题颜色</string>
+    <string name="light_theme_custom_color_summary">使用当选择定制时</string>
     <string name="live_chat_translate">翻译实时聊天</string>
     <string name="live_chat_translate_bold">加粗翻译文本</string>
     <string name="live_chat_translate_bold_summary">以加粗形式显示翻译后的文本</string>
@@ -1626,8 +1799,17 @@
     <string name="live_chat_translate_summary">当实时聊天和实时聊天回放消息出现在屏幕上时对其进行翻译</string>
     <string name="live_chat_translate_use_color">自定义翻译文本颜色</string>
     <string name="live_chat_translate_use_color_summary">为翻译后的文本应用自定义颜色</string>
+    <string name="mark_downloads_as_watched">查看的标记下载</string>
+    <string name="mark_downloads_as_watched_summary_off">下载的视频不会添加到您的观看历史记录中</string>
+    <string name="mark_downloads_as_watched_summary_on">"在下载时,将视频添加到您的YouTube观看历史记录中. 在登录时,不知名模式下,在鬼模式下或在观看历史被封锁时未完成"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">使用水平拖动暂停播放</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary">播放器将在屏幕外拖动时暂停播放</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"播放程序在屏幕外拖动时继续播放"</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary_on">"播放器将在屏幕外拖动时暂停播放"</string>
     <string name="miniplayer_disable_horizontal_reposition">记住拖动状态的位置</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary">拖动微播放器的屏幕将保持其UI状态</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary_off">"将迷你播放器拖出屏幕使用原始的自动重新定位行为"</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary_on">"拖动微播放器的屏幕将保持其UI状态"</string>
     <string name="miniplayer_double_tap_action">启用双击和捏合缩放</string>
     <string name="miniplayer_double_tap_action_summary">"已启用双击操作和捏合以调整大小
 
@@ -1642,6 +1824,8 @@
     <string name="miniplayer_drag_and_drop_summary_off">"拖放已禁用。"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"启用拖放。\n\n迷你播放器可以拖动到屏幕的任何角落。"</string>
     <string name="miniplayer_glass">玻璃迷你播放器</string>
+    <string name="miniplayer_glass_bottom_spacing">玻璃迷你玩具底部间隔</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">设置玻璃迷你播放器下面的空隙</string>
     <string name="miniplayer_glass_summary">将迷你播放器显示为带有圆角的半透明玻璃效果，类似于玻璃导航栏。需要开启玻璃导航栏</string>
     <string name="miniplayer_hide_overlay_buttons">隐藏悬浮窗按钮</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"按钮已隐藏
@@ -1675,17 +1859,23 @@
     <string name="miniplayer_type_disabled">已禁用</string>
     <string name="miniplayer_type_minimal">极简</string>
     <string name="miniplayer_type_minimal_2">极简 2</string>
+    <string name="miniplayer_type_minimal_bar">极限条</string>
+    <string name="miniplayer_type_minimal_bar_2">极限条 2</string>
     <string name="miniplayer_type_modern_1">现代 1</string>
     <string name="miniplayer_type_modern_2">现代 2</string>
     <string name="miniplayer_type_modern_3">现代 3</string>
     <string name="miniplayer_type_modern_4">现代 4</string>
+    <string name="miniplayer_type_modern_5">现代 5</string>
     <string name="miniplayer_type_phone">手机</string>
     <string name="miniplayer_type_tablet">汽车</string>
     <string name="miniplayer_width_dip">默认大小</string>
     <string name="miniplayer_width_dip_summary">设置启动时屏幕上的大小，以像素为单位</string>
+    <string name="native_downloads">首页 首页</string>
+    <string name="native_downloads_summary">通过YouTube次下载保存视频和播放列表. 禁用配置下载器</string>
     <string name="navigation_bar_animations">启用导航栏动画</string>
     <string name="navigation_bar_animations_summary">切换标签页时显示过渡动画</string>
     <string name="navigation_bar_glass">启用玻璃导航栏</string>
+    <string name="navigation_bar_glass_bottom_spacing">底部间隔</string>
     <string name="navigation_bar_glass_button_spacing">按钮间距</string>
     <string name="navigation_bar_glass_edge">玻璃导航栏边缘</string>
     <string name="navigation_bar_glass_edge_summary">在玻璃导航栏周围绘制光边</string>
@@ -1698,17 +1888,71 @@
     <string name="navigation_bar_glass_size_summary">通过预览来调整玻璃导航栏的高度、宽度和按钮间距。超出屏幕宽度的按钮将被隐藏</string>
     <string name="navigation_bar_glass_summary">将导航栏显示为浮动的、圆角的半透明胶囊形状。在不透明导航栏样式下不可用</string>
     <string name="navigation_bar_glass_width">最大宽度</string>
+    <string name="navigation_bar_order">导航条订单值</string>
+    <string name="navigation_bar_order_dialog">导航条项</string>
+    <string name="navigation_bar_order_dialog_summary">按点击物品,以显示或隐藏它们. 拖到重新排序. 重新启动后的变化适用</string>
+    <string name="navigation_bar_order_summary">导航行列项的保存顺序,作为逗号分开列表. 导航条项编辑</string>
     <string name="navigation_bar_style">导航栏样式</string>
     <string name="navigation_bar_style_default">默认</string>
     <string name="navigation_bar_style_opaque">不透明</string>
     <string name="navigation_bar_style_translucent">半透明</string>
     <string name="navigation_bar_style_transparent">透明</string>
+    <string name="notification_dot_color">通知点颜色</string>
+    <string name="notification_dot_color_summary">通知点的颜色变化</string>
+    <string name="offline_aspect_mode">离线玩家的视角比率</string>
+    <string name="offline_audio_aac">M4A 音频</string>
+    <string name="offline_audio_aac_summary_off">仅录音的M4A下载隐藏</string>
+    <string name="offline_audio_aac_summary_on">音频仅 M4A(AAC)下载提供</string>
+    <string name="offline_audio_folder">音频文件??</string>
+    <string name="offline_audio_folder_summary">下载音频的音乐文件??</string>
+    <string name="offline_audio_opus">Opus 音频</string>
+    <string name="offline_audio_opus_summary_off">仅录音下载的Opus件隐藏</string>
+    <string name="offline_audio_opus_summary_on">仅提供音频下载Opus个</string>
+    <string name="offline_codec_av1">AV1 视频</string>
+    <string name="offline_codec_av1_summary_off">第AV1章 隐藏了</string>
+    <string name="offline_codec_av1_summary_on">AV1(MP4)品质提供</string>
+    <string name="offline_codec_h264">H.264 视频</string>
+    <string name="offline_codec_h264_summary_off">第H.264章 隐藏了</string>
+    <string name="offline_codec_h264_summary_on">H.264(MP4)品质提供</string>
+    <string name="offline_codec_vp9">VP9 视频</string>
+    <string name="offline_codec_vp9_summary_off">第VP9章 隐藏了</string>
+    <string name="offline_codec_vp9_summary_on">VP9(WebM)品质提供</string>
+    <string name="offline_file_name_video_id">包含视频身份证在文件名中</string>
+    <string name="offline_file_name_video_id_summary_off">"文件的名称是标题. 在取出该名称时添加一个数字"</string>
+    <string name="offline_file_name_video_id_summary_on">"文件的名称是标题[视频ID]"</string>
+    <string name="offline_library_sort">标题</string>
+    <string name="offline_max_height">最高质量</string>
+    <string name="offline_min_height">最低质量</string>
+    <string name="offline_remaining_time">显示剩余时间</string>
+    <string name="offline_save_thumbnail">保存下载的缩影图片</string>
+    <string name="offline_save_thumbnail_summary_off">只有下载的视频或音频保存</string>
+    <string name="offline_save_thumbnail_summary_on">每次下载都会将视频的缩写图片保存到缩写文件??</string>
+    <string name="offline_show_format_ids">显示格式ID</string>
+    <string name="offline_show_format_ids_summary_off">格式身份证隐藏</string>
+    <string name="offline_show_format_ids_summary_on">质量选项显示每个流的格式ID</string>
+    <string name="offline_show_option_icons">显示下载选项图标</string>
+    <string name="offline_show_option_icons_summary">显示内置下载器选项旁边的图标:字幕,SponsorBlock,音频语言和语音</string>
+    <string name="offline_sponsorblock_include">包含SponsorBlock</string>
+    <string name="offline_subtitles_format">字幕格式</string>
+    <string name="offline_subtitles_include">包含字幕</string>
+    <string name="offline_subtitles_languages">字幕语言</string>
+    <string name="offline_subtitles_style">字幕风格</string>
+    <string name="offline_thumbnail_folder">缩影文件??</string>
+    <string name="offline_thumbnail_folder_summary">保存的缩影图片的图片内文件??</string>
+    <string name="offline_use_youtube_player">在YouTube的播放器中播放下载</string>
+    <string name="offline_use_youtube_player_summary_off">在内置播放器中打开下载</string>
+    <string name="offline_use_youtube_player_summary_on">"在YouTube的视频页面上,有评论,SponsorBlock和播放器按键. 需要互联网连接,否则内置播放器将打开"</string>
+    <string name="offline_video_folder">视频文件??</string>
+    <string name="offline_video_folder_summary">下载的视频电影内文件??</string>
+    <string name="offline_voice_over_include">包含语音翻译</string>
     <string name="open_channel_of_live_avatar">从直播头像打开频道</string>
     <string name="open_channel_of_live_avatar_summary">防止点击频道头像时打开直播</string>
     <string name="open_links_externally">外部打开链接</string>
     <string name="open_links_externally_summary">在外部浏览器中打开链接。</string>
     <string name="open_links_externally_summary_off">"在应用内浏览器中打开链接。"</string>
     <string name="open_links_externally_summary_on">"在外部浏览器中打开链接。"</string>
+    <string name="open_offline_library">开放离线图书馆</string>
+    <string name="open_offline_library_summary">通过内置下载器下载的视频</string>
     <string name="open_videos_fullscreen">以全屏模式打开视频</string>
     <string name="open_videos_fullscreen_disabled">已禁用</string>
     <string name="open_videos_fullscreen_landscape">仅横向</string>
@@ -1736,6 +1980,13 @@ AI生成的回复可能包含不准确的信息。
     <string name="overlay_button_gemini_summary">点按以汇总视频。长按可转录。
 
 除非您关闭应用程序或在另一个视频中使用 Gemini，否则将保存汇总和转录的结果。再次点击该按钮可查看结果。</string>
+    <string name="overlay_button_loop_segment">显示循环段按键</string>
+    <string name="overlay_button_loop_segment_marker_size">尺寸A和B</string>
+    <string name="overlay_button_loop_segment_marker_size_summary">调整A和B寻找标记的尺寸</string>
+    <string name="overlay_button_loop_segment_seekbar">环节部分</string>
+    <string name="overlay_button_loop_segment_seekbar_summary">显示A和B标记的寻找条上的循环范围</string>
+    <string name="overlay_button_loop_segment_summary">"轻按一次以选择开始,再次轻按以选择结束并循环该段,再次轻按以清除
+按下并按下,复制一个视频URL"</string>
     <string name="overlay_button_mute_volume">显示静音按钮</string>
     <string name="overlay_button_mute_volume_summary">点击以静音当前视频 再次点击取消静音</string>
     <string name="overlay_button_play_all">显示全部播放按钮</string>
@@ -1767,8 +2018,18 @@ AI生成的回复可能包含不准确的信息。
     <string name="overlay_button_speed_dialog_type_custom_no_theme">自定义（无主题）</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube传统</string>
     <string name="overlay_button_whitelist">显示白名单按钮</string>
+    <string name="overlay_button_whitelist_playback_speed">叠加按键白清单播放速度</string>
+    <string name="overlay_button_whitelist_sponsorblock">覆盖按键白清单赞助商区块</string>
     <string name="overlay_button_whitelist_summary">点按打开白名单对话框
 长按打开白名单设置对话框</string>
+    <string name="overlay_buttons_max_landscape">景观中的最大按键</string>
+    <string name="overlay_buttons_max_landscape_summary">景观模式中显示的重叠按键的最大数量 (不包括全屏按键). 输入0来隐藏所有\n\n横向滑动,以显示超过此限量的按键</string>
+    <string name="overlay_buttons_max_portrait">肖像中的最大按键</string>
+    <string name="overlay_buttons_max_portrait_summary">图像模式中显示的重叠按键的最大数量 (不包括全屏按键). 输入0来隐藏所有\n\n横向滑动,以显示超过此限量的按键</string>
+    <string name="override_play_next_in_queue">过关 排队下一个</string>
+    <string name="override_play_next_in_queue_summary">下一个排队打开RVX排队管理器</string>
+    <string name="override_play_next_in_queue_summary_off">"接下来在排队使用YouTube的本地排队"</string>
+    <string name="override_play_next_in_queue_summary_on">"下一个排队打开RVX排队管理器"</string>
     <string name="override_playlist_download_button">覆盖播放列表下载按钮</string>
     <string name="override_playlist_download_button_summary">播放列表下载按钮打开外部下载器</string>
     <string name="override_playlist_download_button_summary_off">"播放列表下载按钮打开应用内下载器"</string>
@@ -1861,11 +2122,15 @@ AI生成的回复可能包含不准确的信息。
     <string name="page_revanced_preference_screen_watch_history_title">观看历史</string>
     <string name="page_revanced_spoof_video_streams_screen_summary">配置客户端欺骗以防止播放问题</string>
     <string name="page_revanced_spoof_video_streams_screen_title">欺骗视频流</string>
+    <string name="page_revanced_theme_settings_summary">定制应用程序主题,外观和品牌</string>
     <string name="patch_information_custom_branding">自定义品牌</string>
+    <string name="patch_information_settings">设置</string>
     <string name="patch_information_translations">"翻译"</string>
+    <string name="patch_information_visual_preferences_icons">视觉偏好图标</string>
     <string name="patched_date">补丁日期</string>
     <string name="patches_excluded"><font color="#EA4335">已排除</font></string>
     <string name="patches_included"><font color="#4CAF50">已包含</font></string>
+    <string name="patches_version">RVX 包装</string>
     <string name="pip_flyout_button">显示画中画菜单</string>
     <string name="pip_overlay_button">显示画中画按钮</string>
     <string name="playback_audio_time_stretching">音频时间拉伸</string>
@@ -1906,6 +2171,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="reload_video_summary_on">"显示重新加载视频按钮"</string>
     <string name="remember_livestream_position">记住直播播放位置</string>
     <string name="remember_livestream_position_summary">对于正在进行的直播，会记住并恢复您的播放位置，而不是跳转到当前的直播位置。</string>
+    <string name="remember_livestream_position_times">记住直播位置时间</string>
     <string name="remember_playback_speed_last_selected">记住播放速度</string>
     <string name="remember_playback_speed_last_selected_summary">播放速度更改适用于所有视频</string>
     <string name="remember_playback_speed_last_selected_summary_off">"播放速度更改仅适用于当前视频"</string>
@@ -1949,6 +2215,10 @@ AI生成的回复可能包含不准确的信息。
     <string name="replace_channel_handle_summary">频道名称已使用</string>
     <string name="replace_channel_handle_summary_off">"频道标识已使用"</string>
     <string name="replace_channel_handle_summary_on">"频道名称已使用"</string>
+    <string name="replace_downloads_page">取代下载页面</string>
+    <string name="replace_downloads_page_summary">YouTube 的下载页面打开了离线图书馆</string>
+    <string name="replace_downloads_page_summary_off">"显示YouTube的下载页面"</string>
+    <string name="replace_downloads_page_summary_on">"YouTube 的下载页面打开了离线图书馆"</string>
     <string name="replace_time_stamp_action">替换时间戳操作</string>
     <string name="replace_time_stamp_action_summary">点击打开播放速度或视频画质弹出菜单</string>
     <string name="replace_time_stamp_action_summary_off">"点击显示剩余时间"</string>
@@ -2004,11 +2274,13 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_cast_screen_title">投放</string>
     <string name="revanced_change_form_factor_user_dialog_message">"更改包括：\n\n平板电脑布局\n• 隐藏社区帖子\n• 无法使用“Feed 中播放”设置\n• Shorts 中无法使用 Remix 按钮和声音按钮\n• 可能无法使用“更多视频”叠加层\n• 显示未折叠的旧视频操作栏\n• 弹出式菜单项可能无法正常工作\n\n车载布局\n• Feed 按主题和频道组织\n• 无法使用“Feed 中播放”设置\n• Shorts 中无法使用 Remix 按钮和声音按钮\n• 可能无法使用“更多视频”叠加层\n• Shorts 在常规播放器中打开\n• 显示未折叠的旧视频操作栏"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">"某些 Snackbar 使用服务器端定义的主题，而不是应用主题。\n\n更改这些 Snackbar 的背景颜色。\n\n如果服务器端发生更改，Snackbar 的背景颜色可能不会改变。"</string>
+    <string name="revanced_change_start_page_entry_create">"创建"</string>
     <string name="revanced_change_start_page_entry_explore">"探索"</string>
     <string name="revanced_change_start_page_entry_home">"首页"</string>
     <string name="revanced_change_start_page_entry_library">"媒体库"</string>
     <string name="revanced_change_start_page_entry_notifications">"通知"</string>
     <string name="revanced_change_start_page_entry_search">"搜索"</string>
+    <string name="revanced_change_start_page_entry_settings">"设置"</string>
     <string name="revanced_change_start_page_entry_shorts">"Shorts"</string>
     <string name="revanced_change_start_page_entry_subscriptions">"订阅"</string>
     <string name="revanced_change_start_page_entry_watch_later">"稍后观看"</string>
@@ -2019,6 +2291,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_copy_select_text_success">"文本已复制到剪贴板"</string>
     <string name="revanced_copy_video_title_success">"视频标题已复制到剪贴板"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"非法自定义过滤器：<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_custom_playback_audio_pitches_invalid">"定制音频音频必须在<xliff:g id="arg1">%1$s</xliff:g>x至<xliff:g id="arg2">%2$s</xliff:g>x之间"</string>
+    <string name="revanced_custom_playback_audio_pitches_parse_exception">"无效的定制音频音频"</string>
     <string name="revanced_custom_playback_speeds_invalid">"自定义播放速度必须小于 <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"自定义播放速度无效"</string>
     <string name="revanced_custom_seekbar_color_invalid_toast">"无效的进度条颜色。"</string>
@@ -2066,11 +2340,15 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_debug_saved_push_notifications_export_success">"推送通知导出成功"</string>
     <string name="revanced_debug_saved_push_notifications_none_found">"未找到已保存的推送通知"</string>
     <string name="revanced_debug_saved_push_notifications_title">"导出已保存的推送通知"</string>
+    <string name="revanced_default_playback_audio_pitch_title">"默认播放音频音调"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Shorts 的默认播放速度"</string>
     <string name="revanced_default_playback_speed_title">"默认播放速度"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"启用此功能将禁止在自动播放音乐时自动切换到 YouTube Mix"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"应用布局将还原为首次安装时使用的布局。\n\n某些服务器端布局可能无法还原。\n\n更改包括：\n• 全屏视频推荐可能会失效\n• 播放器弹出菜单中的组件（或相关设置）可能无法工作\n• 视频描述中的音乐部分可能无法工作\n• 播放器弹出菜单项无法隐藏\n• 滚动数字不再有动画效果\n• 库选项卡上可能不会出现账户切换按钮"</string>
     <string name="revanced_dismiss_player_not_available_toast">"视频 ID 不可用。请手动重新加载视频"</string>
+    <string name="revanced_double_tap_seek_backward_title">双击,以寻找后面</string>
+    <string name="revanced_double_tap_seek_forward_title">双击查看前进</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">使用YouTube设置</string>
     <string name="revanced_dual_captions_enabled_title">"双语字幕"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"此设置强制在播放器用户界面加载之前延迟。\n\n可用于测试主线程上的某些内容。"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"启用此设置将禁用“你”标签页中的设置按钮。\n\n在这种情况下，你可能需要通过以下路径访问设置：\n“你”标签页 → 查看频道 → 菜单 → 设置"</string>
@@ -2086,6 +2364,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_fix_hype_button_icon_user_dialog_message">"在 YouTube 19.25.39 或更早版本中，热门图标在视频操作栏和视频说明面板中是隐藏的。\n\n为解决这个问题，我们在“/get_watch”端点和“/next”端点中将应用版本伪装为 19.26.42。\n\n若你关闭此设置，热门图标可能不会显示在视频操作栏和视频说明面板中。\n\n※ 即使关闭此设置，热门按钮也可能不会被隐藏。"</string>
     <string name="revanced_force_hdr_video_user_dialog_message">"如果 HDR 解码有效但 YouTube 不提供 HDR 时使用，例如某些 HyperOS 设备隐藏 HLG。\n\n限制：\n• 如果显示器实际上无法显示 HDR，则颜色可能会出现错误\n• 如果解码器无法处理 HDR，则播放可能会失败\n• HDR 仍然取决于 spoof 视频流客户端"</string>
     <string name="revanced_gemini_cancelled">"已取消"</string>
+    <string name="revanced_gemini_chat_input_hint">"问这个视频"</string>
     <string name="revanced_gemini_copy_success">"摘要已复制到剪贴板。"</string>
     <string name="revanced_gemini_error_api_failed">"Gemini API 请求失败：<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_gemini_error_dialog_show">"显示对话框时出错"</string>
@@ -2122,22 +2401,268 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_live_chat_translate_copied">"消息已复制到剪贴板"</string>
     <string name="revanced_livestream_dvr_not_available">"“启用直播 DVR”可能不可用\n\n要解决此问题，请开启“伪装视频流”，并将“默认客户端”更改为“TV Simply”或“visionOS”"</string>
     <string name="revanced_livestream_dvr_summary">"允许在所有直播中寻求，即使那些通常限制它的直播"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">下载的视频不会添加到您的观看历史记录中</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"在下载时,将视频添加到您的YouTube观看历史记录中. 在登录时,不知名模式下,在鬼模式下或在观看历史被封锁时未完成"</string>
+    <string name="revanced_mark_downloads_as_watched_title">查看的标记下载</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"像素大小必须介于 <xliff:g id="arg1">%1$s</xliff:g> 和 <xliff:g id="arg2">%2$s</xliff:g> 之间"</string>
     <string name="revanced_music_package_name">音乐应用包名</string>
     <string name="revanced_music_package_name_summary">您已安装的音乐应用的包名</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"底部间隔"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"按钮间距"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"显示按钮：<xliff:g id="arg1">%1$d</xliff:g> / <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="revanced_navigation_bar_glass_size_height">"高度"</string>
     <string name="revanced_navigation_bar_glass_size_title">"玻璃导航栏尺寸"</string>
     <string name="revanced_navigation_bar_glass_size_width">"最大宽度"</string>
+    <string name="revanced_navigation_bar_order_drag_handle">"拖到重新排序"</string>
+    <string name="revanced_navigation_bar_order_hide">"隐藏 <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_navigation_bar_order_instructions">"按一下一个物品,以显示或隐藏它,然后拖动它的手柄,以重新排序. 创建和通知共享一个插槽. 探索仅可在支持的YouTube布局中使用"</string>
+    <string name="revanced_navigation_bar_order_show">"显示 <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_navigation_bar_order_title">"导航条项"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"您的设备或 YouTube 版本可能不支持此样式，这可能会导致布局问题或崩溃"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"按一下一个物品,以显示或隐藏它. 创建和通知共享一个插槽. 重新启动后的变化适用"</string>
+    <string name="revanced_offline_action_delete">"删除"</string>
+    <string name="revanced_offline_action_open_youtube">"开放在YouTube号"</string>
+    <string name="revanced_offline_action_play_background">"在背景中播放"</string>
+    <string name="revanced_offline_action_play_builtin">在内置玩家中玩</string>
+    <string name="revanced_offline_action_share">"分享"</string>
+    <string name="revanced_offline_already_downloaded">"这段视频已经下载了"</string>
+    <string name="revanced_offline_already_downloading">"这个视频已经下载了"</string>
+    <string name="revanced_offline_aspect_fit">适应屏幕</string>
+    <string name="revanced_offline_aspect_original">原版 (100%)</string>
+    <string name="revanced_offline_aspect_stretch">拉伸</string>
+    <string name="revanced_offline_aspect_zoom">缩放</string>
+    <string name="revanced_offline_audio_aac_summary_off">仅录音的M4A下载隐藏</string>
+    <string name="revanced_offline_audio_aac_summary_on">音频仅 M4A(AAC)下载提供</string>
+    <string name="revanced_offline_audio_aac_title">M4A 音频</string>
+    <string name="revanced_offline_audio_folder_summary">下载音频的音乐文件??</string>
+    <string name="revanced_offline_audio_folder_title">音频文件??</string>
+    <string name="revanced_offline_audio_label">音频 · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">仅录音下载的Opus件隐藏</string>
+    <string name="revanced_offline_audio_opus_summary_on">仅提供音频下载Opus个</string>
+    <string name="revanced_offline_audio_opus_title">Opus 音频</string>
+    <string name="revanced_offline_audio_track">音频语言</string>
+    <string name="revanced_offline_audio_track_hint">选择一个音频轨道</string>
+    <string name="revanced_offline_av1_unplayable_toast">这台设备可能无法播放这段AV1视频. 照片可能是空白的</string>
+    <string name="revanced_offline_batch_audio">仅录音</string>
+    <string name="revanced_offline_batch_best">最好的可用</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> 视频</string>
+    <string name="revanced_offline_batch_download_selected">下载 (<xliff:g id="arg1">%1$d</xliff:g> 选项)</string>
+    <string name="revanced_offline_batch_edit">编辑</string>
+    <string name="revanced_offline_batch_footer">选择视频或音频,只需按项目. 代码确定容器,没有转码. 已下载的项目被跳过</string>
+    <string name="revanced_offline_batch_global_quality">视频质量最高: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">这不是播放列表链接或ID</string>
+    <string name="revanced_offline_batch_input_message">粘贴一个播放列表链接或身份. 填写复制的播放列表链接</string>
+    <string name="revanced_offline_batch_loading">播放列表加载...</string>
+    <string name="revanced_offline_batch_menu">下载播放列表</string>
+    <string name="revanced_offline_batch_no_quality">没有质量限制</string>
+    <string name="revanced_offline_batch_nothing_new">播放列表中的每个视频已经下载或下载</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g>已下载</string>
+    <string name="revanced_offline_batch_part_cancelled">第<xliff:g id="arg1">%1$d</xliff:g>章 被取消了</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> 下载</string>
+    <string name="revanced_offline_batch_part_failed">失败 <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g>条目排队</string>
+    <string name="revanced_offline_batch_range">优质范围 下载选项:<xliff:g id="arg1">%1$s</xliff:g>至<xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">全选</string>
+    <string name="revanced_offline_batch_select_none">取消全选</string>
+    <string name="revanced_offline_batch_subtitle">极限质量</string>
+    <string name="revanced_offline_batch_subtitles_limited">字幕限制;剩余字幕请求被跳过</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> 字幕曲保存</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> 字幕 滑落</string>
+    <string name="revanced_offline_batch_title">播放列表</string>
+    <string name="revanced_offline_batch_unavailable">这个播放列表无法加载,或者没有视频</string>
+    <string name="revanced_offline_batch_video">视频 · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">取消</string>
+    <string name="revanced_offline_cancel_all">取消所有</string>
+    <string name="revanced_offline_cancel_all_message">取消<xliff:g id="arg1">%1$d</xliff:g>排队和运行下载?</string>
+    <string name="revanced_offline_category_file_names">文件名称</string>
+    <string name="revanced_offline_category_folders">文件??</string>
+    <string name="revanced_offline_category_formats">格式</string>
+    <string name="revanced_offline_category_quality">质量范围</string>
+    <string name="revanced_offline_category_thumbnails">缩略图</string>
+    <string name="revanced_offline_category_watch_history">观看历史</string>
+    <string name="revanced_offline_close">"关闭"</string>
+    <string name="revanced_offline_codec_av1_summary_off">第AV1章 隐藏了</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1(MP4)品质提供</string>
+    <string name="revanced_offline_codec_av1_title">AV1 视频</string>
+    <string name="revanced_offline_codec_h264_summary_off">第H.264章 隐藏了</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264(MP4)品质提供</string>
+    <string name="revanced_offline_codec_h264_title">H.264 视频</string>
+    <string name="revanced_offline_codec_vp9_summary_off">第VP9章 隐藏了</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9(WebM)品质提供</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 视频</string>
+    <string name="revanced_offline_codecs_all_off">在下载选项中,每个视频编程都被关闭,所以所有编程都使用</string>
+    <string name="revanced_offline_delete_message">"删除\"<xliff:g id="arg1">%1$s</xliff:g>\"从这个设备上?"</string>
+    <string name="revanced_offline_delete_title">"删除下载"</string>
     <string name="revanced_offline_download_complete">"下载完成"</string>
+    <string name="revanced_offline_download_complete_toast">"已下载: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_failed">"下载失败: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_merging">"结合视频和音频..."</string>
+    <string name="revanced_offline_download_options_summary">编码,质量范围,文件??,文件名,缩影图和内置下载器观看历史</string>
+    <string name="revanced_offline_download_options_title">下载选项</string>
+    <string name="revanced_offline_download_pause">暂停下载</string>
+    <string name="revanced_offline_download_paused">暂停</string>
+    <string name="revanced_offline_download_pausing">暂停...</string>
+    <string name="revanced_offline_download_preparing">"准备下载..."</string>
+    <string name="revanced_offline_download_progress">"下载 <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_offline_download_queued">"排队"</string>
+    <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g>排队"</string>
+    <string name="revanced_offline_download_resume">恢复下载</string>
+    <string name="revanced_offline_download_saving">拯救了...</string>
     <string name="revanced_offline_download_started">"下载已开始"</string>
+    <string name="revanced_offline_download_starting">"开始了"</string>
+    <string name="revanced_offline_download_unavailable">"这个视频无法下载"</string>
+    <string name="revanced_offline_download_waiting">等待连接...</string>
+    <string name="revanced_offline_error_forbidden">"视频服务器拒绝下载"</string>
+    <string name="revanced_offline_error_space">"没有足够的空间,需要<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_error_time_limit">"已达到Android的背景下载时间限"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"文件的名称是标题. 在取出该名称时添加一个数字"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"文件的名称是标题[视频ID]"</string>
+    <string name="revanced_offline_file_name_video_id_title">包含视频身份证在文件名中</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
+    <string name="revanced_offline_library_empty">"没有下载的视频"</string>
+    <string name="revanced_offline_library_no_results">"没有下载匹配您的搜索"</string>
+    <string name="revanced_offline_library_resume">"简历<xliff:g id="arg1">%1$s</xliff:g>号"</string>
+    <string name="revanced_offline_library_search">"搜索下载"</string>
+    <string name="revanced_offline_library_sort">"类型"</string>
+    <string name="revanced_offline_library_sort_newest">最新的第一</string>
+    <string name="revanced_offline_library_sort_oldest">最古老的第一</string>
+    <string name="revanced_offline_library_sort_size">最大的第一</string>
+    <string name="revanced_offline_library_sort_title">"标题"</string>
+    <string name="revanced_offline_library_title">"下载"</string>
+    <string name="revanced_offline_loading_formats">"运载可用的质量..."</string>
+    <string name="revanced_offline_max_height_title">最高质量</string>
+    <string name="revanced_offline_min_height_title">最低质量</string>
+    <string name="revanced_offline_next">"下一个"</string>
+    <string name="revanced_offline_no_formats">"没有可下载的质量为此视频找到"</string>
+    <string name="revanced_offline_nothing_playing">"没有什么玩"</string>
+    <string name="revanced_offline_notification_channel_downloads">"视频下载"</string>
+    <string name="revanced_offline_notification_channel_playback">"无线播放"</string>
+    <string name="revanced_offline_pause">"暂停"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">仅录音</string>
+    <string name="revanced_offline_picker_av1_hint">"较小的文件"</string>
+    <string name="revanced_offline_picker_av1_unplayable">"不能在这个设备上播放"</string>
+    <string name="revanced_offline_picker_footer">"视频保存到<xliff:g id="arg1">%1$s</xliff:g>
+音频保存到<xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">标签: <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_picker_h264_hint">"戏剧在任何地方"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">文件M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 与 AAC 音频</string>
+    <string name="revanced_offline_picker_no_video_match">没有视频质量与下载选项中的编码和质量范围相匹配</string>
+    <string name="revanced_offline_picker_opus_hint">文件</string>
+    <string name="revanced_offline_picker_subtitle">"下载质量"</string>
+    <string name="revanced_offline_picker_thumbnail">缩影图像</string>
+    <string name="revanced_offline_picker_thumbnail_hint">原型,保存到<xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">缩写图</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM 与 Opus 音频</string>
+    <string name="revanced_offline_play">"播放"</string>
+    <string name="revanced_offline_playback_error">"这段视频不能播放"</string>
+    <string name="revanced_offline_player_aspect">面积比率</string>
+    <string name="revanced_offline_player_fullscreen">全屏</string>
+    <string name="revanced_offline_player_repeat">总是重复</string>
+    <string name="revanced_offline_player_repeat_pause">总是重复,然后停下来</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">播放速度</string>
+    <string name="revanced_offline_player_speed_normal">正常</string>
+    <string name="revanced_offline_player_speed_unsupported">这次下载不能播放<xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_playing_background">"在背景中播放"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"上一个"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">只有下载的视频或音频保存</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">每次下载都会将视频的缩写图片保存到缩写文件??</string>
+    <string name="revanced_offline_save_thumbnail_title">保存下载的缩影图片</string>
+    <string name="revanced_offline_share_unsupported">"此版本不支持共享 Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">格式身份证隐藏</string>
+    <string name="revanced_offline_show_format_ids_summary_on">质量选项显示每个流的格式ID</string>
+    <string name="revanced_offline_show_format_ids_title">显示格式ID</string>
+    <string name="revanced_offline_show_option_icons_summary">显示内置下载器选项旁边的图标:字幕,SponsorBlock,音频语言和语音</string>
+    <string name="revanced_offline_show_option_icons_title">显示下载选项图标</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock 搜索失败</string>
+    <string name="revanced_offline_sponsorblock_include">包含SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">检查SponsorBlock个部分...</string>
+    <string name="revanced_offline_sponsorblock_none">第SponsorBlock章 可用</string>
+    <string name="revanced_offline_sponsorblock_summary">使用SponsorBlock类别设置,跳过内置播放器中选择的中断</string>
+    <string name="revanced_offline_subtitles_background">背景不透明度</string>
+    <string name="revanced_offline_subtitles_bottom">底部</string>
+    <string name="revanced_offline_subtitles_cap">选择最多<xliff:g id="arg1">%1$d</xliff:g>个字幕曲</string>
+    <string name="revanced_offline_subtitles_cc">字幕</string>
+    <string name="revanced_offline_subtitles_colour">颜色</string>
+    <string name="revanced_offline_subtitles_custom">习惯...</string>
+    <string name="revanced_offline_subtitles_custom_colour">关税 (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">定制字幕颜色</string>
+    <string name="revanced_offline_subtitles_cyan">青</string>
+    <string name="revanced_offline_subtitles_delete_failed">字幕文件无法删除</string>
+    <string name="revanced_offline_subtitles_done">完成</string>
+    <string name="revanced_offline_subtitles_extra_large">超大</string>
+    <string name="revanced_offline_subtitles_failed">视频保存. 无法下载<xliff:g id="arg1">%1$s</xliff:g>字幕</string>
+    <string name="revanced_offline_subtitles_font">字体</string>
+    <string name="revanced_offline_subtitles_font_casual">随机</string>
+    <string name="revanced_offline_subtitles_font_condensed">凝聚</string>
+    <string name="revanced_offline_subtitles_font_cursive">字母</string>
+    <string name="revanced_offline_subtitles_font_default">默认 (无效)</string>
+    <string name="revanced_offline_subtitles_font_medium">无色素介质</string>
+    <string name="revanced_offline_subtitles_font_monospace">单空间</string>
+    <string name="revanced_offline_subtitles_font_serif">警长</string>
+    <string name="revanced_offline_subtitles_footer">字幕 (如果可用) 保存到Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">格式: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">字幕格式</string>
+    <string name="revanced_offline_subtitles_green">绿色</string>
+    <string name="revanced_offline_subtitles_include">包含字幕</string>
+    <string name="revanced_offline_subtitles_languages">语言 (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g>选项)</string>
+    <string name="revanced_offline_subtitles_languages_title">字幕语言</string>
+    <string name="revanced_offline_subtitles_large">长</string>
+    <string name="revanced_offline_subtitles_limited">视频保存. <xliff:g id="arg1">%1$s</xliff:g>字幕有限;剩下的曲目被跳过</string>
+    <string name="revanced_offline_subtitles_medium">中等</string>
+    <string name="revanced_offline_subtitles_middle">中部</string>
+    <string name="revanced_offline_subtitles_none">没有下载字幕</string>
+    <string name="revanced_offline_subtitles_off">关闭</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">位置</string>
+    <string name="revanced_offline_subtitles_preparing">保存字幕 (自动翻译可能需要一分钟)...</string>
+    <string name="revanced_offline_subtitles_preview">字幕外观预览</string>
+    <string name="revanced_offline_subtitles_reset">重置</string>
+    <string name="revanced_offline_subtitles_size">尺寸</string>
+    <string name="revanced_offline_subtitles_small">微小</string>
+    <string name="revanced_offline_subtitles_style">字幕风格</string>
+    <string name="revanced_offline_subtitles_top">顶部</string>
+    <string name="revanced_offline_subtitles_translated">自动翻译</string>
+    <string name="revanced_offline_subtitles_vertical_position">垂直位置 (从上方中心)</string>
+    <string name="revanced_offline_subtitles_white">白色</string>
+    <string name="revanced_offline_subtitles_yellow">黄色</string>
+    <string name="revanced_offline_thumbnail_failed">缩写图不能保存</string>
+    <string name="revanced_offline_thumbnail_folder_summary">保存的缩影图片的图片内文件??</string>
+    <string name="revanced_offline_thumbnail_folder_title">缩影文件??</string>
+    <string name="revanced_offline_thumbnail_saved">保存到<xliff:g id="arg1">%1$s</xliff:g>的缩写图</string>
+    <string name="revanced_offline_use_youtube_player_summary_off">在内置播放器中打开下载</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"在YouTube的视频页面上,有评论,SponsorBlock和播放器按键. 需要互联网连接,否则内置播放器将打开"</string>
+    <string name="revanced_offline_use_youtube_player_title">在YouTube的播放器中播放下载</string>
+    <string name="revanced_offline_video_folder_summary">下载的视频电影内文件??</string>
+    <string name="revanced_offline_video_folder_title">视频文件??</string>
+    <string name="revanced_offline_video_missing">"这种下载已经不存在了"</string>
+    <string name="revanced_offline_voice_over_failed">语音未保存: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">包含语音翻译</string>
+    <string name="revanced_offline_voice_over_preparing">准备了语音翻译...</string>
+    <string name="revanced_offline_voice_over_same_language">影片已经在翻译语言中</string>
+    <string name="revanced_offline_voice_over_saved">语音传输保存到<xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">保存了语音翻译...</string>
+    <string name="revanced_offline_voice_over_summary">保存Yandex翻译作为MP3在音频文件??</string>
+    <string name="revanced_offline_voice_over_too_long">视频太长了,不能翻译</string>
+    <string name="revanced_offline_voice_over_waiting">在等待语音翻译...</string>
     <string name="revanced_overlay_button_gemini_summarize">"总结"</string>
+    <string name="revanced_overlay_button_loop_segment_cleared_toast">"环段清除"</string>
+    <string name="revanced_overlay_button_loop_segment_copy_toast">"循环段URL复制"</string>
+    <string name="revanced_overlay_button_loop_segment_copy_unavailable_toast">"首先选择循环开始和结束"</string>
+    <string name="revanced_overlay_button_loop_segment_enabled_toast">"环绕 <xliff:g id="arg1">%1$s</xliff:g> - <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_overlay_button_loop_segment_invalid_time_toast">"无法使用当前播放时间"</string>
+    <string name="revanced_overlay_button_loop_segment_start_toast">"循环开始选择: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"长按以更改按钮状态"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"由于频道ID不匹配，无法生成播放列表。"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"重置播放速度: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_pip_button_flyout_name">"切换到画中画"</string>
+    <string name="revanced_playback_audio_pitch_sync">"同步"</string>
+    <string name="revanced_playback_audio_pitch_title">"音频音频"</string>
     <string name="revanced_playback_in_feeds_entry_off">"关闭"</string>
     <string name="revanced_playback_speed_normal">"正常"</string>
     <string name="revanced_post_image_download_failed">"无法下载图片"</string>
@@ -2338,9 +2863,16 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_search_comments_cleared">"搜索已清除。更改排序顺序或重新打开评论以显示所有评论"</string>
     <string name="revanced_search_comments_hint">"要搜索的词语"</string>
     <string name="revanced_search_comments_title">"搜索评论"</string>
+    <string name="revanced_search_in_channel_no_results">"搜索结果中没有找到视频"</string>
+    <string name="revanced_search_in_channel_query_hint">"搜索这个频道"</string>
+    <string name="revanced_search_in_channel_scroll_tip">"在创建排列之前,滚向下来加载更多视频"</string>
+    <string name="revanced_search_in_channel_search_youtube">"搜索YouTube"</string>
+    <string name="revanced_search_in_channel_title">"搜索频道"</string>
+    <string name="revanced_search_in_channel_webview_unavailable">"没有WebView. 使用本地频道搜索"</string>
     <string name="revanced_secondary_caption_language_summary">"在字幕中显示第二种语言，并在字幕菜单中添加“双语字幕”开关"</string>
     <string name="revanced_secondary_caption_language_title">"次要字幕语言"</string>
     <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"播放最多的片段"</string>
+    <string name="revanced_send">"发送"</string>
     <string name="revanced_set_transcript_cookies_user_dialog_message">"YouTube 目前存在一个 Bug，导致自动翻译字幕无法使用。\n\n这是 YouTube 转写文稿 API 的问题，须 Google 进行修复。\n\n作为临时解决方法，你可以通过设置 Cookie 来解决此问题。\n\n【免责声明】\n\n使用 Cookie 并非万能药。\n\n在以下情况下，此方法可能无效：\n• Cookie 已过期。\n• 使用了无效的 Cookie。\n• YouTube 转写文稿 API 不再验证 Cookie。"</string>
     <string name="revanced_settings_export_title">"导出设置"</string>
     <string name="revanced_settings_import">"导入"</string>
@@ -2351,6 +2883,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_share_copy_url_success">"URL 已复制到剪贴板"</string>
     <string name="revanced_share_copy_url_timestamp_success">"URL 已复制，包含时间戳"</string>
     <string name="revanced_share_copy_video_information_success">"视频信息已复制到剪贴板。"</string>
+    <string name="revanced_shorts_autoplay_disabled_toast">"Shorts 禁用自动播放"</string>
+    <string name="revanced_shorts_autoplay_enabled_toast">"Shorts 自动播放启用"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_label">"复制视频URL"</string>
     <string name="revanced_shorts_custom_actions_copy_video_url_timestamp_label">"复制时间戳URL"</string>
     <string name="revanced_shorts_custom_actions_external_downloader_label">"外部下载器"</string>
@@ -2358,6 +2892,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_shorts_custom_actions_open_video_label">"打开视频"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"重复状态"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"速度对话框"</string>
+    <string name="revanced_shorts_custom_actions_voice_over_translation_label">"语音翻译"</string>
     <string name="revanced_shorts_download_flyout_title">"下载"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"无效的伪装应用版本：<xliff:g id="arg1">%1$s</xliff:g>。"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"应用版本将被伪装为旧版本。\n\n这会改变应用程序的外观和功能，但可能会出现未知的副作用。\n\n如果稍后关闭，建议清除应用程序数据以防止 UI 错误"</string>
@@ -2376,6 +2911,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_spoof_video_streams_user_dialog_message">"关闭此设置可能会导致播放问题"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"自动"</string>
     <string name="revanced_swipe_zone_label_brightness">"亮度"</string>
+    <string name="revanced_swipe_zone_label_seek">"跳转"</string>
     <string name="revanced_swipe_zone_label_speed">"速度"</string>
     <string name="revanced_swipe_zone_label_volume">"音量"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"如果更改此设置未生效，请尝试切换到无痕模式。"</string>
@@ -2385,24 +2921,36 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_transcript_cookies_dialog_title">"导出转写文稿 Cookie"</string>
     <string name="revanced_video_action_bar_layout_user_dialog_message">"限制：经典布局将恢复到旧样式的“更多视频”叠加层"</string>
     <string name="revanced_video_quality_prioritize_dialog">"如果关闭此设置，旧视频可能不显示视频质量选项"</string>
+    <string name="revanced_vot_audio_proxy_title">"代理音频流"</string>
+    <string name="revanced_vot_auth_required">"需要许可. 在设置中添加Yandex OAuth代币"</string>
     <string name="revanced_vot_caption_language_title">"语言"</string>
     <string name="revanced_vot_cost_free">"免费"</string>
     <string name="revanced_vot_cost_per_hour">"每 100 小时 <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_dialog_title">"语音旁白翻译"</string>
     <string name="revanced_vot_enabled_title">"语音旁白翻译"</string>
     <string name="revanced_vot_export_api_key_warning">"您的设置包含 OpenRouter API 密钥。\n\n您的 API 密钥绝不能共享。任何访问它的人都可以使用您的 OpenRouter 积分"</string>
+    <string name="revanced_vot_google_redirect_message">"Google 翻译重定向了请求（HTTP <xliff:g id="arg1">%1$s</xliff:g>）。为避免将文本发送到其他地址，RVX 已停止翻译。"</string>
     <string name="revanced_vot_http_error_message">"翻译服务返回 HTTP 错误 <xliff:g id="arg1">%1$s</xliff:g>。您的 IP 地址可能已被限制速率，最长 24 小时。\n\n要继续使用翻译，请在设置中切换到不同的翻译提供商，或使用 VPN"</string>
     <string name="revanced_vot_http_error_title">"翻译不可用"</string>
+    <string name="revanced_vot_live_voices_unavailable">"现场声音不可用,使用标准"</string>
     <string name="revanced_vot_max_speech_rate_title">"最大语速"</string>
     <string name="revanced_vot_mymemory_error">"MyMemory 翻译失败 (状态 <xliff:g id="arg1">%1$s</xliff:g>)"</string>
     <string name="revanced_vot_mymemory_quota_message_no_email">"您已使用今天的免费 MyMemory 翻译配额（5,000 个字符）。在设置中添加 MyMemory 邮箱以将每日限制提高到 50,000 个字符，或切换到其他翻译服务"</string>
     <string name="revanced_vot_mymemory_quota_message_with_email">"您已使用今天的 MyMemory 翻译配额（50,000 个字符）。切换到其他翻译服务或明天再试"</string>
     <string name="revanced_vot_mymemory_quota_next_available">"<xliff:g id="arg1">%1$s</xliff:g> 后再次可用"</string>
     <string name="revanced_vot_mymemory_quota_title">"MyMemory 每日限制已达到"</string>
+    <string name="revanced_vot_oauth_account_management_title">"Yandex 授权代币"</string>
+    <string name="revanced_vot_oauth_auth_method_message">"选择授权方法"</string>
+    <string name="revanced_vot_oauth_auth_method_title">"第Yandex章 许可"</string>
+    <string name="revanced_vot_oauth_enter_manually_button">"手动输入代码"</string>
     <string name="revanced_vot_oauth_expired_summary">"令牌已过期，请重新登录。"</string>
     <string name="revanced_vot_oauth_invalid_token">"无效令牌"</string>
     <string name="revanced_vot_oauth_no_network">"无网络连接"</string>
+    <string name="revanced_vot_oauth_not_signed_in_summary">"没有授权"</string>
     <string name="revanced_vot_oauth_sign_in_button">"使用 Yandex 登录"</string>
+    <string name="revanced_vot_oauth_signed_in_expires">"签署为<xliff:g id="arg1">%1$s</xliff:g> (在<xliff:g id="arg2">%2$d</xliff:g>天内到期)"</string>
+    <string name="revanced_vot_oauth_signed_in_summary">"签署为<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_oauth_switch_token_button">"输入另一个代币"</string>
     <string name="revanced_vot_openrouter_credits_message">"您的 OpenRouter 信用额度已用完。在 OpenRouter.ai 上充值或增加您的密钥支出限制"</string>
     <string name="revanced_vot_openrouter_credits_title">"OpenRouter 信用额度已用完"</string>
     <string name="revanced_vot_openrouter_error">"OpenRouter 翻译失败 (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
@@ -2411,15 +2959,31 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_vot_openrouter_not_configured_title">"OpenRouter 未配置"</string>
     <string name="revanced_vot_openrouter_open_website">"打开 OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"原始音频音量"</string>
+    <string name="revanced_vot_playback_error">"无法播放翻译音频"</string>
+    <string name="revanced_vot_proxy_url_fetch_failed">"没有找到投票员代理主机"</string>
+    <string name="revanced_vot_proxy_url_fetch_success">"投票员代理主机更新至<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_started">"翻译开始"</string>
+    <string name="revanced_vot_stopped">"翻译停止"</string>
+    <string name="revanced_vot_stream_not_ready">"翻译还没有完成. 使用按键启动当准备时"</string>
+    <string name="revanced_vot_stream_ready">"翻译准备,播放"</string>
+    <string name="revanced_vot_stream_requesting">"要求转换..."</string>
+    <string name="revanced_vot_stream_waiting">"等待......～<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_stream_waiting_status">"翻译仍在进行"</string>
+    <string name="revanced_vot_time_sec">"第<xliff:g id="arg1">%1$d</xliff:g>章"</string>
     <string name="revanced_vot_translation_service_title">"翻译提供商"</string>
     <string name="revanced_vot_translation_volume_title">"翻译音量"</string>
     <string name="revanced_vot_tts_system">"系统"</string>
     <string name="revanced_vot_tts_voice_type">"语音"</string>
     <string name="revanced_vot_unavailable_live">"直播内容暂不提供翻译服务。"</string>
+    <string name="revanced_vot_unavailable_same_language">"视频音频已经在目标语言中"</string>
+    <string name="revanced_vot_unavailable_too_long">"视频太长了不能翻译 (最高4小时)"</string>
     <string name="revanced_vot_voice_gender_female">"女声"</string>
     <string name="revanced_vot_voice_gender_female_multilingual">"多语言女声"</string>
     <string name="revanced_vot_voice_gender_male">"男声"</string>
     <string name="revanced_vot_voice_gender_male_multilingual">"多语言男声"</string>
+    <string name="revanced_vot_voice_style_live">"现场声音"</string>
+    <string name="revanced_vot_voice_style_standard">"标准的声音"</string>
+    <string name="revanced_vot_voice_style_title">"语音方式"</string>
     <string name="revanced_watch_history_about_status_blocked">"• 历史记录不可用"</string>
     <string name="revanced_watch_history_about_status_original">"• 遵循谷歌帐户的观看历史设置\n• 由于 DNS 或 VPN 的原因，观看历史可能无法工作"</string>
     <string name="revanced_watch_history_about_status_replaced">"• 遵循谷歌帐户的观看历史设置"</string>
@@ -2459,6 +3023,35 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_yandex_status_subs_found">"找到字幕，正在获取..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"转录略有延迟"</string>
     <string name="revanced_yandex_status_youtube_specific">"正在处理YouTube音频请求..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> 共 <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">出口取消,<xliff:g id="arg1">%1$d</xliff:g>件,其中<xliff:g id="arg2">%2$d</xliff:g>件被保留在目的地</string>
+    <string name="rvx_export_cancelling">取消... 处理 <xliff:g id="arg1">%1$d</xliff:g> 的 <xliff:g id="arg2">%2$d</xliff:g> 个帖子 · <xliff:g id="arg3">%3$d</xliff:g> 个出口</string>
+    <string name="rvx_export_choose_folder">选择文件??</string>
+    <string name="rvx_export_cleanup_failed">提供商无法删除<xliff:g id="arg1">%1$d</xliff:g>个不完整的项目. 检查目的地</string>
+    <string name="rvx_export_complete">出口完整: <xliff:g id="arg1">%1$d</xliff:g> 的 <xliff:g id="arg2">%2$d</xliff:g> 件</string>
+    <string name="rvx_export_destination_failed">文件夹变得不可用或无法写作. <xliff:g id="arg1">%1$d</xliff:g> 的 <xliff:g id="arg2">%2$d</xliff:g> 个输入被出口。 选择重新启动文件??;已完成的复印件不会被删除</string>
+    <string name="rvx_export_file">出口文件</string>
+    <string name="rvx_export_folder">文件??: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">出口被打断. 从下载中重新启动</string>
+    <string name="rvx_export_list_failed">无法读取设备文件</string>
+    <string name="rvx_export_loading">找到发布的设备文件...</string>
+    <string name="rvx_export_lookup_failed">我读不到播放列表信息. 查看链接和互联网连接</string>
+    <string name="rvx_export_lookup_message">输入链接或身份证. 这在网上查看订单,只输出已在下载中的文件</string>
+    <string name="rvx_export_lookup_playlist">通过链接查找播放列表</string>
+    <string name="rvx_export_missing">源文件不存在:<xliff:g id="arg1">%1$d</xliff:g>条目</string>
+    <string name="rvx_export_no_files">没有发布的设备文件可出口</string>
+    <string name="rvx_export_no_grant">文件格许可缺失. 再次选择可编写的文件??</string>
+    <string name="rvx_export_no_playlists">没有发布的设备文件的播放列表可出口</string>
+    <string name="rvx_export_no_sources">没有出口的文件 (<xliff:g id="arg1">%1$d</xliff:g>条中<xliff:g id="arg2">%2$d</xliff:g>条)</string>
+    <string name="rvx_export_partial">部分出口: <xliff:g id="arg1">%1$d</xliff:g> 的 <xliff:g id="arg2">%2$d</xliff:g> 件</string>
+    <string name="rvx_export_picker_failed">无法打开系统文件?? 选手</string>
+    <string name="rvx_export_picking">在文件选项中选择可编写的文件??</string>
+    <string name="rvx_export_playlist">输出播放列表</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> 条目)</string>
+    <string name="rvx_export_playlist_not_written">M3U8播放列表没有写</string>
+    <string name="rvx_export_progress">处理 <xliff:g id="arg1">%1$d</xliff:g> 的 <xliff:g id="arg2">%2$d</xliff:g> 个输入 · <xliff:g id="arg3">%3$d</xliff:g> 个出口</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n需要复制的<xliff:g id="arg2">%2$d</xliff:g>条. 原始文件保持在位置</string>
+    <string name="rvx_export_use_previous">使用之前的文件??</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike 恢复了 YouTube 在 2021 年隐藏的不喜欢数量。这些数量来自移除前存档的数据，较新视频的数量则根据其用户的投票估算，因此它们只是近似值，并且每隔几天更新一次
 
@@ -2483,6 +3076,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="ryd_toast_on_connection_error_summary">如果 Return YouTube Dislike 不可用，则显示提示</string>
     <string name="ryd_toast_on_connection_error_summary_off">"如果 Return YouTube Dislike 不可用，则不显示提示"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"如果 Return YouTube Dislike 不可用，则显示提示"</string>
+    <string name="ryd_user_id">里德用户身份</string>
     <string name="sanitize_comments_category_bar">清理分类栏</string>
     <string name="sanitize_comments_category_bar_summary">除了“置顶”和“最新”之外的分类按钮在评论分类栏中被隐藏</string>
     <string name="sanitize_comments_category_bar_summary_off">"分类按钮在评论分类栏中显示"</string>
@@ -2552,6 +3146,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="sb_category_sponsor_color">赞助</string>
     <string name="sb_category_sponsor_color_summary">付费推广、付费推荐和直接广告。不适用于自我推广或对他们喜欢的公益事业/创作者/网站/产品的免费宣传</string>
     <string name="sb_category_sponsor_summary">付费推广、付费推荐和直接广告。不适用于自我推广或对他们喜欢的公益事业/创作者/网站/产品的免费宣传</string>
+    <string name="sb_category_unsubmitted">类别Sb未提交</string>
+    <string name="sb_category_unsubmitted_color">类别Sb未提交的颜色</string>
     <string name="sb_compact_skip_button">使用紧凑的跳过按钮</string>
     <string name="sb_compact_skip_button_summary">跳过按钮样式为最小宽度</string>
     <string name="sb_compact_skip_button_summary_off">"跳过按钮样式为最佳外观"</string>
@@ -2566,10 +3162,18 @@ AI生成的回复可能包含不准确的信息。
     <string name="sb_enabled_summary">SponsorBlock 是一个众包平台，旨在帮助人们跳过 YouTube 视频中烦人的部分</string>
     <string name="sb_guidelines">提交指南</string>
     <string name="sb_guidelines_summary">指南包含创建新片段的规则和提示</string>
+    <string name="sb_hide_export_warning">隐藏出口警告</string>
     <string name="sb_import_export">导入/导出设置</string>
     <string name="sb_import_export_summary">您的 SponsorBlock JSON 配置，可以导入/导出到 ReVanced 和其他 SponsorBlock 平台</string>
+    <string name="sb_last_vip_check">最后一张VIP检查</string>
+    <string name="sb_local_time_saved_milliseconds">节省的地时间毫秒</string>
+    <string name="sb_local_time_saved_number_segments">保存的数字段</string>
+    <string name="sb_new_segment_panel_position">新的段面板位置</string>
+    <string name="sb_offline_segments">线下部分</string>
+    <string name="sb_offline_segments_summary">保存SponsorBlock段用于下载的视频</string>
     <string name="sb_private_user_id">您的私人用户 ID</string>
     <string name="sb_private_user_id_summary">与 SponsorBlock 相同的用户 ID。此 ID 应保持私密。它就像密码一样，不应与任何人共享。如果有人获得此 ID，他们就可以冒充您</string>
+    <string name="sb_seen_guidelines">已见的指南</string>
     <string name="sb_segment_min_duration">最短片段时长</string>
     <string name="sb_segment_min_duration_summary">小于此值（以秒为单位）的片段将不会显示或跳过</string>
     <string name="sb_skip_automatically">自动跳过</string>
@@ -2606,6 +3210,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="sb_track_skip_count_summary">让 SponsorBlock 排行榜了解节省了多少时间。每次跳过片段时都会向排行榜发送一条消息</string>
     <string name="sb_track_skip_count_summary_off">"未启用跳过次数跟踪"</string>
     <string name="sb_track_skip_count_summary_on">"让 SponsorBlock 排行榜了解节省了多少时间。每次跳过片段时都会向排行榜发送一条消息"</string>
+    <string name="sb_user_is_vip">Sb用户是 vip</string>
     <string name="sb_video_length_without_segments">显示没有片段的视频长度</string>
     <string name="sb_video_length_without_segments_summary">进度条上显示视频总时长（已减去所有分段）</string>
     <string name="sb_video_length_without_segments_summary_off">"显示完整视频长度"</string>
@@ -2616,6 +3221,10 @@ AI生成的回复可能包含不准确的信息。
     <string name="sb_voting_button_summary_on">"显示片段投票按钮"</string>
     <string name="search_comments">搜索评论</string>
     <string name="search_comments_summary">点击评论区的搜索按钮，仅显示包含所有搜索词的已加载评论。将词组放入引号中以搜索短语</string>
+    <string name="search_in_channel_use_webview">使用WebView搜索频道</string>
+    <string name="search_in_channel_use_webview_summary">频道搜索打开移动网络频道搜查页面</string>
+    <string name="search_in_channel_use_webview_summary_off">"通过本地YouTube搜索. 这将显示一些无关的结果"</string>
+    <string name="search_in_channel_use_webview_summary_on">"频道搜索打开移动网络频道搜查页面"</string>
     <string name="secondary_caption_language">次要字幕语言</string>
     <string name="secondary_caption_language_dialog">次要字幕语言</string>
     <string name="secondary_caption_language_summary">在字幕中显示第二种语言，并在字幕菜单中添加“双语字幕”开关</string>
@@ -2695,6 +3304,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="set_transcript_cookies_summary_off">"未设置转写文稿 Cookie。"</string>
     <string name="set_transcript_cookies_summary_on">"已设置转写文稿 Cookie。"</string>
     <string name="settings_menu_filter">设置菜单筛选</string>
+    <string name="settings_menu_filter_discovered">发现的设置菜单过选器</string>
+    <string name="settings_menu_filter_strings">设置菜单过选符串</string>
     <string name="settings_menu_filter_summary">通过可见名称隐藏标准应用设置屏幕上的项目</string>
     <string name="shorts_autoplay">重复状态</string>
     <string name="shorts_autoplay_background">后台自动播放</string>
@@ -2737,18 +3348,37 @@ AI生成的回复可能包含不准确的信息。
     <string name="shorts_custom_actions_speed_dialog_type_custom_modern">自定义（现代）</string>
     <string name="shorts_custom_actions_speed_dialog_type_custom_no_theme">自定义（无主题）</string>
     <string name="shorts_custom_actions_speed_dialog_type_youtube_legacy">YouTube传统</string>
+    <string name="shorts_custom_actions_voice_over_translation">语音翻译在Shorts年</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary">显示了语音翻译菜单. 在Shorts设置中应启用定制操作</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary_off">"语音翻译菜单隐藏. 在Shorts设置中应启用定制操作"</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary_on">"显示了语音翻译菜单. 在Shorts设置中应启用定制操作"</string>
     <string name="shorts_navigation_bar_height_percentage">空白空间的高度百分比</string>
     <string name="shorts_navigation_bar_height_percentage_summary">配置隐藏导航栏时空白空间的高度百分比，介于 0 到 100 之间(%)</string>
     <string name="shorts_player_type">使用 Shorts 播放器打开</string>
     <string name="shorts_player_type_regular_player">普通播放器</string>
     <string name="shorts_player_type_regular_player_fullscreen">普通播放器全屏</string>
     <string name="shorts_player_type_shorts_player">Shorts 播放器</string>
+    <string name="show_offline_library_button">在\"你\"表格中下载按??</string>
+    <string name="show_offline_library_button_summary">在\"你\"选项中设置旁边的下载按?? 打开了离线库</string>
+    <string name="show_offline_library_button_summary_off">"在\"你\"标签中没有下载按??"</string>
+    <string name="show_offline_library_button_summary_on">"在\"你\"选项中设置旁边的下载按?? 打开了离线库"</string>
     <string name="show_search_button">显示搜索按钮</string>
     <string name="show_settings_button">显示设置按钮</string>
+    <string name="show_settings_button_summary">显示设置按??</string>
     <string name="show_settings_button_type">设置按钮操作</string>
+    <string name="show_settings_button_type_summary">击打开RVX设置</string>
+    <string name="show_settings_button_type_summary_off">"击打开YouTube设置"</string>
+    <string name="show_settings_button_type_summary_on">"击打开RVX设置"</string>
     <string name="show_toolbar_settings_button">显示设置按钮</string>
     <string name="show_toolbar_settings_button_index">设置按钮位置</string>
+    <string name="show_toolbar_settings_button_summary">在工具?? 中显示设置按??</string>
+    <string name="show_toolbar_settings_button_summary_off">"工具?? 中没有显示设置按??"</string>
+    <string name="show_toolbar_settings_button_summary_on">"在工具?? 中显示设置按??"</string>
     <string name="show_toolbar_settings_button_type">设置按钮操作</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab">应用到您的标签</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary">设置按?? 操作应用于\"你\"标签</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_off">"设置按?? 动作将保留在\"你\"标签中"</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_on">"设置按?? 操作应用于\"你\"标签"</string>
     <string name="show_toolbar_settings_button_type_summary">"点击打开 RVX 设置长按打开 YouTube 设置"</string>
     <string name="show_toolbar_settings_button_type_summary_off">"点击打开 YouTube 设置长按打开 RVX 设置"</string>
     <string name="show_toolbar_settings_button_type_summary_on">"点击打开 RVX 设置长按打开 YouTube 设置"</string>
@@ -2756,6 +3386,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="show_video_title_section_summary">"在全屏模式下显示视频标题部分
 
 限制：点击后视频标题消失"</string>
+    <string name="show_watch_later_button">显示后钟按键</string>
     <string name="skip_autoplay_countdown">跳过自动播放倒计时</string>
     <string name="skip_autoplay_countdown_summary">如果自动播放已开启，下一个视频将在无倒计时的情况下播放</string>
     <string name="skip_autoplay_countdown_summary_off">"如果自动播放已开启，下一个视频将在倒计时结束后播放"</string>
@@ -2764,8 +3395,14 @@ AI生成的回复可能包含不准确的信息。
     <string name="speed_overlay_value_summary">速度叠加值在 0 到 8.0 之间</string>
     <string name="splash_screen_animation_style">启动动画</string>
     <string name="splash_screen_animation_style_disabled">已禁用</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">黑白的FPS 30</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 秒</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 秒</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 秒</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">单色</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 秒</string>
     <string name="splash_screen_animation_style_fps_60_one_second">颜色</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 秒</string>
     <string name="spoof_app_version">伪装应用版本</string>
     <string name="spoof_app_version_summary">客户端版本已伪装</string>
     <string name="spoof_app_version_summary_off">"客户端版本未伪装"</string>
@@ -2784,13 +3421,16 @@ AI生成的回复可能包含不准确的信息。
     <string name="spoof_video_streams_client_type">默认客户端</string>
     <string name="stable_caption_blocks">稳定字幕块</string>
     <string name="stable_caption_blocks_summary">将单语言自动字幕分组为稳定、可读的块。双语字幕始终使用分块。某些单词可能会在说出之前出现</string>
+    <string name="status_bar_translucency">状态条透明度</string>
     <string name="status_bar_translucency_default">默认</string>
     <string name="status_bar_translucency_opaque">不透明</string>
     <string name="status_bar_translucency_transparent">透明</string>
     <string name="swap_save_and_queue_actions">交换保存和队列操作</string>
     <string name="swap_save_and_queue_actions_summary">点击可查看队列选项，长按可保存到“稍后观看”</string>
+    <string name="swipe_bottom_zone">低滑动手势</string>
     <string name="swipe_bottom_zone_brightness">亮度</string>
     <string name="swipe_bottom_zone_off">关闭</string>
+    <string name="swipe_bottom_zone_seek">跳转</string>
     <string name="swipe_bottom_zone_speed">速度</string>
     <string name="swipe_bottom_zone_volume">音量</string>
     <string name="swipe_brightness">启用亮度控制手势</string>
@@ -2799,15 +3439,19 @@ AI生成的回复可能包含不准确的信息。
     <string name="swipe_brightness_summary">"已启用全屏亮度滑动
 
 通过在屏幕左侧垂直滑动来调节亮度"</string>
+    <string name="swipe_brightness_value">滑动亮度值</string>
     <string name="swipe_delay">滑动识别延迟</string>
     <string name="swipe_delay_summary">识别滑动操作前的延迟时间（毫秒）。如果此设置干扰了双指缩放手势，请增加该数值。</string>
     <string name="swipe_haptic_feedback">使用触感反馈</string>
     <string name="swipe_haptic_feedback_summary">已启用章节触感反馈</string>
     <string name="swipe_haptic_feedback_summary_off">"已禁用章节触感反馈"</string>
     <string name="swipe_haptic_feedback_summary_on">"已启用章节触感反馈"</string>
+    <string name="swipe_horizontal_zone">水平滑动区域</string>
+    <string name="swipe_horizontal_zone_summary">配置的滑动操作的顶部和下边段保留的视频播放器高度的百分比</string>
     <string name="swipe_left_zone">左侧滑动手势</string>
     <string name="swipe_left_zone_brightness">亮度</string>
     <string name="swipe_left_zone_off">关闭</string>
+    <string name="swipe_left_zone_seek">跳转</string>
     <string name="swipe_left_zone_speed">速度</string>
     <string name="swipe_left_zone_volume">音量</string>
     <string name="swipe_lock_mode">在“锁定屏幕”模式下滑动手势</string>
@@ -2820,6 +3464,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"滑动到最低亮度手势将启用自动亮度"</string>
     <string name="swipe_magnitude_threshold">滑动幅度阈值</string>
     <string name="swipe_magnitude_threshold_summary">设置触发调整所需的滑动距离</string>
+    <string name="swipe_navigation">滑动转换导航标签</string>
+    <string name="swipe_navigation_summary">向左或向右滑动屏幕上的任意位置,以在可见的导航项目(包括自定义标签)之间切换</string>
     <string name="swipe_overlay_brightness_color">滑动提示层亮度颜色</string>
     <string name="swipe_overlay_brightness_color_summary">设置亮度控制进度条的颜色</string>
     <string name="swipe_overlay_opacity">滑动提示层背景的不透明度</string>
@@ -2850,6 +3496,7 @@ AI生成的回复可能包含不准确的信息。
     <string name="swipe_right_zone">右侧滑动手势</string>
     <string name="swipe_right_zone_brightness">亮度</string>
     <string name="swipe_right_zone_off">关闭</string>
+    <string name="swipe_right_zone_seek">跳转</string>
     <string name="swipe_right_zone_speed">速度</string>
     <string name="swipe_right_zone_volume">音量</string>
     <string name="swipe_save_and_restore_brightness">保存并恢复亮度</string>
@@ -2873,8 +3520,11 @@ AI生成的回复可能包含不准确的信息。
     <string name="swipe_top_zone">顶部滑动手势</string>
     <string name="swipe_top_zone_brightness">亮度</string>
     <string name="swipe_top_zone_off">关闭</string>
+    <string name="swipe_top_zone_seek">跳转</string>
     <string name="swipe_top_zone_speed">速度</string>
     <string name="swipe_top_zone_volume">音量</string>
+    <string name="swipe_vertical_zone">垂直滑动区域</string>
+    <string name="swipe_vertical_zone_summary">配置的滑动操作的左边和右边保留的视频播放器宽度百分比</string>
     <string name="swipe_volume">启用音量手势</string>
     <string name="swipe_volume_distance">音量滑动灵敏度</string>
     <string name="swipe_volume_distance_summary">数值越高，每个音量步进所需的滑动次数越多。</string>
@@ -2891,6 +3541,30 @@ AI生成的回复可能包含不准确的信息。
 • 你应该禁用此设置以显示视频广告"</string>
     <string name="theme_color_change_foreground">更改前景颜色</string>
     <string name="theme_color_change_foreground_summary">使用主题颜色用于文本和图标</string>
+    <string name="theme_entry_amoled_black">黑色的粉末</string>
+    <string name="theme_entry_classic_youtube">经典 (旧YouTube)</string>
+    <string name="theme_entry_dark_blue">黑蓝色</string>
+    <string name="theme_entry_dark_green">黑绿色</string>
+    <string name="theme_entry_dark_orange">黑色的?? 色</string>
+    <string name="theme_entry_dark_pink">黑色粉红色</string>
+    <string name="theme_entry_dark_red">黑色红色</string>
+    <string name="theme_entry_dark_yellow">黄色,黑暗</string>
+    <string name="theme_entry_light_blue">蓝色</string>
+    <string name="theme_entry_light_green">绿色</string>
+    <string name="theme_entry_light_orange">轻色的?? 色</string>
+    <string name="theme_entry_light_pink">鲜明粉红色</string>
+    <string name="theme_entry_light_red">红色</string>
+    <string name="theme_entry_light_yellow">黄光</string>
+    <string name="theme_entry_material_you_neutral">材料你 (中立)</string>
+    <string name="theme_entry_material_you_primary">材料你 - 小学</string>
+    <string name="theme_entry_material_you_secondary">材料你 - 中学</string>
+    <string name="theme_entry_material_you_tertiary">材料你 - 大专</string>
+    <string name="theme_entry_modern_youtube">现代 YouTube</string>
+    <string name="theme_entry_pale_blue">淡蓝色</string>
+    <string name="theme_entry_pale_green">淡绿色</string>
+    <string name="theme_entry_pale_yellow">黄色</string>
+    <string name="theme_entry_white">白色</string>
+    <string name="theme_last_used_dark_mode">最后使用的暗模式主题</string>
     <string name="thumbnail_preview">启用进度条缩略图</string>
     <string name="thumbnail_preview_summary">拖动进度条时显示视频缩略图</string>
     <string name="transcript_cookies">转写文稿 Cookie</string>
@@ -2899,26 +3573,74 @@ AI生成的回复可能包含不准确的信息。
     <string name="transcript_cookies_summary">在转写文稿 API 请求中使用的 Cookie。</string>
     <string name="ungroup_notifications">取消通知分组</string>
     <string name="ungroup_notifications_summary">将频道的分组上传视频中的每个视频都显示为单独的通知</string>
+    <string name="unlock_queue">开锁队列</string>
+    <string name="unlock_queue_summary">解锁YouTube 视频队列</string>
     <string name="video_action_bar_layout">视频操作栏布局</string>
     <string name="video_action_bar_layout_classic">经典单行</string>
     <string name="video_action_bar_layout_classic_two_rows">经典双行</string>
     <string name="video_action_bar_layout_default">默认</string>
     <string name="video_action_bar_layout_minimal">极简</string>
+    <string name="video_codec">视频编程器</string>
+    <string name="video_codec_summary">"自动: 如果装置没有硬体AV1解码,自动禁用AV1
+VP9: 始终禁用 AV1
+默认:让YouTube选择视频编程器
+
+视频仍然可以使用AVC(H.264)。 这些选项即使是流通假冒时也有效
+
+禁用AV1可能会提高播放的顺利性,但可以使用更多数据"</string>
     <string name="video_quality_prioritize">优先视频画质</string>
     <string name="video_quality_prioritize_summary">优先考虑最高视频画质而不是编解码器效率</string>
     <string name="video_quality_prioritize_summary_off">"优先考虑最高视频画质而不是编解码器效率"</string>
     <string name="video_quality_prioritize_summary_on">"优先考虑最高视频画质而不是编解码器效率"</string>
     <string name="volume_boost">音量增强</string>
     <string name="volume_boost_summary">向上滑动超过最大音量可增强音量，这可能会导致响亮音频失真</string>
-    <string name="vot_credits">revanced_credits_title</string>
+    <string name="vot_about">关于语音翻译</string>
+    <string name="vot_about_summary">"语音翻译提供了YouTube个视频的翻译音频曲目,使用Yandex个语音频
+
+如果您所在地区没有Yandex服务器,请使用\"Proxy音频流\"选项
+
+需要授权要求在未有视频的视频中使用现场声音进行翻译"</string>
+    <string name="vot_audio_proxy_enabled">代理音频流</string>
+    <string name="vot_audio_proxy_enabled_summary">通过工作者进行音频流</string>
+    <string name="vot_audio_proxy_enabled_summary_off">"音频流使用直播URL"</string>
+    <string name="vot_audio_proxy_enabled_summary_on">"通过工作者进行音频流"</string>
+    <string name="vot_auto_translate">自动翻译视频</string>
+    <string name="vot_auto_translate_summary">Yandex 翻译自动启动每个视频</string>
+    <string name="vot_auto_translate_summary_off">"按翻译按?? 启动Yandex翻译"</string>
+    <string name="vot_auto_translate_summary_on">"Yandex 翻译自动启动每个视频"</string>
+    <string name="vot_credits">鸣谢</string>
+    <string name="vot_credits_summary">Yandex VOT: anddea, COOLak, Jav1x, sashade8-ship-it. 基于ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">语音旁白翻译</string>
+    <string name="vot_enabled_summary">Yandex 语音翻译启用</string>
+    <string name="vot_enabled_summary_off">"Yandex 语音翻译已被禁用"</string>
+    <string name="vot_enabled_summary_on">"Yandex 语音翻译启用"</string>
     <string name="vot_lang_auto">自动检测</string>
+    <string name="vot_oauth_display_name">投票权显示名称</string>
+    <string name="vot_oauth_sign_in">Yandex 授权代币</string>
+    <string name="vot_oauth_sign_in_summary">需要进行直播</string>
+    <string name="vot_oauth_token">Yandex 授权代币</string>
+    <string name="vot_oauth_token_expires_at">投票权令牌到期于</string>
+    <string name="vot_oauth_token_summary">需要进行直播</string>
     <string name="vot_original_audio_volume">原始音频音量</string>
     <string name="vot_original_audio_volume_summary">翻译语音播放时原始 YouTube 音频的音量</string>
+    <string name="vot_pause_video_while_preparing_translation">在编写翻译时暂停视频</string>
+    <string name="vot_pause_video_while_preparing_translation_summary">视频在翻译请求时停下来,并在翻译音频准备时恢复</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_off">"在翻译准备时,视频继续播放"</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_on">"视频在翻译请求时停下来,并在翻译音频准备时恢复"</string>
+    <string name="vot_proxy_url">代理服务器</string>
+    <string name="vot_proxy_url_fetch">带来最新的代理服务器</string>
+    <string name="vot_proxy_url_fetch_summary">现在的代理员工机器人,请手动来接收. 它从来没有自动更新</string>
+    <string name="vot_proxy_url_summary">投票员代理主机. 默认: vote-worker.eu.cc</string>
     <string name="vot_source_language">源语言</string>
+    <string name="vot_source_language_summary">选择视频音频的语言</string>
     <string name="vot_target_language">目标语言</string>
+    <string name="vot_target_language_summary">选择要翻译的语言</string>
     <string name="vot_translation_volume">翻译音量</string>
     <string name="vot_translation_volume_summary">配音翻译语音的音量</string>
+    <string name="vot_use_live_voices">现场声音</string>
+    <string name="vot_use_live_voices_summary">声音来自Yandex年</string>
+    <string name="vot_use_live_voices_summary_off">"标准的TTS声音"</string>
+    <string name="vot_use_live_voices_summary_on">"声音来自Yandex年"</string>
     <string name="watch_history_about">关于历史记录</string>
     <string name="watch_history_management">管理所有历史记录</string>
     <string name="watch_history_management_summary">点击以打开 YouTube 历史记录管理</string>
@@ -2927,6 +3649,8 @@ AI生成的回复可能包含不准确的信息。
     <string name="webview_summary">打开 WebView 以获取 Cookie。</string>
     <string name="whitelist_settings">频道白名单</string>
     <string name="whitelist_settings_summary">检查或删除添加到白名单的频道列表</string>
+    <string name="window_above_navigation_bar">导航行上方的窗口</string>
+    <string name="window_below_status_bar">状态条下方的窗口</string>
     <string name="yandex_transcribe_subtitles">Yandex转录</string>
     <string name="yandex_transcribe_subtitles_language">Yandex语言</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex可以转录任何语言的视频，但输出仅支持英语(en)、俄语(ru)和哈萨克语(kk)。如果您输入任何其他语言代码或使用\'app\'（代表应用的默认语言），将要求Gemini进行翻译（需要API密钥）。"</string>

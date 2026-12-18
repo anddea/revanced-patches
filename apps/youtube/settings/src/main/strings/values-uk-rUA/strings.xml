@@ -11,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">Використовується специфічний діалог</string>
     <string name="advanced_video_quality_menu_type_summary_off">"Використовується висувне меню старого стилю"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"Використовується специфічний діалог"</string>
+    <string name="aislist_blocklist_cache">Алістичний блокчейн</string>
     <string name="aislist_blocklist_channels">Каналів в списку блокування</string>
     <string name="aislist_hidden_all_time">Прихованих відео за весь час</string>
     <string name="aislist_hidden_day">Прихованих відео за останні 24 години</string>
+    <string name="aislist_hide_count_home">Алістичний таємниця рахувати додому</string>
+    <string name="aislist_hide_count_search">Переглянути список</string>
+    <string name="aislist_hides24h">Список композицій ховається24 год</string>
+    <string name="aislist_last_fetch_ms">Останній фітч мс</string>
     <string name="aislist_submit_flyout_menu">Додати пункт звітування до меню відео</string>
     <string name="aislist_submit_flyout_menu_summary">Додає пункт до меню відео для звітування про канал відео до AiSList</string>
     <string name="aislist_submit_username">Ім\'я відправника</string>
     <string name="aislist_submit_username_summary">Ім\'я, що показується поруч із вашими звітами в публічному рейтингу AiSList. Звітування недоступне, поки це поле порожнє</string>
+    <string name="aislist_warnlist_cache">Кеш списку попереджень</string>
     <string name="aislist_warnlist_channels">Каналів в списку попереджень</string>
     <string name="alt_thumbnail_stills_about">Кадри з відео</string>
     <string name="alt_thumbnail_stills_about_summary">Кадри беруться з початку/середини/кінця кожного відео. Ці зображення вбудовані в YouTube і зовнішній API не використовується</string>
+    <string name="always_repeat">Завжди повторювати</string>
+    <string name="always_repeat_pause">Завжди повторювати паузу</string>
     <string name="animation_type">Анімація подвійного натискання</string>
     <string name="animation_type_heart">Серце</string>
     <string name="animation_type_heart_tint">Серце (Тоноване)</string>
@@ -53,6 +61,7 @@
     <string name="auto_captions_style">Видимість автоматичних субтитрів</string>
     <string name="auto_captions_style_both_disabled">Ніколи не показувати</string>
     <string name="auto_captions_style_both_enabled">Завжди показувати</string>
+    <string name="auto_captions_style_migrated">Стиль автопідписів мігрував</string>
     <string name="auto_captions_style_with_volume_only">Показувати при увімкненому звуці</string>
     <string name="auto_captions_style_without_volume_only">Показувати при вимкненому звуці</string>
     <string name="auto_pause_on_lock">Автоматично призупиняти, коли пристрій заблоковано</string>
@@ -83,6 +92,7 @@
     <string name="change_form_factor_small">Телефонний</string>
     <string name="change_form_factor_small_width_dp">Планшетний</string>
     <string name="change_form_factor_unknown">Невідомо</string>
+    <string name="change_form_factor_wearable">Носіння</string>
     <string name="change_player_flyout_menu_toggle">Тип перемикача змін</string>
     <string name="change_player_flyout_menu_toggle_summary">Використовується текстові перемикачі</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Використовується змінні перемикачі"</string>
@@ -131,6 +141,8 @@
     <string name="change_youtube_header_summary">Заголовок Premium увімкнено</string>
     <string name="change_youtube_header_summary_off">"Звичний заголовок увімкнено"</string>
     <string name="change_youtube_header_summary_on">"Заголовок Premium увімкнено"</string>
+    <string name="clear_cache_on_startup">Очищати кеш під час запуску</string>
+    <string name="clear_cache_on_startup_summary">Видаляти тимчасові файли під час кожного холодного запуску застосунку. Це може усунути проблеми з відтворенням відео із захистом DRM. Зміна набуде чинності під час наступного холодного запуску й може його сповільнити</string>
     <string name="codecs">Відеокодеки</string>
     <string name="codecs_summary">Новіші кодеки забезпечують кращу якість і вищу роздільну здатність, але старіші пристрої Cast можуть їх не підтримувати</string>
     <string name="copy_comments">Копіювати коментарі</string>
@@ -192,6 +204,7 @@
     <string name="dearrow_connection_toast_summary_on">"Тост показується, якщо DeArrow не доступний"</string>
     <string name="dearrow_guidelines">Настанови</string>
     <string name="dearrow_guidelines_summary">Настанови містять правила та поради щодо надсилання назв і мініатюр та голосування за них</string>
+    <string name="dearrow_seen_guidelines">Деarrow побачив керівництва</string>
     <string name="dearrow_thumbnail_home">Для вкладки \"Головна\"</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow та Оригінальні прев\'ю</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow та Стоп-кадри</string>
@@ -255,10 +268,25 @@
     <string name="deprecated_restore_old_video_action_bar_summary">"Виправляє неможливість приховати кнопки дій відео
 
 Обмеження: повертає старий стиль накладки \"Інші відео\""</string>
+    <string name="deprecated_revanced_override_youtube_music_button">Застаріла, перезаписана кнопка музики youtube</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">Застаріла назва пакунка з музикою з youtube сторонньої компанії</string>
+    <string name="deprecated_sb_category_filler_opacity">СБ категорії навантаження</string>
+    <string name="deprecated_sb_category_highlight_opacity">Застаріла непрозрачність підсвічування категорії sb</string>
+    <string name="deprecated_sb_category_hook_opacity">СБ категорії Хок неперевершення</string>
+    <string name="deprecated_sb_category_interaction_opacity">СБ категорії неперевершена взаємодія</string>
+    <string name="deprecated_sb_category_intro_opacity">Застаріла непрозорість введення категорії sb</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">Знеприємне зємне значення</string>
+    <string name="deprecated_sb_category_outro_opacity">СБ категорії інший неперевершення</string>
+    <string name="deprecated_sb_category_preview_opacity">СБ категорії попередній перегляд недійсності</string>
+    <string name="deprecated_sb_category_self_promo_opacity">Зневпаднана сб категорія самопромонована нескінченність</string>
+    <string name="deprecated_sb_category_sponsor_opacity">СБ категорії спонсорська неперевершення</string>
+    <string name="deprecated_swipe_overlay_rect_size">Застарілий прямокутний розмір накладання</string>
     <string name="deprecated_tablet_layout_in_player">Увімкнути планшетний макет у плеєрі</string>
     <string name="deprecated_tablet_layout_in_player_summary">"Відновлює старий макет плеєра
 
 Обмеження: якщо \"Відновити стару панель дій відео\" вимкнено, накладка \"Інші відео\" може бути недоступна"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">Застаріла панель спостереження за вилученням</string>
+    <string name="deprecated_watch_later_wide_drag_handles">Застарілі широкі ручки перетягування</string>
     <string name="disable_ambient_mode">Вимкнути \"Кінематографічне освітлення\"</string>
     <string name="disable_ambient_mode_in_fullscreen">Вимкнути кінематографічне освітлення в повноекранному режимі</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">Кінематографічне освітлення вимкнено у повноекранному режимі</string>
@@ -410,6 +438,9 @@
 • Кодек VP9 все ще використовується для HDR відео"</string>
     <string name="disable_vp9_codec_summary_off">"Кодек VP9 увімкнено"</string>
     <string name="disable_vp9_codec_summary_on">"Кодек VP9 вимкнено\n\nІнформація:\n• Максимальна роздільна здатність - 1080p\n• Відтворення відео використовуватиме більше інтернет даних ніж VP9\n• Кодек VP9 все ще використовується для HDR відео"</string>
+    <string name="double_back_to_close_timeout">Двічі повернути назад, щоб закрити тайм- аут</string>
+    <string name="double_tap_seek_backward">Двічі клацніть, щоб шукати назад</string>
+    <string name="double_tap_seek_forward">Двічі клацніть, щоб шукати вперед</string>
     <string name="download_force4k">Примусова доступність завантаження 4K</string>
     <string name="download_force4k_summary">Пропонує завантаження у 1440p та 4K, навіть якщо YouTube вирішить, що цей пристрій не може їх відтворити</string>
     <string name="dual_captions_enabled">Двомовні субтитри</string>
@@ -530,6 +561,7 @@
     <string name="feed_download_flyout_button_summary">Додає пункт завантаження до меню відео в стрічці, які його не мають</string>
     <string name="feed_long_press_menu">Натисніть та утримуйте, щоб відкрити меню відео</string>
     <string name="feed_long_press_menu_summary">Натискання та утримування будь-де на відео в стрічці відкриває його меню</string>
+    <string name="feed_menu_button_description">Опис кнопки меню подачі</string>
     <string name="feed_watch_later_button">Показувати кнопку \"Дивитися пізніше\" на мініатюрах</string>
     <string name="feed_watch_later_button_summary">Кнопка \"Дивитися пізніше\" показується на мініатюрах відео в стрічці, із галочкою, якщо відео збережено. Натискання зберігає або видаляє відео, а натискання та утримування відкриває \"Зберегти в список відтворення\"</string>
     <string name="fix_hype_button_icon">Виправити іконку кнопки Розголос</string>
@@ -548,6 +580,7 @@
     <string name="fix_transcript_summary">Транскрипт доступний</string>
     <string name="fix_transcript_summary_off">"Транскрипт може бути недоступним через невдалу перевірку передумови"</string>
     <string name="fix_transcript_summary_on">"Транскрипт доступний"</string>
+    <string name="force_avc_codec">Примусити кодек AVC</string>
     <string name="force_hdr_video">Примусово вмикати HDR-відео</string>
     <string name="force_hdr_video_summary">Примусово змушує застосунок розпізнавати цей пристрій як такий, що підтримує HDR</string>
     <string name="fullscreen_large_seekbar">Увімкнути товсту смугу відтворення у повноекранному режимі</string>
@@ -561,8 +594,12 @@
     <string name="fullscreen_video_scale_zoom">Масштабований (обрізати для заповнення)</string>
     <string name="gemini_api_key">Ключі API Gemini</string>
     <string name="gemini_api_key_summary">"Введіть по одному ключу API Gemini в кожному рядку. Отримати ключі API можна за адресою  https://aistudio.google.com/apikey"</string>
+    <string name="gemini_google_search">Пошук за посиланням: Google</string>
+    <string name="gemini_google_search_summary">Нехай Gemini шукає в інтернеті резюме і відповіді на чат, з посиланнями на джерела. Gemini 3 Пошук на землі вимагає оплачуваного доступу Gemini API з доступною квотою. Google планів підписки на AI не включають платний доступ API, API розрахунки є окремим. Додаткові API платежі можуть бути застосовані</string>
     <string name="gemini_highlight_words">Виділити сказані слова</string>
     <string name="gemini_highlight_words_summary">Виділити кожне сказане слово у відеосубтитрах</string>
+    <string name="gemini_models">Каскадний модель</string>
+    <string name="gemini_models_summary">Введіть один ідентифікатор моделі за лінію, у ретті. Всі API клавіші випробовуються для кожної моделі перед переходом до наступної. Покінь порожній для використання дефолтового каскаду або використовуйте Реставрацію для відновлення</string>
     <string name="gemini_settings_search">Пошук у налаштуваннях за допомогою Gemini</string>
     <string name="gemini_settings_search_summary">Gemini використовується, коли локальний пошук у налаштуваннях не дає результатів</string>
     <string name="gemini_settings_search_summary_off">"Gemini не використовується для пошуку в налаштуваннях"</string>
@@ -578,6 +615,7 @@
     <string name="google_vot_auto_translate_summary_on">"Переклад від Google запускається автоматично для кожного відео"</string>
     <string name="google_vot_caption_language">Мова</string>
     <string name="google_vot_enabled">Голосовий переклад</string>
+    <string name="google_vot_hide_export_warning">Google вивезення попередження</string>
     <string name="google_vot_max_speech_rate">Максимальна швидкість мовлення</string>
     <string name="google_vot_max_speech_rate_summary">Максимальний коефіцієнт прискорення мовлення для вписування у слот субтитрів</string>
     <string name="google_vot_mymemory_email">Електронна пошта MyMemory</string>
@@ -586,13 +624,19 @@
     <string name="google_vot_openrouter_api_key_summary">Ваш ключ API OpenRouter. Створіть ключ на OpenRouter.ai &gt; Workspace &gt; API Keys</string>
     <string name="google_vot_openrouter_model">Модель OpenRouter</string>
     <string name="google_vot_openrouter_model_dialog">Модель OpenRouter</string>
+    <string name="google_vot_original_audio_volume">Google голосування</string>
     <string name="google_vot_original_audio_volume_summary">Гучність оригінального звуку YouTube під час озвучення перекладу</string>
     <string name="google_vot_pause_while_preparing">Призупиняти відео під час підготовки перекладу</string>
     <string name="google_vot_pause_while_preparing_summary">Відео призупиняється до готовності перекладеного аудіо</string>
     <string name="google_vot_pause_while_preparing_summary_off">"Відео продовжує відтворюватися під час підготовки перекладу"</string>
     <string name="google_vot_pause_while_preparing_summary_on">"Відео призупиняється до готовності перекладеного аудіо"</string>
+    <string name="google_vot_session_enabled">Google голосів за активацію сеансу</string>
+    <string name="google_vot_show_http_error_dialog">Google голосів show http error dialog</string>
     <string name="google_vot_translation_service">Постачальник перекладу</string>
+    <string name="google_vot_translation_volume">Google голосів обсяг перекладу</string>
     <string name="google_vot_translation_volume_summary">Гучність озвученого перекладу</string>
+    <string name="google_vot_tts_voice_type">Голосовий тип Google</string>
+    <string name="google_vot_use_native_tts">Google голосів використовувати національний шрифт</string>
     <string name="gradient_seekbar_positions">Межі градієнта смуги прогресу</string>
     <string name="gradient_seekbar_positions_summary">Позиції початку та кінця градієнта з 0 до 1 розділені комою</string>
     <string name="hide_account_menu">Увімкнути фільтр нижнього меню \"Бібліотека\" / \"Ви\"</string>
@@ -740,6 +784,10 @@
     <string name="hide_comments_carousel">Увімкнути фільтр каруселі коментарів</string>
     <string name="hide_comments_carousel_filter_strings">Фільтр каруселі коментарів</string>
     <string name="hide_comments_carousel_filter_strings_summary">Введіть назви елементів каруселі коментарів, які потрібно приховати, кожен з нового рядка</string>
+    <string name="hide_comments_carousel_filter_type">Каросель фільтр типу</string>
+    <string name="hide_comments_carousel_filter_type_summary">Фільтрувати, якщо містить.\n\nВвійти в спільноту, щоб приховати кожен карусель, у якому назви міститься цей текст. Збіг має значення регістру. Шаблони не потрібні</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"Фільтрувати за збігом.\n\nВведіть повний заголовок каруселі, щоб сховати її"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"Фільтрувати, якщо містить.\n\nВвійти в спільноту, щоб приховати кожен карусель, у якому назви міститься цей текст. Збіг має значення регістру. Шаблони не потрібні"</string>
     <string name="hide_comments_create_a_short_button">Приховати кнопку \"Створити Short\"</string>
     <string name="hide_comments_create_a_short_button_summary">Кнопку \"Створити Short\" приховано</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Кнопка \"Створити Short\" показується"</string>
@@ -748,6 +796,10 @@
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Кнопку з міткою часу та емодзі приховано</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Кнопку з міткою часу та емодзі показується"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Кнопку з міткою часу та емодзі приховано"</string>
+    <string name="hide_comments_gifs_and_images">Приховати GIF-анімації та зображення в коментарях</string>
+    <string name="hide_comments_gifs_and_images_summary">GIF-анімації та зображення в коментарях і відповідях приховано</string>
+    <string name="hide_comments_gifs_and_images_summary_off">GIF-анімації та зображення в коментарях і відповідях показано</string>
+    <string name="hide_comments_gifs_and_images_summary_on">GIF-анімації та зображення в коментарях і відповідях приховано</string>
     <string name="hide_comments_highlighted_search_links">Приховати виділені пошукові посилання</string>
     <string name="hide_comments_highlighted_search_links_summary">"Виділені пошукові посилання приховано
 
@@ -1056,6 +1108,7 @@
     <string name="hide_navigation_bar_summary_on">"Панель навігації приховано"</string>
     <string name="hide_navigation_create_button">Приховати кнопку Створити</string>
     <string name="hide_navigation_create_button_summary">Кнопку Створити приховано</string>
+    <string name="hide_navigation_explore_button">Сховати кнопку навігації</string>
     <string name="hide_navigation_home_button">Приховати кнопку Головна</string>
     <string name="hide_navigation_home_button_summary">Кнопку Головна приховано</string>
     <string name="hide_navigation_label">Приховати мітки на панелі навігації</string>
@@ -1104,6 +1157,7 @@
     <string name="hide_player_control_buttons_background_summary">Фон кнопок керування плеєром приховано</string>
     <string name="hide_player_control_buttons_background_summary_off">"Фон кнопок керування плеєром показується"</string>
     <string name="hide_player_control_buttons_background_summary_on">"Фон кнопок керування плеєром приховано"</string>
+    <string name="hide_player_flyout_menu_additional_settings">Сховати додаткові параметри меню розгортання відтворення</string>
     <string name="hide_player_flyout_menu_ambient">Приховати меню Кінематографічне освітлення</string>
     <string name="hide_player_flyout_menu_ambient_summary">Меню Кінематографічне освітлення приховано</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"Меню Кінематографічне освітлення показується"</string>
@@ -1214,7 +1268,10 @@
     <string name="hide_post_like_dislike_buttons">Приховати кнопки \"Лайк\" та \"Дизлайк\"</string>
     <string name="hide_post_share_button">Приховати кнопку \"Поділитися\"</string>
     <string name="hide_post_share_button_summary">Кнопка завантаження зображень допису показується поруч із кнопкою \"Поділитися\", тому її також приховано</string>
+    <string name="hide_posts_menu">Приховати меню «Дописи»</string>
     <string name="hide_preview_comment">Приховати Закріплений коментар</string>
+    <string name="hide_preview_comment_new_method">Сховати коментар попереднього перегляду нового методу</string>
+    <string name="hide_preview_comment_old_method">Сховати коментар попереднього перегляду</string>
     <string name="hide_preview_comment_summary">Закріплений коментар приховано</string>
     <string name="hide_preview_comment_summary_off">"Закріплений коментар показується"</string>
     <string name="hide_preview_comment_summary_on">"Закріплений коментар приховано"</string>
@@ -1388,6 +1445,8 @@
     <string name="hide_shorts_join_button_summary">Кнопку Спонсорувати приховано</string>
     <string name="hide_shorts_join_button_summary_off">"Кнопку Спонсорувати показується"</string>
     <string name="hide_shorts_join_button_summary_on">"Кнопку Спонсорувати приховано"</string>
+    <string name="hide_shorts_lens_button">Приховати кнопку Google Об’єктива</string>
+    <string name="hide_shorts_lens_button_summary">Приховує кнопку Google Об’єктива, коли перегляд Shorts призупинено</string>
     <string name="hide_shorts_like_button">Кнопка «Приховати лайк»</string>
     <string name="hide_shorts_like_button_summary">Кнопка типу прихована</string>
     <string name="hide_shorts_like_button_summary_off">"Кнопка «подобається» показана"</string>
@@ -1601,6 +1660,8 @@
     <string name="hide_toolbar_create_button_summary">Кнопку Створити приховано</string>
     <string name="hide_toolbar_create_button_summary_off">"Кнопку Створити показується"</string>
     <string name="hide_toolbar_create_button_summary_on">"Кнопку Створити приховано"</string>
+    <string name="hide_toolbar_messages_button">Приховати кнопку «Повідомлення»</string>
+    <string name="hide_toolbar_messages_button_summary">Приховує кнопку «Повідомлення» на панелі інструментів, коли YouTube її показує</string>
     <string name="hide_toolbar_notification_button">Приховати кнопку Сповіщення</string>
     <string name="hide_toolbar_notification_button_summary">Кнопку сповіщень приховано</string>
     <string name="hide_toolbar_notification_button_summary_off">"Кнопку сповіщень показується"</string>
@@ -1691,6 +1752,14 @@
     <string name="hide_zoom_overlay_summary_on">"Накладання при масштабуванні приховано"</string>
     <string name="icon_custom">Користувацька</string>
     <string name="icon_default">Стандартна</string>
+    <string name="in_app_downloader">Вбудований звантажувач</string>
+    <string name="in_app_downloader_summary">"Кнопки завантаження відео завантажити з вбудованим завантажувачем і зберегти до Movies/RVX
+
+Вибір якості показується для кожного звантаження"</string>
+    <string name="in_app_downloader_summary_off">"Кнопки звантаження відео використовують ваш зовнішній звантажувач"</string>
+    <string name="in_app_downloader_summary_on">"Кнопки завантаження відео завантажити з вбудованим завантажувачем і зберегти до Movies/RVX\n\nВибір якості показується для кожного звантаження"</string>
+    <string name="innertube_cold_config_data">Дані холодного налаштування InnertubeName</string>
+    <string name="innertube_cold_hash_data">Внутрішній холодильник даних</string>
     <string name="invert_snack_bar_theme">Інвертувати тему панелі взаємодії</string>
     <string name="invert_snack_bar_theme_summary">Тема панелі взаємодії інвертована</string>
     <string name="invert_snack_bar_theme_summary_off">"Тема панелі взаємодії не інвертована"</string>
@@ -1738,6 +1807,9 @@
     <string name="live_chat_translate_summary">Перекладає повідомлення живого чату та повтору чату, щойно вони з\'являються на екрані</string>
     <string name="live_chat_translate_use_color">Власний колір перекладеного тексту</string>
     <string name="live_chat_translate_use_color_summary">Застосовує власний колір до перекладеного тексту</string>
+    <string name="mark_downloads_as_watched">Позначити звантаження як спостережені</string>
+    <string name="mark_downloads_as_watched_summary_off">Звантажене відео не додається до вашої історії перегляду</string>
+    <string name="mark_downloads_as_watched_summary_on">"Відео буде додано до вашої історії перегляду YouTube після збереження його звантаження. @ title: window Не виконано під час відключення, в режимі інкогніто, в режиму \"Привид\" або під час блокування історії перегляду"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Призупиняти відтворення при горизонтальному перетягуванні</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">Відтворення призупиниться, якщо перетягнути мініплеєр за межі екрана</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"Відтворення продовжується, коли мініплеєр перетягується за межі екрана"</string>
@@ -1760,6 +1832,8 @@
     <string name="miniplayer_drag_and_drop_summary_off">"Перетягування вимкнено"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"Перетягування увімкнено\n\nМініплеєр можливо перетягнути в будь-який кут екрану"</string>
     <string name="miniplayer_glass">Скляний мініплеєр</string>
+    <string name="miniplayer_glass_bottom_spacing">Відстань до нижнього краю міні- відеоплеєра</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">Встановлює проміжок під скляним міні- програвачем</string>
     <string name="miniplayer_glass_summary">Відображає мініплеєр як напівпрозоре скло із закругленими кутами, як скляна панель навігації. Потребує скляної панелі навігації</string>
     <string name="miniplayer_hide_overlay_buttons">Приховати кнопки мініплеєра</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"Кнопки приховані
@@ -1793,17 +1867,23 @@
     <string name="miniplayer_type_disabled">Вимкнено</string>
     <string name="miniplayer_type_minimal">Мінімальний</string>
     <string name="miniplayer_type_minimal_2">Мінімальний 2</string>
+    <string name="miniplayer_type_minimal_bar">Мінімальна смуга</string>
+    <string name="miniplayer_type_minimal_bar_2">Мінімальна штриха 2</string>
     <string name="miniplayer_type_modern_1">Новітній 1</string>
     <string name="miniplayer_type_modern_2">Новітній 2</string>
     <string name="miniplayer_type_modern_3">Новітній 3</string>
     <string name="miniplayer_type_modern_4">Новітній 4</string>
+    <string name="miniplayer_type_modern_5">Сучасний 5</string>
     <string name="miniplayer_type_phone">Телефонний</string>
     <string name="miniplayer_type_tablet">Автомобільний</string>
     <string name="miniplayer_width_dip">Розмір за замовчуванням</string>
     <string name="miniplayer_width_dip_summary">Встановлює початковий розмір на екрані в пікселях</string>
+    <string name="native_downloads">Звантаження з локальної мережі</string>
+    <string name="native_downloads_summary">Зберігайте відео і спілки з використанням YouTube завантажень. Вимкнути використання налаштованого звантажувача</string>
     <string name="navigation_bar_animations">Увімкнути анімації панелі навігації</string>
     <string name="navigation_bar_animations_summary">Анімує переходи між вкладками</string>
     <string name="navigation_bar_glass">Увімкнути скляну панель навігації</string>
+    <string name="navigation_bar_glass_bottom_spacing">Нижній інтервал</string>
     <string name="navigation_bar_glass_button_spacing">Відступ між кнопками</string>
     <string name="navigation_bar_glass_edge">Край скляної панелі навігації</string>
     <string name="navigation_bar_glass_edge_summary">Малює світлий край навколо скляної панелі навігації</string>
@@ -1816,8 +1896,10 @@
     <string name="navigation_bar_glass_size_summary">Налаштуйте висоту, ширину та відступ між кнопками скляної панелі навігації з попереднім переглядом. Кнопки, які не вміщуються в ширину екрана, приховуються</string>
     <string name="navigation_bar_glass_summary">Показує панель навігації як плаваючу закруглену напівпрозору капсулу. Недоступно зі стилем непрозорої панелі навігації</string>
     <string name="navigation_bar_glass_width">Максимальна ширина</string>
+    <string name="navigation_bar_order">Значення порядку панелі навігації</string>
     <string name="navigation_bar_order_dialog">Порядок панелі навігації</string>
     <string name="navigation_bar_order_dialog_summary">Перетягніть елементи навігації в тому порядку, у якому вони мають з\'являтися</string>
+    <string name="navigation_bar_order_summary">Збережений порядок елементів панелі навігації у вигляді списку, розділеного комами. Елементи панелі навігації редагують її</string>
     <string name="navigation_bar_style">Стиль панелі навігації</string>
     <string name="navigation_bar_style_default">Типова</string>
     <string name="navigation_bar_style_opaque">Непрозорий</string>
@@ -1825,12 +1907,60 @@
     <string name="navigation_bar_style_transparent">Прозорий</string>
     <string name="notification_dot_color">Колір точки сповіщення</string>
     <string name="notification_dot_color_summary">Змінює колір точок сповіщень</string>
+    <string name="offline_aspect_mode">Співвідношення сторін для автономного гравця</string>
+    <string name="offline_audio_aac">M4A Аудіо</string>
+    <string name="offline_audio_aac_summary_off">Звантаження M4A, що містять тільки аудіо, приховані</string>
+    <string name="offline_audio_aac_summary_on">Офертують завантаження M4A (AAC) тільки для аудіо</string>
+    <string name="offline_audio_folder">Тека звукових файлів</string>
+    <string name="offline_audio_folder_summary">Тека всередині Музика для звантаження аудіо</string>
+    <string name="offline_audio_opus">Opus Аудіо</string>
+    <string name="offline_audio_opus_summary_off">Opus завантажень для аудіозопису не доступні</string>
+    <string name="offline_audio_opus_summary_on">Витягується лише на аудіо Opus</string>
+    <string name="offline_codec_av1">AV1 Відео</string>
+    <string name="offline_codec_av1_summary_off">AV1 якостей приховано</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) якості пропонуються</string>
+    <string name="offline_codec_h264">H.264 Відео</string>
+    <string name="offline_codec_h264_summary_off">H.264 якостей приховано</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) якості пропонуються</string>
+    <string name="offline_codec_vp9">VP9 Відео</string>
+    <string name="offline_codec_vp9_summary_off">VP9 якостей приховано</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) якості пропонуються</string>
+    <string name="offline_file_name_video_id">Включати ІД відео у назви файлів</string>
+    <string name="offline_file_name_video_id_summary_off">"Файли називаються за назвою. Коли ця назва буде зайнята, буде додано число"</string>
+    <string name="offline_file_name_video_id_summary_on">"Файли мають такі імена, як Назва [videoId]"</string>
+    <string name="offline_library_sort">Заголовок</string>
+    <string name="offline_max_height">Найвища якість</string>
+    <string name="offline_min_height">Найнижча якість</string>
+    <string name="offline_remaining_time">Показати час, що залишився</string>
+    <string name="offline_save_thumbnail">Зберегти мініатюри при звантаженні</string>
+    <string name="offline_save_thumbnail_summary_off">Зберігається тільки звантажене відео або аудіо</string>
+    <string name="offline_save_thumbnail_summary_on">Кожен завантаження також зберігає міні-німку відео в папку міні-німки</string>
+    <string name="offline_show_format_ids">Показувати ідентифікатори форматів</string>
+    <string name="offline_show_format_ids_summary_off">ІД форматів приховані</string>
+    <string name="offline_show_format_ids_summary_on">Вибір якості показує ідентифікатор формату кожного потоку</string>
+    <string name="offline_show_option_icons">Показувати піктограми параметрів звантаження</string>
+    <string name="offline_show_option_icons_summary">Покажіть іконки поруч з опціями вбудованого завантажувача: субтитри, SponsorBlock, аудіо і голосовий перехід</string>
+    <string name="offline_sponsorblock_include">Включити SponsorBlock</string>
+    <string name="offline_subtitles_format">Формат субтитрів</string>
+    <string name="offline_subtitles_include">Включити субтитри</string>
+    <string name="offline_subtitles_languages">Мови субтитрів</string>
+    <string name="offline_subtitles_style">Стиль субтитрів</string>
+    <string name="offline_thumbnail_folder">Тека мініатюр</string>
+    <string name="offline_thumbnail_folder_summary">Тека всередині зображень для збережених мініатюр</string>
+    <string name="offline_use_youtube_player">Перейдіть завантаження в плеєрі YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">Відкрити звантаження у вбудованому програвачі</string>
+    <string name="offline_use_youtube_player_summary_on">"Завантаження відкриті на сторінці відео YouTube, з коментарами, SponsorBlock і кнопками плеєра. Потрібно підключення до Інтернету, інакше вбудований плеер відкриється"</string>
+    <string name="offline_video_folder">Тека відео</string>
+    <string name="offline_video_folder_summary">Положення в кіно для завантажених відео</string>
+    <string name="offline_voice_over_include">Включити переклад голосу</string>
     <string name="open_channel_of_live_avatar">Відкривати канал через аватар трансляції</string>
     <string name="open_channel_of_live_avatar_summary">Запобігає відкриттю трансляції при натисканні на аватар каналу</string>
     <string name="open_links_externally">Відкривати посилання ззовні</string>
     <string name="open_links_externally_summary">Посилання відкриваються у зовнішньому браузері</string>
     <string name="open_links_externally_summary_off">"Посилання відкриваються у браузері додатка"</string>
     <string name="open_links_externally_summary_on">"Посилання відкриваються у зовнішньому браузері"</string>
+    <string name="open_offline_library">Відкрити автономну бібліотеку</string>
+    <string name="open_offline_library_summary">Відео, звантажені за допомогою вбудованого звантажувача</string>
     <string name="open_videos_fullscreen">Відкривати відео у повноекранному режимі</string>
     <string name="open_videos_fullscreen_disabled">Вимкнено</string>
     <string name="open_videos_fullscreen_landscape">Лише альбомний</string>
@@ -1896,6 +2026,8 @@
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Специфічне (Без теми)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube застаріле</string>
     <string name="overlay_button_whitelist">Показувати кнопку Білого списку</string>
+    <string name="overlay_button_whitelist_playback_speed">Швидкість відтворення білого списку кнопок</string>
+    <string name="overlay_button_whitelist_sponsorblock">Накладання кнопки білий список sponsorblock</string>
     <string name="overlay_button_whitelist_summary">Натисніть, щоб відкрити діалог білого списку
 Натисніть і утримуйте, щоб відкрити діалог налаштування білого списку</string>
     <string name="overlay_buttons_max_landscape">Макс. кнопок у альбомному режимі</string>
@@ -2002,9 +2134,11 @@
     <string name="patch_information_custom_branding">Власний бренд</string>
     <string name="patch_information_settings">"Налаштування"</string>
     <string name="patch_information_translations">"Переклади"</string>
+    <string name="patch_information_visual_preferences_icons">Піктограми візуальних параметрів</string>
     <string name="patched_date">Дата пропатчування</string>
     <string name="patches_excluded"><font color="#EA4335">Виключено</font></string>
     <string name="patches_included"><font color="#4CAF50">Включено</font></string>
+    <string name="patches_version">Латки RVX</string>
     <string name="pip_flyout_button">Показувати меню «Картинка в картинці»</string>
     <string name="pip_overlay_button">Показувати кнопку «Картинка в картинці»</string>
     <string name="playback_audio_time_stretching">Розтягування звуку в часі</string>
@@ -2045,6 +2179,7 @@
     <string name="reload_video_summary_on">"Кнопка перезавантаження відео показується"</string>
     <string name="remember_livestream_position">Запам\'ятовувати позицію відтворення прямої трансляції</string>
     <string name="remember_livestream_position_summary">Для активних прямих трансляцій запам\'ятовує та відновлює позицію відтворення замість переходу до поточного моменту трансляції</string>
+    <string name="remember_livestream_position_times">Запам\' ятати часи позицій потоку</string>
     <string name="remember_playback_speed_last_selected">Запам’ятовувати швидкість відтворення</string>
     <string name="remember_playback_speed_last_selected_summary">Зміни швидкості відтворення застосовуються до всіх відео</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Зміни швидкості відтворення застосовуються лише до поточного відео"</string>
@@ -2088,6 +2223,10 @@
     <string name="replace_channel_handle_summary">Використовується назву каналу</string>
     <string name="replace_channel_handle_summary_off">"Використовується ідентифікатор каналу"</string>
     <string name="replace_channel_handle_summary_on">"Використовується назву каналу"</string>
+    <string name="replace_downloads_page">Замінити сторінку звантаження</string>
+    <string name="replace_downloads_page_summary">YouTube сторінка Завантаження відкриває офлайн бібліотеку</string>
+    <string name="replace_downloads_page_summary_off">"Виявляється сторінка \"Взавантаження\" YouTube"</string>
+    <string name="replace_downloads_page_summary_on">"YouTube сторінка Завантаження відкриває офлайн бібліотеку"</string>
     <string name="replace_time_stamp_action">Замінити дію мітки часу</string>
     <string name="replace_time_stamp_action_summary">Натисніть, щоб відкрити висувне меню швидкості відтворення або якості відео</string>
     <string name="replace_time_stamp_action_summary_off">"Натисніть, щоб показувався залишок часу"</string>
@@ -2215,6 +2354,9 @@
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Вмикання цієї функції вимкне автоматичне перемикання на YouTube Mix коли музика відтворюється якщо автовідтворення увімкнене"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Макет застосунку повертається до того, який використовувався під час першого встановлення\n\nДеякі макети на стороні сервера можуть не повернутися\n\nЗміни включають:\n• Повноекранні рекомендації відео можуть працювати некоректно\n• Компоненти в спливному меню плеєра (або пов\'язані налаштування) можуть не працювати\n• Музичний розділ в описі відео може не працювати\n• Пункти спливного меню плеєра не можна приховати\n• Цифри, що прокручуються, не анімуються\n• Кнопка перемикання облікового запису може не з\'являтися на вкладці \"Бібліотека\""</string>
     <string name="revanced_dismiss_player_not_available_toast">"Ідентифікатор відео недоступний. Будь ласка, вручну повторно відкрийте відео"</string>
+    <string name="revanced_double_tap_seek_backward_title">Двічі клацніть, щоб шукати назад</string>
+    <string name="revanced_double_tap_seek_forward_title">Двічі клацніть, щоб шукати вперед</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">Використовувати параметр YouTube</string>
     <string name="revanced_dual_captions_enabled_title">"Двомовні субтитри"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"Це налаштування спричиняє затримку перед завантаженням інтерфейсу плеєра\n\nЦе може бути використано при тестуванні чогось на MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Увімкнення цього налаштування вимкне кнопку Налаштування у вкладці Ви\n\nУ цьому випадку, потрібно використовувати такий шлях для доступу до налаштувань:\nВкладка Ви → Перегляд каналу → Меню → Налаштування"</string>
@@ -2267,19 +2409,255 @@
     <string name="revanced_live_chat_translate_copied">"Повідомлення скопійовано в буфер обміну"</string>
     <string name="revanced_livestream_dvr_not_available">"\"Увімкнути DVR для прямої трансляції\" може бути недоступним\n\nЩоб це виправити, увімкніть \"Підміна відеопотоків\" та змініть \"Типовий клієнт\" на \"TV Simply\" або \"visionOS\""</string>
     <string name="revanced_livestream_dvr_summary">"Дозволяє перемотування у всіх прямих трансляціях, навіть тих, що зазвичай його обмежують"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">Звантажене відео не додається до вашої історії перегляду</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"Відео буде додано до вашої історії перегляду YouTube після збереження його звантаження. @ title: window Не виконано під час відключення, в режимі інкогніто, в режиму \"Привид\" або під час блокування історії перегляду"</string>
+    <string name="revanced_mark_downloads_as_watched_title">Позначити звантаження як спостережені</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Розмір у пікселях повинен бути від <xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_music_package_name">Назва пакету музичного застосунку</string>
     <string name="revanced_music_package_name_summary">Назва пакету встановленого музичного застосунку</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Нижній інтервал"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"Відступ між кнопками"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"Показано кнопок: <xliff:g id="arg1">%1$d</xliff:g> із <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="revanced_navigation_bar_glass_size_height">"Висота"</string>
     <string name="revanced_navigation_bar_glass_size_title">"Розмір скляної панелі навігації"</string>
     <string name="revanced_navigation_bar_glass_size_width">"Максимальна ширина"</string>
     <string name="revanced_navigation_bar_order_drag_handle">"Перетягніть для зміни порядку"</string>
+    <string name="revanced_navigation_bar_order_hide">"Сховати <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_navigation_bar_order_instructions">"Натисніть предмет, щоб показати або приховати його, і перетягнути його ручку, щоб перепорядкувати. Створити і сповіщення спільно використовують один і той же гніздовий слот. Вивчення доступно тільки в підтримуваних розміщеннях YouTube"</string>
+    <string name="revanced_navigation_bar_order_show">"Показати <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_navigation_bar_order_title">"Порядок панелі навігації"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"Цей стиль може не підтримуватися вашим пристроєм або версією YouTube і може спричинити проблеми з макетом або збої"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"Натисніть елемент, щоб показати або сховати його. Створити і сповіщення спільно використовують один і той же гніздовий слот. Зміни вступлять в силу після перезапуску"</string>
+    <string name="revanced_offline_action_delete">"Видалити"</string>
+    <string name="revanced_offline_action_open_youtube">"Відкрити на YouTube"</string>
+    <string name="revanced_offline_action_play_background">"Відтворити у тлі"</string>
+    <string name="revanced_offline_action_play_builtin">Відтворити у вбудованому програвачі</string>
+    <string name="revanced_offline_action_share">"Поділитися"</string>
+    <string name="revanced_offline_already_downloaded">"Це відео вже звантажено"</string>
+    <string name="revanced_offline_already_downloading">"Це відео вже звантажується"</string>
+    <string name="revanced_offline_aspect_fit">Припасувати</string>
+    <string name="revanced_offline_aspect_original">Оригінал (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Розтягнути</string>
+    <string name="revanced_offline_aspect_zoom">Масштаб</string>
+    <string name="revanced_offline_audio_aac_summary_off">Звантаження M4A, що містять тільки аудіо, приховані</string>
+    <string name="revanced_offline_audio_aac_summary_on">Офертують завантаження M4A (AAC) тільки для аудіо</string>
+    <string name="revanced_offline_audio_aac_title">M4A Аудіо</string>
+    <string name="revanced_offline_audio_folder_summary">Тека всередині Музика для звантаження аудіо</string>
+    <string name="revanced_offline_audio_folder_title">Тека звукових файлів</string>
+    <string name="revanced_offline_audio_label">Аудіо · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Opus завантажень для аудіозопису не доступні</string>
+    <string name="revanced_offline_audio_opus_summary_on">Витягується лише на аудіо Opus</string>
+    <string name="revanced_offline_audio_opus_title">Opus Аудіо</string>
+    <string name="revanced_offline_audio_track">Мова звуку</string>
+    <string name="revanced_offline_audio_track_hint">Виберіть одну аудіодоріжку</string>
+    <string name="revanced_offline_av1_unplayable_toast">Це пристрої не можуть відтворювати цей AV1 відео. Зображення може залишитися порожнім</string>
+    <string name="revanced_offline_batch_audio">Тільки звук</string>
+    <string name="revanced_offline_batch_best">Найкращий доступний</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> відео</string>
+    <string name="revanced_offline_batch_download_selected">Звантажити (<xliff:g id="arg1">%1$d</xliff:g> вибраних)</string>
+    <string name="revanced_offline_batch_edit">Редагувати</string>
+    <string name="revanced_offline_batch_footer">Виберіть лише відео або аудіо для кожного елемента. Кодек визначає контейнер, не перекладається. Вже звантажені елементи пропущено</string>
+    <string name="revanced_offline_batch_global_quality">Максимальна якість відео: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">Це не посилання або ідентифікатор списку композицій</string>
+    <string name="revanced_offline_batch_input_message">Вставити посилання або ідентифікатор списку композицій. Заповнюється скопійоване посилання на список композицій</string>
+    <string name="revanced_offline_batch_loading">Завантаження списку композицій…</string>
+    <string name="revanced_offline_batch_menu">Звантажити список композицій</string>
+    <string name="revanced_offline_batch_no_quality">Якість не відповідає обмеженню</string>
+    <string name="revanced_offline_batch_nothing_new">Кожен відео цього списку відтворення вже завантажено або завантажено</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> вже звантажено</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> скасовано</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> звантажень</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> невдала</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> елементів у черзі</string>
+    <string name="revanced_offline_batch_range">Качественний діапазон у варіантах завантаження: <xliff:g id="arg1">%1$s</xliff:g> до <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Вибрати все</string>
+    <string name="revanced_offline_batch_select_none">Скасувати вибір</string>
+    <string name="revanced_offline_batch_subtitle">Максимальна якість</string>
+    <string name="revanced_offline_batch_subtitles_limited">Ограничені ставки субтитров; залишені запити на субтитри не подані</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> доріжок субтитрів збережено</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> доріжок субтитрів пропущено</string>
+    <string name="revanced_offline_batch_title">Список відтворення</string>
+    <string name="revanced_offline_batch_unavailable">Цей спій не може бути завантажений, або в ньому немає відео</string>
+    <string name="revanced_offline_batch_video">Відео · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">Скасувати</string>
+    <string name="revanced_offline_cancel_all">Скасувати всі</string>
+    <string name="revanced_offline_cancel_all_message">Відкласти <xliff:g id="arg1">%1$d</xliff:g> черги і завантаження?</string>
+    <string name="revanced_offline_category_file_names">Назва файла</string>
+    <string name="revanced_offline_category_folders">Теки</string>
+    <string name="revanced_offline_category_formats">Формати</string>
+    <string name="revanced_offline_category_quality">Діапазон якості</string>
+    <string name="revanced_offline_category_thumbnails">Мініатюри</string>
+    <string name="revanced_offline_category_watch_history">Історія перегляду</string>
+    <string name="revanced_offline_close">"Закрити"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 якостей приховано</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) якості пропонуються</string>
+    <string name="revanced_offline_codec_av1_title">AV1 Відео</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 якостей приховано</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) якості пропонуються</string>
+    <string name="revanced_offline_codec_h264_title">H.264 Відео</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 якостей приховано</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) якості пропонуються</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 Відео</string>
+    <string name="revanced_offline_codecs_all_off">У всіх кодеках відео виключено в варіантах завантаження, тому всі кодеки використовуються</string>
+    <string name="revanced_offline_delete_message">"Вилучити « <xliff:g id="arg1">%1$s</xliff:g> » з цього пристрою?"</string>
+    <string name="revanced_offline_delete_title">"Вилучити звантаження"</string>
     <string name="revanced_offline_download_complete">"Завантаження завершено"</string>
+    <string name="revanced_offline_download_complete_toast">"Звантажено: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_failed">"Помилка звантаження: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_merging">"Об\' єднання відео і аудіо…"</string>
+    <string name="revanced_offline_download_options_summary">Кодек, діапазон якості, папки, імена файлів, міні-відео і історія перегляду вбудованого завантажувача</string>
+    <string name="revanced_offline_download_options_title">Параметри звантаження</string>
+    <string name="revanced_offline_download_pause">Призупинити звантаження</string>
+    <string name="revanced_offline_download_paused">Призупинено</string>
+    <string name="revanced_offline_download_pausing">Призупиняється…</string>
+    <string name="revanced_offline_download_preparing">"Підготовка звантаження…"</string>
+    <string name="revanced_offline_download_progress">"Звантаження <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_offline_download_queued">"У черзі"</string>
+    <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> в черзі"</string>
+    <string name="revanced_offline_download_resume">Продовжити звантаження</string>
+    <string name="revanced_offline_download_saving">Збереження…</string>
     <string name="revanced_offline_download_started">"Завантаження розпочато"</string>
+    <string name="revanced_offline_download_starting">"Запуск…"</string>
+    <string name="revanced_offline_download_unavailable">"Це відео неможливо звантажити"</string>
+    <string name="revanced_offline_download_waiting">Чекаємо на зв\'язок...</string>
+    <string name="revanced_offline_error_forbidden">"Сервер відео відмовився звантажитиName"</string>
+    <string name="revanced_offline_error_space">"Недостатньо вільного місця, потрібно <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_error_time_limit">"Останній термін завантаження Android був досягнутий"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Файли називаються за назвою. Коли ця назва буде зайнята, буде додано число"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Файли мають такі імена, як Назва [videoId]"</string>
+    <string name="revanced_offline_file_name_video_id_title">Включати ІД відео у назви файлів</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
+    <string name="revanced_offline_library_empty">"Ще немає звантажених відео"</string>
+    <string name="revanced_offline_library_no_results">"Звантаження не відповідають вашому пошуку"</string>
+    <string name="revanced_offline_library_resume">"Продовжити на <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_library_search">"Пошук звантажень"</string>
+    <string name="revanced_offline_library_sort">"Впорядкувати"</string>
+    <string name="revanced_offline_library_sort_newest">Спочатку найновіші</string>
+    <string name="revanced_offline_library_sort_oldest">Спочатку найстаріші</string>
+    <string name="revanced_offline_library_sort_size">Найбільший першим</string>
+    <string name="revanced_offline_library_sort_title">"Заголовок"</string>
+    <string name="revanced_offline_library_title">"Звантаження"</string>
+    <string name="revanced_offline_loading_formats">"Завантаження доступних якостей…"</string>
+    <string name="revanced_offline_max_height_title">Найвища якість</string>
+    <string name="revanced_offline_min_height_title">Найнижча якість</string>
+    <string name="revanced_offline_next">"Далі"</string>
+    <string name="revanced_offline_no_formats">"Для цього відео не знайдено якості, яку можна звантажити"</string>
+    <string name="revanced_offline_nothing_playing">"Нічого не відтворюється"</string>
+    <string name="revanced_offline_notification_channel_downloads">"Звантаження відео"</string>
+    <string name="revanced_offline_notification_channel_playback">"Відтворення поза мережею"</string>
+    <string name="revanced_offline_pause">"Призупинити"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Тільки звук</string>
+    <string name="revanced_offline_picker_av1_hint">"Менший файл"</string>
+    <string name="revanced_offline_picker_av1_unplayable">"неможливо відтворити на цьому пристрої"</string>
+    <string name="revanced_offline_picker_footer">"Відео зберігаються на <xliff:g id="arg1">%1$s</xliff:g>
+Звук збережено на <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">ІД: <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_picker_h264_hint">"Відтворює всюди"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">Файл M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 з AAC аудіо</string>
+    <string name="revanced_offline_picker_no_video_match">Ніякі якості відео не відповідає кодекам і діапазону якості в опціонах завантаження</string>
+    <string name="revanced_offline_picker_opus_hint">Файл Ogg</string>
+    <string name="revanced_offline_picker_subtitle">"Якість звантаження"</string>
+    <string name="revanced_offline_picker_thumbnail">Зображення мініатюри</string>
+    <string name="revanced_offline_picker_thumbnail_hint">Початковий розмір, збережено до <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">Мінімальна</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM з Opus аудіо</string>
+    <string name="revanced_offline_play">"Відтворити"</string>
+    <string name="revanced_offline_playback_error">"Це відео неможливо відтворити"</string>
+    <string name="revanced_offline_player_aspect">Співвідношення сторін</string>
+    <string name="revanced_offline_player_fullscreen">На весь екран</string>
+    <string name="revanced_offline_player_repeat">Завжди повторювати</string>
+    <string name="revanced_offline_player_repeat_pause">Завжди повторювати, потім паузу</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Швидкість відтворення</string>
+    <string name="revanced_offline_player_speed_normal">Стандартна</string>
+    <string name="revanced_offline_player_speed_unsupported">Це звантаження неможливо відтворити на <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_playing_background">"Відтворення у тлі"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"Назад"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Зберігається тільки звантажене відео або аудіо</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Кожен завантаження також зберігає міні-німку відео в папку міні-німки</string>
+    <string name="revanced_offline_save_thumbnail_title">Зберегти мініатюри при звантаженні</string>
+    <string name="revanced_offline_share_unsupported">"Об\'єднання не підтримується на цій версії Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">ІД форматів приховані</string>
+    <string name="revanced_offline_show_format_ids_summary_on">Вибір якості показує ідентифікатор формату кожного потоку</string>
+    <string name="revanced_offline_show_format_ids_title">Показувати ідентифікатори форматів</string>
+    <string name="revanced_offline_show_option_icons_summary">Покажіть іконки поруч з опціями вбудованого завантажувача: субтитри, SponsorBlock, аудіо і голосовий перехід</string>
+    <string name="revanced_offline_show_option_icons_title">Показувати піктограми параметрів звантаження</string>
+    <string name="revanced_offline_sponsorblock_error">Спроба пошуку SponsorBlock зазнала невдачі</string>
+    <string name="revanced_offline_sponsorblock_include">Включити SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">Перевірка SponsorBlock сегментів…</string>
+    <string name="revanced_offline_sponsorblock_none">Немає доступних сегментів SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_summary">Пропускає вибрані переривання у вбудованому програвачі за допомогою параметрів категорії SponsorBlock</string>
+    <string name="revanced_offline_subtitles_background">Непрозорість тла</string>
+    <string name="revanced_offline_subtitles_bottom">Нижче:</string>
+    <string name="revanced_offline_subtitles_cap">Вибирайте до <xliff:g id="arg1">%1$d</xliff:g> підзаголовків</string>
+    <string name="revanced_offline_subtitles_cc">Субтитри</string>
+    <string name="revanced_offline_subtitles_colour">Колір</string>
+    <string name="revanced_offline_subtitles_custom">Нетиповий…</string>
+    <string name="revanced_offline_subtitles_custom_colour">Нетиповий (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Нетиповий колір субтитрів</string>
+    <string name="revanced_offline_subtitles_cyan">Блакитний</string>
+    <string name="revanced_offline_subtitles_delete_failed">Не вдалося вилучити файл субтитрів</string>
+    <string name="revanced_offline_subtitles_done">Виконано</string>
+    <string name="revanced_offline_subtitles_extra_large">Надзвичайно великий</string>
+    <string name="revanced_offline_subtitles_failed">Відео збережено. Не вдалося звантажити субтитри <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_font">Шрифтові значення</string>
+    <string name="revanced_offline_subtitles_font_casual">Випадковий</string>
+    <string name="revanced_offline_subtitles_font_condensed">Стиснуте</string>
+    <string name="revanced_offline_subtitles_font_cursive">Курсив</string>
+    <string name="revanced_offline_subtitles_font_default">Типовий (сансериф)</string>
+    <string name="revanced_offline_subtitles_font_medium">Середній шрифт без засічок</string>
+    <string name="revanced_offline_subtitles_font_monospace">Однорядковий</string>
+    <string name="revanced_offline_subtitles_font_serif">Засічник</string>
+    <string name="revanced_offline_subtitles_footer">Підзаголовок (якщо є) зберігається на Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">Формат: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Формат субтитрів</string>
+    <string name="revanced_offline_subtitles_green">Зелений:</string>
+    <string name="revanced_offline_subtitles_include">Включити субтитри</string>
+    <string name="revanced_offline_subtitles_languages">Язики (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> обрані)</string>
+    <string name="revanced_offline_subtitles_languages_title">Мови субтитрів</string>
+    <string name="revanced_offline_subtitles_large">Великий</string>
+    <string name="revanced_offline_subtitles_limited">Відео збережено. <xliff:g id="arg1">%1$s</xliff:g> субтитрів обмежено; решта доріжок пропущено</string>
+    <string name="revanced_offline_subtitles_medium">Середній</string>
+    <string name="revanced_offline_subtitles_middle">Середня лінія</string>
+    <string name="revanced_offline_subtitles_none">Немає субтитрів для звантаження</string>
+    <string name="revanced_offline_subtitles_off">Вимкнено</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Розташування</string>
+    <string name="revanced_offline_subtitles_preparing">Збереження субтитров (автоперевод може зайняти близько хвилини)...</string>
+    <string name="revanced_offline_subtitles_preview">Перегляд вигляду субтитрів</string>
+    <string name="revanced_offline_subtitles_reset">Скинути</string>
+    <string name="revanced_offline_subtitles_size">Розмір</string>
+    <string name="revanced_offline_subtitles_small">Малий</string>
+    <string name="revanced_offline_subtitles_style">Стиль субтитрів</string>
+    <string name="revanced_offline_subtitles_top">Верхня</string>
+    <string name="revanced_offline_subtitles_translated">Автоматично перекладено</string>
+    <string name="revanced_offline_subtitles_vertical_position">Вертикальна позиція (по центру від верхнього краю)</string>
+    <string name="revanced_offline_subtitles_white">Білий</string>
+    <string name="revanced_offline_subtitles_yellow">Жовтий</string>
+    <string name="revanced_offline_thumbnail_failed">Не вдалося зберегти мініатюри</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Тека всередині зображень для збережених мініатюр</string>
+    <string name="revanced_offline_thumbnail_folder_title">Тека мініатюр</string>
+    <string name="revanced_offline_thumbnail_saved">Мінімалізацію збережено до <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">Відкрити звантаження у вбудованому програвачі</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"Завантаження відкриті на сторінці відео YouTube, з коментарами, SponsorBlock і кнопками плеєра. Потрібно підключення до Інтернету, інакше вбудований плеер відкриється"</string>
+    <string name="revanced_offline_use_youtube_player_title">Перейдіть завантаження в плеєрі YouTube</string>
+    <string name="revanced_offline_video_folder_summary">Положення в кіно для завантажених відео</string>
+    <string name="revanced_offline_video_folder_title">Тека відео</string>
+    <string name="revanced_offline_video_missing">"Цього звантаження більше не існує"</string>
+    <string name="revanced_offline_voice_over_failed">Озвучування не було збережено: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Включити переклад голосу</string>
+    <string name="revanced_offline_voice_over_preparing">Підготовка перекладу голосу...</string>
+    <string name="revanced_offline_voice_over_same_language">Відео вже перекладено на мову</string>
+    <string name="revanced_offline_voice_over_saved">Дикторський голос збережено до <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">Збереження перекладу голосу…</string>
+    <string name="revanced_offline_voice_over_summary">Також зберігає переклад Yandex в MP3 у аудіополосі</string>
+    <string name="revanced_offline_voice_over_too_long">Відео занадто довге для перекладу</string>
+    <string name="revanced_offline_voice_over_waiting">Очікування на переклад голосу...</string>
     <string name="revanced_overlay_button_gemini_summarize">"Підсумок"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Сегмент петлі очищено"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"URL сегмента циклу скопійовано"</string>
@@ -2559,6 +2937,7 @@
     <string name="revanced_vot_dialog_title">"Голосовий переклад"</string>
     <string name="revanced_vot_enabled_title">"Голосовий переклад"</string>
     <string name="revanced_vot_export_api_key_warning">"Ваші налаштування містять ключ API OpenRouter\n\nВаш ключ API ніколи не можна передавати іншим. Будь-хто з доступом до нього може використовувати ваші кредити OpenRouter"</string>
+    <string name="revanced_vot_google_redirect_message">"Google Перекладач переспрямував запит (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX зупинив переклад, щоб не надсилати текст на іншу адресу."</string>
     <string name="revanced_vot_http_error_message">"Сервіс перекладу повернув помилку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ймовірно, вашу IP-адресу тимчасово обмежено на термін до 24 годин\n\nЩоб продовжити користуватися перекладом, виберіть іншого постачальника перекладу в налаштуваннях або скористайтеся VPN"</string>
     <string name="revanced_vot_http_error_title">"Переклад недоступний"</string>
     <string name="revanced_vot_live_voices_unavailable">"Живі голоси недоступні, використовується стандартний"</string>
@@ -2652,6 +3031,35 @@
     <string name="revanced_yandex_status_subs_found">"Субтитри знайдено, отримання..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"Затримка транскрибування"</string>
     <string name="revanced_yandex_status_youtube_specific">"Обробка запиту аудіо з YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> з <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">Вивезення скасовано. <xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів були збережені в місцезнаходження</string>
+    <string name="rvx_export_cancelling">Зміни... Перероблено <xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів · <xliff:g id="arg3">%3$d</xliff:g> експорту</string>
+    <string name="rvx_export_choose_folder">Виберіть теку</string>
+    <string name="rvx_export_cleanup_failed">Постачальник не міг видалити <xliff:g id="arg1">%1$d</xliff:g> неповторних елементів. Перевірити призначення</string>
+    <string name="rvx_export_complete">Повний експорт: <xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів</string>
+    <string name="rvx_export_destination_failed">Фолдер не був доступний або не міг бути написан. <xliff:g id="arg1">%1$d</xliff:g> записів з <xliff:g id="arg2">%2$d</xliff:g> були експортовані. Виберіть папку для завантаження; завершені копії не видаляться</string>
+    <string name="rvx_export_file">Експортувати файл</string>
+    <string name="rvx_export_folder">Кількість: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">Експорт було перервано. Перезапустити з ваших звантажень</string>
+    <string name="rvx_export_list_failed">Не вдалося прочитати файли пристроїв</string>
+    <string name="rvx_export_loading">Пошук опублікованих файлів пристроїв…</string>
+    <string name="rvx_export_lookup_failed">Не вдалося прочитати інформацію про список композицій. Перевірка посилання і з’ єднання з Інтернетом</string>
+    <string name="rvx_export_lookup_message">Для перегляду списку, який не перерахований тут, введіть його посилання або ідентифікатор. Це шукає замовлення в Інтернеті і експортує тільки файли, які вже в ваших Завантаженнях</string>
+    <string name="rvx_export_lookup_playlist">Знайти список відтворення за посиланням</string>
+    <string name="rvx_export_missing">Кренні файли недоступні: <xliff:g id="arg1">%1$d</xliff:g> записів</string>
+    <string name="rvx_export_no_files">Не оприлюднено файлів пристроїв для експорту</string>
+    <string name="rvx_export_no_grant">Відсутні права доступу до теки. Знову вибрати теку з дозволом запису</string>
+    <string name="rvx_export_no_playlists">Не вдалося експортувати списки композицій з опублікованими файлами пристроїв</string>
+    <string name="rvx_export_no_sources">Не вивезені файли (<xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів)</string>
+    <string name="rvx_export_partial">Частинний експорт: <xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів</string>
+    <string name="rvx_export_picker_failed">Не вдалося відкрити системний інструмент вибору тек</string>
+    <string name="rvx_export_picking">Виберіть теку з можливістю запису у виборі файлів</string>
+    <string name="rvx_export_playlist">Експортувати список композицій</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> записів)</string>
+    <string name="rvx_export_playlist_not_written">Список композицій M3U8 не було записано</string>
+    <string name="rvx_export_progress">Перероблено <xliff:g id="arg1">%1$d</xliff:g> з <xliff:g id="arg2">%2$d</xliff:g> записів · <xliff:g id="arg3">%3$d</xliff:g> експорту</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> записів для копіювання. Оригінальні файли залишаються на місці</string>
+    <string name="rvx_export_use_previous">Використовувати попередню теку</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike повертає кількість дизлайків, яку YouTube приховав у 2021 році. Дані беруться з архіву, створеного до видалення, а для новіших відео оцінюються за голосами користувачів розширення, тож вони приблизні й оновлюються кожні кілька днів
 
@@ -2676,6 +3084,7 @@
     <string name="ryd_toast_on_connection_error_summary">Тост показується, якщо Return YouTube Dislike не доступний</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Тост не показується, якщо Return YouTube Dislike не доступний"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Тост показується, якщо Return YouTube Dislike не доступний"</string>
+    <string name="ryd_user_id">Очистити ідентифікатор користувача</string>
     <string name="sanitize_comments_category_bar">Очистити панель категорій</string>
     <string name="sanitize_comments_category_bar_summary">Кнопки категорій, окрім \"Найпопулярніші\" та \"Найновіші\", приховано на панелі категорій коментарів</string>
     <string name="sanitize_comments_category_bar_summary_off">"Кнопки категорій показуються на панелі категорій коментарів"</string>
@@ -2745,6 +3154,8 @@
     <string name="sb_category_sponsor_color">Спонсор</string>
     <string name="sb_category_sponsor_color_summary">Рекламні інтеграції, реферальні посилання і пряма реклама. Не для самореклами або рекомендацій різних подій/творців/сайтів/продуктів, які подобаються автору відео</string>
     <string name="sb_category_sponsor_summary">Рекламні інтеграції, реферальні посилання і пряма реклама. Не для самореклами або рекомендацій різних подій/творців/сайтів/продуктів, які подобаються автору відео</string>
+    <string name="sb_category_unsubmitted">Категорія не надіслана</string>
+    <string name="sb_category_unsubmitted_color">Сб категорії Непідставні кольори</string>
     <string name="sb_compact_skip_button">Компактна кнопка пропуску</string>
     <string name="sb_compact_skip_button_summary">Кнопку пропуску стилізовано під мінімальну ширину</string>
     <string name="sb_compact_skip_button_summary_off">"Кнопку пропуску стилізовано для кращого вигляду"</string>
@@ -2759,10 +3170,18 @@
     <string name="sb_enabled_summary">SponsorBlock - це краудсорсингова система для пропускання дратівливих частин відео на YouTube</string>
     <string name="sb_guidelines">Правила надсилання сегментів</string>
     <string name="sb_guidelines_summary">Інструкція містить правила та поради щодо створення нових сегментів</string>
+    <string name="sb_hide_export_warning">Попередження про сховування експортування</string>
     <string name="sb_import_export">Імпорт/Експорт налаштувань</string>
     <string name="sb_import_export_summary">Ваші налаштування SponsorBlock, які можуть бути імпортовані чи експортовані у ReVanced та до інших платформ SponsorBlock</string>
+    <string name="sb_last_vip_check">Останній віп-чек</string>
+    <string name="sb_local_time_saved_milliseconds">Збережено мілісекунди за місцевим часом</string>
+    <string name="sb_local_time_saved_number_segments">Сб місцевий час збережених сегментів числа</string>
+    <string name="sb_new_segment_panel_position">Позиція панелі нового сегмента</string>
+    <string name="sb_offline_segments">Відрізки автономного режиму</string>
+    <string name="sb_offline_segments_summary">Зберігайте SponsorBlock сегментів для завантаження відео</string>
     <string name="sb_private_user_id">Ваш особистий ID користувача</string>
     <string name="sb_private_user_id_summary">Той самий ID користувача, що й у SponsorBlock. Його слід зберігати в таємниці. Він схожий на пароль, тому ним не можна ні з ким ділитися. Якщо він є в когось, цей хтось може видавати себе за вас</string>
+    <string name="sb_seen_guidelines">Сб побачив керівництва</string>
     <string name="sb_segment_min_duration">Мінімальна тривалість сегменту</string>
     <string name="sb_segment_min_duration_summary">Сегменти, коротші за це значення (в секундах), не будуть показані або пропущені</string>
     <string name="sb_skip_automatically">Пропустити автоматично</string>
@@ -2799,6 +3218,7 @@
     <string name="sb_track_skip_count_summary">Дозволяє таблиці лідерів SponsorBlock дізнатися, скільки часу заощаджено. Повідомлення надсилається в таблицю лідерів щоразу, коли сегмент пропущено</string>
     <string name="sb_track_skip_count_summary_off">"Відстеження кількості пропусків вимкнено"</string>
     <string name="sb_track_skip_count_summary_on">"Дозволяє таблиці лідерів SponsorBlock дізнатися, скільки часу заощаджено. Повідомлення надсилається в таблицю лідерів щоразу, коли сегмент пропущено"</string>
+    <string name="sb_user_is_vip">Користувач Sb є VIP</string>
     <string name="sb_video_length_without_segments">Показувати тривалість відео без сегментів</string>
     <string name="sb_video_length_without_segments_summary">Показується тривалість відео без урахування всіх сегментів, які присутні на панелі прогресу</string>
     <string name="sb_video_length_without_segments_summary_off">"Показується повна тривалість відео"</string>
@@ -2892,6 +3312,8 @@
     <string name="set_transcript_cookies_summary_off">"Куки транскрипції не встановлено"</string>
     <string name="set_transcript_cookies_summary_on">"Куки транскрипції встановлено"</string>
     <string name="settings_menu_filter">Фільтр меню налаштувань</string>
+    <string name="settings_menu_filter_discovered">Виявлено фільтр меню Параметри</string>
+    <string name="settings_menu_filter_strings">Рядки фільтра меню Параметри</string>
     <string name="settings_menu_filter_summary">Приховати елементи на екрані стандартних налаштувань застосунку за їхньою видимою назвою</string>
     <string name="shorts_autoplay">Стан повторення</string>
     <string name="shorts_autoplay_background">Автоматичне відтворення у фоновому режимі</string>
@@ -2944,6 +3366,10 @@
     <string name="shorts_player_type_regular_player">Звичайний плеєр</string>
     <string name="shorts_player_type_regular_player_fullscreen">Звичайний плеєр на весь екран</string>
     <string name="shorts_player_type_shorts_player">Плеєр Shorts</string>
+    <string name="show_offline_library_button">Кнопка звантаження на вкладці Ви</string>
+    <string name="show_offline_library_button_summary">Кнопка Завантаження поряд з Накладами в вкладці Ви відкриває офлайн бібліотеку</string>
+    <string name="show_offline_library_button_summary_off">"Кнопка « Без звантажень » на вкладці « Ви »"</string>
+    <string name="show_offline_library_button_summary_on">"Кнопка Завантаження поряд з Накладами в вкладці Ви відкриває офлайн бібліотеку"</string>
     <string name="show_search_button">Показувати кнопку \"Пошук\"</string>
     <string name="show_settings_button">Показувати кнопку \"Налаштування\"</string>
     <string name="show_settings_button_summary">Кнопка налаштувань відображається</string>
@@ -2969,6 +3395,7 @@
     <string name="show_video_title_section_summary">"Показується секцію назви відео в повноекранному режимі
 
 Застереження: Назва відео зникає при натисканні"</string>
+    <string name="show_watch_later_button">Показувати кнопку перегляду пізніше</string>
     <string name="skip_autoplay_countdown">Пропустити відлік автовідтворення</string>
     <string name="skip_autoplay_countdown_summary">Якщо автовідтворення увімкнено, наступне відео відтворюватиметься без відліку</string>
     <string name="skip_autoplay_countdown_summary_off">"Якщо автовідтворення увімкнено, наступне відео відтворюватиметься після закінчення відліку"</string>
@@ -2977,8 +3404,14 @@
     <string name="speed_overlay_value_summary">Значення накладання швидкості в межах 0-8.0</string>
     <string name="splash_screen_animation_style">Анімація запуску</string>
     <string name="splash_screen_animation_style_disabled">Вимкнено</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 чорно-біло</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 с</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 с</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 с</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Монохромна</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 с</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Кольорова</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 с</string>
     <string name="spoof_app_version">Підміна версії застосунку</string>
     <string name="spoof_app_version_summary">Версію підмінено</string>
     <string name="spoof_app_version_summary_off">"Версію не підмінено"</string>
@@ -3015,6 +3448,7 @@
     <string name="swipe_brightness_summary">"Зміну яскравості жестом в повноекранному режимі увімкнено
 
 Регулюйте яскравість, проводячи пальцем вертикально по лівій стороні екрана"</string>
+    <string name="swipe_brightness_value">Значення яскравості перетягування</string>
     <string name="swipe_delay">Затримка жестів гортання</string>
     <string name="swipe_delay_summary">Затримка в мілісекундах перед розпізнаванням гортання. Збільште це значення, якщо воно конфліктує з жестом масштабування (щипком)</string>
     <string name="swipe_haptic_feedback">Вібрація при жестах</string>
@@ -3039,6 +3473,8 @@
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"Проведення вниз до найнижчого значення яскравості вмикає автоматичну яскравість"</string>
     <string name="swipe_magnitude_threshold">Поріг величини жесту</string>
     <string name="swipe_magnitude_threshold_summary">Встановлює мінімальну дистанцію жесту для спрацювання</string>
+    <string name="swipe_navigation">Перемикання вкладок навігації перетягуванням</string>
+    <string name="swipe_navigation_summary">Перетягніть ліворуч або праворуч у будь- якій точці екрана, щоб перемкнутись між видимими елементами навігації, включаючи нетипові вкладки</string>
     <string name="swipe_overlay_brightness_color">Колір смуги прогресу яскравості</string>
     <string name="swipe_overlay_brightness_color_summary">Встановлює колір смуги прогресу яскравості</string>
     <string name="swipe_overlay_opacity">Непрозорість фону панелі жесту</string>
@@ -3133,6 +3569,7 @@
     <string name="theme_entry_pale_green">Блідо-зелений</string>
     <string name="theme_entry_pale_yellow">Блідо-жовтий</string>
     <string name="theme_entry_white">Білий</string>
+    <string name="theme_last_used_dark_mode">Тема останнього використаного темного режиму</string>
     <string name="thumbnail_preview">Увімкнути мініатюри на смузі перемотування</string>
     <string name="thumbnail_preview_summary">Показує мініатюру відео під час перетягування смуги відтворення</string>
     <string name="transcript_cookies">Куки транскрипції</string>
@@ -3148,6 +3585,14 @@
     <string name="video_action_bar_layout_classic_two_rows">Класичний дворядковий</string>
     <string name="video_action_bar_layout_default">Типова</string>
     <string name="video_action_bar_layout_minimal">Мінімальний</string>
+    <string name="video_codec">Відеокодек</string>
+    <string name="video_codec_summary">"Авто: вимикати AV1, якщо пристрій не має апаратного декодера AV1
+VP9: завжди вимикати AV1
+За умовчанням: дозволити YouTube вибирати відеокодек
+
+Для відео й надалі можна використовувати AVC (H.264). Ці параметри працюють і без підміни потоку
+
+Якщо вимкнути AV1, відтворення може стати плавнішим, але обсяг переданих даних може зрости"</string>
     <string name="video_quality_prioritize">Пріоритет якості відео</string>
     <string name="video_quality_prioritize_summary">Надає пріоритет найвищій доступній якості відео над ефективністю кодека</string>
     <string name="video_quality_prioritize_summary_off">"Надає пріоритет найвищій доступній якості відео над ефективністю кодека"</string>
@@ -3175,9 +3620,11 @@
     <string name="vot_enabled_summary_off">"Закадровий переклад Яндекса вимкнено"</string>
     <string name="vot_enabled_summary_on">"Яндекс автопереклад звукової доріжки ввімкнено"</string>
     <string name="vot_lang_auto">Автоматичне розпізнавання</string>
+    <string name="vot_oauth_display_name">Голосування</string>
     <string name="vot_oauth_sign_in">Токен OAuth Yandex</string>
     <string name="vot_oauth_sign_in_summary">Обов\'язково для живих голосів</string>
     <string name="vot_oauth_token">Токен OAuth Yandex</string>
+    <string name="vot_oauth_token_expires_at">Дата закінчення дії токена автентифікації</string>
     <string name="vot_oauth_token_summary">Обов\'язково для живих голосів</string>
     <string name="vot_original_audio_volume">Гучність оригінального звуку</string>
     <string name="vot_original_audio_volume_summary">Гучність оригінального звуку YouTube під час озвучення перекладу</string>
@@ -3207,6 +3654,8 @@
     <string name="webview_summary">Відкрийте WebView, щоб отримати куки</string>
     <string name="whitelist_settings">Білий список каналів</string>
     <string name="whitelist_settings_summary">Перевірити чи вилучити список каналів, доданих до білого списку</string>
+    <string name="window_above_navigation_bar">Вікно над смужкою навігації</string>
+    <string name="window_below_status_bar">Вікно під смужкою стану</string>
     <string name="yandex_transcribe_subtitles">Транскрибування Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Мова Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex може транскрибувати відео з будь-якої мови, але вихід доступний лише англійською (en), російською (ru) і казахською (kk). Якщо введете будь-який інший код мови або використаєте \'програмну\' (тобто мову додатка), запропонується переклад Gemini (Потрібен ключ API)"</string>

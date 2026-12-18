@@ -23,6 +23,7 @@ import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.content.res.Configuration;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.LayerDrawable;
@@ -133,12 +134,23 @@ final class OfflinePlayerScreen implements OfflineScreens.Screen, OfflinePlayer.
         }
     };
 
+    // Before API 35 the system paints these bars separately from the player.
+    @SuppressWarnings("deprecation")
+    private static void setLegacyBarColors(Window window) {
+        window.setStatusBarColor(Color.BLACK);
+        window.setNavigationBarColor(Color.BLACK);
+    }
+
     OfflinePlayerScreen(Activity activity) {
         this.activity = activity;
         Window window = activity.getWindow();
         activity.setTheme(Utils.getResourceIdentifierOrThrow("Theme.YouTube.Settings.Dark", "style"));
-        window.setStatusBarColor(Color.BLACK);
-        window.setNavigationBarColor(Color.BLACK);
+        if (Build.VERSION.SDK_INT >= 35) {
+            // With edge-to-edge system bars the window supplies the background.
+            window.setBackgroundDrawable(new ColorDrawable(Color.BLACK));
+        } else {
+            setLegacyBarColors(window);
+        }
 
         root = new FrameLayout(activity);
         root.setBackgroundColor(Color.BLACK);

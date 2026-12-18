@@ -10,6 +10,7 @@ import app.reseam.patch.settings.section
 import app.reseam.patch.settings.stored
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.morphe.extension.shared.settings.SharedSettingsStrings
+import app.morphe.extension.shared.settings.YouTubeAccent
 import app.morphe.extension.shared.settings.YouTubeSharedSettings
 import app.morphe.extension.youtube.settings.AdsSettings
 import app.morphe.extension.youtube.settings.AisListSettings
@@ -401,7 +402,7 @@ object YouTubeSettingsLayout {
         section(YouTubeSettingsPages.liveChatTranslateScreen, YouTubeSettingsStrings.sectionRevancedLiveChatTranslateScreenTitle, LiveChatTranslationSettings.liveChatTranslate, LiveChatTranslationSettings.liveChatTranslateLanguage, LiveChatTranslationSettings.liveChatTranslateExclude, LiveChatTranslationSettings.liveChatTranslateProvider, LiveChatTranslationSettings.liveChatTranslateDeeplApiKey, LiveChatTranslationSettings.liveChatTranslateCopyButton, LiveChatTranslationSettings.liveChatTranslateStyle, LiveChatTranslationSettings.liveChatTranslateBold, LiveChatTranslationSettings.liveChatTranslateUseColor, LiveChatTranslationSettings.liveChatTranslateColor, LiveChatTranslationSettings.liveChatTranslateMaxLength),
     )
     val BASE: Array<SettingsSection> = arrayOf(
-        section(YouTubeSettingsPages.themeSettings, SharedSettingsStrings.sectionRvxSettingsTitle, YouTubeSharedSettings.settingsUseAppTheme, YouTubeSharedSettings.settingsAccentColor, YouTubeSharedSettings.settingsCardShading, YouTubeSharedSettings.settingsWinterStyle),
+        section(YouTubeSettingsPages.themeSettings, SharedSettingsStrings.sectionRvxSettingsTitle, YouTubeSharedSettings.settingsUseAppTheme, YouTubeAccent.settingsAccentColor, YouTubeSharedSettings.settingsCardShading, YouTubeSharedSettings.settingsWinterStyle),
         section(YouTubeSettingsPages.miniplayer, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiniplayerTitle, PlayerMiniplayerSettings.disableResumingMiniplayer),
         section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, MiscellaneousSettings.backButtonAlwaysExitsFeed, BaseAppSettings.defaultAppSettings, BaseAppSettings.revancedLanguage.listing("DEFAULT", "AM", "AR", "AZ", "BE", "BG", "BN", "CA", "CS", "DA", "DE", "EL", "EN", "ES", "ET", "FA", "FI", "FR", "GU", "HI", "HR", "HU", "ID", "IT", "JA", "KK", "KO", "LT", "LV", "MK", "MN", "MR", "MS", "MY", "NL", "OR", "PA", "PL", "PT", "RO", "RU", "SK", "SQ", "SL", "SR", "SV", "SW", "TA", "TE", "TH", "TL", "TR", "UK", "UR", "VI", "ZH"), YouTubeSharedSettings.settingsNewIndicatorDays),
         section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedSearchSettingsCategoryTitle, BaseAppSettings.settingsSearchHistory, BaseAppSettings.showSliderSummaries),

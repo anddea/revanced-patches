@@ -500,22 +500,24 @@ public final class MiniplayerPatch {
         // Retrieve `displayMetrics` at runtime to ensure correct calculations for foldable devices.
         DisplayMetrics displayMetrics = Utils.getContext().getResources().getDisplayMetrics();
         int screenWidth = displayMetrics.widthPixels;
-        int screenHeight = displayMetrics.heightPixels;
 
         if (!offScreenMiniplayerButtonPressed) {
             int previousRectTop = previousRect.top;
             int previousRectLeft = previousRect.left;
             int originalWidth = currentRect.width();
 
+            if (previousRectLeft >= 0 && previousRect.right <= screenWidth) {
+                miniplayerOffscreenState = 0;
+            }
             if (previousRectLeft != screenWidth || currentRect.left >= screenWidth) {
-                // Offscreen params is forcefully set on the right side.
+                // Keep the left edge hidden.
                 if (previousRectLeft < 0 && previousRect.right == 0 && currentRect.right > 0) {
                     currentRect.left = -originalWidth;
                     currentRect.right = 0;
                     miniplayerOffscreenState = 1;
                 }
             } else {
-                // Offscreen params is forcefully set on the left side.
+                // Keep the right edge hidden.
                 currentRect.left = screenWidth;
                 currentRect.right = screenWidth + originalWidth;
                 miniplayerOffscreenState = 2;
@@ -529,17 +531,13 @@ public final class MiniplayerPatch {
         } else {
             if (miniplayerOffscreenState > 0) {
                 // Button to show the miniplayer from its offscreen position is pressed.
-                // Move the offscreen miniplayer of 5 pixels to the center of screen, in order to allow the
-                // miniplayer animator to perform the transition to show it again.
+                // Inset the outer edge on either side. Restoring the left edge at the
+                // right inset would leave only a narrow strip available for touches.
                 int originalWidth = currentRect.width();
-
-                if (miniplayerOffscreenState == 1) {
-                    currentRect.left = horizontalPositionJump;
-                    currentRect.right = horizontalPositionJump + originalWidth;
-                } else if (miniplayerOffscreenState == 2) {
-                    currentRect.left = screenWidth - horizontalPositionJump;
-                    currentRect.right = (screenWidth - horizontalPositionJump) + originalWidth;
-                }
+                int travel = Math.max(0, screenWidth - originalWidth);
+                int inset = Math.min(horizontalPositionJump, travel);
+                currentRect.left = miniplayerOffscreenState == 1 ? inset : travel - inset;
+                currentRect.right = currentRect.left + originalWidth;
 
                 miniplayerOffscreenState = 0;
             }

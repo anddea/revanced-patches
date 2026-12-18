@@ -24,6 +24,12 @@ public class YandexPauseMethodsTest {
         VideoInformation.setPlayerPlaying(true);
         TranslationPlaybackController.select(YANDEX, "a");
         YandexPauseMethods.pendingVideoId = "a";
+        YandexPauseMethods.currentTranslatedVideoId.set("a");
+        YandexPauseMethods.pendingSeekStartPlayer = null;
+        YandexPauseMethods.directSource = null;
+        YandexPauseMethods.SystemClock.now = 0;
+        VideoInformation.playbackSpeed = 1;
+        YandexPauseMethods.syncGeneration = 0;
         YandexPauseMethods.translationRequestGeneration.set(1);
         YandexPauseMethods.isTranslating.set(false);
         YandexPauseMethods.shortsPlaybackPaused =
@@ -46,6 +52,117 @@ public class YandexPauseMethodsTest {
 
     private boolean held() {
         return TranslationPlaybackController.isWaiting(YANDEX, "a");
+    }
+
+    @Test public void repeatedMetadataDuringDirectPreparationPreservesSourceAndResume() {
+        Utils.drain();
+        VideoInformation.time = 10000;
+        YandexPauseMethods.currentTranslatedVideoId.set("");
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.directSource = source;
+        YandexPauseMethods.newVideoStarted("channel", "author", "a", "updated", 3705000, false);
+        assertFalse(Utils.queue.isEmpty());
+        Utils.drain();
+        assertTrue(held());
+        assertEquals("updated", YandexPauseMethods.pendingVideoTitle);
+        for (int i = 0; i < 3; i++) {
+            assertFalse(TranslationPlaybackController.overridePlayWhenReady(VideoInformation.player, true));
+        }
+        assertSame("Preparation callback would discard the audio source", source, YandexPauseMethods.directSource);
+        YandexPauseMethods.resumeVideoAfterTranslationReady("a", 1);
+        assertFalse(held());
+        assertTrue(VideoInformation.isPlayerPlaying());
+    }
+
+    @Test public void differentVideoStillDiscardsPreparingSource() {
+        YandexPauseMethods.currentTranslatedVideoId.set("");
+        YandexPauseMethods.directSource = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.newVideoStarted("channel", "author", "b", "next", 1000, false);
+        assertNull(YandexPauseMethods.directSource);
+        assertEquals("b", YandexPauseMethods.pendingVideoId);
+        assertFalse(held());
+    }
+
+    @Test public void missingMetadataClearsIdentityWithoutResumingPreviousVideo() {
+        YandexPauseMethods.shortsPlaybackPaused = true;
+        YandexPauseMethods.newVideoStarted("", "", null, null, 0, false);
+        assertEquals("", YandexPauseMethods.pendingVideoId);
+        assertEquals("", YandexPauseMethods.pendingVideoTitle);
+        assertTrue(YandexPauseMethods.shortsPlaybackPaused);
+        assertFalse(VideoInformation.isPlayerPlaying());
+        assertFalse(held());
+    }
+
+    @Test public void shortsPauseBelongsToTheSameVideoOnly() {
+        YandexPauseMethods.RootView.shorts = true;
+        YandexPauseMethods.shortsPlaybackPaused = true;
+        YandexPauseMethods.newVideoStarted("", "", "a", null, 1000, false);
+        assertTrue(YandexPauseMethods.shortsPlaybackPaused);
+        YandexPauseMethods.newVideoStarted("", "", "b", null, 2000, false);
+        assertFalse(YandexPauseMethods.shortsPlaybackPaused);
+    }
+
+    @Test public void disabledYandexStillForwardsMetadataWithoutAdoptingIt() {
+        Settings.VOT_ENABLED.value = false;
+        Utils.drain();
+        YandexPauseMethods.newVideoStarted("", "", "a", "ignored", 123, true);
+        assertFalse(Utils.queue.isEmpty());
+        assertEquals(100000, YandexPauseMethods.pendingVideoLength);
+        assertFalse(YandexPauseMethods.pendingIsLive);
+    }
+
+    @Test public void coldStartUsesNormalRateUntilPlayerSpeedIsKnown() {
+        var audio = new YandexPauseMethods.MediaPlayer();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.directSource = source;
+        VideoInformation.playbackSpeed = 0;
+        VideoInformation.time = 9000;
+        audio.beforeSeekComplete = () -> {
+            source.loads++;
+            YandexPauseMethods.SystemClock.now += 320;
+        };
+        prepare(false, audio);
+        assertEquals(9320, audio.position);
+        assertEquals(1, audio.starts);
+    }
+
+    @Test public void firstColdSeekMustFinishItsCorrectionBeforeSettingRateOrStarting() {
+        var audio = new YandexPauseMethods.MediaPlayer();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.directSource = source;
+        audio.beforeSeekComplete = () -> {
+            assertFalse(audio.playing);
+            assertEquals(0, audio.speedUpdates);
+            assertEquals(0, audio.starts);
+            source.loads++;
+            YandexPauseMethods.SystemClock.now += 460;
+        };
+        VideoInformation.time = 12000;
+        prepare(false, audio);
+        assertEquals(12460, audio.position);
+        assertEquals(2, audio.seeks);
+        assertEquals(1, audio.starts);
+        assertEquals(1, audio.speedUpdates);
+        assertFalse(YandexPauseMethods.isPaused);
+    }
+
+    @Test public void pendingAudioAtTheExactEndCannotRestartOnNetworkCompletion() {
+        var audio = new YandexPauseMethods.MediaPlayer();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.directSource = source;
+        audio.beforeSeekComplete = () -> {
+            source.loads++;
+            YandexPauseMethods.SystemClock.now += 500;
+        };
+        VideoInformation.time = audio.getDuration() - 500;
+        prepare(false, audio);
+        assertEquals(0, audio.speedUpdates);
+        assertEquals(0, audio.starts);
+        assertEquals(1, audio.seeks);
+        assertNull(YandexPauseMethods.pendingSeekStartPlayer);
     }
 
     @Test public void completedVideoAndAudioStayStoppedUntilReplayOrBackwardSeek() {
@@ -179,6 +296,45 @@ public class YandexPauseMethodsTest {
             YandexPauseMethods.pauseAudio();
             assertTrue(YandexPauseMethods.isPaused);
         }
+    }
+
+    @Test
+    public void bothPreparedPlayersSeekBeforeTheyCanStartAtANonzeroTime() throws Exception {
+        for (boolean file : new boolean[] {false, true}) {
+            before();
+            var audio = new YandexPauseMethods.MediaPlayer();
+            YandexPauseMethods.mediaPlayer.set(audio);
+            VideoInformation.time = 14000;
+            audio.beforeSeekComplete = () -> {
+                assertFalse(audio.playing);
+                assertTrue(YandexPauseMethods.isPaused);
+                assertEquals(14000, audio.position);
+            };
+            prepare(file, audio);
+            assertEquals(1, audio.seeks);
+            assertEquals(1, audio.starts);
+            assertEquals(1, audio.speedUpdates);
+            assertFalse(YandexPauseMethods.isPaused);
+            assertEquals(14000, YandexPauseMethods.lastVideoTimeMs);
+            assertEquals(-1, YandexPauseMethods.lastAudioTimeMs);
+            assertEquals(-1, YandexPauseMethods.lastCorrectionMs);
+        }
+    }
+
+    @Test
+    public void failedSeekCanRetryAndManualPauseRetiresItsStart() {
+        var audio = new YandexPauseMethods.MediaPlayer();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        audio.failSeek = true;
+        YandexPauseMethods.startPlaybackAfterSeek(audio, 9000, 1, "a");
+        assertNull(YandexPauseMethods.pendingSeekStartPlayer);
+        audio.failSeek = false;
+        audio.beforeSeekComplete = () -> VideoInformation.setPlayerPlaying(false);
+        YandexPauseMethods.startPlaybackAfterSeek(audio, 9200, 1, "a");
+        assertEquals(2, audio.seeks);
+        assertEquals(0, audio.starts);
+        assertTrue(YandexPauseMethods.isPaused);
+        assertNull(YandexPauseMethods.pendingSeekStartPlayer);
     }
 
     @Test
@@ -449,7 +605,8 @@ public class YandexPauseMethodsTest {
         YandexPauseMethods.mediaPlayer.set(audio);
         YandexPauseMethods.active = true;
         YandexPauseMethods.isTranslating.set(true);
-        YandexPauseMethods.translationFailed(1, "a", "no-speech");
+        // Reseam resolves the setting string before calling translationFailed.
+        YandexPauseMethods.translationFailed(1, "a", "localized:no-speech");
         assertFalse(held());
         assertFalse(audio.playing);
         assertTrue(VideoInformation.playing);
@@ -603,5 +760,113 @@ public class YandexPauseMethodsTest {
         assertEquals("example", YandexPauseMethods.requestedTitle);
         assertEquals("en", YandexPauseMethods.requestedSource);
         assertEquals("ru", YandexPauseMethods.requestedTarget);
+    }
+
+    @Test public void coldSeekStartsFromTheActualClockAndOnlyReanchorsForANewRange() throws Exception {
+        for (float speed : new float[]{0.5f, 1.5f, 2f}) {
+            for (boolean cold : new boolean[]{true, false}) {
+                before();
+                var audio = new YandexPauseMethods.MediaPlayer();
+                var source = new YandexPauseMethods.VotCbrAudio();
+                YandexPauseMethods.mediaPlayer.set(audio);
+                source.loads = 7;
+                YandexPauseMethods.directSource = source;
+                YandexPauseMethods.SystemClock.now = 4711;
+                VideoInformation.playbackSpeed = speed;
+                VideoInformation.time = 18000;
+                audio.beforeSeekComplete = () -> {
+                    if (cold && audio.seeks == 1) source.loads++;
+                    YandexPauseMethods.SystemClock.now += 701;
+                };
+                prepare(false, audio);
+                assertEquals(18000 + (cold ? Math.round(701 * speed) : 0), audio.position);
+                assertEquals(audio.position, YandexPauseMethods.lastVideoTimeMs);
+                assertEquals(cold ? 2 : 1, audio.seeks);
+                assertEquals(1, audio.starts);
+                assertEquals(1, audio.speedUpdates);
+            }
+        }
+    }
+
+    @Test public void aPauseOrReplacementDuringTheSeekCannotStartTheOldVoice() throws Exception {
+        for (int change = 0; change < 5; change++) {
+            before();
+            var audio = new YandexPauseMethods.MediaPlayer();
+            YandexPauseMethods.mediaPlayer.set(audio);
+            VideoInformation.time = 19000;
+            int event = change;
+            audio.beforeSeekComplete = () -> {
+                switch (event) {
+                    case 0 -> YandexPauseMethods.pauseAudio();
+                    case 1 -> YandexPauseMethods.mediaPlayer.set(new YandexPauseMethods.MediaPlayer());
+                    case 2 -> YandexPauseMethods.translationRequestGeneration.incrementAndGet();
+                    case 3 -> YandexPauseMethods.pendingSeekStartPlayer = null;
+                    case 4 -> YandexPauseMethods.resetAudioSync(32000);
+                }
+            };
+            prepare(false, audio);
+            assertEquals(0, audio.starts);
+            assertEquals(0, audio.speedUpdates);
+            assertEquals(1, audio.seeks);
+            if (event == 0) {
+                assertNull(YandexPauseMethods.pendingSeekStartPlayer);
+                assertEquals(-1, YandexPauseMethods.lastVideoTimeMs);
+            }
+        }
+    }
+
+    @Test public void firstMillisecondIsARealSeekForBothSources() throws Exception {
+        for (boolean file : new boolean[]{false, true}) {
+            before();
+            var audio = new YandexPauseMethods.MediaPlayer();
+            YandexPauseMethods.mediaPlayer.set(audio);
+            VideoInformation.time = 1;
+            prepare(file, audio);
+            assertEquals(1, audio.position);
+            assertEquals(1, audio.seeks);
+            assertEquals(1, audio.starts);
+            YandexPauseMethods.resumeAudio(200);
+            assertEquals(1, audio.seeks);
+        }
+    }
+
+    @Test public void aColdSeekAtTheSameTimeDoesNotRestartTheRequest() {
+        var audio = new YandexPauseMethods.MediaPlayer();
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        YandexPauseMethods.directSource = source;
+        VideoInformation.time = 1500;
+        audio.beforeSeekComplete = () -> {
+            source.loads++;
+            YandexPauseMethods.startPlaybackAfterSeek(audio, 1700, 1, "a");
+        };
+        prepare(false, audio);
+        assertEquals(1500, audio.position);
+        assertEquals(1, audio.seeks);
+        assertEquals(1, audio.starts);
+    }
+
+    @Test public void aNetworkSeekCannotTreatAnUnknownDurationAsTheEnd() {
+        var audio = new YandexPauseMethods.MediaPlayer() {
+            @Override int getDuration() { return 0; }
+        };
+        var source = new YandexPauseMethods.VotCbrAudio();
+        YandexPauseMethods.mediaPlayer.set(audio);
+        YandexPauseMethods.directSource = source;
+        VideoInformation.time = 1300;
+        audio.beforeSeekComplete = () -> {
+            source.loads++;
+            YandexPauseMethods.SystemClock.now += 101;
+        };
+        prepare(false, audio);
+        assertEquals(1401, audio.position);
+        assertEquals(1, audio.starts);
+    }
+
+    @Test public void everySeekInvalidatesExactlyOneGenerationOfCallbacks() {
+        YandexPauseMethods.syncGeneration = 31;
+        long before = YandexPauseMethods.syncGeneration;
+        YandexPauseMethods.resetAudioSync(707);
+        assertEquals(before + 1, YandexPauseMethods.syncGeneration);
     }
 }

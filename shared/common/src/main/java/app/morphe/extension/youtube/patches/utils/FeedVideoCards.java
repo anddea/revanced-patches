@@ -522,6 +522,11 @@ public final class FeedVideoCards {
      */
     @Nullable
     public static String findVideoId(ComponentHost root) {
+        return findVideoId(root, true);
+    }
+
+    @Nullable
+    private static String findVideoId(ComponentHost root, boolean waitForAnalysis) {
         if (!isVideoShaped(root) || hasHorizontalList(root)) {
             return null;
         }
@@ -536,7 +541,7 @@ public final class FeedVideoCards {
         }
 
         Map<String, Integer> scores = new HashMap<>();
-        awaitElementAnalyses();
+        if (waitForAnalysis) awaitElementAnalyses();
         synchronized (textVideoIds) {
             for (String text : texts) {
                 String videoId = textVideoIds.get(text);
@@ -667,6 +672,20 @@ public final class FeedVideoCards {
     }
 
     private static final Runnable updateRootsRunnable = () -> {
+        if (finishedAnalyses < addedAnalyses) {
+            // Keep the roots coalesced while the worker catches up. Later elements
+            // must not make this frame wait for another batch of analyses.
+            final long target = addedAnalyses;
+            analysisExecutor.execute(() -> {
+                while (finishedAnalyses < target) runNextAnalysis();
+                Utils.runOnMainThread(FeedVideoCards::updateReadyRoots);
+            });
+        } else {
+            updateReadyRoots();
+        }
+    };
+
+    private static void updateReadyRoots() {
         rootsUpdateScheduled = false;
         try {
             ComponentHost[] roots = rootsToUpdate.keySet().toArray(new ComponentHost[0]);
@@ -676,7 +695,7 @@ public final class FeedVideoCards {
                         || root.getParent() instanceof ComponentHost) {
                     continue;
                 }
-                String videoId = findVideoId(root);
+                String videoId = findVideoId(root, false);
                 if (NOT_READY.equals(videoId)
                         || (videoId == null && isVideoShaped(root) && !hasHorizontalList(root))) {
                     scheduleRetry(root);
@@ -696,7 +715,7 @@ public final class FeedVideoCards {
         } catch (Exception ex) {
             Logger.printException(() -> "updateRoots failure", ex);
         }
-    };
+    }
 
     /**
      * Injection point.

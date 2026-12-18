@@ -18,16 +18,16 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
 import java.io.ByteArrayOutputStream;
+import java.io.FilterInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
+import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.security.SecureRandom;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.UUID;
@@ -56,24 +56,22 @@ import app.morphe.extension.youtube.shared.VideoInformation;
 final class TtsEngine {
 
     public static final TtsEngine INSTANCE = new TtsEngine();
+    // Only used for a renderer demand blocked by a distant in-flight request.
+    // Each engine serializes its own synthesis turns and opens TLS lazily.
+    static final TtsEngine SEEK = new TtsEngine();
 
-    private static final String WS_HOST            = "speech.platform.bing.com";
     private static final int    WS_PORT            = 443;
-    private static final String TOKEN              = "6A5AA1D4EAFF4E9FB37E23D68491D6F4";
     private static final String AUDIO_FORMAT       = "audio-24khz-48kbitrate-mono-mp3";
-    // Keep in sync with the Edge browser version used in the User-Agent below.
-    private static final String SEC_MS_GEC_VERSION = "1-143.0.3650.75";
 
-    private static final int CONNECT_TIMEOUT_MS = 10_000;
-    private static final int READ_TIMEOUT_MS    = 20_000;
+    private static final int CONNECT_TIMEOUT_MS = 5_000;
+    private static final int READ_TIMEOUT_MS    = 8_000;
+    private static final long TURN_NANOS = (CONNECT_TIMEOUT_MS + READ_TIMEOUT_MS) * 1_000_000L;
     // Close the persistent socket if it has been idle longer than this to avoid
     // "Connection reset" when the server drops an idle WebSocket connection.
     private static final long SOCKET_MAX_IDLE_MS = 20_000;
 
     /** Rough natural speech rate (~15 chars/sec) used to estimate audio duration from text length. */
     public static final long ESTIMATED_MS_PER_CHAR = 65;
-    /** Maximum drift (in either direction) that {@link #adjustPlaybackTimes} may apply to a slot. */
-    public final long SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS = 4000;
 
     // All fields below (except synthesisLock related) must be accessed ONLY on the main thread.
     private boolean stopped;
@@ -82,6 +80,7 @@ final class TtsEngine {
     private float currentPlaybackRate = 1.0f;
     private boolean currentPlaybackFollowsVideo;
     private boolean currentPlaybackCompleted;
+    private boolean awaitingSeek;
     /**
      * Boosts TTS playback gain above MediaPlayer's 1.0 ceiling so Edge MP3 (normalized to ~-16 LUFS)
      * matches YouTube media loudness (~-14 LUFS or louder). Null when no playback is active or when
@@ -97,7 +96,7 @@ final class TtsEngine {
     // Ensures only one synthesis turn happens on the WebSocket at a time.
     private final Object synthesisLock = new Object();
     @GuardedBy("synthesisLock")
-    private long lastSynthesisEndMs;
+    private long lastActivityMs;
     @GuardedBy("synthesisLock")
     private SSLSocket persistentSocket;
     @GuardedBy("synthesisLock")
@@ -206,8 +205,9 @@ final class TtsEngine {
      */
     void warmConnection() throws Exception {
         Utils.verifyOffMainThread();
+        long started = System.nanoTime();
         synchronized (synthesisLock) {
-            ensureConnected();
+            ensureConnected(started);
         }
     }
 
@@ -294,8 +294,8 @@ final class TtsEngine {
     }
 
     private void startPlayer() {
-        if (currentPlaybackCompleted) return;
-        if (currentPlaybackFollowsVideo && !VideoInformation.isPlayerPlaying()) {
+        if (currentPlaybackCompleted || awaitingSeek) return;
+        if (currentPlaybackFollowsVideo && (VideoInformation.isAtEndOfVideo() || !VideoInformation.isPlayerPlaying())) {
             if (currentPlayer.isPlaying()) currentPlayer.pause();
             return;
         }
@@ -322,7 +322,7 @@ final class TtsEngine {
         if (currentPlayer == null || currentPlaybackCompleted) return;
         try {
             if (!currentPlayer.isPlaying()) return;
-            if (currentPlaybackFollowsVideo && !VideoInformation.isPlayerPlaying()) {
+            if (currentPlaybackFollowsVideo && (VideoInformation.isAtEndOfVideo() || !VideoInformation.isPlayerPlaying())) {
                 pause();
                 return;
             }
@@ -378,180 +378,95 @@ final class TtsEngine {
         currentEnhancer = null;
     }
 
-    /**
-     * Reshapes playback windows for the block of contiguous segments containing {@code index}
-     * so longer-than-slot speech can borrow time from the gap on either side. Two phases:
-     *
-     * <ol>
-     *   <li>Expand the block boundaries outward (up to {@link #SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS}
-     *       and at most half of the gap to the neighboring block) if total spoken duration
-     *       exceeds the original window;</li>
-     *   <li>Redistribute internal segment boundaries proportionally to spoken duration so each
-     *       segment gets the share of the window it needs.</li>
-     * </ol>
-     *
-     * Skips entirely while a segment in this block is mid-playback - shifting boundaries
-     * under the player would desync or end audio prematurely.
-     */
-    public void adjustPlaybackTimes(List<TranscriptSegment> segments, int index,
-                                    int currentlyPlayingIndex,
-                                    String videoId, String voice, String lang) {
-        if (index < 0 || index >= segments.size()) return;
+    private byte[] synthesizeEdge(String text, String voice, String lang) throws Exception {
+        Utils.verifyOffMainThread();
+        long started = System.nanoTime();
+        synchronized (synthesisLock) {
+            try {
+                String timestamp = edgeTimestamp();
+                String requestId = uuidHex();
+                String ssml = buildSsml(text, voice, lang);
 
-        // Find contiguous block
-        int startIdx = index;
-        while (startIdx > 0 && segments.get(startIdx).startMs == segments.get(startIdx - 1).endMs) {
-            startIdx--;
-        }
-        int endIdx = index;
-        while (endIdx < segments.size() - 1 && segments.get(endIdx).endMs == segments.get(endIdx + 1).startMs) {
-            endIdx++;
-        }
+                // Ensure we have a valid connection.
+                ensureConnected(started);
 
-        // Skip while a segment in this block is mid-playback; shifting its boundaries
-        // out from under the player can desync audio or end it early.
-        if (currentlyPlayingIndex >= startIdx && currentlyPlayingIndex <= endIdx) {
-            return;
-        }
+                final boolean needsConfig = !configSent;
+                if (needsConfig) configSent = true;
 
-        // Calculate total spoken duration
-        long totalSpokenMs = 0;
-        final long originalDurationMs = segments.get(endIdx).endMs - segments.get(startIdx).startMs;
+                // speech.config only needs to be sent once per connection.
+                if (needsConfig) {
+                    sendText(persistentOut, "Path: speech.config\r\n"
+                            + "Content-Type: application/json; charset=utf-8\r\n"
+                            + "X-Timestamp: " + timestamp + "\r\n\r\n"
+                            + "{\"context\":{\"synthesis\":{\"audio\":{"
+                            + "\"metadataoptions\":{\"sentenceBoundaryEnabled\":\"false\","
+                            + "\"wordBoundaryEnabled\":\"false\"},"
+                            + "\"outputFormat\":\"" + AUDIO_FORMAT + "\"}}}}");
+                }
 
-        for (int i = startIdx; i <= endIdx; i++) {
-            TranscriptSegment s = segments.get(i);
-            long duration = s.durationMs;
-            if (duration <= 0) {
-                duration = TtsCache.getDuration(videoId, i, voice, lang, s.text);
-                if (duration > 0) s.durationMs = duration;
+                sendText(persistentOut, "Path: ssml\r\n"
+                        + "X-RequestId: " + requestId + "\r\n"
+                        + "X-Timestamp: " + timestamp + "\r\n"
+                        + "Content-Type: application/ssml+xml\r\n\r\n" + ssml);
+
+                // Collect audio frames until the server signals turn.end.
+                ByteArrayOutputStream audioOut = new ByteArrayOutputStream();
+                collectAudio(timedInput(persistentSocket, persistentIn, started), audioOut);
+                if (audioOut.size() == 0) throw new IOException("Edge TTS returned no audio");
+
+                byte[] data = audioOut.toByteArray();
+                // A partial response poisons every replay of the cached line.
+                if (!completeEdgeClip(data)) throw new IOException("Incomplete Edge audio");
+                lastActivityMs = System.currentTimeMillis();
+                return data;
+            } catch (IOException ex) {
+                // A reset can arrive after the service accepted the text.
+                // Do not submit the same turn again on a fresh connection.
+                closeSocket();
+                throw ex;
             }
-            if (duration <= 0) {
-                duration = s.text.length() * ESTIMATED_MS_PER_CHAR;
-            }
-            totalSpokenMs += duration;
-        }
-
-        // Calculate limits
-        final long originalStart = segments.get(startIdx).startMs;
-        final long originalEnd = segments.get(endIdx).endMs;
-
-        final long gapStart;
-        gapStart = startIdx > 0 ? segments.get(startIdx - 1).endMs : 0;
-        final long gapEnd;
-        gapEnd = endIdx < segments.size() - 1 ? segments.get(endIdx + 1).startMs : Long.MAX_VALUE;
-
-        // Available expansion at start is half the gap to the previous non-contiguous segment
-        final long maxExpandStart = Math.min(SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS, (originalStart - gapStart) / 2);
-        // Available expansion at end is half the gap to the next non-contiguous segment
-        final long maxExpandEnd = Math.min(SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS, (gapEnd - originalEnd) / 2);
-
-        long limitStart = originalStart - maxExpandStart;
-        long limitEnd = originalEnd + maxExpandEnd;
-
-        // Expand block if needed
-        long newStart = originalStart;
-        long newEnd = originalEnd;
-
-        if (totalSpokenMs > originalDurationMs) {
-            long needed = totalSpokenMs - originalDurationMs;
-
-            // Prefer end expansion
-            final long expandEnd = Math.min(needed, limitEnd - originalEnd);
-            newEnd += expandEnd;
-            needed -= expandEnd;
-
-            if (needed > 0) {
-                final long expandStart = Math.min(needed, originalStart - limitStart);
-                newStart -= expandStart;
-            }
-        }
-
-        // Redistribute internal boundaries
-        long currentPos = newStart;
-        final long totalWindow = newEnd - newStart;
-
-        for (int i = startIdx; i <= endIdx; i++) {
-            TranscriptSegment s = segments.get(i);
-            long spoken = s.durationMs;
-            if (spoken <= 0) {
-                spoken = TtsCache.getDuration(videoId, i, voice, lang, s.text);
-                if (spoken > 0) s.durationMs = spoken;
-            }
-            if (spoken <= 0) {
-                spoken = s.text.length() * ESTIMATED_MS_PER_CHAR;
-            }
-
-            s.playbackStartMs = currentPos;
-            long segmentWindow;
-            if (i < endIdx) {
-                // Proportional share of the total window
-                segmentWindow = (spoken * totalWindow) / totalSpokenMs;
-                // Clamp so the boundary does not move more than max movement
-                final long originalBoundary = s.endMs;
-                final long clampedEnd = Math.max(
-                        originalBoundary - SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS,
-                        Math.min(originalBoundary + SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS,
-                                currentPos + segmentWindow));
-                segmentWindow = clampedEnd - currentPos;
-            } else {
-                // Last segment gets the remainder of the block window, clamped
-                final long clampedEnd = Math.max(
-                        originalEnd - SEGMENT_START_END_MAX_MOVEMENT_FROM_ORIGINAL_MS,
-                        Math.min(limitEnd, newEnd));
-                segmentWindow = clampedEnd - currentPos;
-            }
-            currentPos += segmentWindow;
-            s.playbackEndMs = currentPos;
         }
     }
 
-    private byte[] synthesizeEdge(String text, String voice, String lang) throws Exception {
-        Utils.verifyOffMainThread();
-        synchronized (synthesisLock) {
-            IOException lastEx = null;
-            for (int attempt = 1; attempt <= 2; attempt++) {
-                try {
-                    String timestamp = edgeTimestamp();
-                    String requestId = uuidHex();
-                    String ssml = buildSsml(text, voice, lang);
+    // A per-read timeout alone can restart at each WebSocket fragment.
+    // Keep time for decoding before the renderer gives up its shared clock.
+    static int timeoutMs(long elapsedNanos, int limitMs) throws SocketTimeoutException {
+        long left = TURN_NANOS - elapsedNanos;
+        if (left <= 0) throw new SocketTimeoutException("Edge synthesis deadline");
+        return (int) Math.min(limitMs, (left + 999_999) / 1_000_000);
+    }
 
-                    // Ensure we have a valid connection.
-                    ensureConnected();
+    private static InputStream timedInput(SSLSocket socket, InputStream input, long started) {
+        return new FilterInputStream(input) {
+            private int previous;
 
-                    final boolean needsConfig = !configSent;
-                    if (needsConfig) configSent = true;
-
-                    // speech.config only needs to be sent once per connection.
-                    if (needsConfig) {
-                        sendText(persistentOut, "Path: speech.config\r\n"
-                                + "Content-Type: application/json; charset=utf-8\r\n"
-                                + "X-Timestamp: " + timestamp + "\r\n\r\n"
-                                + "{\"context\":{\"synthesis\":{\"audio\":{"
-                                + "\"metadataoptions\":{\"sentenceBoundaryEnabled\":\"false\","
-                                + "\"wordBoundaryEnabled\":\"false\"},"
-                                + "\"outputFormat\":\"" + AUDIO_FORMAT + "\"}}}}");
-                    }
-
-                    sendText(persistentOut, "Path: ssml\r\n"
-                            + "X-RequestId: " + requestId + "\r\n"
-                            + "X-Timestamp: " + timestamp + "\r\n"
-                            + "Content-Type: application/ssml+xml\r\n\r\n" + ssml);
-
-                    // Collect audio frames until the server signals turn.end.
-                    ByteArrayOutputStream audioOut = new ByteArrayOutputStream();
-                    collectAudio(persistentIn, audioOut);
-                    if (audioOut.size() == 0) throw new IOException("Edge TTS returned no audio");
-
-                    lastSynthesisEndMs = System.currentTimeMillis();
-                    return audioOut.toByteArray();
-                } catch (IOException ex) {
-                    closeSocket();
-                    lastEx = ex;
-                    Logger.printDebug(() -> "TTS synthesis failed, retrying... ", ex);
+            private void beforeRead() throws IOException {
+                int timeout = timeoutMs(System.nanoTime() - started, READ_TIMEOUT_MS);
+                if (previous != timeout) {
+                    socket.setSoTimeout(timeout);
+                    previous = timeout;
                 }
             }
-            throw lastEx;
+
+            @Override public int read() throws IOException {
+                beforeRead();
+                return in.read();
+            }
+
+            @Override public int read(byte[] buffer, int offset, int length) throws IOException {
+                beforeRead();
+                return in.read(buffer, offset, length);
+            }
+        };
+    }
+
+    static boolean completeEdgeClip(byte[] data) {
+        if (data.length == 0 || data.length % 144 != 0) return false;
+        for (int i = 0; i < data.length; i += 144) {
+            if ((data[i] & 255) != 255 || (data[i + 1] & 254) != 242
+                    || (data[i + 2] & 254) != 100) return false;
         }
+        return true;
     }
 
     private String buildSsml(String text, String voice, String lang) {
@@ -565,31 +480,29 @@ final class TtsEngine {
      * Opens a new TLS connection and performs the WebSocket upgrade handshake.
      */
     @GuardedBy("synthesisLock")
-    private void ensureConnected() throws Exception {
+    private void ensureConnected(long started) throws Exception {
         Utils.verifyOffMainThread();
         if (persistentSocket != null && !persistentSocket.isClosed()) {
             // Proactively close the socket if it has been idle long enough for the
             // server to have dropped it; avoids a "Connection reset" on the first send.
-            if (System.currentTimeMillis() - lastSynthesisEndMs <= SOCKET_MAX_IDLE_MS) return;
+            if (System.currentTimeMillis() - lastActivityMs <= SOCKET_MAX_IDLE_MS) {
+                persistentSocket.setSoTimeout(timeoutMs(System.nanoTime() - started, READ_TIMEOUT_MS));
+                return;
+            }
             closeSocket();
         }
 
-        String secMsGec     = genSecMsGec();
-        String connectionId = uuidHex();
-        String path = "/consumer/speech/synthesize/readaloud/edge/v1"
-                + "?TrustedClientToken=" + TOKEN
-                + "&ConnectionId=" + connectionId
-                + "&Sec-MS-GEC=" + secMsGec
-                + "&Sec-MS-GEC-Version=" + SEC_MS_GEC_VERSION;
-
+        String path = synthesisPath(System.currentTimeMillis(), uuidHex());
         SSLSocket socket = (SSLSocket) SSLSocketFactory.getDefault().createSocket();
         try {
-            socket.connect(new InetSocketAddress(WS_HOST, WS_PORT), CONNECT_TIMEOUT_MS);
-            socket.setSoTimeout(READ_TIMEOUT_MS);
+            socket.connect(new InetSocketAddress(EdgeTtsConfig.HOST, WS_PORT),
+                    timeoutMs(System.nanoTime() - started, CONNECT_TIMEOUT_MS));
+            socket.setSoTimeout(timeoutMs(System.nanoTime() - started, READ_TIMEOUT_MS));
             socket.startHandshake();
             InputStream in = socket.getInputStream();
             sendHttpUpgrade(socket, path);
-            readHttpUpgrade(in);
+            readHttpUpgrade(timedInput(socket, in, started));
+            lastActivityMs = System.currentTimeMillis();
             persistentSocket = socket;
             persistentOut    = socket.getOutputStream();
             persistentIn     = in;
@@ -615,11 +528,19 @@ final class TtsEngine {
         }
     }
 
+    static String synthesisPath(long nowMs, String connectionId) {
+        String token = EdgeTtsConfig.TRUSTED_CLIENT_TOKEN;
+        return "/consumer/speech/synthesize/readaloud/edge/v1"
+                + "?TrustedClientToken=" + token
+                + "&ConnectionId=" + connectionId
+                + "&Sec-MS-GEC=" + EdgeTtsV2Token.generate(nowMs, token)
+                + "&Sec-MS-GEC-Version=" + EdgeTtsConfig.SEC_MS_GEC_VERSION;
+    }
+
     private void sendHttpUpgrade(SSLSocket socket, String path) throws IOException {
         String key  = Base64.encodeToString(randomBytes(16), Base64.NO_WRAP);
-        String muid = uuidHex().toUpperCase(Locale.US);
         String req = "GET " + path + " HTTP/1.1\r\n"
-                + "Host: " + WS_HOST + "\r\n"
+                + "Host: " + EdgeTtsConfig.HOST + "\r\n"
                 + "Pragma: no-cache\r\n"
                 + "Cache-Control: no-cache\r\n"
                 + "Upgrade: websocket\r\n"
@@ -628,9 +549,7 @@ final class TtsEngine {
                 + "Sec-WebSocket-Version: 13\r\n"
                 + "Origin: chrome-extension://jdiccldimpdaibmpdkjnbmckianbfold\r\n"
                 + "Accept-Language: en-US,en;q=0.9\r\n"
-                + "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-                + " (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0\r\n"
-                + "Cookie: muid=" + muid + "\r\n"
+                + "User-Agent: " + EdgeTtsConfig.USER_AGENT + "\r\n"
                 + "\r\n";
         OutputStream out = socket.getOutputStream();
         out.write(req.getBytes(StandardCharsets.US_ASCII));
@@ -644,7 +563,7 @@ final class TtsEngine {
             if (sb.length() > 16_384) throw new IOException("WebSocket upgrade headers too large");
             if (sb.length() >= 4 && "\r\n\r\n".contentEquals(sb.subSequence(sb.length() - 4, sb.length()))) {
                 if (!sb.toString().startsWith("HTTP/1.1 101 ")) {
-                    throw new IOException("WebSocket upgrade failed: " + sb.substring(0, Math.min(sb.length(), 120)));
+                    throw new IOException("WebSocket upgrade failed: " + sb.substring(0, sb.indexOf("\r\n")));
                 }
                 return;
             }
@@ -684,6 +603,8 @@ final class TtsEngine {
      * them and append the rest to {@code audioOut}.
      */
     private void collectAudio(InputStream in, ByteArrayOutputStream audioOut) throws IOException {
+        ByteArrayOutputStream parts = null;
+        int messageType = 0;
         for (int b0, b1; (b0 = in.read()) >= 0 && (b1 = in.read()) >= 0; ) {
             int  opcode     = b0 & 0x0F;
             boolean masked  = (b1 & 0x80) != 0;
@@ -702,7 +623,7 @@ final class TtsEngine {
                 readFully(in, maskBytes);
             }
 
-            if (payloadLen > 8L * 1024 * 1024) throw new IOException("WebSocket frame too large");
+            if (payloadLen < 0 || payloadLen > 8L * 1024 * 1024) throw new IOException("WebSocket frame too large");
             byte[] payload = new byte[(int) payloadLen];
             readFully(in, payload);
             if (masked) {
@@ -711,17 +632,37 @@ final class TtsEngine {
 
             if (opcode == 0x8) throw new IOException("Edge TTS closed before turn.end");
 
+            // The two-byte header belongs to the complete WebSocket message.
+            // A continuation may split that header or the last word of a line.
+            if (opcode == 0x9 || opcode == 0xA) continue;
+            boolean last = (b0 & 0x80) != 0;
+            if (opcode == 0) {
+                if (parts == null) throw new IOException("Unexpected Edge continuation");
+            } else {
+                if (parts != null || (opcode != 1 && opcode != 2)) throw new IOException("Invalid Edge message");
+                messageType = opcode;
+                if (!last) parts = new ByteArrayOutputStream();
+            }
+            if (parts != null) {
+                if (parts.size() + payload.length > 8 * 1024 * 1024) throw new IOException("Edge message too large");
+                parts.write(payload);
+                if (!last) continue;
+                payload = parts.toByteArray();
+                parts = null;
+                opcode = messageType;
+            }
             if (opcode == 0x1) { // text frame
                 if (new String(payload, StandardCharsets.UTF_8).contains("Path:turn.end")) return;
-            } else if (opcode == 0x2 && payload.length > 2) { // binary audio frame
+            } else if (opcode == 0x2) {
+                if (payload.length < 2) throw new IOException("Missing Edge audio header");
                 // First 2 bytes encode the header length; audio data starts after the header.
                 int headerLen  = ((payload[0] & 0xFF) << 8) | (payload[1] & 0xFF);
                 int audioStart = 2 + headerLen;
+                if (audioStart > payload.length) throw new IOException("Truncated Edge audio header");
                 if (audioStart < payload.length) {
                     audioOut.write(payload, audioStart, payload.length - audioStart);
                 }
             }
-            // opcode 0x0 (continuation), 0x9 (ping), 0xA (pong) - ignored
         }
         throw new IOException("Edge TTS socket ended before turn.end");
     }
@@ -739,8 +680,17 @@ final class TtsEngine {
         currentPlaybackCompleted = false;
         currentPlaybackRate = rate;
         currentPlaybackFollowsVideo = followVideo;
-        if (startTimeMs > 0) currentPlayer.seekTo((int) startTimeMs);
-        startPlayer();
+        awaitingSeek = startTimeMs > 0;
+        if (!awaitingSeek) {
+            startPlayer();
+            return;
+        }
+        currentPlayer.setOnSeekCompleteListener(player -> {
+            if (currentPlayer != player || !awaitingSeek) return;
+            awaitingSeek = false;
+            resume();
+        });
+        currentPlayer.seekTo((int) startTimeMs);
     }
 
     private void onPlaybackCompleted(MediaPlayer player, CountDownLatch latch) {
@@ -844,29 +794,6 @@ final class TtsEngine {
                 currentPlayer = null;
             }
         });
-    }
-
-    /**
-     * Generates the Sec-MS-GEC DRM token required by the Edge TTS WebSocket endpoint.
-     * Algorithm: current time → Windows FILETIME ticks, rounded to 5 minutes,
-     * concatenated with the trusted client token, SHA-256 hashed.
-     */
-    private static String genSecMsGec() throws Exception {
-        // Windows FILETIME epoch offset: 100-nanosecond ticks from 1601-01-01 to 1970-01-01.
-        final long EPOCH_OFFSET_TICKS = 116_444_736_000_000_000L;
-        // 5 minutes expressed in 100-nanosecond ticks.
-        final long FIVE_MIN_TICKS     = 3_000_000_000L;
-
-        final long ticks   = System.currentTimeMillis() * 10_000L + EPOCH_OFFSET_TICKS;
-        final long rounded = ticks - (ticks % FIVE_MIN_TICKS);
-
-        String input = (rounded + TOKEN).toUpperCase(Locale.US);
-        MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
-        byte[] hash = sha256.digest(input.getBytes(StandardCharsets.UTF_8));
-
-        StringBuilder sb = new StringBuilder(64);
-        for (byte b : hash) sb.append(String.format("%02X", b));
-        return sb.toString();
     }
 
     /** Extract locale portion from a voice name, e.g. "uk-UA-OstapNeural" → "uk-UA". */

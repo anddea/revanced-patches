@@ -15,7 +15,6 @@ import app.morphe.extension.youtube.swipecontrols.misc.Rectangle
 import app.morphe.extension.youtube.swipecontrols.misc.SwipeSide
 import app.morphe.extension.youtube.swipecontrols.misc.contains
 import kotlin.math.max
-import kotlin.math.min
 
 /**
  * Y- Axis:
@@ -115,10 +114,6 @@ class SwipeZonesController(
         )
     }
 
-    /**
-     * current bounding rectangle of the player
-     */
-    private var playerRect: Rectangle? = null
     private var offlineSwipeRect: Rectangle? = null
 
     /** Offline touches are local to the unobstructed player viewport, not the stock watch UI. */
@@ -137,8 +132,15 @@ class SwipeZonesController(
                 return inlineSwipeRect ?: EMPTY_RECT
             }
 
-            maybeAttachPlayerBoundsListener()
-            val p = if (playerRect != null) playerRect!! else fallbackScreenRect()
+            // A watch-page transition can replace the overlay without another
+            // layout callback on the old view. Use the current window bounds.
+            val overlay = host.findViewById<View>(sizeAdjustableOverlayId)
+            val p = if (overlay == null || overlay.width <= _20dp || overlay.height <= _20dp + _80dp) {
+                fallbackScreenRect()
+            } else {
+                overlay.getLocationInWindow(locationInWindow)
+                Rectangle(locationInWindow[0], locationInWindow[1], overlay.width, overlay.height)
+            }
             return Rectangle(
                 p.x + _20dp,
                 p.y + _40dp,
@@ -230,36 +232,6 @@ class SwipeZonesController(
     fun startSideAt(origin: Point): SwipeSide {
         val bounds = effectiveSwipeRect
         return if ((origin.x - bounds.left) * 2 <= bounds.width) SwipeSide.LEFT else SwipeSide.RIGHT
-    }
-
-    /**
-     * try to attach a listener to the size adjustable player overlay and update the player rectangle.
-     * once a listener is attached, this function does nothing
-     */
-    private fun maybeAttachPlayerBoundsListener() {
-        if (playerRect != null) return
-        host.findViewById<View>(sizeAdjustableOverlayId)?.let {
-            onPlayerViewLayout(it)
-            it.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                onPlayerViewLayout(it)
-            }
-        }
-    }
-
-    /**
-     * update the player rectangle on size adjustable player overlay layout
-     *
-     * @param sizeAdjustableOverlay the player overlay
-     */
-    private fun onPlayerViewLayout(sizeAdjustableOverlay: View) {
-        // The overlay shrinks with the visible player surface and excludes engagement panels.
-        val playerWidthWithPadding = sizeAdjustableOverlay.width + (sizeAdjustableOverlay.x.toInt() * 2)
-        playerRect = Rectangle(
-            sizeAdjustableOverlay.x.toInt(),
-            sizeAdjustableOverlay.y.toInt(),
-            min(sizeAdjustableOverlay.width, playerWidthWithPadding),
-            sizeAdjustableOverlay.height,
-        )
     }
 
     private companion object {

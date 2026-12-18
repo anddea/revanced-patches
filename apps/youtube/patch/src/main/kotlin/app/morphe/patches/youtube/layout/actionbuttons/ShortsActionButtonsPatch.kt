@@ -35,7 +35,15 @@ private fun PatchRuntime.addDrawableAliases(aliases: Map<String, String>): Pair<
 /** Replaces each WebP file of the drawable [name] with the icon of its density in [icons], when there is one. */
 private fun PatchRuntime.replaceWebp(name: String, icons: Map<String, ByteArray>) {
     if (!resources.exists("drawable", name)) return
-    resources.files("drawable", name).filter { it.path.endsWith(".webp") }.forEach { file ->
+    val entries = try {
+        resources.files("drawable", name)
+    } catch (ex: Exception) {
+        // A drawable alias (TYPE_REFERENCE) follows its target automatically.
+        // ResourceScope.files rejects aliases, including ones we just added.
+        if (ex.message?.contains("drawable/$name is not file-backed: its value is of kind 0x01") == true) return
+        throw ex
+    }
+    entries.filter { it.path.endsWith(".webp") }.forEach { file ->
         file.qualifiers.split('-').firstNotNullOfOrNull { icons[it] }?.let { files.write(file.path, it) }
     }
 }
@@ -127,7 +135,10 @@ val shortsActionButtonsPatch = patch(CUSTOM_SHORTS_ACTION_BUTTONS.title) {
                     bundledResourceOrNull(sourceResourceDirectory, "drawable-$dpi/$fromFileName.webp")?.let { dpi to it }
                 }.toMap()
                 replaceWebp(fromFileName, icons)
-                if (is_19_36_or_greater) replaceWebp(button.newResource, icons)
+                if (is_19_36_or_greater) {
+                    replaceWebp(button.newResource, icons)
+                    replaceWebp(button.compactResource, icons)
+                }
             }
         }
 
@@ -156,41 +167,48 @@ val shortsActionButtonsPatch = patch(CUSTOM_SHORTS_ACTION_BUTTONS.title) {
     }
 }
 
-internal enum class ShortsActionButtons(val newResource: String, vararg val resources: String) {
+internal enum class ShortsActionButtons(val newResource: String, val compactResource: String, vararg val resources: String) {
     LIKE(
         "youtube_shorts_like_outline_32dp",
+        "youtube_shorts_thumbs_up_outline_28dp",
         // This replaces the new icon.
         "ic_right_like_off_shadowed",
     ),
     LIKE_FILLED(
         "youtube_shorts_like_fill_32dp",
+        "youtube_shorts_thumbs_up_fill_28dp",
         "ic_right_like_on_32c",
         // This replaces the new icon.
         "ic_right_like_on_shadowed",
     ),
     DISLIKE(
         "youtube_shorts_dislike_outline_32dp",
+        "youtube_shorts_thumbs_down_outline_28dp",
         // This replaces the new icon.
         "ic_right_dislike_off_shadowed",
     ),
     DISLIKE_FILLED(
         "youtube_shorts_dislike_fill_32dp",
+        "youtube_shorts_thumbs_down_fill_28dp",
         "ic_right_dislike_on_32c",
         // This replaces the new icon.
         "ic_right_dislike_on_shadowed",
     ),
     COMMENT(
         "youtube_shorts_comment_outline_32dp",
+        "youtube_shorts_comment_outline_28dp",
         // This replaces the new icon.
         "ic_right_comment_shadowed",
     ),
     SHARE(
         "youtube_shorts_share_outline_32dp",
+        "youtube_shorts_share_outline_28dp",
         // This replaces the new icon.
         "ic_right_share_shadowed",
     ),
     REMIX(
         "youtube_shorts_remix_outline_32dp",
+        "youtube_shorts_remix_outline_28dp",
         "ic_remix_filled_white_24",
         // This replaces the new icon.
         "ic_remix_filled_white_shadowed",
