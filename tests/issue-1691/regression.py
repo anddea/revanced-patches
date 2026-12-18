@@ -58,18 +58,25 @@ class ActionButtonsFilter {
     }
     public static void main(String[] args) throws Exception {
         PlayerActionButtonsSettings.hidePlaylistButton.value = true;
+        PlayerActionButtonsSettings.hideReportButton.value = true;
+        PlayerActionButtonsSettings.hideDownloadButton.value = true;
+        PlayerActionButtonsSettings.hideLikeDislikeButton.value = true;
         var save = VideoActionBarItemContent.newBuilder().setSaveButton(AddToPlaylistButtonViewModel.newBuilder()).build();
+        var report = VideoActionBarItemContent.newBuilder().setButton(ButtonViewModel.newBuilder()
+                .setIconName("yt_outline_experimental_flag_black_24")).build();
+        var download = VideoActionBarItemContent.newBuilder().setDownloadButton(VideoActionBarDownloadButton.newBuilder()).build();
+        var like = VideoActionBarItemContent.newBuilder().setLikeButton(LikeButtonViewModel.newBuilder()).build();
         var other = VideoActionBarItemContent.newBuilder().setClipButton(ByteString.EMPTY).build();
         var header = VideoActionBarItemContent.newBuilder().setMenuHeader(ByteString.EMPTY).build();
         var unknown = VideoActionBarItemContent.parseFrom(new byte[]{8, 42});
-        var original = bar(save, other, unknown);
+        var original = bar(save, report, other, download, like, unknown);
         var result = VideoActionBarViewModel.parseFrom(withButtonIcons(original).toByteArray());
         var menu = result.getActions(1).getContent().getOverflow();
         assert menu.getMenuItemsList().equals(List.of(other, unknown)) : "hidden actions still in More";
         assert menu.getShownItemsList().equals(List.of(save));
         assert menu.getMenuStyle() == 1 && result.getLayoutStyle() == 6;
         assert original.getActions(0).equals(result.getActions(0));
-        assert withButtonIcons(bar(save, header)).getActionsCount() == 1;
+        assert withButtonIcons(bar(save, header, report)).getActionsCount() == 1;
         var keep = bar(other, unknown);
         assert withButtonIcons(keep) == keep;
         PlayerActionButtonsSettings.hideActionButtonIndex.value = true;

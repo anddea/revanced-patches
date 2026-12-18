@@ -6,6 +6,7 @@
  */
 package app.morphe.extension.youtube.patches;
 
+import app.morphe.extension.youtube.patches.components.ActionButtonsFilter;
 import app.morphe.extension.youtube.patches.components.ActionButtonsFilter.ActionButton;
 import app.morphe.extension.youtube.settings.PlayerActionButtonsSettings;
 import app.morphe.extension.youtube.settings.GeneralSettings;
@@ -587,8 +588,19 @@ public class RestoreOldVideoActionBarPatch {
 
     private static boolean hideMenuItem(VideoActionBarItemContent item) {
         if (item.hasSaveButton()) return ActionButton.PLAYLIST.shouldHide;
+        if (item.hasDownloadButton()) return ActionButton.DOWNLOAD.shouldHide;
         if (item.hasClipButton()) return ActionButton.CLIP.shouldHide;
-        return item.hasAccountLinkButton() && ActionButton.CONNECT.shouldHide;
+        if (item.hasAccountLinkButton()) return ActionButton.CONNECT.shouldHide;
+        if (item.hasLikeButton()) return ActionButton.LIKE.shouldHide || ActionButton.LIKE_DISLIKE.shouldHide;
+        if (item.hasDislikeButton()) return ActionButton.DISLIKE.shouldHide || ActionButton.LIKE_DISLIKE.shouldHide;
+        if (item.hasLikeDislikeButtons()) return ActionButton.LIKE_DISLIKE.shouldHide
+                || (ActionButton.LIKE.shouldHide && ActionButton.DISLIKE.shouldHide);
+        if (!item.hasButton()) return false;
+
+        ButtonViewModel button = item.getButton();
+        int number = button.getImage().getSourcesCount() == 0 ? 0
+                : button.getImage().getSources(0).getType().getIcon().getNumber().getValue();
+        return ActionButtonsFilter.getActionButton(button.getIconName(), number).shouldHide;
     }
 
     // The More button has one shared Litho buffer. Filter its menu before YouTube
