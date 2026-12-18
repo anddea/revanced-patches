@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore yüklü değil</string>
+    <string name="gmscore_missing_message">Bu uygulama GmsCore (<xliff:g id="packageName">%1$s</xliff:g>) üzerinden oturum açar, ancak GmsCore yüklü değil. Yükleyin, bir kez açıp istediği izinleri verin, ardından bu uygulamayı yeniden açın.</string>
+    <string name="gmscore_get">GmsCore\'u edin</string>
+    <string name="gmscore_close">Kapat</string>
+    <string name="gmscore_mount_unsupported">GmsCore desteği yaması bağlama kurulumlarını bozar</string>
+    <string name="gmscore_battery_optimized_title">GmsCore pil optimizasyonunda</string>
+    <string name="gmscore_battery_optimized_message">Android, GmsCore\'u arka planda durdurur; bu oturumunuzu kapatır ve bildirimleri bozar. GmsCore için pil optimizasyonunu kapatın.</string>
+    <string name="gmscore_open_settings">Ayarları aç</string>
+    <string name="gmscore_unavailable_title">GmsCore kullanılamıyor</string>
+    <string name="gmscore_unavailable_message">Uygulama GmsCore\'a erişemiyor. GmsCore\'u açıp izinlerini ve arka plan etkinliği ayarlarını denetleyin.</string>
+    <string name="gmscore_open_website">Web sitesini aç</string>
+    <string name="gmscore_ignore">Yok say</string>
+    <string name="section_google_account">Google hesabı</string>
+    <string name="google_sign_in">Oturum açma yöntemi</string>
+    <string name="google_sign_in_summary">Google Play hizmetleri olmayan telefonlar her zaman GmsCore kullanır.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title"><xliff:g id="app">%1$s</xliff:g>, Google hesabınızda nasıl oturum açsın?</string>
+    <string name="google_sign_in_failed">Google\'da oturum açılamadı. Tekrar deneyin.</string>
+    <string name="sign_in_setup_title">Google oturumunu ayarlayın</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> uygulamasının önce Reseam Keyring\'i yüklemesi gerekiyor.\n\n• Yamalanmış uygulamalarınız şifrenizi asla görmez\n• Google oturumunuz bu telefonda kalır\n• Her uygulama yalnızca ihtiyaç duyduğu erişimi alır\n\nBunu yalnızca bir kez yaparsınız. Android, yüklemeye izin vermenizi isteyecek.</string>
+    <string name="sign_in_setup_learn_more">Daha fazla bilgi</string>
+    <string name="sign_in_setup_continue">Devam</string>
+    <string name="sign_in_setup_installing">Reseam Keyring yükleniyor</string>
+    <string name="sign_in_setup_failed">Reseam Keyring yüklenemedi. Tekrar deneyin.</string>
+    <string name="sign_in_setup_name_taken">Sahte bir Reseam Keyring yüklü. Önce onu kaldırın.</string>
+    <string name="keyring_update_title">Reseam Keyring uygulamasını güncelle</string>
+    <string name="keyring_update_message">Bu uygulama daha yeni bir sürümle geliyor. Hesaplarınızın oturumu açık kalır.</string>
+    <string name="keyring_update_action">Güncelle</string>
+    <string name="keyring_blocked_title">Reseam Keyring engellendi</string>
+    <string name="keyring_blocked_message">Telefonunuz, Google’da oturum açmanızı sağlayan uygulamayı engelliyor.\n\n1. Ayarları aç’a dokunun\n2. Reseam Keyring için Otomatik başlatma’yı veya arka plan etkinliğini açın\n3. Buraya geri dönün</string>
+    <string name="keyring_blocked_open_settings">Ayarları aç</string>
+    <string name="sign_in_again_title">Google\'da yeniden oturum açın</string>
+    <string name="sign_in_again_message">Google oturumu artık Reseam Keyring\'de. Böylece giriş bilgileriniz yamalanmış uygulamalarınızın dışında kalır. Android, yüklemenizi isteyebilir.\n\nYeniden oturum açana kadar yalnızca indirdikleriniz çalışır. Onları korumak için aynı hesabı kullanın.</string>
+    <string name="signed_out">Oturumunuz kapalı. Yalnızca indirilenler çalışır.</string>
+    <string name="sign_in_again_later">Şimdi değil</string>
+    <string name="sign_in_again_sign_in">Giriş yap</string>
+    <string name="gmscore_no_screen_handler">Bu ekranı açabilecek bir uygulama yok</string>
+</resources>

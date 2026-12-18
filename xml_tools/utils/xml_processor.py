@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 logger = logging.getLogger("xml_tools")
 BYTES: int = 2
+ET.register_namespace("xliff", "urn:oasis:names:tc:xliff:document:1.2")
 
 
 class XMLProcessor:
@@ -35,7 +36,8 @@ class XMLProcessor:
 
         try:
             # Parse XML using defusedxml for security
-            tree = DefusedET.parse(str(path))
+            parser = DefusedET.DefusedXMLParser(target=ET.TreeBuilder(insert_comments=True, insert_pis=True))
+            tree = DefusedET.parse(str(path), parser=parser)
             root = tree.getroot()
 
             strings: dict[str, dict[str, str]] = {}
@@ -43,7 +45,7 @@ class XMLProcessor:
                 error_msg = f"Internal error: XML root is None after successful parse for {path}. Expected ET.Element."
                 logger.error(error_msg)
                 raise TypeError(error_msg)
-            for elem in root.findall(".//*[@name]"):
+            for elem in root.findall("./*[@name]"):
                 name = elem.get("name")
                 if name:
                     attributes = dict(elem.attrib)

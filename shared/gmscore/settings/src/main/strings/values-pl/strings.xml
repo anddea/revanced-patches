@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore nie jest zainstalowany</string>
+    <string name="gmscore_missing_message">Ta aplikacja loguje się przez GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), który nie jest zainstalowany. Zainstaluj go, otwórz raz i przyznaj żądane uprawnienia, a potem ponownie otwórz tę aplikację.</string>
+    <string name="gmscore_get">Pobierz GmsCore</string>
+    <string name="gmscore_close">Zamknij</string>
+    <string name="gmscore_mount_unsupported">Łatka obsługi GmsCore psuje instalacje montowane</string>
+    <string name="gmscore_battery_optimized_title">GmsCore ma włączoną optymalizację baterii</string>
+    <string name="gmscore_battery_optimized_message">Android zatrzyma GmsCore w tle, co wyloguje cię i zepsuje powiadomienia. Wyłącz optymalizację baterii dla GmsCore.</string>
+    <string name="gmscore_open_settings">Otwórz ustawienia</string>
+    <string name="gmscore_unavailable_title">GmsCore jest niedostępny</string>
+    <string name="gmscore_unavailable_message">Aplikacja nie ma dostępu do GmsCore. Otwórz GmsCore i sprawdź jego uprawnienia oraz ustawienia aktywności w tle.</string>
+    <string name="gmscore_open_website">Otwórz stronę</string>
+    <string name="gmscore_ignore">Ignoruj</string>
+    <string name="section_google_account">Konto Google</string>
+    <string name="google_sign_in">Logowanie przez</string>
+    <string name="google_sign_in_summary">Telefony bez Usług Google Play zawsze używają GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Jak <xliff:g id="app">%1$s</xliff:g> ma logować się na Twoje konto Google?</string>
+    <string name="google_sign_in_failed">Nie udało się zalogować do Google. Spróbuj ponownie.</string>
+    <string name="sign_in_setup_title">Skonfiguruj logowanie do Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> musi najpierw zainstalować Reseam Keyring.\n\n• Załatane aplikacje nigdy nie widzą Twojego hasła\n• Twoje logowanie do Google pozostaje na tym telefonie\n• Każda aplikacja dostaje tylko niezbędny dostęp\n\nRobisz to tylko raz. Android poprosi Cię o zgodę na instalację.</string>
+    <string name="sign_in_setup_learn_more">Więcej informacji</string>
+    <string name="sign_in_setup_continue">Dalej</string>
+    <string name="sign_in_setup_installing">Instalowanie Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Nie udało się zainstalować Reseam Keyring. Spróbuj ponownie.</string>
+    <string name="sign_in_setup_name_taken">Zainstalowano fałszywe Reseam Keyring. Najpierw je odinstaluj.</string>
+    <string name="keyring_update_title">Zaktualizuj Reseam Keyring</string>
+    <string name="keyring_update_message">Ta aplikacja zawiera nowszą wersję. Twoje konta pozostaną zalogowane.</string>
+    <string name="keyring_update_action">Aktualizuj</string>
+    <string name="keyring_blocked_title">Reseam Keyring jest zablokowany</string>
+    <string name="keyring_blocked_message">Telefon blokuje aplikację, która loguje Cię do Google.\n\n1. Kliknij Otwórz ustawienia\n2. Włącz Autostart lub aktywność w tle dla Reseam Keyring\n3. Wróć tutaj</string>
+    <string name="keyring_blocked_open_settings">Otwórz ustawienia</string>
+    <string name="sign_in_again_title">Zaloguj się ponownie do Google</string>
+    <string name="sign_in_again_message">Logowanie do Google przeniesiono do Reseam Keyring, dzięki czemu Twoje dane logowania nie trafiają do załatanych aplikacji. Android może poprosić o jego zainstalowanie.\n\nDopóki nie zalogujesz się ponownie, działają tylko pobrane pliki. Użyj tego samego konta, aby je zachować.</string>
+    <string name="signed_out">Nie jesteś zalogowany. Działają tylko pobrane pliki.</string>
+    <string name="sign_in_again_later">Nie teraz</string>
+    <string name="sign_in_again_sign_in">Zaloguj się</string>
+    <string name="gmscore_no_screen_handler">Brak aplikacji, która może otworzyć ten ekran</string>
+</resources>

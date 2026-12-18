@@ -13,10 +13,11 @@ logger: logging.Logger = logging.getLogger("xml_tools")
 # Allowed file extensions to search for resource references
 ALLOWED_EXTENSIONS: tuple[str, ...] = (".kt", ".java", ".xml")
 # Directories to search for references
-SEARCH_DIRECTORIES: list[str] = [str(Settings().BASE_DIR.parent / "revanced-patches")]
+SEARCH_DIRECTORIES: list[str] = [str(Settings().BASE_DIR)]
 # Prefixes of resource names to exclude from removal
 PREFIX_BLACKLIST: tuple[str, ...] = (
     ".DS_Store",
+    "strings",
     "forced_strings",
     "missing_strings",
     "updated_strings",

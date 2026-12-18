@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">O GmsCore não está instalado</string>
+    <string name="gmscore_missing_message">Este app faz login pelo GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), que não está instalado. Instale o GmsCore, abra-o uma vez e conceda as permissões que ele pedir. Depois, abra este app de novo.</string>
+    <string name="gmscore_get">Baixar o GmsCore</string>
+    <string name="gmscore_close">Fechar</string>
+    <string name="gmscore_mount_unsupported">O patch de suporte ao GmsCore não funciona em instalações por montagem</string>
+    <string name="gmscore_battery_optimized_title">O GmsCore está com a otimização de bateria ativada</string>
+    <string name="gmscore_battery_optimized_message">O Android vai encerrar o GmsCore em segundo plano, o que desconecta sua conta e impede as notificações. Desative a otimização de bateria para o GmsCore.</string>
+    <string name="gmscore_open_settings">Abrir configurações</string>
+    <string name="gmscore_unavailable_title">O GmsCore está indisponível</string>
+    <string name="gmscore_unavailable_message">O app não consegue acessar o GmsCore. Abra o GmsCore e confira as permissões e as configurações de atividade em segundo plano.</string>
+    <string name="gmscore_open_website">Abrir site</string>
+    <string name="gmscore_ignore">Ignorar</string>
+    <string name="section_google_account">Conta do Google</string>
+    <string name="google_sign_in">Fazer login com</string>
+    <string name="google_sign_in_summary">Celulares sem o Google Play Services sempre usam o GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Como <xliff:g id="app">%1$s</xliff:g> deve fazer login na sua conta do Google?</string>
+    <string name="google_sign_in_failed">Não foi possível fazer login no Google. Tente de novo.</string>
+    <string name="sign_in_setup_title">Configurar o login do Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> precisa instalar o Reseam Keyring primeiro.\n\n• Seus apps com patches nunca veem sua senha\n• Seu login do Google fica neste smartphone\n• Cada app só recebe o acesso de que precisa\n\nVocê só faz isso uma vez. O Android vai pedir que você permita a instalação.</string>
+    <string name="sign_in_setup_learn_more">Saiba mais</string>
+    <string name="sign_in_setup_continue">Continuar</string>
+    <string name="sign_in_setup_installing">Instalando o Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Não foi possível instalar o Reseam Keyring. Tente de novo.</string>
+    <string name="sign_in_setup_name_taken">Há um Reseam Keyring falso instalado. Desinstale-o primeiro.</string>
+    <string name="keyring_update_title">Atualizar o Reseam Keyring</string>
+    <string name="keyring_update_message">Este app traz uma versão mais recente. Suas contas continuam conectadas.</string>
+    <string name="keyring_update_action">Atualizar</string>
+    <string name="keyring_blocked_title">O Reseam Keyring está bloqueado</string>
+    <string name="keyring_blocked_message">Seu celular está bloqueando o app que faz seu login no Google.\n\n1. Toque em Abrir configurações\n2. Ative o Início automático ou a atividade em segundo plano para o Reseam Keyring\n3. Volte para cá</string>
+    <string name="keyring_blocked_open_settings">Abrir configurações</string>
+    <string name="sign_in_again_title">Faça login no Google de novo</string>
+    <string name="sign_in_again_message">O login do Google agora fica no Reseam Keyring, que mantém seus dados de login fora dos apps com patches. O Android pode pedir que você o instale.\n\nAté você fazer login de novo, só seus downloads funcionam. Use a mesma conta para mantê-los.</string>
+    <string name="signed_out">Você não está conectado. Só os downloads funcionam.</string>
+    <string name="sign_in_again_later">Agora não</string>
+    <string name="sign_in_again_sign_in">Entrar</string>
+    <string name="gmscore_no_screen_handler">Nenhum app disponível para abrir esta tela</string>
+</resources>

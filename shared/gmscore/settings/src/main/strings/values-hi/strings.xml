@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore इंस्टॉल नहीं है</string>
+    <string name="gmscore_missing_message">यह ऐप GmsCore (<xliff:g id="packageName">%1$s</xliff:g>) से साइन इन करता है, जो इंस्टॉल नहीं है। उसे इंस्टॉल करें, एक बार खोलें और वह जो अनुमतियाँ माँगे वे दें, फिर यह ऐप दोबारा खोलें।</string>
+    <string name="gmscore_get">GmsCore पाएँ</string>
+    <string name="gmscore_close">बंद करें</string>
+    <string name="gmscore_mount_unsupported">GmsCore सपोर्ट पैच से माउंट वाले इंस्टॉलेशन टूट जाते हैं</string>
+    <string name="gmscore_battery_optimized_title">GmsCore पर बैटरी ऑप्टिमाइज़ेशन चालू है</string>
+    <string name="gmscore_battery_optimized_message">Android बैकग्राउंड में GmsCore को रोक देगा, जिससे आप साइन आउट हो जाएँगे और नोटिफ़िकेशन बंद हो जाएँगे। GmsCore के लिए बैटरी ऑप्टिमाइज़ेशन बंद करें।</string>
+    <string name="gmscore_open_settings">सेटिंग खोलें</string>
+    <string name="gmscore_unavailable_title">GmsCore उपलब्ध नहीं है</string>
+    <string name="gmscore_unavailable_message">ऐप GmsCore तक नहीं पहुँच पा रहा। GmsCore खोलें और उसकी अनुमतियाँ और बैकग्राउंड एक्टिविटी की सेटिंग जाँचें।</string>
+    <string name="gmscore_open_website">वेबसाइट खोलें</string>
+    <string name="gmscore_ignore">अनदेखा करें</string>
+    <string name="section_google_account">Google खाता</string>
+    <string name="google_sign_in">साइन इन करने का तरीका</string>
+    <string name="google_sign_in_summary">जिन फ़ोन में Google Play services नहीं हैं, वे हमेशा GmsCore इस्तेमाल करते हैं।</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title"><xliff:g id="app">%1$s</xliff:g> आपके Google खाते में कैसे साइन इन करे?</string>
+    <string name="google_sign_in_failed">Google में साइन इन नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="sign_in_setup_title">Google साइन-इन सेट अप करें</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> को पहले Reseam Keyring इंस्टॉल करना होगा।\n\n• पैच किए गए ऐप्लिकेशन आपका पासवर्ड कभी नहीं देखते\n• आपका Google लॉगिन इसी फ़ोन पर रहता है\n• हर ऐप को सिर्फ़ ज़रूरी ऐक्सेस मिलता है\n\nयह सिर्फ़ एक बार करना होता है। Android आपसे इंस्टॉल करने की अनुमति मांगेगा।</string>
+    <string name="sign_in_setup_learn_more">और जानें</string>
+    <string name="sign_in_setup_continue">जारी रखें</string>
+    <string name="sign_in_setup_installing">Reseam Keyring इंस्टॉल हो रहा है</string>
+    <string name="sign_in_setup_failed">Reseam Keyring इंस्टॉल नहीं हो सका। फिर से कोशिश करें।</string>
+    <string name="sign_in_setup_name_taken">नकली Reseam Keyring इंस्टॉल है। पहले उसे अनइंस्टॉल करें।</string>
+    <string name="keyring_update_title">Reseam Keyring अपडेट करें</string>
+    <string name="keyring_update_message">इस ऐप्लिकेशन के साथ नया वर्शन आया है। आपके खाते साइन इन रहेंगे।</string>
+    <string name="keyring_update_action">अपडेट करें</string>
+    <string name="keyring_blocked_title">Reseam Keyring ब्लॉक है</string>
+    <string name="keyring_blocked_message">आपका फ़ोन उस ऐप को ब्लॉक कर रहा है जो आपको Google में साइन इन कराता है।\n\n1. सेटिंग खोलें पर टैप करें\n2. Reseam Keyring के लिए ऑटोस्टार्ट या बैकग्राउंड गतिविधि चालू करें\n3. यहाँ वापस आएँ</string>
+    <string name="keyring_blocked_open_settings">सेटिंग खोलें</string>
+    <string name="sign_in_again_title">Google में फिर से साइन इन करें</string>
+    <string name="sign_in_again_message">Google साइन इन अब Reseam Keyring में चला गया है, जो आपके लॉगिन को पैच किए गए ऐप्लिकेशन से दूर रखता है। Android आपसे इसे इंस्टॉल करने के लिए कह सकता है।\n\nफिर से साइन इन करने तक सिर्फ़ आपके डाउनलोड काम करेंगे। उन्हें बनाए रखने के लिए वही खाता इस्तेमाल करें।</string>
+    <string name="signed_out">आप साइन आउट हैं। सिर्फ़ डाउनलोड काम करेंगे।</string>
+    <string name="sign_in_again_later">अभी नहीं</string>
+    <string name="sign_in_again_sign_in">साइन इन करें</string>
+    <string name="gmscore_no_screen_handler">यह स्क्रीन खोलने के लिए कोई ऐप उपलब्ध नहीं है</string>
+</resources>

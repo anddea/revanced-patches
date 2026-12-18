@@ -15,44 +15,23 @@
       }
     ],
     "@semantic-release/release-notes-generator",
-    [
-      "@MorpheApp/changelog", {
-        "releaseJson": {
-          "path": "patches-bundle.json",
-          "downloadUrlTemplate": "https://github.com/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp",
-          "signatureUrlTemplate": "https://github.com/${owner}/${repo}/releases/download/v${version}/patches-${version}.mpp.asc"
-        }
-      }
-    ],
-    "gradle-semantic-release-plugin",
+    "@semantic-release/changelog",
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "jq '.version=\"${nextRelease.version}\"' patches-list.json > patches-list.json.tmp && mv patches-list.json.tmp patches-list.json"
+        "prepareCmd": "sed -i 's/^version = .*/version = ${nextRelease.version}/' gradle.properties && ./gradlew bundle -PreleaseTag=v${nextRelease.version} --no-daemon && \"$RESEAM_BIN\" bundle list --json build/reseam/rvx-patches.reseam > build/patch-list.json && node .github/scripts/patch-list.mjs build/patch-list.json README-template.md README.md"
       }
     ],
+    "./.github/scripts/publish-reseam.mjs",
     [
       "@semantic-release/git",
       {
         "assets": [
           "README.md",
           "CHANGELOG.md",
-          "gradle.properties",
-          "patches-bundle.json",
-          "patches-list.json"
+          "gradle.properties"
         ],
         "message": "chore: Release v${nextRelease.version} [skip ci]\n\n${nextRelease.notes}"
-      }
-    ],
-    [
-      "@semantic-release/github",
-      {
-        "assets": [
-          {
-            "path": "patches/build/libs/patches-!(*sources*|*javadoc*).mpp?(.asc)"
-          }
-        ],
-        "successComment": false
       }
     ],
     [

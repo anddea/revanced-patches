@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore non è installato</string>
+    <string name="gmscore_missing_message">Questa app accede tramite GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), che non è installato. Installalo, aprilo una volta e concedi le autorizzazioni che chiede, poi riapri questa app.</string>
+    <string name="gmscore_get">Scarica GmsCore</string>
+    <string name="gmscore_close">Chiudi</string>
+    <string name="gmscore_mount_unsupported">La patch di supporto di GmsCore fa smettere di funzionare le installazioni montate</string>
+    <string name="gmscore_battery_optimized_title">Per GmsCore è attiva l’ottimizzazione della batteria</string>
+    <string name="gmscore_battery_optimized_message">Android fermerà GmsCore in background: verrai disconnesso e le notifiche smetteranno di arrivare. Disattiva l’ottimizzazione della batteria per GmsCore.</string>
+    <string name="gmscore_open_settings">Apri le impostazioni</string>
+    <string name="gmscore_unavailable_title">GmsCore non è disponibile</string>
+    <string name="gmscore_unavailable_message">L’app non riesce ad accedere a GmsCore. Apri GmsCore e controlla le sue autorizzazioni e le impostazioni dell’attività in background.</string>
+    <string name="gmscore_open_website">Apri il sito web</string>
+    <string name="gmscore_ignore">Ignora</string>
+    <string name="section_google_account">Account Google</string>
+    <string name="google_sign_in">Accedi con</string>
+    <string name="google_sign_in_summary">I telefoni senza Google Play Services usano sempre GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Come deve accedere <xliff:g id="app">%1$s</xliff:g> al tuo account Google?</string>
+    <string name="google_sign_in_failed">Impossibile accedere a Google. Riprova.</string>
+    <string name="sign_in_setup_title">Configura l’accesso a Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> deve prima installare Reseam Keyring.\n\n• Le app con patch non vedono mai la tua password\n• Il tuo accesso a Google resta su questo telefono\n• Ogni app riceve solo l’accesso che le serve\n\nLo fai una volta sola. Android ti chiederà di consentire l’installazione.</string>
+    <string name="sign_in_setup_learn_more">Scopri di più</string>
+    <string name="sign_in_setup_continue">Continua</string>
+    <string name="sign_in_setup_installing">Installazione di Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Impossibile installare Reseam Keyring. Riprova.</string>
+    <string name="sign_in_setup_name_taken">È installato un falso Reseam Keyring. Disinstallalo prima.</string>
+    <string name="keyring_update_title">Aggiorna Reseam Keyring</string>
+    <string name="keyring_update_message">Questa app include una versione più recente. I tuoi account restano connessi.</string>
+    <string name="keyring_update_action">Aggiorna</string>
+    <string name="keyring_blocked_title">Reseam Keyring è bloccato</string>
+    <string name="keyring_blocked_message">Il telefono blocca l’app che ti fa accedere a Google.\n\n1. Tocca Apri le impostazioni\n2. Attiva Avvio automatico o l’attività in background per Reseam Keyring\n3. Torna qui</string>
+    <string name="keyring_blocked_open_settings">Apri le impostazioni</string>
+    <string name="sign_in_again_title">Accedi di nuovo a Google</string>
+    <string name="sign_in_again_message">L’accesso a Google è passato a Reseam Keyring, che tiene le tue credenziali fuori dalle app con patch. Android potrebbe chiederti di installarlo.\n\nFinché non accedi di nuovo, funzionano solo i tuoi download. Usa lo stesso account per conservarli.</string>
+    <string name="signed_out">Non hai eseguito l’accesso. Funzionano solo i download.</string>
+    <string name="sign_in_again_later">Non ora</string>
+    <string name="sign_in_again_sign_in">Accedi</string>
+    <string name="gmscore_no_screen_handler">Nessuna app disponibile per aprire questa schermata</string>
+</resources>

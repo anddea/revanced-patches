@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change_installer_package_name">Change installer package name</string>
+    <string name="change_installer_package_name_description">Spoof the installer package name to make it appear that the app was installed from the Google Play Store</string>
+    <string name="change_version_code">Change version code</string>
+    <string name="change_version_code_description">Changes the version code of the app to the value specified in patch options. Except when mounting, this can prevent app stores from updating the app and allow the app to be installed over an existing installation that has a higher version code. By default, the highest version code is set</string>
+    <string name="change_version_code_version_code">Version code</string>
+    <string name="change_version_code_version_code_description">The version code to use (1 ~ 2147483647)</string>
+    <string name="change_version_code_version_code_highest">Highest</string>
+    <string name="change_version_code_version_code_lowest">Lowest</string>
+    <string name="disable_edge_to_edge_display">Disable edge-to-edge display</string>
+    <string name="disable_edge_to_edge_display_description">Disable forced edge-to-edge display on Android 15+ by changing the app\'s target SDK version. This patch does not work if the app is installed by mounting</string>
+    <string name="override_certificate_pinning">Override certificate pinning</string>
+    <string name="override_certificate_pinning_description">Overrides certificate pinning, allowing to inspect traffic via a proxy</string>
+    <string name="spoof_signature">Spoof signature</string>
+    <string name="spoof_signature_certificate_data">Certificate data</string>
+    <string name="spoof_signature_certificate_data_description">Base64-encoded string of the certificate</string>
+    <string name="spoof_signature_description">Spoofs the signature of the app</string>
+    <string name="spoof_signature_package_name">Package name</string>
+    <string name="spoof_signature_package_name_description">Package name</string>
+    <string name="spoof_wifi_connection">Spoof Wi-Fi connection</string>
+    <string name="spoof_wifi_connection_description">Spoofs an existing Wi-Fi connection</string>
+</resources>

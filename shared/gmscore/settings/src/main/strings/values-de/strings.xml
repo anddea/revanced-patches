@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore ist nicht installiert</string>
+    <string name="gmscore_missing_message">Diese App meldet sich über GmsCore (<xliff:g id="packageName">%1$s</xliff:g>) an, das nicht installiert ist. Installiere es, öffne es einmal und erteile die Berechtigungen, um die es bittet. Öffne dann diese App erneut.</string>
+    <string name="gmscore_get">GmsCore holen</string>
+    <string name="gmscore_close">Schließen</string>
+    <string name="gmscore_mount_unsupported">Der Patch für GmsCore-Unterstützung macht gemountete Installationen kaputt</string>
+    <string name="gmscore_battery_optimized_title">Für GmsCore ist die Akkuoptimierung aktiv</string>
+    <string name="gmscore_battery_optimized_message">Android wird GmsCore im Hintergrund stoppen. Das meldet dich ab und unterbricht Benachrichtigungen. Schalte die Akkuoptimierung für GmsCore aus.</string>
+    <string name="gmscore_open_settings">Einstellungen öffnen</string>
+    <string name="gmscore_unavailable_title">GmsCore ist nicht verfügbar</string>
+    <string name="gmscore_unavailable_message">Die App kann nicht auf GmsCore zugreifen. Öffne GmsCore und prüfe seine Berechtigungen und die Einstellungen zur Hintergrundaktivität.</string>
+    <string name="gmscore_open_website">Website öffnen</string>
+    <string name="gmscore_ignore">Ignorieren</string>
+    <string name="section_google_account">Google-Konto</string>
+    <string name="google_sign_in">Anmelden über</string>
+    <string name="google_sign_in_summary">Handys ohne Google Play-Dienste verwenden immer GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Wie soll sich <xliff:g id="app">%1$s</xliff:g> bei deinem Google-Konto anmelden?</string>
+    <string name="google_sign_in_failed">Anmeldung bei Google fehlgeschlagen. Versuche es noch einmal.</string>
+    <string name="sign_in_setup_title">Google-Anmeldung einrichten</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> muss zuerst Reseam Keyring installieren.\n\n• Deine gepatchten Apps sehen dein Passwort nie\n• Deine Google-Anmeldung bleibt auf diesem Smartphone\n• Jede App bekommt nur den Zugriff, den sie braucht\n\nDas machst du nur einmal. Android fragt dich, ob du die Installation zulassen möchtest.</string>
+    <string name="sign_in_setup_learn_more">Mehr erfahren</string>
+    <string name="sign_in_setup_continue">Weiter</string>
+    <string name="sign_in_setup_installing">Reseam Keyring wird installiert</string>
+    <string name="sign_in_setup_failed">Reseam Keyring konnte nicht installiert werden. Versuche es noch einmal.</string>
+    <string name="sign_in_setup_name_taken">Ein gefälschtes Reseam Keyring ist installiert. Deinstalliere es zuerst.</string>
+    <string name="keyring_update_title">Reseam Keyring aktualisieren</string>
+    <string name="keyring_update_message">Diese App bringt eine neuere Version mit. Deine Konten bleiben angemeldet.</string>
+    <string name="keyring_update_action">Aktualisieren</string>
+    <string name="keyring_blocked_title">Reseam Keyring ist blockiert</string>
+    <string name="keyring_blocked_message">Dein Smartphone blockiert die App, die dich bei Google anmeldet.\n\n1. Tippe auf „Einstellungen öffnen“\n2. Aktiviere „Autostart“ oder Hintergrundaktivität für Reseam Keyring\n3. Komm hierher zurück</string>
+    <string name="keyring_blocked_open_settings">Einstellungen öffnen</string>
+    <string name="sign_in_again_title">Melde dich erneut bei Google an</string>
+    <string name="sign_in_again_message">Die Google-Anmeldung läuft jetzt über Reseam Keyring. So bleibt deine Anmeldung aus deinen gepatchten Apps heraus. Android fragt dich eventuell, ob du es installieren möchtest.\n\nBis du dich wieder anmeldest, funktionieren nur deine Downloads. Verwende dasselbe Konto, um sie zu behalten.</string>
+    <string name="signed_out">Du bist abgemeldet. Nur Downloads funktionieren.</string>
+    <string name="sign_in_again_later">Nicht jetzt</string>
+    <string name="sign_in_again_sign_in">Anmelden</string>
+    <string name="gmscore_no_screen_handler">Keine App verfügbar, die diesen Bildschirm öffnen kann</string>
+</resources>

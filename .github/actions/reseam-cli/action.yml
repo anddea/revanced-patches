@@ -1,0 +1,11 @@
+name: Install the Reseam CLI
+description: Downloads the CLI that matches the Reseam plugin version in settings.gradle.kts and sets RESEAM_BIN.
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        version=$(sed -n 's/.*id("app.reseam.workspace") version "\(.*\)".*/\1/p' settings.gradle.kts)
+        curl -fsSL -o "$RUNNER_TEMP/reseam" "https://cdn.reseam.app/engine/v$version/reseam-linux-x64"
+        chmod +x "$RUNNER_TEMP/reseam"
+        echo "RESEAM_BIN=$RUNNER_TEMP/reseam" >> "$GITHUB_ENV"

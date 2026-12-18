@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">ไม่ได้ติดตั้ง GmsCore</string>
+    <string name="gmscore_missing_message">แอปนี้ลงชื่อเข้าใช้ผ่าน GmsCore (<xliff:g id="packageName">%1$s</xliff:g>) แต่ยังไม่ได้ติดตั้ง GmsCore ให้ติดตั้ง เปิดหนึ่งครั้ง และให้สิทธิ์ที่ขอ จากนั้นเปิดแอปนี้อีกครั้ง</string>
+    <string name="gmscore_get">รับ GmsCore</string>
+    <string name="gmscore_close">ปิด</string>
+    <string name="gmscore_mount_unsupported">แพตช์การรองรับ GmsCore ทำให้การติดตั้งแบบเมานต์ใช้งานไม่ได้</string>
+    <string name="gmscore_battery_optimized_title">GmsCore ถูกเพิ่มประสิทธิภาพแบตเตอรี่</string>
+    <string name="gmscore_battery_optimized_message">Android จะหยุด GmsCore ในเบื้องหลัง ซึ่งทำให้คุณออกจากระบบและการแจ้งเตือนใช้ไม่ได้ ปิดการเพิ่มประสิทธิภาพแบตเตอรี่สำหรับ GmsCore</string>
+    <string name="gmscore_open_settings">เปิดการตั้งค่า</string>
+    <string name="gmscore_unavailable_title">ใช้ GmsCore ไม่ได้</string>
+    <string name="gmscore_unavailable_message">แอปเข้าถึง GmsCore ไม่ได้ เปิด GmsCore และตรวจสอบสิทธิ์และการตั้งค่ากิจกรรมในเบื้องหลัง</string>
+    <string name="gmscore_open_website">เปิดเว็บไซต์</string>
+    <string name="gmscore_ignore">ไม่สนใจ</string>
+    <string name="section_google_account">บัญชี Google</string>
+    <string name="google_sign_in">ลงชื่อเข้าใช้ด้วย</string>
+    <string name="google_sign_in_summary">โทรศัพท์ที่ไม่มีบริการ Google Play จะใช้ GmsCore เสมอ</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title"><xliff:g id="app">%1$s</xliff:g> จะลงชื่อเข้าใช้บัญชี Google ของคุณอย่างไร</string>
+    <string name="google_sign_in_failed">ลงชื่อเข้าใช้ Google ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="sign_in_setup_title">ตั้งค่าการลงชื่อเข้าใช้ Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> ต้องติดตั้ง Reseam Keyring ก่อน\n\n• แอปที่แพตช์แล้วจะไม่เห็นรหัสผ่านของคุณ\n• ข้อมูลการลงชื่อเข้าใช้ Google ของคุณจะอยู่ในโทรศัพท์เครื่องนี้\n• แต่ละแอปจะได้รับสิทธิ์เข้าถึงเท่าที่จำเป็นเท่านั้น\n\nคุณทำขั้นตอนนี้เพียงครั้งเดียว Android จะขอให้คุณอนุญาตการติดตั้ง</string>
+    <string name="sign_in_setup_learn_more">ดูข้อมูลเพิ่มเติม</string>
+    <string name="sign_in_setup_continue">ต่อไป</string>
+    <string name="sign_in_setup_installing">กำลังติดตั้ง Reseam Keyring</string>
+    <string name="sign_in_setup_failed">ติดตั้ง Reseam Keyring ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="sign_in_setup_name_taken">มี Reseam Keyring ปลอมติดตั้งอยู่ ถอนการติดตั้งก่อน</string>
+    <string name="keyring_update_title">อัปเดต Reseam Keyring</string>
+    <string name="keyring_update_message">แอปนี้มาพร้อมเวอร์ชันที่ใหม่กว่า บัญชีของคุณจะยังลงชื่อเข้าใช้อยู่</string>
+    <string name="keyring_update_action">อัปเดต</string>
+    <string name="keyring_blocked_title">Reseam Keyring ถูกบล็อก</string>
+    <string name="keyring_blocked_message">โทรศัพท์ของคุณบล็อกแอปที่ใช้ลงชื่อเข้าใช้ Google\n\n1. แตะเปิดการตั้งค่า\n2. เปิดการเริ่มอัตโนมัติหรือกิจกรรมในเบื้องหลังสำหรับ Reseam Keyring\n3. กลับมาที่นี่</string>
+    <string name="keyring_blocked_open_settings">เปิดการตั้งค่า</string>
+    <string name="sign_in_again_title">ลงชื่อเข้าใช้ Google อีกครั้ง</string>
+    <string name="sign_in_again_message">การลงชื่อเข้าใช้ Google ย้ายไปอยู่ที่ Reseam Keyring แล้ว ซึ่งเก็บข้อมูลการลงชื่อเข้าใช้ของคุณไว้นอกแอปที่แพตช์แล้ว Android อาจขอให้คุณติดตั้งแอปนี้\n\nจนกว่าคุณจะลงชื่อเข้าใช้อีกครั้ง จะใช้ได้เฉพาะรายการที่ดาวน์โหลดไว้ ใช้บัญชีเดิมเพื่อเก็บรายการเหล่านั้นไว้</string>
+    <string name="signed_out">คุณออกจากระบบอยู่ ใช้ได้เฉพาะรายการที่ดาวน์โหลดไว้</string>
+    <string name="sign_in_again_later">ไว้ทีหลัง</string>
+    <string name="sign_in_again_sign_in">ลงชื่อเข้าใช้</string>
+    <string name="gmscore_no_screen_handler">ไม่มีแอปที่เปิดหน้าจอนี้ได้</string>
+</resources>

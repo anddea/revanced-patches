@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore не встановлено</string>
+    <string name="gmscore_missing_message">Цей застосунок входить через GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), який не встановлено. Встановіть його, відкрийте один раз і надайте запитані дозволи, а потім знову відкрийте цей застосунок.</string>
+    <string name="gmscore_get">Отримати GmsCore</string>
+    <string name="gmscore_close">Закрити</string>
+    <string name="gmscore_mount_unsupported">Патч підтримки GmsCore ламає змонтовані встановлення</string>
+    <string name="gmscore_battery_optimized_title">Для GmsCore увімкнено оптимізацію батареї</string>
+    <string name="gmscore_battery_optimized_message">Android зупинятиме GmsCore у фоні, через що ви вийдете з облікового запису, а сповіщення перестануть працювати. Вимкніть оптимізацію батареї для GmsCore.</string>
+    <string name="gmscore_open_settings">Відкрити налаштування</string>
+    <string name="gmscore_unavailable_title">GmsCore недоступний</string>
+    <string name="gmscore_unavailable_message">Застосунок не має доступу до GmsCore. Відкрийте GmsCore і перевірте його дозволи та налаштування фонової активності.</string>
+    <string name="gmscore_open_website">Відкрити вебсайт</string>
+    <string name="gmscore_ignore">Ігнорувати</string>
+    <string name="section_google_account">Акаунт Google</string>
+    <string name="google_sign_in">Вхід через</string>
+    <string name="google_sign_in_summary">Телефони без сервісів Google Play завжди використовують GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Як <xliff:g id="app">%1$s</xliff:g> має входити у ваш акаунт Google?</string>
+    <string name="google_sign_in_failed">Не вдалося увійти в Google. Спробуйте ще раз.</string>
+    <string name="sign_in_setup_title">Налаштування входу в Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> спочатку потрібно встановити Reseam Keyring.\n\n• Пропатчені застосунки ніколи не бачать ваш пароль\n• Дані для входу в Google залишаються на цьому телефоні\n• Кожен застосунок отримує лише потрібний йому доступ\n\nЦе потрібно зробити лише один раз. Android попросить дозволити встановлення.</string>
+    <string name="sign_in_setup_learn_more">Докладніше</string>
+    <string name="sign_in_setup_continue">Продовжити</string>
+    <string name="sign_in_setup_installing">Установлення Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Не вдалося встановити Reseam Keyring. Спробуйте ще раз.</string>
+    <string name="sign_in_setup_name_taken">Встановлено підроблений Reseam Keyring. Спочатку видаліть його.</string>
+    <string name="keyring_update_title">Оновити Reseam Keyring</string>
+    <string name="keyring_update_message">Цей застосунок містить новішу версію. Ви залишитеся у своїх акаунтах.</string>
+    <string name="keyring_update_action">Оновити</string>
+    <string name="keyring_blocked_title">Reseam Keyring заблоковано</string>
+    <string name="keyring_blocked_message">Телефон блокує застосунок, через який ви входите в Google.\n\n1. Натисніть «Відкрити налаштування»\n2. Увімкніть «Автозапуск» або фонову активність для Reseam Keyring\n3. Поверніться сюди</string>
+    <string name="keyring_blocked_open_settings">Відкрити налаштування</string>
+    <string name="sign_in_again_title">Увійдіть у Google ще раз</string>
+    <string name="sign_in_again_message">Вхід у Google тепер відбувається через Reseam Keyring: дані для входу не потрапляють у пропатчені застосунки. Android може запропонувати встановити його.\n\nДоки ви не ввійдете знову, працюватимуть лише завантаження. Щоб зберегти їх, використовуйте той самий обліковий запис.</string>
+    <string name="signed_out">Ви не ввійшли в акаунт. Працюють лише завантаження.</string>
+    <string name="sign_in_again_later">Не зараз</string>
+    <string name="sign_in_again_sign_in">Увійти</string>
+    <string name="gmscore_no_screen_handler">Немає застосунку, щоб відкрити цей екран</string>
+</resources>
