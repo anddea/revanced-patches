@@ -1,3 +1,15 @@
+# [5.0.0-dev.5](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.4...v5.0.0-dev.5) (2026-12-18)
+
+
+### Bug Fixes
+
+* **YouTube Music:** Tap and hold to redirect to song version did not work ([a685af8](https://github.com/anddea/revanced-patches/commit/a685af8a5d0baaa25e8562503580b57783b0d229))
+
+
+### Features
+
+* **YouTube & YouTube Music:** Add `Google WebView` option to `Sign in with` setting alongisde with `GmsCore` and `Reseam Keyring` options ([64f80f5](https://github.com/anddea/revanced-patches/commit/64f80f58d7f99a94703d20c8682cd1aad12c6437))
+
 # [5.0.0-dev.4](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.3+rewrite...v5.0.0-dev.4) (2026-12-17)
 
 
