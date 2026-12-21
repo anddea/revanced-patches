@@ -54,6 +54,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -166,6 +167,10 @@ public final class PostImageDownloadPatch {
 
     /** Root host -> the post it shows. Used only on the main thread. */
     private static final Map<ComponentHost, PostCard> cards = new WeakHashMap<>();
+    // Only the UI thread touches the views. A feed can recycle a root before the
+    // element arrives, so always match its current text again on delivery.
+    private static final Map<ComponentHost, Boolean> waitingForPost = new WeakHashMap<>();
+    private static final AtomicBoolean refreshPosted = new AtomicBoolean();
 
     @Nullable
     private static Drawable downloadIcon;
@@ -415,6 +420,15 @@ public final class PostImageDownloadPatch {
                     textPostKeys.put(text, AMBIGUOUS);
                 }
             }
+        }
+        if (isImagePost && refreshPosted.compareAndSet(false, true)) {
+            Utils.runOnMainThread(() -> {
+                refreshPosted.set(false);
+                for (ComponentHost root : waitingForPost.keySet().toArray(new ComponentHost[0])) {
+                    if (root != null && root.isAttachedToWindow()) onRootLaidOut(root);
+                    else waitingForPost.remove(root);
+                }
+            });
         }
     }
 
@@ -669,12 +683,22 @@ public final class PostImageDownloadPatch {
                     card.removeButton(root);
                     cards.remove(root);
                 }
-                if (share != null) {
-                    // The element of the post can be parsed after the post was laid out.
-                    FeedVideoCards.scheduleRetry(root);
+                if (share == null) {
+                    waitingForPost.remove(root);
+                } else if (waitingForPost.put(root, Boolean.TRUE) == null) {
+                    // Text can first be drawn one frame after layout. Later metadata
+                    // triggers a refresh in registerPost, without a polling loop.
+                    Runnable check = () -> {
+                        if (root.isAttachedToWindow() && waitingForPost.containsKey(root)) {
+                            onRootLaidOut(root);
+                        }
+                    };
+                    root.postOnAnimation(check);
+                    root.postDelayed(check, 500);
                 }
                 return;
             }
+            waitingForPost.remove(root);
             if (card == null) {
                 card = new PostCard();
                 cards.put(root, card);
@@ -786,6 +810,7 @@ public final class PostImageDownloadPatch {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated // Still abstract in Drawable, including on API 36.
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;

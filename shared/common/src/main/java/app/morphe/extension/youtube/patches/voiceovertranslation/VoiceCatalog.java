@@ -144,6 +144,13 @@ final class VoiceCatalog {
     @Nullable
     static String resolve(String lang, @Nullable String preferredVoiceId) {
         Snapshot snapshot = current;
+        // Reading the saved catalog is asynchronous. A selected Edge ID is
+        // already sufficient for synthesis while the first snapshot loads.
+        if (snapshot.byId.isEmpty() && preferredVoiceId != null
+                && preferredVoiceId.startsWith(getIso639(lang) + "-")
+                && preferredVoiceId.matches("[a-z]{2,3}-(?:[A-Za-z]{4}-)?[A-Z]{2}-[A-Za-z0-9]+Neural")) {
+            return preferredVoiceId;
+        }
         List<Voice> voices = snapshot.byLanguage.get(getIso639(lang));
         if (voices == null || voices.isEmpty()) voices = snapshot.byLanguage.get("en");
         if (voices == null || voices.isEmpty()) return null;

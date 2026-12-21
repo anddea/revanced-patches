@@ -1,11 +1,8 @@
 package app.morphe.extension.youtube.utils;
 
 import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
-import app.reseam.runtime.SettingValue;
 
-import app.reseam.runtime.ToggleValue;
 import app.morphe.extension.youtube.settings.PlayerFullscreenSettings;
-import app.morphe.extension.youtube.settings.PlayerFlyoutMenuSettings;
 import app.morphe.extension.youtube.settings.PlayerCommentsSettings;
 import app.morphe.extension.youtube.patches.general.GeneralPatch;
 import app.morphe.extension.youtube.settings.GeneralSettings;
@@ -64,6 +61,7 @@ public class ExtendedUtils extends PackageUtils {
     public static final boolean IS_19_26_OR_GREATER = isVersionOrGreater("19.26.00");
     public static final boolean IS_19_28_OR_GREATER = isVersionOrGreater("19.28.00");
     public static final boolean IS_19_29_OR_GREATER = isVersionOrGreater("19.29.00");
+    public static final boolean IS_19_30_OR_GREATER = isVersionOrGreater("19.30.00");
     public static final boolean IS_19_34_OR_GREATER = isVersionOrGreater("19.34.00");
     public static final boolean IS_20_10_OR_GREATER = isVersionOrGreater("20.10.00");
     public static final boolean IS_20_22_OR_GREATER = isVersionOrGreater("20.22.00");
@@ -113,53 +111,6 @@ public class ExtendedUtils extends PackageUtils {
 
         PlayerCommentsSettings.hidePreviewCommentOldMethod.setValue(enabled && !newMethod);
         PlayerCommentsSettings.hidePreviewCommentNewMethod.setValue(enabled && newMethod);
-    }
-
-    /**
-     * Settings that also turn the additional settings of the player flyout menu on or off.
-     */
-    private static final class AdditionalSettingsHolder {
-        static final SettingValue<?>[] SETTINGS = {
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAmbient,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuHelp,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPip,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPremiumControls,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStableVolume,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStatsForNerds,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuWatchInVr,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuYtMusic,
-                GeneralSettings.spoofAppVersion,
-                GeneralSettings.spoofAppVersionTarget
-        };
-    }
-
-    public static void setPlayerFlyoutMenuAdditionalSettings() {
-        PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAdditionalSettings.setValue(isAdditionalSettingsEnabled());
-    }
-
-    private static boolean isAdditionalSettingsEnabled() {
-        // In the old player flyout panels, the video quality icon and additional quality icon are the same
-        // Therefore, additional Settings should not be blocked in old player flyout panels
-        if (isSpoofingToLessThan("18.22.00"))
-            return false;
-
-        boolean additionalSettingsEnabled = true;
-        final ToggleValue[] additionalSettings = {
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAmbient,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuHelp,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPip,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuPremiumControls,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStableVolume,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStatsForNerds,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuWatchInVr,
-                PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuYtMusic,
-        };
-        for (ToggleValue s : additionalSettings) {
-            additionalSettingsEnabled &= s.getValue();
-        }
-        return additionalSettingsEnabled;
     }
 
     public static LinearLayout prepareMainLayout(Context mContext) {

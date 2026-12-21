@@ -50,8 +50,6 @@ import androidx.annotation.NonNull;
 
 import com.google.protobuf.MessageLite;
 
-import org.apache.commons.lang3.StringUtils;
-
 import java.lang.ref.WeakReference;
 
 import java.util.ArrayList;
@@ -214,6 +212,12 @@ public final class ActionButtonsFilter extends Filter {
     private final StringFilterGroup actionBarGroup;
     private final StringFilterGroup likeSubscribeGlow;
     private final StringFilterGroup moreButton;
+    private final StringFilterGroup shareTarget = new StringFilterGroup(
+            PlayerActionButtonsSettings.hideRemixButton, "share_sheet_first_party_share_target.e"
+    );
+    private final ByteArrayFilterGroup remixAction = new ByteArrayFilterGroup(
+            null, "\005REMIX", "/remix_delhi_"
+    );
     private final StringFilterGroupList accessibilityGroupList = new StringFilterGroupList();
     private final ByteArrayFilterGroupList bufferGroupList = new ByteArrayFilterGroupList();
 
@@ -234,7 +238,7 @@ public final class ActionButtonsFilter extends Filter {
                 PlayerActionButtonsSettings.hideMoreButton,
                 MORE_BUTTON_PATH
         );
-        addPathCallbacks(likeSubscribeGlow, moreButton);
+        addPathCallbacks(likeSubscribeGlow, moreButton, shareTarget);
 
         accessibilityGroupList.addAll(
                 new StringFilterGroup(
@@ -268,10 +272,10 @@ public final class ActionButtonsFilter extends Filter {
     }
 
     private static boolean isVideoActionBar(@NonNull String identifier) {
-        return StringUtils.startsWithAny(identifier, COMPACTIFY_VIDEO_ACTION_BAR_PREFIX, VIDEO_ACTION_BAR_PREFIX);
+        return identifier.startsWith(COMPACTIFY_VIDEO_ACTION_BAR_PREFIX) || identifier.startsWith(VIDEO_ACTION_BAR_PREFIX);
     }
 
-    private static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
+    public static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
         // Buttons without an icon name have the number of their icon. The number is checked first,
         // as the classic layout gives a button without an icon name the icon of another button,
         // such as the flag of the Report button to the Stop ads button.
@@ -296,12 +300,16 @@ public final class ActionButtonsFilter extends Filter {
     public boolean isFiltered(String path, String identifier, String allValue, byte[] buffer,
                               StringFilterGroup matchedGroup, FilterContentType contentType, int contentIndex) {
         if (matchedGroup == likeSubscribeGlow) {
-            return StringUtils.startsWithAny(
-                    path,
-                    COMPACT_CHANNEL_BAR_PREFIX,
-                    COMPACTIFY_VIDEO_ACTION_BAR_PREFIX,
-                    VIDEO_ACTION_BAR_PREFIX
-            );
+            return path.startsWith(COMPACT_CHANNEL_BAR_PREFIX)
+                    || path.startsWith(COMPACTIFY_VIDEO_ACTION_BAR_PREFIX)
+                    || path.startsWith(VIDEO_ACTION_BAR_PREFIX);
+        }
+        if (matchedGroup == shareTarget) {
+            // Match the length-prefixed action or its asset on the target. The parent
+            // contains data for several targets and the image alone is not a button.
+            return path.startsWith("share_sheet_container.")
+                    && path.endsWith("|ContainerType|")
+                    && remixAction.check(buffer).isFiltered();
         }
         if (matchedGroup == moreButton) {
             return true;

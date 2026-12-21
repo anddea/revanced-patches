@@ -34,6 +34,17 @@ public class VoiceCatalogTest {
     }
 
     @Test
+    public void coldStartKeepsTheExplicitVoiceUntilTheCatalogArrives() {
+        VoiceCatalog.setAvailableVoices(Collections.emptyList());
+        assertEquals("ru-RU-DmitryNeural", VoiceCatalog.resolve("ru", "ru-RU-DmitryNeural"));
+        assertEquals("ru-RU-SvetlanaNeural", VoiceCatalog.resolve("ru-RU", "ru-RU-SvetlanaNeural"));
+        assertNull(VoiceCatalog.resolve("ru", "de-DE-KatjaNeural"));
+        assertNull(VoiceCatalog.resolve("ru", "auto"));
+        assertNull(VoiceCatalog.resolve("ru", "ru-RU-Invalid'Neural"));
+        assertNull(VoiceCatalog.getVoice("ru-RU-DmitryNeural"));
+    }
+
+    @Test
     public void dynamicCatalogPreservesNativeLanguageAndMultilingualFiltering() {
         VoiceCatalog.setAvailableVoices(Arrays.asList(
                 new VoiceCatalog.Voice(true, "tr-TR-AhmetNeural"),

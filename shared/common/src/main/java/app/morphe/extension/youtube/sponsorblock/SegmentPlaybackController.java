@@ -166,6 +166,7 @@ public class SegmentPlaybackController {
      */
     @Nullable
     private static SponsorSegment scheduledUpcomingSegment;
+    private static SponsorSegment previewSegment;
     /**
      * Used to prevent re-showing a previously hidden skip button when exiting an embedded segment.
      * Only used when {@link SbSettings#sbAutoHideSkipButton} is enabled.
@@ -273,7 +274,8 @@ public class SegmentPlaybackController {
     }
 
     static void addUnsubmittedSegment(SponsorSegment segment) {
-        Objects.requireNonNull(segment);
+        previewSegment = Objects.requireNonNull(segment);
+        scheduledUpcomingSegment = null;
         if (segments == null) {
             segments = new SponsorSegment[1];
         } else {
@@ -284,6 +286,8 @@ public class SegmentPlaybackController {
     }
 
     static void removeUnsubmittedSegments() {
+        if (scheduledUpcomingSegment == previewSegment) scheduledUpcomingSegment = null;
+        previewSegment = null;
         if (segments == null || segments.length == 0) {
             return;
         }
@@ -310,6 +314,7 @@ public class SegmentPlaybackController {
         videoId = "";
         ShortsSponsorBlockController.clear();
         segments = null;
+        previewSegment = null;
         highlightSegment = null;
         highlightSegmentInitialShowEndTime = 0;
         timeWithoutSegments = null;
@@ -429,7 +434,12 @@ public class SegmentPlaybackController {
                 Logger.printDebug(() -> "Ignoring segments for prior video: " + newlyLoadedVideoId);
                 return;
             }
+            // A server response may arrive after the user started a local preview.
             setSegments(segments);
+            if (previewSegment != null) {
+                addUnsubmittedSegment(previewSegment);
+                return;
+            }
 
             final long videoTime = VideoInformation.getVideoTime();
             if (highlightSegment != null) {
@@ -886,6 +896,12 @@ public class SegmentPlaybackController {
      * Checks if the segment should be auto-skipped _and_ if undo autoskip is not active.
      */
     private static boolean shouldAutoSkipAndUndoSkipNotActive(SponsorSegment segment, long currentVideoTime) {
+        // An existing sponsor segment can cover both the lead-in and the entire
+        // preview. Do not jump over the draft before it can be evaluated.
+        if (previewSegment != null && currentVideoTime >= previewSegment.start - 2000
+                && currentVideoTime < previewSegment.end) {
+            return segment == previewSegment;
+        }
         if (!segment.shouldAutoSkip()) {
             return false;
         }

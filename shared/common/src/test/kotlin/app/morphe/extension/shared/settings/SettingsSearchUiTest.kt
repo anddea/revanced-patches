@@ -29,7 +29,13 @@ import java.util.zip.ZipEntry
 import java.util.zip.ZipOutputStream
 
 @RunWith(RobolectricTestRunner::class)
-@Config(manifest = Config.NONE, sdk = [28])
+// Reseam retains the first application context in a Robolectric sandbox.
+// Give the settings UI its own sandbox so the mounted search assets belong to that context.
+@Config(
+    manifest = Config.NONE,
+    sdk = [28],
+    instrumentedPackages = ["app.morphe.extension.shared.settings"],
+)
 class SettingsSearchUiTest {
     private lateinit var body: LinearLayout
     private lateinit var page: LinearLayout

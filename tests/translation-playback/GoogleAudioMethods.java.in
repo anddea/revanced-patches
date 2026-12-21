@@ -1,0 +1,93 @@
+package app.morphe.extension.youtube.patches.voiceovertranslation;
+
+import java.util.List;
+
+class GoogleAudioBoundaries {
+    static OriginalAudio original;
+    static class TranslationMixer {
+        static long quietStart(String id, long lower, long start) {
+            return original.earliest(lower, start);
+        }
+    }
+    static boolean isTestSpeaking, wasExplicitSeek;
+    static long currentSpeechStartMs;
+    static final String TTS_ENGINE_SYSTEM = "system", currentVideoId = "video";
+    static String voice;
+    static String resolveTargetLang() { return "ru"; }
+    static String resolveVoice(String lang) { return voice; }
+    static class TtsCache {
+        static long duration;
+        static long getDuration(String id, int index, String selected, String lang, String text) {
+            if (selected == null || TTS_ENGINE_SYSTEM.equals(selected)) {
+                throw new AssertionError("Cannot look up an Edge clip without an Edge voice");
+            }
+            return currentVideoId.equals(id) && index == 1 && "voice".equals(selected)
+                    && "ru".equals(lang) && "line".equals(text) ? duration : -1;
+        }
+    }
+    static long scheduledCheckForSegmentStartMs = -1, segmentCheckGeneration, checkedTime;
+    static void videoTimeChanged(long time) { checkedTime = time; }
+    static class Utils {
+        static Runnable callback;
+        static long delay;
+        static void runOnMainThreadDelayed(Runnable task, long ms) {
+            callback = task;
+            delay = ms;
+        }
+    }
+    static int lastSpokenIndex, stopped, checks;
+    static long ttsEndVideoTimeMs;
+    static float currentTtsBaseRate, lastAppliedPlaybackSpeed;
+    static TtsEngine ttsEngine;
+    static List<TranscriptSegment> segments = List.of(new TranscriptSegment(1000, 5000));
+
+    static class TranscriptSegment {
+        final String text;
+        final long startMs, endMs;
+        long playbackStartMs, playbackEndMs;
+        TranscriptSegment(long start, long end) {
+            text = "line";
+            startMs = playbackStartMs = start;
+            endMs = playbackEndMs = end;
+        }
+    }
+
+    static class VideoInformation {
+        static long time;
+        static boolean playing, ended;
+        static long getVideoTime() { return time; }
+        static boolean isAtEndOfVideo() { return ended; }
+        static boolean isPlayerPlaying() { return playing; }
+        static float speed = 1.25f;
+        static float getPlaybackSpeed() { return speed; }
+    }
+
+    static class TtsEngine {
+        boolean speaking;
+        boolean isSpeaking() { return speaking; }
+        long id = 1;
+        int resumes, plays, clears;
+        float rate;
+        long getPlaybackId() { return id; }
+        void clearBusy(long playbackId) { if (playbackId == id) clears++; }
+        void resume() { resumes++; }
+        void play(byte[] data, float volume, float speed, long offset, long playbackId, Runnable callback) {
+            plays++;
+            rate = speed;
+        }
+    }
+
+    static void stopTtsPreservingMultiplier() { stopTts(); }
+    static void stopTts() { stopped++; lastSpokenIndex = -1; ttsEngine.id++; }
+    static void triggerNextSegmentCheck() { checks++; }
+    static class VoiceOverTranslationGoogleSettings {
+        static float googleVotMaxSpeechRate = 1.5f;
+    }
+    static class SettingValues {
+        static float floatValue(float value) { return value; }
+    }
+}
+
+public class GoogleAudioMethods extends GoogleAudioBoundaries {
+    // PRODUCTION_METHODS
+}

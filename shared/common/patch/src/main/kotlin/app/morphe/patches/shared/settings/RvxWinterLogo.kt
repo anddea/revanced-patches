@@ -10,6 +10,15 @@ internal fun PatchRuntime.addWinterLogo(): Int {
     return addSeasonalDrawable("logo_xisr_winter.svg", "rvx_about_xisr_winter")
 }
 
+/** The settings page can switch theme without changing Android's configuration. */
+internal fun PatchRuntime.addWinterCardLogos(music: Boolean): Pair<Int, Int> {
+    if (music) return addWinterLogo().let { it to it }
+    fun add(name: String) = resources.addFile(
+        "drawable", name, "res/drawable-nodpi/$name.png", bundledResource("rvx", "$name.png"), "nodpi",
+    ).toInt()
+    return add("rvx_about_winter_light") to add("rvx_about_winter_dark")
+}
+
 internal fun PatchRuntime.addWinterHat(): Int = addSeasonalDrawable("santa_hat.svg", "rvx_about_santa_hat")
 
 private fun PatchRuntime.addSeasonalDrawable(file: String, name: String): Int {

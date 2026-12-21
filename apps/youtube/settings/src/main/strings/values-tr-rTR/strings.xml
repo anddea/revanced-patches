@@ -11,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">Özel iletişim kutusu kullanılıyor</string>
     <string name="advanced_video_quality_menu_type_summary_off">"Eski stil açılır menü kullanılıyor"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"Özel iletişim kutusu kullanılıyor"</string>
+    <string name="aislist_blocklist_cache">Aylı listesi bloklama listesinin önbelleği</string>
     <string name="aislist_blocklist_channels">Engellenen kanallar</string>
     <string name="aislist_hidden_all_time">Tüm zamanlarda gizlenen videolar</string>
     <string name="aislist_hidden_day">Son 24 saatte gizlenen videolar</string>
+    <string name="aislist_hide_count_home">Evden gizlenme listesini say</string>
+    <string name="aislist_hide_count_search">Gizlenme listesinin sayısını aramak</string>
+    <string name="aislist_hides24h">24 saatlik bir gizlilik listesi</string>
+    <string name="aislist_last_fetch_ms">Son alınan ms\'yi kaydet</string>
     <string name="aislist_submit_flyout_menu">Video menüsüne rapor öğesi ekle</string>
     <string name="aislist_submit_flyout_menu_summary">Video menüsüne, bir videonun kanalını AiSList\'e bildiren bir öğe ekle</string>
     <string name="aislist_submit_username">Gönderen adı</string>
     <string name="aislist_submit_username_summary">Herkese açık AiSList liderlik tablosunda raporlarınızın yanında görünen ad. Bu alan boşken raporlama kullanılamaz</string>
+    <string name="aislist_warnlist_cache">Alarm listesi önbelleği</string>
     <string name="aislist_warnlist_channels">Uyarı listesindeki kanallar</string>
     <string name="alt_thumbnail_stills_about">Hareketsiz video çekimleri</string>
     <string name="alt_thumbnail_stills_about_summary">Her videonun başından / ortasından / sonundan hareketsiz yakalamalar alınır. Bu resimler YouTube\'da yerleşiktir ve harici bir API kullanılmaz</string>
+    <string name="always_repeat">Her zaman tekrarla</string>
+    <string name="always_repeat_pause">Her zaman durak tekrarlayın</string>
     <string name="animation_type">Çift tıklama animasyonu</string>
     <string name="animation_type_heart">Kalp</string>
     <string name="animation_type_heart_tint">Kalp (Renk Tonlu)</string>
@@ -50,6 +58,7 @@
     <string name="auto_captions_style">Otomatik altyazı görünürlüğü</string>
     <string name="auto_captions_style_both_disabled">Asla gösterme</string>
     <string name="auto_captions_style_both_enabled">Her zaman göster</string>
+    <string name="auto_captions_style_migrated">Otomatik başlık biçimi göç</string>
     <string name="auto_captions_style_with_volume_only">Ses kapatılmadığında göster</string>
     <string name="auto_captions_style_without_volume_only">Ses kapatıldığında göster</string>
     <string name="auto_pause_on_lock">Cihaz kilitliyken otomatik duraklat</string>
@@ -60,6 +69,7 @@
     <string name="auto_translate_additional_languages_summary">Otomatik çeviri menüsüne daha fazla dil ekler</string>
     <string name="back_button_always_exits_feed">Geri düğmesi akıştan çıkar</string>
     <string name="back_button_always_exits_feed_summary">Geri tuşuna basıldığında uygulamayı kapat</string>
+    <string name="back_button_always_exits_feed_summary_off">"Yemeklerin üst kısmına geriye basmak"</string>
     <string name="back_button_always_exits_feed_summary_on">"Geri tuşuna basıldığında uygulamayı kapat"</string>
     <string name="bypass_ambient_mode_restrictions">Ambiyans modu kısıtlamalarını atla</string>
     <string name="bypass_ambient_mode_restrictions_summary">Güç tasarrufu Ambiyans modu kısıtlamaları atlanıyor</string>
@@ -75,10 +85,11 @@
     <string name="change_form_factor_automotive">Otomotiv</string>
     <string name="change_form_factor_default">Varsayılan</string>
     <string name="change_form_factor_large">Otomotiv</string>
-    <string name="change_form_factor_large_width_dp">Tablet (Min 600 dp)</string>
+    <string name="change_form_factor_large_width_dp">Tablet (en az 600 dp)</string>
     <string name="change_form_factor_small">Telefon</string>
     <string name="change_form_factor_small_width_dp">Tablet</string>
     <string name="change_form_factor_unknown">Bilinmiyor</string>
+    <string name="change_form_factor_wearable">Giyilebilir</string>
     <string name="change_player_flyout_menu_toggle">Geçiş anahtarı tipini değiştir</string>
     <string name="change_player_flyout_menu_toggle_summary">Yazı geçişleri kullanılıryor</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"Anahtar geçişleri kullanılıyor"</string>
@@ -127,6 +138,8 @@ Sınırlama: Araç çubuğundaki Geri butonu çalışmayabilir"</string>
     <string name="change_youtube_header_summary">Premium başlık etkin</string>
     <string name="change_youtube_header_summary_off">"Genel başlıklar etkin"</string>
     <string name="change_youtube_header_summary_on">"Premium başlık etkin"</string>
+    <string name="clear_cache_on_startup">Başlatma sırasında önbelleği temizle</string>
+    <string name="clear_cache_on_startup_summary">Sıcak başlangıçta bir kez geçici uygulama dosyalarını temizle. DRM\'ün tekrarlaması sorunları için yardımcı olabilir. Sonraki soğuk başlangıçta uygulanır ve yavaş başlangıç olabilir</string>
     <string name="codecs">Video kodekleri</string>
     <string name="codecs_summary">Yeni kodekler daha iyi kalite ve daha yüksek çözünürlük sunar, ancak eski Yansıtma cihazları bunları oynatamayabilir</string>
     <string name="copy_comments">Yorumları kopyala</string>
@@ -136,12 +149,15 @@ Sınırlama: Araç çubuğundaki Geri butonu çalışmayabilir"</string>
     <string name="copy_video_title">Video başlığını kopyala</string>
     <string name="copy_video_title_summary">Videonun başlığını kopyalamak için dokunup basılı tutun</string>
     <string name="custom_dpi">Özel DPI (inç başına piksel sayısı)</string>
+    <string name="custom_dpi_summary">Bu uygulama için yalnızca inç başına noktalarda zorunlu görüntü yoğunluğu (0 = sistem öntanımlı)</string>
     <string name="custom_filter">Özel filtreyi etkinleştir</string>
     <string name="custom_filter_strings">Özel filtre</string>
     <string name="custom_filter_strings_summary">Filtrelenecek bileşen yolu oluşturucu dizelerinin yeni satırlarla ayrılmış listesi</string>
     <string name="custom_filter_summary">Özel filtre etkin</string>
     <string name="custom_filter_summary_off">"Özel filtre devre dışı"</string>
     <string name="custom_filter_summary_on">"Özel filtre etkin"</string>
+    <string name="custom_playback_audio_pitches">Özel ses yüksekliği ön ayarlarını düzenle</string>
+    <string name="custom_playback_audio_pitches_summary">0.85x veya 1.3x gibi ses yüksekliği ön ayarlarını ekle, boşluklar veya yeni satırlar (0.05x ila 8x) ile ayrılmış</string>
     <string name="custom_playback_speed_menu_type">Oynatma hızı panel türü</string>
     <string name="custom_playback_speed_menu_type_custom_legacy">Özel (Eski)</string>
     <string name="custom_playback_speed_menu_type_custom_modern">Özel (Modern)</string>
@@ -185,6 +201,7 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
     <string name="dearrow_connection_toast_summary_on">"DeArrow kullanılamadığında uyarı gösterilir"</string>
     <string name="dearrow_guidelines">Yönergeler</string>
     <string name="dearrow_guidelines_summary">Yönergeler, başlıklar ve küçük resimler göndermek ve bunlara oy vermek için kurallar ve ipuçları içerir</string>
+    <string name="dearrow_seen_guidelines">Görülen yönergeleri</string>
     <string name="dearrow_thumbnail_home">Ana Sayfa sekmesi için</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow &amp; Orijinal kapak resimleri</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow &amp; Hareketsiz yakalamalar</string>
@@ -232,6 +249,8 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
     <string name="debug_save_push_notifications_summary">Alınan anlık bildirimleri uygulama verilerindeki bir dosyaya kaydeder. Dosya; bildirim metinleri ve kanal adları gibi özel bilgiler içerebilir</string>
     <string name="debug_saved_push_notifications">Kaydedilen anlık bildirimleri dışa aktar</string>
     <string name="debug_saved_push_notifications_summary">Kaydedilen anlık bildirimleri dışa aktarın veya temizleyin</string>
+    <string name="default_playback_audio_pitch">Öntanımlı ses çalma yüksekliği</string>
+    <string name="default_playback_audio_pitch_dialog">Öntanımlı ses çalma yüksekliği</string>
     <string name="default_playback_speed">Varsayılan oynatma hızı</string>
     <string name="default_playback_speed_dialog">Varsayılan oynatma hızı</string>
     <string name="default_playback_speed_shorts">Shorts\'ta varsayılan oynatma hızı</string>
@@ -240,14 +259,31 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
     <string name="default_video_quality_mobile_shorts">Mobil ağda varsayılan Shorts kalitesi</string>
     <string name="default_video_quality_wifi">Wi̇-Fi ağında varsayılan video kalitesi</string>
     <string name="default_video_quality_wifi_shorts">Wi-Fi ağında varsayılan Shorts kalitesi</string>
+    <string name="deprecated_disable_translucent_navigation_bar">Çelişkili navigasyon çubuğunu devre dışı bırak</string>
+    <string name="deprecated_disable_translucent_navigation_bar_summary">Navigasyon çubuğu açık değil</string>
     <string name="deprecated_restore_old_video_action_bar">Eski video eylem çubuğunu geri yükle</string>
     <string name="deprecated_restore_old_video_action_bar_summary">"Video eylem düğmelerinin gizlenememesi sorununu düzeltir
 
 Sınırlama: Eski stil \'Diğer videolar\' katmanına geri döner"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">YouTube Müzik düğmesi üzerinde duran yıkılmış</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">Deprok edilmiş geriye dönmüş üçüncü taraf youtube müzik paket adı</string>
+    <string name="deprecated_sb_category_filler_opacity">Eskimiş sb kategori doldurucu opaklığı</string>
+    <string name="deprecated_sb_category_highlight_opacity">Eskimiş sb kategorisi aydınlatma opaklığı</string>
+    <string name="deprecated_sb_category_hook_opacity">Eskimiş sb kategorisi kablosu opaklığı</string>
+    <string name="deprecated_sb_category_interaction_opacity">Eskimiş sb kategori etkileşim opaklığı</string>
+    <string name="deprecated_sb_category_intro_opacity">Eskimiş sb kategori girişi ışık geçirmezliği</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">Sb kategorisi müzik offtopic opacity</string>
+    <string name="deprecated_sb_category_outro_opacity">Eskimiş sb kategorisi outro ışık geçirmezliği</string>
+    <string name="deprecated_sb_category_preview_opacity">Değiştirilmiş sb kategori önizleme opaklığı</string>
+    <string name="deprecated_sb_category_self_promo_opacity">Değiştirilmiş sb kategorisi kendi promosyonu opaklığı</string>
+    <string name="deprecated_sb_category_sponsor_opacity">Değiştirilmiş sb kategori sponsoru ışık geçirmezliği</string>
+    <string name="deprecated_swipe_overlay_rect_size">Sıkıntılı sürükleme üst katman düz boyutu</string>
     <string name="deprecated_tablet_layout_in_player">Oynatıcıda tablet düzenini etkinleştir</string>
     <string name="deprecated_tablet_layout_in_player_summary">"Eski oynatıcı düzenini geri yükler
 
 Sınırlamalar: \'Eski video eylem çubuğunu geri yükle\' kapatılırsa, \'Daha fazla video\' katmanı kullanılamayabilir"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">Depresyonlu saat sonra saklanmak kaldırma atıştırmalık barı</string>
+    <string name="deprecated_watch_later_wide_drag_handles">Sonraki saatlerde geniş çekim elleri</string>
     <string name="disable_ambient_mode">Ambiyans modu\'nu devre dışı bırak</string>
     <string name="disable_ambient_mode_in_fullscreen">Tam ekranda ambiyans modunu devre dışı bırak</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">Ambiyans modu tam ekranda devre dışı</string>
@@ -285,6 +321,9 @@ Sınırlamalar: \'Eski video eylem çubuğunu geri yükle\' kapatılırsa, \'Dah
     <string name="disable_engagement_panel_summary_off">"Etkileşim paneli açık"</string>
     <string name="disable_engagement_panel_summary_on">"Etkileşim paneli devre dışı"</string>
     <string name="disable_fullscreen_zoom_gesture">Kıstırma ile yakınlaştırma hareketini devre dışı bırak</string>
+    <string name="disable_fullscreen_zoom_gesture_summary">Çubuğu sıkıştırarak büyütme jesti etkisizleştirildi</string>
+    <string name="disable_fullscreen_zoom_gesture_summary_off">"Çıkışla zoom hareketleri etkinleştirilmiştir"</string>
+    <string name="disable_fullscreen_zoom_gesture_summary_on">"Çubuğu sıkıştırarak büyütme jesti etkisizleştirildi"</string>
     <string name="disable_haptic_feedback_chapters">Bölümler titreşimini devre dışı bırak</string>
     <string name="disable_haptic_feedback_chapters_summary">Bölümler titreşimi devre dışı</string>
     <string name="disable_haptic_feedback_chapters_summary_off">"Bölümler titreşimi etkin"</string>
@@ -328,6 +367,9 @@ Sınırlamalar: \'Eski video eylem çubuğunu geri yükle\' kapatılırsa, \'Dah
     <string name="disable_like_dislike_glow_summary_off">"Beğen Ve beğenme butonları bahsedildiğinde parıldayacak"</string>
     <string name="disable_like_dislike_glow_summary_on">"Beğen Ve beğenme butonları bahsedildiğinde parıldamayacak"</string>
     <string name="disable_playlist_autoplay">Çalma listelerinin otomatik olarak sonraki videoya geçmesini engeller</string>
+    <string name="disable_playlist_autoplay_summary">Çalma listelerinin otomatik olarak bir sonraki videoya geçmesini engeller</string>
+    <string name="disable_playlist_autoplay_summary_off">"Çalma listeleri otomatik olarak bir sonraki videoya ilerler"</string>
+    <string name="disable_playlist_autoplay_summary_on">"Çalma listelerinin otomatik olarak bir sonraki videoya geçmesini engeller"</string>
     <string name="disable_resuming_miniplayer">Mini oynatıcıyı sürdürmeyi devre dışı bırak</string>
     <string name="disable_resuming_miniplayer_summary">İzlemeye devam et özelliği, uygulama başlangıcında devam etmeyecektir</string>
     <string name="disable_resuming_miniplayer_summary_off">"<b>İzlemeye devam et</b> özelliği, uygulama başlangıcında devam edecektir.\n\nBilgi:\n• <b>İzlemeye devam et</b>, YouTube Premium özelliğidir.\n• Bu ayar, <b>İzlemeye devam et</b> özelliğinin etkinleştirilmesini zorlamaz"</string>
@@ -391,6 +433,9 @@ Bilgi:
 • HDR video için VP9 codec\'i hala kullanılmaktadır"</string>
     <string name="disable_vp9_codec_summary_off">"VP9 codec\'i etkin"</string>
     <string name="disable_vp9_codec_summary_on">"VP9 codec\'i devre dışı bırakıldı\n\nBilgi:\n• Maksimum çözünürlük 1080p\'dir\n• Video oynatma VP9\'a göre daha fazla internet verisi kullanacaktır\n• HDR video için VP9 codec\'i hala kullanılmaktadır"</string>
+    <string name="double_back_to_close_timeout">Zamanı kapatmak için iki kat geri dön</string>
+    <string name="double_tap_seek_backward">Arama için iki kere dokun</string>
+    <string name="double_tap_seek_forward">Önüne bakmak için iki kat tıklayın</string>
     <string name="download_force4k">4K indirme kullanılabilirliğini zorla</string>
     <string name="download_force4k_summary">YouTube bu cihazın oynatamayacağına karar verse bile 1440p ve 4K indirmeler sunar</string>
     <string name="dual_captions_enabled">İki dilli altyazılar</string>
@@ -415,6 +460,9 @@ Bilgi:
     <string name="enable_narrow_navigation_buttons_summary_off">"Gezinme düğmeleri arasındaki boşluk daralır"</string>
     <string name="enable_narrow_navigation_buttons_summary_on">"Gezinme düğmeleri arasındaki boşluk daralır"</string>
     <string name="enable_playback_audio_pitch">Ses perdesi kontrollerini etkinleştir</string>
+    <string name="enable_playback_audio_pitch_summary">Ses yüksekliği kontrolleri etkinleştirilmiştir</string>
+    <string name="enable_playback_audio_pitch_summary_off">"Ses yüksekliği kontrolleri devre dışı"</string>
+    <string name="enable_playback_audio_pitch_summary_on">"Ses yüksekliği kontrolleri etkinleştirilmiştir"</string>
     <string name="enable_seekbar_tapping">Zaman çubuğuna dokunmayı etkinleştir</string>
     <string name="enable_seekbar_tapping_summary">Zaman çubuğuna dokunma etkin</string>
     <string name="enable_seekbar_tapping_summary_off">"Zaman çubuğuna dokunma kapalı"</string>
@@ -499,8 +547,8 @@ Siz sekmesi → Kanalı görüntüle → Menü → Ayarlar"</string>
     <string name="external_downloader_package_name_video">Video indirici paket adı</string>
     <string name="external_downloader_package_name_video_dialog">Video indirici paket adı</string>
     <string name="external_downloader_package_name_video_dialog_summary">Yüklü harici indirici uygulamanızın paket adı</string>
-    <string name="external_downloader_package_name_video_long_press">Long press video downloader package name</string>
-    <string name="external_downloader_package_name_video_long_press_dialog">Long press video downloader package name</string>
+    <string name="external_downloader_package_name_video_long_press">Uzun basış video indirici paket adı</string>
+    <string name="external_downloader_package_name_video_long_press_dialog">Uzun basış video indirici paket adı</string>
     <string name="external_downloader_package_name_video_long_press_dialog_summary">Kullandığınız harici indirme uygulamasının paket adı, NewPipe yada YTDLnis, uzun basılı tutulduğunda</string>
     <string name="external_downloader_package_name_video_long_press_summary">Kullandığınız harici indirme uygulamasının paket adı, NewPipe yada YTDLnis, uzun basılı tutulduğunda</string>
     <string name="external_downloader_package_name_video_summary">Yüklü harici indirici uygulamanızın paket adı</string>
@@ -508,6 +556,7 @@ Siz sekmesi → Kanalı görüntüle → Menü → Ayarlar"</string>
     <string name="feed_download_flyout_button_summary">İndirme öğesi bulunmayan akış videolarının menülerine bir indirme öğesi ekler</string>
     <string name="feed_long_press_menu">Video menüsünü açmak için dokunun ve basılı tutun</string>
     <string name="feed_long_press_menu_summary">Akış videosu üzerinde herhangi bir yere dokunup basılı tutmak, menüsünü açar</string>
+    <string name="feed_menu_button_description">Yemek menüsü düğmesi açıklaması</string>
     <string name="feed_watch_later_button">Küçük resimlerde Daha Sonra İzle düğmesini göster</string>
     <string name="feed_watch_later_button_summary">Akış videolarının küçük resimlerinde, video kaydedilmişse bir onay işaretiyle birlikte bir \'Daha sonra izle\' düğmesi gösterilir. Buna dokunmak videoyu kaydeder veya kaldırır, basılı tutmak ise \'Oynatma listesine kaydet\' seçeneğini açar</string>
     <string name="fix_hype_button_icon">Hype düğmesinin simgesini düzelt</string>
@@ -526,6 +575,7 @@ Bilinen sorun: Bazen kaydırma kaplaması, tam ekran moduna geçmeden önce gör
     <string name="fix_transcript_summary">Transkript mevcut</string>
     <string name="fix_transcript_summary_off">"Ön koşul kontrolü başarısız olduğu için transkript mevcut olmayabilir"</string>
     <string name="fix_transcript_summary_on">"Transkript mevcut"</string>
+    <string name="force_avc_codec">AVC codec\'i zorla</string>
     <string name="force_hdr_video">HDR videoyu zorla</string>
     <string name="force_hdr_video_summary">Uygulamayı bu cihazı HDR destekli olarak tanımaya zorlar</string>
     <string name="fullscreen_large_seekbar">Tam ekranda büyük ilerleme çubuğunu etkinleştir</string>
@@ -539,15 +589,28 @@ Bilinen sorun: Bazen kaydırma kaplaması, tam ekran moduna geçmeden önce gör
     <string name="fullscreen_video_scale_zoom">Yakınlaştır (kırparak doldur)</string>
     <string name="gemini_api_key">Gemini API anahtarı</string>
     <string name="gemini_api_key_summary">"https://aistudio.google.com/apikey adresinden API anahtarı alın"</string>
+    <string name="gemini_google_search">Google Arama ile yer</string>
+    <string name="gemini_google_search_summary">Gemini\'ün kaynak bağlantıları ile web\'de özet ve sohbet cevapları arayalım. Gemini 3 Arama yerleştirme ücretli giriş ve mevcut kvota ile Gemini API erişimi gerektirir. Google AI abonelik planları ücretli API erişim içermez, API faturası ayrıdır. Ek API ücretleri uygulanabilir</string>
+    <string name="gemini_highlight_words">Konuşulan kelimeleri vurgulayın</string>
+    <string name="gemini_highlight_words_summary">Video altyazılarında konuşulan her kelimeyi vurgulayın</string>
+    <string name="gemini_models">Model kaskad</string>
+    <string name="gemini_models_summary">Satır başına bir model ID\' si giriniz, yedek sırayla. Tüm API anahtarları bir sonraki modelden önce deneniyor. Varsayılan kaskadayı kullanmak için boş bırakın veya onu geri getirmek için Reset kullanın</string>
+    <string name="gemini_settings_search">Gemini ile arama ayarları</string>
+    <string name="gemini_settings_search_summary">Yerel ayarlar arama sonuçları bulunmadığında Gemini kullanılır</string>
+    <string name="gemini_settings_search_summary_off">"Gemini ayar arama için kullanılmaz"</string>
+    <string name="gemini_settings_search_summary_on">"Yerel ayarlar arama sonuçları bulunmadığında Gemini kullanılır"</string>
     <string name="gemini_transcribe_subtitles_font_size">Altyazı yazı tipi boyutu</string>
     <string name="gemini_transcribe_subtitles_font_size_summary">Yazıya dökülmüş video altyazılarının yazı tipi boyutu. Altyazı kutusunu gizlemek için dokunun veya farklı bir konuma sürüklemek için uzun basın</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG\'nin arka planda çalışma izni yok\n\nTelefonunuz için \"Don\'t kill my app\" kılavuzunu takip edin ve talimatları MicroG kurulumunuza uygulayın\n\nBu, uygulamanın çalışması için gereklidir"</string>
     <string name="gms_core_dialog_open_website_text">"Websitesini aç"</string>
     <string name="gms_core_offline_account_login_error">"Yakın zamanda hesap giriş bilgilerinizi değiştirdiyseniz, GmsCore\'u kaldırıp yeniden yükleyin"</string>
+    <string name="google_vot_auto_translate">Videoları otomatik olarak çevir</string>
     <string name="google_vot_auto_translate_summary">Tüm videolar için otomatik olarak Google Çeviri\'yi etkinleştir</string>
+    <string name="google_vot_auto_translate_summary_off">"Google çevirisini başlatmak için çevirme düğmesine tıklayın"</string>
     <string name="google_vot_auto_translate_summary_on">"Tüm videolar için otomatik olarak Google Çeviri\'yi etkinleştir"</string>
     <string name="google_vot_caption_language">Dil</string>
     <string name="google_vot_enabled">Seslendirme çevirisi</string>
+    <string name="google_vot_hide_export_warning">Google ihracat uyarısı</string>
     <string name="google_vot_max_speech_rate">Maksimum konuşma hızı</string>
     <string name="google_vot_max_speech_rate_summary">Konuşmayı bir altyazı alanına sığdırırken maksimum hız çarpanı</string>
     <string name="google_vot_mymemory_email">MyMemory e-postası</string>
@@ -556,9 +619,19 @@ Bilinen sorun: Bazen kaydırma kaplaması, tam ekran moduna geçmeden önce gör
     <string name="google_vot_openrouter_api_key_summary">OpenRouter API anahtarınız. OpenRouter.ai &gt; Çalışma Alanı &gt; API Anahtarları\'nda bir anahtar oluşturun</string>
     <string name="google_vot_openrouter_model">OpenRouter Modeli</string>
     <string name="google_vot_openrouter_model_dialog">OpenRouter Modeli</string>
+    <string name="google_vot_original_audio_volume">Google oy orijinal ses sesli</string>
     <string name="google_vot_original_audio_volume_summary">Çeviri konuşurken orijinal YouTube sesi seviyesi</string>
+    <string name="google_vot_pause_while_preparing">Tercüme hazırlanırken videoyu durdurun</string>
+    <string name="google_vot_pause_while_preparing_summary">Video çevirisi istendiğinde durur ve çevirilen ses hazır olduğunda devam eder</string>
+    <string name="google_vot_pause_while_preparing_summary_off">"Tercüme hazırlanırken video çalmaya devam ediyor"</string>
+    <string name="google_vot_pause_while_preparing_summary_on">"Video çevirisi istendiğinde durur ve çevirilen ses hazır olduğunda devam eder"</string>
+    <string name="google_vot_session_enabled">Google oylama seansı etkinleştirildi</string>
+    <string name="google_vot_show_http_error_dialog">Google oy HTTP hatası diyalog gösterir</string>
     <string name="google_vot_translation_service">Çeviri sağlayıcısı</string>
+    <string name="google_vot_translation_volume">Google oy çeviri hacmi</string>
     <string name="google_vot_translation_volume_summary">Dublaj yapılan çeviri sesinin seviyesi</string>
+    <string name="google_vot_tts_voice_type">Google oy tts oy türü</string>
+    <string name="google_vot_use_native_tts">Google yerel tts</string>
     <string name="gradient_seekbar_positions">Arama çubuğu renk geçiş sınırları</string>
     <string name="gradient_seekbar_positions_summary">Renk geçiş başlangıç ve bitiş konumları 0\'dan 1\'e virgülle ayrılır</string>
     <string name="hide_account_menu">Kütüphane / Siz alt menü filtresini etkinleştir</string>
@@ -643,6 +716,9 @@ Liste GitHub\'dan indirilir ve videolar cihazınızda filtrelenir"</string>
     <string name="hide_carousel_shelf_subscriptions_summary_off">"Abonelikler akışında gösterilir"</string>
     <string name="hide_carousel_shelf_subscriptions_summary_on">"Abonelik akışında gizlendi"</string>
     <string name="hide_category_bar_in_comments">Yorumlarda gizle</string>
+    <string name="hide_category_bar_in_comments_summary">Yorumlarda gizlenmiş</string>
+    <string name="hide_category_bar_in_comments_summary_off">"Yorumlarda gösterildi"</string>
+    <string name="hide_category_bar_in_comments_summary_on">"Yorumlarda gizlenmiş"</string>
     <string name="hide_category_bar_in_feed">Akışta üstteki kategori çubuğunu gizle</string>
     <string name="hide_category_bar_in_feed_summary">Akışta gizli</string>
     <string name="hide_category_bar_in_feed_summary_off">"Akışta görünür"</string>
@@ -702,6 +778,10 @@ Liste GitHub\'dan indirilir ve videolar cihazınızda filtrelenir"</string>
     <string name="hide_comments_carousel">Yorumlar döngüsü filtresini etkinleştir</string>
     <string name="hide_comments_carousel_filter_strings">Yorumlar döngüsü filtresi</string>
     <string name="hide_comments_carousel_filter_strings_summary">Filtrelemek istediğiniz yorum döngüsü adlarını yeni satırlarla ayırarak girin</string>
+    <string name="hide_comments_carousel_filter_type">Yorumlar karusel filtre tipi</string>
+    <string name="hide_comments_carousel_filter_type_summary">İçeriği varsa filtre.\n\nBu metni içeren başlıkları gizlemek için topluluk içine gir. Eşleşme olaylara göre çok önemlidir. Wildcard gerekmiyor</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"- Eğer eşleşirse filtre.\n\nSaklamak için tam karusel başlığını girin"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"İçeriği varsa filtre.\n\nBu metni içeren başlıkları gizlemek için topluluk içine gir. Eşleşme olaylara göre çok önemlidir. Wildcard gerekmiyor"</string>
     <string name="hide_comments_create_a_short_button">\'Short oluştur\' düğmesini gizle</string>
     <string name="hide_comments_create_a_short_button_summary">Short oluştur düğmesi gizli</string>
     <string name="hide_comments_create_ashort_button_summary_off">"Short oluştur düğmesi görünür"</string>
@@ -710,6 +790,10 @@ Liste GitHub\'dan indirilir ve videolar cihazınızda filtrelenir"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Emoji ve zaman damgası düğmeleri gizlendi</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Emoji ve zaman damgası düğmeleri gösteriliyor"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Emoji ve zaman damgası düğmeleri gizlendi"</string>
+    <string name="hide_comments_gifs_and_images">GIF\'leri ve resimleri yorumlarda gizle</string>
+    <string name="hide_comments_gifs_and_images_summary">Yorumlarda ve cevaplarda GIF ve görüntüler gizlenir</string>
+    <string name="hide_comments_gifs_and_images_summary_off">GIF ve resimler yorumlarda ve cevaplarda gösterilmektedir</string>
+    <string name="hide_comments_gifs_and_images_summary_on">Yorumlarda ve cevaplarda GIF ve görüntüler gizlenir</string>
     <string name="hide_comments_highlighted_search_links">Vurgulanan arama bağlantılarını gizle</string>
     <string name="hide_comments_highlighted_search_links_summary">“Vurgulanan arama bağlantıları gizlendi
 
@@ -749,7 +833,13 @@ Sınırlama: Varsayılan metin stiline sahip olmayan bazı vurgulanan arama bağ
     <string name="hide_connect_button_summary_off">"Bağlan düğmesi gösteriliyor"</string>
     <string name="hide_connect_button_summary_on">"Bağlan düğmesi gizlenmiştir"</string>
     <string name="hide_corrections_section">Düzeltmeler bölümünü gizle</string>
+    <string name="hide_corrections_section_summary">Düzeltme bölümü gizlenmiştir</string>
+    <string name="hide_corrections_section_summary_off">"Düzeltme bölümü gösterilmiştir"</string>
+    <string name="hide_corrections_section_summary_on">"Düzeltme bölümü gizlenmiştir"</string>
     <string name="hide_course_progress_section">\'Kursun ilerleme durumu\' bölümünü gizle</string>
+    <string name="hide_course_progress_section_summary">Kurs ilerleme bölümü gizlenmiştir</string>
+    <string name="hide_course_progress_section_summary_off">"Kurs ilerleme bölümü gösterilmiştir"</string>
+    <string name="hide_course_progress_section_summary_on">"Kurs ilerleme bölümü gizlenmiştir"</string>
     <string name="hide_courses_menu">Dersler menüsünü gizle</string>
     <string name="hide_creator_store_shelf">İçerik üretici mağazası rafını gizle</string>
     <string name="hide_creator_store_shelf_summary">Video oynatıcısının altındaki içerik üreticisi mağazası rafı gizli</string>
@@ -795,18 +885,30 @@ Sınırlama: Varsayılan metin stiline sahip olmayan bazı vurgulanan arama bağ
     <string name="hide_expandable_shelf_summary_on">"Genişletilebilir raflar gösterilmiyor"</string>
     <string name="hide_explore_button">Keşfet düğmesini gizle</string>
     <string name="hide_explore_course_section">\'Bu kursu keşfedin\' bölümünü gizle</string>
+    <string name="hide_explore_course_section_summary">Bu kurs bölümünü keşfet gizlenmiş</string>
+    <string name="hide_explore_course_section_summary_off">"Bu bölümde dersleri araştırın"</string>
+    <string name="hide_explore_course_section_summary_on">"Bu kurs bölümünü keşfet gizlenmiş"</string>
     <string name="hide_explore_podcast_section">\"Podcast\'i keşfedin\" bölümünü gizle</string>
     <string name="hide_explore_podcast_section_summary">Podcast\'i keşfedin kısmı gizli</string>
     <string name="hide_explore_podcast_section_summary_off">"Podcast\'i keşfedin kısmı görünür"</string>
     <string name="hide_explore_podcast_section_summary_on">"Podcast\'i keşfedin kısmı gizli"</string>
     <string name="hide_explore_section">Keşfet bölümünü gizle</string>
+    <string name="hide_explore_section_summary">Bu dersi keşfedin ve Podcast bölümlerini keşfedin gizli</string>
+    <string name="hide_explore_section_summary_off">"Bu dersi keşfedin ve keşfedin podcast bölümleri gösterilmiştir"</string>
+    <string name="hide_explore_section_summary_on">"Bu dersi keşfedin ve Podcast bölümlerini keşfedin gizli"</string>
     <string name="hide_fashion_menu">\'Moda &amp; Güzellik\' menüsünü gizle</string>
     <string name="hide_featured_channels_section">Öne çıkan kanallar bölümünü gizle</string>
+    <string name="hide_featured_channels_section_summary">Özel kanallar bölümü gizlenmiştir</string>
+    <string name="hide_featured_channels_section_summary_off">"Özel kanallar bölümü gösterilmiştir"</string>
+    <string name="hide_featured_channels_section_summary_on">"Özel kanallar bölümü gizlenmiştir"</string>
     <string name="hide_featured_links_section">Öne çıkan bağlantılar bölümünü gizle</string>
     <string name="hide_featured_links_section_summary">Öne çıkan bağlantılar kısmı gizli</string>
     <string name="hide_featured_links_section_summary_off">"Öne çıkan bağlantılar kısmı görünür"</string>
     <string name="hide_featured_links_section_summary_on">"Öne çıkan bağlantılar kısmı gizli"</string>
     <string name="hide_featured_playlists_section">Öne Çıkan Oynatma Listeleri bölümünü gizle</string>
+    <string name="hide_featured_playlists_section_summary">Özel çalma listesi bölümü gizlenmiştir</string>
+    <string name="hide_featured_playlists_section_summary_off">"Özel çalma listeleri bölümü gösterilmektedir"</string>
+    <string name="hide_featured_playlists_section_summary_on">"Özel çalma listesi bölümü gizlenmiştir"</string>
     <string name="hide_featured_videos_section">Öne çıkan videolar bölümünü gizle</string>
     <string name="hide_featured_videos_section_summary">Öne çıkan videolar kısmı gizli</string>
     <string name="hide_featured_videos_section_summary_off">"Öne çıkan videolar kısmı görünür"</string>
@@ -852,6 +954,9 @@ Sınırlama: Varsayılan metin stiline sahip olmayan bazı vurgulanan arama bağ
     <string name="hide_handle_summary_off">"Etiket gizlenmiyor"</string>
     <string name="hide_handle_summary_on">"Etiket gizleniyor"</string>
     <string name="hide_hashtag_section">Hashtag bölümünü gizle</string>
+    <string name="hide_hashtag_section_summary">Etiket bölümü gizli</string>
+    <string name="hide_hashtag_section_summary_off">"Etiket bölümü gösterilmiştir"</string>
+    <string name="hide_hashtag_section_summary_on">"Etiket bölümü gizli"</string>
     <string name="hide_how_this_was_made_section">\'Bu nasıl yapıldı\' bölümünü gizle</string>
     <string name="hide_how_this_was_made_section_summary">Bu içerik nasıl yapıldı kısmı gizli</string>
     <string name="hide_how_this_was_made_section_summary_off">"Bu içerik nasıl yapıldı kısmı görünür"</string>
@@ -997,6 +1102,7 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
     <string name="hide_navigation_bar_summary_on">"Gezinme çubuğu gizli"</string>
     <string name="hide_navigation_create_button">Oluştur butonunu gizle</string>
     <string name="hide_navigation_create_button_summary">Oluştur butonu gizleniyor</string>
+    <string name="hide_navigation_explore_button">Navigasyon gizleme keşif düğmesi</string>
     <string name="hide_navigation_home_button">Ana Sayfa butonunu gizle</string>
     <string name="hide_navigation_home_button_summary">Ana sayfa düğmesi gizli</string>
     <string name="hide_navigation_label">Navigasyon paneli altyazılarını gizle</string>
@@ -1045,6 +1151,7 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
     <string name="hide_player_control_buttons_background_summary">Oynatıcı kontrolleri arka planı gizli</string>
     <string name="hide_player_control_buttons_background_summary_off">"Oynatıcı kontrolleri arka planı görünür"</string>
     <string name="hide_player_control_buttons_background_summary_on">"Oynatıcı kontrolleri arka planı gizli"</string>
+    <string name="hide_player_flyout_menu_additional_settings">Oyuncu uçuş menüsünü gizle Ek ayarlar</string>
     <string name="hide_player_flyout_menu_ambient">Ambiyans mod menüsünü gizle</string>
     <string name="hide_player_flyout_menu_ambient_summary">Ambiyans modu menüsü gizli</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"Ambiyans modu menüsü görünür"</string>
@@ -1153,7 +1260,10 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
     <string name="hide_post_like_dislike_buttons">Beğenme ve Beğenmeme düğmelerini gizle</string>
     <string name="hide_post_share_button">Paylaş düğmesini gizle</string>
     <string name="hide_post_share_button_summary">Gönderi resimlerinin indirme düğmesi Paylaş düğmesinin yanına çizilir, bu nedenle o da gizlenir</string>
+    <string name="hide_posts_menu">Gizli Görevler menüsü</string>
     <string name="hide_preview_comment">Önizlenen yorumu gizle</string>
+    <string name="hide_preview_comment_new_method">Önbellek yorumunu gizleyin yeni yöntem</string>
+    <string name="hide_preview_comment_old_method">Önceden yorum gizle eski yöntem</string>
     <string name="hide_preview_comment_summary">Videonun altındaki Yorumlar yazısının altında gösterilen yorum gizleniyor</string>
     <string name="hide_preview_comment_summary_off">"Videonun altındaki Yorumlar yazısının altında gösterilen yorum gizlenmiyor"</string>
     <string name="hide_preview_comment_summary_on">"Videonun altındaki Yorumlar yazısının altında gösterilen yorum gizleniyor"</string>
@@ -1231,6 +1341,9 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
     <string name="hide_search_bar_back_button_summary_off">"Arama çubuğunun geri düğmesi gösteriliyor"</string>
     <string name="hide_search_bar_back_button_summary_on">"Arama çubuğunun geri düğmesi gizlenmiştir"</string>
     <string name="hide_search_inside_this_video_section">\'Bu videodaki aramayı\' bölümünü gizle</string>
+    <string name="hide_search_inside_this_video_section_summary">Bu video bölümünün içindeki arama gizli</string>
+    <string name="hide_search_inside_this_video_section_summary_off">"Bu video bölümünün içindeki arama gösterildi"</string>
+    <string name="hide_search_inside_this_video_section_summary_on">"Bu video bölümünün içindeki arama gizli"</string>
     <string name="hide_search_term_thumbnail">Arama terimlerinde kapak fotoğraflarını gizle</string>
     <string name="hide_search_term_thumbnail_summary">Arama geçmişindeki kapak fotoğrafları gizleniyor</string>
     <string name="hide_search_term_thumbnail_summary_off">"Arama geçmişindeki kapak fotoğrafları gösteriliyor"</string>
@@ -1320,6 +1433,8 @@ Anahtar kelimeler, video başlıklarında gösterilen herhangi bir metin olabili
     <string name="hide_shorts_join_button_summary">Katıl düğmesi gizlendi</string>
     <string name="hide_shorts_join_button_summary_off">"Katıl düğmesi gösteriliyor"</string>
     <string name="hide_shorts_join_button_summary_on">"Katıl düğmesi gizlendi"</string>
+    <string name="hide_shorts_lens_button">Lens düğmesini gizle</string>
+    <string name="hide_shorts_lens_button_summary">Bir kısa film durdurulurken lens düğmesini gizler</string>
     <string name="hide_shorts_like_button">Beğen düğmesini gizle</string>
     <string name="hide_shorts_like_button_summary">Beğen butonu gizlenmiş</string>
     <string name="hide_shorts_like_button_summary_off">"Beğen butonu gösteriliyor"</string>
@@ -1531,6 +1646,8 @@ Bilinen sorun: Arama sonuçlarındaki resmi başlıklar da gizlenebiliyor</strin
     <string name="hide_toolbar_create_button_summary">Oluştur butonu gizleniyor</string>
     <string name="hide_toolbar_create_button_summary_off">"Oluştur butonu gösteriliyor"</string>
     <string name="hide_toolbar_create_button_summary_on">"Oluştur butonu gizleniyor"</string>
+    <string name="hide_toolbar_messages_button">Mesajları Gizle düğmesi</string>
+    <string name="hide_toolbar_messages_button_summary">YouTube gösterdiği zaman Mesaj düğmesini araç çubuğundan gizler</string>
     <string name="hide_toolbar_notification_button">\"Bildirimler\" butonunu gizle</string>
     <string name="hide_toolbar_notification_button_summary">Bildirimler butonu gizleniyor</string>
     <string name="hide_toolbar_notification_button_summary_off">"Bildirimler butonu gizlenmiyor"</string>
@@ -1566,6 +1683,9 @@ Sınırlamalar:
     <string name="hide_video_by_view_counts_subscriptions_summary_off">"Abonelikler sekmesindeki videolar anahtar kelimelerle filtrelenmez"</string>
     <string name="hide_video_by_view_counts_subscriptions_summary_on">"Abonelikler sekmesindeki videolar anahtar kelimelerle filtrelenir"</string>
     <string name="hide_video_details_section">Video ayrıntıları bölümünü gizle</string>
+    <string name="hide_video_details_section_summary">Video detayları bölüm gizlenmiştir</string>
+    <string name="hide_video_details_section_summary_off">"Video detayları bölümünü gösterir"</string>
+    <string name="hide_video_details_section_summary_on">"Video detayları bölüm gizlenmiştir"</string>
     <string name="hide_video_recommendation_labels">Video öneri etiketlerini gizle</string>
     <string name="hide_video_recommendation_labels_summary">Arama sonuçlarındaki \'İnsanların izlediği diğer videolar\' ve \'Şunlar da hoşunuza gidebilir\' etiketleri görünür</string>
     <string name="hide_video_recommendation_labels_summary_off">"Arama sonuçlarındaki \'İnsanların izlediği diğer videolar\' ve \'Şunlar da hoşunuza gidebilir\' etiketleri görünür"</string>
@@ -1618,6 +1738,14 @@ Bilinen sorun: Bu ayar etkinleştirildiğinde YouTube Doodle\'larına tıklanama
     <string name="hide_zoom_overlay_summary_on">"Yakınlaştırma arayüzü gizli"</string>
     <string name="icon_custom">Özel</string>
     <string name="icon_default">Stok</string>
+    <string name="in_app_downloader">İçinde yerleştirilmiş indirimci</string>
+    <string name="in_app_downloader_summary">"Video indir düğmeleri, yerleşik indirimci ile indir ve Movies/RVX\'e kaydet
+
+Her indirimi için kalite seçicisi gösterilmiştir"</string>
+    <string name="in_app_downloader_summary_off">"Video indirme düğmeleri dış indirme cihazınızı kullanır"</string>
+    <string name="in_app_downloader_summary_on">"Video indir düğmeleri, yerleşik indirimci ile indir ve Movies/RVX\'e kaydet\n\nHer indirimi için kalite seçicisi gösterilmiştir"</string>
+    <string name="innertube_cold_config_data">İçerideki soğuk yapılandırma verileri</string>
+    <string name="innertube_cold_hash_data">İçerideki soğuk hash verileri</string>
     <string name="invert_snack_bar_theme">Kısa bildirim çubuğu temasını tersine çevir</string>
     <string name="invert_snack_bar_theme_summary">Kısa bildirim çubuğunun teması tersine çevrildi</string>
     <string name="invert_snack_bar_theme_summary_off">"Kısa bildirim çubuğunun teması tersine çevrilmedi"</string>
@@ -1665,6 +1793,9 @@ Bilinen sorun: Bu ayar etkinleştirildiğinde YouTube Doodle\'larına tıklanama
     <string name="live_chat_translate_summary">Canlı sohbet ve sohbet tekrar mesajlarını ekrana geldiklerinde çevirir</string>
     <string name="live_chat_translate_use_color">Özel çevrilmiş metin rengi</string>
     <string name="live_chat_translate_use_color_summary">Çevrilmiş metne özel bir renk uygular</string>
+    <string name="mark_downloads_as_watched">Marklı indirmeler izlendi</string>
+    <string name="mark_downloads_as_watched_summary_off">İndirilen videolar izleme geçmişinize eklenmiyor</string>
+    <string name="mark_downloads_as_watched_summary_on">"İndirildiğinde YouTube izleme geçmişinize bir video eklenir. Kayıt çıkardığında, gizlice, hayalet modunda veya izleme tarihi engellenirken yapılmamış"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">Yatay sürükleme ile oynatmayı duraklat</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary">Mini oynatıcı ekran dışına sürüklendiğinde oynatma duraklatılacaktır</string>
     <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"Mini oynatıcı ekran dışına sürüklendiğinde oynatma devam eder"</string>
@@ -1687,6 +1818,8 @@ Mini oynatıcı, ekranın herhangi bir köşesine sürüklenebilir"</string>
     <string name="miniplayer_drag_and_drop_summary_off">"Sürükle ve bırak devre dışı"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"Sürükle ve bırak etkin\n\nMini oynatıcı, ekranın herhangi bir köşesine sürüklenebilir"</string>
     <string name="miniplayer_glass">Cam mini oynatıcı</string>
+    <string name="miniplayer_glass_bottom_spacing">Cam mini oyuncunun alt kesimi</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">Cam mini oyuncunun altında boşluğu ayarlayın</string>
     <string name="miniplayer_glass_summary">Mini oynatıcıyı, cam gezinme çubuğunda olduğu gibi yuvarlatılmış köşelere sahip yarı saydam cam olarak gösterir. Cam gezinme çubuğu gereklidir</string>
     <string name="miniplayer_hide_overlay_buttons">Katman düğmelerini gizle</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"Düğmeler gizli
@@ -1719,18 +1852,24 @@ Mini oynatıcı, ekranın dışına sağa veya sola sürüklenebilir"</string>
     <string name="miniplayer_type_default">Varsayılan</string>
     <string name="miniplayer_type_disabled">Devre dışı</string>
     <string name="miniplayer_type_minimal">Minimal</string>
-    <string name="miniplayer_type_minimal_2">Minimal 2</string>
-    <string name="miniplayer_type_modern_1">Modern 1</string>
-    <string name="miniplayer_type_modern_2">Modern 2</string>
-    <string name="miniplayer_type_modern_3">Modern 3</string>
-    <string name="miniplayer_type_modern_4">Modern 4</string>
+    <string name="miniplayer_type_minimal_2">En az 2</string>
+    <string name="miniplayer_type_minimal_bar">En az bar</string>
+    <string name="miniplayer_type_minimal_bar_2">En az 2 bar</string>
+    <string name="miniplayer_type_modern_1">Tablet</string>
+    <string name="miniplayer_type_modern_2">Modern 1</string>
+    <string name="miniplayer_type_modern_3">Modern 2</string>
+    <string name="miniplayer_type_modern_4">Modern 3</string>
+    <string name="miniplayer_type_modern_5">Şimdiki 5</string>
     <string name="miniplayer_type_phone">Telefon</string>
     <string name="miniplayer_type_tablet">Otomotiv</string>
     <string name="miniplayer_width_dip">Varsayılan boyut</string>
     <string name="miniplayer_width_dip_summary">Başlangıç ekran boyutunu piksel cinsinden ayarlayın</string>
+    <string name="native_downloads">Doğal indirmeler</string>
+    <string name="native_downloads_summary">YouTube indirme ile videoları ve çalma listelerini kaydet. Yapılandırılmış indirme cihazını kullanmayı devre dışı bırak</string>
     <string name="navigation_bar_animations">Gezinme çubuğu animasyonlarını etkinleştir</string>
     <string name="navigation_bar_animations_summary">Sekmeler arasında animasyonlu geçişler yapar</string>
     <string name="navigation_bar_glass">Cam gezinme çubuğunu etkinleştir</string>
+    <string name="navigation_bar_glass_bottom_spacing">Altınlık aralığı</string>
     <string name="navigation_bar_glass_button_spacing">Düğme boşluğu</string>
     <string name="navigation_bar_glass_edge">Cam gezinme çubuğu kenarı</string>
     <string name="navigation_bar_glass_edge_summary">Cam gezinme çubuğunun etrafına ışıklı kenar çizer</string>
@@ -1743,6 +1882,10 @@ Mini oynatıcı, ekranın dışına sağa veya sola sürüklenebilir"</string>
     <string name="navigation_bar_glass_size_summary">Cam gezinme çubuğunun yüksekliğini, genişliğini ve düğme boşluğunu bir önizleme ile ayarlayın. Ekran genişliğine sığmayan düğmeler gizlenir</string>
     <string name="navigation_bar_glass_summary">Gezinme çubuğunu yüzer, yuvarlak, yarı saydam bir kapsül olarak gösterir. Opak gezinme çubuğu stiliyle kullanılamaz</string>
     <string name="navigation_bar_glass_width">Maksimum genişlik</string>
+    <string name="navigation_bar_order">Navigasyon çubuğu sipariş değeri</string>
+    <string name="navigation_bar_order_dialog">Navigasyon çubuğu öğeleri</string>
+    <string name="navigation_bar_order_dialog_summary">Göstermek veya gizlemek için nesnelere dokunun. Yeniden düzenlemeye çek. Değişiklikler yeniden başlatıldıktan sonra geçerlidir</string>
+    <string name="navigation_bar_order_summary">Gezi çubuğu öğelerinin kaydedilen sırası, komasıyla ayrı bir liste olarak. Navigasyon çubuğu öğeleri düzenler</string>
     <string name="navigation_bar_style">Gezinme çubuğu stili</string>
     <string name="navigation_bar_style_default">Varsayılan</string>
     <string name="navigation_bar_style_opaque">Opak</string>
@@ -1750,12 +1893,60 @@ Mini oynatıcı, ekranın dışına sağa veya sola sürüklenebilir"</string>
     <string name="navigation_bar_style_transparent">Şeffaf</string>
     <string name="notification_dot_color">Bildirim nokta rengi</string>
     <string name="notification_dot_color_summary">Bildirim noktalarının rengini değiştirir</string>
+    <string name="offline_aspect_mode">Çevrimiçi oyuncu görüntü oranı</string>
+    <string name="offline_audio_aac">M4A Ses</string>
+    <string name="offline_audio_aac_summary_off">Sadece sesli M4A indirmeleri gizli</string>
+    <string name="offline_audio_aac_summary_on">Sadece sesli M4A (AAC) indirmeler sunuluyor</string>
+    <string name="offline_audio_folder">Ses klasörü</string>
+    <string name="offline_audio_folder_summary">İndirilen ses için Müzik klasörünün içindeki klasör</string>
+    <string name="offline_audio_opus">Opus Ses</string>
+    <string name="offline_audio_opus_summary_off">Sadece sesli Opus indirimi gizlenmiştir</string>
+    <string name="offline_audio_opus_summary_on">Sadece sesli Opus indirimi sunuluyor</string>
+    <string name="offline_codec_av1">AV1 Video</string>
+    <string name="offline_codec_av1_summary_off">AV1 nitelikleri gizlenmiş</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) nitelikler sunuluyor</string>
+    <string name="offline_codec_h264">H.264 Video</string>
+    <string name="offline_codec_h264_summary_off">H.264 nitelikleri gizlenmiş</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) nitelikler sunuluyor</string>
+    <string name="offline_codec_vp9">VP9 Video</string>
+    <string name="offline_codec_vp9_summary_off">VP9 nitelikleri gizlenmiş</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) nitelikler sunuluyor</string>
+    <string name="offline_file_name_video_id">Dosya adlarına video kimliğini ekle</string>
+    <string name="offline_file_name_video_id_summary_off">"Dosyalar başlık gibi adlandırılır. Bu isim alınırken bir sayı eklenir"</string>
+    <string name="offline_file_name_video_id_summary_on">"Dosyalar başlık [videoId] gibi adlandırılır"</string>
+    <string name="offline_library_sort">Başlık</string>
+    <string name="offline_max_height">En yüksek kalitede</string>
+    <string name="offline_min_height">En düşük kalite</string>
+    <string name="offline_remaining_time">Geri kalan zamanı göster</string>
+    <string name="offline_save_thumbnail">İndirilen küçük resimleri kaydet</string>
+    <string name="offline_save_thumbnail_summary_off">Sadece indirilmiş video veya ses kaydedilir</string>
+    <string name="offline_save_thumbnail_summary_on">Her indirme ayrıca videoların küçük resmini küçük resimler klasörüne kaydetir</string>
+    <string name="offline_show_format_ids">Biçem kimliklerini göster</string>
+    <string name="offline_show_format_ids_summary_off">Biçem kimlikleri gizli</string>
+    <string name="offline_show_format_ids_summary_on">Kalite seçici her akışın biçim ID\'sini gösterir</string>
+    <string name="offline_show_option_icons">İndirme seçeneği simgeleri göster</string>
+    <string name="offline_show_option_icons_summary">İçeriye yerleştirilmiş indirme cihazının seçeneklerinin yanında simgeleri göster: altyazılar, SponsorBlock, ses dili ve sesli yayın</string>
+    <string name="offline_sponsorblock_include">SponsorBlock dahil</string>
+    <string name="offline_subtitles_format">Alt başlık biçimi</string>
+    <string name="offline_subtitles_include">Altyazılar ekle</string>
+    <string name="offline_subtitles_languages">Altyazılar</string>
+    <string name="offline_subtitles_style">Altyazma biçimi</string>
+    <string name="offline_thumbnail_folder">Küçük resim klasörü</string>
+    <string name="offline_thumbnail_folder_summary">Kaydedilen küçük görüntülere ait Resimler klasörünün içindeki dosya</string>
+    <string name="offline_use_youtube_player">YouTube\'in oynatıcısı ile indirmelerini oynat</string>
+    <string name="offline_use_youtube_player_summary_off">İçeriye yerleştirilmiş oynatıcıda indirmeler açılır</string>
+    <string name="offline_use_youtube_player_summary_on">"YouTube\'in video sayfasında açık indirme, SponsorBlock ve oynatıcı düğmeleri ile. İnternet bağlantısı gerekir, aksi takdirde yerleşik oyuncusu açılır"</string>
+    <string name="offline_video_folder">Video klasörü</string>
+    <string name="offline_video_folder_summary">İndirilen videolar için Filmler içindeki klasör</string>
+    <string name="offline_voice_over_include">Sesli çevirileri ekle</string>
     <string name="open_channel_of_live_avatar">Canlı avatardan kanalı aç</string>
     <string name="open_channel_of_live_avatar_summary">Kanal avatarına dokunulduğunda canlı yayının açılmasını engeller</string>
     <string name="open_links_externally">Bağlantıları harici olarak aç</string>
     <string name="open_links_externally_summary">Bağlantıları harici tarayıcıda açar</string>
     <string name="open_links_externally_summary_off">"Bağlantıları uygulama içi tarayıcıda açar"</string>
     <string name="open_links_externally_summary_on">"Bağlantıları harici tarayıcıda açar"</string>
+    <string name="open_offline_library">Açık çevrimdışı kütüphanesi</string>
+    <string name="open_offline_library_summary">İçeriye yerleştirilmiş indirimci ile indirilen videolar</string>
     <string name="open_videos_fullscreen">Videoları tam ekran modunda aç</string>
     <string name="open_videos_fullscreen_disabled">Devre dışı</string>
     <string name="open_videos_fullscreen_landscape">Sadece yatay mod</string>
@@ -1784,6 +1975,10 @@ API anahtarı almak için buraya dokunun"</string>
 
 ​Uygulamayı kapatmadığınız veya Gemini\'ı başka bir videoda kullanmadığınız sürece özetlenen ve deşifre edilen sonuçlar kaydedilir. Sonuçları görüntülemek için düğmeye tekrar dokunun"</string>
     <string name="overlay_button_loop_segment">Döngü segmentini göster düğmesi</string>
+    <string name="overlay_button_loop_segment_marker_size">A ve B boyutu</string>
+    <string name="overlay_button_loop_segment_marker_size_summary">A ve B işaretlemelerinin boyutunu ayarlayın</string>
+    <string name="overlay_button_loop_segment_seekbar">Çubuk bölümü</string>
+    <string name="overlay_button_loop_segment_seekbar_summary">A ve B işaretçileri ile aramak çubuğunda döngü aralığını göster</string>
     <string name="overlay_button_loop_segment_summary">"Başlangıcı seçmek için bir kez dokunun, bitişi seçmek ve o bölümü tekrar oynatmak için tekrar dokunun, temizlemek için üçüncü kez dokunun. Başlangıç ​​ve bitiş parametreleriyle bir video URL\'sini kopyalamak için dokunup basılı tutun"</string>
     <string name="overlay_button_mute_volume">Sesi sustur butonunu göster</string>
     <string name="overlay_button_mute_volume_summary">Geçerli videonun sesini kapatmak için dokunun. Sesi açmak için tekrar dokunun</string>
@@ -1816,12 +2011,18 @@ Oynatma hızını 1,0x\'e sıfırlamak için dokunun ve basılı tutun. Varsayı
     <string name="overlay_button_speed_dialog_type_custom_no_theme">Özel (Temasız)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube eski</string>
     <string name="overlay_button_whitelist">Beyaz liste düğmesini göster</string>
+    <string name="overlay_button_whitelist_playback_speed">Uzatma düğmesi beyaz listesi oynatma hızı</string>
+    <string name="overlay_button_whitelist_sponsorblock">Uçurum düğmesi beyaz listesi sponsor blok</string>
     <string name="overlay_button_whitelist_summary">"Beyaz liste iletişim kutusunu açmak için dokunun
 Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</string>
     <string name="overlay_buttons_max_landscape">Yatay modda Max düğmeleri</string>
     <string name="overlay_buttons_max_landscape_summary">Yatay modda gösterilecek maksimum yer paylaşımı düğmesi sayısı (Tam Ekran düğmesi hariç). Tümünü gizlemek için 0 girin. Bu sınırı aşan düğmeleri göstermek için yatay olarak kaydırın</string>
     <string name="overlay_buttons_max_portrait">Dikey modda Max düğmeleri</string>
     <string name="overlay_buttons_max_portrait_summary">Dikey modda gösterilecek maksimum yer paylaşımı düğmesi sayısı (Tam Ekran düğmesi hariç). Tümünü gizlemek için 0 girin. Bu sınırı aşan düğmeleri göstermek için yatay olarak kaydırın</string>
+    <string name="override_play_next_in_queue">Uygulama Sırada bir sonraki oynayın</string>
+    <string name="override_play_next_in_queue_summary">Sıradaki oyun RVX sırayla yöneticisini açar</string>
+    <string name="override_play_next_in_queue_summary_off">"Sırada bir sonraki oyun YouTube\'in doğuşu sırasını kullanır"</string>
+    <string name="override_play_next_in_queue_summary_on">"Sıradaki oyun RVX sırayla yöneticisini açar"</string>
     <string name="override_playlist_download_button">Oynatma listesi indirme butonunu geçersiz kıl</string>
     <string name="override_playlist_download_button_summary">Yerel oynatma listesi indirme düğmesi her zaman gösterilir ve herkese açık oynatma listelerinde harici indiricinizi açar</string>
     <string name="override_playlist_download_button_summary_off">"Yerel oynatma listesi indirme düğmesi, gösterilirse, yerel uygulama içi indiriciyi açar"</string>
@@ -1914,12 +2115,15 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="page_revanced_preference_screen_watch_history_title">İzleme geçmişi</string>
     <string name="page_revanced_spoof_video_streams_screen_summary">Oynatma sorunlarını önlemek için istemci video akışlarını taklit et</string>
     <string name="page_revanced_spoof_video_streams_screen_title">Video akışlarını taklit et</string>
+    <string name="page_revanced_theme_settings_summary">Uygulama temasını, görünümünü ve markalamasını özelleştirin</string>
     <string name="patch_information_custom_branding">Özel marka</string>
     <string name="patch_information_settings">"Ayarlar"</string>
     <string name="patch_information_translations">"Çeviriler"</string>
+    <string name="patch_information_visual_preferences_icons">Görsel tercihler simgesi</string>
     <string name="patched_date">Yamalanma tarihi</string>
     <string name="patches_excluded"><font color="#EA4335">Hariç tutulan</font></string>
     <string name="patches_included"><font color="#4CAF50">Dahil</font></string>
+    <string name="patches_version">RVX Yapıştırma</string>
     <string name="pip_flyout_button">Resim içinde resim menüsünü göster</string>
     <string name="pip_overlay_button">Resim içinde resim düğmesini göster</string>
     <string name="playback_audio_time_stretching">Ses zaman genişletme</string>
@@ -1960,6 +2164,7 @@ Beyaz liste ayarı iletişim kutusunu açmak için dokunun ve basılı tutun"</s
     <string name="reload_video_summary_on">"Videoyu yeniden yükle düğmesi gösteriliyor"</string>
     <string name="remember_livestream_position">Canlı yayın oynatma konumunu hatırla</string>
     <string name="remember_livestream_position_summary">Devam eden canlı yayınlarda, canlı konuma atlamak yerine oynatma konumunuzu hatırlar ve kaldığı yerden devam eder</string>
+    <string name="remember_livestream_position_times">Canlı akış pozisyon saatlerini hatırlayın</string>
     <string name="remember_playback_speed_last_selected">Oynatma hızını hatırla</string>
     <string name="remember_playback_speed_last_selected_summary">Oynatma hızı değişiklikleri tüm videolara uygulanır</string>
     <string name="remember_playback_speed_last_selected_summary_off">"Oynatma hızı değişiklikleri yalnızca mevcut videoya uygulanır"</string>
@@ -2003,6 +2208,10 @@ Bilgi:
     <string name="replace_channel_handle_summary">Kanal ismi kullanılıyor</string>
     <string name="replace_channel_handle_summary_off">"Kanal etiketi kullanılıyor"</string>
     <string name="replace_channel_handle_summary_on">"Kanal ismi kullanılıyor"</string>
+    <string name="replace_downloads_page">İndirme sayfasını değiştir</string>
+    <string name="replace_downloads_page_summary">YouTube\'ün Çıkarım sayfası çevrimdışı kütüphaneni açar</string>
+    <string name="replace_downloads_page_summary_off">"YouTube\'ün Çıkarım sayfası gösterildi"</string>
+    <string name="replace_downloads_page_summary_on">"YouTube\'ün Çıkarım sayfası çevrimdışı kütüphaneni açar"</string>
     <string name="replace_time_stamp_action">Zaman damgası eylemini değiştir</string>
     <string name="replace_time_stamp_action_summary">Oynatma hızı veya video kalitesi açılır menüsünü açmak için dokunun</string>
     <string name="replace_time_stamp_action_summary_off">"Kalan süreyi görüntülemek için dokunun"</string>
@@ -2075,6 +2284,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_copy_select_text_success">"Metin panoya kopyalandı"</string>
     <string name="revanced_copy_video_title_success">"Video başlığı panoya kopyalandı"</string>
     <string name="revanced_custom_filter_toast_invalid_syntax">"Geçersiz özel filtre: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_custom_playback_audio_pitches_invalid">"Özel ses yüksekliği <xliff:g id="arg1">%1$s</xliff:g>x ile <xliff:g id="arg2">%2$s</xliff:g>x arasında olmalıdır"</string>
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Geçersiz ses perdeleri"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Özel oynatma hızı <xliff:g id="arg1">%1$s</xliff:g>\'den küçük olmalıdır"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Geçersiz özel oynatma hızları"</string>
@@ -2123,11 +2333,15 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_debug_saved_push_notifications_export_success">"Anlık bildirimler başarıyla dışa aktarıldı"</string>
     <string name="revanced_debug_saved_push_notifications_none_found">"Kaydedilmiş anlık bildirim bulunamadı"</string>
     <string name="revanced_debug_saved_push_notifications_title">"Kaydedilen anlık bildirimleri dışa aktar"</string>
+    <string name="revanced_default_playback_audio_pitch_title">"Öntanımlı ses çalma yüksekliği"</string>
     <string name="revanced_default_playback_speed_shorts_title">"Shorts\'ta varsayılan oynatma hızı"</string>
     <string name="revanced_default_playback_speed_title">"Varsayılan oynatma hızı"</string>
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"Bu özelliği etkinleştirmek, otomatik oynatma açıkken müzik dinlerken YouTube Mix\'e otomatik geçişi devre dışı bırakacaktır"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"Uygulama düzeni, ilk yüklendiğinde kullanılan düzene geri döner\n\nSunucu taraflı bazı düzenler eski hâline dönmeyebilir\n\nDeğişiklikler şunları içerir:\n• Tam ekran video önerileri bozulabilir\n• Oynatıcının açılır menüsündeki bileşenler (veya ilgili ayarlar) çalışmayabilir\n• Video açıklamasındaki müzik bölümü çalışmayabilir\n• Oynatıcının açılır menüsündeki öğeler gizlenemez\n• Kayan sayılar animasyonlu gösterilmez\n• Hesap değiştirme düğmesi Kitaplık sekmesinde görünmeyebilir"</string>
     <string name="revanced_dismiss_player_not_available_toast">"Video kimliği kullanılamıyor. Lütfen videoyu manuel olarak yeniden yükleyin"</string>
+    <string name="revanced_double_tap_seek_backward_title">Arama için iki kere dokun</string>
+    <string name="revanced_double_tap_seek_forward_title">Önüne bakmak için iki kat tıklayın</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">YouTube ayarını kullan</string>
     <string name="revanced_dual_captions_enabled_title">"İki dilli altyazılar"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"“Bu ayar, oynatıcı arayüzü yüklenmeden önce bir gecikme uygulanmasını zorlar\n\nBu, MainThread üzerinde bir şeyleri test ederken kullanılabilir.”"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"Bu ayarın etkinleştirilmesi, Siz sekmesindeki Ayarlar butonunu kaldıracaktır\n\nBu durumda lütfen şu yolu kullanın:\nSiz sekmesi→ Kanalı görüntüle→ Menü→ Ayarlar"</string>
@@ -2180,17 +2394,255 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_live_chat_translate_copied">"Mesaj panoya kopyalandı"</string>
     <string name="revanced_livestream_dvr_not_available">"\'It canlı yayın DVR\'ı etkinleştir\' seçeneği kullanılamayabilir\n\nBunu düzeltmek için \'Video akışlarını taklit et\' seçeneğini aç ve \'Varsayılan istemci\'yi \'TV Simply\' veya \'visionOS\' olarak değiştir"</string>
     <string name="revanced_livestream_dvr_summary">"Normalde kısıtlama getiren canlı yayınlar da dahil olmak üzere tüm canlı yayınlarda gezinmeye izin verir"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">İndirilen videolar izleme geçmişinize eklenmiyor</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"İndirildiğinde YouTube izleme geçmişinize bir video eklenir. Kayıt çıkardığında, gizlice, hayalet modunda veya izleme tarihi engellenirken yapılmamış"</string>
+    <string name="revanced_mark_downloads_as_watched_title">Marklı indirmeler izlendi</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"Piksel boyutu <xliff:g id="arg1">%1$s</xliff:g> ve <xliff:g id="arg2">%2$s</xliff:g> arasında olmalıdır"</string>
     <string name="revanced_music_package_name">Müzik uygulaması paket adı</string>
     <string name="revanced_music_package_name_summary">Yüklü müzik uygulamanızın paket adı</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"Altınlık aralığı"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"Düğme boşluğu"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"Gösterilen düğmeler: <xliff:g id="arg2">%2$d</xliff:g> düğmeden <xliff:g id="arg1">%1$d</xliff:g> tanesi"</string>
     <string name="revanced_navigation_bar_glass_size_height">"Yükseklik"</string>
     <string name="revanced_navigation_bar_glass_size_title">"Cam gezinme çubuğu boyutu"</string>
     <string name="revanced_navigation_bar_glass_size_width">"Maksimum genişlik"</string>
+    <string name="revanced_navigation_bar_order_drag_handle">"Çekip yeniden düzenle"</string>
+    <string name="revanced_navigation_bar_order_hide">"<xliff:g id="arg1">%1$s</xliff:g> Saklan"</string>
+    <string name="revanced_navigation_bar_order_instructions">"Bir öğeye dokunup göstermek veya gizlemek için, elini çekip yeniden düzenlemek için. İletiler oluşturmak ve bildirimler bir boşluk paylaşır. Explore yalnızca desteklenen YouTube düzenlemelerinde kullanılabilir"</string>
+    <string name="revanced_navigation_bar_order_show">"<xliff:g id="arg1">%1$s</xliff:g> göster"</string>
+    <string name="revanced_navigation_bar_order_title">"Navigasyon çubuğu öğeleri"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"Bu stil, cihazınız veya YouTube sürümünüz tarafından desteklenmiyor olabilir; bu durum yerleşim sorunlarına veya çökmelere neden olabilir"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"Bir şeyi göstermek veya gizlemek için dokun. İletiler oluşturmak ve bildirimler bir boşluk paylaşır. Değişiklikler yeniden başlatıldıktan sonra geçerlidir"</string>
+    <string name="revanced_offline_action_delete">"Sil"</string>
+    <string name="revanced_offline_action_open_youtube">"YouTube numaralı açık"</string>
+    <string name="revanced_offline_action_play_background">"Arka planda oynat"</string>
+    <string name="revanced_offline_action_play_builtin">İçeride oynatıcı</string>
+    <string name="revanced_offline_action_share">"Paylaş"</string>
+    <string name="revanced_offline_already_downloaded">"Bu video zaten indirilmiş"</string>
+    <string name="revanced_offline_already_downloading">"Bu video zaten indiriliyor"</string>
+    <string name="revanced_offline_aspect_fit">Sığdır</string>
+    <string name="revanced_offline_aspect_original">Orjinal (100%)</string>
+    <string name="revanced_offline_aspect_stretch">Uzat</string>
+    <string name="revanced_offline_aspect_zoom">Yakınlaştır</string>
+    <string name="revanced_offline_audio_aac_summary_off">Sadece sesli M4A indirmeleri gizli</string>
+    <string name="revanced_offline_audio_aac_summary_on">Sadece sesli M4A (AAC) indirmeler sunuluyor</string>
+    <string name="revanced_offline_audio_aac_title">M4A Ses</string>
+    <string name="revanced_offline_audio_folder_summary">İndirilen ses için Müzik klasörünün içindeki klasör</string>
+    <string name="revanced_offline_audio_folder_title">Ses klasörü</string>
+    <string name="revanced_offline_audio_label">Ses · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Sadece sesli Opus indirimi gizlenmiştir</string>
+    <string name="revanced_offline_audio_opus_summary_on">Sadece sesli Opus indirimi sunuluyor</string>
+    <string name="revanced_offline_audio_opus_title">Opus Ses</string>
+    <string name="revanced_offline_audio_track">Ses dili</string>
+    <string name="revanced_offline_audio_track_hint">Bir ses izini seçin</string>
+    <string name="revanced_offline_av1_unplayable_toast">Bu cihaz AV1\'i oynatabilir. Resim boş kalabilir</string>
+    <string name="revanced_offline_batch_audio">Sadece sesli</string>
+    <string name="revanced_offline_batch_best">En iyi mevcut</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> videolar</string>
+    <string name="revanced_offline_batch_download_selected">İndir (<xliff:g id="arg1">%1$d</xliff:g> seçili)</string>
+    <string name="revanced_offline_batch_edit">Düzenle</string>
+    <string name="revanced_offline_batch_footer">Sadece video veya ses seçin. Kodek konteyneri belirler; transkodlama yoktur. Alışverişe giren ürünler atlatılıyor</string>
+    <string name="revanced_offline_batch_global_quality">Maksimum video kalitesi: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">Bu bir çalma listesi bağlantısı veya kimliği değil</string>
+    <string name="revanced_offline_batch_input_message">Bir çalma listesine bağlantı ya da kimlik koy. Kopyalı bir çalma listesinin bağlantısı doldurulur</string>
+    <string name="revanced_offline_batch_loading">Çalma listesini yükle...</string>
+    <string name="revanced_offline_batch_menu">Çalma listesi</string>
+    <string name="revanced_offline_batch_no_quality">Sınırın içindeki kalitesi yok</string>
+    <string name="revanced_offline_batch_nothing_new">Bu çalma listesinin her video zaten indirilmiş veya indirilmiş</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> zaten indirildi</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> iptal edildi</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> indirildi</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> başarısız oldu</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> sırada</string>
+    <string name="revanced_offline_batch_range">İndirme seçenekleri kaliteli aralığı: <xliff:g id="arg1">%1$s</xliff:g> ila <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">Tümünü seç</string>
+    <string name="revanced_offline_batch_select_none">Tüm seçimleri kaldır</string>
+    <string name="revanced_offline_batch_subtitle">En yüksek kalite</string>
+    <string name="revanced_offline_batch_subtitles_limited">Altyazılar oranı sınırlı; kalan altyazılar talepleri atlatıldı</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> altyazma parçaları kaydedildi</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> altyazma parçaları atladı</string>
+    <string name="revanced_offline_batch_title">Oynatma listesi</string>
+    <string name="revanced_offline_batch_unavailable">Bu çalma listesini yükleyemezsiniz veya videolmaz</string>
+    <string name="revanced_offline_batch_video">Video · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">İptal</string>
+    <string name="revanced_offline_cancel_all">Tümünü iptal et</string>
+    <string name="revanced_offline_cancel_all_message"><xliff:g id="arg1">%1$d</xliff:g>\'ün sıralarını ve yükleme işlemlerini iptal mi edelim?</string>
+    <string name="revanced_offline_category_file_names">Dosya isimleri</string>
+    <string name="revanced_offline_category_folders">Dizinler</string>
+    <string name="revanced_offline_category_formats">Şekiller</string>
+    <string name="revanced_offline_category_quality">Kalite aralığı</string>
+    <string name="revanced_offline_category_thumbnails">Küçük resimler</string>
+    <string name="revanced_offline_category_watch_history">İzleme geçmişi</string>
+    <string name="revanced_offline_close">"Kapat"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 nitelikleri gizlenmiş</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) nitelikler sunuluyor</string>
+    <string name="revanced_offline_codec_av1_title">AV1 Video</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 nitelikleri gizlenmiş</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) nitelikler sunuluyor</string>
+    <string name="revanced_offline_codec_h264_title">H.264 Video</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 nitelikleri gizlenmiş</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) nitelikler sunuluyor</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 Video</string>
+    <string name="revanced_offline_codecs_all_off">Her video kodek indir seçeneklerinde kapatılır, böylece tüm kodekler kullanılır</string>
+    <string name="revanced_offline_delete_message">"Bu cihazdan \"<xliff:g id="arg1">%1$s</xliff:g>\"i silmek mi?"</string>
+    <string name="revanced_offline_delete_title">"İndirmeyi Sil"</string>
     <string name="revanced_offline_download_complete">"İndirme tamamlandı"</string>
+    <string name="revanced_offline_download_complete_toast">"İndirildi: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_failed">"İndirme başarısız: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_merging">"Ses ve video birleştirmek..."</string>
+    <string name="revanced_offline_download_options_summary">Kodekler, kalite aralığı, klasörler, dosya isimleri, miniatürler ve yerleşik indirme cihazının izleme geçmişi</string>
+    <string name="revanced_offline_download_options_title">İndirme seçenekleri</string>
+    <string name="revanced_offline_download_pause">Durdurma indir</string>
+    <string name="revanced_offline_download_paused">Durdurma</string>
+    <string name="revanced_offline_download_pausing">Durdurma...</string>
+    <string name="revanced_offline_download_preparing">"İndirmeye hazırlanıyorum..."</string>
+    <string name="revanced_offline_download_progress">"İndirme <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_offline_download_queued">"Sırada"</string>
+    <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> sırada"</string>
+    <string name="revanced_offline_download_resume">Yeniden yükleme</string>
+    <string name="revanced_offline_download_saving">- Kurtarıyorum...</string>
     <string name="revanced_offline_download_started">"İndirme başladı"</string>
+    <string name="revanced_offline_download_starting">"Başlıyorum"</string>
+    <string name="revanced_offline_download_unavailable">"Bu video indirilemez"</string>
+    <string name="revanced_offline_download_waiting">Bağlantıyı bekliyorum...</string>
+    <string name="revanced_offline_error_forbidden">"Video sunucusu indirmeyi reddetti"</string>
+    <string name="revanced_offline_error_space">"Yeterince boş alan yok, <xliff:g id="arg1">%1$s</xliff:g> gerek"</string>
+    <string name="revanced_offline_error_time_limit">"Android\'in arka plan yükleme süresi ulaştı"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"Dosyalar başlık gibi adlandırılır. Bu isim alınırken bir sayı eklenir"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"Dosyalar başlık [videoId] gibi adlandırılır"</string>
+    <string name="revanced_offline_file_name_video_id_title">Dosya adlarına video kimliğini ekle</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
+    <string name="revanced_offline_library_empty">"Daha indirilen videolar yok"</string>
+    <string name="revanced_offline_library_no_results">"Aradığınız görüntüde hiçbir indirgi bulunamadı"</string>
+    <string name="revanced_offline_library_resume">"<xliff:g id="arg1">%1$s</xliff:g> numaralı özetleme"</string>
+    <string name="revanced_offline_library_search">"Arama indirimi"</string>
+    <string name="revanced_offline_library_sort">"Bir çeşit"</string>
+    <string name="revanced_offline_library_sort_newest">En yeni ilk</string>
+    <string name="revanced_offline_library_sort_oldest">En eski ilk</string>
+    <string name="revanced_offline_library_sort_size">En büyük ilk</string>
+    <string name="revanced_offline_library_sort_title">"Başlık"</string>
+    <string name="revanced_offline_library_title">"İndirmeler"</string>
+    <string name="revanced_offline_loading_formats">"- Kullanılabilir nitelikler..."</string>
+    <string name="revanced_offline_max_height_title">En yüksek kalitede</string>
+    <string name="revanced_offline_min_height_title">En düşük kalite</string>
+    <string name="revanced_offline_next">"Sonraki"</string>
+    <string name="revanced_offline_no_formats">"Bu video için indirilebilir bir kalite bulunamadı"</string>
+    <string name="revanced_offline_nothing_playing">"Hiçbir şey çalmıyor"</string>
+    <string name="revanced_offline_notification_channel_downloads">"Video indirimi"</string>
+    <string name="revanced_offline_notification_channel_playback">"Çevrimiçi oynatma"</string>
+    <string name="revanced_offline_pause">"Duraklat"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">Sadece sesli</string>
+    <string name="revanced_offline_picker_av1_hint">"Daha küçük dosya"</string>
+    <string name="revanced_offline_picker_av1_unplayable">"Bu cihazda oynayamam"</string>
+    <string name="revanced_offline_picker_footer">"Videolar <xliff:g id="arg1">%1$s</xliff:g>\'e kaydedilir
+Ses <xliff:g id="arg2">%2$s</xliff:g>\'e kaydedilir"</string>
+    <string name="revanced_offline_picker_format_id">İd: <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_picker_h264_hint">"Her yerde oynar"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">M4A dosyası</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 AAC sesli</string>
+    <string name="revanced_offline_picker_no_video_match">Video kalitesi, indir seçeneklerinde kodeklerle ve kalite aralığıyla eşleşmez</string>
+    <string name="revanced_offline_picker_opus_hint">Ogg dosyası</string>
+    <string name="revanced_offline_picker_subtitle">"İndirme kalitesi"</string>
+    <string name="revanced_offline_picker_thumbnail">Küçük resim</string>
+    <string name="revanced_offline_picker_thumbnail_hint"><xliff:g id="arg1">%1$s</xliff:g>\'e kaydedilen orijinal boyut</string>
+    <string name="revanced_offline_picker_thumbnail_section">Küçük resim</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM Opus sesli</string>
+    <string name="revanced_offline_play">"Oynat"</string>
+    <string name="revanced_offline_playback_error">"Bu video oynanamaz"</string>
+    <string name="revanced_offline_player_aspect">Görüş oranı</string>
+    <string name="revanced_offline_player_fullscreen">Tam ekran</string>
+    <string name="revanced_offline_player_repeat">Her zaman tekrarla</string>
+    <string name="revanced_offline_player_repeat_pause">Her zaman tekrarla, sonra dur</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">Oynatma hızı</string>
+    <string name="revanced_offline_player_speed_normal">Normal</string>
+    <string name="revanced_offline_player_speed_unsupported">Bu indirme <xliff:g id="arg1">%1$s</xliff:g> numaralı oynanamaz</string>
+    <string name="revanced_offline_playing_background">"Arka planda oynamak"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"Önceki"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">Sadece indirilmiş video veya ses kaydedilir</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">Her indirme ayrıca videoların küçük resmini küçük resimler klasörüne kaydetir</string>
+    <string name="revanced_offline_save_thumbnail_title">İndirilen küçük resimleri kaydet</string>
+    <string name="revanced_offline_share_unsupported">"Bu Android sürümünde paylaşım desteklenmiyor"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">Biçem kimlikleri gizli</string>
+    <string name="revanced_offline_show_format_ids_summary_on">Kalite seçici her akışın biçim ID\'sini gösterir</string>
+    <string name="revanced_offline_show_format_ids_title">Biçem kimliklerini göster</string>
+    <string name="revanced_offline_show_option_icons_summary">İçeriye yerleştirilmiş indirme cihazının seçeneklerinin yanında simgeleri göster: altyazılar, SponsorBlock, ses dili ve sesli yayın</string>
+    <string name="revanced_offline_show_option_icons_title">İndirme seçeneği simgeleri göster</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock Arama başarısız oldu</string>
+    <string name="revanced_offline_sponsorblock_include">SponsorBlock dahil</string>
+    <string name="revanced_offline_sponsorblock_loading">SponsorBlock bölümden bir tane kontrol ediyorum...</string>
+    <string name="revanced_offline_sponsorblock_none">SponsorBlock numaralı segmentler mevcut</string>
+    <string name="revanced_offline_sponsorblock_summary">SponsorBlock kategorisi ayarlarını kullanarak yerleşik oynatıcında seçilen kesintileri atlayın</string>
+    <string name="revanced_offline_subtitles_background">Arka planlılık</string>
+    <string name="revanced_offline_subtitles_bottom">Alt taraf</string>
+    <string name="revanced_offline_subtitles_cap"><xliff:g id="arg1">%1$d</xliff:g> altyazma parçalarına kadar seçin</string>
+    <string name="revanced_offline_subtitles_cc">Altyazılar</string>
+    <string name="revanced_offline_subtitles_colour">Renk</string>
+    <string name="revanced_offline_subtitles_custom">Adet...</string>
+    <string name="revanced_offline_subtitles_custom_colour">Gümrük (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">Özel altyazma rengi</string>
+    <string name="revanced_offline_subtitles_cyan">Siyah</string>
+    <string name="revanced_offline_subtitles_delete_failed">Alt başlık dosyası silinemedi</string>
+    <string name="revanced_offline_subtitles_done">Yaptık</string>
+    <string name="revanced_offline_subtitles_extra_large">Ekstra büyük</string>
+    <string name="revanced_offline_subtitles_failed">Video kaydedildi. <xliff:g id="arg1">%1$s</xliff:g> altyazısı indiremiyorum</string>
+    <string name="revanced_offline_subtitles_font">Yazı tipi</string>
+    <string name="revanced_offline_subtitles_font_casual">- Kesinlikle</string>
+    <string name="revanced_offline_subtitles_font_condensed">Kondensasyon</string>
+    <string name="revanced_offline_subtitles_font_cursive">Kürt</string>
+    <string name="revanced_offline_subtitles_font_default">Default (Serif Olmayan)</string>
+    <string name="revanced_offline_subtitles_font_medium">Serifsiz ortam</string>
+    <string name="revanced_offline_subtitles_font_monospace">Monopartikül</string>
+    <string name="revanced_offline_subtitles_font_serif">Serif</string>
+    <string name="revanced_offline_subtitles_footer">Altyazılar (olursa) Movies/RVX/Subtitles\'e kaydedildi</string>
+    <string name="revanced_offline_subtitles_format">Şekil: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">Alt başlık biçimi</string>
+    <string name="revanced_offline_subtitles_green">Yeşil</string>
+    <string name="revanced_offline_subtitles_include">Altyazılar ekle</string>
+    <string name="revanced_offline_subtitles_languages">Diller (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> seçili)</string>
+    <string name="revanced_offline_subtitles_languages_title">Altyazılar</string>
+    <string name="revanced_offline_subtitles_large">Büyük</string>
+    <string name="revanced_offline_subtitles_limited">Video kaydedildi. <xliff:g id="arg1">%1$s</xliff:g> altyazma sınırlı; kalan parçalar atladı</string>
+    <string name="revanced_offline_subtitles_medium">Orta</string>
+    <string name="revanced_offline_subtitles_middle">Orta</string>
+    <string name="revanced_offline_subtitles_none">Altyazılar indirilmez</string>
+    <string name="revanced_offline_subtitles_off">Kapalı</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">Konum</string>
+    <string name="revanced_offline_subtitles_preparing">Altyazılar kaydetmek (otomatik çevirme yaklaşık bir dakika sürebilir)...</string>
+    <string name="revanced_offline_subtitles_preview">Alt başlık görünümünü ön izleme</string>
+    <string name="revanced_offline_subtitles_reset">Sıfırla</string>
+    <string name="revanced_offline_subtitles_size">Boyut</string>
+    <string name="revanced_offline_subtitles_small">Küçük</string>
+    <string name="revanced_offline_subtitles_style">Altyazma biçimi</string>
+    <string name="revanced_offline_subtitles_top">Yukarı</string>
+    <string name="revanced_offline_subtitles_translated">Otomatik olarak tercüme</string>
+    <string name="revanced_offline_subtitles_vertical_position">Döksel konum (yukarıdan merkez)</string>
+    <string name="revanced_offline_subtitles_white">Beyaz</string>
+    <string name="revanced_offline_subtitles_yellow">Sarı</string>
+    <string name="revanced_offline_thumbnail_failed">Küçük resim kaydedilebilmedi</string>
+    <string name="revanced_offline_thumbnail_folder_summary">Kaydedilen küçük görüntülere ait Resimler klasörünün içindeki dosya</string>
+    <string name="revanced_offline_thumbnail_folder_title">Küçük resim klasörü</string>
+    <string name="revanced_offline_thumbnail_saved"><xliff:g id="arg1">%1$s</xliff:g>\'e kaydedilen küçük resim</string>
+    <string name="revanced_offline_use_youtube_player_summary_off">İçeriye yerleştirilmiş oynatıcıda indirmeler açılır</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"YouTube\'in video sayfasında açık indirme, SponsorBlock ve oynatıcı düğmeleri ile. İnternet bağlantısı gerekir, aksi takdirde yerleşik oyuncusu açılır"</string>
+    <string name="revanced_offline_use_youtube_player_title">YouTube\'in oynatıcısı ile indirmelerini oynat</string>
+    <string name="revanced_offline_video_folder_summary">İndirilen videolar için Filmler içindeki klasör</string>
+    <string name="revanced_offline_video_folder_title">Video klasörü</string>
+    <string name="revanced_offline_video_missing">"Bu indirme artık yok"</string>
+    <string name="revanced_offline_voice_over_failed">Sesli mesaj kaydedilmedi: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">Sesli çevirileri ekle</string>
+    <string name="revanced_offline_voice_over_preparing">Sesli çeviriyi hazırlıyorum...</string>
+    <string name="revanced_offline_voice_over_same_language">Video zaten çeviri dilinde</string>
+    <string name="revanced_offline_voice_over_saved">Sesli aktarım <xliff:g id="arg1">%1$s</xliff:g>\'e kaydedildi</string>
+    <string name="revanced_offline_voice_over_saving">Sesli çevirimi kurtarmak...</string>
+    <string name="revanced_offline_voice_over_summary">Ayrıca Yandex çevirisini ses klasöründe MP3 olarak kaydetir</string>
+    <string name="revanced_offline_voice_over_too_long">Video çeviri için çok uzun</string>
+    <string name="revanced_offline_voice_over_waiting">Sesli çeviriyi bekliyorum...</string>
     <string name="revanced_overlay_button_gemini_summarize">"Özetle"</string>
     <string name="revanced_overlay_button_loop_segment_cleared_toast">"Döngü bölümü temizlendi"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Döngü segmentinin URL\'si kopyalandı"</string>
@@ -2202,6 +2654,8 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"Kanal ID\'si uyuşmazlığı nedeniyle oynatma listesi oluşturulamıyor"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"Oynatma hızı sıfırlandı: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_pip_button_flyout_name">"Resim içinde resme geç"</string>
+    <string name="revanced_playback_audio_pitch_sync">"Senkronize"</string>
+    <string name="revanced_playback_audio_pitch_title">"Ses yüksekliği"</string>
     <string name="revanced_playback_in_feeds_entry_off">"Kapalı"</string>
     <string name="revanced_playback_speed_normal">"Normal"</string>
     <string name="revanced_post_image_download_failed">"Görsel indirilemedi"</string>
@@ -2402,6 +2856,12 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_search_comments_cleared">"Arama temizlendi. Tüm yorumları görüntülemek için sıralamayı değiştirin veya yorumları tekrar açın"</string>
     <string name="revanced_search_comments_hint">"Aranacak kelimeler"</string>
     <string name="revanced_search_comments_title">"Yorumları ara"</string>
+    <string name="revanced_search_in_channel_no_results">"Arama sonuçlarında video bulunamadı"</string>
+    <string name="revanced_search_in_channel_query_hint">"Bu kanalı arayın"</string>
+    <string name="revanced_search_in_channel_scroll_tip">"Bir sıra oluşturmadan önce daha fazla video yüklemek için aşağı kaydırın"</string>
+    <string name="revanced_search_in_channel_search_youtube">"Arama YouTube"</string>
+    <string name="revanced_search_in_channel_title">"Arama kanalı"</string>
+    <string name="revanced_search_in_channel_webview_unavailable">"WebView kullanılamaz. Doğal kanal araması kullanılarak"</string>
     <string name="revanced_secondary_caption_language_summary">"Altyazılarla birlikte ikinci bir dil gösterir ve altyazılar menüsüne İki dilli altyazılar seçeneği ekler"</string>
     <string name="revanced_secondary_caption_language_title">"İkincil altyazı dili"</string>
     <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"En çok tekrar oynatılan"</string>
@@ -2425,6 +2885,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_shorts_custom_actions_open_video_label">"Videoyu aç"</string>
     <string name="revanced_shorts_custom_actions_repeat_state_label">"Tekrar durumu"</string>
     <string name="revanced_shorts_custom_actions_speed_dialog_label">"Hız iletişim kutusu"</string>
+    <string name="revanced_shorts_custom_actions_voice_over_translation_label">"Sesli çeviriler"</string>
     <string name="revanced_shorts_download_flyout_title">"İndir"</string>
     <string name="revanced_spoof_app_version_target_invalid_toast">"Geçersiz taklit uygulama sürümü: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_spoof_app_version_user_dialog_message">"Uygulama sürümü, daha eski bir sürüm gibi gösterilecektir\n\nBu işlem uygulamanın görünümünü ve özelliklerini değiştirecektir; ancak öngörülemeyen yan etkiler ortaya çıkabilir\n\nDaha sonra bu özellik kapatılırsa, arayüz hatalarını önlemek için uygulama verilerinin temizlenmesi önerilir"</string>
@@ -2443,6 +2904,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_spoof_video_streams_user_dialog_message">"Bu ayarı devre dışı bırakmak oynatma sorunlarına yol açabilir"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"Oto"</string>
     <string name="revanced_swipe_zone_label_brightness">"Parlaklık"</string>
+    <string name="revanced_swipe_zone_label_seek">"İleri veya geri sar"</string>
     <string name="revanced_swipe_zone_label_speed">"Hız"</string>
     <string name="revanced_swipe_zone_label_volume">"Ses"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"Bu ayarı değiştirmek etkili olmazsa, Gizli moda geçmeyi deneyin"</string>
@@ -2453,12 +2915,14 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_video_action_bar_layout_user_dialog_message">"Kısıtlama: Klasik düzen, eski tip \'Daha fazla video\' paneline geri döner"</string>
     <string name="revanced_video_quality_prioritize_dialog">"Bu ayar devre dışı bırakılırsa, eski videolar için video kalitesi seçenekleri görüntülenmeyebilir"</string>
     <string name="revanced_vot_audio_proxy_title">"Proxy ses yayını"</string>
+    <string name="revanced_vot_auth_required">"İhtiyacımız olan yetki. Yandex Auth tokenini ayarlarda ekle"</string>
     <string name="revanced_vot_caption_language_title">"Dil"</string>
     <string name="revanced_vot_cost_free">"Ücretsiz"</string>
     <string name="revanced_vot_cost_per_hour">"100 video saati başına <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_dialog_title">"Seslendirme çevirisi"</string>
     <string name="revanced_vot_enabled_title">"Seslendirme çevirisi"</string>
     <string name="revanced_vot_export_api_key_warning">"Ayarlarınızda bir OpenRouter API anahtarı var\n\nAPI anahtarınız asla paylaşılmamalıdır. Ona erişimi olan herkes OpenRouter kredilerinizi kullanabilir"</string>
+    <string name="revanced_vot_google_redirect_message">"Google Çeviri isteği yönlendirdi (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX, metnin başka bir adrese gönderilmesini önlemek için çeviriyi durdurdu."</string>
     <string name="revanced_vot_http_error_message">"Çeviri hizmeti HTTP hatası <xliff:g id="arg1">%1$s</xliff:g> döndürdü. IP adresiniz muhtemelen 24 saate kadar oran sınırlandırıldı\n\nÇevirileri kullanmaya devam etmek için ayarlarınızda farklı bir çeviri sağlayıcısı seçin veya bir VPN kullanın"</string>
     <string name="revanced_vot_http_error_title">"Çeviri kullanılamıyor"</string>
     <string name="revanced_vot_live_voices_unavailable">"Canlı çeviri kullanılamıyor, normal ses kullanılıyor"</string>
@@ -2468,6 +2932,18 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_vot_mymemory_quota_message_with_email">"Bugünün MyMemory çeviri kotasını (50.000 karakter) kullandınız. Farklı bir çeviri hizmetine geçin veya yarın tekrar deneyin"</string>
     <string name="revanced_vot_mymemory_quota_next_available">"Sonraki kullanım <xliff:g id="arg1">%1$s</xliff:g>\'de"</string>
     <string name="revanced_vot_mymemory_quota_title">"MyMemory günlük limiti aşıldı"</string>
+    <string name="revanced_vot_oauth_account_management_title">"Yandex Yasal bir simge"</string>
+    <string name="revanced_vot_oauth_auth_method_message">"Yetkililik yöntemi seçin"</string>
+    <string name="revanced_vot_oauth_auth_method_title">"Yandex yetkisi"</string>
+    <string name="revanced_vot_oauth_enter_manually_button">"İşaretini elle gir"</string>
+    <string name="revanced_vot_oauth_expired_summary">"İşaret sona erdi. Tekrar giriş yap"</string>
+    <string name="revanced_vot_oauth_invalid_token">"Geçersiz token"</string>
+    <string name="revanced_vot_oauth_no_network">"Ağ bağlantısı yok"</string>
+    <string name="revanced_vot_oauth_not_signed_in_summary">"Yetkilendirilmemiş"</string>
+    <string name="revanced_vot_oauth_sign_in_button">"Yandex ile imzalayın"</string>
+    <string name="revanced_vot_oauth_signed_in_expires">"<xliff:g id="arg1">%1$s</xliff:g> olarak imzalandı (<xliff:g id="arg2">%2$d</xliff:g> gün içinde sona erer)"</string>
+    <string name="revanced_vot_oauth_signed_in_summary">"<xliff:g id="arg1">%1$s</xliff:g> olarak imzalandı"</string>
+    <string name="revanced_vot_oauth_switch_token_button">"Başka bir simge gir"</string>
     <string name="revanced_vot_openrouter_credits_message">"OpenRouter kredi limitiniz aşıldı. Bakiyenizi artırın veya OpenRouter.ai adresinde anahtar harcama limitinizi artırın"</string>
     <string name="revanced_vot_openrouter_credits_title">"OpenRouter kredi limiti aşıldı"</string>
     <string name="revanced_vot_openrouter_error">"OpenRouter çevirisi başarısız oldu (HTTP <xliff:g id="arg1">%1$s</xliff:g>)"</string>
@@ -2477,12 +2953,15 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_vot_openrouter_open_website">"OpenRouter.ai\'ı aç"</string>
     <string name="revanced_vot_original_audio_volume_title">"Orijinal ses seviyesi"</string>
     <string name="revanced_vot_playback_error">"Çevrili sesi oynatırken hata oldu"</string>
+    <string name="revanced_vot_proxy_url_fetch_failed">"Proxy Host’i işe almayı başaramadı"</string>
+    <string name="revanced_vot_proxy_url_fetch_success">"VOT işçi vekili sunucusu <xliff:g id="arg1">%1$s</xliff:g>\'e güncellenmiştir"</string>
     <string name="revanced_vot_started">"Çeviri başladı"</string>
     <string name="revanced_vot_stopped">"Çeviri durduruldu"</string>
     <string name="revanced_vot_stream_not_ready">"Çeviri hazır değil hazır olduğunda açma botununu kullanın"</string>
     <string name="revanced_vot_stream_ready">"Çeviri hazır, oynatılıyor"</string>
     <string name="revanced_vot_stream_requesting">"Yayın için çeviri isteği gönderiliyor…"</string>
     <string name="revanced_vot_stream_waiting">"Bekleniyor… ~<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_stream_waiting_status">"Tercüme işlemi hala devam ediyor..."</string>
     <string name="revanced_vot_time_sec">"<xliff:g id="arg1">%1$d</xliff:g> saniye"</string>
     <string name="revanced_vot_translation_service_title">"Çeviri sağlayıcısı"</string>
     <string name="revanced_vot_translation_volume_title">"Çeviri ses seviyesi"</string>
@@ -2537,6 +3016,35 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="revanced_yandex_status_subs_found">"Altyazılar bulundu, alınıyor..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"Yazıya dökme işlemi biraz gecikti"</string>
     <string name="revanced_yandex_status_youtube_specific">"YouTube ses isteği işleniyor..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg2">%2$s</xliff:g>\'den <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_cancelled">İhracat iptal edildi. <xliff:g id="arg1">%1$d</xliff:g> giriş <xliff:g id="arg2">%2$d</xliff:g>\'den birinde yerleşim noktasında tutuldu</string>
+    <string name="rvx_export_cancelling">İptal... <xliff:g id="arg2">%2$d</xliff:g> girişten <xliff:g id="arg1">%1$d</xliff:g> işlenmiş · <xliff:g id="arg3">%3$d</xliff:g> ihraç edilmiş</string>
+    <string name="rvx_export_choose_folder">Dizini seç</string>
+    <string name="rvx_export_cleanup_failed">Sağlayıcı <xliff:g id="arg1">%1$d</xliff:g> eksik maddeyi kaldıramadı. Destinasyon kontrolü</string>
+    <string name="rvx_export_complete">İhracat tamamlandı: <xliff:g id="arg1">%1$d</xliff:g>\'in <xliff:g id="arg2">%2$d</xliff:g>\'i</string>
+    <string name="rvx_export_destination_failed">Dosya kullanılamadı veya yazılamadı. <xliff:g id="arg2">%2$d</xliff:g> girişten <xliff:g id="arg1">%1$d</xliff:g>\'ü ihraç edildi. Yeniden başlatmak için bir klasör seçin; tamamlanmış kopyalar silinmeyecek</string>
+    <string name="rvx_export_file">Dışarıya aktarım dosyası</string>
+    <string name="rvx_export_folder">Dosya: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">Dışarı çıkış kesildi. İndirmelerinden yeniden başlat</string>
+    <string name="rvx_export_list_failed">Cihaz dosyalarını okuyamadım</string>
+    <string name="rvx_export_loading">Yayınlanmış cihaz dosyalarını bulmak...</string>
+    <string name="rvx_export_lookup_failed">Çalışma listesini okuyamadım. Bağlantıyı ve İnternet bağlantısını kontrol edin</string>
+    <string name="rvx_export_lookup_message">Burada listelenmeyen bir çalma listesinde bağlantı veya kimliği girin. Bu siparişleri çevrimiçi olarak arıyor ve sadece indirilerinizde bulunan dosyaları ihraç ediyor</string>
+    <string name="rvx_export_lookup_playlist">Çalma listesi bağlantı ile bulun</string>
+    <string name="rvx_export_missing">Kaynak dosyaları bulunamadı: <xliff:g id="arg1">%1$d</xliff:g> giriş</string>
+    <string name="rvx_export_no_files">Dışarıya aktarım için yayınlanmış cihaz dosyaları bulunmuyor</string>
+    <string name="rvx_export_no_grant">Dosya izni eksik. Yazılabilir bir klasör seç</string>
+    <string name="rvx_export_no_playlists">Yayınlanmış cihaz dosyaları olan çalma listeleri ihraç için kullanılamaz</string>
+    <string name="rvx_export_no_sources">Dışarıya aktarılan dosyalar yok (<xliff:g id="arg1">%1$d</xliff:g>\'den <xliff:g id="arg2">%2$d</xliff:g> giriş)</string>
+    <string name="rvx_export_partial">Bölümsel ihracat: <xliff:g id="arg1">%1$d</xliff:g>\'in <xliff:g id="arg2">%2$d</xliff:g>\'i</string>
+    <string name="rvx_export_picker_failed">Sistem klasör seçicisi açılamadı</string>
+    <string name="rvx_export_picking">Dosya seçicisinde yazılabilir bir klasör seç</string>
+    <string name="rvx_export_playlist">Dışarıya aktarma oynatma listesini</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> giriş)</string>
+    <string name="rvx_export_playlist_not_written">M3U8 çalma listesi yazılmamıştı</string>
+    <string name="rvx_export_progress"><xliff:g id="arg2">%2$d</xliff:g> girişten <xliff:g id="arg1">%1$d</xliff:g> işlenmiş · <xliff:g id="arg3">%3$d</xliff:g> ihraç edilmiş</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> kayıt kopyalandı. Orijinal dosyalar yerinde kalır</string>
+    <string name="rvx_export_use_previous">Önceki klasörü kullan</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"Return YouTube Dislike, YouTube\'nin 2021 yılında gizlediği beğenilmeme sayılarını geri getirir. Sayılar, kaldırılmasından önce arşivlenen verilerden gelir ve yeni videolar için kullanıcılarının oylarından tahmin edilir, bu nedenle yaklaşık sayılardır ve her birkaç gün güncellenir
 
@@ -2561,6 +3069,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="ryd_toast_on_connection_error_summary">Return YouTube Dislike kullanılamadığında uyarı gösterilir</string>
     <string name="ryd_toast_on_connection_error_summary_off">"Return YouTube Dislike kullanılamadığında uyarı gösterilmez"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"Return YouTube Dislike kullanılamadığında uyarı gösterilir"</string>
+    <string name="ryd_user_id">Ryd Kullanıcı Kimliği</string>
     <string name="sanitize_comments_category_bar">Kategori çubuğunu temizle</string>
     <string name="sanitize_comments_category_bar_summary">\'Üst\' ve \'En Yeni\' dışındaki kategori düğmeleri, yorum kategorisi çubuğunda gizlenir</string>
     <string name="sanitize_comments_category_bar_summary_off">"Kategori düğmeleri yorum kategorisi çubuğunda gösterilir"</string>
@@ -2630,6 +3139,8 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="sb_category_sponsor_color">Sponsor</string>
     <string name="sb_category_sponsor_color_summary">Ücretli tanıtım, ücretli yönlendirmeler ve doğrudan reklamlar. Kendi reklamı veya beğendiği amaçlara/üreticilere/sitelere/ürünlere atıfta bulunmalar için değil</string>
     <string name="sb_category_sponsor_summary">Ücretli tanıtım, ücretli yönlendirmeler ve doğrudan reklamlar. Kendi reklamı veya beğendiği amaçlara/üreticilere/sitelere/ürünlere atıfta bulunmalar için değil</string>
+    <string name="sb_category_unsubmitted">Sb kategorisi gönderilmemiş</string>
+    <string name="sb_category_unsubmitted_color">Sb kategorisi gönderilmemiş renk</string>
     <string name="sb_compact_skip_button">Ufak Atlama düğmesi kullan</string>
     <string name="sb_compact_skip_button_summary">Atlama düğmesi en az genişlik için tasarlanır</string>
     <string name="sb_compact_skip_button_summary_off">"Atlama düğmesi en iyi görünüm için tasarlanır"</string>
@@ -2644,10 +3155,18 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="sb_enabled_summary">SponsorBlock, YouTube videolarının can sıkıcı kısımlarını atlamaya yarayan kitle kaynaklı bir sistemdir</string>
     <string name="sb_guidelines">Gönderi yönergeleri</string>
     <string name="sb_guidelines_summary">Yönergeler, yeni kısım oluşturma kurallarını ve ipuçlarını içerir</string>
+    <string name="sb_hide_export_warning">Sb gizle ihracat uyarısı</string>
     <string name="sb_import_export">Ayarları içe / dışa aktar</string>
     <string name="sb_import_export_summary">ReVanced\'e ve diğer SponsorBlock platformlarına aktarılabilecek SponsorBlock JSON yapılandırmanız</string>
+    <string name="sb_last_vip_check">Son VIP kontrolünü yaptım</string>
+    <string name="sb_local_time_saved_milliseconds">Yerel zaman kaydedildi</string>
+    <string name="sb_local_time_saved_number_segments">Yerel saatle kaydedilmiş sayı segmentleri</string>
+    <string name="sb_new_segment_panel_position">Yeni bölüm panelinin konumu</string>
+    <string name="sb_offline_segments">Çevrimiçi segmentler</string>
+    <string name="sb_offline_segments_summary">İndirilen videolar için SponsorBlock bölümünü kaydet</string>
     <string name="sb_private_user_id">Özel kullanıcı kimliğiniz</string>
     <string name="sb_private_user_id_summary">SponsorBlock ile aynı kullanıcı kimliği. Bu gizli tutulmalıdır. Bu bir şifreye benzer ve hiç kimseyle paylaşılmamalıdır. Eğer birinin eline geçerse, sizi taklit edebilirler</string>
+    <string name="sb_seen_guidelines">Sb Görülen Yöntemler</string>
     <string name="sb_segment_min_duration">En az kısım süresi</string>
     <string name="sb_segment_min_duration_summary">Bu değerden (saniye cinsinden) kısa olan kısımlar gösterilmeyecek ve atlanmayacaktır</string>
     <string name="sb_skip_automatically">Otomatik atla</string>
@@ -2684,6 +3203,7 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="sb_track_skip_count_summary">SponsorBlock liderlik tablosunun ne kadar zaman kazanıldığını bilmesini sağlar. Her bir kısım atlandığında liderlik tablosuna bir mesaj gönderilir</string>
     <string name="sb_track_skip_count_summary_off">"Atlama sayısı izleme etkin değil"</string>
     <string name="sb_track_skip_count_summary_on">"SponsorBlock liderlik tablosunun ne kadar zaman kazanıldığını bilmesini sağlar. Her bir kısım atlandığında liderlik tablosuna bir mesaj gönderilir"</string>
+    <string name="sb_user_is_vip">Sb kullanıcı vip</string>
     <string name="sb_video_length_without_segments">Kısımlar olmadan video süresini göster</string>
     <string name="sb_video_length_without_segments_summary">Video süresi eksi bütün kısımların süresi zaman çubuğunda görünür</string>
     <string name="sb_video_length_without_segments_summary_off">"Tam video süresi görünür"</string>
@@ -2694,6 +3214,10 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="sb_voting_button_summary_on">"Kısım oylama düğmesi gösterilir"</string>
     <string name="search_comments">Yorumları ara</string>
     <string name="search_comments_summary">Aranan tüm kelimeleri içeren yalnızca yüklü yorumları görüntülemek için yorumlardaki arama düğmesine dokunun. Bir ifadeyi aramak için kelimeleri tırnak içine alın</string>
+    <string name="search_in_channel_use_webview">Kanal arama için WebView kullan</string>
+    <string name="search_in_channel_use_webview_summary">Kanal arama mobil web kanal arama sayfasını açar</string>
+    <string name="search_in_channel_use_webview_summary_off">"Kanal arama yerli YouTube arama kullanır. Bu bazı anlamsız sonuçlar gösterecek"</string>
+    <string name="search_in_channel_use_webview_summary_on">"Kanal arama mobil web kanal arama sayfasını açar"</string>
     <string name="secondary_caption_language">İkincil altyazı dili</string>
     <string name="secondary_caption_language_dialog">İkincil altyazı dili</string>
     <string name="secondary_caption_language_summary">Altyazılarla birlikte ikinci bir dil gösterir ve altyazılar menüsüne İki dilli altyazılar seçeneği ekler</string>
@@ -2773,6 +3297,8 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="set_transcript_cookies_summary_off">"Transkript Çerezleri Ayarlanmadı"</string>
     <string name="set_transcript_cookies_summary_on">"Transkript Çerezleri Ayarlandı"</string>
     <string name="settings_menu_filter">Ayarlar menüsü filtresi</string>
+    <string name="settings_menu_filter_discovered">Ayarlar menü filtresi keşfedildi</string>
+    <string name="settings_menu_filter_strings">Ayarlar menüsü filtre ipleri</string>
     <string name="settings_menu_filter_summary">Görünür adlarına göre standart uygulama ayarları ekranındaki öğeleri gizle</string>
     <string name="shorts_autoplay">Tekrar durumu</string>
     <string name="shorts_autoplay_background">Arka planda otomatik oynatma</string>
@@ -2815,18 +3341,37 @@ Oynatıcının üstünde ve altında boşluk yok"</string>
     <string name="shorts_custom_actions_speed_dialog_type_custom_modern">Özel (Modern)</string>
     <string name="shorts_custom_actions_speed_dialog_type_custom_no_theme">Özel (Temasız)</string>
     <string name="shorts_custom_actions_speed_dialog_type_youtube_legacy">YouTube eski</string>
+    <string name="shorts_custom_actions_voice_over_translation">Shorts\'de sesli çeviri</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary">Sesli çeviri menüsü gösterilmiştir. Shorts ayarlarında özel eylemler etkinleştirilmelidir</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary_off">"Sesli çeviri menüsü gizlenmiş. Shorts ayarlarında özel eylemler etkinleştirilmelidir"</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary_on">"Sesli çeviri menüsü gösterilmiştir. Shorts ayarlarında özel eylemler etkinleştirilmelidir"</string>
     <string name="shorts_navigation_bar_height_percentage">Boş alanın yükseklik yüzdesi</string>
     <string name="shorts_navigation_bar_height_percentage_summary">Gezinme çubuğu gizlendiğinde kalan boş alanın yükseklik yüzdesini 0 ile 100 (%) arasında yapılandırın</string>
     <string name="shorts_player_type">Shorts\'u şununla aç</string>
     <string name="shorts_player_type_regular_player">Normal oynatıcı</string>
     <string name="shorts_player_type_regular_player_fullscreen">Normal oynatıcı tam ekran</string>
     <string name="shorts_player_type_shorts_player">Shorts oynatıcı</string>
+    <string name="show_offline_library_button">İndirme düğmesi</string>
+    <string name="show_offline_library_button_summary">Seçenekler sekmesinin yanındaki bir indir düğmesi çevrimdışı kütüphaneni açar</string>
+    <string name="show_offline_library_button_summary_off">"Siz sekmesi altında İndirme Yok düğmesi"</string>
+    <string name="show_offline_library_button_summary_on">"Seçenekler sekmesinin yanındaki bir indir düğmesi çevrimdışı kütüphaneni açar"</string>
     <string name="show_search_button">Arama düğmesini göster</string>
     <string name="show_settings_button">Ayarlar düğmesini göster</string>
+    <string name="show_settings_button_summary">Ayarlar düğmesi gösterildi</string>
     <string name="show_settings_button_type">Ayarlar düğmesi işlevi</string>
+    <string name="show_settings_button_type_summary">RVX ayarlarını açmak için dokun</string>
+    <string name="show_settings_button_type_summary_off">"YouTube ayarlarını açmak için dokun"</string>
+    <string name="show_settings_button_type_summary_on">"RVX ayarlarını açmak için dokun"</string>
     <string name="show_toolbar_settings_button">Ayarlar düğmesini göster</string>
     <string name="show_toolbar_settings_button_index">Ayarlar düğmesi konumu</string>
+    <string name="show_toolbar_settings_button_summary">Ayarlar düğmesi araç çubuğunda gösterilmiştir</string>
+    <string name="show_toolbar_settings_button_summary_off">"Ayarlar çubuğunda ayar düğmesi gösterilmiyor"</string>
+    <string name="show_toolbar_settings_button_summary_on">"Ayarlar düğmesi araç çubuğunda gösterilmiştir"</string>
     <string name="show_toolbar_settings_button_type">Ayarlar düğmesi işlevi</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab">Size uygulayın</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary">Ayarlar düğmesi etkinleştirildi</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_off">"Orijinal ayar düğmesi eylemi Siz sekmesinden kaydedildi"</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_on">"Ayarlar düğmesi etkinleştirildi"</string>
     <string name="show_toolbar_settings_button_type_summary">"Tıklayarak RVX ayarlarını aç
 Tıklayıp basılı tutarak YouTube ayarlarını aç"</string>
     <string name="show_toolbar_settings_button_type_summary_off">"Tıklayarak YouTube ayarlarını aç\nTıklayıp basılı tutarak RVX ayarlarını aç"</string>
@@ -2835,6 +3380,7 @@ Tıklayıp basılı tutarak YouTube ayarlarını aç"</string>
     <string name="show_video_title_section_summary">"Video başlığı bölümünü tam ekranda gösterir
 
 Sınırlama: Tıklandığında video başlığı kayboluyor"</string>
+    <string name="show_watch_later_button">Daha sonra saat düğmesini göster</string>
     <string name="skip_autoplay_countdown">Otomatik oynatma geri sayımını atla</string>
     <string name="skip_autoplay_countdown_summary">Otomatik oynatma açıksa sonraki video geri sayım olmadan oynatılır</string>
     <string name="skip_autoplay_countdown_summary_off">"Otomatik oynatma açıksa sonraki video geri sayım bitmeden oynatılır"</string>
@@ -2843,8 +3389,14 @@ Sınırlama: Tıklandığında video başlığı kayboluyor"</string>
     <string name="speed_overlay_value_summary">0-8.0 arası hız kaydırma değeri</string>
     <string name="splash_screen_animation_style">Başlangıç animasyonu</string>
     <string name="splash_screen_animation_style_disabled">Devre dışı</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 siyah beyaz</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 sn</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 sn</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 sn</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Tek renk</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 sn</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Renkli</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 sn</string>
     <string name="spoof_app_version">Uygulama sürümünü taklit et</string>
     <string name="spoof_app_version_summary">Sürüm taklit ediliyor</string>
     <string name="spoof_app_version_summary_off">"Sürüm taklit edilmiyor"</string>
@@ -2863,13 +3415,16 @@ Oynatma takılabilir veya kare atlayabilir"</string>
     <string name="spoof_video_streams_client_type">Varsayılan istemci</string>
     <string name="stable_caption_blocks">Sabit altyazı blokları</string>
     <string name="stable_caption_blocks_summary">Tek dilli otomatik altyazıları düzgün ve okunabilir bloklar halinde grupla. İki dilli altyazılar her zaman blokları kullanır. Bazı kelimeler konuşulmadan önce gösterilebilir</string>
+    <string name="status_bar_translucency">Durum çubuğunun şeffaflığı</string>
     <string name="status_bar_translucency_default">Varsayılan</string>
     <string name="status_bar_translucency_opaque">Opak</string>
     <string name="status_bar_translucency_transparent">Şeffaf</string>
     <string name="swap_save_and_queue_actions">Kaydet ve Sıra eylemlerini değiştir</string>
     <string name="swap_save_and_queue_actions_summary">Sıra seçenekleri için dokunun, \'Daha Sonra İzle\'ye kaydetmek için basılı tutun</string>
+    <string name="swipe_bottom_zone">Altını sürükle</string>
     <string name="swipe_bottom_zone_brightness">Parlaklık</string>
     <string name="swipe_bottom_zone_off">Kapalı</string>
+    <string name="swipe_bottom_zone_seek">İleri veya geri sar</string>
     <string name="swipe_bottom_zone_speed">Hız</string>
     <string name="swipe_bottom_zone_volume">Ses</string>
     <string name="swipe_brightness">Parlaklık hareketini etkinleştir</string>
@@ -2878,15 +3433,19 @@ Oynatma takılabilir veya kare atlayabilir"</string>
     <string name="swipe_brightness_summary">"Tam ekran parlaklık kaydırma etkin
 
 Ekranın sol tarafında dikey olarak kaydırarak parlaklığı ayarlayın"</string>
+    <string name="swipe_brightness_value">Çekilme parlaklığı değeri</string>
     <string name="swipe_delay">Kaydırma hareketleri gecikmesi</string>
     <string name="swipe_delay_summary">Bir kaydırmanın algılanmasından önceki milisaniye cinsinden gecikme. Kıstırarak yakınlaştırma hareketiyle çakışıyorsa bu değeri artırın</string>
     <string name="swipe_haptic_feedback">Titreşimli geri bildirimi etkinleştir</string>
     <string name="swipe_haptic_feedback_summary">Bölümler titreşimi etkin</string>
     <string name="swipe_haptic_feedback_summary_off">"Bölümler titreşimi devre dışı"</string>
     <string name="swipe_haptic_feedback_summary_on">"Bölümler titreşimi etkin"</string>
+    <string name="swipe_horizontal_zone">Düzsel sürüş alanı</string>
+    <string name="swipe_horizontal_zone_summary">Yapılandırılmış sürüşme eylemleri için üst ve alt kenarlarda rezerve edilen video oyuncusu yüksekliğinin yüzdesi</string>
     <string name="swipe_left_zone">Sola kaydırma hareketi</string>
     <string name="swipe_left_zone_brightness">Parlaklık</string>
     <string name="swipe_left_zone_off">Kapalı</string>
+    <string name="swipe_left_zone_seek">İleri veya geri sar</string>
     <string name="swipe_left_zone_speed">Hız</string>
     <string name="swipe_left_zone_volume">Ses</string>
     <string name="swipe_lock_mode">\'Kilit ekranı\' modundaki kaydırma hareketleri</string>
@@ -2899,6 +3458,8 @@ Ekranın sol tarafında dikey olarak kaydırarak parlaklığı ayarlayın"</stri
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"Parlaklık hareketinin en düşük değerine kaydırma otomatik parlaklığı etkinleştirir"</string>
     <string name="swipe_magnitude_threshold">Kaydırma büyüklük eşiği</string>
     <string name="swipe_magnitude_threshold_summary">Bir ayarlamanın tetiklenmesi için gerekli kaydırma mesafesini ayarlayın</string>
+    <string name="swipe_navigation">Navigasyon sekmeleri değiştirmek için kaydır</string>
+    <string name="swipe_navigation_summary">Ekrandaki herhangi bir yerde sol veya sağa kaydırarak görünen seyrüsefer öğeleri arasında geçiş yapabilirsiniz, özel sekmeler de dahil</string>
     <string name="swipe_overlay_brightness_color">Kaydırma katmanı parlaklık rengi</string>
     <string name="swipe_overlay_brightness_color_summary">Parlaklık kontrolleri ilerleme çubuğunun rengini ayarlayın</string>
     <string name="swipe_overlay_opacity">Kaydırma paneli arka plan opaklığı</string>
@@ -2929,6 +3490,7 @@ Ekranın sol tarafında dikey olarak kaydırarak parlaklığı ayarlayın"</stri
     <string name="swipe_right_zone">Sağa kaydırma hareketi</string>
     <string name="swipe_right_zone_brightness">Parlaklık</string>
     <string name="swipe_right_zone_off">Kapalı</string>
+    <string name="swipe_right_zone_seek">İleri veya geri sar</string>
     <string name="swipe_right_zone_speed">Hız</string>
     <string name="swipe_right_zone_volume">Ses</string>
     <string name="swipe_save_and_restore_brightness">Parlaklığı kaydet ve geri yükle</string>
@@ -2952,8 +3514,11 @@ Ekranın sol tarafında dikey olarak kaydırarak parlaklığı ayarlayın"</stri
     <string name="swipe_top_zone">Yukarı kaydırma hareketi</string>
     <string name="swipe_top_zone_brightness">Parlaklık</string>
     <string name="swipe_top_zone_off">Kapalı</string>
+    <string name="swipe_top_zone_seek">İleri veya geri sar</string>
     <string name="swipe_top_zone_speed">Hız</string>
     <string name="swipe_top_zone_volume">Ses</string>
+    <string name="swipe_vertical_zone">Dikiş alanı</string>
+    <string name="swipe_vertical_zone_summary">Yapılandırılmış sürüşme eylemleri için sol ve sağ kenarlarında rezerve edilen video oyuncusu genişliğinin yüzdesi</string>
     <string name="swipe_volume">Ses hareketini etkinleştir</string>
     <string name="swipe_volume_distance">Ses kaydırma hassasiyeti</string>
     <string name="swipe_volume_distance_summary">Daha yüksek değerler, ses seviyesi adımı başına daha fazla kaydırma gerektirir</string>
@@ -2985,10 +3550,15 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="theme_entry_light_red">Açık Kırmızı</string>
     <string name="theme_entry_light_yellow">Açık Sarı</string>
     <string name="theme_entry_material_you_neutral">Material You (Natural)</string>
+    <string name="theme_entry_material_you_primary">Ana madde: Ana madde: Öncü</string>
+    <string name="theme_entry_material_you_secondary">Madde Siz - İkincil</string>
+    <string name="theme_entry_material_you_tertiary">Madde Sen - Üçüncül</string>
+    <string name="theme_entry_modern_youtube">Şimdiki YouTube</string>
     <string name="theme_entry_pale_blue">Soluk Mavi</string>
     <string name="theme_entry_pale_green">Soluk Yeşil</string>
     <string name="theme_entry_pale_yellow">Soluk Sarı</string>
     <string name="theme_entry_white">Beyaz</string>
+    <string name="theme_last_used_dark_mode">Son kullanılan temalı karanlık mod</string>
     <string name="thumbnail_preview">Sardırma çubuğu küçük resimlerini etkinleştir</string>
     <string name="thumbnail_preview_summary">Arama çubuğunu sürüklerken video küçük resmini gösterir</string>
     <string name="transcript_cookies">Transkript Çerezleri</string>
@@ -2997,30 +3567,63 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="transcript_cookies_summary">Transkript API isteklerinde kullanılacak çerezler</string>
     <string name="ungroup_notifications">Bildirim gruplarını çöz</string>
     <string name="ungroup_notifications_summary">Bir kanalın gruplandırılmış yüklemelerindeki her videoyu ayrı bir bildirim olarak gösterir</string>
+    <string name="unlock_queue">Çıkış sırası</string>
+    <string name="unlock_queue_summary">YouTube\'in video kuyruklarını açar</string>
     <string name="video_action_bar_layout">Video eylem çubuğu düzeni</string>
     <string name="video_action_bar_layout_classic">Klasik Tek Satır</string>
     <string name="video_action_bar_layout_classic_two_rows">Klasik İki Satır</string>
     <string name="video_action_bar_layout_default">Varsayılan</string>
     <string name="video_action_bar_layout_minimal">Minimal</string>
+    <string name="video_codec">Video kodek</string>
+    <string name="video_codec_summary">"Otomatik olarak: Cihazın donanımsız AV1 dekodörü varsa AV1\'i devre dışı bırakır
+VP9: AV1\'i her zaman devre dışı bırakır
+Öntanımlı: YouTube\'in video kodekini seçmesine izin verir
+
+Videolar hala AVC (H.264) kullanabilir. Bu seçenekler akışı sahtelemek kapalı iken bile çalışacak
+
+AV1\'i devre dışı bırakmak, oynatma sürümünü iyileştirebilir, ancak daha fazla veri kullanabilir"</string>
     <string name="video_quality_prioritize">Video kalitesine öncelik ver</string>
     <string name="video_quality_prioritize_summary">Kodek verimliliğinden ziyade en yüksek video kalitesine öncelik verir</string>
     <string name="video_quality_prioritize_summary_off">"Kodek verimliliğinden ziyade en yüksek video kalitesine öncelik verir"</string>
     <string name="video_quality_prioritize_summary_on">"Kodek verimliliğinden ziyade en yüksek video kalitesine öncelik verir"</string>
     <string name="volume_boost">Ses güçlendirme</string>
     <string name="volume_boost_summary">Maksimum ses seviyesinin ötesine kaydırmak sesi güçlendirir, bu da yüksek seslerin bozulmasına neden olabilir</string>
+    <string name="vot_about">Sesli Tercüme Hakkında</string>
+    <string name="vot_about_summary">"Ses Üzerinde Tercüme Yandex VoT kullanarak YouTube video için çevrilir ses parçaları sağlar
+
+Bölgenizdeki Yandex sunucuları bulunamıyorsa,?? Proxy ses akışı?? seçeneğini kullanın
+
+Henüz bir çevirisi olmayan videolar için canlı seslerle çeviri istemek için yetki gereklidir"</string>
     <string name="vot_audio_proxy_enabled">Proxy ses yayını</string>
     <string name="vot_audio_proxy_enabled_summary">Ses akışı, çalışan sunucu üzerinden yönlendirilir</string>
     <string name="vot_audio_proxy_enabled_summary_off">"Ses akışı doğrudan URL kullanıyor"</string>
     <string name="vot_audio_proxy_enabled_summary_on">"Ses akışı, çalışan sunucu üzerinden yönlendirilir"</string>
-    <string name="vot_credits">Naber</string>
+    <string name="vot_auto_translate">Videoları otomatik olarak çevir</string>
+    <string name="vot_auto_translate_summary">Yandex çevirisi her video için otomatik olarak başlatılır</string>
+    <string name="vot_auto_translate_summary_off">"Yandex çevirisini başlatmak için çevirme düğmesine tıklayın"</string>
+    <string name="vot_auto_translate_summary_on">"Yandex çevirisi her video için otomatik olarak başlatılır"</string>
+    <string name="vot_credits">Katkıda bulunanlar</string>
+    <string name="vot_credits_summary">Yandex VOT: anddea, COOLak, Jav1x, sashade8-ship-it. ilyhalight/voice-over-translation\'e dayalı</string>
     <string name="vot_enabled">Seslendirme çevirisi</string>
     <string name="vot_enabled_summary">Yandex sesli çeviri özelliği etkinleştirildi</string>
     <string name="vot_enabled_summary_off">"Yandex sesli çeviri devre dışı bırakıldı"</string>
     <string name="vot_enabled_summary_on">"Yandex sesli çeviri özelliği etkinleştirildi"</string>
     <string name="vot_lang_auto">Oto algılama</string>
+    <string name="vot_oauth_display_name">Seçim gösterisi adı</string>
+    <string name="vot_oauth_sign_in">Yandex Yasal bir simge</string>
+    <string name="vot_oauth_sign_in_summary">Canlı sesler için gerekli</string>
+    <string name="vot_oauth_token">Yandex Yasal bir simge</string>
+    <string name="vot_oauth_token_expires_at">Seçim simgesi,</string>
+    <string name="vot_oauth_token_summary">Canlı sesler için gerekli</string>
     <string name="vot_original_audio_volume">Orijinal ses seviyesi</string>
     <string name="vot_original_audio_volume_summary">Çeviri konuşurken orijinal YouTube sesi seviyesi</string>
+    <string name="vot_pause_video_while_preparing_translation">Tercüme hazırlanırken videoyu durdurun</string>
+    <string name="vot_pause_video_while_preparing_translation_summary">Video çevirisi istendiğinde durur ve çevirilen ses hazır olduğunda devam eder</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_off">"Tercüme hazırlanırken video çalmaya devam ediyor"</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_on">"Video çevirisi istendiğinde durur ve çevirilen ses hazır olduğunda devam eder"</string>
     <string name="vot_proxy_url">Proxy sunucusu</string>
+    <string name="vot_proxy_url_fetch">En son vekil sunucusunu al</string>
+    <string name="vot_proxy_url_fetch_summary">Mevcut vekil çalışanı konutunu elle al. Hiç otomatik olarak güncellenmez</string>
     <string name="vot_proxy_url_summary">Oy verme işlemi çalışan proxy sunucusu. Varsayılan: otomatik olarak algılanır</string>
     <string name="vot_source_language">Kaynak dili</string>
     <string name="vot_source_language_summary">Video sesinin dilini seçin</string>
@@ -3040,6 +3643,8 @@ Ekranın sağ tarafında dikey olarak kaydırarak sesi ayarlayın"</string>
     <string name="webview_summary">Çerezleri almak için WebView\'i açın</string>
     <string name="whitelist_settings">Kanal beyaz listesi</string>
     <string name="whitelist_settings_summary">Beyaz listeye eklenen kanalların listesini kontrol edin veya kaldırın</string>
+    <string name="window_above_navigation_bar">Navigasyon çubuğunun üstündeki pencere</string>
+    <string name="window_below_status_bar">Durum çubuğunun altındaki pencere</string>
     <string name="yandex_transcribe_subtitles">Yandex yazıya dökme</string>
     <string name="yandex_transcribe_subtitles_language">Yandex dili</string>
     <string name="yandex_transcribe_subtitles_language_summary">"Yandex videoları herhangi bir dilden deşifre edebilir, ancak çıktı yalnızca İngilizce (en), Rusça (ru) ve Kazakça (kk) dillerinde mevcuttur. Başka bir dil kodu girerseniz veya \'app\' (uygulamanın varsayılan dili anlamına gelir) kullanırsanız, Gemini\'dan çeviri yapması istenir (API anahtarı gerekir)"</string>

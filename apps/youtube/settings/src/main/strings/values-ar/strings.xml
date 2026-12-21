@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="ad_free_cast_menu">عرض Cast أجهزة بدون إعلانات في قائمة Cast</string>
+    <string name="ad_free_cast_menu_summary">يدرج الأجهزة للمرة الثانية كـ \"لا إعلانات\". اختيار واحد يعزف الفيديو من خلال هذا الهاتف. يتطلب YouTube 21.23 أو أحدث لا تدعم التدفقات المباشرة</string>
     <string name="ads_channel_whitelist">القائمة المسموح بها لإعلانات القناة</string>
     <string name="advanced_video_quality_menu">فتح قائمة \'الجودة المتقدمة\'</string>
     <string name="advanced_video_quality_menu_summary">يتم عرض قائمة جودة الفيديو المتقدمة</string>
@@ -9,16 +11,24 @@
     <string name="advanced_video_quality_menu_type_summary">يتم استخدام مربع حوار مخصص</string>
     <string name="advanced_video_quality_menu_type_summary_off">"يتم استخدام القائمة المنبثقة على الطراز القديم"</string>
     <string name="advanced_video_quality_menu_type_summary_on">"يتم استخدام مربع حوار مخصص"</string>
+    <string name="aislist_blocklist_cache">الاحتفاظ بالقائمة المحددة</string>
     <string name="aislist_blocklist_channels">قنوات القائمة المحظورة</string>
     <string name="aislist_hidden_all_time">الفيديوهات المخفية، طوال الوقت</string>
     <string name="aislist_hidden_day">الفيديوهات المخفية، آخر 24 ساعة</string>
+    <string name="aislist_hide_count_home">إعداد قائمة الاختباء في المنزل</string>
+    <string name="aislist_hide_count_search">بحث عن قائمة الاختباء</string>
+    <string name="aislist_hides24h">تُخفي قائمة الجليد 24 ساعة</string>
+    <string name="aislist_last_fetch_ms">قائمة بريدية</string>
     <string name="aislist_submit_flyout_menu">إضافة إدخال إبلاغ إلى قائمة الفيديو</string>
     <string name="aislist_submit_flyout_menu_summary">إضافة إدخال إلى قائمة الفيديو للإبلاغ عن قناة الفيديو إلى AiSList</string>
     <string name="aislist_submit_username">اسم المرسل</string>
     <string name="aislist_submit_username_summary">الاسم الظاهر بجانب بلاغاتك على لوحة صدارة AiSList العامة. الإبلاغ غير متاح ما دام هذا الحقل فارغًا</string>
+    <string name="aislist_warnlist_cache">قائمة التحذيرات</string>
     <string name="aislist_warnlist_channels">قنوات قائمة التحذير</string>
     <string name="alt_thumbnail_stills_about">لقطات الفيديو الثابتة</string>
     <string name="alt_thumbnail_stills_about_summary">يتم التقاط اللقطات الثابتة من بداية/وسط/نهاية كل فيديو. هذه الصور مدمجة في YouTube ولا يتم استخدام أي واجهة برمجة تطبيقات خارجية</string>
+    <string name="always_repeat">دائماً تكرر</string>
+    <string name="always_repeat_pause">دائماً كرر التوقف</string>
     <string name="animation_type">تأثير الحركة عند النقر المزدوج</string>
     <string name="animation_type_heart">قلب</string>
     <string name="animation_type_heart_tint">قلب(ملون)</string>
@@ -51,6 +61,7 @@
     <string name="auto_captions_style">إمكانية رؤية الترجمة التلقائية</string>
     <string name="auto_captions_style_both_disabled">عدم عرضها أبدًا</string>
     <string name="auto_captions_style_both_enabled">العرض دائمًا</string>
+    <string name="auto_captions_style_migrated">تحويل أسلوب العناوين الفارغة</string>
     <string name="auto_captions_style_with_volume_only">عرضها عندما يكون الصوت غير مكتوم</string>
     <string name="auto_captions_style_without_volume_only">عرضها عند كتم الصوت</string>
     <string name="auto_pause_on_lock">إيقاف التشغيل تلقائيًا عند قفل الجهاز</string>
@@ -74,13 +85,14 @@
     <string name="caption_scale">حجم الترجمة</string>
     <string name="caption_scale_summary">ينطبق على الترجمات الأحادية والثنائية اللغة</string>
     <string name="change_form_factor">تخطيط الجهاز</string>
-    <string name="change_form_factor_automotive">Automotive</string>
+    <string name="change_form_factor_automotive">السيارات</string>
     <string name="change_form_factor_default">الوضع الافتراضي</string>
     <string name="change_form_factor_large">Automotive</string>
     <string name="change_form_factor_large_width_dp">الجهاز اللوحي (الحد الأدنى 600 dp)</string>
     <string name="change_form_factor_small">الجوّال</string>
     <string name="change_form_factor_small_width_dp">الجهاز اللوحي</string>
     <string name="change_form_factor_unknown">غير معروف</string>
+    <string name="change_form_factor_wearable">المرتفع</string>
     <string name="change_player_flyout_menu_toggle">تغيير نوع التبديل</string>
     <string name="change_player_flyout_menu_toggle_summary">يتم استخدام مفتاح التبديل النصي</string>
     <string name="change_player_flyout_menu_toggle_summary_off">"يتم استخدام مفتاح التبديل"</string>
@@ -129,6 +141,10 @@
     <string name="change_youtube_header_summary">تم تمكين علامة Premium</string>
     <string name="change_youtube_header_summary_off">"تم تمكين العلامة العامة"</string>
     <string name="change_youtube_header_summary_on">"تم تمكين علامة Premium"</string>
+    <string name="clear_cache_on_startup">تنظيف الاحتفاظ بالمساعدة عند بدء</string>
+    <string name="clear_cache_on_startup_summary">إزالة ملفات التطبيق المؤقتة مرة واحدة في البدء البارد. قد تساعد في إعادة تشغيل DRM يطبق على البدء البارد التالي ويمكن أن يبطئ البدء</string>
+    <string name="codecs">مقاطع الفيديو</string>
+    <string name="codecs_summary">الكوديكات الجديدة تعطي جودة أفضل وأعلى قرارات، ولكن الأجهزة القديمة Cast قد لا تشغلها</string>
     <string name="copy_comments">نسخ التعليقات</string>
     <string name="copy_comments_summary">اضغط مع الاستمرار على تعليق لنسخه</string>
     <string name="copy_select_text">تحديد نص الأوصاف والمنشورات</string>
@@ -188,6 +204,7 @@
     <string name="dearrow_connection_toast_summary_on">"يتم عرض ملاحظة إذا كان DeArrow غير متاح"</string>
     <string name="dearrow_guidelines">الإرشادات</string>
     <string name="dearrow_guidelines_summary">تحتوي الإرشادات على قواعد ونصائح لإرسال العناوين والصور المصغرة والتصويت عليها</string>
+    <string name="dearrow_seen_guidelines">المبادئ التوجيهية</string>
     <string name="dearrow_thumbnail_home">لعلامة تبويب الصفحة الرئيسية</string>
     <string name="dearrow_thumbnail_home_dearrow">DeArrow &amp; المصغرات الأصلية</string>
     <string name="dearrow_thumbnail_home_dearrow_still_images">DeArrow &amp; اللقطات الثابتة</string>
@@ -251,10 +268,25 @@
     <string name="deprecated_restore_old_video_action_bar_summary">"يُصلح مشكلة عدم إمكانية إخفاء أزرار إجراءات الفيديو
 
 القيود: يعود إلى نمط \'المزيد من الفيديوهات\' القديم"</string>
+    <string name="deprecated_revanced_override_youtube_music_button">إعادة تدوير زر الموسيقى على YouTube</string>
+    <string name="deprecated_revanced_third_party_youtube_music_package_name">اسم حزمة موسيقى يوتيوب من طرف ثالث</string>
+    <string name="deprecated_sb_category_filler_opacity">انعدام شفافية ملء الفئة sb المتقادمة</string>
+    <string name="deprecated_sb_category_highlight_opacity">أبرز الضوء على الضوء المتناقض في فئة sb</string>
+    <string name="deprecated_sb_category_hook_opacity">انعدام شفافية قنطرة الفئة sb المتقادمة</string>
+    <string name="deprecated_sb_category_interaction_opacity">غموض التفاعل في فئة sb المتقادمة</string>
+    <string name="deprecated_sb_category_intro_opacity">إلغاء اختبار اختبار اختصار اختبار اختلال اختبار اختصارا اختبار اختراق اختبار اختيار اختبار اختراع اختبار اخت</string>
+    <string name="deprecated_sb_category_music_offtopic_opacity">الموسيقى المميزة المزمنة المزخرفة</string>
+    <string name="deprecated_sb_category_outro_opacity">تصنيف sb غير مستخدم</string>
+    <string name="deprecated_sb_category_preview_opacity">شفافية مسبقة لتصنيف sb متقادمة</string>
+    <string name="deprecated_sb_category_self_promo_opacity">التناقض في الفئة sb التشجيع الذاتي</string>
+    <string name="deprecated_sb_category_sponsor_opacity">انعدام شفافية جهة الرعاية</string>
+    <string name="deprecated_swipe_overlay_rect_size">حجم المباشر من التداول المتحلل</string>
     <string name="deprecated_tablet_layout_in_player">تمكين تخطيط الجهاز اللوحي في المشغل</string>
     <string name="deprecated_tablet_layout_in_player_summary">"استعادة تخطيط المشغل القديم
 
 القيود: إذا تم إيقاف تشغيل \'استعادة شريط إجراءات الفيديو القديم\'، فقد لا يتوفر عنصر \'المزيد من الفيديوهات\'"</string>
+    <string name="deprecated_watch_later_hide_removal_snackbar">ساعة منخفضة لاحقا إخفاء إزالة نيكبار</string>
+    <string name="deprecated_watch_later_wide_drag_handles">ساعه متدهورة لاحقاً معقبضات سحب واسعة</string>
     <string name="disable_ambient_mode">تعطيل وضع الإضاءة السينمائية</string>
     <string name="disable_ambient_mode_in_fullscreen">تعطيل وضع الإضاءة السينمائية في ملء الشاشة</string>
     <string name="disable_ambient_mode_in_fullscreen_summary">تم تعطيل وضع الإضاءة السينمائية في ملء الشاشة</string>
@@ -406,6 +438,9 @@
 • لا يزال برنامج ترميز VP9 مستخدمًا لفيديو HDR"</string>
     <string name="disable_vp9_codec_summary_off">"تم تمكين ترميز VP9"</string>
     <string name="disable_vp9_codec_summary_on">"تم تعطيل برنامج ترميز VP9\n\nمعلومات:\n• الحد الأقصى للدقة هو 1080P\n• سيستهلك تشغيل الفيديو بيانات إنترنت أكثر من VP9\n• لا يزال برنامج ترميز VP9 مستخدمًا لفيديو HDR"</string>
+    <string name="double_back_to_close_timeout">إرجاع مرتين لإغلاق الموعد</string>
+    <string name="double_tap_seek_backward">اضغط مرتين للبحث عن الخلف</string>
+    <string name="double_tap_seek_forward">اضغط مرتين للبحث إلى الأمام</string>
     <string name="download_force4k">فرض توفُّر تنزيل 4K</string>
     <string name="download_force4k_summary">يتيح تنزيلات بدقة 1440p و4K حتى لو قرر YouTube أن هذا الجهاز لا يمكنه تشغيلها</string>
     <string name="dual_captions_enabled">ترجمات ثنائية اللغة</string>
@@ -526,6 +561,7 @@
     <string name="feed_download_flyout_button_summary">يُضيف عنصر تنزيل إلى قوائم فيديوهات الخلاصات التي لا تحتوي عليه</string>
     <string name="feed_long_press_menu">الضغط مع الاستمرار لفتح قائمة الفيديو</string>
     <string name="feed_long_press_menu_summary">يؤدي الضغط مع الاستمرار في أي مكان على فيديو في الخلاصة إلى فتح قائمته</string>
+    <string name="feed_menu_button_description">وصف زر القائمة</string>
     <string name="feed_watch_later_button">عرض زر \"المشاهدة لاحقًا\" على المصغرات</string>
     <string name="feed_watch_later_button_summary">يظهر زر المشاهدة لاحقًا على الصور المصغرة لفيديوهات الخلاصة، مع علامة اختيار إذا كان الفيديو محفوظًا. يؤدي النقر عليه إلى حفظ الفيديو أو إزالته، ويؤدي النقر مع الاستمرار إلى فتح حفظ في قائمة التشغيل</string>
     <string name="fix_hype_button_icon">إصلاح أيقونة زر التشجيع</string>
@@ -544,6 +580,7 @@
     <string name="fix_transcript_summary">النص متاح</string>
     <string name="fix_transcript_summary_off">"قد لا يتوفر النص بسبب فشل في التحقق من الشروط المسبقة"</string>
     <string name="fix_transcript_summary_on">"النص متاح"</string>
+    <string name="force_avc_codec">رمز الترميز</string>
     <string name="force_hdr_video">فرض فيديو HDR</string>
     <string name="force_hdr_video_summary">إجبار التطبيق على التعرف على هذا الجهاز بأنه يدعم تقنية HDR</string>
     <string name="fullscreen_large_seekbar">تمكين شريط التقدم الكبير بملء الشاشة</string>
@@ -557,18 +594,28 @@
     <string name="fullscreen_video_scale_zoom">تكبير (قص لملء الفراغ)</string>
     <string name="gemini_api_key">مفتاح Gemini API</string>
     <string name="gemini_api_key_summary">"احصل على مفتاح API من الرابط https://aistudio.google.com/apikey"</string>
+    <string name="gemini_google_search">أرض مع Google بحث</string>
+    <string name="gemini_google_search_summary">دع Gemini يبحث في الويب عن الموجبات والردود على الدردشة، مع روابط المصدر. Gemini 3 البحث في الأرض يتطلب الوصول المدفوع Gemini API مع الحصة المتاحة. خطط الاشتراك في AI Google لا تشمل الدفع API الوصول، API الفواتير منفصلة. قد تطبق رسوم إضافية API</string>
     <string name="gemini_highlight_words">تسليط الضوء على الكلمات المنطوقة</string>
     <string name="gemini_highlight_words_summary">قم بتسليط الضوء على كل كلمة منطوقة في ترجمة الفيديو</string>
+    <string name="gemini_models">نموذج الصفراء</string>
+    <string name="gemini_models_summary">يدرج نموذج واحد لكل سطر، بالترتيب الاحتياطي. يتم تجربة جميع مفاتيح API لكل نموذج قبل الانتقال إلى النموذج التالي. اترك الفراغ لاستخدام الصفحة الاصطناعية ، أو استخدم إعادة تعيينها لاستعادةها</string>
+    <string name="gemini_settings_search">إعدادات البحث مع Gemini</string>
+    <string name="gemini_settings_search_summary">Gemini يستخدم عندما لا يجد البحث في الإعدادات المحلية نتائج</string>
+    <string name="gemini_settings_search_summary_off">"Gemini لا يستخدم للبحث عن الإعدادات"</string>
+    <string name="gemini_settings_search_summary_on">"Gemini يستخدم عندما لا يجد البحث في الإعدادات المحلية نتائج"</string>
     <string name="gemini_transcribe_subtitles_font_size">حجم خط الترجمة</string>
     <string name="gemini_transcribe_subtitles_font_size_summary">حجم خط ترجمة الفيديو المفرغة. اضغط على مربع الترجمة لإخفائه، أو اضغط مطولاً لسحبه إلى موضع آخر</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"لا يملك MicroG صلاحية التشغيل في الخلفية\n\nاتبَع دليل \"Don\'t kill my app\" الخاص بجوالك، وطبّق التعليمات على تثبيت MicroG\n\nهذا ضروري لعمل التطبيق"</string>
     <string name="gms_core_dialog_open_website_text">"فتح الموقع"</string>
     <string name="gms_core_offline_account_login_error">"إذا قمت مؤخرًا بتغيير تفاصيل تسجيل الدخول إلى حسابك، فقم بإلغاء تثبيت GmsCore وإعادة تثبيته"</string>
+    <string name="google_vot_auto_translate">ترجمة الفيديو تلقائيًا</string>
     <string name="google_vot_auto_translate_summary">تبدأ ترجمة جوجل تلقائيًا لكل فيديو</string>
     <string name="google_vot_auto_translate_summary_off">"انقر على زر الترجمة لبدء ترجمة جوجل"</string>
     <string name="google_vot_auto_translate_summary_on">"تبدأ ترجمة جوجل تلقائيًا لكل فيديو"</string>
     <string name="google_vot_caption_language">اللغة</string>
     <string name="google_vot_enabled">الترجمة الصوتية</string>
+    <string name="google_vot_hide_export_warning">Google تحذير صادرات</string>
     <string name="google_vot_max_speech_rate">الحد الأقصى لسرعة النطق</string>
     <string name="google_vot_max_speech_rate_summary">أقصى سرعة تُستخدم عند ضبط الكلام ليتناسب مع خانة الترجمة</string>
     <string name="google_vot_mymemory_email">بريد MyMemory الإلكتروني</string>
@@ -577,9 +624,19 @@
     <string name="google_vot_openrouter_api_key_summary">مفتاح OpenRouter API الخاص بك. قم بإنشاء مفتاح على OpenRouter.ai &gt; Workspace &gt; API Keys</string>
     <string name="google_vot_openrouter_model">نموذج OpenRouter</string>
     <string name="google_vot_openrouter_model_dialog">نموذج OpenRouter</string>
+    <string name="google_vot_original_audio_volume">Google صوت الأصلي حجم</string>
     <string name="google_vot_original_audio_volume_summary">مستوى صوت الصوت الأصلي في YouTube أثناء نطق الترجمة</string>
+    <string name="google_vot_pause_while_preparing">توقف فيديو أثناء إعداد الترجمة</string>
+    <string name="google_vot_pause_while_preparing_summary">توقف الفيديو عند طلب الترجمة و يستأنف عند إعداد الصوت المترجم</string>
+    <string name="google_vot_pause_while_preparing_summary_off">"الفيديو يستمر في التشغيل بينما يتم تحضير الترجمة"</string>
+    <string name="google_vot_pause_while_preparing_summary_on">"توقف الفيديو عند طلب الترجمة و يستأنف عند إعداد الصوت المترجم"</string>
+    <string name="google_vot_session_enabled">Google جلسة التصويت تم تمكينها</string>
+    <string name="google_vot_show_http_error_dialog">Google عرض الخطأ http</string>
     <string name="google_vot_translation_service">مزوّد الترجمة</string>
+    <string name="google_vot_translation_volume">Google حجم الترجمة</string>
     <string name="google_vot_translation_volume_summary">مستوى صوت الترجمة المدبلجة</string>
+    <string name="google_vot_tts_voice_type">النوع الصوتي Google</string>
+    <string name="google_vot_use_native_tts">Google استخدامات الأصلية</string>
     <string name="gradient_seekbar_positions">حدود شريط التمرير المتدرج</string>
     <string name="gradient_seekbar_positions_summary">مواضع بداية ونهاية التدرج من 0 إلى 1 مفصولة بفاصلة</string>
     <string name="hide_account_menu">تمكين تصفية قائمة المكتبة / أنت السفلية</string>
@@ -727,6 +784,10 @@
     <string name="hide_comments_carousel">تمكين شريط تصفية التعليقات</string>
     <string name="hide_comments_carousel_filter_strings">شريط تصفية التعليقات</string>
     <string name="hide_comments_carousel_filter_strings_summary">أدخل أسماء عناصر شريط التعليقات المراد تصفيتها، بحيث يكون كل اسم في سطر منفصل</string>
+    <string name="hide_comments_carousel_filter_type">نوع مرشحات الممر</string>
+    <string name="hide_comments_carousel_filter_type_summary">الصفح إذا كان يحتوي عليه.\n\nأدخل المجتمع لإخفاء كل القيادة التي تحتوي على هذا النص التطابق حساس للقضية لا تحتاج إلى بطاقات وحشية</string>
+    <string name="hide_comments_carousel_filter_type_summary_off">"-فلتراً إذا كان يطابق\n\nأدخل عنوان الكاروزيل الكامل لإخفائه"</string>
+    <string name="hide_comments_carousel_filter_type_summary_on">"الصفح إذا كان يحتوي عليه.\n\nأدخل المجتمع لإخفاء كل القيادة التي تحتوي على هذا النص التطابق حساس للقضية لا تحتاج إلى بطاقات وحشية"</string>
     <string name="hide_comments_create_a_short_button">إخفاء زر \'إنشاء Short\'</string>
     <string name="hide_comments_create_a_short_button_summary">تم إخفاء زر إنشاء Short</string>
     <string name="hide_comments_create_ashort_button_summary_off">"يتم عرض زر إنشاء Short"</string>
@@ -735,6 +796,10 @@
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">تم إخفاء أزرار الرموز التعبيرية والطوابع الزمنية</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"يتم عرض أزرار الرموز التعبيرية والطوابع الزمنية"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"تم إخفاء أزرار الرموز التعبيرية والطوابع الزمنية"</string>
+    <string name="hide_comments_gifs_and_images">إخفاء الصور وال GIF في التعليقات</string>
+    <string name="hide_comments_gifs_and_images_summary">يتم إخفاء الصور والصور في التعليقات والردود</string>
+    <string name="hide_comments_gifs_and_images_summary_off">يتم عرض GIFs والصور في التعليقات والردود</string>
+    <string name="hide_comments_gifs_and_images_summary_on">يتم إخفاء الصور والصور في التعليقات والردود</string>
     <string name="hide_comments_highlighted_search_links">إخفاء روابط البحث المميزة</string>
     <string name="hide_comments_highlighted_search_links_summary">"تم إخفاء روابط البحث المميزة
 
@@ -774,9 +839,12 @@
     <string name="hide_connect_button_summary_off">"العربية"</string>
     <string name="hide_connect_button_summary_on">"Connect button is shown"</string>
     <string name="hide_corrections_section">إخفاء قسم التصحيحات</string>
+    <string name="hide_corrections_section_summary">قسم التصحيحات مخفيا</string>
     <string name="hide_corrections_section_summary_off">"قسم التصحيحات موضح"</string>
+    <string name="hide_corrections_section_summary_on">"قسم التصحيحات مخفيا"</string>
     <string name="hide_course_progress_section">إخفاء قسم تقدّم الدورة التدريبية</string>
     <string name="hide_course_progress_section_summary">Kannada English</string>
+    <string name="hide_course_progress_section_summary_off">"يتم عرض قسم تقدم الدورة"</string>
     <string name="hide_course_progress_section_summary_on">"Kannada English"</string>
     <string name="hide_courses_menu">إخفاء قائمة الدورات التدريبية</string>
     <string name="hide_creator_store_shelf">إخفاء رف متجر المنشئ</string>
@@ -823,18 +891,30 @@
     <string name="hide_expandable_shelf_summary_on">"تم إخفاء الرفوف القابلة للتوسع"</string>
     <string name="hide_explore_button">إخفاء زر استكشاف</string>
     <string name="hide_explore_course_section">إخفاء قسم \'استكشاف هذه الدورة التدريبية\'</string>
+    <string name="hide_explore_course_section_summary">استكشاف هذا المقطع الدراسي مخفي</string>
+    <string name="hide_explore_course_section_summary_off">"استكشاف هذا القسم الدورة يظهر"</string>
+    <string name="hide_explore_course_section_summary_on">"استكشاف هذا المقطع الدراسي مخفي"</string>
     <string name="hide_explore_podcast_section">إخفاء قسم \'استكشاف البودكاست\'</string>
     <string name="hide_explore_podcast_section_summary">تم إخفاء قسم استكشاف البودكاست</string>
     <string name="hide_explore_podcast_section_summary_off">"يتم عرض قسم استكشاف البودكاست"</string>
     <string name="hide_explore_podcast_section_summary_on">"تم إخفاء قسم استكشاف البودكاست"</string>
     <string name="hide_explore_section">إخفاء قسم استكشاف</string>
+    <string name="hide_explore_section_summary">استكشف هذه الدورة واستكشف أقسام البودكاست مخفية</string>
+    <string name="hide_explore_section_summary_off">"استكشف هذه الدورة واستكشف أقسام البودكاست التي تظهر"</string>
+    <string name="hide_explore_section_summary_on">"استكشف هذه الدورة واستكشف أقسام البودكاست مخفية"</string>
     <string name="hide_fashion_menu">إخفاء قائمة \'الموضة والجمال\'</string>
     <string name="hide_featured_channels_section">إخفاء قسم القنوات المميّزة</string>
+    <string name="hide_featured_channels_section_summary">قسم القنوات المميزة مخفي</string>
+    <string name="hide_featured_channels_section_summary_off">"يتم عرض قسم القنوات المميزة"</string>
+    <string name="hide_featured_channels_section_summary_on">"قسم القنوات المميزة مخفي"</string>
     <string name="hide_featured_links_section">إخفاء قسم الروابط المميزة</string>
     <string name="hide_featured_links_section_summary">تم إخفاء قسم الروابط المميزة</string>
     <string name="hide_featured_links_section_summary_off">"يتم عرض قسم الروابط المميزة"</string>
     <string name="hide_featured_links_section_summary_on">"تم إخفاء قسم الروابط المميزة"</string>
     <string name="hide_featured_playlists_section">إخفاء قسم  قوائم التشغيل المميزة</string>
+    <string name="hide_featured_playlists_section_summary">قسم القوائم التشغيل المميزة مخفي</string>
+    <string name="hide_featured_playlists_section_summary_off">"يتم عرض قسم القوائم التشغيل المميزة"</string>
+    <string name="hide_featured_playlists_section_summary_on">"قسم القوائم التشغيل المميزة مخفي"</string>
     <string name="hide_featured_videos_section">إخفاء قسم الفيديوهات المميزة</string>
     <string name="hide_featured_videos_section_summary">تم إخفاء قسم الفيديوهات المميزة</string>
     <string name="hide_featured_videos_section_summary_off">"يتم عرض قسم الفيديوهات المميزة"</string>
@@ -880,6 +960,9 @@
     <string name="hide_handle_summary_off">"يتم عرض الاسم المعرِّف"</string>
     <string name="hide_handle_summary_on">"تم إخفاء الاسم المعرِّف"</string>
     <string name="hide_hashtag_section">إخفاء قسم الهاشتاغ</string>
+    <string name="hide_hashtag_section_summary">قسم الهاشتاج مخفي</string>
+    <string name="hide_hashtag_section_summary_off">"يتم عرض قسم الهاشتاج"</string>
+    <string name="hide_hashtag_section_summary_on">"قسم الهاشتاج مخفي"</string>
     <string name="hide_how_this_was_made_section">إخفاء قسم \'طريقة صناعة هذا المحتوى\'</string>
     <string name="hide_how_this_was_made_section_summary">تم إخفاء قسم \'طريقة صناعة هذا المحتوى\'</string>
     <string name="hide_how_this_was_made_section_summary_off">"يتم عرض قسم \'طريقة صناعة هذا المحتوى\'"</string>
@@ -1010,6 +1093,9 @@
     <string name="hide_mix_playlists_summary_off">"يتم عرض قوائم تشغيل التشكيلة"</string>
     <string name="hide_mix_playlists_summary_on">"تم إخفاء قوائم تشغيل التشكيلة"</string>
     <string name="hide_more_button">إخفاء زر المزيد</string>
+    <string name="hide_more_button_summary">المزيد من الزر مخفي</string>
+    <string name="hide_more_button_summary_off">"المزيد من الزر يظهر"</string>
+    <string name="hide_more_button_summary_on">"المزيد من الزر مخفي"</string>
     <string name="hide_movie_shelf">إخفاء رفوف الأفلام</string>
     <string name="hide_movie_shelf_summary">تم إخفاء رفوف الأفلام</string>
     <string name="hide_movie_shelf_summary_off">"يتم عرض رفوف الأفلام"</string>
@@ -1022,6 +1108,7 @@
     <string name="hide_navigation_bar_summary_on">"تم إخفاء شريط التنقل"</string>
     <string name="hide_navigation_create_button">إخفاء زر الإنشاء</string>
     <string name="hide_navigation_create_button_summary">تم إخفاء زر الإنشاء</string>
+    <string name="hide_navigation_explore_button">أزرار إكشاف الملاحة</string>
     <string name="hide_navigation_home_button">إخفاء زر الصفحة الرئيسية</string>
     <string name="hide_navigation_home_button_summary">تم إخفاء زر الصفحة الرئيسية</string>
     <string name="hide_navigation_label">إخفاء تسميات شريط التنقل</string>
@@ -1070,6 +1157,7 @@
     <string name="hide_player_control_buttons_background_summary">تم إخفاء خلفية عناصر تحكم المشغل</string>
     <string name="hide_player_control_buttons_background_summary_off">"يتم عرض خلفية عناصر تحكم المشغل"</string>
     <string name="hide_player_control_buttons_background_summary_on">"تم إخفاء خلفية عناصر تحكم المشغل"</string>
+    <string name="hide_player_flyout_menu_additional_settings">إعدادات إضافية لإخفاء قائمة التفريغات للاعب</string>
     <string name="hide_player_flyout_menu_ambient">إخفاء قائمة الإضاءة السينمائية</string>
     <string name="hide_player_flyout_menu_ambient_summary">تم إخفاء قائمة الإضاءة السينمائية</string>
     <string name="hide_player_flyout_menu_ambient_summary_off">"يتم عرض قائمة الإضاءة السينمائية"</string>
@@ -1180,7 +1268,10 @@
     <string name="hide_post_like_dislike_buttons">إخفاء أزرار أعجبني ولم يعجبني</string>
     <string name="hide_post_share_button">إخفاء زر مشاركة</string>
     <string name="hide_post_share_button_summary">زر تنزيل صور المنشور مرسوم بجانب زر مشاركة، لذلك فهو مخفي أيضًا</string>
+    <string name="hide_posts_menu">خفية المشاركات قائمة</string>
     <string name="hide_preview_comment">إخفاء تعليق المعاينة</string>
+    <string name="hide_preview_comment_new_method">إخفاء تعليقات المشاهدة المسبقة طريقة جديدة</string>
+    <string name="hide_preview_comment_old_method">إخفاء تعليقات المشاهدة المسبقة طريقة قديمة</string>
     <string name="hide_preview_comment_summary">تم إخفاء تعليق المعاينة</string>
     <string name="hide_preview_comment_summary_off">"يتم عرض تعليق المعاينة"</string>
     <string name="hide_preview_comment_summary_on">"تم إخفاء تعليق المعاينة"</string>
@@ -1211,6 +1302,9 @@
     <string name="hide_quick_actions_live_chat_button_summary_off">"يتم عرض زر المحادثات المباشرة"</string>
     <string name="hide_quick_actions_live_chat_button_summary_on">"تم إخفاء زر المحادثات المباشرة"</string>
     <string name="hide_quick_actions_more_button">إخفاء زر المزيد</string>
+    <string name="hide_quick_actions_more_button_summary">المزيد من الزر مخفي</string>
+    <string name="hide_quick_actions_more_button_summary_off">"المزيد من الزر يظهر"</string>
+    <string name="hide_quick_actions_more_button_summary_on">"المزيد من الزر مخفي"</string>
     <string name="hide_quick_actions_open_mix_playlist_button">إخفاء زر فتح قائمة تشغيل التشكيلة</string>
     <string name="hide_quick_actions_open_mix_playlist_button_summary">تم إخفاء زر فتح قائمة تشغيل التشكيلة</string>
     <string name="hide_quick_actions_open_mix_playlist_button_summary_off">"يتم عرض زر فتح قائمة تشغيل التشكيلة"</string>
@@ -1251,7 +1345,13 @@
     <string name="hide_rewards_button_summary_off">"يتم عرض زر المكافآت"</string>
     <string name="hide_rewards_button_summary_on">"تم إخفاء زر المكافآت"</string>
     <string name="hide_search_bar_back_button">KANNADA English</string>
+    <string name="hide_search_bar_back_button_summary">زر الشريط الخلفي للبحث مخفي</string>
+    <string name="hide_search_bar_back_button_summary_off">"أظهر زر الشريط العكسي"</string>
+    <string name="hide_search_bar_back_button_summary_on">"زر الشريط الخلفي للبحث مخفي"</string>
     <string name="hide_search_inside_this_video_section">إخفاء قسم \'البحث داخل هذا الفيديو\'</string>
+    <string name="hide_search_inside_this_video_section_summary">البحث داخل هذا الفيديو جزء مخفي</string>
+    <string name="hide_search_inside_this_video_section_summary_off">"البحث داخل هذا القسم فيديو يظهر"</string>
+    <string name="hide_search_inside_this_video_section_summary_on">"البحث داخل هذا الفيديو جزء مخفي"</string>
     <string name="hide_search_term_thumbnail">إخفاء مصغرات مصطلحات البحث</string>
     <string name="hide_search_term_thumbnail_summary">تم إخفاء المصغرات في سجل مصطلحات البحث</string>
     <string name="hide_search_term_thumbnail_summary_off">"يتم عرض المصغرات في سجل مصطلحات البحث"</string>
@@ -1345,6 +1445,8 @@
     <string name="hide_shorts_join_button_summary">تم إخفاء زر الانضمام</string>
     <string name="hide_shorts_join_button_summary_off">"يتم عرض زر الانضمام"</string>
     <string name="hide_shorts_join_button_summary_on">"تم إخفاء زر الانضمام"</string>
+    <string name="hide_shorts_lens_button">أزرار العدسات</string>
+    <string name="hide_shorts_lens_button_summary">يختبئ زر العدسة بينما يتم إيقاف القصيرة</string>
     <string name="hide_shorts_like_button">إخفاء زر الإعجاب</string>
     <string name="hide_shorts_like_button_summary">تم إخفاء زر الإعجاب</string>
     <string name="hide_shorts_like_button_summary_off">"تم إظهار زر الإعجاب"</string>
@@ -1557,6 +1659,8 @@
     <string name="hide_toolbar_create_button_summary">تم إخفاء زر الإنشاء</string>
     <string name="hide_toolbar_create_button_summary_off">"يتم عرض زر الإنشاء"</string>
     <string name="hide_toolbar_create_button_summary_on">"تم إخفاء زر الإنشاء"</string>
+    <string name="hide_toolbar_messages_button">زر إخفاء الرسائل</string>
+    <string name="hide_toolbar_messages_button_summary">يختبئ زر الرسائل من شريط الأدوات عندما يظهر YouTube</string>
     <string name="hide_toolbar_notification_button">إخفاء زر الإشعارات</string>
     <string name="hide_toolbar_notification_button_summary">تم إخفاء زر الإشعارات</string>
     <string name="hide_toolbar_notification_button_summary_off">"يتم عرض زر الإشعارات"</string>
@@ -1592,6 +1696,9 @@
     <string name="hide_video_by_view_counts_subscriptions_summary_off">"لا يتم تصفية الفيديوهات في علامة التبويب الاشتراكات حسب الكلمات المفتاحية"</string>
     <string name="hide_video_by_view_counts_subscriptions_summary_on">"يتم تصفية الفيديوهات في علامة التبويب الاشتراكات حسب الكلمات المفتاحية"</string>
     <string name="hide_video_details_section">إخفاء قسم \'تفاصيل الفيديو\'</string>
+    <string name="hide_video_details_section_summary">قسم تفاصيل الفيديو مخفي</string>
+    <string name="hide_video_details_section_summary_off">"يتم عرض قسم تفاصيل الفيديو"</string>
+    <string name="hide_video_details_section_summary_on">"قسم تفاصيل الفيديو مخفي"</string>
     <string name="hide_video_recommendation_labels">إخفاء تسميات توصيات الفيديو</string>
     <string name="hide_video_recommendation_labels_summary">يتم عرض تسميات \'شاهد المستخدمون أيضًا\' و\'قد يعجبك أيضًا\' في نتائج البحث</string>
     <string name="hide_video_recommendation_labels_summary_off">"يتم عرض تسميات \'شاهد المستخدمون أيضًا\' و\'قد يعجبك أيضًا\' في نتائج البحث"</string>
@@ -1644,6 +1751,14 @@
     <string name="hide_zoom_overlay_summary_on">"يتم عرض نمط التكبير"</string>
     <string name="icon_custom">مخصص</string>
     <string name="icon_default">الإفتراضي</string>
+    <string name="in_app_downloader">مُنزّل متبني</string>
+    <string name="in_app_downloader_summary">"أزرار تنزيل الفيديو تنزيل مع المنزيل المدمج والحفظ إلى Movies/RVX
+
+يتم عرض اختيار الجودة لكل تنزيل"</string>
+    <string name="in_app_downloader_summary_off">"أزرار تنزيل الفيديو تستخدم تنزيلك الخارجي"</string>
+    <string name="in_app_downloader_summary_on">"أزرار تنزيل الفيديو تنزيل مع المنزيل المدمج والحفظ إلى Movies/RVX\n\nيتم عرض اختيار الجودة لكل تنزيل"</string>
+    <string name="innertube_cold_config_data">بيانات تشكيل البرد الداخلي</string>
+    <string name="innertube_cold_hash_data">بيانات الهاش الباردة في الداخل</string>
     <string name="invert_snack_bar_theme">عكس سمة شريط Snack Bar</string>
     <string name="invert_snack_bar_theme_summary">يتم عكس سمة شريط Snack Bar</string>
     <string name="invert_snack_bar_theme_summary_off">"لا يتم عكس سمة شريط Snack Bar"</string>
@@ -1691,8 +1806,17 @@
     <string name="live_chat_translate_summary">يترجم رسائل المحادثة المباشرة ورد المحادثة المباشرة بمجرد ظهورها على الشاشة</string>
     <string name="live_chat_translate_use_color">لون النص المترجم المخصص</string>
     <string name="live_chat_translate_use_color_summary">يطبق لون مخصص على النص المترجم</string>
+    <string name="mark_downloads_as_watched">التنزيلات المشاهدة</string>
+    <string name="mark_downloads_as_watched_summary_off">لا يتم إضافة مقاطع الفيديو المنزولة إلى تاريخ مشاهدتك</string>
+    <string name="mark_downloads_as_watched_summary_on">"يتم إضافة فيديو إلى تاريخ مشاهدتك YouTube عندما يتم حفظ تنزيلها. لم يتم القيام به عند الخروج، أو في وضع غير مرئي، أو في حالة شبح أو عندما يكون تاريخ المراقبة محظوراً"</string>
     <string name="miniplayer_disable_horizontal_drag_playback">إيقاف التشغيل بالسحب الأفقي</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary">سيتوقف التشغيل عندما يتم سحب المشغل الصغير خارج الشاشة</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary_off">"يستمر التشغيل عندما يتم سحب الجهاز الصغير خارج الشاشة"</string>
+    <string name="miniplayer_disable_horizontal_drag_playback_summary_on">"سيتوقف التشغيل عندما يتم سحب المشغل الصغير خارج الشاشة"</string>
     <string name="miniplayer_disable_horizontal_reposition">تذكر موضع حالة السحب</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary">سحب المشغل الصغير خارج الشاشة سيحافظ على حالته</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary_off">"سحب الجهاز الصغير خارج الشاشة يستخدم سلوك التغيير التلقائي الأصلي"</string>
+    <string name="miniplayer_disable_horizontal_reposition_summary_on">"سحب المشغل الصغير خارج الشاشة سيحافظ على حالته"</string>
     <string name="miniplayer_double_tap_action">تمكين النقر المزدوج والضغط لتغيير الحجم</string>
     <string name="miniplayer_double_tap_action_summary">"تم تمكين إجراء الضغط المزدوج والضغط لتغيير الحجم
 
@@ -1707,6 +1831,8 @@
     <string name="miniplayer_drag_and_drop_summary_off">"تم تعطيل السحب والإفلات"</string>
     <string name="miniplayer_drag_and_drop_summary_on">"تم تمكين السحب والإفلات\n\nيمكن سحب المشغل المصغر إلى أي زاوية من الشاشة"</string>
     <string name="miniplayer_glass">مشغل مصغر زجاجي</string>
+    <string name="miniplayer_glass_bottom_spacing">مسافة أسفل لعبة الوقود الصغيرة الزجاجية</string>
+    <string name="miniplayer_glass_bottom_spacing_summary">يضع الفجوة تحت جهاز التشغيل الصغير</string>
     <string name="miniplayer_glass_summary">يظهر المشغل المصغر كزجاج شبه شفاف بزوايا مستديرة، مثل شريط التنقل الزجاجي. يتطلب تمكين شريط التنقل الزجاجي</string>
     <string name="miniplayer_hide_overlay_buttons">إخفاء أزرار الواجهة</string>
     <string name="miniplayer_hide_overlay_buttons_summary">"تم إخفاء الأزرار
@@ -1740,17 +1866,23 @@
     <string name="miniplayer_type_disabled">معطل</string>
     <string name="miniplayer_type_minimal">بسيط</string>
     <string name="miniplayer_type_minimal_2">بسيط 2</string>
+    <string name="miniplayer_type_minimal_bar">الحد الأدنى من النقطة</string>
+    <string name="miniplayer_type_minimal_bar_2">الحد الأدنى 2</string>
     <string name="miniplayer_type_modern_1">حديث 1</string>
     <string name="miniplayer_type_modern_2">حديث 2</string>
     <string name="miniplayer_type_modern_3">حديث 3</string>
     <string name="miniplayer_type_modern_4">حديث 4</string>
+    <string name="miniplayer_type_modern_5">5 الحديث</string>
     <string name="miniplayer_type_phone">الجوّال</string>
     <string name="miniplayer_type_tablet">Automotive</string>
     <string name="miniplayer_width_dip">الحجم الافتراضي</string>
     <string name="miniplayer_width_dip_summary">تعيين الحجم الأولي على الشاشة، بالبكسل</string>
+    <string name="native_downloads">التنزيل الأصلي</string>
+    <string name="native_downloads_summary">حفظ مقاطع الفيديو وقوائم التشغيل باستخدام YouTube تنزيلات. إيقاف استخدام المُنزّل المُثبت</string>
     <string name="navigation_bar_animations">تمكين تأثير حركة التنقل في شريط التنقل</string>
     <string name="navigation_bar_animations_summary">يُفعّل الانتقالات المتحركة عند التبديل بين علامات التبويب</string>
     <string name="navigation_bar_glass">تمكين شريط التنقل الزجاجي</string>
+    <string name="navigation_bar_glass_bottom_spacing">الفاصلات السفلية</string>
     <string name="navigation_bar_glass_button_spacing">تباعد الزر</string>
     <string name="navigation_bar_glass_edge">حافة شريط التنقل الزجاجي</string>
     <string name="navigation_bar_glass_edge_summary">يرسم حافة مضيئة حول شريط التنقل الزجاجي</string>
@@ -1763,6 +1895,10 @@
     <string name="navigation_bar_glass_size_summary">ضبط ارتفاع, عرض وتباعد أزرار شريط التنقل الزجاجي، مع المعاينة. يتم إخفاء الأزرار التي لا تتناسب مع عرض الشاشة</string>
     <string name="navigation_bar_glass_summary">يظهر شريط التنقل ككبسولة عائمة ومستديرة وشفافة. غير متوفر مع نمط شريط التنقل المعتم</string>
     <string name="navigation_bar_glass_width">أقصى عرض</string>
+    <string name="navigation_bar_order">قيمة ترتيب شريط الملاحة</string>
+    <string name="navigation_bar_order_dialog">عناصر شريط الملاحة</string>
+    <string name="navigation_bar_order_dialog_summary">اضغط على العناصر لتظهرها أو تخبئها سحب إلى إعادة ترتيب تطبق التغييرات بعد إعادة تشغيل</string>
+    <string name="navigation_bar_order_summary">ترتيب عناصر شريط التنقل المحفوظ، كقائمة منفصلة عن العنصر. عناصر شريط التنقل تحرير ذلك</string>
     <string name="navigation_bar_style">نمط شريط التنقل</string>
     <string name="navigation_bar_style_default">الوضع الافتراضي</string>
     <string name="navigation_bar_style_opaque">معتم</string>
@@ -1770,12 +1906,60 @@
     <string name="navigation_bar_style_transparent">شفاف</string>
     <string name="notification_dot_color">لون نقطة الإشعار</string>
     <string name="notification_dot_color_summary">يُغيِّر لون نقاط الإشعارات</string>
+    <string name="offline_aspect_mode">نسبة أبعاد اللاعبين غير المتواصلين</string>
+    <string name="offline_audio_aac">M4A الصوت</string>
+    <string name="offline_audio_aac_summary_off">تنزيلات M4A السمعية فقط مخفية</string>
+    <string name="offline_audio_aac_summary_on">يتم تقديم التنزيلات المقطوعة فقط بصوتيًا (AAC)</string>
+    <string name="offline_audio_folder">المجلد الصوتي</string>
+    <string name="offline_audio_folder_summary">الموسيقى داخل المجلد للموسيقى المنزلة</string>
+    <string name="offline_audio_opus">Opus الصوت</string>
+    <string name="offline_audio_opus_summary_off">Opus تنزيلات صوتية فقط مخفية</string>
+    <string name="offline_audio_opus_summary_on">يتم تقديم Opus تنزيل صوتي فقط</string>
+    <string name="offline_codec_av1">AV1 الفيديو</string>
+    <string name="offline_codec_av1_summary_off">AV1 الصفات مخفية</string>
+    <string name="offline_codec_av1_summary_on">AV1 (MP4) الصفات المقدمة</string>
+    <string name="offline_codec_h264">H.264 الفيديو</string>
+    <string name="offline_codec_h264_summary_off">H.264 الصفات مخفية</string>
+    <string name="offline_codec_h264_summary_on">H.264 (MP4) الصفات المقدمة</string>
+    <string name="offline_codec_vp9">VP9 الفيديو</string>
+    <string name="offline_codec_vp9_summary_off">VP9 الصفات مخفية</string>
+    <string name="offline_codec_vp9_summary_on">VP9 (WebM) الصفات المقدمة</string>
+    <string name="offline_file_name_video_id">إدراج هوية الفيديو في أسماء الملفات</string>
+    <string name="offline_file_name_video_id_summary_off">"الملفات تحمل أسماء مثل عنوان. يتم إضافة رقم عند أخذ هذا الاسم"</string>
+    <string name="offline_file_name_video_id_summary_on">"الملفات تحمل أسماء مثل عنوان [فيديو id]"</string>
+    <string name="offline_library_sort">العنوان</string>
+    <string name="offline_max_height">أعلى جودة</string>
+    <string name="offline_min_height">أدنى جودة</string>
+    <string name="offline_remaining_time">أظهر الوقت المتبقي</string>
+    <string name="offline_save_thumbnail">حفظ الصورة الصغيرة مع التنزيلات</string>
+    <string name="offline_save_thumbnail_summary_off">يتم حفظ الفيديو أو الصوت المنزول فقط</string>
+    <string name="offline_save_thumbnail_summary_on">كل تنزيل ينقذ أيضاً صورة صغيرة من الفيديو إلى مجلد صورة صغيرة</string>
+    <string name="offline_show_format_ids">إظهار هويات النمط</string>
+    <string name="offline_show_format_ids_summary_off">أرقام الهوية مخفية</string>
+    <string name="offline_show_format_ids_summary_on">يظهر جهاز اختيار الجودة رقم تصنيف كل سلسلة</string>
+    <string name="offline_show_option_icons">عرض رموز خيار التنزيل</string>
+    <string name="offline_show_option_icons_summary">عرض الرموز بجوار خيارات المنزيل المدمج: الترجمة، SponsorBlock، لغة الصوت والصوت</string>
+    <string name="offline_sponsorblock_include">إدراج SponsorBlock</string>
+    <string name="offline_subtitles_format">صيغة الترجمة</string>
+    <string name="offline_subtitles_include">إضافة الترجمة</string>
+    <string name="offline_subtitles_languages">لغات الترجمة</string>
+    <string name="offline_subtitles_style">أسلوب الترجمة</string>
+    <string name="offline_thumbnail_folder">المجلد الصغرى</string>
+    <string name="offline_thumbnail_folder_summary">المجلد داخل الصور للمشاهد الصغيرة المحفوظة</string>
+    <string name="offline_use_youtube_player">ألعاب التنزيل في لاعب YouTube</string>
+    <string name="offline_use_youtube_player_summary_off">التنزيلات مفتوحة في اللاعب المدمج</string>
+    <string name="offline_use_youtube_player_summary_on">"تفتح التنزيلات على صفحة الفيديو من YouTube، مع تعليقات، SponsorBlock وأزرار اللاعب. يحتاج إلى اتصال بالإنترنت، وإلا فإن اللاعب المدمج يفتح"</string>
+    <string name="offline_video_folder">المجلد الفيديو</string>
+    <string name="offline_video_folder_summary">المجلد داخل الأفلام للفيديوهات المنزولة</string>
+    <string name="offline_voice_over_include">إضافة ترجمة صوتية</string>
     <string name="open_channel_of_live_avatar">فتح القناة عبر الصورة الرمزية المباشرة</string>
     <string name="open_channel_of_live_avatar_summary">يمنع فتح البث المباشر عند النقر على صورة القناة الرمزية</string>
     <string name="open_links_externally">فتح الروابط خارجيًا</string>
     <string name="open_links_externally_summary">يفتح الروابط في المتصفح الخارجي</string>
     <string name="open_links_externally_summary_off">"يفتح الروابط في المتصفح داخل التطبيق"</string>
     <string name="open_links_externally_summary_on">"يفتح الروابط في المتصفح الخارجي"</string>
+    <string name="open_offline_library">المكتبة المفتوحة خارج الاتصال</string>
+    <string name="open_offline_library_summary">مقاطع الفيديو التي تم تنزيلها باستخدام جهاز التنزيل المدمج</string>
     <string name="open_videos_fullscreen">فتح الفيديوهات بوضع ملء الشاشة</string>
     <string name="open_videos_fullscreen_disabled">معطل</string>
     <string name="open_videos_fullscreen_landscape">وضع بالعرض فقط</string>
@@ -1804,6 +1988,12 @@
 
 يتم حفظ نتائج التلخيص والتفريغ ما لم تقم بإغلاق التطبيق أو استخدام Gemini على فيديو آخر. اضغط على الزر مرة أخرى لعرض النتائج"</string>
     <string name="overlay_button_loop_segment">إظهار زر تكرار المقطع</string>
+    <string name="overlay_button_loop_segment_marker_size">حجم A و B</string>
+    <string name="overlay_button_loop_segment_marker_size_summary">تعديل حجم علامات الصفوف A و B</string>
+    <string name="overlay_button_loop_segment_seekbar">قطاع الحلقة</string>
+    <string name="overlay_button_loop_segment_seekbar_summary">أظهر نطاق الحلقة على شريط البحث مع العلامات ألف وباء</string>
+    <string name="overlay_button_loop_segment_summary">"لمس مرة واحدة لاختيار البداية، لمس مرة أخرى لاختيار النهاية و حلقة ذلك الجزء، لمس ثالث مرة لإزالة
+اضغط على القيادة لتنسخ الفيديو URL مع معايير البدء والنهاية"</string>
     <string name="overlay_button_mute_volume">عرض زر كتم الصوت</string>
     <string name="overlay_button_mute_volume_summary">انقر لكتم صوت الفيديو الحالي. انقر مرة أخرى لإلغاء الكتم</string>
     <string name="overlay_button_play_all">عرض زر تشغيل الكل</string>
@@ -1835,8 +2025,18 @@
     <string name="overlay_button_speed_dialog_type_custom_no_theme">مخصص (بدون ثيم)</string>
     <string name="overlay_button_speed_dialog_type_youtube_legacy">YouTube Legacy</string>
     <string name="overlay_button_whitelist">عرض زر القائمة البيضاء</string>
+    <string name="overlay_button_whitelist_playback_speed">سرعة تشغيل زر التداخل</string>
+    <string name="overlay_button_whitelist_sponsorblock">زر التداخل القائمة البيضاء</string>
     <string name="overlay_button_whitelist_summary">"انقر لفتح مربع حوار القائمة البيضاء
 انقر مع الاستمرار لفتح مربع حوار إعداد القائمة البيضاء"</string>
+    <string name="overlay_buttons_max_landscape">أزرار ماكس في المناظر الطبيعية</string>
+    <string name="overlay_buttons_max_landscape_summary">الحد الأقصى للوضع للوضع في وضع المشهد (باستثناء زر الشاشة الكاملة). أدخل 0 لإخفاء كل\n\nسرع على الأفق للكشف عن أي أزرار تتجاوز هذا الحد</string>
+    <string name="overlay_buttons_max_portrait">أزرار ماكس في الصورة</string>
+    <string name="overlay_buttons_max_portrait_summary">الحد الأقصى للوضع على الزر ليعرض في وضع الصورة (باستثناء الزر الكامل). أدخل 0 لإخفاء كل\n\nسرع على الأفق للكشف عن أي أزرار تتجاوز هذا الحد</string>
+    <string name="override_play_next_in_queue">إعادة التأثير لعب التالي في الصف</string>
+    <string name="override_play_next_in_queue_summary">لعب التالي في الصف يفتح مدير الصف RVX</string>
+    <string name="override_play_next_in_queue_summary_off">"لعب في الصف التالي يستخدم الصف الأصلي YouTube"</string>
+    <string name="override_play_next_in_queue_summary_on">"لعب التالي في الصف يفتح مدير الصف RVX"</string>
     <string name="override_playlist_download_button">تجاوز زر تنزيل قائمة التشغيل</string>
     <string name="override_playlist_download_button_summary">يتم دائمًا عرض زر تنزيل قائمة التشغيل الأصلية، وفي قوائم التشغيل العامة، يتم فتح أداة التنزيل الخارجية لديك</string>
     <string name="override_playlist_download_button_summary_off">"زر تنزيل قائمة التشغيل الأصلية، إذا ظهر، يفتح أداة التنزيل الأصلية داخل التطبيق"</string>
@@ -1933,9 +2133,11 @@
     <string name="patch_information_custom_branding">تخصيص الهوية</string>
     <string name="patch_information_settings">"الإعدادات"</string>
     <string name="patch_information_translations">"الترجمات"</string>
+    <string name="patch_information_visual_preferences_icons">رموز التفضيلات المرئية</string>
     <string name="patched_date">تاريخ التعديل</string>
     <string name="patches_excluded"><font color="#EA4335">مستبعد</font></string>
     <string name="patches_included"><font color="#4CAF50">مضمن</font></string>
+    <string name="patches_version">RVX ملصقات</string>
     <string name="pip_flyout_button">عرض قائمة صورة داخل صورة</string>
     <string name="pip_overlay_button">عرض زر صورة داخل صورة</string>
     <string name="playback_audio_time_stretching">تمديد زمن الصوت</string>
@@ -1965,7 +2167,9 @@
     <string name="preferred_caption_language">لغة الترجمة المفضلة</string>
     <string name="preferred_caption_language_dialog">لغة الترجمة المفضلة</string>
     <string name="preferred_caption_language_summary">يختار تلقائيًا لغة الترجمة لكل فيديو</string>
+    <string name="quality">جودة الفيديو</string>
     <string name="quality_auto">"تلقائي"</string>
+    <string name="quality_summary">أعلى جودة تم إرسالها إلى جهاز Cast. يُلعبُ جُنودَ أقلَ عندما الشبكةِ بطيئة</string>
     <string name="quick_actions_top_margin">إزاحة الإجراءات السريعة للأعلى</string>
     <string name="quick_actions_top_margin_summary">ضبط إزاحة شريط الإجراءات السريعة للأعلى (0-32 dp)</string>
     <string name="reload_video">عرض زر إعادة تحميل الفيديو</string>
@@ -1974,6 +2178,7 @@
     <string name="reload_video_summary_on">"يتم عرض زر إعادة تحميل الفيديو"</string>
     <string name="remember_livestream_position">تذكّر موضع تشغيل البث المباشر</string>
     <string name="remember_livestream_position_summary">بالنسبة إلى عمليات البث المباشر الجارية، يتم تذكّر موضع التشغيل واستئنافه من عنده بدلًا من الانتقال إلى الموضع المباشر الحالي</string>
+    <string name="remember_livestream_position_times">تذكر مواعيد التدفق المباشر</string>
     <string name="remember_playback_speed_last_selected">تذكر سرعة التشغيل</string>
     <string name="remember_playback_speed_last_selected_summary">تطبيق تغييرات سرعة التشغيل على جميع الفيديوهات</string>
     <string name="remember_playback_speed_last_selected_summary_off">"تطبيق تغييرات سرعة التشغيل فقط على الفيديو الحالي"</string>
@@ -2017,10 +2222,16 @@
     <string name="replace_channel_handle_summary">يتم استخدام اسم القناة</string>
     <string name="replace_channel_handle_summary_off">"يتم استخدام الاسم المعرِّف"</string>
     <string name="replace_channel_handle_summary_on">"يتم استخدام اسم القناة"</string>
+    <string name="replace_downloads_page">استبدال صفحة التنزيل</string>
+    <string name="replace_downloads_page_summary">صفحة التنزيل YouTube تفتح المكتبة خارج الاتصال</string>
+    <string name="replace_downloads_page_summary_off">"يتم عرض صفحة التنزيل YouTube"</string>
+    <string name="replace_downloads_page_summary_on">"صفحة التنزيل YouTube تفتح المكتبة خارج الاتصال"</string>
     <string name="replace_time_stamp_action">استبدال إجراء الطابع الزمني</string>
     <string name="replace_time_stamp_action_summary">انقر لفتح القائمة المنبثقة لسرعة التشغيل أو جودة الفيديو</string>
     <string name="replace_time_stamp_action_summary_off">"انقر لعرض الوقت المتبقي"</string>
     <string name="replace_time_stamp_action_summary_on">"انقر لفتح القائمة المنبثقة لسرعة التشغيل أو جودة الفيديو"</string>
+    <string name="restore_old_behavior">أبق الجلسة Cast متصلة</string>
+    <string name="restore_old_behavior_summary">حافظ على اتصال جلسة Cast عند اختيار فيديو آخر أو إغلاق مشغل الفيديو</string>
     <string name="restore_old_player_buttons">استعادة نمط أزرار المشغل القديم</string>
     <string name="restore_old_player_buttons_summary">يعيد أزرار مشغل الفيديو السميكة إلى النمط المرئي القديم الأقل سُمكًا</string>
     <string name="restore_old_settings_menus">استعادة شاشة إعدادات YouTube القديمة</string>
@@ -2049,6 +2260,25 @@
     <string name="revanced_cancel">"إلغاء"</string>
     <string name="revanced_caption_block_translation_failed">"بعض ترجمات التسميات التوضيحية غير متاحة. يتم عرض التسميات التوضيحية المتاحة"</string>
     <string name="revanced_caption_blocks_too_large">"كلتا لغتي الترجمة النصية لا تتناسبان مع هذا المشغل. يتم عرض اللغة الأساسية"</string>
+    <string name="revanced_cast_ad_free_cast_menu_summary">يردد أجهزة Cast في هذه الشبكة للمرة الثانية في قائمة Cast، كـ \"(لا إعلانات)\". اختيار واحد يعزف الفيديو دون إعلانات، من خلال هذا الهاتف</string>
+    <string name="revanced_cast_ad_free_cast_menu_title">عرض Cast أجهزة بدون إعلانات في قائمة Cast</string>
+    <string name="revanced_cast_ad_free_casting">الصبغ إلى %s</string>
+    <string name="revanced_cast_ad_free_codecs_entry_av1">H.264 و VP9 و AV1</string>
+    <string name="revanced_cast_ad_free_codecs_entry_h264">H.264 (جميع الأجهزة، حتى 1080p)</string>
+    <string name="revanced_cast_ad_free_codecs_entry_vp9">H.264 و VP9</string>
+    <string name="revanced_cast_ad_free_codecs_summary">الكوديكات الجديدة تعطي جودة أفضل وأعلى قرارات، ولكن الأجهزة القديمة Cast قد لا تشغلها</string>
+    <string name="revanced_cast_ad_free_codecs_title">مقاطع الفيديو</string>
+    <string name="revanced_cast_ad_free_failed">لم يتم إلقاءها إلى %s</string>
+    <string name="revanced_cast_ad_free_no_streams">هذا الفيديو لا يمكن أن يُرسل دون إعلانات. لا تدعم التدفقات المباشرة</string>
+    <string name="revanced_cast_ad_free_notification_channel">Cast بدون إعلانات</string>
+    <string name="revanced_cast_ad_free_pause">إيقاف مؤقت</string>
+    <string name="revanced_cast_ad_free_play">تشغيل</string>
+    <string name="revanced_cast_ad_free_preparing">إعداد الفيديو لـ %s</string>
+    <string name="revanced_cast_ad_free_quality_summary">أعلى جودة تم إرسالها إلى جهاز Cast. يُلعبُ جُنودَ أقلَ عندما الشبكةِ بطيئة</string>
+    <string name="revanced_cast_ad_free_quality_title">جودة الفيديو</string>
+    <string name="revanced_cast_ad_free_stop">توقف عن التخلص</string>
+    <string name="revanced_cast_screen_summary">حافظ على اتصال جلسة Cast و عرض دون إعلانات</string>
+    <string name="revanced_cast_screen_title">الصبغ</string>
     <string name="revanced_change_form_factor_user_dialog_message">"تتضمن التغييرات ما يلي:\n\nتصميم الجهاز اللوحي\n• يتم إخفاء منشورات المنتدى\n• إعداد التشغيل في الخلاصات غير متوفر\n• زر ريمكس وزر الصوت غير متوفرين في Shorts\n• قد لا تتوفر واجهات \'مزيد من الفيديوهات\'\n• يظهر شريط إجراءات الفيديو القديم غير المطوي\n• قد لا تعمل عناصر القائمة المنبثقة بشكل صحيح\n\nتصميم Automotive\n• يتم تنظيم الخلاصة حسب المواضيع والقنوات\n• إعداد التشغيل في الخلاصات غير متوفر\n• زر ريمكس وزر الصوت غير متوفرين في Shorts\n• قد لا تتوفر واجهات \'مزيد من الفيديوهات\'\n• تفتح فيديوهات Shorts في المشغل العادي\n• يظهر شريط إجراءات الفيديو القديم غير المطوي"</string>
     <string name="revanced_change_server_side_snack_bar_background_user_dialog_message">بعض أشرطة التنبيهات (Snackbars) تستخدم ثيم (مظهر) محدد من جهة الخادم (السيرفر)، وليس من ثيم التطبيق
 
@@ -2127,6 +2357,9 @@
     <string name="revanced_disable_auto_switch_mix_playlists_user_dialog_message">"سيؤدي تمكين هذه الميزة إلى تعطيل التبديل التلقائي إلى YouTube Mix عند تشغيل الموسيقى أثناء تمكين التشغيل التلقائي"</string>
     <string name="revanced_disable_layout_updates_user_dialog_message">"يعود تخطيط التطبيق إلى التخطيط المستخدم عند التثبيت لأول مرة\n\nقد لا تعود بعض التخطيطات من جانب الخادم\n\nتتضمن التغييرات:\n• قد تتعطل اقتراحات الفيديو بملء الشاشة\n• قد لا تعمل المكونات في قائمة مشغل الفيديو المنبثقة (أو الإعدادات ذات الصلة)\n• قد لا يعمل قسم الموسيقى في وصف الفيديو\n• لا يمكن إخفاء عناصر قائمة مشغل الفيديو المنبثقة\n• الأرقام المتغيرة ليست متحركة\n• قد لا يظهر زر تبديل الحساب في علامة تبويب المكتبة"</string>
     <string name="revanced_dismiss_player_not_available_toast">"معرف الفيديو غير متاح. يرجى إعادة تحميل الفيديو يدويًا"</string>
+    <string name="revanced_double_tap_seek_backward_title">اضغط مرتين للبحث عن الخلف</string>
+    <string name="revanced_double_tap_seek_forward_title">اضغط مرتين للبحث إلى الأمام</string>
+    <string name="revanced_double_tap_seek_length_entry_youtube">إستخدام إعداد YouTube</string>
     <string name="revanced_dual_captions_enabled_title">"ترجمات ثنائية اللغة"</string>
     <string name="revanced_enable_watch_next_processing_delay_user_dialog_message">"يفرض هذا الإعداد تأخيرًا قبل تحميل واجهة المستخدم\n\nيمكن استخدامه عند اختبار شيء ما على MainThread"</string>
     <string name="revanced_enable_wide_search_bar_in_you_tab_user_dialog_message">"سيؤدي تمكين هذا الإعداد إلى تعطيل زر الإعدادات في علامة التبويب \'أنت\'\n\nفي هذه الحالة، قد تحتاج إلى استخدام المسار التالي للوصول إلى الإعدادات:\nعلامة التبويب \'أنت\' ← عرض القناة ← القائمة ← الإعدادات"</string>
@@ -2179,23 +2412,268 @@
     <string name="revanced_live_chat_translate_copied">"تم نسخ الرسالة إلى الحافظة"</string>
     <string name="revanced_livestream_dvr_not_available">"قد لا يكون \'تمكين التنقل في البث المباشر\' متاحًا\n\nلإصلاح ذلك، قم بتشغيل \'Spoof Video Streams\' وغيّر \'العميل الافتراضي\' إلى \'TV Simply\' أو \'visionOS\'"</string>
     <string name="revanced_livestream_dvr_summary">"يسمح بالتنقل في كل البثوث المباشرة، حتى تلك التي تفرض قيودًا عليها عادةً"</string>
+    <string name="revanced_mark_downloads_as_watched_summary_off">لا يتم إضافة مقاطع الفيديو المنزولة إلى تاريخ مشاهدتك</string>
+    <string name="revanced_mark_downloads_as_watched_summary_on">"يتم إضافة فيديو إلى تاريخ مشاهدتك YouTube عندما يتم حفظ تنزيلها. لم يتم القيام به عند الخروج، أو في وضع غير مرئي، أو في حالة شبح أو عندما يكون تاريخ المراقبة محظوراً"</string>
+    <string name="revanced_mark_downloads_as_watched_title">التنزيلات المشاهدة</string>
     <string name="revanced_miniplayer_width_dip_invalid_toast">"حجم البكسل يجب أن يكون بين <xliff:g id="arg1">%1$s</xliff:g> و <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_music_package_name">اسم حزمة تطبيق الموسيقى</string>
     <string name="revanced_music_package_name_summary">اسم حزمة تطبيق الموسيقى المثبت لديك</string>
+    <string name="revanced_navigation_bar_glass_size_bottom_spacing">"الفاصلات السفلية"</string>
     <string name="revanced_navigation_bar_glass_size_button_spacing">"تباعد الزر"</string>
     <string name="revanced_navigation_bar_glass_size_buttons_shown">"الأزرار المعروضة: <xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g>"</string>
     <string name="revanced_navigation_bar_glass_size_height">"الارتفاع"</string>
     <string name="revanced_navigation_bar_glass_size_title">"حجم شريط التنقل الزجاجي"</string>
     <string name="revanced_navigation_bar_glass_size_width">"أقصى عرض"</string>
+    <string name="revanced_navigation_bar_order_drag_handle">"سحب لإعادة ترتيب"</string>
+    <string name="revanced_navigation_bar_order_hide">"<xliff:g id="arg1">%1$s</xliff:g> إخفاء"</string>
+    <string name="revanced_navigation_bar_order_instructions">"اضغط على شيء لإظهاره أو إخفائه، ثم سحبه إلى إعادة ترتيبه. إنشاء وإعلامات مشاركة فتحة. استكشاف متاح فقط في التخطيطات المدعومة YouTube"</string>
+    <string name="revanced_navigation_bar_order_show">"عرض <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_navigation_bar_order_title">"عناصر شريط الملاحة"</string>
     <string name="revanced_navigation_bar_style_user_dialog_message">"قد لا يكون هذا النمط مدعومًا من قبل جهازك أو إصدار YouTube، ويمكن أن يتسبب في مشكلات في التخطيط أو توقف التطبيق عن العمل"</string>
+    <string name="revanced_navigation_bar_visibility_instructions">"اضغط على شيء لإظهاره أو إخفائه إنشاء وإعلامات مشاركة فتحة. تطبق التغييرات بعد إعادة تشغيل"</string>
+    <string name="revanced_offline_action_delete">"حذف"</string>
+    <string name="revanced_offline_action_open_youtube">"مفتوحة على YouTube"</string>
+    <string name="revanced_offline_action_play_background">"لعب في الخلفية"</string>
+    <string name="revanced_offline_action_play_builtin">لعب في اللاعب المدمج</string>
+    <string name="revanced_offline_action_share">"مشاركة"</string>
+    <string name="revanced_offline_already_downloaded">"هذا الفيديو تم تحميله بالفعل"</string>
+    <string name="revanced_offline_already_downloading">"هذا الفيديو يتم تحميله بالفعل"</string>
+    <string name="revanced_offline_aspect_fit">احتواء</string>
+    <string name="revanced_offline_aspect_original">الأصلي (100%)</string>
+    <string name="revanced_offline_aspect_stretch">تمديد</string>
+    <string name="revanced_offline_aspect_zoom">تكبير</string>
+    <string name="revanced_offline_audio_aac_summary_off">تنزيلات M4A السمعية فقط مخفية</string>
+    <string name="revanced_offline_audio_aac_summary_on">يتم تقديم التنزيلات المقطوعة فقط بصوتيًا (AAC)</string>
+    <string name="revanced_offline_audio_aac_title">M4A الصوت</string>
+    <string name="revanced_offline_audio_folder_summary">الموسيقى داخل المجلد للموسيقى المنزلة</string>
+    <string name="revanced_offline_audio_folder_title">المجلد الصوتي</string>
+    <string name="revanced_offline_audio_label">الصوت · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_audio_opus_summary_off">Opus تنزيلات صوتية فقط مخفية</string>
+    <string name="revanced_offline_audio_opus_summary_on">يتم تقديم Opus تنزيل صوتي فقط</string>
+    <string name="revanced_offline_audio_opus_title">Opus الصوت</string>
+    <string name="revanced_offline_audio_track">لغة الصوت</string>
+    <string name="revanced_offline_audio_track_hint">اختر مسار صوتي واحد</string>
+    <string name="revanced_offline_av1_unplayable_toast">هذا الجهاز قد لا يكون قادرا على تشغيل هذا الفيديو AV1. الصورة قد تبقى فارغة</string>
+    <string name="revanced_offline_batch_audio">صوت فقط</string>
+    <string name="revanced_offline_batch_best">أفضل المتاحة</string>
+    <string name="revanced_offline_batch_count"><xliff:g id="arg1">%1$d</xliff:g> مقاطع</string>
+    <string name="revanced_offline_batch_download_selected">التنزيل (<xliff:g id="arg1">%1$d</xliff:g> مختارة)</string>
+    <string name="revanced_offline_batch_edit">تعديل</string>
+    <string name="revanced_offline_batch_footer">اختر الفيديو أو الصوت فقط لكل عنصر. الكوديك يحدد الحاوية، لا ترانسكود يتم تخطي المواد التي تم تنزيلها بالفعل</string>
+    <string name="revanced_offline_batch_global_quality">الجودة الفيديو القصوى: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_batch_input_hint">youtube.com/playlist?list=…</string>
+    <string name="revanced_offline_batch_input_invalid">هذا ليس رابط لقطة تشغيل أو هوية</string>
+    <string name="revanced_offline_batch_input_message">ضعي رابط لقطة التشغيل أو هوية. يتم ملء رابط لقطة تشغيل نسخة</string>
+    <string name="revanced_offline_batch_loading">تحميل قائمة تشغيل...</string>
+    <string name="revanced_offline_batch_menu">تحميل قائمة التشغيل</string>
+    <string name="revanced_offline_batch_no_quality">لا وجود للجودة ضمن الحد</string>
+    <string name="revanced_offline_batch_nothing_new">كل مقطع فيديو من قائمة التشغيل تم تحميله بالفعل</string>
+    <string name="revanced_offline_batch_part_already_downloaded"><xliff:g id="arg1">%1$d</xliff:g> تم تحميلها بالفعل</string>
+    <string name="revanced_offline_batch_part_cancelled"><xliff:g id="arg1">%1$d</xliff:g> إلغاء</string>
+    <string name="revanced_offline_batch_part_downloaded"><xliff:g id="arg1">%1$d</xliff:g> تحميل</string>
+    <string name="revanced_offline_batch_part_failed"><xliff:g id="arg1">%1$d</xliff:g> فشل</string>
+    <string name="revanced_offline_batch_queued"><xliff:g id="arg1">%1$d</xliff:g> البنود في صف</string>
+    <string name="revanced_offline_batch_range">مجموعة الجودة في خيارات التنزيل: <xliff:g id="arg1">%1$s</xliff:g> إلى <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="revanced_offline_batch_select_all">تحديد الكل</string>
+    <string name="revanced_offline_batch_select_none">إلغاء تحديد الكل</string>
+    <string name="revanced_offline_batch_subtitle">الجودة القصوى</string>
+    <string name="revanced_offline_batch_subtitles_limited">معدل الترجمة المحدودة؛ لم يتم تخطي طلبات الترجمة المتبقية</string>
+    <string name="revanced_offline_batch_subtitles_saved"><xliff:g id="arg1">%1$d</xliff:g> أغاني الترجمة المحفوظة</string>
+    <string name="revanced_offline_batch_subtitles_skipped"><xliff:g id="arg1">%1$d</xliff:g> أغاني تحت عنوان تمّ تخطيها</string>
+    <string name="revanced_offline_batch_title">قائمة التشغيل</string>
+    <string name="revanced_offline_batch_unavailable">لم يتم تحميل قائمة التشغيل هذه، أو لا يوجد فيها مقاطع فيديو</string>
+    <string name="revanced_offline_batch_video">الفيديو · <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_cancel">إلغاء</string>
+    <string name="revanced_offline_cancel_all">إلغاء كل شيء</string>
+    <string name="revanced_offline_cancel_all_message">ألغي <xliff:g id="arg1">%1$d</xliff:g> التسلل والتنزيل؟</string>
+    <string name="revanced_offline_category_file_names">أسماء الملفات</string>
+    <string name="revanced_offline_category_folders">المجلدات</string>
+    <string name="revanced_offline_category_formats">الصيغ</string>
+    <string name="revanced_offline_category_quality">نطاق الجودة</string>
+    <string name="revanced_offline_category_thumbnails">الصور المصغرة</string>
+    <string name="revanced_offline_category_watch_history">سجل المشاهدة</string>
+    <string name="revanced_offline_close">"إغلاق"</string>
+    <string name="revanced_offline_codec_av1_summary_off">AV1 الصفات مخفية</string>
+    <string name="revanced_offline_codec_av1_summary_on">AV1 (MP4) الصفات المقدمة</string>
+    <string name="revanced_offline_codec_av1_title">AV1 الفيديو</string>
+    <string name="revanced_offline_codec_h264_summary_off">H.264 الصفات مخفية</string>
+    <string name="revanced_offline_codec_h264_summary_on">H.264 (MP4) الصفات المقدمة</string>
+    <string name="revanced_offline_codec_h264_title">H.264 الفيديو</string>
+    <string name="revanced_offline_codec_vp9_summary_off">VP9 الصفات مخفية</string>
+    <string name="revanced_offline_codec_vp9_summary_on">VP9 (WebM) الصفات المقدمة</string>
+    <string name="revanced_offline_codec_vp9_title">VP9 الفيديو</string>
+    <string name="revanced_offline_codecs_all_off">يتم إيقاف كل مرفق فيديو في خيارات التنزيل، لذلك يتم استخدام جميع المرفق</string>
+    <string name="revanced_offline_delete_message">"إزالة \"<xliff:g id="arg1">%1$s</xliff:g>\" من هذا الجهاز؟"</string>
+    <string name="revanced_offline_delete_title">"إزالة التنزيل"</string>
     <string name="revanced_offline_download_complete">"اكتمل التنزيل"</string>
+    <string name="revanced_offline_download_complete_toast">"تم تنزيل: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_failed">"فشل التنزيل: <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_download_merging">"دمج الفيديو والصوت..."</string>
+    <string name="revanced_offline_download_options_summary">كوديكات، مجموعة الجودة، المجلدات، أسماء الملفات، الصور الصغيرة وتاريخ المشاهدة من المنزل المدمج</string>
+    <string name="revanced_offline_download_options_title">خيارات التنزيل</string>
+    <string name="revanced_offline_download_pause">توقف التنزيل</string>
+    <string name="revanced_offline_download_paused">توقف</string>
+    <string name="revanced_offline_download_pausing">...توقف</string>
+    <string name="revanced_offline_download_preparing">"إعداد التنزيل..."</string>
+    <string name="revanced_offline_download_progress">"تحميل <xliff:g id="arg1">%1$d</xliff:g>%%"</string>
+    <string name="revanced_offline_download_queued">"في الصف"</string>
+    <string name="revanced_offline_download_queued_count">"<xliff:g id="arg1">%1$d</xliff:g> في صف"</string>
+    <string name="revanced_offline_download_resume">إعادة التحميل</string>
+    <string name="revanced_offline_download_saving">...إنقاذ</string>
     <string name="revanced_offline_download_started">"بدأ التنزيل"</string>
+    <string name="revanced_offline_download_starting">"بدءاً"</string>
+    <string name="revanced_offline_download_unavailable">"لا يمكن تنزيل هذا الفيديو"</string>
+    <string name="revanced_offline_download_waiting">أنتظر الاتصال</string>
+    <string name="revanced_offline_error_forbidden">"خادم الفيديو رفض التنزيل"</string>
+    <string name="revanced_offline_error_space">"لا يوجد مساحة كافية، <xliff:g id="arg1">%1$s</xliff:g> مطلوبة"</string>
+    <string name="revanced_offline_error_time_limit">"تمت الوصول إلى حد وقت تنزيل الخلفية Android"</string>
+    <string name="revanced_offline_file_name_video_id_summary_off">"الملفات تحمل أسماء مثل عنوان. يتم إضافة رقم عند أخذ هذا الاسم"</string>
+    <string name="revanced_offline_file_name_video_id_summary_on">"الملفات تحمل أسماء مثل عنوان [فيديو id]"</string>
+    <string name="revanced_offline_file_name_video_id_title">إدراج هوية الفيديو في أسماء الملفات</string>
+    <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
+    <string name="revanced_offline_library_empty">"لا يوجد مقاطع فيديو تم تنزيلها بعد"</string>
+    <string name="revanced_offline_library_no_results">"لا يوجد تحميل يطابق البحث"</string>
+    <string name="revanced_offline_library_resume">"سيرتك الذاتية في رقم <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_offline_library_search">"تحميلات البحث"</string>
+    <string name="revanced_offline_library_sort">"نوع"</string>
+    <string name="revanced_offline_library_sort_newest">أحدث أولاً</string>
+    <string name="revanced_offline_library_sort_oldest">أقدم أول</string>
+    <string name="revanced_offline_library_sort_size">أكبر أولاً</string>
+    <string name="revanced_offline_library_sort_title">"العنوان"</string>
+    <string name="revanced_offline_library_title">"التنزيل"</string>
+    <string name="revanced_offline_loading_formats">"تحميل الجودات المتاحة..."</string>
+    <string name="revanced_offline_max_height_title">أعلى جودة</string>
+    <string name="revanced_offline_min_height_title">أدنى جودة</string>
+    <string name="revanced_offline_next">"التالي"</string>
+    <string name="revanced_offline_no_formats">"لا يوجد نوعية يمكن تنزيلها لهذا الفيديو"</string>
+    <string name="revanced_offline_nothing_playing">"لا شيء يلعب"</string>
+    <string name="revanced_offline_notification_channel_downloads">"تحميل الفيديو"</string>
+    <string name="revanced_offline_notification_channel_playback">"التشغيل خارج الاتصال"</string>
+    <string name="revanced_offline_pause">"إيقاف مؤقت"</string>
+    <string name="revanced_offline_picker_audio_m4a">M4A</string>
+    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_section">صوت فقط</string>
+    <string name="revanced_offline_picker_av1_hint">"ملف أصغر"</string>
+    <string name="revanced_offline_picker_av1_unplayable">"لا يمكن أن تلعب على هذا الجهاز"</string>
+    <string name="revanced_offline_picker_footer">"يتم حفظ مقاطع الفيديو إلى <xliff:g id="arg1">%1$s</xliff:g>
+الصوت يتم حفظه إلى <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_offline_picker_format_id">رقم: <xliff:g id="arg1">%1$d</xliff:g></string>
+    <string name="revanced_offline_picker_h264_hint">"تلعب في كل مكان"</string>
+    <string name="revanced_offline_picker_m4a_file_hint">ملف M4A</string>
+    <string name="revanced_offline_picker_mp4_hint">MP4 مع AAC صوتي</string>
+    <string name="revanced_offline_picker_no_video_match">لا توجد جودة فيديو تتطابق مع الموديكات ومدى الجودة في خيارات التنزيل</string>
+    <string name="revanced_offline_picker_opus_hint">ملف Ogg</string>
+    <string name="revanced_offline_picker_subtitle">"جودة التنزيل"</string>
+    <string name="revanced_offline_picker_thumbnail">صورة بصورة صغيرة</string>
+    <string name="revanced_offline_picker_thumbnail_hint">الحجم الأصلي، تم حفظه إلى <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_picker_thumbnail_section">الصورة الصغيرة</string>
+    <string name="revanced_offline_picker_vp9_hint">WebM مع Opus صوتي</string>
+    <string name="revanced_offline_play">"تشغيل"</string>
+    <string name="revanced_offline_playback_error">"لا يمكن تشغيل هذا الفيديو"</string>
+    <string name="revanced_offline_player_aspect">نسبة الجوانب</string>
+    <string name="revanced_offline_player_fullscreen">ملء الشاشة</string>
+    <string name="revanced_offline_player_repeat">دائماً تكرر</string>
+    <string name="revanced_offline_player_repeat_pause">دائماً تكرر ثم توقف</string>
+    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_speed">سرعة التشغيل</string>
+    <string name="revanced_offline_player_speed_normal">عادي</string>
+    <string name="revanced_offline_player_speed_unsupported">لا يمكن تشغيل هذا التنزيل على <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_playing_background">"اللعب في الخلفية"</string>
+    <string name="revanced_offline_premium">Premium</string>
+    <string name="revanced_offline_previous">"السابق"</string>
+    <string name="revanced_offline_save_thumbnail_summary_off">يتم حفظ الفيديو أو الصوت المنزول فقط</string>
+    <string name="revanced_offline_save_thumbnail_summary_on">كل تنزيل ينقذ أيضاً صورة صغيرة من الفيديو إلى مجلد صورة صغيرة</string>
+    <string name="revanced_offline_save_thumbnail_title">حفظ الصورة الصغيرة مع التنزيلات</string>
+    <string name="revanced_offline_share_unsupported">"لا يتم دعم المشاركة في هذا النسخة Android"</string>
+    <string name="revanced_offline_show_format_ids_summary_off">أرقام الهوية مخفية</string>
+    <string name="revanced_offline_show_format_ids_summary_on">يظهر جهاز اختيار الجودة رقم تصنيف كل سلسلة</string>
+    <string name="revanced_offline_show_format_ids_title">إظهار هويات النمط</string>
+    <string name="revanced_offline_show_option_icons_summary">عرض الرموز بجوار خيارات المنزيل المدمج: الترجمة، SponsorBlock، لغة الصوت والصوت</string>
+    <string name="revanced_offline_show_option_icons_title">عرض رموز خيار التنزيل</string>
+    <string name="revanced_offline_sponsorblock_error">SponsorBlock فشل البحث</string>
+    <string name="revanced_offline_sponsorblock_include">إدراج SponsorBlock</string>
+    <string name="revanced_offline_sponsorblock_loading">-تفقد SponsorBlock قطعة</string>
+    <string name="revanced_offline_sponsorblock_none">رقم SponsorBlock القطاعات المتاحة</string>
+    <string name="revanced_offline_sponsorblock_summary">تخطي الانقطاعات المحددة في اللاعب المدمج باستخدام إعدادات فئة SponsorBlock</string>
+    <string name="revanced_offline_subtitles_background">عدم وضوح الخلفية</string>
+    <string name="revanced_offline_subtitles_bottom">أسفل</string>
+    <string name="revanced_offline_subtitles_cap">اختر ما يصل إلى <xliff:g id="arg1">%1$d</xliff:g> مسار تحت عنوان</string>
+    <string name="revanced_offline_subtitles_cc">الترجمة</string>
+    <string name="revanced_offline_subtitles_colour">اللون</string>
+    <string name="revanced_offline_subtitles_custom">العادة...</string>
+    <string name="revanced_offline_subtitles_custom_colour">مُتَعَلِّم (<xliff:g id="arg1">%1$s</xliff:g>)</string>
+    <string name="revanced_offline_subtitles_custom_colour_title">لون الترجمة المخصصة</string>
+    <string name="revanced_offline_subtitles_cyan">السيان</string>
+    <string name="revanced_offline_subtitles_delete_failed">لم يتم حذف ملف الترجمة</string>
+    <string name="revanced_offline_subtitles_done">تم</string>
+    <string name="revanced_offline_subtitles_extra_large">كبيرة جداً</string>
+    <string name="revanced_offline_subtitles_failed">الفيديو محفوظ لم يتمكن من تنزيل <xliff:g id="arg1">%1$s</xliff:g> ترجمة</string>
+    <string name="revanced_offline_subtitles_font">الخط</string>
+    <string name="revanced_offline_subtitles_font_casual">العادة</string>
+    <string name="revanced_offline_subtitles_font_condensed">المكثفة</string>
+    <string name="revanced_offline_subtitles_font_cursive">اللغة السرية</string>
+    <string name="revanced_offline_subtitles_font_default">الاختيار الافتراضي</string>
+    <string name="revanced_offline_subtitles_font_medium">وسيلة بدون صفوف</string>
+    <string name="revanced_offline_subtitles_font_monospace">الفضاء الواحد</string>
+    <string name="revanced_offline_subtitles_font_serif">(شريف)</string>
+    <string name="revanced_offline_subtitles_footer">يتم حفظ الترجمة (إذا كان متاحًا) إلى Movies/RVX/Subtitles</string>
+    <string name="revanced_offline_subtitles_format">الصيغة: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_subtitles_format_title">صيغة الترجمة</string>
+    <string name="revanced_offline_subtitles_green">الخضراء</string>
+    <string name="revanced_offline_subtitles_include">إضافة الترجمة</string>
+    <string name="revanced_offline_subtitles_languages">اللغات (<xliff:g id="arg1">%1$d</xliff:g>/<xliff:g id="arg2">%2$d</xliff:g> مختارة)</string>
+    <string name="revanced_offline_subtitles_languages_title">لغات الترجمة</string>
+    <string name="revanced_offline_subtitles_large">الكبيرة</string>
+    <string name="revanced_offline_subtitles_limited">تم حفظ الفيديو. <xliff:g id="arg1">%1$s</xliff:g> ترجمة محدودة؛ تم تخطي المسارات المتبقية</string>
+    <string name="revanced_offline_subtitles_medium">متوسط</string>
+    <string name="revanced_offline_subtitles_middle">الوسط</string>
+    <string name="revanced_offline_subtitles_none">لا يوجد ترجمة للتحميل</string>
+    <string name="revanced_offline_subtitles_off">متوقف</string>
+    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_position">الموقف</string>
+    <string name="revanced_offline_subtitles_preparing">حفظ الترجمة الآلية قد تستغرق حوالي دقيقة...</string>
+    <string name="revanced_offline_subtitles_preview">عرض مظهر الفرقية</string>
+    <string name="revanced_offline_subtitles_reset">إعادة التعيين</string>
+    <string name="revanced_offline_subtitles_size">الحجم</string>
+    <string name="revanced_offline_subtitles_small">صغيرة</string>
+    <string name="revanced_offline_subtitles_style">أسلوب الترجمة</string>
+    <string name="revanced_offline_subtitles_top">أعلى</string>
+    <string name="revanced_offline_subtitles_translated">ترجمة آلية</string>
+    <string name="revanced_offline_subtitles_vertical_position">الموقف الرأسي (الوسط من الأعلى)</string>
+    <string name="revanced_offline_subtitles_white">ابيض</string>
+    <string name="revanced_offline_subtitles_yellow">الصفراء</string>
+    <string name="revanced_offline_thumbnail_failed">لم يتم حفظ الصورة الصغيرة</string>
+    <string name="revanced_offline_thumbnail_folder_summary">المجلد داخل الصور للمشاهد الصغيرة المحفوظة</string>
+    <string name="revanced_offline_thumbnail_folder_title">المجلد الصغرى</string>
+    <string name="revanced_offline_thumbnail_saved">تم حفظ الصورة الصغيرة إلى <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_use_youtube_player_summary_off">التنزيلات مفتوحة في اللاعب المدمج</string>
+    <string name="revanced_offline_use_youtube_player_summary_on">"تفتح التنزيلات على صفحة الفيديو من YouTube، مع تعليقات، SponsorBlock وأزرار اللاعب. يحتاج إلى اتصال بالإنترنت، وإلا فإن اللاعب المدمج يفتح"</string>
+    <string name="revanced_offline_use_youtube_player_title">ألعاب التنزيل في لاعب YouTube</string>
+    <string name="revanced_offline_video_folder_summary">المجلد داخل الأفلام للفيديوهات المنزولة</string>
+    <string name="revanced_offline_video_folder_title">المجلد الفيديو</string>
+    <string name="revanced_offline_video_missing">"هذا التنزيل لم يعد موجوداً"</string>
+    <string name="revanced_offline_voice_over_failed">لم يتم حفظ الصوت: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_include">إضافة ترجمة صوتية</string>
+    <string name="revanced_offline_voice_over_preparing">إعداد الترجمة الصوتية...</string>
+    <string name="revanced_offline_voice_over_same_language">الفيديو موجود بالفعل في اللغة الترجمة</string>
+    <string name="revanced_offline_voice_over_saved">تم حفظ الصوت إلى <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="revanced_offline_voice_over_saving">حفظ الترجمة الصوتية...</string>
+    <string name="revanced_offline_voice_over_summary">أيضا حفظ ترجمة Yandex كـ MP3 في مجلد الصوت</string>
+    <string name="revanced_offline_voice_over_too_long">الفيديو طويل جداً لترجمة</string>
+    <string name="revanced_offline_voice_over_waiting">أنتظر الترجمة الصوتية</string>
     <string name="revanced_overlay_button_gemini_summarize">"تلخيص"</string>
+    <string name="revanced_overlay_button_loop_segment_cleared_toast">"قطع الحلقة تم تصفيتها"</string>
     <string name="revanced_overlay_button_loop_segment_copy_toast">"Mrluffy2k1@gmail.com"</string>
+    <string name="revanced_overlay_button_loop_segment_copy_unavailable_toast">"اختر بداية و نهاية الحلقة أولاً"</string>
+    <string name="revanced_overlay_button_loop_segment_enabled_toast">"المتحركات <xliff:g id="arg1">%1$s</xliff:g> - <xliff:g id="arg2">%2$s</xliff:g>"</string>
+    <string name="revanced_overlay_button_loop_segment_invalid_time_toast">"لا يمكن استخدام وقت التشغيل الحالي"</string>
+    <string name="revanced_overlay_button_loop_segment_start_toast">"بداية الحلقة مختارة: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_overlay_button_not_allowed_warning">"انقر مع الاستمرار لتغيير حالة الزر"</string>
     <string name="revanced_overlay_button_play_all_not_available_toast">"غير قادر على إنشاء قائمة التشغيل بسبب عدم تطابق معرف القناة"</string>
     <string name="revanced_overlay_button_speed_dialog_reset">"إعادة تعيين سرعة التشغيل: <xliff:g id="arg1">%1$s</xliff:g>x"</string>
     <string name="revanced_pip_button_flyout_name">"التبديل إلى صورة داخل صورة"</string>
+    <string name="revanced_playback_audio_pitch_sync">"المزامن"</string>
+    <string name="revanced_playback_audio_pitch_title">"صوتية"</string>
     <string name="revanced_playback_in_feeds_entry_off">"متوقف"</string>
     <string name="revanced_playback_speed_normal">"عادي"</string>
     <string name="revanced_post_image_download_failed">"تعذر تنزيل الصورة"</string>
@@ -2254,6 +2732,8 @@
     <string name="revanced_remember_video_quality_wifi">"Wi-Fi"</string>
     <string name="revanced_reset_to_default_toast">"إعادة التعيين إلى القيم الافتراضية"</string>
     <string name="revanced_restart_first_run">"إعادة التشغيل لإنهاء الإعداد"</string>
+    <string name="revanced_restore_old_cast_behavior_summary">تظل جلسة Cast متصلة عند اختيار فيديو مختلف أو إغلاق مشغل الفيديو، لذلك تبقى الفيديوهات تشغيل على TV</string>
+    <string name="revanced_restore_old_cast_behavior_title">استعادة السلوك القديم Cast</string>
     <string name="revanced_restore_original_titles_loading">"جارٍ تحميل العنوان…"</string>
     <string name="revanced_ryd_failure_client_rate_limit_requested">"عدد مرات لم يعجبني غير متوفر (حد API للعميل)"</string>
     <string name="revanced_ryd_failure_connection_status_code">"لم يعجبني غير متاح (الحالة <xliff:g id="arg1">%1$d</xliff:g>)"</string>
@@ -2394,8 +2874,12 @@
     <string name="revanced_search_comments_cleared">"تم مسح البحث. قم بتغيير ترتيب الفرز أو افتح التعليقات مرة أخرى لعرض كل التعليقات"</string>
     <string name="revanced_search_comments_hint">"كلمات للبحث عنها"</string>
     <string name="revanced_search_comments_title">"البحث في التعليقات"</string>
+    <string name="revanced_search_in_channel_no_results">"لا يوجد مقاطع في نتائج البحث"</string>
+    <string name="revanced_search_in_channel_query_hint">"ابحث عن هذا القناة"</string>
+    <string name="revanced_search_in_channel_scroll_tip">"انزلق إلى أسفل لتحميل المزيد من الفيديوهات قبل إنشاء صف"</string>
     <string name="revanced_search_in_channel_search_youtube">"البحث في اليوتيوب"</string>
     <string name="revanced_search_in_channel_title">"البحث في القناة"</string>
+    <string name="revanced_search_in_channel_webview_unavailable">"لا توجد ملفات \"ويب فييو\" باستخدام البحث المحلي"</string>
     <string name="revanced_secondary_caption_language_summary">"يعرض لغة ثانية مع الترجمات، ويضيف خيار تمكين الترجمات الثنائية إلى قائمة الترجمات"</string>
     <string name="revanced_secondary_caption_language_title">"لغة الترجمة الفرعية الثانية"</string>
     <string name="revanced_seekbar_thumbnail_heatmap_peak_point">"الأكثر إعادة"</string>
@@ -2438,6 +2922,7 @@
     <string name="revanced_spoof_video_streams_user_dialog_message">"قد يؤدي إيقاف تشغيل هذا الإعداد إلى مشكلات في التشغيل"</string>
     <string name="revanced_swipe_lowest_value_enable_auto_brightness_overlay_text">"تلقائي"</string>
     <string name="revanced_swipe_zone_label_brightness">"السطوع"</string>
+    <string name="revanced_swipe_zone_label_seek">"تقديم وترجيع"</string>
     <string name="revanced_swipe_zone_label_speed">"السرعة"</string>
     <string name="revanced_swipe_zone_label_volume">"الصوت"</string>
     <string name="revanced_switch_create_with_notifications_button_user_dialog_message">"إذا لم يسري تغيير هذا الإعداد، فحاول التبديل إلى وضع التصفح المتخفي"</string>
@@ -2448,12 +2933,14 @@
     <string name="revanced_video_action_bar_layout_user_dialog_message">"القيود: التخطيطات الكلاسيكية تعود إلى نمط قديم لواجهة \'المزيد من الفيديوهات\'"</string>
     <string name="revanced_video_quality_prioritize_dialog">"إذا تم إيقاف هذا الإعداد، فقد لا تعرض الفيديوهات القديمة خيارات جودة الفيديو"</string>
     <string name="revanced_vot_audio_proxy_title">"بث الصوت عبر الوكيل"</string>
+    <string name="revanced_vot_auth_required">"مطلوب إذن. إضافة Yandex رمز OAuth في الإعدادات"</string>
     <string name="revanced_vot_caption_language_title">"اللغة"</string>
     <string name="revanced_vot_cost_free">"مجاني"</string>
     <string name="revanced_vot_cost_per_hour">"‎<xliff:g id="arg1">%1$s</xliff:g> لكل 100 ساعة فيديو‎"</string>
     <string name="revanced_vot_dialog_title">"الترجمة الصوتية"</string>
     <string name="revanced_vot_enabled_title">"الترجمة الصوتية"</string>
     <string name="revanced_vot_export_api_key_warning">"تحتوي إعداداتك على مفتاح OpenRouter API\n\nيجب ألا تتم مشاركة مفتاح API الخاص بك أبدًا. يمكن لأي شخص لديه حق الوصول إليه استخدام أرصدة OpenRouter الخاصة بك"</string>
+    <string name="revanced_vot_google_redirect_message">"أعادت ترجمة Google توجيه الطلب (HTTP <xliff:g id="arg1">%1$s</xliff:g>). أوقف RVX الترجمة لتجنب إرسال النص إلى عنوان آخر."</string>
     <string name="revanced_vot_http_error_message">"خدمة الترجمة أعادت خطأ HTTP ‏<xliff:g id="arg1">%1$s</xliff:g>\nيبدو أن عنوان IP الخاص بك قد خضع لتقييد مؤقت لمدة تصل إلى 24 ساعة\n\nلمتابعة استخدام الترجمات، بدّل إلى مزود ترجمة آخر من الإعدادات أو استخدم VPN"</string>
     <string name="revanced_vot_http_error_title">"الترجمة غير متوفرة"</string>
     <string name="revanced_vot_live_voices_unavailable">"الأصوات الحية غير متاحة، باستخدام المعيار"</string>
@@ -2463,6 +2950,18 @@
     <string name="revanced_vot_mymemory_quota_message_with_email">"لقد استخدمت حصة ترجمة MyMemory اليومية (50000 حرف). قم بالتبديل إلى خدمة ترجمة مختلفة أو حاول مرة أخرى غدًا"</string>
     <string name="revanced_vot_mymemory_quota_next_available">"متاح مرة أخرى في <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_mymemory_quota_title">"تم الوصول إلى الحد اليومي لـ MyMemory"</string>
+    <string name="revanced_vot_oauth_account_management_title">"Yandex رمز التصريح"</string>
+    <string name="revanced_vot_oauth_auth_method_message">"اختر طريقة الترخيص"</string>
+    <string name="revanced_vot_oauth_auth_method_title">"Yandex إذن"</string>
+    <string name="revanced_vot_oauth_enter_manually_button">"إدخال رمز يدويا"</string>
+    <string name="revanced_vot_oauth_expired_summary">"لقد انتهت صلاحية الشريحة إدخل مرة أخرى"</string>
+    <string name="revanced_vot_oauth_invalid_token">"رمز غير صالح"</string>
+    <string name="revanced_vot_oauth_no_network">"لا وجود للاتصال بالشبكة"</string>
+    <string name="revanced_vot_oauth_not_signed_in_summary">"غير مصرح بها"</string>
+    <string name="revanced_vot_oauth_sign_in_button">"إشارة إلى Yandex"</string>
+    <string name="revanced_vot_oauth_signed_in_expires">"وقعت على عنوان <xliff:g id="arg1">%1$s</xliff:g> (تنتهي في <xliff:g id="arg2">%2$d</xliff:g> يوما)"</string>
+    <string name="revanced_vot_oauth_signed_in_summary">"وقعت على اسم <xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_oauth_switch_token_button">"أدخل رمز آخر"</string>
     <string name="revanced_vot_openrouter_credits_message">"لقد وصل رصيد OpenRouter الخاص بك إلى الحد المسموح به. أضف رصيدًا أو ارفع حد الإنفاق الخاص بمفتاحك على OpenRouter.ai"</string>
     <string name="revanced_vot_openrouter_credits_title">"تم الوصول إلى حد رصيد OpenRouter"</string>
     <string name="revanced_vot_openrouter_error">"فشلت ترجمة OpenRouter (HTTP ‏<xliff:g id="arg1">%1$s</xliff:g>)"</string>
@@ -2472,12 +2971,15 @@
     <string name="revanced_vot_openrouter_open_website">"فتح OpenRouter.ai"</string>
     <string name="revanced_vot_original_audio_volume_title">"مستوى الصوت الأصلي"</string>
     <string name="revanced_vot_playback_error">"تعذر تشغيل الترجمة الصوتية"</string>
+    <string name="revanced_vot_proxy_url_fetch_failed">"فشل في الحصول على مستضيف البروكسي العامل"</string>
+    <string name="revanced_vot_proxy_url_fetch_success">"مستضيف وكيل عاملات التصويت تم تحديثه إلى <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_vot_started">"يدأت الترجمة"</string>
     <string name="revanced_vot_stopped">"توقفت الترجمة"</string>
     <string name="revanced_vot_stream_not_ready">"الترجمة لم تجهز بعد. عندما تنتهي استخدم الزر لتمكينها"</string>
     <string name="revanced_vot_stream_ready">"الترجمة جاهزة، تشغيل"</string>
     <string name="revanced_vot_stream_requesting">"جاري طلب الترجمة للبث المباشر..."</string>
     <string name="revanced_vot_stream_waiting">"انتظر...~<xliff:g id="arg1">%1$s</xliff:g>"</string>
+    <string name="revanced_vot_stream_waiting_status">"ترجمة ما زالت قيد المعالجة..."</string>
     <string name="revanced_vot_time_sec">"ث <xliff:g id="arg1">%1$d</xliff:g>"</string>
     <string name="revanced_vot_translation_service_title">"مزوّد الترجمة"</string>
     <string name="revanced_vot_translation_volume_title">"مستوى صوت الترجمة"</string>
@@ -2532,6 +3034,35 @@
     <string name="revanced_yandex_status_subs_found">"تم العثور على ترجمة، جارِ الجلب..."</string>
     <string name="revanced_yandex_status_transcription_delayed">"التفريغ النصي متأخر قليلاً"</string>
     <string name="revanced_yandex_status_youtube_specific">"جارِ التعامل مع طلب صوت YouTube..."</string>
+    <string name="rvx_export_bytes"><xliff:g id="arg1">%1$s</xliff:g> من <xliff:g id="arg2">%2$s</xliff:g></string>
+    <string name="rvx_export_cancelled">تم إلغاء الصادرات. تم احتفاظ <xliff:g id="arg1">%1$d</xliff:g> من بين <xliff:g id="arg2">%2$d</xliff:g> إدخال في الموقع المقصود</string>
+    <string name="rvx_export_cancelling">إلغاء... معالجة <xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخال · <xliff:g id="arg3">%3$d</xliff:g> تصدير</string>
+    <string name="rvx_export_choose_folder">اختر المجلد</string>
+    <string name="rvx_export_cleanup_failed">لم يتمكن المقدم من إزالة <xliff:g id="arg1">%1$d</xliff:g> عنصر غير مكتمل. تحقق من الوجهة</string>
+    <string name="rvx_export_complete">الصادرات كاملة: <xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخال</string>
+    <string name="rvx_export_destination_failed">أصبح المجلد غير متوفر أو لا يمكن كتابته. تم تصدير <xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخالًا. اختر مجلد لبدء من جديد ؛ لن يتم إزالة النسخ المكتملة</string>
+    <string name="rvx_export_file">ملف الصادرات</string>
+    <string name="rvx_export_folder">المجلد: <xliff:g id="arg1">%1$s</xliff:g></string>
+    <string name="rvx_export_interrupted">لقد تم تعطل الصادرات ابدأها من جديد من التنزيل الخاص بك</string>
+    <string name="rvx_export_list_failed">لم يتمكن من قراءة ملفات الجهاز</string>
+    <string name="rvx_export_loading">العثور على ملفات الجهاز المنشورة...</string>
+    <string name="rvx_export_lookup_failed">لم أستطع قراءة معلومات قائمة التشغيل تحقق من الرابط والاتصال بالإنترنت</string>
+    <string name="rvx_export_lookup_message">للفيديو غير المدرج هنا، أدخل رابط أو هوية. هذا يبحث عن الطلب على الانترنت ويصدر فقط الملفات الموجودة بالفعل في التنزيلات الخاصة بك</string>
+    <string name="rvx_export_lookup_playlist">ابحث عن قائمة التشغيل عن طريق الرابط</string>
+    <string name="rvx_export_missing">ملفات المصدر غير متوفرة: <xliff:g id="arg1">%1$d</xliff:g> إدخال</string>
+    <string name="rvx_export_no_files">لا توجد ملفات من الجهاز المنشورة متاحة للتصدير</string>
+    <string name="rvx_export_no_grant">إذن المجلد مفقود. اختر مجلد قابل للكتابة مرة أخرى</string>
+    <string name="rvx_export_no_playlists">لا توجد قوائم تشغيل مع ملفات الأجهزة المنشورة متاحة لتنفيذها</string>
+    <string name="rvx_export_no_sources">لا توجد ملفات صادرة (<xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخال)</string>
+    <string name="rvx_export_partial">الصادرات الجزئية: <xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخال</string>
+    <string name="rvx_export_picker_failed">لم يتمكن من فتح محرك اختيار المجلدات النظامية</string>
+    <string name="rvx_export_picking">اختر مجلد قابل للكتابة في اختيار الملفات</string>
+    <string name="rvx_export_playlist">قائمة تشغيل تصدير</string>
+    <string name="rvx_export_playlist_choice"><xliff:g id="arg1">%1$s</xliff:g> (<xliff:g id="arg2">%2$d</xliff:g> إدخال)</string>
+    <string name="rvx_export_playlist_not_written">قائمة التشغيل M3U8 لم تكتب</string>
+    <string name="rvx_export_progress"><xliff:g id="arg1">%1$d</xliff:g> من <xliff:g id="arg2">%2$d</xliff:g> إدخال · <xliff:g id="arg3">%3$d</xliff:g> صادرة</string>
+    <string name="rvx_export_ready"><xliff:g id="arg1">%1$s</xliff:g>\n<xliff:g id="arg2">%2$d</xliff:g> إدخال لتنسخ الملفات الأصلية تبقى في مكانها</string>
+    <string name="rvx_export_use_previous">استخدم المجلد السابق</string>
     <string name="ryd_attribution">ReturnYouTubeDislike.com</string>
     <string name="ryd_attribution_summary">"يعيد Return YouTube Dislike عرض عدد مرات عدم الإعجاب التي أخفاها YouTube في عام 2021. تأتي الأعداد من بيانات مؤرشفة قبل الإزالة وتُقدَّر للفيديوهات الأحدث من خلال أصوات مستخدميه، لذا فهي تقريبية وتُحدَّث كل بضعة أيام
 
@@ -2556,6 +3087,7 @@
     <string name="ryd_toast_on_connection_error_summary">يتم عرض الملاحظة في حالة عدم توفر Return YouTube Dislike</string>
     <string name="ryd_toast_on_connection_error_summary_off">"لا يتم عرض الملاحظة في حالة عدم توفر Return YouTube Dislike"</string>
     <string name="ryd_toast_on_connection_error_summary_on">"يتم عرض الملاحظة في حالة عدم توفر Return YouTube Dislike"</string>
+    <string name="ryd_user_id">رقم المستخدم Ryd</string>
     <string name="sanitize_comments_category_bar">تنظيف شريط الفئات</string>
     <string name="sanitize_comments_category_bar_summary">تم إخفاء أزرار الفئات باستثناء \'الأهم\' و \'أحدث التعليقات\' في شريط فئات التعليقات</string>
     <string name="sanitize_comments_category_bar_summary_off">"يتم عرض أزرار الفئات في شريط فئات التعليقات"</string>
@@ -2625,6 +3157,8 @@
     <string name="sb_category_sponsor_color">الراعي</string>
     <string name="sb_category_sponsor_color_summary">الترويج المدفوع، والإحالات المدفوعة، والإعلانات المباشرة. ليس للترويج الذاتي أو الترويج المجاني للقضايا/المبدعين/المواقع الإلكترونية/المنتجات التي يفضلونها</string>
     <string name="sb_category_sponsor_summary">الترويج المدفوع، والإحالات المدفوعة، والإعلانات المباشرة. ليس للترويج الذاتي أو الترويج المجاني للقضايا/المبدعين/المواقع الإلكترونية/المنتجات التي يفضلونها</string>
+    <string name="sb_category_unsubmitted">الفئة Sb غير مقدمة</string>
+    <string name="sb_category_unsubmitted_color">الفئة Sb لم تقدم</string>
     <string name="sb_compact_skip_button">استخدام زر التخطي المُصَغَّر</string>
     <string name="sb_compact_skip_button_summary">زر التخطي مصمم لأدنى عرض</string>
     <string name="sb_compact_skip_button_summary_off">"زر التخطي مصمم لأفضل مظهر"</string>
@@ -2639,10 +3173,18 @@
     <string name="sb_enabled_summary">مانع الرُعَاة هو نظام جماعي لتخطي الأجزاء المزعجة من فيديوهات YouTube</string>
     <string name="sb_guidelines">إرشادات الإرسال</string>
     <string name="sb_guidelines_summary">الإرشادات تتضمن قواعد ونصائح لإنشاء مقاطع جديدة</string>
+    <string name="sb_hide_export_warning">تحذير الصادرات</string>
     <string name="sb_import_export">استيراد / تصدير الإعدادات</string>
     <string name="sb_import_export_summary">تكوين SponsorBlock JSON الخاص بك والذي يمكن استيراده/تصديره إلى ReVanced ومنصات SponsorBlock الأخرى</string>
+    <string name="sb_last_vip_check">أخيراً أخيراً</string>
+    <string name="sb_local_time_saved_milliseconds">التوقيت المحلي الموفر بالميلليثوان</string>
+    <string name="sb_local_time_saved_number_segments">قطاعات رقمية مدخرة بالتوقيت المحلي</string>
+    <string name="sb_new_segment_panel_position">Sb وضع لوحة القطاع الجديد</string>
+    <string name="sb_offline_segments">القطاعات غير التشغيلية</string>
+    <string name="sb_offline_segments_summary">حفظ SponsorBlock قطاعات للفيديوهات المنزولة</string>
     <string name="sb_private_user_id">معرف المستخدم User ID الفريد الخاص بك</string>
     <string name="sb_private_user_id_summary">نفس معرف المستخدم الخاص بـ SponsorBlock. يجب الحفاظ على سرية هذا المعرف، فهو بمثابة كلمة مرور ولا ينبغي مشاركته مع أي شخص. إذا حصل شخص ما عليه، فيمكنه انتحال شخصيتك</string>
+    <string name="sb_seen_guidelines">المبادئ التوجيهية</string>
     <string name="sb_segment_min_duration">الحد الأدنى لمدة المقطع</string>
     <string name="sb_segment_min_duration_summary">لن يتم عرض المقاطع الأقصر من هذه القيمة (بالثواني) أو تخطيها</string>
     <string name="sb_skip_automatically">التخطي تلقائيًا</string>
@@ -2679,6 +3221,7 @@
     <string name="sb_track_skip_count_summary">يُتيح لـ SponsorBlock Leaderboard معرفة مقدار الوقت الذي وفره المشاهدين، يتم إعلام الخادم في كل مرة تتخطى فيها مقطعًا</string>
     <string name="sb_track_skip_count_summary_off">"تتبع عدد مرات التخطي غير مفعل"</string>
     <string name="sb_track_skip_count_summary_on">"يُتيح لـ SponsorBlock Leaderboard معرفة مقدار الوقت الذي وفره المشاهدين، يتم إعلام الخادم في كل مرة تتخطى فيها مقطعًا"</string>
+    <string name="sb_user_is_vip">مستخدم Sb هو vip</string>
     <string name="sb_video_length_without_segments">عرض مدة الفيديو بدون المقاطع</string>
     <string name="sb_video_length_without_segments_summary">يعرض مدة الفيديو ناقصًا منه جميع المقاطع على شريط التقدم</string>
     <string name="sb_video_length_without_segments_summary_off">"يتم عرض مدة الفيديو كاملةً"</string>
@@ -2689,6 +3232,10 @@
     <string name="sb_voting_button_summary_on">"يتم عرض زر التصويت على المقطع"</string>
     <string name="search_comments">البحث في التعليقات</string>
     <string name="search_comments_summary">انقر على زر البحث في التعليقات لعرض التعليقات المحمَّلة فقط التي تحتوي على كل الكلمات التي تم البحث عنها. ضع الكلمات بين علامات الاقتباس للبحث عن عبارة محددة</string>
+    <string name="search_in_channel_use_webview">استخدم موقع WebView للبحث عن القناة</string>
+    <string name="search_in_channel_use_webview_summary">البحث عن القناة يفتح صفحة البحث عن قناة الويب المحمولة</string>
+    <string name="search_in_channel_use_webview_summary_off">"البحث عن القناة يستخدم البحث الأصلي YouTube. هذا سيظهر بعض النتائج غير ذات صلة"</string>
+    <string name="search_in_channel_use_webview_summary_on">"البحث عن القناة يفتح صفحة البحث عن قناة الويب المحمولة"</string>
     <string name="secondary_caption_language">لغة الترجمة الفرعية الثانية</string>
     <string name="secondary_caption_language_dialog">لغة الترجمة الفرعية الثانية</string>
     <string name="secondary_caption_language_summary">يعرض لغة ثانية مع الترجمات، ويضيف خيار تمكين الترجمات الثنائية إلى قائمة الترجمات</string>
@@ -2768,6 +3315,8 @@
     <string name="set_transcript_cookies_summary_off">"لم يتم تعيين ملفات تعريف ارتباط Transcript"</string>
     <string name="set_transcript_cookies_summary_on">"تم تعيين ملفات تعريف ارتباط Transcript"</string>
     <string name="settings_menu_filter">تصفية قائمة الإعدادات</string>
+    <string name="settings_menu_filter_discovered">فلتر قائمة الإعدادات اكتشفت</string>
+    <string name="settings_menu_filter_strings">سلسلة تصفية قائمة الإعدادات</string>
     <string name="settings_menu_filter_summary">إخفاء العناصر في شاشة إعدادات التطبيق القياسية بالاسم المرئي</string>
     <string name="shorts_autoplay">حالة التكرار</string>
     <string name="shorts_autoplay_background">التشغيل التلقائي في الخلفية</string>
@@ -2810,19 +3359,37 @@
     <string name="shorts_custom_actions_speed_dialog_type_custom_modern">مخصص (حديث)</string>
     <string name="shorts_custom_actions_speed_dialog_type_custom_no_theme">مخصص (بدون ثيم)</string>
     <string name="shorts_custom_actions_speed_dialog_type_youtube_legacy">YouTube Legacy</string>
+    <string name="shorts_custom_actions_voice_over_translation">ترجمة صوتية في Shorts</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary">يتم عرض قائمة الترجمة الصوتية. يجب تمكين الإجراءات المخصصة في إعدادات Shorts</string>
     <string name="shorts_custom_actions_voice_over_translation_summary_off">".قائمة الترجمة الصوتية مخفية \nيجب تفعيل الإجراءات المخصصة في إعدادات .Shorts"</string>
+    <string name="shorts_custom_actions_voice_over_translation_summary_on">"يتم عرض قائمة الترجمة الصوتية. يجب تمكين الإجراءات المخصصة في إعدادات Shorts"</string>
     <string name="shorts_navigation_bar_height_percentage">نسبة ارتفاع المساحة الفارغة</string>
     <string name="shorts_navigation_bar_height_percentage_summary">يقوم بتكوين نسبة ارتفاع المساحة الفارغة المتبقية عند إخفاء شريط التنقل، بين 0 و100 (%)</string>
     <string name="shorts_player_type">فتح فيديوهات Shorts باستخدام</string>
     <string name="shorts_player_type_regular_player">المشغل العادي</string>
     <string name="shorts_player_type_regular_player_fullscreen">المشغل العادي في وضع ملء الشاشة</string>
     <string name="shorts_player_type_shorts_player">مشغل Shorts</string>
+    <string name="show_offline_library_button">زر التنزيل في علامة \" أنت \"</string>
+    <string name="show_offline_library_button_summary">زر تحميل بجانب الإعدادات في علامة التبويب \"أنت\" يفتح المكتبة غير متصلة</string>
+    <string name="show_offline_library_button_summary_off">"زر لا تنزيل في علامة التبويب \"أنت\""</string>
+    <string name="show_offline_library_button_summary_on">"زر تحميل بجانب الإعدادات في علامة التبويب \"أنت\" يفتح المكتبة غير متصلة"</string>
     <string name="show_search_button">عرض زر البحث</string>
     <string name="show_settings_button">عرض زر الإعدادات</string>
+    <string name="show_settings_button_summary">أظهر زر الإعدادات</string>
     <string name="show_settings_button_type">إجراء زر الإعدادات</string>
+    <string name="show_settings_button_type_summary">اضغط على فتح إعدادات RVX</string>
+    <string name="show_settings_button_type_summary_off">"اضغط على فتح إعدادات YouTube"</string>
+    <string name="show_settings_button_type_summary_on">"اضغط على فتح إعدادات RVX"</string>
     <string name="show_toolbar_settings_button">عرض زر الإعدادات</string>
     <string name="show_toolbar_settings_button_index">موضع زر الإعدادات</string>
+    <string name="show_toolbar_settings_button_summary">أزرار الإعدادات تظهر في شريط الأدوات</string>
+    <string name="show_toolbar_settings_button_summary_off">"لا يتم عرض زر الإعدادات في شريط الأدوات"</string>
+    <string name="show_toolbar_settings_button_summary_on">"أزرار الإعدادات تظهر في شريط الأدوات"</string>
     <string name="show_toolbar_settings_button_type">إجراء زر الإعدادات</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab">تطبيق لك علامة</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary">يتم تطبيق فعل زر الإعدادات على علامة التبويب \" أنت \"</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_off">"يتم حفظ فعل زر الإعدادات الأصلية في علامة التبويب \" أنت \""</string>
+    <string name="show_toolbar_settings_button_type_in_you_tab_summary_on">"يتم تطبيق فعل زر الإعدادات على علامة التبويب \" أنت \""</string>
     <string name="show_toolbar_settings_button_type_summary">"اضغط لفتح إعدادات RVX
 اضغط مع الاستمرار لفتح إعدادات YouTube"</string>
     <string name="show_toolbar_settings_button_type_summary_off">"اضغط لفتح إعدادات YouTube\nاضغط مع الاستمرار لفتح إعدادات RVX"</string>
@@ -2831,6 +3398,7 @@
     <string name="show_video_title_section_summary">"يعرض قسم عنوان الفيديو في وضع ملء الشاشة
 
 التقييد: يختفي عنوان الفيديو عند النقر عليه"</string>
+    <string name="show_watch_later_button">أظهر زر المشاهدة لاحقا</string>
     <string name="skip_autoplay_countdown">تخطي العد التنازلي للتشغيل التلقائي</string>
     <string name="skip_autoplay_countdown_summary">إذا تم تمكين التشغيل التلقائي، فسيتم تشغيل الفيديو التالي على الفور</string>
     <string name="skip_autoplay_countdown_summary_off">"إذا تم تمكين التشغيل التلقائي، فسيتم تشغيل الفيديو التالي بعد انتهاء العد التنازلي"</string>
@@ -2839,8 +3407,14 @@
     <string name="speed_overlay_value_summary">قيمة نمط السرعة بين 0-8.0</string>
     <string name="splash_screen_animation_style">تأثير حركة بدء التشغيل</string>
     <string name="splash_screen_animation_style_disabled">معطل</string>
+    <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 السوداء والبيضاء</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 ث</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 ث</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 ث</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">أحادية اللون</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 ث</string>
     <string name="splash_screen_animation_style_fps_60_one_second">اللون</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 ث</string>
     <string name="spoof_app_version">إصدار تطبيق وهمي</string>
     <string name="spoof_app_version_summary">تم تغيير اصدار التطبيق</string>
     <string name="spoof_app_version_summary_off">"لم يتم تغيير اصدار التطبيق"</string>
@@ -2859,13 +3433,16 @@
     <string name="spoof_video_streams_client_type">العميل الافتراضي</string>
     <string name="stable_caption_blocks">تنسيق الترجمة الآلية</string>
     <string name="stable_caption_blocks_summary">تجميع الترجمات التلقائية أحادية اللغة في كتل ثابتة وسهلة القراءة. أما الترجمات الثنائية اللغة فتستخدم الكتل دائمًا. قد تظهر بعض الكلمات قبل نطقها</string>
+    <string name="status_bar_translucency">النظافة في شريط الحالة</string>
     <string name="status_bar_translucency_default">الوضع الافتراضي</string>
     <string name="status_bar_translucency_opaque">معتم</string>
     <string name="status_bar_translucency_transparent">شفاف</string>
     <string name="swap_save_and_queue_actions">تبديل إجراءات حفظ وإضافة إلى قائمة المحتوى التالي</string>
     <string name="swap_save_and_queue_actions_summary">انقر لخيارات قائمة المحتوى التالي، واضغط مع الاستمرار للحفظ في المشاهدة لاحقًا</string>
+    <string name="swipe_bottom_zone">إشارة السحب إلى الأسفل</string>
     <string name="swipe_bottom_zone_brightness">السطوع</string>
     <string name="swipe_bottom_zone_off">متوقف</string>
+    <string name="swipe_bottom_zone_seek">تقديم وترجيع</string>
     <string name="swipe_bottom_zone_speed">السرعة</string>
     <string name="swipe_bottom_zone_volume">الصوت</string>
     <string name="swipe_brightness">تمكين إيماءة السطوع</string>
@@ -2874,15 +3451,19 @@
     <string name="swipe_brightness_summary">"تم تمكين إيماءة مستوى السطوع في وضع ملء الشاشة
 
 اضبط مستوى السطوع بالتمرير عموديًا على يسار الشاشة"</string>
+    <string name="swipe_brightness_value">قيمة الوهاء المتحرك</string>
     <string name="swipe_delay">مهلة إيماءات السحب</string>
     <string name="swipe_delay_summary">المهلة الزمنية (بالمللي ثانية) قبل التعرف على السحب. قم بزيادة هذه القيمة إذا كانت تتعارض مع إيماءة التكبير/التصغير (Pinch-to-zoom)</string>
     <string name="swipe_haptic_feedback">الاهتزاز عند الضغط</string>
     <string name="swipe_haptic_feedback_summary">تم تمكين الاهتزاز للفصول</string>
     <string name="swipe_haptic_feedback_summary_off">"تم تعطيل الاهتزاز للفصول"</string>
     <string name="swipe_haptic_feedback_summary_on">"تم تمكين الاهتزاز للفصول"</string>
+    <string name="swipe_horizontal_zone">منطقة المزق الأفقي</string>
+    <string name="swipe_horizontal_zone_summary">نسبة من ارتفاع مشغل الفيديو المخصصة في الحواف العلوية والأسفل لفعال التنويع الموضحة</string>
     <string name="swipe_left_zone">إيماءة التمرير لليسار</string>
     <string name="swipe_left_zone_brightness">السطوع</string>
     <string name="swipe_left_zone_off">متوقف</string>
+    <string name="swipe_left_zone_seek">تقديم وترجيع</string>
     <string name="swipe_left_zone_speed">السرعة</string>
     <string name="swipe_left_zone_volume">الصوت</string>
     <string name="swipe_lock_mode">إيماءات التمرير في وضع قفل الشاشة</string>
@@ -2895,6 +3476,8 @@
     <string name="swipe_lowest_value_enable_auto_brightness_summary_on">"التمرير لأسفل إلى أدنى قيمة للسطوع يمكّن السطوع التلقائي"</string>
     <string name="swipe_magnitude_threshold">مقدار حد التمرير</string>
     <string name="swipe_magnitude_threshold_summary">تعيين مسافة التمرير المطلوبة قبل بدء التعديل</string>
+    <string name="swipe_navigation">سرّح لتغيير علامات التبويب التوجيهيّة</string>
+    <string name="swipe_navigation_summary">حرك اليد يمينا أو يسارا في أي مكان على الشاشة للتبديل بين بنود التصفح الظاهرة، بما في ذلك الأشرطة المخصصة</string>
     <string name="swipe_overlay_brightness_color">لون نمط إيماءة السطوع</string>
     <string name="swipe_overlay_brightness_color_summary">تعيين لون شريط تقدم عناصر التحكم في مستوى السطوع</string>
     <string name="swipe_overlay_opacity">تعتيم خلفية واجهة التمرير</string>
@@ -2925,6 +3508,7 @@
     <string name="swipe_right_zone">إيماءة التمرير لليمين</string>
     <string name="swipe_right_zone_brightness">السطوع</string>
     <string name="swipe_right_zone_off">متوقف</string>
+    <string name="swipe_right_zone_seek">تقديم وترجيع</string>
     <string name="swipe_right_zone_speed">السرعة</string>
     <string name="swipe_right_zone_volume">الصوت</string>
     <string name="swipe_save_and_restore_brightness">حفظ واستعادة السطوع</string>
@@ -2948,8 +3532,11 @@
     <string name="swipe_top_zone">إيماءة التمرير للأعلى</string>
     <string name="swipe_top_zone_brightness">السطوع</string>
     <string name="swipe_top_zone_off">متوقف</string>
+    <string name="swipe_top_zone_seek">تقديم وترجيع</string>
     <string name="swipe_top_zone_speed">السرعة</string>
     <string name="swipe_top_zone_volume">الصوت</string>
+    <string name="swipe_vertical_zone">منطقة المزاحة الرأسية</string>
+    <string name="swipe_vertical_zone_summary">نسبة من عرض مشغل الفيديو المخصصة على الحواف اليسرى واليمين لفعال التصفح الموضحة</string>
     <string name="swipe_volume">تمكين إيماءة الصوت</string>
     <string name="swipe_volume_distance">حساسية تمرير مستوى الصوت</string>
     <string name="swipe_volume_distance_summary">تتطلب القيم الأعلى مزيدًا من التمرير لكل درجة مستوى الصوت</string>
@@ -2989,6 +3576,7 @@
     <string name="theme_entry_pale_green">اخضر خفيف</string>
     <string name="theme_entry_pale_yellow">أصفر باهت</string>
     <string name="theme_entry_white">ابيض</string>
+    <string name="theme_last_used_dark_mode">موضوع آخر وضع مظلم</string>
     <string name="thumbnail_preview">تمكين مصغرات شريط التقدم</string>
     <string name="thumbnail_preview_summary">يعرض صورة مصغرة للفيديو أثناء سحب شريط التقدم</string>
     <string name="transcript_cookies">ملفات تعريف ارتباط Transcript</string>
@@ -2997,30 +3585,63 @@
     <string name="transcript_cookies_summary">ملفات تعريف الارتباط التي سيتم استخدامها في طلبات API Transcript</string>
     <string name="ungroup_notifications">إلغاء تجميع الإشعارات</string>
     <string name="ungroup_notifications_summary">يظهر كل فيديو من تحميلات القناة المجمعة كإشعار مستقل</string>
+    <string name="unlock_queue">إفتح صف</string>
+    <string name="unlock_queue_summary">يفتح YouTube ̇ صف الفيديو</string>
     <string name="video_action_bar_layout">تخطيط شريط إجراءات الفيديو</string>
     <string name="video_action_bar_layout_classic">الكلاسيكي صف واحد</string>
     <string name="video_action_bar_layout_classic_two_rows">الكلاسيكي صفّين</string>
     <string name="video_action_bar_layout_default">الوضع الافتراضي</string>
     <string name="video_action_bar_layout_minimal">بسيط</string>
+    <string name="video_codec">مرفق الفيديو</string>
+    <string name="video_codec_summary">"إيقاف AV1 إذا كان الجهاز لا يحتوي على جهاز تشخيص AV1
+VP9: دائماً تعطيل AV1
+الافتراض: يسمح YouTube باختيار ملف الفيديو
+
+لا يزال بإمكان الفيديوهات استخدام AVC (H.264). هذه الخيارات تعمل حتى عندما يتم إيقاف التشويش
+
+إعاقة AV1 قد تحسن سهولة التشغيل، ولكن يمكن استخدام المزيد من البيانات"</string>
     <string name="video_quality_prioritize">إعطاء الأولوية لجودة فيديو</string>
     <string name="video_quality_prioritize_summary">يُعطي الأولوية لأعلى جودة فيديو متاحة على حساب كفاءة الترميز</string>
     <string name="video_quality_prioritize_summary_off">"يُعطي الأولوية لأعلى جودة فيديو متاحة على حساب كفاءة الترميز"</string>
     <string name="video_quality_prioritize_summary_on">"يُعطي الأولوية لأعلى جودة فيديو متاحة على حساب كفاءة الترميز"</string>
     <string name="volume_boost">تضخيم الصوت</string>
     <string name="volume_boost_summary">التمرير لأعلى بعد تجاوز الحد الأقصى للصوت يزيد مستوى الصوت، قد يتسبب بتشويه الصوت العالي</string>
+    <string name="vot_about">عن ترجمة الصوت</string>
+    <string name="vot_about_summary">"ترجمة الصوت يقدم المسارات الصوتية المترجمة ل YouTube فيديو باستخدام Yandex VoT
+
+إذا لم تكن الخوادم Yandex متاحة في منطقتك، استخدم خيار «التدفق الصوتي الوسيط»
+
+مطلوب إذن لطلب الترجمة مع أصوات مباشرة للفيديوهات التي لا تمتلك واحدة بعد"</string>
     <string name="vot_audio_proxy_enabled">بث الصوت عبر الوكيل</string>
     <string name="vot_audio_proxy_enabled_summary">يتم إرسال البث الصوتي عبر العامل</string>
     <string name="vot_audio_proxy_enabled_summary_off">"يستخدم بث الصوت الرابط المباشر"</string>
     <string name="vot_audio_proxy_enabled_summary_on">"يتم إرسال البث الصوتي عبر العامل"</string>
+    <string name="vot_auto_translate">ترجمة الفيديو تلقائيًا</string>
+    <string name="vot_auto_translate_summary">Yandex ترجمة تبدأ تلقائيًا لكل فيديو</string>
+    <string name="vot_auto_translate_summary_off">"اضغط على زر الترجمة لبدء الترجمة Yandex"</string>
+    <string name="vot_auto_translate_summary_on">"Yandex ترجمة تبدأ تلقائيًا لكل فيديو"</string>
     <string name="vot_credits">الشكر</string>
+    <string name="vot_credits_summary">Yandex VOT: anddea, COOLak, Jav1x, sashade8-ship-it. على أساس ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">الترجمة الصوتية</string>
     <string name="vot_enabled_summary">الترجمة الصوتية من Yandex ممكنة</string>
     <string name="vot_enabled_summary_off">"الترجمة الصوتية من Yandex معطلة"</string>
     <string name="vot_enabled_summary_on">"الترجمة الصوتية من Yandex ممكنة"</string>
     <string name="vot_lang_auto">الكشف التلقائي</string>
+    <string name="vot_oauth_display_name">اسم عرض التصويت</string>
+    <string name="vot_oauth_sign_in">Yandex رمز التصريح</string>
+    <string name="vot_oauth_sign_in_summary">مطلوبة للصوت المباشر</string>
+    <string name="vot_oauth_token">Yandex رمز التصريح</string>
+    <string name="vot_oauth_token_expires_at">إشارة التصويت تنتهي في</string>
+    <string name="vot_oauth_token_summary">مطلوبة للصوت المباشر</string>
     <string name="vot_original_audio_volume">مستوى الصوت الأصلي</string>
     <string name="vot_original_audio_volume_summary">مستوى صوت الصوت الأصلي في YouTube أثناء نطق الترجمة</string>
+    <string name="vot_pause_video_while_preparing_translation">توقف فيديو أثناء إعداد الترجمة</string>
+    <string name="vot_pause_video_while_preparing_translation_summary">توقف الفيديو عند طلب الترجمة و يستأنف عند إعداد الصوت المترجم</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_off">"الفيديو يستمر في التشغيل بينما يتم تحضير الترجمة"</string>
+    <string name="vot_pause_video_while_preparing_translation_summary_on">"توقف الفيديو عند طلب الترجمة و يستأنف عند إعداد الصوت المترجم"</string>
     <string name="vot_proxy_url">خادم بروكسي</string>
+    <string name="vot_proxy_url_fetch">احضر آخر خادم استبدال</string>
+    <string name="vot_proxy_url_fetch_summary">احضر الموظف الوكيل الحالي الجهاز الوطني يدوياً لا يتم تحديثها تلقائيًا</string>
     <string name="vot_proxy_url_summary">مضيف بروكسي عامل VOT. الافتراضي: vot-worker.toil.cc</string>
     <string name="vot_source_language">اللغه الام</string>
     <string name="vot_source_language_summary">العربية</string>
@@ -3040,6 +3661,8 @@
     <string name="webview_summary">فتح WebView للحصول على ملفات تعريف الارتباط</string>
     <string name="whitelist_settings">قائمة القناة البيضاء</string>
     <string name="whitelist_settings_summary">التحقق من قائمة القنوات المضافة إلى القائمة البيضاء أو إزالتها</string>
+    <string name="window_above_navigation_bar">نافذة فوق شريط التنقل</string>
+    <string name="window_below_status_bar">نافذة أسفل شريط الحالة</string>
     <string name="yandex_transcribe_subtitles">تفريغ Yandex</string>
     <string name="yandex_transcribe_subtitles_language">لغة Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"يمكن لـ Yandex تفريغ الفيديوهات من أي لغة، ولكن النتيجة تتوفر فقط باللغة الإنجليزية (en) والروسية (ru) والكازاخية (kk). إذا أدخلت رمز لغة آخر أو استخدمت \'app\' (الذي يرمز للغة التطبيق الافتراضية)، فسيتم الاستعانة بـ Gemini للترجمة (يتطلب مفتاح API)"</string>

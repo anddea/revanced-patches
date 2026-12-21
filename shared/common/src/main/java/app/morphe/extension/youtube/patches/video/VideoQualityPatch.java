@@ -106,7 +106,7 @@ public class VideoQualityPatch {
      * The available qualities of the current video.
      */
     @Nullable
-    private static VideoQualityInterface[] currentQualities;
+    private static volatile VideoQualityInterface[] currentQualities;
 
     /**
      * The current quality of the video playing.
@@ -206,6 +206,9 @@ public class VideoQualityPatch {
      */
     @Export
     public static boolean onVideoIntentLoaded(Map<Object, Object> playbackStartDescriptorMap, String videoId) {
+        // Quality selection can run between the intent and newVideoStarted.
+        // Never limit the next video to the previous feed preview's formats.
+        if (!VideoInformation.getVideoId().equals(videoId)) currentQualities = null;
         if (!userSelectedQualityVideoId.equals(videoId)) {
             // Another video is opened. The video ID of the player is updated only once
             // the video starts, so the quality selected for the current video
@@ -377,13 +380,15 @@ public class VideoQualityPatch {
     private static int getAvailableQualityResolution(int preferredQuality) {
         VideoQualityInterface[] qualities = currentQualities;
         if (qualities != null) {
-            // Ordered from largest to smallest, with index 0 being 'Auto'.
+            int best = 0;
             for (VideoQualityInterface quality : qualities) {
+                if (quality == null) continue;
                 final int resolution = quality.patch_getResolution();
-                if (resolution != AUTOMATIC_VIDEO_QUALITY_VALUE && resolution <= preferredQuality) {
-                    return resolution;
+                if (resolution > best && resolution <= preferredQuality) {
+                    best = resolution;
                 }
             }
+            if (best > 0) return best;
         }
 
         return preferredQuality;

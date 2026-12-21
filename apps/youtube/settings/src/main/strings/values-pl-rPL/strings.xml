@@ -17,7 +17,7 @@
     <string name="aislist_hidden_day">Ukryte filmy, ostatnie 24 godziny</string>
     <string name="aislist_hide_count_home">Aislist ukryj liczbę stron domowych</string>
     <string name="aislist_hide_count_search">Aislist ukryj liczbę wyszukiwań</string>
-    <string name="aislist_hides24h">Aislist hides24h</string>
+    <string name="aislist_hides24h">Szydło 24h</string>
     <string name="aislist_last_fetch_ms">Ostatnie pobranie listy Aislist</string>
     <string name="aislist_submit_flyout_menu">Dodaj opcję zgłoszenia do menu filmu</string>
     <string name="aislist_submit_flyout_menu_summary">Dodaje do menu filmu opcję zgłoszenia kanału do AiSList</string>
@@ -798,6 +798,10 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Ukryte</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Widoczne"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Ukryte"</string>
+    <string name="hide_comments_gifs_and_images">Ukryj GIF-y i obrazy w komentarzach</string>
+    <string name="hide_comments_gifs_and_images_summary">GIF-y i obrazy w komentarzach i odpowiedziach są ukryte</string>
+    <string name="hide_comments_gifs_and_images_summary_off">GIF-y i obrazy w komentarzach i odpowiedziach są widoczne</string>
+    <string name="hide_comments_gifs_and_images_summary_on">GIF-y i obrazy w komentarzach i odpowiedziach są ukryte</string>
     <string name="hide_comments_highlighted_search_links">Najciekawsze wyniki wyszukiwania (linki)</string>
     <string name="hide_comments_highlighted_search_links_summary">"Ukryte
 
@@ -2439,7 +2443,7 @@ Informacje:
     <string name="revanced_offline_audio_aac_title">Dźwięk M4A</string>
     <string name="revanced_offline_audio_folder_summary">Folder wewnątrz Muzyki dla pobranego pliku audio</string>
     <string name="revanced_offline_audio_folder_title">Folder audio</string>
-    <string name="revanced_offline_audio_label"><xliff:g id="arg1">%1$s</xliff:g> audio</string>
+    <string name="revanced_offline_audio_label"><xliff:g id="arg1">%1$s</xliff:g> dźwięk</string>
     <string name="revanced_offline_audio_opus_summary_off">Pliki do pobrania Opus zawierające tylko dźwięk są ukryte</string>
     <string name="revanced_offline_audio_opus_summary_on">Pliki do pobrania Opus zawierające tylko dźwięk są widoczne</string>
     <string name="revanced_offline_audio_opus_title">Dźwięk Opus</string>
@@ -2932,6 +2936,7 @@ Dźwięk jest zapisywany <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_vot_dialog_title">"Tłumaczenie głosowe"</string>
     <string name="revanced_vot_enabled_title">"Tłumaczenie głosowe"</string>
     <string name="revanced_vot_export_api_key_warning">"Twoje ustawienia zawierają klucz API OpenRouter\n\n​Nigdy nie udostępniaj swojego klucza API. Każdy, kto ma do niego dostęp, może wykorzystać Twoje środki na OpenRouterze"</string>
+    <string name="revanced_vot_google_redirect_message">"Tłumacz Google przekierował żądanie (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX przerwał tłumaczenie, aby nie wysłać tekstu na inny adres."</string>
     <string name="revanced_vot_http_error_message">"Usługa tłumaczenia zwróciła błąd HTTP <xliff:g id="arg1">%1$s</xliff:g>. Prawdopodobnie nałożono limit na Twój adres IP na maksymalnie 24 godziny\n\n​Aby kontynuować korzystanie z tłumaczeń, zmień dostawcę w ustawieniach lub użyj VPN"</string>
     <string name="revanced_vot_http_error_title">"Tłumaczenie niedostępne"</string>
     <string name="revanced_vot_live_voices_unavailable">"Głosy na żywo niedostępne, przy użyciu standardu"</string>
@@ -3611,7 +3616,7 @@ Wymagana jest autoryzacja, aby poprosić o tłumaczenie z żywym głosem w przyp
     <string name="vot_auto_translate_summary">Tłumaczenie Yandex uruchamia się automatycznie dla każdego filmu</string>
     <string name="vot_auto_translate_summary_off">"Kliknij przycisk tłumaczenia, aby rozpocząć tłumaczenie Yandex"</string>
     <string name="vot_auto_translate_summary_on">"Tłumaczenie Yandex uruchamia się automatycznie dla każdego filmu"</string>
-    <string name="vot_credits">Kredyt</string>
+    <string name="vot_credits">Twórcy</string>
     <string name="vot_credits_summary">Implementacja Yandex VOT przez anddea, COOLak, Jav1x i sashade8-ship-it. Na podstawie ilyhalight/tłumaczenie głosowe</string>
     <string name="vot_enabled">Tłumaczenie głosowe</string>
     <string name="vot_enabled_summary">Włączone</string>
