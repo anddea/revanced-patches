@@ -1925,9 +1925,9 @@
     <string name="offline_codec_vp9">VP9 วิดีโอ</string>
     <string name="offline_codec_vp9_summary_off">VP9 คุณสมบัติที่ซ่อน</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) คุณภาพที่นําเสนอ</string>
-    <string name="offline_file_name_video_id">เพิ่มหมายเลขวิดีโอในชื่อแฟ้ม</string>
-    <string name="offline_file_name_video_id_summary_off">"ไฟล์มีชื่อเหมือน Title เลขที่เพิ่มเมื่อชื่อที่ได้รับ"</string>
-    <string name="offline_file_name_video_id_summary_on">"ไฟล์ที่เรียกว่า ชื่อ [videoId]"</string>
+    <string name="offline_file_name_video_id">ใส่รหัสวิดีโอในชื่อไฟล์</string>
+    <string name="offline_file_name_video_id_summary_off">"ชื่อไฟล์จะอยู่ในรูปแบบ ช่อง - ชื่อวิดีโอ หากมีไฟล์ชื่อนี้อยู่แล้ว ระบบจะเพิ่มตัวเลขต่อท้าย"</string>
+    <string name="offline_file_name_video_id_summary_on">"ชื่อไฟล์จะอยู่ในรูปแบบ ช่อง - ชื่อวิดีโอ [videoId]"</string>
     <string name="offline_library_sort">ชื่อ</string>
     <string name="offline_max_height">คุณภาพสูงสุด</string>
     <string name="offline_min_height">คุณภาพต่ําสุด</string>
@@ -2524,9 +2524,6 @@
     <string name="revanced_offline_error_forbidden">"เซอร์เวอร์วีดีโอปฏิเสธการดาวน์โหลด"</string>
     <string name="revanced_offline_error_space">"ไม่มีพื้นที่ว่างพอแล้ว <xliff:g id="arg1">%1$s</xliff:g> ต้องใช้"</string>
     <string name="revanced_offline_error_time_limit">"สูงสุดการดาวน์โหลดในเบื้องหลัง Android ได้ถูกบรรลุ"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"ไฟล์มีชื่อเหมือน Title เลขที่เพิ่มเมื่อชื่อที่ได้รับ"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"ไฟล์ที่เรียกว่า ชื่อ [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">เพิ่มหมายเลขวิดีโอในชื่อแฟ้ม</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"ยังไม่มีวีดีโอที่ดาวน์โหลด"</string>
     <string name="revanced_offline_library_no_results">"ไม่มีการดาวน์โหลดที่ตรงกับการค้นหาของคุณ"</string>
@@ -2547,8 +2544,6 @@
     <string name="revanced_offline_notification_channel_downloads">"การดาวน์โหลดวีดีโอ"</string>
     <string name="revanced_offline_notification_channel_playback">"การเล่นนอกระบบ"</string>
     <string name="revanced_offline_pause">"หยุดชั่วคราว"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">เพียงเสียง</string>
     <string name="revanced_offline_picker_av1_hint">"รายการเล็กกว่า"</string>
     <string name="revanced_offline_picker_av1_unplayable">"ไม่สามารถเล่นเครื่องนี้ได้"</string>
@@ -2571,7 +2566,6 @@
     <string name="revanced_offline_player_fullscreen">เต็มหน้าจอ</string>
     <string name="revanced_offline_player_repeat">ย้ําเสมอ</string>
     <string name="revanced_offline_player_repeat_pause">ย้ําเสมอ แล้วหยุด</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">ความเร็วในการเล่น</string>
     <string name="revanced_offline_player_speed_normal">ปกติ</string>
     <string name="revanced_offline_player_speed_unsupported">การดาวน์โหลดนี้ไม่สามารถเล่นได้ที่ <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2626,7 +2620,6 @@
     <string name="revanced_offline_subtitles_middle">กลาง</string>
     <string name="revanced_offline_subtitles_none">ไม่มีคําบรรยายที่จะดาวน์โหลด</string>
     <string name="revanced_offline_subtitles_off">ปิด</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">ตําแหน่ง</string>
     <string name="revanced_offline_subtitles_preparing">การประหยัดหัวข้อ (การแปลอัตโนมัติอาจใช้เวลาประมาณนาที)</string>
     <string name="revanced_offline_subtitles_preview">แสดงตัวอย่างการแสดงตัวอักษรสำเนียง</string>

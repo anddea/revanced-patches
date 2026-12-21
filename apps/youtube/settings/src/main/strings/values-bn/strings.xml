@@ -1924,9 +1924,9 @@
     <string name="offline_codec_vp9">VP9 ভিডিও</string>
     <string name="offline_codec_vp9_summary_off">VP9 গুণাবলী লুকানো আছে</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) গুণাবলী দেওয়া হয়</string>
-    <string name="offline_file_name_video_id">ফাইলের নামগুলিতে ভিডিও আইডি অন্তর্ভুক্ত করুন</string>
-    <string name="offline_file_name_video_id_summary_off">"ফাইলগুলোতে Title নাম আছে। নামটি নেওয়ার সময় একটি নম্বর যোগ করা হয়"</string>
-    <string name="offline_file_name_video_id_summary_on">"শিরোনাম [videoId]-এর মত ফাইলের নাম"</string>
+    <string name="offline_file_name_video_id">ফাইলের নামে ভিডিও আইডি যোগ করুন</string>
+    <string name="offline_file_name_video_id_summary_off">"ফাইলের নাম হবে চ্যানেল - শিরোনাম। একই নামে ফাইল থাকলে শেষে একটি সংখ্যা যোগ করা হবে"</string>
+    <string name="offline_file_name_video_id_summary_on">"ফাইলের নাম হবে চ্যানেল - শিরোনাম [videoId]"</string>
     <string name="offline_library_sort">শিরোনাম</string>
     <string name="offline_max_height">সর্বোচ্চ মানের</string>
     <string name="offline_min_height">সর্বনিম্ন মানের</string>
@@ -2523,9 +2523,6 @@ API কী পেতে এখানে ক্লিক করুন"</string>
     <string name="revanced_offline_error_forbidden">"ভিডিও সার্ভার ডাউনলোড করতে অস্বীকার করেছে"</string>
     <string name="revanced_offline_error_space">"পর্যাপ্ত জায়গা নেই, <xliff:g id="arg1">%1$s</xliff:g> দরকার"</string>
     <string name="revanced_offline_error_time_limit">"Android এর ব্যাকগ্রাউন্ড ডাউনলোডের সময়সীমা পৌঁছেছে"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"ফাইলগুলোতে Title নাম আছে। নামটি নেওয়ার সময় একটি নম্বর যোগ করা হয়"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"শিরোনাম [videoId]-এর মত ফাইলের নাম"</string>
-    <string name="revanced_offline_file_name_video_id_title">ফাইলের নামগুলিতে ভিডিও আইডি অন্তর্ভুক্ত করুন</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"এখনো ডাউনলোড করা ভিডিও নেই"</string>
     <string name="revanced_offline_library_no_results">"আপনার অনুসন্ধানের সাথে কোন ডাউনলোড মিলছে না"</string>
@@ -2546,8 +2543,6 @@ API কী পেতে এখানে ক্লিক করুন"</string>
     <string name="revanced_offline_notification_channel_downloads">"ভিডিও ডাউনলোড"</string>
     <string name="revanced_offline_notification_channel_playback">"অফলাইন প্লেব্যাক"</string>
     <string name="revanced_offline_pause">"বিরতি দিন"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">শুধুমাত্র অডিও</string>
     <string name="revanced_offline_picker_av1_hint">"ছোট ফাইল"</string>
     <string name="revanced_offline_picker_av1_unplayable">"এই ডিভাইসে খেলতে পারে না"</string>
@@ -2570,7 +2565,6 @@ API কী পেতে এখানে ক্লিক করুন"</string>
     <string name="revanced_offline_player_fullscreen">ফুলস্ক্রিন</string>
     <string name="revanced_offline_player_repeat">সবসময় পুনরাবৃত্তি</string>
     <string name="revanced_offline_player_repeat_pause">সবসময় পুনরাবৃত্তি করুন, তারপর বিরতি</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">প্লেব্যাক গতি</string>
     <string name="revanced_offline_player_speed_normal">স্বাভাবিক</string>
     <string name="revanced_offline_player_speed_unsupported">এই ডাউনলোড <xliff:g id="arg1">%1$s</xliff:g> এ প্লে করা যাবে না</string>
@@ -2625,7 +2619,6 @@ API কী পেতে এখানে ক্লিক করুন"</string>
     <string name="revanced_offline_subtitles_middle">মধ্যম</string>
     <string name="revanced_offline_subtitles_none">ডাউনলোড করার জন্য কোন সাবটাইটেল নেই</string>
     <string name="revanced_offline_subtitles_off">বন্ধ</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">অবস্থান</string>
     <string name="revanced_offline_subtitles_preparing">সাবটাইটেল সংরক্ষণ (অটো অনুবাদ প্রায় এক মিনিট সময় নিতে পারে)...</string>
     <string name="revanced_offline_subtitles_preview">উপশিরোনাম প্রদর্শনের পূর্বরূপ</string>

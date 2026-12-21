@@ -1917,9 +1917,9 @@
     <string name="offline_codec_vp9">VP9 视频</string>
     <string name="offline_codec_vp9_summary_off">第VP9章 隐藏了</string>
     <string name="offline_codec_vp9_summary_on">VP9(WebM)品质提供</string>
-    <string name="offline_file_name_video_id">包含视频身份证在文件名中</string>
-    <string name="offline_file_name_video_id_summary_off">"文件的名称是标题. 在取出该名称时添加一个数字"</string>
-    <string name="offline_file_name_video_id_summary_on">"文件的名称是标题[视频ID]"</string>
+    <string name="offline_file_name_video_id">在文件名中包含视频 ID</string>
+    <string name="offline_file_name_video_id_summary_off">"文件名格式为“频道 - 标题”。如果文件名已被使用，则在末尾添加数字"</string>
+    <string name="offline_file_name_video_id_summary_on">"文件名格式为“频道 - 标题 [videoId]”"</string>
     <string name="offline_library_sort">标题</string>
     <string name="offline_max_height">最高质量</string>
     <string name="offline_min_height">最低质量</string>
@@ -2516,9 +2516,6 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_offline_error_forbidden">"视频服务器拒绝下载"</string>
     <string name="revanced_offline_error_space">"没有足够的空间,需要<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"已达到Android的背景下载时间限"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"文件的名称是标题. 在取出该名称时添加一个数字"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"文件的名称是标题[视频ID]"</string>
-    <string name="revanced_offline_file_name_video_id_title">包含视频身份证在文件名中</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"没有下载的视频"</string>
     <string name="revanced_offline_library_no_results">"没有下载匹配您的搜索"</string>
@@ -2539,8 +2536,6 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_offline_notification_channel_downloads">"视频下载"</string>
     <string name="revanced_offline_notification_channel_playback">"无线播放"</string>
     <string name="revanced_offline_pause">"暂停"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">仅录音</string>
     <string name="revanced_offline_picker_av1_hint">"较小的文件"</string>
     <string name="revanced_offline_picker_av1_unplayable">"不能在这个设备上播放"</string>
@@ -2563,7 +2558,6 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_offline_player_fullscreen">全屏</string>
     <string name="revanced_offline_player_repeat">总是重复</string>
     <string name="revanced_offline_player_repeat_pause">总是重复,然后停下来</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">播放速度</string>
     <string name="revanced_offline_player_speed_normal">正常</string>
     <string name="revanced_offline_player_speed_unsupported">这次下载不能播放<xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2618,7 +2612,6 @@ AI生成的回复可能包含不准确的信息。
     <string name="revanced_offline_subtitles_middle">中部</string>
     <string name="revanced_offline_subtitles_none">没有下载字幕</string>
     <string name="revanced_offline_subtitles_off">关闭</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">位置</string>
     <string name="revanced_offline_subtitles_preparing">保存字幕 (自动翻译可能需要一分钟)...</string>
     <string name="revanced_offline_subtitles_preview">字幕外观预览</string>
@@ -3608,7 +3601,7 @@ VP9: 始终禁用 AV1
     <string name="vot_auto_translate_summary">Yandex 翻译自动启动每个视频</string>
     <string name="vot_auto_translate_summary_off">"按翻译按?? 启动Yandex翻译"</string>
     <string name="vot_auto_translate_summary_on">"Yandex 翻译自动启动每个视频"</string>
-    <string name="vot_credits">鸣谢</string>
+    <string name="vot_credits">revanced_credits_title</string>
     <string name="vot_credits_summary">Yandex VOT: anddea, COOLak, Jav1x, sashade8-ship-it. 基于ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">语音旁白翻译</string>
     <string name="vot_enabled_summary">Yandex 语音翻译启用</string>

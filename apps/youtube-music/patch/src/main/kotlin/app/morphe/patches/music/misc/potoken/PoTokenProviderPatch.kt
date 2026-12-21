@@ -7,6 +7,8 @@
 
 package app.morphe.patches.music.misc.potoken
 
+import app.morphe.extension.shared.settings.YouTubeSharedSettings
+import app.morphe.patches.shared.misc.potoken.poTokenEnabledByDefault
 import app.morphe.patches.music.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.utils.extension.sharedExtensionPatch
 import app.morphe.patches.music.utils.fix.streamingdata.spoofStreamingDataPatch
@@ -35,7 +37,7 @@ val poTokenProviderPatch = poTokenProviderPatch(
         settings(musicSettings) { rows.sections() }
     },
     executeBlock = {
-        rows.add(CategoryType.MISC, "revanced_potoken_provider")
+        rows.show(CategoryType.MISC, YouTubeSharedSettings.potokenProvider.copy(default = poTokenEnabledByDefault))
         POTOKEN_PROVIDER.markIncluded()
     }
 )

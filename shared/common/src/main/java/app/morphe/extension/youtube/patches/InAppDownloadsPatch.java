@@ -20,6 +20,11 @@ import com.google.protobuf.MessageLite;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Objects;
+
+import app.morphe.extension.shared.patches.AudioTrackTags;
+import app.morphe.extension.youtube.settings.OfflineDownloadsSettings;
+import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -134,17 +139,6 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
             ResourceType.STRING, "revanced_offline_video_quality_1440p");
     private static final int ULTRA_HD_LABEL_ID = ResourceUtils.getIdentifier(
             ResourceType.STRING, "revanced_offline_video_quality_2160p");
-
-    /**
-     * Longer side of 1080p. The video decoder sizes are raised to at least this while
-     * the streams of a download are picked, in either orientation.
-     */
-    private static final int FULL_HD_LONG_SIDE = 1920;
-
-    /**
-     * Set while the current thread picks the streams of a download in in-app download mode.
-     */
-    private static final ThreadLocal<Boolean> SELECTING_DOWNLOAD_STREAMS = new ThreadLocal<>();
 
     /**
      * Injection point.
@@ -353,7 +347,7 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         /**
          * @return Every stream of the video.
          */
-        List<?> patch_getFormatStreams();
+        List<FormatStreamInterface> patch_getFormatStreams();
     }
 
     /**
@@ -365,6 +359,7 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
          * @return The format of the stream, a {@link VideoFormat.FormatInterface}.
          */
         Object patch_getFormat();
+        String patch_getXtags();
     }
 
     /**
@@ -400,17 +395,8 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
     public static Object selectDownloadStream(Object selector, int quality, int maxHeight, int audioQuality,
                                               Object streamingData, boolean audio, Object playerConfig) {
         DownloadStreamSelector streamSelector = (DownloadStreamSelector) selector;
-        if (!isInAppDownloadMode()) {
-            return streamSelector.patch_selectStream(quality, maxHeight, audioQuality, streamingData, audio, playerConfig);
-        }
+        Object stream = streamSelector.patch_selectStream(quality, maxHeight, audioQuality, streamingData, audio, playerConfig);
 
-        Object stream;
-        SELECTING_DOWNLOAD_STREAMS.set(Boolean.TRUE);
-        try {
-            stream = streamSelector.patch_selectStream(quality, maxHeight, audioQuality, streamingData, audio, playerConfig);
-        } finally {
-            SELECTING_DOWNLOAD_STREAMS.remove();
-        }
         if (audio) {
             return stream;
         }
@@ -426,62 +412,138 @@ public final class InAppDownloadsPatch extends BaseInAppDownloadsPatch {
         }
     }
 
-    /**
-     * Implemented by the app interface that picks the video and audio streams of a saved video.
-     */
+    @Nullable
     @Export
-    public interface OfflineStreamSelector {
-        /**
-         * The stream selection of the app, which uses the same device and server checks as playback.
-         *
-         * @param streamingData Streaming data of the video.
-         * @param playerConfig  Player config of the video.
-         * @param parameters    Quality and audio track to pick the streams of.
-         * @return The video and audio streams it picked.
-         */
-        Object patch_selectStreams(Object streamingData, Object playerConfig, Object parameters);
+    public static Object selectTransferAudio(Object audio, Object video, Object data, String videoId) {
+        FormatStreamInterface selected = selectDownloadAudioStream((FormatStreamInterface) audio,
+                (FormatStreamInterface) video, (StreamingDataInterface) data);
+        if (selected != null && isInAppDownloadMode() && OfflineDownloadsSettings.markDownloadsAsWatched.getValue()) {
+            try {
+                Runnable mark = MarkWatchedRequest.prepareDownload(videoId);
+                if (mark != null) mark.run();
+            } catch (Exception ex) {
+                Logger.printException(() -> "markDownloadWatched failure", ex);
+            }
+        }
+        return selected;
     }
 
-    /**
-     * Injection point.
-     * <p>
-     * Called when a download starts, to pick its video and audio streams.
-     * The selection throws if no stream fits, which the app catches, so exceptions are not caught here.
-     *
-     * @return The video and audio streams the app picked.
-     */
-    @Export
-    public static Object selectDownloadStreams(OfflineStreamSelector selector, Object streamingData,
-                                               Object playerConfig, Object parameters) {
-        if (!isInAppDownloadMode()) {
-            return selector.patch_selectStreams(streamingData, playerConfig, parameters);
+    @Nullable
+    private static FormatStreamInterface selectDownloadAudioStream(@Nullable FormatStreamInterface audioStream,
+                                                                  @Nullable FormatStreamInterface videoStream,
+                                                                  StreamingDataInterface streamingData) {
+        if (audioStream == null || !isInAppDownloadMode()) {
+            return audioStream;
         }
 
-        SELECTING_DOWNLOAD_STREAMS.set(Boolean.TRUE);
+        FormatStreamInterface languageStream = selectLanguageAudioStream(audioStream, streamingData);
         try {
-            return selector.patch_selectStreams(streamingData, playerConfig, parameters);
-        } finally {
-            SELECTING_DOWNLOAD_STREAMS.remove();
+            if (videoStream == null || isWebm(languageStream) == isWebm(videoStream)) {
+                return languageStream;
+            }
+
+            String xtags = languageStream.patch_getXtags();
+            List<FormatStreamInterface> streams = streamingData.patch_getFormatStreams();
+            for (int itag : otherContainerAudioItags(formatOf(languageStream).patch_getItag())) {
+                for (FormatStreamInterface stream : streams) {
+                    if (formatOf(stream).patch_getItag() == itag && Objects.equals(xtags, stream.patch_getXtags())) {
+                        Logger.printDebug(() -> "Replacing audio itag " + formatOf(languageStream).patch_getItag()
+                                + " with itag " + itag + " to match the container of video " + describe(formatOf(videoStream)));
+                        return stream;
+                    }
+                }
+            }
+
+            Logger.printDebug(() -> "No audio stream matches the container of video " + describe(formatOf(videoStream))
+                    + ", audio itag " + formatOf(languageStream).patch_getItag() + " is saved");
+            return languageStream;
+        } catch (Exception ex) {
+            Logger.printException(() -> "selectDownloadAudioStream failure", ex);
+            return languageStream;
         }
     }
 
     /**
-     * Injection point.
-     * <p>
-     * Called when the stream selection of the app reads the largest video size the hardware
-     * decoder supports. If the app uses only the hardware decoders, it drops the streams that are
-     * larger, and some devices list a size below 1080p, so the quality picker of a download
-     * offers only the lowest qualities. While the streams of a download are picked,
-     * the size is raised to at least 1080p, the same as the download qualities of every screen.
-     * Qualities above 1080p are left to the force 4K setting.
+     * The app saves the default audio track, which is usually the original or a dub in the language
+     * of the account. A video can have more tracks, such as dubs in other languages.
      *
-     * @param maxSize Largest height or width the decoder supports.
+     * @return A stream of the audio track of the preferred download language, or the stream the app
+     *         picked if no language is set or the video has no track of it. Of the tracks of the language,
+     *         the original is preferred, then a human dub, then an automatic dub. Of the streams of the track,
+     *         the one most like the stream the app picked: the same stable volume, itag and container.
      */
-    @Export
-    public static int getVideoDecoderMaxSize(int maxSize) {
-        return Boolean.TRUE.equals(SELECTING_DOWNLOAD_STREAMS.get())
-                ? Math.max(maxSize, FULL_HD_LONG_SIDE)
-                : maxSize;
+    private static FormatStreamInterface selectLanguageAudioStream(FormatStreamInterface picked,
+                                                                   StreamingDataInterface streamingData) {
+        String language = OfflineDownloadsSettings.downloadAudioLanguage.getValue().trim();
+        if (language.isEmpty()) {
+            return picked;
+        }
+
+        try {
+            AudioTrackTags pickedTags = AudioTrackTags.parse(picked.patch_getXtags());
+            FormatStreamInterface languageStream = null;
+            int bestScore = -1;
+            for (FormatStreamInterface stream : streamingData.patch_getFormatStreams()) {
+                if (!isAudio(stream)) {
+                    continue;
+                }
+                AudioTrackTags tags = AudioTrackTags.parse(stream.patch_getXtags());
+                if (!tags.isLanguage(language)) {
+                    continue;
+                }
+
+                // Each check outweighs all the checks after it.
+                final int score = (tags.getContentRank() << 3)
+                        | (tags.isStableVolume() == pickedTags.isStableVolume() ? 4 : 0)
+                        | (formatOf(stream).patch_getItag() == formatOf(picked).patch_getItag() ? 2 : 0)
+                        | (isWebm(stream) == isWebm(picked) ? 1 : 0);
+                if (score > bestScore) {
+                    bestScore = score;
+                    languageStream = stream;
+                }
+            }
+
+            if (languageStream == null) {
+                Logger.printDebug(() -> "No audio track of language " + language + ", saving audio itag "
+                        + formatOf(picked).patch_getItag() + " " + pickedTags);
+                return picked;
+            }
+            FormatStreamInterface chosen = languageStream;
+            Logger.printDebug(() -> "Saving audio itag " + formatOf(chosen).patch_getItag() + " "
+                    + AudioTrackTags.parse(chosen.patch_getXtags()) + ", the app picked itag "
+                    + formatOf(picked).patch_getItag() + " " + pickedTags);
+            return chosen;
+        } catch (Exception ex) {
+            Logger.printException(() -> "selectLanguageAudioStream failure", ex);
+            return picked;
+        }
+    }
+
+    /**
+     * @return Itags of the audio streams in the other container with about the same bitrate,
+     *         Opus for AAC and AAC for Opus, in the order they are preferred.
+     */
+    private static int[] otherContainerAudioItags(int itag) {
+        return switch (itag) {
+            case 139 -> new int[]{249, 250};
+            case 140 -> new int[]{251, 250};
+            case 141 -> new int[]{774, 251};
+            case 249 -> new int[]{139};
+            case 250 -> new int[]{139, 140};
+            case 251 -> new int[]{140};
+            case 774 -> new int[]{141, 140};
+            default -> new int[0];
+        };
+    }
+
+    private static boolean isWebm(FormatStreamInterface stream) {
+        String mimeType = formatOf(stream).patch_getMimeType();
+        return mimeType != null && mimeType.contains("/webm");
+    }
+
+    private static boolean isAudio(FormatStreamInterface stream) {
+        String mimeType = formatOf(stream).patch_getMimeType();
+        return mimeType != null && mimeType.startsWith("audio/");
     }
 
     /**

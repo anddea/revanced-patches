@@ -85,19 +85,28 @@ internal val DirectTabletIdentifierFingerprint = methods("DirectTabletIdentifier
     custom { owner != "Lcom/google/android/libraries/parenttools/youtube/ParentToolsActivity;" }
 }
 
-private val largeScreenIdentifier: MethodRefMatch.() -> Unit = {
-    owner("Lrlj;")
-    name("b")
-    params("Landroid/app/Activity;")
+// The player checks for a viewport of at least 840 x 600 dp. The size provider
+// changed from a static Activity helper in 9.15 to an instance method in 9.45.
+private val largeScreenIdentifiers = methods("LargeScreenIdentifiers") {
     returns("Z")
+    literals(840, 600)
+}.points {
+    invoke(Opcode.INVOKE_STATIC, Opcode.INVOKE_VIRTUAL) { returns("Landroid/graphics/Point;") }
+    then { opcode(Opcode.MOVE_RESULT_OBJECT) }
+    then { field { owner("Landroid/graphics/Point;"); name("x") } }
+    then { literal(840) }
+    then { opcode(Opcode.IF_LT) }
+    then { field { owner("Landroid/graphics/Point;"); name("y") } }
+    then { literal(600) }
+    then { opcode(Opcode.IF_LT) }
 }
 
-/** The `move-result` of the large screen check. */
-internal val largeScreenCheckResult: PointMatch.() -> Unit = {
-    invoke(Opcode.INVOKE_STATIC, block = largeScreenIdentifier)
-    then { opcode(Opcode.MOVE_RESULT) }
-}
-
-internal val LargeScreenIdentifierFingerprint = methods("LargeScreenIdentifierFingerprint") {
-    calls(largeScreenIdentifier)
+internal fun largeScreenCheckResults() = largeScreenIdentifiers.all.flatMap { match ->
+    val identifier = match.method
+    methods("LargeScreenCallers") {
+        calls(identifier)
+    }.points {
+        calls(identifier)
+        then { opcode(Opcode.MOVE_RESULT) }
+    }.all
 }

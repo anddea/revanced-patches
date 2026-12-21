@@ -20,6 +20,7 @@ import app.morphe.patches.youtube.utils.settings.YouTubeSettingsLayout
 import app.morphe.patches.youtube.utils.settings.YouTubeSettingsPages
 import app.morphe.extension.youtube.settings.YouTubeSettingsStrings
 import app.morphe.extension.shared.settings.YouTubeSharedSettings
+import app.morphe.patches.shared.misc.potoken.poTokenEnabledByDefault
 import app.morphe.extension.shared.patches.bindings.GmsCoreSupport
 import app.morphe.patches.shared.gms.gmsCoreSupportPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
@@ -54,12 +55,11 @@ val gmsCoreSupportPatch: ReseamPatch = gmsCoreSupportPatch(
         compatibleWith(COMPATIBILITY_YOUTUBE)
     },
     registerSettings = { signIn ->
-        // Spoofing video streams is on by default when GmsCore support is applied.
         youtubeSettings.register(gmsCoreSupportPatch, buildList {
             add(section(
                 YouTubeSettingsPages.spoofVideoStreamsScreen,
                 YouTubeSettingsStrings.sectionRevancedSpoofVideoStreamsScreenTitle,
-                YouTubeSharedSettings.spoofVideoStreams.copy(default = true),
+                YouTubeSharedSettings.spoofVideoStreams.copy(default = !poTokenEnabledByDefault),
             ))
             addAll(YouTubeSettingsLayout.GMS_CORE_SETTINGS)
             if (signIn != null) add(section(YouTubeSettingsPages.misc, YouTubeSettingsStrings.sectionRevancedPreferenceScreenMiscTitle, signIn))

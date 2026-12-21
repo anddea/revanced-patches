@@ -72,7 +72,7 @@ val landScapeModePatch = patch(ENABLE_LANDSCAPE_MODE.title) {
         val directChecks = DirectTabletIdentifierFingerprint.containing(tabletCheckResult)
             .filter { it.descriptor != tabletIdentifier }
             .map { it.point(block = tabletCheckResult) }
-        val largeScreenChecks = LargeScreenIdentifierFingerprint.containing(largeScreenCheckResult).map { it.point(block = largeScreenCheckResult) }
+        val largeScreenChecks = largeScreenCheckResults()
 
         (listOf(TabletIdentifierFingerprint.point(block = tabletCheckResult)) + directChecks + largeScreenChecks)
             .forEach { check -> check.overrideResult { GeneralPatch.enableLandScapeMode(it) } }

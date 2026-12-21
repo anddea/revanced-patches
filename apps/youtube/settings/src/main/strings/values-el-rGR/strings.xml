@@ -1925,9 +1925,9 @@
     <string name="offline_codec_vp9">VP9 Βίντεο</string>
     <string name="offline_codec_vp9_summary_off">VP9 ιδιότητες είναι κρυμμένες</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) προσφέρονται</string>
-    <string name="offline_file_name_video_id">Εναρμηνεύστε το αναγνωριστικό βίντεο στα ονόματα αρχείων</string>
-    <string name="offline_file_name_video_id_summary_off">"Τα αρχεία έχουν ονόματα όπως το τίτλο. Προσθέτει έναν αριθμό όταν λαμβάνεται το όνομα"</string>
-    <string name="offline_file_name_video_id_summary_on">"Τα αρχεία ονομάζονται όπως Τίτλος [Αναγνωριστικό βίντεο]"</string>
+    <string name="offline_file_name_video_id">Προσθήκη του αναγνωριστικού βίντεο στα ονόματα αρχείων</string>
+    <string name="offline_file_name_video_id_summary_off">"Τα αρχεία ονομάζονται με τη μορφή Κανάλι - Τίτλος. Αν το όνομα χρησιμοποιείται ήδη, προστίθεται ένας αριθμός"</string>
+    <string name="offline_file_name_video_id_summary_on">"Τα αρχεία ονομάζονται με τη μορφή Κανάλι - Τίτλος [videoId]"</string>
     <string name="offline_library_sort">Τίτλος</string>
     <string name="offline_max_height">Υψηλότερη ποιότητα</string>
     <string name="offline_min_height">Κατώτατη ποιότητα</string>
@@ -2525,9 +2525,6 @@
     <string name="revanced_offline_error_forbidden">"Ο διακομιστής βίντεο αρνήθηκε την λήψη"</string>
     <string name="revanced_offline_error_space">"Δεν υπάρχει αρκετό ελεύθερο χώρο, <xliff:g id="arg1">%1$s</xliff:g> χρειάζονται"</string>
     <string name="revanced_offline_error_time_limit">"Το όριο λήψης του προφίλ Android έχει επιτευχθεί"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"Τα αρχεία έχουν ονόματα όπως το τίτλο. Προσθέτει έναν αριθμό όταν λαμβάνεται το όνομα"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Τα αρχεία ονομάζονται όπως Τίτλος [Αναγνωριστικό βίντεο]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Εναρμηνεύστε το αναγνωριστικό βίντεο στα ονόματα αρχείων</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Δεν έχουν κατεβαστεί βίντεο ακόμα"</string>
     <string name="revanced_offline_library_no_results">"Κανένας λήψη δεν ταιριάζει στην αναζήτηση σας"</string>
@@ -2548,8 +2545,6 @@
     <string name="revanced_offline_notification_channel_downloads">"Βίντεο λήψεις"</string>
     <string name="revanced_offline_notification_channel_playback">"Απαλλαγή εκτός σύνδεσης"</string>
     <string name="revanced_offline_pause">"Παύση"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Μόνο ήχο</string>
     <string name="revanced_offline_picker_av1_hint">"Μικρότερο αρχείο"</string>
     <string name="revanced_offline_picker_av1_unplayable">"Δεν μπορώ να παίξω σε αυτή τη συσκευή"</string>
@@ -2572,7 +2567,6 @@
     <string name="revanced_offline_player_fullscreen">Πλήρης οθόνη</string>
     <string name="revanced_offline_player_repeat">Επαναλάβετε πάντα</string>
     <string name="revanced_offline_player_repeat_pause">Πάντα επαναλαμβάνεις, και μετά σταματάς</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">Ταχύτητα αναπαραγωγής</string>
     <string name="revanced_offline_player_speed_normal">Κανονική</string>
     <string name="revanced_offline_player_speed_unsupported">Αυτό το download δεν μπορεί να παίζει στο <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2627,7 +2621,6 @@
     <string name="revanced_offline_subtitles_middle">Μέση</string>
     <string name="revanced_offline_subtitles_none">Δεν υπάρχουν υποτιτλήσεις για λήψη</string>
     <string name="revanced_offline_subtitles_off">Απενεργό</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Στόχος</string>
     <string name="revanced_offline_subtitles_preparing">Αποθήκευση υπότιτλων (αυτοεπαφράσεις μπορεί να πάρει περίπου ένα λεπτό)...</string>
     <string name="revanced_offline_subtitles_preview">Προεπισκόπηση εμφάνισης υποτιτλών</string>
@@ -2938,7 +2931,7 @@
     <string name="revanced_vot_dialog_title">"Μετάφραση φωνής"</string>
     <string name="revanced_vot_enabled_title">"Μετάφραση φωνής"</string>
     <string name="revanced_vot_export_api_key_warning">"Οι ρυθμίσεις σας περιέχουν ένα κλειδί API OpenRouter\n\nΤο κλειδί API σας δεν πρέπει ποτέ να κοινοποιείται. Όποιος έχει πρόσβαση σε αυτό μπορεί να χρησιμοποιήσει τα credits του OpenRouter σας"</string>
-    <string name="revanced_vot_google_redirect_message">"Η Μετάφραση Google ανακατεύθυνε το αίτημα (HTTP <xliff:g id="arg1">%1$s</xliff:g>). Το RVX διέκοψε τη μετάφραση για να μην αποσταλεί το κείμενο σε άλλη διεύθυνση."</string>
+    <string name="revanced_vot_google_redirect_message">"Η Μετάφραση Google ανακατεύθυνε το αίτημα (HTTP <xliff:g id="arg1">%1$s</xliff:g>). Το RVX διέκοψε τη μετάφραση για να μην αποσταλεί το κείμενο σε άλλη διεύθυνση"</string>
     <string name="revanced_vot_http_error_message">"Η υπηρεσία μετάφρασης επέστρεψε σφάλμα HTTP <xliff:g id="arg1">%1$s</xliff:g>. Η διεύθυνση IP σας έχει πιθανώς περιοριστεί για έως και 24 ώρες\n\nΓια να συνεχίσετε να χρησιμοποιείτε μεταφράσεις, αλλάξτε σε έναν άλλο πάροχο μετάφρασης στις ρυθμίσεις ή χρησιμοποιήστε ένα VPN"</string>
     <string name="revanced_vot_http_error_title">"Μετάφραση μη διαθέσιμη"</string>
     <string name="revanced_vot_live_voices_unavailable">"Ακούσεις ζωντανές μη διαθέσιμες, χρησιμοποιώντας πρότυπο"</string>
@@ -3406,13 +3399,13 @@
     <string name="splash_screen_animation_style">Κινούμενο σχέδιο εκκίνησης</string>
     <string name="splash_screen_animation_style_disabled">Ανενεργό</string>
     <string name="splash_screen_animation_style_fps_30_black_and_white">Fps 30 μαύρο-λευκό</string>
-    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 δευτ.</string>
-    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 δευτ.</string>
-    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 δευτ.</string>
+    <string name="splash_screen_animation_style_fps_30_five_second">30 fps · 5 δευτ</string>
+    <string name="splash_screen_animation_style_fps_30_one_second">30 fps · 1 δευτ</string>
+    <string name="splash_screen_animation_style_fps_30_two_second">30 fps · 2 δευτ</string>
     <string name="splash_screen_animation_style_fps_60_black_and_white">Μονόχρωμο</string>
-    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 δευτ.</string>
+    <string name="splash_screen_animation_style_fps_60_five_second">60 fps · 5 δευτ</string>
     <string name="splash_screen_animation_style_fps_60_one_second">Χρωματιστή</string>
-    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 δευτ.</string>
+    <string name="splash_screen_animation_style_fps_60_two_second">60 fps · 2 δευτ</string>
     <string name="spoof_app_version">Πλαστογράφηση έκδοσης εφαρμογής</string>
     <string name="spoof_app_version_summary">Η έκδοση παραποιείται</string>
     <string name="spoof_app_version_summary_off">"Η έκδοση δεν παραποιείται"</string>

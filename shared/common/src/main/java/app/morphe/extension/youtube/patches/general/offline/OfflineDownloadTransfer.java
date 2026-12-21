@@ -181,7 +181,7 @@ final class OfflineDownloadTransfer {
             while (true) {
                 long remaining = last < 0 ? buffer.length : last - position + 1;
                 if (remaining == 0) return;
-                int limit = (int) Math.min(buffer.length, remaining);
+                int limit = attempt.readLimit((int) Math.min(buffer.length, remaining));
                 int filled = 0;
                 try {
                     while (filled < limit) {

@@ -1925,9 +1925,9 @@
     <string name="offline_codec_vp9">VP9 Відео</string>
     <string name="offline_codec_vp9_summary_off">VP9 якостей приховано</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) якості пропонуються</string>
-    <string name="offline_file_name_video_id">Включати ІД відео у назви файлів</string>
-    <string name="offline_file_name_video_id_summary_off">"Файли називаються за назвою. Коли ця назва буде зайнята, буде додано число"</string>
-    <string name="offline_file_name_video_id_summary_on">"Файли мають такі імена, як Назва [videoId]"</string>
+    <string name="offline_file_name_video_id">Додавати ідентифікатор відео до назв файлів</string>
+    <string name="offline_file_name_video_id_summary_off">"Формат назви файлу — «Канал - Назва». Якщо назва вже зайнята, у кінці додається номер"</string>
+    <string name="offline_file_name_video_id_summary_on">"Формат назви файлу — «Канал - Назва [videoId]»"</string>
     <string name="offline_library_sort">Заголовок</string>
     <string name="offline_max_height">Найвища якість</string>
     <string name="offline_min_height">Найнижча якість</string>
@@ -2524,9 +2524,6 @@
     <string name="revanced_offline_error_forbidden">"Сервер відео відмовився звантажитиName"</string>
     <string name="revanced_offline_error_space">"Недостатньо вільного місця, потрібно <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"Останній термін завантаження Android був досягнутий"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"Файли називаються за назвою. Коли ця назва буде зайнята, буде додано число"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Файли мають такі імена, як Назва [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Включати ІД відео у назви файлів</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Ще немає звантажених відео"</string>
     <string name="revanced_offline_library_no_results">"Звантаження не відповідають вашому пошуку"</string>
@@ -2547,8 +2544,6 @@
     <string name="revanced_offline_notification_channel_downloads">"Звантаження відео"</string>
     <string name="revanced_offline_notification_channel_playback">"Відтворення поза мережею"</string>
     <string name="revanced_offline_pause">"Призупинити"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Тільки звук</string>
     <string name="revanced_offline_picker_av1_hint">"Менший файл"</string>
     <string name="revanced_offline_picker_av1_unplayable">"неможливо відтворити на цьому пристрої"</string>
@@ -2571,7 +2566,6 @@
     <string name="revanced_offline_player_fullscreen">На весь екран</string>
     <string name="revanced_offline_player_repeat">Завжди повторювати</string>
     <string name="revanced_offline_player_repeat_pause">Завжди повторювати, потім паузу</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">Швидкість відтворення</string>
     <string name="revanced_offline_player_speed_normal">Стандартна</string>
     <string name="revanced_offline_player_speed_unsupported">Це звантаження неможливо відтворити на <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2626,7 +2620,6 @@
     <string name="revanced_offline_subtitles_middle">Середня лінія</string>
     <string name="revanced_offline_subtitles_none">Немає субтитрів для звантаження</string>
     <string name="revanced_offline_subtitles_off">Вимкнено</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Розташування</string>
     <string name="revanced_offline_subtitles_preparing">Збереження субтитров (автоперевод може зайняти близько хвилини)...</string>
     <string name="revanced_offline_subtitles_preview">Перегляд вигляду субтитрів</string>
@@ -2937,7 +2930,7 @@
     <string name="revanced_vot_dialog_title">"Голосовий переклад"</string>
     <string name="revanced_vot_enabled_title">"Голосовий переклад"</string>
     <string name="revanced_vot_export_api_key_warning">"Ваші налаштування містять ключ API OpenRouter\n\nВаш ключ API ніколи не можна передавати іншим. Будь-хто з доступом до нього може використовувати ваші кредити OpenRouter"</string>
-    <string name="revanced_vot_google_redirect_message">"Google Перекладач переспрямував запит (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX зупинив переклад, щоб не надсилати текст на іншу адресу."</string>
+    <string name="revanced_vot_google_redirect_message">"Google Перекладач переспрямував запит (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX зупинив переклад, щоб не надсилати текст на іншу адресу"</string>
     <string name="revanced_vot_http_error_message">"Сервіс перекладу повернув помилку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ймовірно, вашу IP-адресу тимчасово обмежено на термін до 24 годин\n\nЩоб продовжити користуватися перекладом, виберіть іншого постачальника перекладу в налаштуваннях або скористайтеся VPN"</string>
     <string name="revanced_vot_http_error_title">"Переклад недоступний"</string>
     <string name="revanced_vot_live_voices_unavailable">"Живі голоси недоступні, використовується стандартний"</string>

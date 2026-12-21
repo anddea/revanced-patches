@@ -85,8 +85,6 @@
     <string name="glass_menus">Glass menus</string>
     <string name="glass_menus_description">Adds frosted glass menus and bottom sheets on Android 12 and newer</string>
     <string name="gmscore_support">GmsCore support</string>
-    <string name="webview_sign_in">WebView sign-in</string>
-    <string name="webview_sign_in_description">⚠️ Adds Google sign-in through WebView. If you use it, other apps signed with the same key could access your Google account without asking. Your patching tool may reuse this key for every app. Avoid installing other patched apps, and only use apps and patches you fully trust.</string>
     <string name="gmscore_support_description">Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services</string>
     <string name="hide_account_components">Hide account components</string>
     <string name="hide_account_components_description">Adds options to hide components related to the account menu</string>
@@ -183,4 +181,6 @@
     <string name="visual_preferences_icons_settings_menu_icon_yt_alt">YT alt</string>
     <string name="watch_history">Watch history</string>
     <string name="watch_history_description">Adds an option to change the domain of the watch history or check its status</string>
+    <string name="webview_sign_in">WebView sign-in</string>
+    <string name="webview_sign_in_description">⚠️ Adds Google sign-in through WebView. If you use it, other apps signed with the same key could access your Google account without asking. Your patching tool may reuse this key for every app. Avoid installing other patched apps, and only use apps and patches you fully trust</string>
 </resources>

@@ -244,7 +244,7 @@ val customBrandingPatch = patch(CUSTOM_BRANDING_FOR_YOUTUBE.title) {
     )
     val appIconOption = stringOption(
         key = "appIcon",
-        default = "rvx_system",
+        default = "original",
         presets = listOf(OptionPreset(YouTubePatchStrings.customBrandingAppIconStock, "original")) +
             availableIcon.map { OptionPreset(iconOptionLabels.getValue(it.key), it.key) } +
             OptionPreset(YouTubePatchStrings.customBrandingAppIconCustom, "custom"),

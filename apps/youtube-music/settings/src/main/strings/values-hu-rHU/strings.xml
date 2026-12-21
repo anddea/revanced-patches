@@ -78,6 +78,7 @@ Lehetőség szerint használj sötét színeket, mivel az alkalmazás nem támog
     <string name="custom_player_background_color_secondary_summary">"Írd be a lejátszó másodlagos háttérszínének hexakódját
 
 Lehetőség szerint használj sötét színeket, mivel az alkalmazás nem támogatja a világos témákat"</string>
+    <string name="dark_theme_custom_color_summary">Használható, ha a személyre szabott</string>
     <string name="default_playback_speed">Alapértelmezett lejátszási sebesség</string>
     <string name="default_video_quality_mobile">Alapértelmezett videó minőség mobilhálózaton</string>
     <string name="default_video_quality_wifi">Alapértelmezett videó minőség Wi-Fi hálózaton</string>
@@ -396,11 +397,13 @@ Korlátozások: A SponsorBlock szegmensek nem jelennek meg a keresősávon"</str
     <string name="miniplayer_glass_style_summary">Állítsa be az üveg minilejátszó sarkainak gömöléset, a borítók paddingjét, a szegély fényerőjét és az átlátszóságot, előnézettel</string>
     <string name="miniplayer_glass_summary">A lebeglő minilejátszó egy kerekletű, áttetsző üvegkártyaként jelenik meg</string>
     <string name="musixmatch_token">Musixmatch-token</string>
+    <string name="native_downloads">Native letöltések</string>
     <string name="navigation_bar_glass">Üveg navigációs sáv engedélyezése</string>
     <string name="navigation_bar_glass_album_tint">Albumborító árnyalása</string>
     <string name="navigation_bar_glass_album_tint_summary">Az üveg navigációs sávot a lejárzó dal albumborítójának színével árnyalja</string>
     <string name="navigation_bar_glass_blur">"Üveg elmosódás"</string>
     <string name="navigation_bar_glass_blur_summary">Mennyire legyen elmosódva az üveg navigációs sáv mögött lévő oldal (Android 14 és újabb verziók). 0 esetén az oldal élesen látszik, Android 14 előtt az oldal takarva marad</string>
+    <string name="navigation_bar_glass_bottom_spacing">A fenék alatti távolság</string>
     <string name="navigation_bar_glass_button_spacing">"Gombok közötti távolság"</string>
     <string name="navigation_bar_glass_hide_indicator">Kijelölt gomb indikátoránakrejtése</string>
     <string name="navigation_bar_glass_hide_indicator_summary">Elrejti a kerekletű kiemelést az üveg navigációs sáv kijelölt gombja mögött</string>
@@ -410,6 +413,8 @@ Korlátozások: A SponsorBlock szegmensek nem jelennek meg a keresősávon"</str
     <string name="navigation_bar_glass_size">Üveg navigációs sáv mérete és stílusa</string>
     <string name="navigation_bar_glass_size_summary">Állítsa be az üveg navigációs sáv magasságát, szélességét, a gombok közötti távolságot, az átlátszóságot és a szegély fényerőjét, előnézettel. A képernyő szélességébe nem férő gombok el lesznek rejtve</string>
     <string name="navigation_bar_glass_summary">Úgy jeleníti meg a navigációs sávot, mint egy lebegő, lekerekített, áttetsző kapszulát</string>
+    <string name="notification_dot_color">Jelentőpont szín</string>
+    <string name="notification_dot_color_summary">A bejelentési pontok színének módosítása</string>
     <string name="page_revanced_music_crossfade_screen_summary">Zökkenőmentesen keverd össze a számokat</string>
     <string name="page_revanced_music_crossfade_screen_title">Áttűnés</string>
     <string name="page_revanced_music_miniplayer_screen_summary">A minilejátszó stílusának, gombjainak és gesztusainak módosítása</string>
@@ -888,6 +893,8 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
     <string name="spoof_app_version_target">Hamisított alkalmazásverzió célja</string>
     <string name="spoof_app_version_target_summary">Válaszd ki, hogy melyik alkalmazásverziót akarod használni</string>
     <string name="spoof_video_streams_client_type">Alapértelmezett kliens</string>
+    <string name="swipe_navigation">Átmossa a navigációs lapok átváltására</string>
+    <string name="swipe_navigation_summary">Átmosd balra vagy jobbra a képernyő bármely pontján, hogy átváltson a látható navigációs elemek között, beleértve a személyre szabott lapokat</string>
     <string name="theme_entry_amoled_black">"Amoled Hitam"</string>
     <string name="theme_entry_classic_youtube">"Klasik (Youtube lama)"</string>
     <string name="theme_entry_dark_blue">"Biru gelap"</string>
@@ -896,4 +903,9 @@ A megtekintett videó azonosítóját elküldjük a Return YouTube Dislike API-n
     <string name="theme_entry_dark_pink">"Pink gelap"</string>
     <string name="theme_entry_dark_red">"Merah gelap"</string>
     <string name="theme_entry_dark_yellow">"Kuning gelap"</string>
+    <string name="theme_entry_material_you_neutral">Túlzott (semleges)</string>
+    <string name="theme_entry_material_you_primary">Anyag Te - elsődleges</string>
+    <string name="theme_entry_material_you_secondary">Anyag Te - másodlagos</string>
+    <string name="theme_entry_material_you_tertiary">Anyag te - Tercier</string>
+    <string name="theme_entry_modern_youtube">Modern YouTube óra</string>
 </resources>

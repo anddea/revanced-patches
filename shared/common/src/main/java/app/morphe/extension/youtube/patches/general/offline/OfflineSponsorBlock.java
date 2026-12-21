@@ -139,9 +139,10 @@ final class OfflineSponsorBlock {
                 CheckBox box = new CheckBox(activity);
                 box.setText(category.title.get());
                 box.setTextColor(foreground);
+                OfflineUi.alignButtonToContentStart(box);
                 box.setButtonTintList(ColorStateList.valueOf(category.colorSetting.getValue()));
-                int startPadding = OfflineDownloadsSettings.offlineShowOptionIcons.getValue() ? 48 : 16;
-                box.setPadding(Utils.dipToPixels(startPadding), 0, Utils.dipToPixels(16), 0);
+                box.setPaddingRelative(OfflineUi.textStartPadding(box, OfflineDownloadsSettings.offlineShowOptionIcons.getValue()),
+                        0, Utils.dipToPixels(16), 0);
                 box.setChecked(categories.contains(key));
                 box.setOnCheckedChangeListener((button, checked) -> {
                     if (checked) categories.add(key);

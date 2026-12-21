@@ -1923,9 +1923,9 @@
     <string name="offline_codec_vp9">VP9 影片</string>
     <string name="offline_codec_vp9_summary_off">第VP9章 隱藏了</string>
     <string name="offline_codec_vp9_summary_on">VP9(WebM)品質提供</string>
-    <string name="offline_file_name_video_id">包含影片身份證在檔名中</string>
-    <string name="offline_file_name_video_id_summary_off">"檔案的名稱是標題. 在取出該名稱時新增一個數字"</string>
-    <string name="offline_file_name_video_id_summary_on">"檔案的名稱是標題[影片ID]"</string>
+    <string name="offline_file_name_video_id">在檔名中加入影片 ID</string>
+    <string name="offline_file_name_video_id_summary_off">"檔名格式為「頻道 - 標題」。若檔名已被使用，會在末尾加上數字"</string>
+    <string name="offline_file_name_video_id_summary_on">"檔名格式為「頻道 - 標題 [videoId]」"</string>
     <string name="offline_library_sort">標題</string>
     <string name="offline_max_height">最高質量</string>
     <string name="offline_min_height">最低質量</string>
@@ -2380,7 +2380,7 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_gemini_error_transcription_parse">"解析轉錄資料失敗。"</string>
     <string name="revanced_gemini_error_translation_failed">"Gemini 翻譯失敗"</string>
     <string name="revanced_gemini_error_translation_parse_failed">"Gemini 翻譯解析失敗"</string>
-    <string name="revanced_gemini_loading_default">"裝載..."</string>
+    <string name="revanced_gemini_loading_default">"Loading..."</string>
     <string name="revanced_gemini_loading_summarize">"正在摘要影片..."</string>
     <string name="revanced_gemini_loading_transcribe">"正在轉錄影片..."</string>
     <string name="revanced_gemini_loading_yandex_transcribe">"Yandex：正在取得字幕..."</string>
@@ -2521,9 +2521,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_offline_error_forbidden">"影片伺服器拒絕下載"</string>
     <string name="revanced_offline_error_space">"沒有足夠的空間,需要<xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"已達到Android的背景下載時間限"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"檔案的名稱是標題. 在取出該名稱時新增一個數字"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"檔案的名稱是標題[影片ID]"</string>
-    <string name="revanced_offline_file_name_video_id_title">包含影片身份證在檔名中</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"沒有下載的影片"</string>
     <string name="revanced_offline_library_no_results">"沒有下載匹配您的搜尋"</string>
@@ -2544,8 +2541,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_offline_notification_channel_downloads">"影片下載"</string>
     <string name="revanced_offline_notification_channel_playback">"無線播放"</string>
     <string name="revanced_offline_pause">"暂停"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">僅錄音</string>
     <string name="revanced_offline_picker_av1_hint">"較小的檔案"</string>
     <string name="revanced_offline_picker_av1_unplayable">"不能在這個裝置上播放"</string>
@@ -2568,7 +2563,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_offline_player_fullscreen">全屏</string>
     <string name="revanced_offline_player_repeat">總是重複</string>
     <string name="revanced_offline_player_repeat_pause">總是重複,然後停下來</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">播放速度</string>
     <string name="revanced_offline_player_speed_normal">正常</string>
     <string name="revanced_offline_player_speed_unsupported">這次下載不能播放<xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2623,7 +2617,6 @@ AI 生成的回應可能包含不準確的資訊。
     <string name="revanced_offline_subtitles_middle">中部</string>
     <string name="revanced_offline_subtitles_none">沒有下載字幕</string>
     <string name="revanced_offline_subtitles_off">關閉</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">位置</string>
     <string name="revanced_offline_subtitles_preparing">儲存字幕 (自動翻譯可能需要一分鐘)...</string>
     <string name="revanced_offline_subtitles_preview">字幕外觀預覽</string>

@@ -296,7 +296,7 @@ val actionButtonsPatch = patch(HIDE_ACTION_BUTTONS.title) {
 
     execute {
         addLithoFilter(FILTER_CLASS_DESCRIPTOR)
-        hookElementList(ActionButtonsFilter.onLazilyConvertedElementLoaded)
+        hookElement(ActionButtonsFilter.hideActionButtons)
 
         // region patch for hide action buttons by index
 

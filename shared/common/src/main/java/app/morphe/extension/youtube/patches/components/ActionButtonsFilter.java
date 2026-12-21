@@ -52,8 +52,7 @@ import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
 
-import java.util.ArrayList;
-import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 
@@ -68,6 +67,7 @@ import app.morphe.extension.youtube.innertube.NextResponseOuterClass.ActionButto
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.NewElement;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SecondaryContents;
 import app.morphe.extension.youtube.innertube.NextResponseOuterClass.SingleColumnWatchNextResults;
+import app.morphe.extension.youtube.patches.components.VideoActionBarButtons.ActionButton;
 import app.morphe.extension.youtube.shared.VideoInformation;
 import app.reseam.runtime.Export;
 
@@ -82,125 +82,34 @@ public final class ActionButtonsFilter extends Filter {
     private static final WeakReference<?>[] readWatchNextResponses = new WeakReference<?>[8];
     private static int readWatchNextResponseIndex;
 
-
-    public enum ActionButton {
-        UNKNOWN(false),
-        ASK(
-                PlayerActionButtonsSettings.hideAskButton.getValue(),
-                "yt_fill_experimental_spark",
-                "yt_fill_spark"
-        ),
-        CHANNEL_PROFILE(false),
-        CLIP(PlayerActionButtonsSettings.hideClipButton.getValue()),
-        COMMENTS(
-                PlayerActionButtonsSettings.hideCommentsButton.getValue(),
-                269,
-                "yt_outline_experimental_text_bubble",
-                "yt_outline_message_bubble",
-                "yt_outline_message_bubble_right"
-        ),
-        CONNECT(PlayerActionButtonsSettings.hideConnectButton.getValue()),
-        DISLIKE(PlayerActionButtonsSettings.hideDislikeButton.getValue()),
-        DOWNLOAD(PlayerActionButtonsSettings.hideDownloadButton.getValue()),
-        HYPE(
-                PlayerActionButtonsSettings.hideHypeButton.getValue(),
-                "yt_outline_experimental_hype",
-                "yt_outline_star_shooting"
-        ),
-        LIKE(PlayerActionButtonsSettings.hideLikeButton.getValue()),
-        LIKE_DISLIKE(PlayerActionButtonsSettings.hideLikeDislikeButton.getValue()),
-        MORE(PlayerActionButtonsSettings.hideMoreButton.getValue()),
-        PLAYLIST(PlayerActionButtonsSettings.hidePlaylistButton.getValue()),
-        PROMOTE(
-                PlayerActionButtonsSettings.hidePromoteButton.getValue(),
-                "yt_outline_experimental_megaphone",
-                "yt_outline_megaphone"
-        ),
-        REMIX(
-                PlayerActionButtonsSettings.hideRemixButton.getValue(),
-                "yt_outline_youtube_shorts_plus",
-                "yt_outline_experimental_remix"
-        ),
-        REPORT(
-                PlayerActionButtonsSettings.hideReportButton.getValue(),
-                "yt_outline_experimental_flag",
-                "yt_outline_flag"
-        ),
-        REWARDS(
-                PlayerActionButtonsSettings.hideRewardsButton.getValue(),
-                "yt_outline_experimental_account_link",
-                "yt_outline_account_link"
-        ),
-        SHARE(
-                PlayerActionButtonsSettings.hideShareButton.getValue(),
-                251,
-                "yt_outline_experimental_share",
-                "yt_outline_share"
-        ),
-        SHOP(
-                PlayerActionButtonsSettings.hideShopButton.getValue(),
-                109,
-                "yt_outline_experimental_bag",
-                "yt_outline_bag"
-        ),
-        STOP_ADS(
-                PlayerActionButtonsSettings.hideStopAdsButton.getValue(),
-                137,
-                "yt_outline_experimental_circle_slash",
-                "yt_outline_slash_circle_left"
-        ),
-        THANKS(
-                PlayerActionButtonsSettings.hideThanksButton.getValue(),
-                "yt_outline_experimental_dollar_sign_heart",
-                "yt_outline_dollar_sign_heart"
-        );
-
-        public final boolean shouldHide;
-        /**
-         * The number of the icon, which the server sends instead of the icon name to some app versions,
-         * or 0 if not known.
-         */
-        public final int iconNumber;
-        @NonNull
-        public final List<String> iconNames;
-
-        ActionButton(boolean shouldHide) {
-            this(shouldHide, 0);
-        }
-
-        ActionButton(boolean shouldHide, @NonNull String... iconNames) {
-            this(shouldHide, 0, iconNames);
-        }
-
-        ActionButton(boolean shouldHide, int iconNumber, @NonNull String... iconNames) {
-            this.shouldHide = shouldHide;
-            this.iconNumber = iconNumber;
-            this.iconNames = Arrays.asList(iconNames);
-        }
-    }
-
-    /**
-     * Whether to parse watch next results and remove action buttons from the tree node list.
-     */
-    private static final boolean HIDE_ACTION_BUTTON;
+    private static final EnumSet<ActionButton> hiddenButtons = EnumSet.noneOf(ActionButton.class);
 
     static {
-        boolean hideActionButton = false;
-        for (ActionButton button : ActionButton.values()) {
-            if (button.shouldHide) {
-                hideActionButton = true;
-                break;
-            }
+        if (!PlayerActionButtonsSettings.hideActionButtonIndex.getValue()) {
+            if (PlayerActionButtonsSettings.hideAskButton.getValue()) hiddenButtons.add(ActionButton.ASK);
+            if (PlayerActionButtonsSettings.hideClipButton.getValue()) hiddenButtons.add(ActionButton.CLIP);
+            if (PlayerActionButtonsSettings.hideCommentsButton.getValue()) hiddenButtons.add(ActionButton.COMMENTS);
+            if (PlayerActionButtonsSettings.hideConnectButton.getValue()) hiddenButtons.add(ActionButton.CONNECT);
+            if (PlayerActionButtonsSettings.hideDislikeButton.getValue()) hiddenButtons.add(ActionButton.DISLIKE);
+            if (PlayerActionButtonsSettings.hideDownloadButton.getValue()) hiddenButtons.add(ActionButton.DOWNLOAD);
+            if (PlayerActionButtonsSettings.hideHypeButton.getValue()) hiddenButtons.add(ActionButton.HYPE);
+            if (PlayerActionButtonsSettings.hideLikeButton.getValue()) hiddenButtons.add(ActionButton.LIKE);
+            if (PlayerActionButtonsSettings.hideLikeDislikeButton.getValue()) hiddenButtons.add(ActionButton.LIKE_DISLIKE);
+            if (PlayerActionButtonsSettings.hideMoreButton.getValue()) hiddenButtons.add(ActionButton.MORE);
+            if (PlayerActionButtonsSettings.hidePlaylistButton.getValue()) hiddenButtons.add(ActionButton.PLAYLIST);
+            if (PlayerActionButtonsSettings.hidePromoteButton.getValue()) hiddenButtons.add(ActionButton.PROMOTE);
+            if (PlayerActionButtonsSettings.hideRemixButton.getValue()) hiddenButtons.add(ActionButton.REMIX);
+            if (PlayerActionButtonsSettings.hideReportButton.getValue()) hiddenButtons.add(ActionButton.REPORT);
+            if (PlayerActionButtonsSettings.hideRewardsButton.getValue()) hiddenButtons.add(ActionButton.REWARDS);
+            if (PlayerActionButtonsSettings.hideShareButton.getValue()) hiddenButtons.add(ActionButton.SHARE);
+            if (PlayerActionButtonsSettings.hideShopButton.getValue()) hiddenButtons.add(ActionButton.SHOP);
+            if (PlayerActionButtonsSettings.hideStopAdsButton.getValue()) hiddenButtons.add(ActionButton.STOP_ADS);
+            if (PlayerActionButtonsSettings.hideThanksButton.getValue()) hiddenButtons.add(ActionButton.THANKS);
         }
-        HIDE_ACTION_BUTTON = !PlayerActionButtonsSettings.hideActionButtonIndex.getValue() && hideActionButton;
     }
 
-    /**
-     * Caches a list of action buttons based on video ID.
-     */
     @GuardedBy("itself")
-    private static final Map<String, List<ActionButton>> actionButtonLookup =
-            Utils.createSizeRestrictedMap(10);
+    private static final Map<String, Boolean> segmentedButtonLookup = Utils.createSizeRestrictedMap(10);
 
     private static final String COMPACT_CHANNEL_BAR_PREFIX = "compact_channel_bar.";
     private static final String COMPACTIFY_VIDEO_ACTION_BAR_PREFIX = "compactify_video_action_bar.";
@@ -275,25 +184,14 @@ public final class ActionButtonsFilter extends Filter {
         return identifier.startsWith(COMPACTIFY_VIDEO_ACTION_BAR_PREFIX) || identifier.startsWith(VIDEO_ACTION_BAR_PREFIX);
     }
 
-    public static ActionButton getActionButton(@NonNull String iconName, int iconNumber) {
-        // Buttons without an icon name have the number of their icon. The number is checked first,
-        // as the classic layout gives a button without an icon name the icon of another button,
-        // such as the flag of the Report button to the Stop ads button.
-        if (iconNumber != 0) {
-            for (ActionButton button : ActionButton.values()) {
-                if (iconNumber == button.iconNumber) {
-                    return button;
-                }
-            }
+    @Export
+    public static byte[] hideActionButtons(byte[] bytes) {
+        try {
+            return VideoActionBarButtons.hide(bytes, hiddenButtons);
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideActionButtons failure", ex);
+            return bytes;
         }
-        for (ActionButton button : ActionButton.values()) {
-            for (String icon : button.iconNames) {
-                if (iconName.contains(icon)) {
-                    return button;
-                }
-            }
-        }
-        return ActionButton.UNKNOWN;
     }
 
     @Override
@@ -352,49 +250,10 @@ public final class ActionButtonsFilter extends Filter {
         return true;
     }
 
-    /**
-     * Injection point.
-     * Called after {@link #onSingleColumnWatchNextResultsLoaded(MessageLite)}.
-     */
-    @Export
-    public static void onLazilyConvertedElementLoaded(@NonNull List<Object> treeNodeResultList,
-                                                      @NonNull String identifier) {
-        if (!HIDE_ACTION_BUTTON || !isVideoActionBar(identifier)) {
-            return;
-        }
-
-        synchronized (actionButtonLookup) {
-            String videoId = VideoInformation.getVideoId();
-            List<ActionButton> actionButtons = actionButtonLookup.get(videoId);
-            if (actionButtons == null) {
-                return;
-            }
-
-            int actionButtonSize = actionButtons.size();
-            int treeNodeResultListSize = treeNodeResultList.size();
-            if (actionButtonSize != treeNodeResultListSize) {
-                Logger.printDebug(() -> "The sizes of the lists do not match, actionButtonSize: "
-                        + actionButtonSize + ", treeNodeResultListSize: " + treeNodeResultListSize);
-                return;
-            }
-
-            for (int i = actionButtonSize - 1; i > -1; i--) {
-                ActionButton actionButton = actionButtons.get(i);
-                if (actionButton.shouldHide && i < treeNodeResultListSize) {
-                    treeNodeResultList.remove(i);
-                }
-            }
-        }
-    }
-
-    /**
-     * Returns whether the unfiltered watch-next model contains an action button. Unlike the
-     * visible index, this can identify the segmented layout even when that button is hidden.
-     */
-    public static boolean hasCurrentVideoActionButton(@NonNull ActionButton actionButton) {
-        synchronized (actionButtonLookup) {
-            List<ActionButton> actionButtons = actionButtonLookup.get(VideoInformation.getVideoId());
-            return actionButtons != null && actionButtons.contains(actionButton);
+    // Return YouTube Dislike needs the original layout even when the button is hidden.
+    public static boolean hasSegmentedLikeDislikeButton() {
+        synchronized (segmentedButtonLookup) {
+            return Boolean.TRUE.equals(segmentedButtonLookup.get(VideoInformation.getVideoId()));
         }
     }
 
@@ -404,7 +263,7 @@ public final class ActionButtonsFilter extends Filter {
      */
     @Export
     public static void onSingleColumnWatchNextResultsLoaded(@NonNull MessageLite messageLite) {
-        if (!HIDE_ACTION_BUTTON && !ReturnYouTubeDislikeSettings.rydEnabled.getValue()) {
+        if (!ReturnYouTubeDislikeSettings.rydEnabled.getValue()) {
             return;
         }
 
@@ -427,7 +286,7 @@ public final class ActionButtonsFilter extends Filter {
             return;
         }
 
-        synchronized (actionButtonLookup) {
+        synchronized (segmentedButtonLookup) {
             try {
                 var singleColumnWatchNextResults = SingleColumnWatchNextResults.parseFrom(bytes);
                 var primaryResults = singleColumnWatchNextResults.getPrimaryResults();
@@ -446,7 +305,7 @@ public final class ActionButtonsFilter extends Filter {
 
                 var slimVideoMetadataSectionRenderer = finalSecondaryContents.getSlimVideoMetadataSectionRenderer();
                 String videoId = slimVideoMetadataSectionRenderer.getVideoId();
-                if (actionButtonLookup.containsKey(videoId)) {
+                if (segmentedButtonLookup.containsKey(videoId)) {
                     return;
                 }
 
@@ -482,49 +341,14 @@ public final class ActionButtonsFilter extends Filter {
                     return;
                 }
 
-                List<ActionButton> actionButtons = new ArrayList<>(finalActionButtons.size());
+                boolean segmented = false;
                 for (var buttons : finalActionButtons) {
-                    ActionButton actionButton = ActionButton.UNKNOWN;
-                    var primaryButtonViewModel = buttons.getPrimaryButtonViewModel();
-
-                    if (primaryButtonViewModel.hasSecondaryButtonViewModel()) {
-                        var buttonViewModel = primaryButtonViewModel.getSecondaryButtonViewModel();
-                        String iconName = buttonViewModel.getIconName();
-                        final int iconNumber = buttonViewModel.getImage().getSourcesCount() == 0 ? 0
-                                : buttonViewModel.getImage().getSources(0).getType().getIcon().getNumber().getValue();
-                        if (iconName != null) {
-                            actionButton = getActionButton(iconName, iconNumber);
-                            if (actionButton == ActionButton.UNKNOWN) {
-                                Logger.printDebug(() -> "Unknown iconName: " + iconName + ", videoId: " + videoId);
-                            }
-                        }
-                    } else if (primaryButtonViewModel.hasAccountLinkButtonViewModel()) {
-                        actionButton = ActionButton.CONNECT;
-                    } else if (primaryButtonViewModel.hasAddToPlaylistButtonViewModel()) {
-                        actionButton = ActionButton.PLAYLIST;
-                    } else if (primaryButtonViewModel.hasClipButtonViewModel()) {
-                        actionButton = ActionButton.CLIP;
-                    } else if (primaryButtonViewModel.hasCompactChannelBarViewModel()) {
-                        actionButton = ActionButton.CHANNEL_PROFILE;
-                    } else if (primaryButtonViewModel.hasDislikeButtonViewModel()) {
-                        actionButton = ActionButton.DISLIKE;
-                    } else if (primaryButtonViewModel.hasDownloadButtonViewModel()) {
-                        actionButton = ActionButton.DOWNLOAD;
-                    } else if (primaryButtonViewModel.hasLikeButtonViewModel()) {
-                        actionButton = ActionButton.LIKE;
-                    } else if (primaryButtonViewModel.hasOverflowMenuButtonViewModel()) {
-                        actionButton = ActionButton.MORE;
-                    } else if (primaryButtonViewModel.hasSegmentedLikeDislikeButtonViewModel()) {
-                        actionButton = ActionButton.LIKE_DISLIKE;
-                    } else {
-                        Logger.printDebug(() -> "Unknown buttonViewModel: " + primaryButtonViewModel + ", videoId: " + videoId);
+                    if (buttons.getPrimaryButtonViewModel().hasSegmentedLikeDislikeButtonViewModel()) {
+                        segmented = true;
+                        break;
                     }
-
-                    actionButtons.add(actionButton);
                 }
-
-                Logger.printDebug(() -> "New video id: " + videoId + ", action buttons: " + actionButtons);
-                actionButtonLookup.put(videoId, actionButtons);
+                segmentedButtonLookup.put(videoId, segmented);
             } catch (Exception ex) {
                 Logger.printException(() -> "Failed to parse SingleColumnWatchNextResults", ex);
             }

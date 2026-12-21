@@ -1934,9 +1934,9 @@ Shorts 플레이어 배경을 탭하는 경우에 UI를 숨길 수 있습니다"
     <string name="offline_codec_vp9">VP9 동영상</string>
     <string name="offline_codec_vp9_summary_off">VP9 특성이 숨겨져 있습니다</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) 의 특성 을 제공 합니다</string>
-    <string name="offline_file_name_video_id">파일 이름에 비디오 ID를 포함</string>
-    <string name="offline_file_name_video_id_summary_off">"파일은 타이틀과 같은 이름이 붙여져 있습니다. 이 이름을 취할 때 번호가 추가됩니다"</string>
-    <string name="offline_file_name_video_id_summary_on">"파일은 제목과 같은 이름이 있습니다"</string>
+    <string name="offline_file_name_video_id">파일 이름에 동영상 ID 포함</string>
+    <string name="offline_file_name_video_id_summary_off">"파일 이름은 채널명 - 제목 형식으로 지정됩니다. 같은 이름의 파일이 있으면 끝에 숫자가 추가됩니다"</string>
+    <string name="offline_file_name_video_id_summary_on">"파일 이름은 채널명 - 제목 [videoId] 형식으로 지정됩니다"</string>
     <string name="offline_library_sort">제목</string>
     <string name="offline_max_height">최고 품질</string>
     <string name="offline_min_height">최저 품질</string>
@@ -2556,9 +2556,6 @@ Gemini API Key를 발급받으려면 여기를 탭하세요"</string>
     <string name="revanced_offline_error_forbidden">"동영상 서버에서 다운로드를 거부하였습니다"</string>
     <string name="revanced_offline_error_space">"여유 공간이 부족합니다. <xliff:g id="arg1">%1$s</xliff:g>가 필요합니다"</string>
     <string name="revanced_offline_error_time_limit">"Android 백그라운드 다운로드 시간 제한이 도달하였습니다"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"파일은 타이틀과 같은 이름이 붙여져 있습니다. 이 이름을 취할 때 번호가 추가됩니다"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"파일은 제목과 같은 이름이 있습니다"</string>
-    <string name="revanced_offline_file_name_video_id_title">파일 이름에 비디오 ID를 포함</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"아직 다운로드된 동영상이 없습니다"</string>
     <string name="revanced_offline_library_no_results">"검색과 일치하는 다운로드가 없습니다"</string>
@@ -2579,8 +2576,6 @@ Gemini API Key를 발급받으려면 여기를 탭하세요"</string>
     <string name="revanced_offline_notification_channel_downloads">"동영상 다운로드"</string>
     <string name="revanced_offline_notification_channel_playback">"오프라인 재생"</string>
     <string name="revanced_offline_pause">"일시 정지"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">오디오만</string>
     <string name="revanced_offline_picker_av1_hint">"더 작은 파일"</string>
     <string name="revanced_offline_picker_av1_unplayable">"이 기기에서 재생할 수 없음"</string>
@@ -2603,7 +2598,6 @@ Gemini API Key를 발급받으려면 여기를 탭하세요"</string>
     <string name="revanced_offline_player_fullscreen">전체 화면</string>
     <string name="revanced_offline_player_repeat">항상 반복</string>
     <string name="revanced_offline_player_repeat_pause">항상 반복하고, 잠시 멈추세요</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">재생 속도</string>
     <string name="revanced_offline_player_speed_normal">일반</string>
     <string name="revanced_offline_player_speed_unsupported">이 다운로드는 <xliff:g id="arg1">%1$s</xliff:g>에서 재생할 수 없습니다</string>
@@ -2658,7 +2652,6 @@ Gemini API Key를 발급받으려면 여기를 탭하세요"</string>
     <string name="revanced_offline_subtitles_middle">중부</string>
     <string name="revanced_offline_subtitles_none">다운로드 할 수 있는 자막이 없습니다</string>
     <string name="revanced_offline_subtitles_off">사용 안함</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">위치</string>
     <string name="revanced_offline_subtitles_preparing">자막을 저장하는 중입니다(자동 번역에 약 1분이 걸릴 수 있습니다)…</string>
     <string name="revanced_offline_subtitles_preview">자막의 모습 미리보기</string>
@@ -2975,7 +2968,7 @@ Gemini API Key를 발급받으려면 여기를 탭하세요"</string>
     <string name="revanced_vot_dialog_title">"음성 번역"</string>
     <string name="revanced_vot_enabled_title">"음성 번역"</string>
     <string name="revanced_vot_export_api_key_warning">"설정에 OpenRouter API 키가 포함되어 있습니다\n\nAPI 키는 절대로 다른 사람과 공유해서는 안 됩니다. API 키에 접근할 수 있는 사람은 누구나 사용자의 OpenRouter 크레딧을 사용할 수 있습니다"</string>
-    <string name="revanced_vot_google_redirect_message">"Google 번역에서 요청을 리디렉션했습니다(HTTP <xliff:g id="arg1">%1$s</xliff:g>). 텍스트가 다른 주소로 전송되지 않도록 RVX에서 번역을 중단했습니다."</string>
+    <string name="revanced_vot_google_redirect_message">"Google 번역에서 요청을 리디렉션했습니다(HTTP <xliff:g id="arg1">%1$s</xliff:g>). 텍스트가 다른 주소로 전송되지 않도록 RVX에서 번역을 중단했습니다"</string>
     <string name="revanced_vot_http_error_message">"번역 서비스가 HTTP 오류 <xliff:g id="arg1">%1$s</xliff:g>를 반환하였니다. 현재 사용 중인 IP 주소가 최대 24시간 동안 사용 제한된 것으로 보입니다\n\n번역 기능을 계속 사용하려면 설정에서 다른 번역 제공자로 변경하거나 VPN을 사용하세요"</string>
     <string name="revanced_vot_http_error_title">"번역을 할 수 없음"</string>
     <string name="revanced_vot_live_voices_unavailable">"실시간 음성을 사용할 수 없음, 표준 사용 중"</string>

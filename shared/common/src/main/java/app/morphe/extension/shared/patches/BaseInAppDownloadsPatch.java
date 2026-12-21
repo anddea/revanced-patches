@@ -9,6 +9,7 @@ package app.morphe.extension.shared.patches;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.ByteString;
 import com.google.protobuf.MessageLite;
 
 import java.util.ArrayList;
@@ -18,6 +19,7 @@ import java.util.concurrent.TimeUnit;
 import app.morphe.extension.music.patches.DownloadsPatch;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.PlayerGestureConfig;
+import app.morphe.extension.shared.innertube.PlayerResponseOuterClass.VideoDetails;
 import app.morphe.extension.shared.innertube.SavedVideo.OfflineState;
 import app.morphe.extension.shared.innertube.SavedVideo.OfflineStateAction;
 
@@ -229,9 +231,16 @@ public class BaseInAppDownloadsPatch {
 
             final boolean allowed = original.getOfflineState().getActionValue()
                     == OfflineStateAction.OFFLINE_STATE_ACTION_OK_VALUE;
-            if (allowed && original.getStreamingData().getAdaptiveFormatsCount() > 0) {
-                if (!videoId.isEmpty()) saveOfflineSegments(videoId);
+            final int adaptiveFormatsCount = original.getStreamingData().getAdaptiveFormatsCount();
+            final int savableFormatsCount = countSavableFormats(original.getStreamingData());
+            if (allowed && adaptiveFormatsCount > 0 && savableFormatsCount > 0) {
+                if (!videoId.isEmpty()) {
+                    saveOfflineSegments(videoId);
+                }
                 return null;
+            }
+            if (allowed && adaptiveFormatsCount > 0) {
+                Logger.printDebug(() -> "Allowed offline player response has no savable formats, replacing: " + videoId);
             }
 
             if (videoId.isEmpty()) {
@@ -248,12 +257,31 @@ public class BaseInAppDownloadsPatch {
 
             // The declined response lacks the parts the app needs to select the streams to save,
             // such as the player config. The response of the other client is used instead,
-            // and only the offline state token and player config are kept from the declined response.
+            // and only the offline state token, video details and player config are kept from the declined response.
             OfflinePlayerResponse.Builder builder = OfflinePlayerResponse.parseFrom(streams.streamingData()).toBuilder();
             builder.setStreamingData(savableStreamingData(builder.getStreamingData()))
                     .setOfflineState(playableOfflineState(original.getOfflineState().getToken()));
+
+            // The video details of other clients lack the music video type, and YouTube Music
+            // then shows a black player background instead of the colors of the album artwork.
+            // The video details of the app's own response are kept, including the fields the proto does not declare.
+            // YouTube Music declines with only the video id, and fills in the rest of the video details itself.
+            VideoDetails details = original.getVideoDetails();
+            final int replacementLength = builder.getVideoDetails().getLengthSeconds();
+            if (details.getLengthSeconds() <= 0 && replacementLength > 0) {
+                details = details.toBuilder().setLengthSeconds(replacementLength).build();
+            }
+            builder.setVideoDetails(details);
             if (builder.hasCaptions()) {
                 builder.setCaptions(srv3Captions(builder.getCaptions()));
+            }
+
+            // Without storyboards the saved video has no seekbar thumbnails, so they are taken from another client.
+            if (!AppCheckPatch.IS_YOUTUBE_MUSIC && !builder.hasStoryboards()) {
+                ByteString storyboards = fetchStoryboards(videoId, streams.client());
+                if (storyboards != null) {
+                    builder.setStoryboards(storyboards);
+                }
             }
 
             // Without the ExoPlayer config the app only looks at the progressive formats, which are not savable,
@@ -274,8 +302,6 @@ public class BaseInAppDownloadsPatch {
                     .setExoPlayerConfig(playerConfig.getExoPlayerConfig().toBuilder()
                             .setUseExoPlayer(true)
                             .setEnableVariableSpeedPlayback(true)));
-
-            
 
             saveOfflineSegments(videoId);
 
@@ -309,12 +335,21 @@ public class BaseInAppDownloadsPatch {
             }
 
             OfflineState state = OfflineState.parseFrom(offlineState.toByteArray());
-            if (state.getAction() != OfflineStateAction.OFFLINE_STATE_ACTION_DISABLE) {
+            if (!needsPlayableState(state)) {
                 return null;
             }
 
-            Logger.printDebug(() -> "Replacing disabled offline state with reason: " + state.getDisabledReason());
-            return playableOfflineState(state.getToken()).toByteArray();
+            final String token = state.getToken();
+            if (token.isEmpty()) {
+                // A state without a token would break the saved video instead of keeping it playable.
+                Logger.printDebug(() -> "Offline state without a token, action: " + state.getAction());
+                return null;
+            }
+
+            Logger.printDebug(() -> "Replacing offline state with action: " + state.getAction()
+                    + " lifetime seconds: " + state.getPolicyLifetimeSeconds()
+                    + " disabled reason: " + state.getDisabledReason());
+            return playableOfflineState(token).toByteArray();
         } catch (Exception ex) {
             Logger.printException(() -> "replaceDisabledOfflineState failure", ex);
             return null;
@@ -336,9 +371,39 @@ public class BaseInAppDownloadsPatch {
         }
     }
 
-    /**
-     * @return Offline state that keeps a saved video playable, without asking the server again for a long time.
-     */
+    static boolean needsPlayableState(OfflineState state) {
+        return state.getAction() != OfflineStateAction.OFFLINE_STATE_ACTION_OK
+                || state.getPolicyLifetimeSeconds() < OFFLINE_POLICY_LIFETIME_SECONDS;
+    }
+
+    @Nullable
+    private static ByteString fetchStoryboards(String videoId, ClientType savedClient) {
+        for (ClientType client : DOWNLOAD_CLIENTS) {
+            if (client == savedClient) {
+                continue;
+            }
+
+            try {
+                StreamOrDetailsDataRequest.StreamData streams = StreamOrDetailsDataRequest.fetchRequestForDownload(
+                        videoId, List.of(client), client).getStream();
+                if (streams == null) {
+                    continue;
+                }
+
+                OfflinePlayerResponse response = OfflinePlayerResponse.parseFrom(streams.streamingData());
+                if (response.hasStoryboards()) {
+                    Logger.printDebug(() -> "Using the storyboards of: " + client + " for: " + videoId);
+                    return response.getStoryboards();
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "fetchStoryboards failure: " + client, ex);
+            }
+        }
+
+        Logger.printDebug(() -> "No storyboards for: " + videoId);
+        return null;
+    }
+
     protected static OfflineState playableOfflineState(String token) {
         return OfflineState.newBuilder()
                 .setToken(token)

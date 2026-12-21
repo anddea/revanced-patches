@@ -1921,9 +1921,9 @@
     <string name="offline_codec_vp9">VP9 וידאו</string>
     <string name="offline_codec_vp9_summary_off">VP9 תכונות מוסתרות</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) תכונות הוצעו</string>
-    <string name="offline_file_name_video_id">לכלול מזהה וידאו בשמות הקבצים</string>
-    <string name="offline_file_name_video_id_summary_off">"קבצים נקראים כמו כותרת. מספר מוסיף כאשר שם זה נלקח"</string>
-    <string name="offline_file_name_video_id_summary_on">"קבצים נקראים כותרת [videod]"</string>
+    <string name="offline_file_name_video_id">הוספת מזהה הסרטון לשמות הקבצים</string>
+    <string name="offline_file_name_video_id_summary_off">"שמות הקבצים יהיו בתבנית ערוץ - כותרת. אם השם כבר בשימוש, יתווסף מספר בסופו"</string>
+    <string name="offline_file_name_video_id_summary_on">"שמות הקבצים יהיו בתבנית ערוץ - כותרת [videoId]"</string>
     <string name="offline_library_sort">כותרת</string>
     <string name="offline_max_height">איכות גבוהה ביותר</string>
     <string name="offline_min_height">איכות נמוכה ביותר</string>
@@ -2520,9 +2520,6 @@
     <string name="revanced_offline_error_forbidden">"השרת וידאו סירב את ההורדה"</string>
     <string name="revanced_offline_error_space">"לא מספיק מקום חופשי, <xliff:g id="arg1">%1$s</xliff:g> נדרש"</string>
     <string name="revanced_offline_error_time_limit">"הגבלת זמן ההורדה של רקע Android הושגה"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"קבצים נקראים כמו כותרת. מספר מוסיף כאשר שם זה נלקח"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"קבצים נקראים כותרת [videod]"</string>
-    <string name="revanced_offline_file_name_video_id_title">לכלול מזהה וידאו בשמות הקבצים</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"עדיין לא הורדה סרטונים"</string>
     <string name="revanced_offline_library_no_results">"אין הורדות מתאימות לחפש שלך"</string>
@@ -2543,8 +2540,6 @@
     <string name="revanced_offline_notification_channel_downloads">"הורדות וידאו"</string>
     <string name="revanced_offline_notification_channel_playback">"שידור מקוון"</string>
     <string name="revanced_offline_pause">"השהיה"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">רק קול</string>
     <string name="revanced_offline_picker_av1_hint">"תיק קטן יותר"</string>
     <string name="revanced_offline_picker_av1_unplayable">"לא יכול לשחק על המכשיר הזה"</string>
@@ -2567,7 +2562,6 @@
     <string name="revanced_offline_player_fullscreen">מסך מלא</string>
     <string name="revanced_offline_player_repeat">תמיד לחזור</string>
     <string name="revanced_offline_player_repeat_pause">תמיד לחזור, ואז לעצור</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">מהירות ההשחקה</string>
     <string name="revanced_offline_player_speed_normal">נורמלי</string>
     <string name="revanced_offline_player_speed_unsupported">הורדה זו לא יכולה להופיע ב <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2622,7 +2616,6 @@
     <string name="revanced_offline_subtitles_middle">ביניים</string>
     <string name="revanced_offline_subtitles_none">אין כותרות לצלם</string>
     <string name="revanced_offline_subtitles_off">כבוי</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">עמדת</string>
     <string name="revanced_offline_subtitles_preparing">שמירת כתובות (התרגום האוטו יכול לקחת בערך דקה)...</string>
     <string name="revanced_offline_subtitles_preview">תצוגה מראשת תצוגת הכותרות</string>
@@ -2933,7 +2926,7 @@
     <string name="revanced_vot_dialog_title">"תרגום דיבוב"</string>
     <string name="revanced_vot_enabled_title">"תרגום דיבוב"</string>
     <string name="revanced_vot_export_api_key_warning">"ההגדרות שלך מכילות מפתח API של OpenRouter\n\nלעולם אסור לשתף את מפתח ה-API שלך. כל מי שיש לו גישה אליו יכול להשתמש בזכויות שלך ב-OpenRouter"</string>
-    <string name="revanced_vot_google_redirect_message">"Google Translate הפנה את הבקשה לכתובת אחרת (HTTP <xliff:g id="arg1">%1$s</xliff:g>). כדי שהטקסט לא יישלח לכתובת זו, RVX עצר את התרגום."</string>
+    <string name="revanced_vot_google_redirect_message">"Google Translate הפנה את הבקשה לכתובת אחרת (HTTP <xliff:g id="arg1">%1$s</xliff:g>). כדי שהטקסט לא יישלח לכתובת זו, RVX עצר את התרגום"</string>
     <string name="revanced_vot_http_error_message">"שירות התרגום החזיר שגיאת HTTP <xliff:g id="arg1">%1$s</xliff:g>. כתובת ה-IP שלך כנראה הוגבלה לתעבורה עד 24 שעות\n\nכדי להמשיך להשתמש בתרגומים, החלף לספק תרגום אחר בהגדרות או השתמש ב-VPN"</string>
     <string name="revanced_vot_http_error_title">"תרגום לא זמין"</string>
     <string name="revanced_vot_live_voices_unavailable">"קולות חי לא זמינים, באמצעות סטנדרט"</string>

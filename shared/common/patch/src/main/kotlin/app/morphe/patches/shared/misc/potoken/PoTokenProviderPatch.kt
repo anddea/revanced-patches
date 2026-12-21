@@ -13,8 +13,10 @@ package app.morphe.patches.shared.misc.potoken
 
 import app.morphe.extension.shared.patches.bindings.PatchStatus
 import app.morphe.extension.shared.patches.bindings.PoTokenProviderPatch
+import app.morphe.patches.shared.SharedPatchStrings
 import app.reseam.patch.PatchBuilder
 import app.reseam.patch.PatchRuntime
+import app.reseam.patch.RunList
 import app.reseam.patch.alwaysReturn
 import app.reseam.patch.before
 import app.reseam.patch.patch
@@ -25,6 +27,12 @@ private const val LOCAL_PO_TOKEN_PROVIDER_CLASS = "app.morphe.extension.shared.p
 private const val LOCAL_PO_TOKEN_SERVICE_CLASS = "app.morphe.extension.shared.patches.PoTokenService"
 private const val LOCAL_PO_TOKEN_PROVIDER_AUTHORITY_SUFFIX = ".morphe.potoken.chimera"
 
+private val poTokenDefaults = RunList<Boolean>()
+
+// GmsCore reads this when registering its settings after patch execution.
+val poTokenEnabledByDefault: Boolean
+    get() = poTokenDefaults.values.singleOrNull() == true
+
 fun poTokenProviderPatch(
     name: StringRef,
     description: StringRef,
@@ -32,6 +40,14 @@ fun poTokenProviderPatch(
     executeBlock: PatchRuntime.() -> Unit = {},
 ) = patch(name) {
     description(description)
+
+    val enablePoTokenByDefault = boolOption(
+        key = "enablePoTokenByDefault",
+        title = SharedPatchStrings.enablePoTokenByDefault,
+        description = SharedPatchStrings.enablePoTokenByDefaultDescription,
+        default = false,
+        required = true,
+    )
 
     block()
 
@@ -85,6 +101,7 @@ fun poTokenProviderPatch(
 
         PatchStatus.PoTokenProvider.target.alwaysReturn(true)
 
+        poTokenDefaults.add(options[enablePoTokenByDefault])
         executeBlock()
     }
 }

@@ -141,8 +141,8 @@
     <string name="change_youtube_header_summary">Включен логотип Premium</string>
     <string name="change_youtube_header_summary_off">"Включен обычный логотип"</string>
     <string name="change_youtube_header_summary_on">"Включен логотип Premium"</string>
-    <string name="clear_cache_on_startup">Очищать кеш при запуске</string>
-    <string name="clear_cache_on_startup_summary">Удалять временные файлы при каждом холодном запуске приложения. Это может устранить проблемы с воспроизведением видео с защитой DRM. Изменение вступит в силу при следующем холодном запуске и может замедлить его</string>
+    <string name="clear_cache_on_startup">Очистить кэш при запуске</string>
+    <string name="clear_cache_on_startup_summary">Очистка временных файлов приложения при каждом «холодном» запуске. Может помочь в решении проблем с воспроизведением, связанных с DRM. Применяется при следующем «холодном» запуске и может замедлить запуск приложения</string>
     <string name="codecs">Видеокодеки</string>
     <string name="codecs_summary">Более новые кодеки обеспечивают лучшее качество и более высокое разрешение, но старые устройства трансляции могут их не поддерживать</string>
     <string name="copy_comments">Копировать комментарии</string>
@@ -796,10 +796,10 @@
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Кнопки метка времени и эмодзи скрыты</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Кнопки метка времени и эмодзи отображены"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Кнопки метка времени и эмодзи скрыты"</string>
-    <string name="hide_comments_gifs_and_images">Скрывать GIF-анимации и изображения в комментариях</string>
-    <string name="hide_comments_gifs_and_images_summary">GIF-анимации и изображения в комментариях и ответах скрыты</string>
-    <string name="hide_comments_gifs_and_images_summary_off">GIF-анимации и изображения в комментариях и ответах видны</string>
-    <string name="hide_comments_gifs_and_images_summary_on">GIF-анимации и изображения в комментариях и ответах скрыты</string>
+    <string name="hide_comments_gifs_and_images">Скрыть GIF-файлы и изображения в комментариях</string>
+    <string name="hide_comments_gifs_and_images_summary">GIF-файлы и изображения в комментариях и ответах скрыты</string>
+    <string name="hide_comments_gifs_and_images_summary_off">Отображаются GIF-файлы и изображения в комментариях и ответах</string>
+    <string name="hide_comments_gifs_and_images_summary_on">GIF-файлы и изображения в комментариях и ответах скрыты</string>
     <string name="hide_comments_highlighted_search_links">Подсвеченные ссылки поиска</string>
     <string name="hide_comments_highlighted_search_links_summary">"Подсвеченные ссылки поиска скрыты"</string>
     <string name="hide_comments_highlighted_search_links_summary_off">"Подсвеченные ссылки поиска отображены"</string>
@@ -1264,7 +1264,7 @@
     <string name="hide_post_like_dislike_buttons">Скрыть кнопки \"Лайк\" и \"Дизлайк\"</string>
     <string name="hide_post_share_button">Скрыть кнопку \"Поделиться\"</string>
     <string name="hide_post_share_button_summary">Кнопка скачивания изображений поста отрисовывается рядом с кнопкой \"Поделиться\", поэтому она тоже скрыта</string>
-    <string name="hide_posts_menu">Скрыть меню «Записи»</string>
+    <string name="hide_posts_menu">Меню «Скрыть публикации»</string>
     <string name="hide_preview_comment">Предпросмотр комментария</string>
     <string name="hide_preview_comment_new_method">Скрыть предварительный просмотр комментария — новый метод</string>
     <string name="hide_preview_comment_old_method">Скрыть комментарий к предварительному просмотру — старый метод</string>
@@ -1437,8 +1437,8 @@
     <string name="hide_shorts_join_button_summary">Скрыта</string>
     <string name="hide_shorts_join_button_summary_off">"Отображена"</string>
     <string name="hide_shorts_join_button_summary_on">"Скрыта"</string>
-    <string name="hide_shorts_lens_button">Скрыть кнопку Google Объектива</string>
-    <string name="hide_shorts_lens_button_summary">Скрывает кнопку Google Объектива, когда просмотр Shorts приостановлен</string>
+    <string name="hide_shorts_lens_button">Скрыть кнопку «Lens»</string>
+    <string name="hide_shorts_lens_button_summary">Скрывает кнопку «Lens» во время паузы в просмотре ролика «Short»</string>
     <string name="hide_shorts_like_button">Кнопка «Скрыть лайк»</string>
     <string name="hide_shorts_like_button_summary">Кнопка типа скрыта</string>
     <string name="hide_shorts_like_button_summary_off">"Отображается кнопка «лайк».Отображается кнопка «лайк»"</string>
@@ -1653,8 +1653,8 @@
     <string name="hide_toolbar_create_button_summary">Кнопка \"Создать\" скрыта</string>
     <string name="hide_toolbar_create_button_summary_off">"Кнопка \"Создать\" отображена"</string>
     <string name="hide_toolbar_create_button_summary_on">"Кнопка \"Создать\" скрыта"</string>
-    <string name="hide_toolbar_messages_button">Скрыть кнопку «Сообщения»</string>
-    <string name="hide_toolbar_messages_button_summary">Скрывает кнопку «Сообщения» на панели инструментов, когда YouTube её показывает</string>
+    <string name="hide_toolbar_messages_button">Кнопка «Скрыть сообщения»</string>
+    <string name="hide_toolbar_messages_button_summary">Скрывает кнопку «Сообщения» на панели инструментов, когда она отображается в элементе YouTube</string>
     <string name="hide_toolbar_notification_button">Кнопка \"Уведомления\"</string>
     <string name="hide_toolbar_notification_button_summary">Кнопка \"Уведомления\" скрыта</string>
     <string name="hide_toolbar_notification_button_summary_off">"Кнопка \"Уведомления\" отображена"</string>
@@ -1923,9 +1923,9 @@
     <string name="offline_codec_vp9">Видео в формате VP9</string>
     <string name="offline_codec_vp9_summary_off">Параметры VP9 скрыты</string>
     <string name="offline_codec_vp9_summary_on">Предлагаются варианты качества VP9 (WebM)</string>
-    <string name="offline_file_name_video_id">Включить идентификатор видео в имена файлов</string>
-    <string name="offline_file_name_video_id_summary_off">«Файлы называются по образцу «Название». Если такое имя уже занято, к нему добавляется номер»</string>
-    <string name="offline_file_name_video_id_summary_on">«Файлы имеют имена в формате „Название [videoId]“»</string>
+    <string name="offline_file_name_video_id">Добавлять идентификатор видео в имена файлов</string>
+    <string name="offline_file_name_video_id_summary_off">"Формат имени файла — «Канал - Название». Если имя уже занято, в конце добавляется номер"</string>
+    <string name="offline_file_name_video_id_summary_on">"Формат имени файла — «Канал - Название [videoId]»"</string>
     <string name="offline_library_sort">Наименование</string>
     <string name="offline_max_height">Наивысшее качество</string>
     <string name="offline_min_height">Наименьшее качество</string>
@@ -2516,9 +2516,6 @@
     <string name="revanced_offline_error_forbidden">"Сервер видео отклонил запрос на скачивание"</string>
     <string name="revanced_offline_error_space">"Не хватает свободного места: требуется <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_offline_error_time_limit">"Время фоновой загрузки Android истекло"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">«Файлы называются по образцу «Название». Если такое имя уже занято, к нему добавляется номер»</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">«Файлы имеют имена в формате „Название [videoId]“»</string>
-    <string name="revanced_offline_file_name_video_id_title">Включить идентификатор видео в имена файлов</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g> кбит/с</string>
     <string name="revanced_offline_library_empty">"Скачанных видео пока нет"</string>
     <string name="revanced_offline_library_no_results">"По вашему запросу ничего не найдено среди скачанного"</string>
@@ -2539,8 +2536,6 @@
     <string name="revanced_offline_notification_channel_downloads">"Загрузка видео"</string>
     <string name="revanced_offline_notification_channel_playback">"Воспроизведение офлайн"</string>
     <string name="revanced_offline_pause">"Пауза"</string>
-    <string name="revanced_offline_picker_audio_m4a">М4А</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Только аудио</string>
     <string name="revanced_offline_picker_av1_hint">"Файл меньшего размера"</string>
     <string name="revanced_offline_picker_av1_unplayable">"Невозможно воспроизвести на этом устройстве"</string>
@@ -2563,7 +2558,6 @@
     <string name="revanced_offline_player_fullscreen">Полноэкранный режим</string>
     <string name="revanced_offline_player_repeat">Всегда повторять</string>
     <string name="revanced_offline_player_repeat_pause">Всегда повторять, затем сделать паузу</string>
-    <string name="revanced_offline_player_seek_hint">%1$+d с</string>
     <string name="revanced_offline_player_speed">Скорость воспроизведения</string>
     <string name="revanced_offline_player_speed_normal">Обычный</string>
     <string name="revanced_offline_player_speed_unsupported">Этот файл для скачивания не воспроизводится: <xliff:g id="arg1"> %1$s </xliff:g></string>
@@ -2604,7 +2598,7 @@
     <string name="revanced_offline_subtitles_font_default">По умолчанию (без засечек)</string>
     <string name="revanced_offline_subtitles_font_medium">Sans-serif, средний размер</string>
     <string name="revanced_offline_subtitles_font_monospace">Моноширинный шрифт</string>
-    <string name="revanced_offline_subtitles_font_serif">С засечками</string>
+    <string name="revanced_offline_subtitles_font_serif">С с засечками</string>
     <string name="revanced_offline_subtitles_footer">Субтитры (если доступны) сохраняются в папке «Movies/RVX/Subtitles»</string>
     <string name="revanced_offline_subtitles_format">Формат: <xliff:g id="arg1">%1$s</xliff:g></string>
     <string name="revanced_offline_subtitles_format_title">Формат субтитров</string>
@@ -2618,7 +2612,6 @@
     <string name="revanced_offline_subtitles_middle">Середина</string>
     <string name="revanced_offline_subtitles_none">Субтитры для скачивания отсутствуют</string>
     <string name="revanced_offline_subtitles_off">Выкл</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1"> %1$s </xliff:g> · <xliff:g id="arg2"> %2$d </xliff:g> %%</string>
     <string name="revanced_offline_subtitles_position">Положение</string>
     <string name="revanced_offline_subtitles_preparing">Сохранение субтитров (автоматический перевод может занять около минуты)…</string>
     <string name="revanced_offline_subtitles_preview">Предварительный просмотр внешнего вида субтитров</string>
@@ -2929,7 +2922,7 @@
     <string name="revanced_vot_dialog_title">"Перевод озвучивания"</string>
     <string name="revanced_vot_enabled_title">"Перевод озвучивания"</string>
     <string name="revanced_vot_export_api_key_warning">"В ваших настройках содержится ключ API OpenRouter\n\nВашим ключом API ни с кем делиться нельзя. Любой, у кого есть доступ к нему, может использовать ваши кредиты OpenRouter"</string>
-    <string name="revanced_vot_google_redirect_message">"Google Переводчик перенаправил запрос (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX остановил перевод, чтобы не отправлять текст на другой адрес."</string>
+    <string name="revanced_vot_google_redirect_message">"Google Переводчик перенаправил запрос (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX остановил перевод, чтобы не отправлять текст на другой адрес"</string>
     <string name="revanced_vot_http_error_message">"Служба перевода вернула ошибку HTTP <xliff:g id="arg1">%1$s</xliff:g>. Ваш IP-адрес, вероятно, был ограничен по скорости на срок до 24 часов\n\nЧтобы продолжить использовать переводы, переключитесь на другого поставщика перевода в настройках или используйте VPN"</string>
     <string name="revanced_vot_http_error_title">"Перевод недоступен"</string>
     <string name="revanced_vot_live_voices_unavailable">"Живые голоса недоступны, используем обычные"</string>
@@ -3572,13 +3565,13 @@
     <string name="video_action_bar_layout_default">По умолчанию</string>
     <string name="video_action_bar_layout_minimal">Минимальный</string>
     <string name="video_codec">Видеокодек</string>
-    <string name="video_codec_summary">"Авто: отключать AV1, если на устройстве нет аппаратного декодера AV1
-VP9: всегда отключать AV1
-По умолчанию: разрешить YouTube выбирать видеокодек
+    <string name="video_codec_summary">«Авто: отключает AV1, если на устройстве отсутствует аппаратный декодер AV1
+VP9: всегда отключает AV1
+По умолчанию: позволяет YouTube выбирать видеокодек
 
-Для видео по-прежнему может использоваться AVC (H.264). Эти параметры работают и при отключённой подмене потока
+Видео по-прежнему могут использовать AVC (H.264). Эти параметры работают даже при отключенной функции подмены потока
 
-Отключение AV1 может сделать воспроизведение плавнее, но увеличить расход трафика"</string>
+Отключение AV1 может улучшить плавность воспроизведения, но может привести к увеличению объема передаваемых данных»</string>
     <string name="video_quality_prioritize">Приоритет качества видео</string>
     <string name="video_quality_prioritize_summary">Отдает приоритет максимально доступному качеству видео перед эффективностью кодека</string>
     <string name="video_quality_prioritize_summary_off">"Отдает приоритет максимально доступному качеству видео перед эффективностью кодека"</string>
@@ -3599,7 +3592,7 @@ VP9: всегда отключать AV1
     <string name="vot_auto_translate_summary">Перевод через Яндекс автоматически запускается для каждого видео</string>
     <string name="vot_auto_translate_summary_off">"Нажмите кнопку перевода, чтобы запустить перевод от Яндекса"</string>
     <string name="vot_auto_translate_summary_on">"Перевод через Яндекс автоматически запускается для каждого видео"</string>
-    <string name="vot_credits">Авторы</string>
+    <string name="vot_credits">О разработчиках</string>
     <string name="vot_credits_summary">Реализация Yandex VOT от Jav1x и anddea. На основе ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">Перевод озвучивания</string>
     <string name="vot_enabled_summary">Закадровый перевод Яндекс включён</string>

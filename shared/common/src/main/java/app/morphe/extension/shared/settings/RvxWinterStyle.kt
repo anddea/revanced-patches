@@ -27,25 +27,19 @@ object RvxWinterStyle {
         icon.clearColorFilter()
         val standardLogo = icon.drawable
         val branding = YouTubeSharedSettings.customBrandingIcon
-        val applyBranding = YouTubeSharedSettings.customBrandingApplyToRvxSettings
-        bind(icon, bundle, setOf(branding.key, applyBranding.key)) { winter ->
-            // Music uses the original single seasonal drawable and its own launcher choices.
-            val themed = winterLight != winterDark
-            val choice = if (bundle.settings.getBoolean(applyBranding.key, themed && applyBranding.default)) {
-                bundle.settings.getString(branding.key, if (themed) branding.default else "original")
-            } else null
-            val artwork = if (themed) logoChoice(choice, winter, dark) else choice
+        bind(icon, bundle, setOf(branding.key)) { winter ->
+            val choice = bundle.settings.getString(branding.key, branding.default) ?: "original"
+            val artwork = logoChoice(choice, dark)
             // A launcher drawable includes its opaque plate. Use the card-only transparent art.
             val selected = when (artwork) {
                 "rvx_newyear_black" -> icon.context.getDrawable(winterDark)
                 "rvx_newyear_white" -> icon.context.getDrawable(winterLight)
-                null -> null
                 else -> AppearancePreviews.launcherIcon(icon.context, artwork)
+                    ?: icon.context.applicationInfo.loadIcon(icon.context.packageManager)
+                    ?: standardLogo
             }
             icon.setImageDrawable(when {
-                selected == null -> if (winter) {
-                    icon.context.getDrawable(if (dark) winterDark else winterLight)
-                } else standardLogo
+                selected == null -> null
                 !winter || artwork == "rvx_newyear_black" || artwork == "rvx_newyear_white" -> selected
                 else -> {
                     // Reserve space above the icon so the hat is never clipped by the ImageView.
@@ -66,18 +60,13 @@ object RvxWinterStyle {
         }
     }
 
-    // The settings page can use a different theme from the launcher.
-    internal fun logoChoice(choice: String?, winter: Boolean, dark: Boolean): String? =
-        when (choice) {
-            null, "rvx_system" -> if (winter) systemHolidayIcon(dark) else choice
-            "rvx_black" -> if (winter) "rvx_newyear_black" else choice
-            "rvx_white" -> if (winter) "rvx_newyear_white" else choice
-            "rvx_newyear_system" -> systemHolidayIcon(dark)
-            else -> choice
-        }
+    internal fun logoChoice(choice: String, dark: Boolean): String =
+        if (choice == "rvx_newyear_system") {
+            if (dark) "rvx_newyear_black" else "rvx_newyear_white"
+        } else choice
 
-    private fun systemHolidayIcon(dark: Boolean) =
-        if (dark) "rvx_newyear_black" else "rvx_newyear_white"
+    internal fun winterEnabled(month: Int, enabled: Boolean): Boolean =
+        enabled && (month == Calendar.DECEMBER || month == Calendar.JANUARY)
 
     @JvmStatic
     @Export
@@ -109,8 +98,7 @@ object RvxWinterStyle {
         val setting = YouTubeSharedSettings.settingsWinterStyle
         fun refresh() {
             val month = Calendar.getInstance().get(Calendar.MONTH)
-            val winter = month == Calendar.DECEMBER || month == Calendar.JANUARY
-            applyStyle(winter && bundle.settings.getBoolean(setting.key, true))
+            applyStyle(winterEnabled(month, bundle.settings.getBoolean(setting.key, setting.default)))
         }
         val listener = Settings.OnChangeListener { key ->
             if (key == null || key == setting.key || key in extraKeys) refresh()

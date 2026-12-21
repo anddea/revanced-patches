@@ -212,8 +212,10 @@ public final class PlayerFlyoutMenuFilter extends Filter {
 
     private static boolean hideAdditionalSettings() {
         // Older panels reuse the gear for quality. The sleep timer setting starts at 19.30.
-        return !ExtendedUtils.isSpoofingToLessThan("18.22.00")
-                && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop.getValue()
+        if (ExtendedUtils.isSpoofingToLessThan("18.22.00")) return false;
+        if (PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAdditionalSettings.getValue()) return true;
+
+        return PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuLoop.getValue()
                 && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuAmbient.getValue()
                 && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuStableVolume.getValue()
                 && PlayerFlyoutMenuSettings.hidePlayerFlyoutMenuYtMusic.getValue()

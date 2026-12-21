@@ -445,6 +445,8 @@ Info:
     <string name="double_back_to_close_timeout">Double back to close timeout</string>
     <string name="double_tap_seek_backward">Double-tap to seek backward</string>
     <string name="double_tap_seek_forward">Double-tap to seek forward</string>
+    <string name="download_audio_language">Preferred audio language for native downloads</string>
+    <string name="download_audio_language_summary">Enter a language code such as en or es. Leave blank to use the default track</string>
     <string name="download_force4k">Force 4K download availability</string>
     <string name="download_force4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them. Such videos may play without video inside YouTube, but can be exported to your device</string>
     <string name="dual_captions_enabled">Bilingual captions</string>
@@ -1937,8 +1939,8 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="offline_codec_vp9_summary_off">VP9 qualities are hidden</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) qualities are offered</string>
     <string name="offline_file_name_video_id">Include video ID in file names</string>
-    <string name="offline_file_name_video_id_summary_off">"Files are named like Title. A number is added when that name is taken"</string>
-    <string name="offline_file_name_video_id_summary_on">"Files are named like Title [videoId]"</string>
+    <string name="offline_file_name_video_id_summary_off">"Files are named like Channel - Title. A number is added when that name is taken"</string>
+    <string name="offline_file_name_video_id_summary_on">"Files are named like Channel - Title [videoId]"</string>
     <string name="offline_library_sort">Title</string>
     <string name="offline_max_height">Highest quality</string>
     <string name="offline_min_height">Lowest quality</string>
@@ -1951,6 +1953,8 @@ Miniplayer can be dragged off-screen to the left or right"</string>
     <string name="offline_show_format_ids_summary_on">The quality picker shows the format ID of each stream</string>
     <string name="offline_show_option_icons">Show download option icons</string>
     <string name="offline_show_option_icons_summary">Show icons beside the options of the built-in downloader: subtitles, SponsorBlock, audio language and voice-over</string>
+    <string name="offline_speed_limit">Download speed limit (KB/s)</string>
+    <string name="offline_speed_limit_summary">Applies to active downloads. Enter 0 for unlimited speed</string>
     <string name="offline_sponsorblock_include">Include SponsorBlock</string>
     <string name="offline_subtitles_format">Subtitle format</string>
     <string name="offline_subtitles_include">Include subtitles</string>
@@ -2544,9 +2548,7 @@ No margins on top and bottom of player"</string>
     <string name="revanced_offline_error_forbidden">"The video server refused the download"</string>
     <string name="revanced_offline_error_space">"Not enough free space, <xliff:g id="arg1">%1$s</xliff:g> needed"</string>
     <string name="revanced_offline_error_time_limit">"Android\'s background download time limit was reached"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"Files are named like Title. A number is added when that name is taken"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Files are named like Title [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Include video ID in file names</string>
+    <string name="revanced_offline_eta">ETA</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"No downloaded videos yet"</string>
     <string name="revanced_offline_library_no_results">"No downloads match your search"</string>
@@ -2567,8 +2569,8 @@ No margins on top and bottom of player"</string>
     <string name="revanced_offline_notification_channel_downloads">"Video downloads"</string>
     <string name="revanced_offline_notification_channel_playback">"Offline playback"</string>
     <string name="revanced_offline_pause">"Pause"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
+    <string name="revanced_offline_picker_audio_m4a" translatable="false">M4A</string>
+    <string name="revanced_offline_picker_audio_opus" translatable="false">Opus</string>
     <string name="revanced_offline_picker_audio_section">Audio only</string>
     <string name="revanced_offline_picker_av1_hint">"Smaller file"</string>
     <string name="revanced_offline_picker_av1_unplayable">"can\'t play on this device"</string>
@@ -2591,7 +2593,7 @@ Audio is saved to <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_player_fullscreen">Fullscreen</string>
     <string name="revanced_offline_player_repeat">Always repeat</string>
     <string name="revanced_offline_player_repeat_pause">Always repeat, then pause</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
+    <string name="revanced_offline_player_seek_hint" translatable="false">%1$+ds</string>
     <string name="revanced_offline_player_speed">Playback speed</string>
     <string name="revanced_offline_player_speed_normal">Normal</string>
     <string name="revanced_offline_player_speed_unsupported">This download cannot play at <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2646,7 +2648,7 @@ Audio is saved to <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_subtitles_middle">Middle</string>
     <string name="revanced_offline_subtitles_none">No subtitles to download</string>
     <string name="revanced_offline_subtitles_off">Off</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
+    <string name="revanced_offline_subtitles_percentage" translatable="false"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Position</string>
     <string name="revanced_offline_subtitles_preparing">Saving subtitles (auto-translation may take about a minute)…</string>
     <string name="revanced_offline_subtitles_preview">Subtitle appearance preview</string>
@@ -2958,7 +2960,7 @@ Audio is saved to <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_vot_dialog_title">"Voice over translation"</string>
     <string name="revanced_vot_enabled_title">"Enable voice-over translation"</string>
     <string name="revanced_vot_export_api_key_warning">"Your settings contain an OpenRouter API key\n\nYour API key should never be shared. Anyone with access to it can use your OpenRouter credits"</string>
-    <string name="revanced_vot_google_redirect_message">"Google Translate redirected the request (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX stopped the translation to avoid sending the text to another address."</string>
+    <string name="revanced_vot_google_redirect_message">"Google Translate redirected the request (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX stopped the translation to avoid sending the text to another address"</string>
     <string name="revanced_vot_http_error_message">"The translation service returned HTTP error <xliff:g id="arg1">%1$s</xliff:g>. Your IP address has likely been rate-limited for up to 24 hours\n\nTo continue using translations, switch to a different translation provider in settings or use a VPN"</string>
     <string name="revanced_vot_http_error_title">"Translation unavailable"</string>
     <string name="revanced_vot_live_voices_unavailable">"Live voices unavailable, using standard"</string>

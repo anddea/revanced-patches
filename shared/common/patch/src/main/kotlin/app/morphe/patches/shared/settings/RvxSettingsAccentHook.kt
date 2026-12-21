@@ -12,7 +12,7 @@ import app.reseam.patch.types.NewField
 
 private const val COLORS = "Lapp/reseam/runtime/ui/Colors;"
 
-internal fun installRvxSettingsAccent(music: Boolean) {
+internal fun installRvxSettingsAccent() {
     val ui = klass("app.reseam.runtime.ui.Ui")
     val fieldName = "patch_rvxColors"
     ui.classDef.addField(NewField(fieldName, COLORS, AccessFlags.PUBLIC.toUInt()))
@@ -28,7 +28,7 @@ internal fun installRvxSettingsAccent(music: Boolean) {
     // so pickers and dialogs inherit the selected settings colors too.
     klass("app.reseam.runtime.ReseamBundle").method("ui").after {
         val settingsUi = result
-        val custom = RvxSettingsAccent.palette(thisObject, settingsUi, bool(music))
+        val custom = RvxSettingsAccent.palette(thisObject, settingsUi)
         whenNotNull(custom) {
             settingsUi.set(colors, newInstance(COLORS, "(Lorg/json/JSONObject;)V", custom))
         }

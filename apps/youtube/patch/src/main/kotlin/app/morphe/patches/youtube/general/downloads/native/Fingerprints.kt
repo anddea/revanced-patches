@@ -698,15 +698,6 @@ internal val DownloadTransferStreamsFingerprint = method("DownloadTransferStream
     strings("Stream pair could not be found.")
 }
 
-internal val DownloadTransferStreamsFingerprintMatch0 = DownloadTransferStreamsFingerprint.point {
-    invoke(Opcode.INVOKE_INTERFACE) { paramCount(3) }
-    where { methodRef?.parameterTypes?.all { typeMatches(it, "L") } == true }
-    then { opcode(Opcode.MOVE_RESULT_OBJECT) }
-}.previous {
-    invoke(Opcode.INVOKE_INTERFACE) { paramCount(3) }
-    where { methodRef?.parameterTypes?.all { typeMatches(it, "L") } == true }
-}
-
 internal val DownloadTransferStreamsFingerprintMatch2 = DownloadTransferStreamsFingerprint.point {
     invoke(Opcode.INVOKE_INTERFACE) { paramCount(3) }
     where { methodRef?.parameterTypes?.all { typeMatches(it, "L") } == true }

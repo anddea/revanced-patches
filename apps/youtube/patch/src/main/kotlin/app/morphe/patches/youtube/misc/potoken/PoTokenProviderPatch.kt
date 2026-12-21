@@ -7,6 +7,8 @@
 
 package app.morphe.patches.youtube.misc.potoken
 
+import app.morphe.extension.shared.settings.YouTubeSharedSettings
+import app.morphe.patches.shared.misc.potoken.poTokenEnabledByDefault
 import app.morphe.patches.shared.misc.potoken.poTokenProviderPatch
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.utils.extension.sharedExtensionPatch
@@ -32,6 +34,7 @@ val poTokenProviderPatch = poTokenProviderPatch(
         settings(youtubeSettings) { rows.sections() }
     },
     executeBlock = {
+        rows.show(YouTubeSharedSettings.potokenProvider.copy(default = poTokenEnabledByDefault))
         rows.addPreference(
             arrayOf(
                 "SETTINGS: POTOKEN_PROVIDER"

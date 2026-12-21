@@ -24,6 +24,14 @@ public class OfflineFileNamesTest {
     private static final String ID = "abc12345678";
 
     @Test
+    public void prefixesChannelWhenAvailable() {
+        assertEquals("A_B - Song [abc12345678]", OfflineFileNames.baseName("A/B", "Song", ID, true));
+        assertEquals("Band - Song", OfflineFileNames.baseName("Band", "Song", ID, false));
+        assertEquals("Song [abc12345678]", OfflineFileNames.baseName("  ", "Song", ID, true));
+        assertTrue(OfflineFileNames.baseName("界".repeat(100), "Song", ID, true).endsWith(" - Song [abc12345678]"));
+    }
+
+    @Test
     public void theVideoIdIsPartOfTheNameUnlessTheSettingLeavesItOut() {
         assertEquals("Song [abc12345678]", OfflineFileNames.baseName("Song", ID, true));
         assertEquals("Song", OfflineFileNames.baseName("Song", ID, false));

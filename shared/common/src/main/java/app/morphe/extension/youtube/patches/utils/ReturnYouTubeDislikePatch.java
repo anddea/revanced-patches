@@ -77,7 +77,6 @@ import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.patches.components.ActionButtonsFilter;
-import app.morphe.extension.youtube.patches.components.ActionButtonsFilter.ActionButton;
 import app.morphe.extension.youtube.returnyoutubedislike.ReturnYouTubeDislike;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.VideoInformation;
@@ -474,7 +473,7 @@ public class ReturnYouTubeDislikePatch {
                 || app.morphe.extension.youtube.patches.RestoreOldVideoActionBarPatch.usesClassicLayout()
                 // Segmented/old layouts already receive the count through onLithoTextLoaded().
                 || (segmentedVideoData != null && segmentedVideoData == currentVideoData)
-                || ActionButtonsFilter.hasCurrentVideoActionButton(ActionButton.LIKE_DISLIKE);
+                || ActionButtonsFilter.hasSegmentedLikeDislikeButton();
     }
 
     /**

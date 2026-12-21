@@ -34,7 +34,7 @@ import app.morphe.patches.youtube.utils.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.utils.proto.hookElement
 import app.morphe.patches.youtube.utils.settings.settingsPatch
 import app.morphe.patches.youtube.video.format.videoFormatPatch
-import app.morphe.patches.youtube.video.playback.DeviceDimensionsModelConstructorFingerprint
+import app.morphe.patches.shared.methodFromToString
 import app.reseam.patch.ClassTarget
 import app.reseam.patch.CodeScope
 import app.reseam.patch.MethodTarget
@@ -55,7 +55,6 @@ import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.patch
 import app.reseam.patch.point
-import app.reseam.patch.redirectTo
 import app.reseam.patch.replace
 
 /**
@@ -247,6 +246,8 @@ internal val nativeDownloadsPatch = patch {
         val formatField = FormatStreamModelToStringFingerprintMatch5.field("formatField")
         classTarget("FormatStreamModelToStringFingerprint class") { FormatStreamModelToStringFingerprint.method.classDef }.apply {
             classDef.addInterface(InAppDownloadsPatch.FormatStreamInterface.descriptor)
+            val xtags = FormatStreamModelToStringFingerprint.methodFromToString("xtags=")
+            addMethod("patch_getXtags", "()Ljava/lang/String;") { returnValue(thisObject.call(xtags)) }
             addMethod("patch_getFormat", "()Ljava/lang/Object;") { returnValue(thisObject.field(formatField)) }
         }
 
@@ -273,31 +274,15 @@ internal val nativeDownloadsPatch = patch {
         }
 
         val videoStreamType = DownloadTransferStreamsFingerprintMatch2.instruction.let { it.methodRef!!.parameterTypes.first() }
-        DownloadTransferStreamsFingerprintMatch2.captureArgumentAs("videoStream", 1).before {
+        DownloadTransferStreamsFingerprintMatch2.captureArgumentAs("videoStream", 1).captureArgumentAs("audioStream", 2).before {
             // The height of the quality and the streaming data.
             val videoStream = InAppDownloadsPatch.selectDownloadVideoStream(capture("videoStream"), param(0), param(4))
             capture("videoStream").assign(videoStream.cast(videoStreamType))
-        }
 
-        // Pick the streams through the extension, which raises the video decoder sizes
-        // the stream selection checks while it picks them.
-        // The selector is an interface, which gets a default method that calls the selection.
-        val offlineStreamSelector = DownloadTransferStreamsFingerprintMatch0.callee("offlineStreamSelector")
-        classTarget("offline stream selector") { offlineStreamSelector.method.classDef }.addPatchInterface(
-            InAppDownloadsPatch.OfflineStreamSelector.descriptor,
-            "patch_selectStreams",
-            "(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
-            offlineStreamSelector,
-        )
-        DownloadTransferStreamsFingerprintMatch0.redirectTo(InAppDownloadsPatch.selectDownloadStreams)
-
-        // Keep the streams up to 1080p in the stream selection of a download,
-        // even if the hardware video decoder lists a smaller size.
-        // Spoof device dimensions hooks the same constructor after the super call too,
-        // so the hooks stay whole in either patch order.
-        DeviceDimensionsModelConstructorFingerprint.point { invokeDirect { name("<init>") } }.after {
-            param(1).assign(InAppDownloadsPatch.getVideoDecoderMaxSize(param(1)))
-            param(3).assign(InAppDownloadsPatch.getVideoDecoderMaxSize(param(3)))
+            val audioStream = InAppDownloadsPatch.selectTransferAudio(
+                capture("audioStream"), capture("videoStream"), param(4), param(3),
+            )
+            capture("audioStream").assign(audioStream.cast(videoStreamType))
         }
 
         // Commands run by the extension have no interaction logger, which saving a video

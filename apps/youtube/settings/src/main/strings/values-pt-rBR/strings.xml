@@ -87,8 +87,8 @@ Toque e segure para trocar o tipo de informação adicionada"</string>
     <string name="change_form_factor">Fator de forma do layout</string>
     <string name="change_form_factor_automotive">Automotivo</string>
     <string name="change_form_factor_default">Padrão</string>
-    <string name="change_form_factor_large">Tableta</string>
-    <string name="change_form_factor_large_width_dp">Tableta (Min 600 dp)</string>
+    <string name="change_form_factor_large">Tablet</string>
+    <string name="change_form_factor_large_width_dp">Tablet (Min 600 dp)</string>
     <string name="change_form_factor_small">Telefone</string>
     <string name="change_form_factor_small_width_dp">Telefone (Max 480 dp)</string>
     <string name="change_form_factor_unknown">Desconhecido</string>
@@ -121,9 +121,9 @@ Toque e segure para trocar o tipo de informação adicionada"</string>
     <string name="change_start_page_music">Música</string>
     <string name="change_start_page_news">Notícias</string>
     <string name="change_start_page_notifications">Notificações</string>
-    <string name="change_start_page_playlists">Lista de reprodução</string>
+    <string name="change_start_page_playlists">Playlists</string>
     <string name="change_start_page_search">Procurar</string>
-    <string name="change_start_page_shopping">Compras</string>
+    <string name="change_start_page_shopping">Shopping</string>
     <string name="change_start_page_shorts">Shorts</string>
     <string name="change_start_page_sports">Esportes</string>
     <string name="change_start_page_subscriptions">Inscrições</string>
@@ -1865,7 +1865,7 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="miniplayer_type_modern_4">Moderno 4</string>
     <string name="miniplayer_type_modern_5">Moderno 5</string>
     <string name="miniplayer_type_phone">Telefone</string>
-    <string name="miniplayer_type_tablet">Tableta</string>
+    <string name="miniplayer_type_tablet">Tablet</string>
     <string name="miniplayer_width_dip">Tamanho padrão</string>
     <string name="miniplayer_width_dip_summary">Defina o tamanho inicial na tela, em pixels</string>
     <string name="native_downloads">"Downloads nativos"</string>
@@ -1915,9 +1915,9 @@ O Miniplayer pode ser arrastado para fora da tela para a esquerda ou direita"</s
     <string name="offline_codec_vp9">Vídeo Vp9</string>
     <string name="offline_codec_vp9_summary_off">As qualidades do VP9 estão ocultas</string>
     <string name="offline_codec_vp9_summary_on">São oferecidas qualidades VP9 (WebM)</string>
-    <string name="offline_file_name_video_id">Inclua o ID do vídeo nos nomes dos arquivos</string>
-    <string name="offline_file_name_video_id_summary_off">"Os arquivos são nomeados como Título. Um número é adicionado quando esse nome já está em uso"</string>
-    <string name="offline_file_name_video_id_summary_on">"Os arquivos são nomeados como Título [videoId]"</string>
+    <string name="offline_file_name_video_id">Incluir o ID do vídeo nos nomes dos arquivos</string>
+    <string name="offline_file_name_video_id_summary_off">"Os nomes dos arquivos seguem o formato Canal - Título. Se o nome já estiver em uso, um número será adicionado"</string>
+    <string name="offline_file_name_video_id_summary_on">"Os nomes dos arquivos seguem o formato Canal - Título [videoId]"</string>
     <string name="offline_library_sort">"Título"</string>
     <string name="offline_max_height">Qualidade superior</string>
     <string name="offline_min_height">Qualidade mais baixa</string>
@@ -2540,9 +2540,6 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_error_forbidden">"O servidor de vídeo recusou o download"</string>
     <string name="revanced_offline_error_space">"Espaço livre insuficiente, <xliff:g id="arg1">%1$s</xliff:g> necessário"</string>
     <string name="revanced_offline_error_time_limit">"O limite de tempo para downloads em segundo plano do Android \' foi atingido"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"Os arquivos são nomeados como Título. Um número é adicionado quando esse nome já está em uso"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Os arquivos são nomeados como Título [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Inclua o ID do vídeo nos nomes dos arquivos</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Nenhum vídeo baixado ainda"</string>
     <string name="revanced_offline_library_no_results">"Nenhum download corresponde à sua pesquisa"</string>
@@ -2563,8 +2560,6 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_notification_channel_downloads">"Downloads de vídeo"</string>
     <string name="revanced_offline_notification_channel_playback">"Reprodução offline"</string>
     <string name="revanced_offline_pause">"Pausa"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Somente áudio</string>
     <string name="revanced_offline_picker_av1_hint">"Arquivo menor"</string>
     <string name="revanced_offline_picker_av1_unplayable">"Não \' consigo reproduzir neste dispositivo"</string>
@@ -2587,7 +2582,6 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_player_fullscreen">Tela cheia</string>
     <string name="revanced_offline_player_repeat">Sempre repita</string>
     <string name="revanced_offline_player_repeat_pause">Repita sempre, depois pausa</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">Velocidade de reprodução</string>
     <string name="revanced_offline_player_speed_normal">Normal</string>
     <string name="revanced_offline_player_speed_unsupported">Este download não pode ser reproduzido em <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2642,7 +2636,6 @@ Pergunte sobre este Video</string>
     <string name="revanced_offline_subtitles_middle">Meio</string>
     <string name="revanced_offline_subtitles_none">Não há subtítulos para download</string>
     <string name="revanced_offline_subtitles_off">Desligado</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Posição</string>
     <string name="revanced_offline_subtitles_preparing">Salvando legendas (a tradução automática pode levar cerca de um minuto)…</string>
     <string name="revanced_offline_subtitles_preview">Subtítulo: Aparição Previsão</string>
@@ -2961,7 +2954,7 @@ Entre os clientes JavaScript, o cliente recomendado é TV Simples"</string>
     <string name="revanced_vot_dialog_title">"Tradução por voz"</string>
     <string name="revanced_vot_enabled_title">"Tradução por voz"</string>
     <string name="revanced_vot_export_api_key_warning">"Suas configurações contêm uma chave de API OpenRouter\n\nSua chave de API nunca deve ser compartilhada. Qualquer pessoa com acesso a ela pode usar seus créditos OpenRouter"</string>
-    <string name="revanced_vot_google_redirect_message">"O Google Tradutor redirecionou a solicitação (HTTP <xliff:g id="arg1">%1$s</xliff:g>). O RVX interrompeu a tradução para evitar o envio do texto a outro endereço."</string>
+    <string name="revanced_vot_google_redirect_message">"O Google Tradutor redirecionou a solicitação (HTTP <xliff:g id="arg1">%1$s</xliff:g>). O RVX interrompeu a tradução para evitar o envio do texto a outro endereço"</string>
     <string name="revanced_vot_http_error_message">"O serviço de tradução retornou um erro HTTP <xliff:g id="arg1">%1$s</xliff:g>. Seu endereço IP provavelmente foi limitado por até 24 horas\n\nPara continuar usando as traduções, altere para um provedor de tradução diferente nas configurações ou use uma VPN"</string>
     <string name="revanced_vot_http_error_title">"Tradução não disponível"</string>
     <string name="revanced_vot_live_voices_unavailable">"revanced_vot_live_voices_unavailable"</string>
@@ -3648,7 +3641,7 @@ O fluxo de áudio é encaminhado por meio do worker.m</string>
     <string name="vot_auto_translate_summary">A tradução pelo Yandex é iniciada automaticamente para cada vídeo</string>
     <string name="vot_auto_translate_summary_off">"Toque no botão de tradução para iniciar a tradução pelo Yandex"</string>
     <string name="vot_auto_translate_summary_on">"A tradução pelo Yandex é iniciada automaticamente para cada vídeo"</string>
-    <string name="vot_credits">Créditos</string>
+    <string name="vot_credits">créditos</string>
     <string name="vot_credits_summary">Implementação do Yandex VOT por anddea, COOLak, Jav1x e sashade8-ship-it. Baseado em ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">Tradução por voz</string>
     <string name="vot_enabled_summary">A tradução por voz do Yandex está ativada</string>
@@ -3694,5 +3687,5 @@ O fluxo de áudio é encaminhado por meio do worker.m</string>
     <string name="yandex_transcribe_subtitles">Transcrição do Yandex</string>
     <string name="yandex_transcribe_subtitles_language">Idioma do Yandex</string>
     <string name="yandex_transcribe_subtitles_language_summary">"O Yandex pode transcrever vídeos de qualquer idioma, mas a saída está disponível apenas em inglês (en), russo (ru) e cazaque (kk). Se você inserir qualquer outro código de idioma ou usar \'app\' (que significa o idioma padrão do aplicativo), o Gemini será solicitado a traduzir (é necessária uma chave de API)"</string>
-    <string name="yandex_transcribe_subtitles_summary">Use a transcrição Yandex em vez de Gemini. Yandex é mais rápido e mais confiável. É necessário a chave n.o API</string>
+    <string name="yandex_transcribe_subtitles_summary">Use Yandex transcription instead of Gemini. Yandex is faster and more reliable. No API key is required</string>
 </resources>

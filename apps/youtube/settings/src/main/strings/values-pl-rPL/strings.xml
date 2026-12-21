@@ -17,7 +17,7 @@
     <string name="aislist_hidden_day">Ukryte filmy, ostatnie 24 godziny</string>
     <string name="aislist_hide_count_home">Aislist ukryj liczbę stron domowych</string>
     <string name="aislist_hide_count_search">Aislist ukryj liczbę wyszukiwań</string>
-    <string name="aislist_hides24h">Szydło 24h</string>
+    <string name="aislist_hides24h">Aislist hides24h</string>
     <string name="aislist_last_fetch_ms">Ostatnie pobranie listy Aislist</string>
     <string name="aislist_submit_flyout_menu">Dodaj opcję zgłoszenia do menu filmu</string>
     <string name="aislist_submit_flyout_menu_summary">Dodaje do menu filmu opcję zgłoszenia kanału do AiSList</string>
@@ -441,6 +441,8 @@ Notki:
     <string name="double_back_to_close_timeout">Podwójny powrót, aby zamknąć limit czasu</string>
     <string name="double_tap_seek_backward">Kliknij dwukrotnie, aby przewinąć do tyłu</string>
     <string name="double_tap_seek_forward">Kliknij dwukrotnie, aby przewinąć do przodu</string>
+    <string name="download_audio_language">Preferowany język dźwięku w przypadku pobieranych materiałów</string>
+    <string name="download_audio_language_summary">Wprowadź kod języka, np. en lub es. Pozostaw puste, aby użyć ścieżki domyślnej</string>
     <string name="download_force4k">Wymuś dostępność pobierania w 4K</string>
     <string name="download_force4k_summary">Umożliwia pobieranie w jakości 1440p i 4K, nawet jeśli YouTube uzna, że to urządzenie nie jest w stanie ich odtworzyć</string>
     <string name="dual_captions_enabled">Napisy dwujęzyczne</string>
@@ -798,10 +800,10 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
     <string name="hide_comments_emoji_and_timestamp_buttons_summary">Ukryte</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_off">"Widoczne"</string>
     <string name="hide_comments_emoji_and_timestamp_buttons_summary_on">"Ukryte"</string>
-    <string name="hide_comments_gifs_and_images">Ukryj GIF-y i obrazy w komentarzach</string>
-    <string name="hide_comments_gifs_and_images_summary">GIF-y i obrazy w komentarzach i odpowiedziach są ukryte</string>
-    <string name="hide_comments_gifs_and_images_summary_off">GIF-y i obrazy w komentarzach i odpowiedziach są widoczne</string>
-    <string name="hide_comments_gifs_and_images_summary_on">GIF-y i obrazy w komentarzach i odpowiedziach są ukryte</string>
+    <string name="hide_comments_gifs_and_images">Ukrywaj pliki GIF i obrazy w komentarzach</string>
+    <string name="hide_comments_gifs_and_images_summary">Pliki GIF oraz obrazy w komentarzach i odpowiedziach są ukryte</string>
+    <string name="hide_comments_gifs_and_images_summary_off">W komentarzach i odpowiedziach wyświetlane są pliki GIF oraz obrazy</string>
+    <string name="hide_comments_gifs_and_images_summary_on">Pliki GIF oraz obrazy w komentarzach i odpowiedziach są ukryte</string>
     <string name="hide_comments_highlighted_search_links">Najciekawsze wyniki wyszukiwania (linki)</string>
     <string name="hide_comments_highlighted_search_links_summary">"Ukryte
 
@@ -1925,9 +1927,9 @@ Miniodtwarzacz można przeciągnąć poza ekran w lewo lub prawo"</string>
     <string name="offline_codec_vp9">Wideo VP9</string>
     <string name="offline_codec_vp9_summary_off">VP9 jest ukryte</string>
     <string name="offline_codec_vp9_summary_on">VP9 jest widoczne</string>
-    <string name="offline_file_name_video_id">Uwzględnij identyfikator wideo w nazwach plików</string>
-    <string name="offline_file_name_video_id_summary_off">"Pliki mają nazwy takie jak tytuł. Po wybraniu tej nazwy dodawana jest liczba"</string>
-    <string name="offline_file_name_video_id_summary_on">"Pliki mają nazwy takie jak Tytuł [identyfikator wideo]"</string>
+    <string name="offline_file_name_video_id">Uwzględnij identyfikator filmu w nazwach plików</string>
+    <string name="offline_file_name_video_id_summary_off">"Nazwy plików mają format Kanał - Tytuł. Jeśli nazwa jest już zajęta, na końcu dodawany jest numer"</string>
+    <string name="offline_file_name_video_id_summary_on">"Nazwy plików mają format Kanał - Tytuł [videoId]"</string>
     <string name="offline_library_sort">Tytuł</string>
     <string name="offline_max_height">Najwyższa jakość</string>
     <string name="offline_min_height">Najniższa jakość</string>
@@ -1940,6 +1942,8 @@ Miniodtwarzacz można przeciągnąć poza ekran w lewo lub prawo"</string>
     <string name="offline_show_format_ids_summary_on">Selektor jakości pokazuje identyfikator formatu każdego strumienia</string>
     <string name="offline_show_option_icons">Pokaż ikony opcji pobierania</string>
     <string name="offline_show_option_icons_summary">Pokaż ikony obok opcji wbudowanego programu do pobierania: napisy, SponsorBlock, język ścieżki dźwiękowej i narracja</string>
+    <string name="offline_speed_limit">Limit prędkości pobierania (KB/s)</string>
+    <string name="offline_speed_limit_summary">Dotyczy aktywnych pobierań. Wpisz 0, aby uzyskać nieograniczoną prędkość</string>
     <string name="offline_sponsorblock_include">Uwzględnij SponsorBlock</string>
     <string name="offline_subtitles_format">Format napisów</string>
     <string name="offline_subtitles_include">Dołącz napisy</string>
@@ -2443,7 +2447,7 @@ Informacje:
     <string name="revanced_offline_audio_aac_title">Dźwięk M4A</string>
     <string name="revanced_offline_audio_folder_summary">Folder wewnątrz Muzyki dla pobranego pliku audio</string>
     <string name="revanced_offline_audio_folder_title">Folder audio</string>
-    <string name="revanced_offline_audio_label"><xliff:g id="arg1">%1$s</xliff:g> dźwięk</string>
+    <string name="revanced_offline_audio_label"><xliff:g id="arg1">%1$s</xliff:g> audio</string>
     <string name="revanced_offline_audio_opus_summary_off">Pliki do pobrania Opus zawierające tylko dźwięk są ukryte</string>
     <string name="revanced_offline_audio_opus_summary_on">Pliki do pobrania Opus zawierające tylko dźwięk są widoczne</string>
     <string name="revanced_offline_audio_opus_title">Dźwięk Opus</string>
@@ -2523,9 +2527,7 @@ Informacje:
     <string name="revanced_offline_error_forbidden">"Serwer wideo odmówił pobrania"</string>
     <string name="revanced_offline_error_space">"Za mało wolnego miejsca, <xliff:g id="arg1">%1$s</xliff:g> wymagane"</string>
     <string name="revanced_offline_error_time_limit">"Osiągnięto \' limit czasu pobierania w tle na Androidzie"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"Pliki mają nazwy takie jak tytuł. Po wybraniu tej nazwy dodawana jest liczba"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Pliki mają nazwy takie jak Tytuł [identyfikator wideo]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Uwzględnij identyfikator wideo w nazwach plików</string>
+    <string name="revanced_offline_eta">ETA</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Nie ma jeszcze pobranych filmów"</string>
     <string name="revanced_offline_library_no_results">"Brak plików do pobrania odpowiadających twojemu wyszukiwaniu"</string>
@@ -2546,8 +2548,6 @@ Informacje:
     <string name="revanced_offline_notification_channel_downloads">"Pobieranie filmów"</string>
     <string name="revanced_offline_notification_channel_playback">"Odtwarzanie offline"</string>
     <string name="revanced_offline_pause">"Pauza"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Tylko dźwięk</string>
     <string name="revanced_offline_picker_av1_hint">"Mniejszy plik"</string>
     <string name="revanced_offline_picker_av1_unplayable">"nie \' może grać na tym urządzeniu"</string>
@@ -2570,7 +2570,6 @@ Dźwięk jest zapisywany <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_player_fullscreen">Pełny ekran</string>
     <string name="revanced_offline_player_repeat">Zawsze powtarzaj</string>
     <string name="revanced_offline_player_repeat_pause">Zawsze powtarzaj, a następnie pauzuj</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">Szybkość odtwarzania</string>
     <string name="revanced_offline_player_speed_normal">Normalna</string>
     <string name="revanced_offline_player_speed_unsupported">Tego pobrania nie można odtworzyć w <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2625,7 +2624,6 @@ Dźwięk jest zapisywany <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_subtitles_middle">Środek</string>
     <string name="revanced_offline_subtitles_none">Brak napisów do pobrania</string>
     <string name="revanced_offline_subtitles_off">Wyłączony</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> - <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Pozycja</string>
     <string name="revanced_offline_subtitles_preparing">Zapisywanie napisów (automatyczne tłumaczenie może potrwać około minuty)…</string>
     <string name="revanced_offline_subtitles_preview">Podgląd wyglądu napisów</string>
@@ -2936,7 +2934,7 @@ Dźwięk jest zapisywany <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_vot_dialog_title">"Tłumaczenie głosowe"</string>
     <string name="revanced_vot_enabled_title">"Tłumaczenie głosowe"</string>
     <string name="revanced_vot_export_api_key_warning">"Twoje ustawienia zawierają klucz API OpenRouter\n\n​Nigdy nie udostępniaj swojego klucza API. Każdy, kto ma do niego dostęp, może wykorzystać Twoje środki na OpenRouterze"</string>
-    <string name="revanced_vot_google_redirect_message">"Tłumacz Google przekierował żądanie (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX przerwał tłumaczenie, aby nie wysłać tekstu na inny adres."</string>
+    <string name="revanced_vot_google_redirect_message">"Tłumacz Google przekierował żądanie (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX przerwał tłumaczenie, aby nie wysłać tekstu na inny adres"</string>
     <string name="revanced_vot_http_error_message">"Usługa tłumaczenia zwróciła błąd HTTP <xliff:g id="arg1">%1$s</xliff:g>. Prawdopodobnie nałożono limit na Twój adres IP na maksymalnie 24 godziny\n\n​Aby kontynuować korzystanie z tłumaczeń, zmień dostawcę w ustawieniach lub użyj VPN"</string>
     <string name="revanced_vot_http_error_title">"Tłumaczenie niedostępne"</string>
     <string name="revanced_vot_live_voices_unavailable">"Głosy na żywo niedostępne, przy użyciu standardu"</string>
@@ -3616,7 +3614,7 @@ Wymagana jest autoryzacja, aby poprosić o tłumaczenie z żywym głosem w przyp
     <string name="vot_auto_translate_summary">Tłumaczenie Yandex uruchamia się automatycznie dla każdego filmu</string>
     <string name="vot_auto_translate_summary_off">"Kliknij przycisk tłumaczenia, aby rozpocząć tłumaczenie Yandex"</string>
     <string name="vot_auto_translate_summary_on">"Tłumaczenie Yandex uruchamia się automatycznie dla każdego filmu"</string>
-    <string name="vot_credits">Twórcy</string>
+    <string name="vot_credits">Kredyt</string>
     <string name="vot_credits_summary">Implementacja Yandex VOT przez anddea, COOLak, Jav1x i sashade8-ship-it. Na podstawie ilyhalight/tłumaczenie głosowe</string>
     <string name="vot_enabled">Tłumaczenie głosowe</string>
     <string name="vot_enabled_summary">Włączone</string>

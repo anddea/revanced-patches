@@ -15,7 +15,7 @@ import java.util.regex.Pattern;
 
 /**
  * File names of the built-in downloader. Every file of one download (video or audio, thumbnail,
- * subtitles, voice-over) shares one base name: the video title, with the video id behind it unless the
+ * subtitles, voice-over) shares one base name: channel and video title, with the video id behind it unless the
  * setting leaves it out.
  */
 final class OfflineFileNames {
@@ -30,6 +30,14 @@ final class OfflineFileNames {
     private static final String FALLBACK_TITLE = "video";
 
     private OfflineFileNames() {
+    }
+
+    static String baseName(String channel, String title, String videoId, boolean includeVideoId) {
+        if (channel == null || channel.isBlank()) return baseName(title, videoId, includeVideoId);
+
+        // Reserve at least half the filename budget for the title before adding the ID.
+        String prefix = truncate(cleanTitle(channel), MAX_TITLE_CHARACTERS / 2 - 3, MAX_TITLE_BYTES / 2 - 3).trim();
+        return baseName(prefix + " - " + cleanTitle(title), videoId, includeVideoId);
     }
 
     /**

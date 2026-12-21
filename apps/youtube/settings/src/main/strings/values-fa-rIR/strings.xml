@@ -51,10 +51,10 @@
 برای تغییر نوع اطلاعات اضافه شده، ضربه بزنید و نگه دارید"</string>
     <string name="append_time_stamp_information_summary_off">"اطلاعات به تایم استیمپ اضافه نمی شود"</string>
     <string name="append_time_stamp_information_summary_on">"اطلاعات به تایمتر اضافه می شود\n\nبرای تنظیم کیفیت ویدیو یا سرعت پخش کلیک کنید\nدو بار ضربه بزنید تا بین زمان گذشته و زمان باقی مانده تغییر کنید\nبرای تغییر نوع اطلاعات اضافه شده، ضربه بزنید و نگه دارید"</string>
-    <string name="append_time_stamp_information_type">نوع اطلاعات را اضافه کنید</string>
-    <string name="append_time_stamp_information_type_summary">اضافه کردن کیفیت ویدیو</string>
+    <string name="append_time_stamp_information_type">Append information type</string>
+    <string name="append_time_stamp_information_type_summary">Append video quality</string>
     <string name="append_time_stamp_information_type_summary_off">"سرعت پخش را اضافه کنید"</string>
-    <string name="append_time_stamp_information_type_summary_on">"اضافه کردن کیفیت ویدیو"</string>
+    <string name="append_time_stamp_information_type_summary_on">"Append video quality"</string>
     <string name="append_time_stamp_information_video_quality_menu_type">نوع مینو کیفیت ویدیو</string>
     <string name="append_time_stamp_information_video_quality_menu_type_summary">استفاده از دیالوگ سفارشی</string>
     <string name="append_time_stamp_information_video_quality_menu_type_summary_off">"منوی پر از سبک استفاده می شود"</string>
@@ -99,9 +99,9 @@
     <string name="change_player_flyout_menu_toggle_summary_off">"استفاده از سوئیچ توگلر"</string>
     <string name="change_player_flyout_menu_toggle_summary_on">"از تگ های متن استفاده می شود"</string>
     <string name="change_server_side_snack_bar_background">پس زمینه ی نوار میان وعده های طرف سرور را تغییر دهید</string>
-    <string name="change_server_side_snack_bar_background_summary">رنگ پس زمینه ی میان وعده های طرف سرور تغییر کرده</string>
+    <string name="change_server_side_snack_bar_background_summary">Background color of the server-side snackbar has changed</string>
     <string name="change_server_side_snack_bar_background_summary_off">"رنگ پس زمینه ی میان وعده های طرف سرور تغییر نکرده"</string>
-    <string name="change_server_side_snack_bar_background_summary_on">"رنگ پس زمینه ی میان وعده های طرف سرور تغییر کرده"</string>
+    <string name="change_server_side_snack_bar_background_summary_on">"Background color of the server-side snackbar has changed"</string>
     <string name="change_share_sheet">تغییر شیتی سهام</string>
     <string name="change_share_sheet_summary">استفاده از ورق سهام سیستم</string>
     <string name="change_share_sheet_summary_off">"استفاده از ورق سهام در اپلیکیشن"</string>
@@ -609,7 +609,7 @@
     <string name="gemini_transcribe_subtitles_font_size_summary">اندازه فونت زیرنویس های فیلم نقل شده برای پنهان کردن آن، روی جعبه زیرنویس فشار دهید یا برای کشیدن آن به موقعیت دیگری فشار دهید</string>
     <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG اجازهٔ اجرا در پس‌زمینه را ندارد\n\nراهنمای «برنامهٔ من را نکش» را برای تلفن خود دنبال کنید و دستورالعمل‌ها را برای نصب MicroG اعمال کنید\n\nاین کار برای کارکرد برنامه لازم است"</string>
     <string name="gms_core_dialog_open_website_text">"بازکردن وب‌سایت"</string>
-    <string name="gms_core_offline_account_login_error">"اگر اخیرا اطلاعات ورود حساب خود را تغییر دادید، پس از آن GmsCore را حذف و دوباره نصب کنید"</string>
+    <string name="gms_core_offline_account_login_error">"If you recently changed your account login details, then uninstall and reinstall GmsCore"</string>
     <string name="google_vot_auto_translate">ترجمه خودکار ویدیوها</string>
     <string name="google_vot_auto_translate_summary">Google ترجمه به طور خودکار برای هر ویدیو شروع می شود</string>
     <string name="google_vot_auto_translate_summary_off">"برای شروع ترجمه Google روی دکمه ترجمه کلیک کنید"</string>
@@ -1928,9 +1928,9 @@
     <string name="offline_codec_vp9">VP9 ویدیو</string>
     <string name="offline_codec_vp9_summary_off">VP9 ویژگی ها پنهان شده اند</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) ویژگی های ارائه شده</string>
-    <string name="offline_file_name_video_id">شامل کردن شناسه ویدیو در نام فایل</string>
-    <string name="offline_file_name_video_id_summary_off">"پرونده ها مثل عنوان نامگذاری شده اند. وقتی نام گرفته می شود یک شماره اضافه می شود"</string>
-    <string name="offline_file_name_video_id_summary_on">"فایل ها با نام عنوان [videoId]"</string>
+    <string name="offline_file_name_video_id">افزودن شناسهٔ ویدیو به نام فایل‌ها</string>
+    <string name="offline_file_name_video_id_summary_off">"قالب نام فایل به‌صورت کانال - عنوان است. اگر این نام قبلاً استفاده شده باشد، عددی به انتهای آن اضافه می‌شود"</string>
+    <string name="offline_file_name_video_id_summary_on">"قالب نام فایل به‌صورت کانال - عنوان [videoId] است"</string>
     <string name="offline_library_sort">عنوان</string>
     <string name="offline_max_height">بالاترین کیفیت</string>
     <string name="offline_min_height">کمترین کیفیت</string>
@@ -2527,9 +2527,6 @@
     <string name="revanced_offline_error_forbidden">"سرور ویدیو دانلود را رد کرد"</string>
     <string name="revanced_offline_error_space">"فضای خالی کافی نیست، <xliff:g id="arg1">%1$s</xliff:g> مورد نیاز است"</string>
     <string name="revanced_offline_error_time_limit">"حد زمان دانلود پس زمینه Android به دست آمده"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"پرونده ها مثل عنوان نامگذاری شده اند. وقتی نام گرفته می شود یک شماره اضافه می شود"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"فایل ها با نام عنوان [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">شامل کردن شناسه ویدیو در نام فایل</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"هنوز ویدیوهای دانلود نشده"</string>
     <string name="revanced_offline_library_no_results">"هیچ دانلودی با جستجو شما مطابقت ندارد"</string>
@@ -2550,8 +2547,6 @@
     <string name="revanced_offline_notification_channel_downloads">"دانلود ویدیو"</string>
     <string name="revanced_offline_notification_channel_playback">"پخش غیر آنلاین"</string>
     <string name="revanced_offline_pause">"مکث"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">فقط صدا</string>
     <string name="revanced_offline_picker_av1_hint">"فایل کوچک تر"</string>
     <string name="revanced_offline_picker_av1_unplayable">"نمیتونم روی این دستگاه بازی کنم"</string>
@@ -2574,7 +2569,6 @@
     <string name="revanced_offline_player_fullscreen">تمام‌صفحه</string>
     <string name="revanced_offline_player_repeat">همیشه تکرار کنید</string>
     <string name="revanced_offline_player_repeat_pause">همیشه تکرار کن، بعد توقف کن</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">سرعت پخش</string>
     <string name="revanced_offline_player_speed_normal">طبیعی</string>
     <string name="revanced_offline_player_speed_unsupported">این دانلود نمیتونه در شماره <xliff:g id="arg1">%1$s</xliff:g> پخش بشه</string>
@@ -2629,7 +2623,6 @@
     <string name="revanced_offline_subtitles_middle">وسط</string>
     <string name="revanced_offline_subtitles_none">هیچ زیرنویس برای دانلود نیست</string>
     <string name="revanced_offline_subtitles_off">خاموش</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">موقعیت</string>
     <string name="revanced_offline_subtitles_preparing">حفظ زیرنویس (ترجمهایی خودکار ممکن است حدود یک دقیقه طول بکشد)...</string>
     <string name="revanced_offline_subtitles_preview">پیش نمایش ظاهر زیرنویس</string>
@@ -2940,7 +2933,7 @@
     <string name="revanced_vot_dialog_title">"ترجمهٔ صوتی"</string>
     <string name="revanced_vot_enabled_title">"ترجمهٔ صوتی"</string>
     <string name="revanced_vot_export_api_key_warning">"تنظیمات شما شامل یک کلید API OpenRouter است\n\nهرگز نباید کلید API خود را به اشتراک بگذارید. هرکس به آن دسترسی داشته باشد می‌تواند از اعتبار OpenRouter شما استفاده کند"</string>
-    <string name="revanced_vot_google_redirect_message">"مترجم Google درخواست را تغییر مسیر داد (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX ترجمه را متوقف کرد تا متن به نشانی دیگری فرستاده نشود."</string>
+    <string name="revanced_vot_google_redirect_message">"مترجم Google درخواست را تغییر مسیر داد (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX ترجمه را متوقف کرد تا متن به نشانی دیگری فرستاده نشود"</string>
     <string name="revanced_vot_http_error_message">"سرویس ترجمه خطای HTTP <xliff:g id="arg1">%1$s</xliff:g> برگرداند. احتمالاً نشانی IP شما تا ۲۴ ساعت محدود شده است\n\nبرای ادامهٔ استفاده از ترجمه‌ها، در تنظیمات به ارائه‌دهندهٔ ترجمهٔ دیگری تغییر دهید یا از VPN استفاده کنید"</string>
     <string name="revanced_vot_http_error_title">"ترجمه در دسترس نیست"</string>
     <string name="revanced_vot_live_voices_unavailable">"صداهای زنده در دسترس نیست، با استفاده از استاندارد"</string>

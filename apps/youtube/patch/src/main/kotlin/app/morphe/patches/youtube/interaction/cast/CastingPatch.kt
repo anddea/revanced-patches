@@ -6,9 +6,7 @@ package app.morphe.patches.youtube.interaction.cast
 
 import app.morphe.extension.youtube.cast.bindings.CastMenuLounge
 import app.morphe.extension.youtube.patches.bindings.CastingPatch
-import app.morphe.extension.youtube.settings.PreferenceIcons
 import app.morphe.extension.youtube.settings.CastingSettings
-import app.morphe.extension.youtube.settings.YouTubeSettingsStrings
 import app.morphe.patches.shared.insertLiteralOverride
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.youtube.utils.auth.authHookPatch
@@ -40,8 +38,7 @@ val castingPatch = patch(YouTubePatchStrings.casting) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
     dependsOn(sharedExtensionPatch, settingsPatch, authHookPatch, fixProtoLibraryPatch)
     settings(youtubeSettings) {
-        val page = SettingsPage("revanced_cast_screen", YouTubeSettingsStrings.revancedCastScreenTitle, parent = YouTubeSettingsPages.player, order = 4, icon = PreferenceIcons.icon("revanced_cast_screen"), summary = YouTubeSettingsStrings.revancedCastScreenSummary)
-        listOf(section(page, *if (requireNotNull(manifest.versionName).substringBeforeLast('.').split('.').let { it[0].toInt() > 21 || it[0].toInt() == 21 && it[1].toInt() >= 23 }) {
+        listOf(section(YouTubeSettingsPages.castScreen, *if (requireNotNull(manifest.versionName).substringBeforeLast('.').split('.').let { it[0].toInt() > 21 || it[0].toInt() == 21 && it[1].toInt() >= 23 }) {
             arrayOf(CastingSettings.restoreOldBehavior, CastingSettings.adFreeCastMenu, CastingSettings.quality, CastingSettings.codecs)
         } else arrayOf(CastingSettings.restoreOldBehavior)))
     }

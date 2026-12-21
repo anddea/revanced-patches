@@ -5,9 +5,6 @@
  * https://github.com/anddea/revanced-patches
  *
  * Licensed under the GNU General Public License v3.0.
- * Modified by lavinhoque33, 2026-12-05.
- * Modified by lavinhoque33, 2026-11-05.
- * Written by lavinhoque33, 2026-10-31.
  */
 
 package app.morphe.extension.youtube.patches.general.offline;
@@ -15,23 +12,19 @@ package app.morphe.extension.youtube.patches.general.offline;
 import static app.morphe.extension.youtube.patches.general.offline.OfflineStrings.str;
 
 import android.app.Activity;
-import android.app.AlertDialog;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.ColorDrawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CheckBox;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import app.morphe.extension.shared.utils.Utils;
-import app.morphe.extension.youtube.utils.ThemeUtils;
 
-/** Compact picker controls; long language lists scroll in a separate, themed checkbox dialog. */
+/** Compact picker controls; long language lists scroll in a separate, themed checkbox sheet. */
 final class OfflineSubtitlePicker {
     private OfflineSubtitlePicker() {
     }
@@ -95,39 +88,36 @@ final class OfflineSubtitlePicker {
 
     private static void showLanguages(Activity activity, OfflineCaptions.Catalog catalog, boolean translated,
                                       int foreground, Runnable onChanged) {
-        LinearLayout rows = new LinearLayout(activity);
-        rows.setOrientation(LinearLayout.VERTICAL);
-        rows.addView(label(activity, str("revanced_offline_subtitles_cap", OfflineSubtitle.MAX_TRACKS), foreground));
+        List<OfflineCaptionChoices.Track> choices = new ArrayList<>();
         for (OfflineCaptionChoices.Track track : catalog.tracks) {
-            if (translated == track.translation().isEmpty()) continue;
-            CheckBox box = new CheckBox(activity);
-            box.setText(track.name());
-            box.setTextColor(foreground);
-            box.setButtonTintList(ColorStateList.valueOf(foreground));
-            box.setPadding(Utils.dipToPixels(16), Utils.dipToPixels(8), Utils.dipToPixels(16), Utils.dipToPixels(8));
-            box.setChecked(catalog.selected.contains(track.key()));
-            box.setOnClickListener(v -> {
-                if (!OfflineSubtitle.select(catalog.selected, track.key(), box.isChecked())) {
-                    box.setChecked(false);
-                    Utils.showToastShort(str("revanced_offline_subtitles_cap", OfflineSubtitle.MAX_TRACKS));
-                } else {
-                    catalog.remember();
-                    onChanged.run();
-                }
-            });
-            rows.addView(box);
+            if (translated != track.translation().isEmpty()) choices.add(track);
         }
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(rows);
-        AlertDialog dialog = Utils.getDialogBuilder(activity)
-                .setTitle(str(translated ? "revanced_offline_subtitles_translated"
-                        : "revanced_offline_subtitles_languages_title"))
-                .setView(scroll)
-                .setPositiveButton(android.R.string.ok, null)
-                .create();
-        dialog.show();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(ThemeUtils.getDialogBackgroundColor()));
+
+        String[] labels = new String[choices.size()];
+        boolean[] checked = new boolean[choices.size()];
+        for (int index = 0; index < labels.length; index++) {
+            labels[index] = choices.get(index).name();
+            checked[index] = catalog.selected.contains(choices.get(index).key());
         }
+
+        String cap = str("revanced_offline_subtitles_cap", OfflineSubtitle.MAX_TRACKS);
+        OfflineChecklistSheet.show(activity,
+                str(translated ? "revanced_offline_subtitles_translated"
+                        : "revanced_offline_subtitles_languages_title"),
+                cap, labels, checked, foreground,
+                (index, isChecked) -> toggleTrack(catalog, choices.get(index).key(), isChecked, cap, onChanged));
+    }
+
+    /** Applies a tap at once, so the Languages row counts it; a sixth track is refused with the cap. */
+    private static boolean toggleTrack(OfflineCaptions.Catalog catalog, String key, boolean checked, String cap,
+                                       Runnable onChanged) {
+        if (!OfflineSubtitle.select(catalog.selected, key, checked)) {
+            Utils.showToastShort(cap);
+            return false;
+        }
+
+        catalog.remember();
+        onChanged.run();
+        return true;
     }
 }

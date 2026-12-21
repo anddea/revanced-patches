@@ -91,6 +91,15 @@ message Format {
   optional DownloadAudioTrack audioTrack = 28;
 }
 
+message StreamTags {
+  repeated StreamTag tags = 1;
+}
+
+message StreamTag {
+  optional string key = 1;
+  optional string value = 2;
+}
+
 message PlayerConfig {
   optional AudioConfig audioConfig = 55405814;
   optional ExoPlayerConfig exoPlayerConfig = 57825011;

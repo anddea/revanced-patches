@@ -112,6 +112,11 @@ public class GmsCoreSupport {
         return context.getPackageManager().resolveService(intent, 0) != null;
     }
 
+    @app.reseam.runtime.Export
+    public static long castRequestFailed(Object client, long squaredMultiplier) {
+        return castRequests.failed(client, squaredMultiplier, PlayServicesProvider.usesGmsCore());
+    }
+
     /** Morphe #5844: make the stock provider follow the existing missing-service branch. */
     @app.reseam.runtime.Export
     public static android.content.pm.ServiceInfo filterCastProvider(android.content.pm.ServiceInfo service) {

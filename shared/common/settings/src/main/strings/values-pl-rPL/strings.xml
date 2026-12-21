@@ -72,7 +72,7 @@ Ograniczenia: nie dotyczy odpowiedzi w komentarzach"</string>
     <string name="glass_menus_opacity">Krycie przezroczystości</string>
     <string name="glass_menus_opacity_summary">Stopień, w jakim menu zakrywa rozmytą zawartość (0 to przezroczyste, 100 to nieprzezroczyste)</string>
     <string name="glass_menus_summary">Wyświetla menu i dolne arkusze w stylu matowej przezroczystości z rozmytą zawartością w tle. Rozmycie jest dostępne na Androidzie 12 i nowszych wersjach. Menu pozostają niemal nieprzezroczyste, gdy rozmycie jest niedostępne zarówno w systemie, jak i w aplikacji</string>
-    <string name="glass_menus_video_rate">Szybkość aktualizacji szkła wideo</string>
+    <string name="glass_menus_video_rate">Szybkość aktualizacji przezroczystości wideo</string>
     <string name="glass_menus_video_rate_battery_saver">Oszczędzanie baterii</string>
     <string name="glass_menus_video_rate_real_time">Czas rzeczywisty (wykorzystuje więcej baterii)</string>
     <string name="glass_menus_video_rate_smooth">Płynny</string>
@@ -278,6 +278,20 @@ Ustawić %2$s jako domyślnego klienta?"</string>
     <string name="revanced_spoof_video_streams_sign_in_mweb_toast_expired">"Logowanie w Mobile Web wygasło, spróbuj zalogować się w \'Mobile Web\' ponownie"</string>
     <string name="revanced_spoof_video_streams_sign_in_mweb_toast_signed_out">"Wylogowano z \"Mobile Web\""</string>
     <string name="revanced_spoof_video_streams_sign_in_mweb_toast_webview_missing">"\"Android System WebView\" jest niedostępny. Zainstaluj lub włącz go, aby się zalogować"</string>
+    <string name="revanced_spoof_video_streams_webview_dialog_ignore">Nie pokazuj ponownie</string>
+    <string name="revanced_spoof_video_streams_webview_dialog_message_missing">"Android Systeu Widok Sieciowy jest niedostępny
+
+Do odtwarzania wideo wymagany jest Android System Widok Sieciowy. Włącz go i zaktualizuj do najnowszej wersji
+
+Stuknij OK, aby otworzyć Android System Widok Sieciowy"</string>
+    <string name="revanced_spoof_video_streams_webview_dialog_message_outdated">" Widok Sieciowy jest nieaktualny (wersja %s)
+
+Odtwarzanie wideo może nie działać, dopóki składnik Android System Widok Sieciowy nie zostanie zaktualizowany do najnowszej wersji
+
+Stuknij „OK”, aby otworzyć Android System Widok Sieciowy"</string>
+    <string name="revanced_spoof_video_streams_webview_dialog_title">Android Systeu Widok Sieciowy</string>
+    <string name="revanced_spoof_video_streams_webview_toast_not_installed">Aplikacja Android System WebView nie jest zainstalowana
+Zainstaluj ją, aby naprawić odtwarzanie wideo</string>
     <string name="revanced_webview_cookies">"Pliki cookie"</string>
     <string name="revanced_webview_data_sync_id">"ID synchronizacji danych"</string>
     <string name="revanced_webview_toast_copy_success">"<xliff:g id="arg1">%1$s</xliff:g> skopiowane do schowka"</string>

@@ -118,6 +118,19 @@ object OfflineDownloadsSettings : SettingsGroup(YouTubeSettingsStrings) {
             key = "revanced_offline_max_height",
             takesEffect = TakesEffect.IMMEDIATELY,
         )
+    val downloadAudioLanguage by
+        text(
+            default = "",
+            key = "revanced_download_audio_language",
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
+    val offlineSpeedLimit by
+        number(
+            slider = Slider(0.0, 100000.0, 1.0),
+            default = 0.0,
+            key = "revanced_offline_speed_limit",
+            takesEffect = TakesEffect.IMMEDIATELY,
+        )
     val offlineVideoFolder by
         text(
             default = "RVX/Video",

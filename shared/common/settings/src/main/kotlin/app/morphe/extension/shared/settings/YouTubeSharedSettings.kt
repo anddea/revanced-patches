@@ -30,7 +30,7 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
         )
     val settingsAccentColor by
         color(
-            default = 0xFF9BE40B,
+            default = 0xFFFF0033,
             key = "rvx_settings_accent_color",
             icon = SharedPreferenceIcons.icon("rvx_settings_accent_color"),
             takesEffect = TakesEffect.IMMEDIATELY,
@@ -226,15 +226,4 @@ object YouTubeSharedSettings : SettingsGroup(SharedSettingsStrings) {
         action(key = "revanced_spoof_video_streams_sign_in_android_vr_about")
     val spoofVideoStreamsSignInMwebAbout by
         action(key = "revanced_spoof_video_streams_sign_in_mweb_about")
-}
-
-/** Keep the same preference key so existing custom colors survive an update. */
-object YouTubeAccent : SettingsGroup(SharedSettingsStrings) {
-    val settingsAccentColor by
-        color(
-            default = 0xFFFF0033,
-            key = "rvx_settings_accent_color",
-            icon = SharedPreferenceIcons.icon("rvx_settings_accent_color"),
-            takesEffect = TakesEffect.IMMEDIATELY,
-        )
 }

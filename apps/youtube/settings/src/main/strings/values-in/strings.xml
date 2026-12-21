@@ -170,8 +170,8 @@ Keterbatasan: Tombol Kembali pada bilah alat mungkin tidak berfungsi"</string>
     <string name="custom_playback_speeds_summary">Pilih pilihan kecepatan pemutaran yang Anda inginkan</string>
     <string name="custom_player_overlay_opacity">Kecerahan overlay pemain kustom</string>
     <string name="custom_player_overlay_opacity_summary">Nilai opasitas antara 0-100, di mana 0 berarti transparan</string>
-    <string name="custom_seekbar_color_accent">Warna aksen bar pencarian khusus</string>
-    <string name="custom_seekbar_color_accent_summary">Masukkan kode heks dari warna aksen bar pencarian</string>
+    <string name="custom_seekbar_color_accent">Custom seekbar accent color</string>
+    <string name="custom_seekbar_color_accent_summary">Type the hex code of the seekbar accent color</string>
     <string name="custom_seekbar_color_primary">Warna utama bilah pencari kustom</string>
     <string name="custom_seekbar_color_primary_summary">Ketik kode heksadesimal warna utama seekbar</string>
     <string name="custom_seekbar_thumb">Aktifkan thumb seekbar khusus</string>
@@ -365,7 +365,7 @@ Batasan: Jika \'Kembalikan bilah tindakan video lama\' dinonaktifkan, hamparan \
     <string name="disable_layout_updates_summary">Tata letak tidak akan diperbarui oleh server</string>
     <string name="disable_layout_updates_summary_off">"Tata letak akan diperbarui oleh server"</string>
     <string name="disable_layout_updates_summary_on">"Tata letak tidak akan diperbarui oleh server"</string>
-    <string name="disable_like_dislike_glow">Matikan tombol suka dan tidak suka bersinar</string>
+    <string name="disable_like_dislike_glow">Disable Like and Dislike buttons glow</string>
     <string name="disable_like_dislike_glow_summary">Tombol Suka dan Tidak Suka tidak akan bersinar saat disebutkan</string>
     <string name="disable_like_dislike_glow_summary_off">"Tombol Suka dan Tidak Suka akan berkedip saat disebutkan"</string>
     <string name="disable_like_dislike_glow_summary_on">"Tombol Suka dan Tidak Suka tidak akan bersinar saat disebutkan"</string>
@@ -442,6 +442,7 @@ Info:
     <string name="double_back_to_close_timeout">Berkali kembali untuk menutup waktu</string>
     <string name="double_tap_seek_backward">Ketuk dua kali untuk mencari ke belakang</string>
     <string name="double_tap_seek_forward">Tekan dua kali untuk mencari ke depan</string>
+    <string name="download_audio_language">Bahasa audio pilihan untuk unduhan bawaan</string>
     <string name="download_force4k">Paksa ketersediaan unduhan 4K</string>
     <string name="download_force4k_summary">Menawarkan download 1440p dan 4K meskipun YouTube memutuskan bahwa perangkat ini tidak dapat memutarnya</string>
     <string name="dual_captions_enabled">Teks Dwibahasa</string>
@@ -665,10 +666,10 @@ Informasi:
     <string name="hide_ai_chat_summary_summary">← Kisah Catur Terkunci</string>
     <string name="hide_ai_chat_summary_summary_off">"AI chat summary ditampilkan"</string>
     <string name="hide_ai_chat_summary_summary_on">"← Kisah Catur Terkunci"</string>
-    <string name="hide_ai_comments_summary">Cek komentar yang disimpulkan</string>
-    <string name="hide_ai_comments_summary_summary">Komentar yang disembunyikan</string>
-    <string name="hide_ai_comments_summary_summary_off">"Komentar yang disimpulkan"</string>
-    <string name="hide_ai_comments_summary_summary_on">"Komentar yang disembunyikan"</string>
+    <string name="hide_ai_comments_summary">Hide AI comments summary</string>
+    <string name="hide_ai_comments_summary_summary">AI comments summary is hidden</string>
+    <string name="hide_ai_comments_summary_summary_off">"AI comments summary is shown"</string>
+    <string name="hide_ai_comments_summary_summary_on">"AI comments summary is hidden"</string>
     <string name="hide_ai_generated_video_summary_section">Sembunyikan \'Ringkasan video yang dibuat AI\'</string>
     <string name="hide_ai_generated_video_summary_section_summary">Bagian ringkasan video buatan AI disembunyikan</string>
     <string name="hide_ai_generated_video_summary_section_summary_off">"Bagian ringkasan video buatan AI ditampilkan"</string>
@@ -1869,10 +1870,10 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="miniplayer_type_minimal_2">Minimal 2</string>
     <string name="miniplayer_type_minimal_bar">Bar minimal</string>
     <string name="miniplayer_type_minimal_bar_2">Bar minimal 2</string>
-    <string name="miniplayer_type_modern_1">Tablet</string>
-    <string name="miniplayer_type_modern_2">Modern 1</string>
-    <string name="miniplayer_type_modern_3">Modern 2</string>
-    <string name="miniplayer_type_modern_4">Modern 3</string>
+    <string name="miniplayer_type_modern_1">Modern 1</string>
+    <string name="miniplayer_type_modern_2">Modern 2</string>
+    <string name="miniplayer_type_modern_3">Modern 3</string>
+    <string name="miniplayer_type_modern_4">Modern 4</string>
     <string name="miniplayer_type_modern_5">Modern 5</string>
     <string name="miniplayer_type_phone">Ponsel</string>
     <string name="miniplayer_type_tablet">Otomotif</string>
@@ -1925,9 +1926,9 @@ Miniplayer dapat diseret keluar layar ke kiri atau kanan"</string>
     <string name="offline_codec_vp9">VP9 Video</string>
     <string name="offline_codec_vp9_summary_off">VP9 kualitas tersembunyi</string>
     <string name="offline_codec_vp9_summary_on">VP9 (WebM) kualitas yang ditawarkan</string>
-    <string name="offline_file_name_video_id">Tampilkan ID video dalam nama berkas</string>
-    <string name="offline_file_name_video_id_summary_off">"File yang disebut sebagai judul. Nomor ditambahkan ketika nama itu diambil"</string>
-    <string name="offline_file_name_video_id_summary_on">"Nama file seperti judul [videoId]"</string>
+    <string name="offline_file_name_video_id">Sertakan ID video dalam nama file</string>
+    <string name="offline_file_name_video_id_summary_off">"Nama file mengikuti format Channel - Judul. Jika nama sudah digunakan, angka akan ditambahkan di akhir"</string>
+    <string name="offline_file_name_video_id_summary_on">"Nama file mengikuti format Channel - Judul [videoId]"</string>
     <string name="offline_library_sort">Judul</string>
     <string name="offline_max_height">Kualitas tertinggi</string>
     <string name="offline_min_height">Kualitas terendah</string>
@@ -2311,7 +2312,7 @@ Tata letak Otomotif
     <string name="revanced_custom_playback_audio_pitches_parse_exception">"Pitch audio kustom yang tidak valid"</string>
     <string name="revanced_custom_playback_speeds_invalid">"Kecepatan pemutaran khusus harus kurang dari <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_custom_playback_speeds_parse_exception">"Kecepatan pemutaran khusus tidak sah"</string>
-    <string name="revanced_custom_seekbar_color_invalid_toast">"Warna bar pencarian yang tidak valid"</string>
+    <string name="revanced_custom_seekbar_color_invalid_toast">"Invalid seekbar color"</string>
     <string name="revanced_custom_seekbar_thumb_file_invalid">"Berkas yang dipilih bukan gambar yang didukung"</string>
     <string name="revanced_custom_seekbar_thumb_file_not_found">"Gambar thumb seekbar khusus tidak ditemukan"</string>
     <string name="revanced_custom_seekbar_thumb_file_summary">"Pilih gambar atau GIF animasi dari penyimpanan perangkat"</string>
@@ -2548,9 +2549,6 @@ Jika Anda menonaktifkan pengaturan ini, ikon Hype mungkin tidak muncul di bilah 
     <string name="revanced_offline_error_forbidden">"Server video menolak unduhan"</string>
     <string name="revanced_offline_error_space">"Tidak cukup ruang, <xliff:g id="arg1">%1$s</xliff:g> dibutuhkan"</string>
     <string name="revanced_offline_error_time_limit">"Tanggal download latar belakang Android telah dicapai"</string>
-    <string name="revanced_offline_file_name_video_id_summary_off">"File yang disebut sebagai judul. Nomor ditambahkan ketika nama itu diambil"</string>
-    <string name="revanced_offline_file_name_video_id_summary_on">"Nama file seperti judul [videoId]"</string>
-    <string name="revanced_offline_file_name_video_id_title">Tampilkan ID video dalam nama berkas</string>
     <string name="revanced_offline_library_bitrate"><xliff:g id="arg1">%1$d</xliff:g>kbps</string>
     <string name="revanced_offline_library_empty">"Belum ada video yang diunduh"</string>
     <string name="revanced_offline_library_no_results">"Tidak ada unduhan yang sesuai dengan pencarian Anda"</string>
@@ -2571,8 +2569,6 @@ Jika Anda menonaktifkan pengaturan ini, ikon Hype mungkin tidak muncul di bilah 
     <string name="revanced_offline_notification_channel_downloads">"Download video"</string>
     <string name="revanced_offline_notification_channel_playback">"Putar offline"</string>
     <string name="revanced_offline_pause">"Jeda"</string>
-    <string name="revanced_offline_picker_audio_m4a">M4A</string>
-    <string name="revanced_offline_picker_audio_opus">Opus</string>
     <string name="revanced_offline_picker_audio_section">Hanya audio</string>
     <string name="revanced_offline_picker_av1_hint">"Berkas yang lebih kecil"</string>
     <string name="revanced_offline_picker_av1_unplayable">"tidak bisa bermain pada perangkat ini"</string>
@@ -2595,7 +2591,6 @@ Audio disimpan ke <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_player_fullscreen">Layar penuh</string>
     <string name="revanced_offline_player_repeat">Selalu ulangi</string>
     <string name="revanced_offline_player_repeat_pause">Selalu ulangi, lalu berhenti</string>
-    <string name="revanced_offline_player_seek_hint">%1$+ds</string>
     <string name="revanced_offline_player_speed">Kecepatan pemutaran</string>
     <string name="revanced_offline_player_speed_normal">Biasa</string>
     <string name="revanced_offline_player_speed_unsupported">Unduh ini tidak bisa diputar di <xliff:g id="arg1">%1$s</xliff:g></string>
@@ -2650,7 +2645,6 @@ Audio disimpan ke <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_offline_subtitles_middle">Tengah</string>
     <string name="revanced_offline_subtitles_none">Tidak ada subtitle untuk diunduh</string>
     <string name="revanced_offline_subtitles_off">Nonaktif</string>
-    <string name="revanced_offline_subtitles_percentage"><xliff:g id="arg1">%1$s</xliff:g> · <xliff:g id="arg2">%2$d</xliff:g>%%</string>
     <string name="revanced_offline_subtitles_position">Posisi</string>
     <string name="revanced_offline_subtitles_preparing">Menyimpan subtitle (terjemahan otomatis mungkin membutuhkan waktu sekitar satu menit)...</string>
     <string name="revanced_offline_subtitles_preview">Pralihat penampilan subtitle</string>
@@ -2810,7 +2804,7 @@ Audio disimpan ke <xliff:g id="arg2">%2$s</xliff:g>"</string>
     <string name="revanced_sb_segments_preview_sum">"Kumpulan klip yang menunjukkan apa yang akan datang atau apa yang terjadi di video atau di video lain dari sebuah seri, di mana semua informasi diulang di tempat lain"</string>
     <string name="revanced_sb_segments_selfpromo">"Tidak Dibayar/Promosi Diri Sendiri"</string>
     <string name="revanced_sb_segments_selfpromo_sum">"Serupa dengan Sponsor kecuali tidak dibayar atau promosi diri sendiri. Termasuk bagian merchandise, donasi, atau informasi tentang siapa yang berkolaborasi dengan mereka"</string>
-    <string name="revanced_sb_segments_sponsor">"Sponsor:"</string>
+    <string name="revanced_sb_segments_sponsor">"Sponsor"</string>
     <string name="revanced_sb_segments_sponsor_sum">"Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk gerakan/kreator/situs web/produk yang mereka sukai"</string>
     <string name="revanced_sb_settings_export_failed">"Gagal mengekspor: <xliff:g id="arg1">%1$s</xliff:g>"</string>
     <string name="revanced_sb_settings_ie_sum">"Konfigurasi JSON SponsorBlock Anda yang dapat diimpor/diekspor ke ReVanced dan platform SponsorBlock lainnya"</string>
@@ -2967,7 +2961,7 @@ Jika mengubah setelan ini tidak berpengaruh, coba beralih ke mode Penyamaran"</s
     <string name="revanced_vot_dialog_title">"Terjemahan sulih suara"</string>
     <string name="revanced_vot_enabled_title">"Terjemahan sulih suara"</string>
     <string name="revanced_vot_export_api_key_warning">"Pengaturan Anda berisi kunci API OpenRouter\n\nKunci API Anda tidak boleh dibagikan. Siapa pun yang memiliki akses ke kunci tersebut dapat menggunakan kredit OpenRouter Anda"</string>
-    <string name="revanced_vot_google_redirect_message">"Google Terjemahan mengalihkan permintaan (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX menghentikan terjemahan agar teks tidak dikirim ke alamat lain."</string>
+    <string name="revanced_vot_google_redirect_message">"Google Terjemahan mengalihkan permintaan (HTTP <xliff:g id="arg1">%1$s</xliff:g>). RVX menghentikan terjemahan agar teks tidak dikirim ke alamat lain"</string>
     <string name="revanced_vot_http_error_message">"Layanan terjemahan mengembalikan kesalahan HTTP <xliff:g id="arg1">%1$s</xliff:g>. Alamat IP Anda kemungkinan telah dibatasi aksesnya hingga 24 jam\n\nUntuk melanjutkan menggunakan terjemahan, ganti ke penyedia terjemahan yang berbeda di setelan atau gunakan VPN"</string>
     <string name="revanced_vot_http_error_title">"Terjemahan tidak tersedia"</string>
     <string name="revanced_vot_live_voices_unavailable">"Suara langsung tidak tersedia, menggunakan standar"</string>
@@ -3180,8 +3174,8 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
     <string name="sb_category_self_promo_color">Tidak Dibayar/Promosi Diri Sendiri</string>
     <string name="sb_category_self_promo_color_summary">Serupa dengan Sponsor kecuali tidak dibayar atau promosi diri sendiri. Termasuk bagian merchandise, donasi, atau informasi tentang siapa yang berkolaborasi dengan mereka</string>
     <string name="sb_category_self_promo_summary">Serupa dengan Sponsor kecuali tidak dibayar atau promosi diri sendiri. Termasuk bagian merchandise, donasi, atau informasi tentang siapa yang berkolaborasi dengan mereka</string>
-    <string name="sb_category_sponsor">Sponsor:</string>
-    <string name="sb_category_sponsor_color">Sponsor:</string>
+    <string name="sb_category_sponsor">Sponsor</string>
+    <string name="sb_category_sponsor_color">Sponsor</string>
     <string name="sb_category_sponsor_color_summary">Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk gerakan/kreator/situs web/produk yang mereka sukai</string>
     <string name="sb_category_sponsor_summary">Promosi berbayar, rujukan berbayar, dan iklan langsung. Bukan untuk promosi diri atau promosi gratis untuk gerakan/kreator/situs web/produk yang mereka sukai</string>
     <string name="sb_category_unsubmitted">Kategori Sb tidak diajukan</string>
@@ -3647,7 +3641,7 @@ Anda harus melakukan otentikasi untuk meminta terjemahan dengan suara asli untuk
     <string name="vot_auto_translate_summary">Yandex terjemahan dimulai secara otomatis untuk setiap video</string>
     <string name="vot_auto_translate_summary_off">"Tekan tombol terjemahan untuk memulai terjemahan Yandex"</string>
     <string name="vot_auto_translate_summary_on">"Yandex terjemahan dimulai secara otomatis untuk setiap video"</string>
-    <string name="vot_credits">Kontributor</string>
+    <string name="vot_credits">Indonesian</string>
     <string name="vot_credits_summary">Yandex VOT: anddea, COOLak, Jav1x, sashade8-ship-it. Berdasarkan ilyhalight/voice-over-translation</string>
     <string name="vot_enabled">Terjemahan sulih suara</string>
     <string name="vot_enabled_summary">Yandex terjemahan suara diaktifkan</string>

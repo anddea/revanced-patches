@@ -709,7 +709,7 @@ final class OfflineLibraryScreen implements OfflineScreens.Screen {
 
     private final class TaskRow extends LinearLayout {
         private final TextView title = text(15, foreground, 2);
-        private final TextView status = text(13, secondary, 1);
+        private final TextView status = text(13, secondary, 4);
         private final ProgressBar progress = new ProgressBar(activity, null, android.R.attr.progressBarStyleHorizontal);
         private final ImageButton pause = new ImageButton(activity);
         private int taskId;

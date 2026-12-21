@@ -5,15 +5,9 @@
  * https://github.com/anddea/revanced-patches
  *
  * Licensed under the GNU General Public License v3.0.
- * Modified by lavinhoque33, 2026-11-25.
- * Written by lavinhoque33, 2026-10-10.
- * Modified by lavinhoque33, 2026-10-24.
- * Modified by lavinhoque33, 2026-11-30.
  */
 
 package app.morphe.extension.youtube.patches.general.offline;
-
-import static app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.AVAILABLE_CLIENTS;
 
 import android.media.MediaCodecInfo;
 import android.media.MediaCodecList;
@@ -33,6 +27,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
+import java.util.function.IntFunction;
+import java.util.function.ToIntFunction;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -56,6 +53,10 @@ import app.morphe.extension.shared.utils.Logger;
  * the two audio-only streams. What the settings hide is filtered by {@link OfflineOptions}.
  */
 final class OfflineFormats {
+    // Direct download URLs have different requirements from playback.
+    private static final List<ClientType> DOWNLOAD_CLIENTS = List.of(
+            ClientType.TV_SIMPLY, ClientType.ANDROID_CREATOR);
+
     static final String CODEC_H264 = "H.264";
     static final String CODEC_AV1 = "AV1";
     static final String CODEC_VP9 = "VP9";
@@ -145,7 +146,7 @@ final class OfflineFormats {
      * @param hlsUserAgent The user agent the HLS stream of {@link #videos} has to be fetched with.
      * @param audio        The AAC stream, null if the client has none (then no MP4 video is listed).
      * @param webmAudio    The Opus stream, null if the client has none (then no VP9 video is listed).
-     * @param audioTracks  Every audio track, best original first. Empty unless the video has at least two.
+     * @param audioTracks  Every audio track, the best original first. Empty unless the video has at least two.
      */
     record Resolved(String videoId, int clientIndex, @Nullable String userAgent, @Nullable String hlsUserAgent,
                     String title, String author, String channelId, long lengthMs,
@@ -218,6 +219,11 @@ final class OfflineFormats {
             return null;
         }
 
+        Resolved withCaptions(OfflineCaptions.Catalog catalog) {
+            return new Resolved(videoId, clientIndex, userAgent, hlsUserAgent, title, author, channelId,
+                    lengthMs, thumbnailUrl, videos, audio, webmAudio, catalog, audioTracks);
+        }
+
         Resolved withPremium(Stream premium, String premiumUserAgent) {
             List<Stream> all = new ArrayList<>(videos);
             all.add(premium);
@@ -226,53 +232,89 @@ final class OfflineFormats {
         }
     }
 
-    static int clientCount() {
-        return AVAILABLE_CLIENTS.size();
+    record Candidate(Resolved formats, PlayerResponse response, int score) {}
+
+    /** A negative score rejects a response. Ties keep the preferred client. */
+    @Nullable
+    static Candidate choose(int count, Set<Integer> refused, int target, IntFunction<Candidate> fetch) {
+        Candidate best = null;
+        for (int index = 0; index < count; index++) {
+            if (refused.contains(index)) continue;
+            Candidate candidate = fetch.apply(index);
+            if (candidate == null || candidate.score() < 0) continue;
+            if (best == null || candidate.score() > best.score()) best = candidate;
+            if (best.score() >= target) break;
+        }
+        return best;
     }
 
-    /**
-     * Requests the player response from each client starting at {@code firstClient}.
-     *
-     * @param withPremium Also look for the 1080p Premium HLS stream, which takes an extra request.
-     * @param withCaptions Fetch missing caption metadata for the picker or selected subtitle downloads, not playlists.
-     * @return The first usable answer, or null if no client has a downloadable video stream.
-     */
+    /** Rank whole responses, keeping the issuing client for URL refresh and matching audio tracks. */
     @Nullable
-    static Resolved resolve(String videoId, int firstClient, boolean withPremium, boolean withCaptions) {
+    static Resolved resolve(String videoId, boolean withPremium, boolean withCaptions, int target,
+                            ToIntFunction<Resolved> score) {
+        return resolve(videoId, withPremium, withCaptions, target, score, Set.of());
+    }
+
+    /** Retry only a client that can supply this exact selection. Earlier clients may still qualify. */
+    @Nullable
+    static Resolved retry(String videoId, Stream stream, @Nullable String trackId, Set<Integer> refused) {
+        return resolve(videoId, stream.hls() && stream.premium(), false, 1, formats -> {
+            Stream match = formats.find(stream.key(), trackId);
+            return match != null && (match.isAudioOnly() || formats.audioFor(match, trackId) != null) ? 1 : -1;
+        }, refused);
+    }
+
+    @Nullable
+    private static Resolved resolve(String videoId, boolean withPremium, boolean withCaptions, int target,
+                                    ToIntFunction<Resolved> score, Set<Integer> refused) {
         Map<String, String> headers = requestHeaders();
-        for (int index = Math.max(0, firstClient); index < AVAILABLE_CLIENTS.size(); index++) {
-            ClientType client = AVAILABLE_CLIENTS.get(index);
-            final int clientIndex = index;
+        Candidate chosen = choose(DOWNLOAD_CLIENTS.size(), refused, target, index -> {
+            ClientType client = DOWNLOAD_CLIENTS.get(index);
             try {
                 Logger.printInfo(() -> "Resolving " + videoId + " with client " + client.name());
                 StreamOrDetailsDataRequest.StreamData stream =
                         StreamOrDetailsDataRequest.fetchDownloadStream(videoId, client, headers);
                 if (stream == null) {
                     Logger.printInfo(() -> "No playable stream response from " + client.name());
-                    continue;
+                    return null;
                 }
                 PlayerResponse response = PlayerResponse.parseFrom(stream.streamingData());
-                Resolved resolved = parse(videoId, clientIndex, client.userAgent, response, withCaptions);
-                if (resolved != null) {
-                    Logger.printInfo(() -> "Resolved " + videoId + " with client " + client.name()
-                            + ": " + resolved.videos().size() + " video streams");
-                    return withPremium ? addPremium(resolved, headers) : resolved;
-                }
-                Logger.printInfo(() -> "Client " + client.name() + " has no downloadable video stream");
+                Resolved resolved = parse(videoId, index, client.userAgent, response);
+                if (resolved == null) return null;
+                if (withPremium && !refused.isEmpty()) resolved = addPremium(resolved, headers);
+                int quality = score.applyAsInt(resolved);
+                int highest = resolved.videos().stream().mapToInt(Stream::height).max().orElse(0);
+                Logger.printInfo(() -> "Resolved " + videoId + " with " + client.name()
+                        + ": highest DASH quality " + highest + "p");
+                return new Candidate(resolved, response, quality);
             } catch (Exception ex) {
                 Logger.printInfo(() -> "Could not resolve " + videoId + " with client " + client.name(), ex);
+                return null;
+            }
+        });
+
+        if (chosen == null) return null;
+        Resolved best = chosen.formats();
+
+        // Only the chosen response needs additional requests for captions and Premium HLS.
+        if (withCaptions) best = best.withCaptions(OfflineCaptions.resolve(videoId, chosen.response(), true));
+        if (withPremium && refused.isEmpty()) {
+            try {
+                return addPremium(best, headers);
+            } catch (Exception ex) {
+                Logger.printInfo(() -> "Could not resolve optional Premium stream for " + videoId, ex);
             }
         }
-        return null;
+        return best;
     }
 
     /** Use the exact itag and revision, not the picker list's best encode of a quality. */
     @Nullable
     static Stream refreshDash(String videoId, int clientIndex, Stream original, OfflineTransferControl.Attempt attempt)
             throws IOException {
-        ClientType client = AVAILABLE_CLIENTS.get(clientIndex);
-        StreamOrDetailsDataRequest.StreamData data =
-                StreamOrDetailsDataRequest.fetchDownloadStream(videoId, client, requestHeaders());
+        ClientType client = DOWNLOAD_CLIENTS.get(clientIndex);
+        StreamOrDetailsDataRequest.StreamData data = StreamOrDetailsDataRequest.fetchDownloadStream(videoId, client, requestHeaders());
+
         if (data == null) {
             throw OfflineDownloadTransfer.unavailableMetadata(attempt, "Could not refresh download metadata");
         }
@@ -307,8 +349,8 @@ final class OfflineFormats {
     }
 
     @Nullable
-    static Resolved parse(String videoId, int clientIndex, @Nullable String userAgent,
-                          PlayerResponse response, boolean withCaptions) {
+    private static Resolved parse(String videoId, int clientIndex, @Nullable String userAgent,
+                          PlayerResponse response) {
         // One stream per quality and codec. The largest file of a quality is the best encode.
         Map<String, Stream> videos = new LinkedHashMap<>();
         BestAudio aac = new BestAudio();
@@ -346,7 +388,7 @@ final class OfflineFormats {
 
         return new Resolved(videoId, clientIndex, userAgent, null, title, details.getOwnerChannelName(),
                 details.getChannelId(), lengthMs, largestThumbnail(details), sorted(videos.values()),
-                aac.best, opus.best, OfflineCaptions.resolve(videoId, response, withCaptions), tracks.build());
+                aac.best, opus.best, OfflineCaptions.resolve(videoId, response, false), tracks.build());
     }
 
     /** @return Null for codecs and containers the downloader does not save, and for HDR VP9. */
@@ -587,7 +629,7 @@ final class OfflineFormats {
         decoders = new ArrayList<>();
         try {
             for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || !info.isHardwareAccelerated() || info.isSoftwareOnly()) continue;
+                if (info.isEncoder() || !hardwareCodec(info)) continue;
                 for (String type : info.getSupportedTypes()) {
                     if (!"video/av01".equalsIgnoreCase(type)) continue;
                     MediaCodecInfo.CodecCapabilities capabilities = info.getCapabilitiesForType(type);
@@ -640,24 +682,44 @@ final class OfflineFormats {
         return false;
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
+    private static boolean hardwareCodec(MediaCodecInfo info) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            return info.isHardwareAccelerated() && !info.isSoftwareOnly();
+        }
+
+        // Android 8 and 9 expose codec names but not the hardware/software flags.
+        String name = info.getName().toLowerCase(Locale.US);
+        return (name.startsWith("omx.") || name.startsWith("c2."))
+                && !name.startsWith("omx.google.") && !name.startsWith("omx.ffmpeg.")
+                && !name.startsWith("c2.android.") && !name.startsWith("c2.google.")
+                && !name.contains(".sw.") && !name.endsWith(".sw") && !name.endsWith(".vp9sw");
+    }
+
     private static synchronized List<MediaCodecInfo.VideoCapabilities> vp9HardwareDecoders() {
         if (vp9Decoders != null) return vp9Decoders;
         List<MediaCodecInfo.VideoCapabilities> decoders = new ArrayList<>();
         try {
             for (MediaCodecInfo info : new MediaCodecList(MediaCodecList.REGULAR_CODECS).getCodecInfos()) {
-                if (info.isEncoder() || !info.isHardwareAccelerated() || info.isSoftwareOnly()) continue;
+                if (info.isEncoder() || !hardwareCodec(info)) continue;
                 for (String type : info.getSupportedTypes()) {
                     if (!"video/x-vnd.on2.vp9".equalsIgnoreCase(type)) continue;
+
                     MediaCodecInfo.CodecCapabilities capabilities = info.getCapabilitiesForType(type);
                     MediaCodecInfo.VideoCapabilities video = capabilities.getVideoCapabilities();
-                    if (video == null
-                            || capabilities.isFeatureRequired(MediaCodecInfo.CodecCapabilities.FEATURE_SecurePlayback)) {
+
+                    if (video == null || capabilities.isFeatureRequired(MediaCodecInfo.CodecCapabilities.FEATURE_SecurePlayback)) {
                         continue;
                     }
+
                     boolean profile0 = false;
                     for (MediaCodecInfo.CodecProfileLevel level : capabilities.profileLevels) {
-                        if (level.profile == MediaCodecInfo.CodecProfileLevel.VP9Profile0) profile0 = true;
+                        if (level.profile == MediaCodecInfo.CodecProfileLevel.VP9Profile0) {
+                            profile0 = true;
+                            break;
+                        }
                     }
+
                     if (!profile0) continue;
                     final String name = info.getName();
                     Logger.printInfo(() -> "VP9 hardware decoder " + name);
