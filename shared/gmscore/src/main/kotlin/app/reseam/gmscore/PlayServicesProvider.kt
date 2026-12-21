@@ -29,34 +29,35 @@ private const val TOKEN_SERVICE = "com.google.android.gms.auth.GetToken"
  */
 internal enum class SignInProvider { KEYRING, WEBVIEW, GMSCORE }
 
-internal fun resolveSignInProvider(choice: String, hasPlayServices: Boolean, knownToKeyring: Boolean): SignInProvider = when {
+internal fun resolveSignInProvider(choice: String, hasPlayServices: Boolean, knownToKeyring: Boolean, webView: Boolean): SignInProvider = when {
     !hasPlayServices -> SignInProvider.GMSCORE
-    choice == CHOICE_WEBVIEW -> SignInProvider.WEBVIEW
+    choice == CHOICE_WEBVIEW && webView -> SignInProvider.WEBVIEW
     choice == CHOICE_PLAY_SERVICES && knownToKeyring -> SignInProvider.KEYRING
     else -> SignInProvider.GMSCORE
 }
 
-// A previously saved Keyring selection cannot work under a custom package name.
-internal fun needsProviderChoice(chosen: Boolean, choice: String, knownToKeyring: Boolean): Boolean =
-    !chosen || (choice == CHOICE_PLAY_SERVICES && !knownToKeyring)
+internal fun needsProviderChoice(chosen: Boolean, choice: String, knownToKeyring: Boolean, webView: Boolean): Boolean =
+    (knownToKeyring || webView) && (!chosen || choice !in signInChoices(knownToKeyring, webView))
 
 // ChoiceValue normalizes an option omitted by this package to its default. Read the stored text
 // only for migration detection, so an old Keyring choice can be distinguished from explicit GmsCore.
 internal fun savedSignInChoice(): String {
+    if (!isKnownToKeyring() && !hasWebViewSignIn()) return CHOICE_GMSCORE
     val choice = GmsCoreSettings.googleSignIn
     return if (Reseam.isStarted) Reseam.bundle(choice.bundle).settings.getString(choice.key, choice.default)
     else choice.value
 }
 
 private val selectedProvider: SignInProvider by lazy {
-    providerForChoice(application ?: error("Play services were used before the app started"), GmsCoreSettings.googleSignIn.value)
+    if (!isKnownToKeyring() && !hasWebViewSignIn()) SignInProvider.GMSCORE
+    else providerForChoice(application ?: error("Play services were used before the app started"), GmsCoreSettings.googleSignIn.value)
 }
 
 internal fun providerForChoice(context: Context, choice: String): SignInProvider =
-    resolveSignInProvider(choice, hasPlayServices(context), isKnownToKeyring())
+    resolveSignInProvider(choice, hasPlayServices(context), isKnownToKeyring(), hasWebViewSignIn())
 
-internal fun servesGmsCore(context: Context, choice: String, knownToKeyring: Boolean = isKnownToKeyring()): Boolean =
-    resolveSignInProvider(choice, hasPlayServices(context), knownToKeyring) == SignInProvider.GMSCORE
+internal fun servesGmsCore(context: Context, choice: String, knownToKeyring: Boolean, webView: Boolean): Boolean =
+    resolveSignInProvider(choice, hasPlayServices(context), knownToKeyring, webView) == SignInProvider.GMSCORE
 
 internal fun canUsePlayServices(context: Context): Boolean = hasPlayServices(context)
 internal fun usesWebView(): Boolean = selectedProvider == SignInProvider.WEBVIEW

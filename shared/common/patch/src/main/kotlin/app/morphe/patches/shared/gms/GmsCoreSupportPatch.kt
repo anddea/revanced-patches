@@ -17,6 +17,9 @@ import app.reseam.gmscore.bindings.PlayServicesProvider
 import app.reseam.gmscore.bindings.SignInChoiceActivity
 import app.reseam.gmscore.bindings.GmsCoreSupport as SignInSupport
 import app.reseam.patches.gmscore.playServicesSignIn
+import app.reseam.patches.gmscore.webViewSignIn
+import app.reseam.gmscore.settings.GmsCoreSettings
+import app.reseam.patch.settings.ChoiceSetting
 import app.reseam.patch.className
 import app.morphe.extension.shared.patches.bindings.GmsCoreSupport
 import app.morphe.extension.shared.patches.bindings.PatchStatus
@@ -47,12 +50,13 @@ import app.reseam.patch.settings.StringRef
 import app.reseam.patch.settings.onAction
 import app.reseam.patch.OptionPreset
 
-private val PACKAGE_NAME_REGEX = Regex("^[a-z]\\w*(\\.[a-z]\\w*)+\$")
+private val PACKAGE_NAME_REGEX = Regex("^[a-z]\\w*(\\.[a-z]\\w*)+$")
 
 private const val GMS_CORE_ORIGINAL_VENDOR_GROUP_ID = "com.google"
 private const val GMS_CORE_REVANCED_VENDOR_GROUP_ID = "app.revanced"
 private const val GMS_CORE_VANCED_VENDOR_GROUP_ID = "com.mgoogle"
 private const val GMS_CORE_RESEAM_VENDOR_GROUP_ID = "app.reseam"
+
 private const val CLONE_PACKAGE_NAME_YOUTUBE = "bill.youtube"
 private const val DEFAULT_PACKAGE_NAME_YOUTUBE = "anddea.youtube"
 private const val KEYRING_PACKAGE_NAME_YOUTUBE = "app.reseam.android.youtube"
@@ -61,8 +65,7 @@ internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE = "com.google.android.youtube"
 private const val CLONE_PACKAGE_NAME_YOUTUBE_MUSIC = "bill.youtube.music"
 private const val DEFAULT_PACKAGE_NAME_YOUTUBE_MUSIC = "anddea.youtube.music"
 private const val KEYRING_PACKAGE_NAME_YOUTUBE_MUSIC = "app.reseam.android.apps.youtube.music"
-internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE_MUSIC =
-    "com.google.android.apps.youtube.music"
+internal const val ORIGINAL_PACKAGE_NAME_YOUTUBE_MUSIC = "com.google.android.apps.youtube.music"
 
 private const val ILLEGAL_STATE_EXCEPTION = "Ljava/lang/IllegalStateException;"
 
@@ -82,7 +85,9 @@ fun gmsCoreSupportPatch(
     fromPackageName: String,
     spoofedPackageSignature: String,
     mainActivityOnCreateFingerprint: MethodTarget,
-    block: PatchBuilder.(knownToKeyring: PatchRuntime.() -> Boolean) -> Unit,
+    webViewEnabled: () -> Boolean,
+    block: PatchBuilder.() -> Unit,
+    registerSettings: (ChoiceSetting?) -> Unit,
     executeBlock: PatchRuntime.(packageName: String, packageNameYouTube: String) -> Unit = { _, _ -> },
 ) = patch(name) {
     description(description)
@@ -156,7 +161,31 @@ fun gmsCoreSupportPatch(
         else -> error("Unknown package name: $fromPackageName")
     }
 
-    block { knownToKeyring() }
+    block()
+
+    // The optional WebView patch depends on this patch, so resolve its inclusion after it runs.
+    afterDependents {
+        val webView = webViewEnabled()
+        val keyring = knownToKeyring()
+        Packages.hasWebViewSignIn.implement { returnValue(bool(webView)) }
+        val packageName = if (fromPackageName == ORIGINAL_PACKAGE_NAME_YOUTUBE)
+            options[packageNameYouTubeOption] else options[packageNameYouTubeMusicOption]
+        webViewSignIn(packageName, spoofedPackageSignature, webView)
+        val base = GmsCoreSettings.googleSignIn
+        val choices = base.choices.filter {
+            when (it.value) {
+                "play_services" -> keyring
+                "webview" -> webView
+                else -> true
+            }
+        }
+        registerSettings(if (choices.size > 1) base.copy(choices = choices) else null)
+        if (keyring || webView) {
+            manifest.addActivity(className(SignInChoiceActivity.descriptor)) {
+                this["android:theme"] = "@android:style/Theme.Translucent.NoTitleBar"
+            }
+        }
+    }
 
     execute {
         val gmsCoreVendorGroupId = options[gmsCoreVendorGroupIdOption]
@@ -262,10 +291,7 @@ fun gmsCoreSupportPatch(
         Packages.originalPackageName.implement { returnValue(string(fromPackageName)) }
         val knownToKeyring = knownToKeyring()
         Packages.isKnownToKeyring.implement { returnValue(bool(knownToKeyring)) }
-        playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring, spoofedPackageSignature)
-        manifest.addActivity(className(SignInChoiceActivity.descriptor)) {
-            this["android:theme"] = "@android:style/Theme.Translucent.NoTitleBar"
-        }
+        playServicesSignIn(servedNames, servedUris, permissions, packageName, knownToKeyring)
 
         listOf("$fromPackageName.SuggestionProvider", "$fromPackageName.fileprovider").forEach {
             bytecode.replaceAllStrings(it, it.replace(fromPackageName, packageName))

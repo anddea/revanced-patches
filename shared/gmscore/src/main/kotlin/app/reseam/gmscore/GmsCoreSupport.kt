@@ -22,7 +22,7 @@ import app.reseam.runtime.Export
 fun check(activity: Activity): Boolean {
     showSignInBar(activity)
     // Offer alternatives on a fresh install before enforcing the selected GmsCore requirement.
-    if (needsProviderChoice(isSignInChosen(activity), savedSignInChoice(), isKnownToKeyring()) && canUsePlayServices(activity)) {
+    if (needsProviderChoice(isSignInChosen(activity), savedSignInChoice(), isKnownToKeyring(), hasWebViewSignIn()) && canUsePlayServices(activity)) {
         askSignIn(activity.application)
         return true
     }

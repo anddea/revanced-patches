@@ -27,6 +27,7 @@ internal enum class PatchList(
     ENABLE_LANDSCAPE_MODE(MusicPatchStrings.enableLandscapeMode, MusicPatchStrings.enableLandscapeModeDescription),
     FLYOUT_MENU_COMPONENTS(MusicPatchStrings.flyoutMenuComponents, MusicPatchStrings.flyoutMenuComponentsDescription),
     FORCE_ORIGINAL_AUDIO(MusicPatchStrings.forceOriginalAudio, MusicPatchStrings.forceOriginalAudioDescription),
+    WEBVIEW_SIGN_IN(MusicPatchStrings.webviewSignIn, MusicPatchStrings.webviewSignInDescription),
     GMSCORE_SUPPORT(MusicPatchStrings.gmscoreSupport, MusicPatchStrings.gmscoreSupportDescription),
     HIDE_ACCOUNT_COMPONENTS(MusicPatchStrings.hideAccountComponents, MusicPatchStrings.hideAccountComponentsDescription),
     HIDE_ACTION_BAR_COMPONENTS(MusicPatchStrings.hideActionBarComponents, MusicPatchStrings.hideActionBarComponentsDescription),

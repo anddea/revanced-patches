@@ -14,9 +14,10 @@ private const val AUTHENTICATOR_XML = "reseam_google_authenticator"
 private const val AUTHENTICATOR = "android.accounts.AccountAuthenticator"
 
 /** Registers the optional app-local WebView login without deleting accounts on provider changes. */
-internal fun PatchRuntime.webViewSignIn(newPackage: String, signature: String) {
+fun PatchRuntime.webViewSignIn(newPackage: String, signature: String, enabled: Boolean) {
     GoogleSignIn.accountType.implement { returnValue(string("$newPackage.google")) }
     GoogleSignIn.appSignature.implement { returnValue(string(signature)) }
+    if (!enabled) return
     manifest.addActivity(className(SignInActivity.descriptor)) {
         this["android:theme"] = "@android:style/Theme.DeviceDefault.Light.NoActionBar"
         this["android:configChanges"] = "orientation|screenSize|screenLayout|keyboardHidden|uiMode"

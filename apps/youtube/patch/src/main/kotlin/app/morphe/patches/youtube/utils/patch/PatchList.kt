@@ -42,6 +42,7 @@ internal enum class PatchList(
     FULLSCREEN_COMPONENTS(YouTubePatchStrings.fullscreenComponents, YouTubePatchStrings.fullscreenComponentsDescription),
     FULLSCREEN_VIDEO_SCALE(YouTubePatchStrings.fullscreenVideoScale, YouTubePatchStrings.fullscreenVideoScaleDescription),
     GEMINI(YouTubePatchStrings.gemini, YouTubePatchStrings.geminiDescription),
+    WEBVIEW_SIGN_IN(YouTubePatchStrings.webviewSignIn, YouTubePatchStrings.webviewSignInDescription),
     GMSCORE_SUPPORT(YouTubePatchStrings.gmscoreSupport, YouTubePatchStrings.gmscoreSupportDescription),
     HIDE_ACCESSIBILITY_CONTROLS_DIALOG(YouTubePatchStrings.hideAccessibilityControlsDialog, YouTubePatchStrings.hideAccessibilityControlsDialogDescription),
     HIDE_SHORTS_DIMMING(YouTubePatchStrings.hideShortsDimming, YouTubePatchStrings.hideShortsDimmingDescription),

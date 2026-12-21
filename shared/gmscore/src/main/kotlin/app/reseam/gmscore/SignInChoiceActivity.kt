@@ -19,9 +19,11 @@ import java.lang.ref.WeakReference
 private const val PREFERENCES = "reseam_gmscore"
 private const val CHOSEN = "sign_in_chosen"
 
-internal fun signInChoices(knownToKeyring: Boolean): List<String> = if (knownToKeyring)
-    listOf(CHOICE_GMSCORE, CHOICE_PLAY_SERVICES, CHOICE_WEBVIEW)
-else listOf(CHOICE_GMSCORE, CHOICE_WEBVIEW)
+internal fun signInChoices(knownToKeyring: Boolean, webView: Boolean): List<String> = buildList {
+    add(CHOICE_GMSCORE)
+    if (knownToKeyring) add(CHOICE_PLAY_SERVICES)
+    if (webView) add(CHOICE_WEBVIEW)
+}
 
 private var settled = false
 private var shown = WeakReference<SignInChoiceActivity>(null)
@@ -64,7 +66,7 @@ class SignInChoiceActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         shown = WeakReference(this)
-        val choices = signInChoices(isKnownToKeyring())
+        val choices = signInChoices(isKnownToKeyring(), hasWebViewSignIn())
         val labels = choices.map {
             when (it) {
                 CHOICE_PLAY_SERVICES -> GmsCoreStrings.googleSignInKeyring
@@ -98,7 +100,7 @@ class SignInChoiceActivity : Activity() {
     }
 
     private fun choose(choice: String) {
-        val firstChoice = needsProviderChoice(isSignInChosen(this), savedSignInChoice(), isKnownToKeyring())
+        val firstChoice = needsProviderChoice(isSignInChosen(this), savedSignInChoice(), isKnownToKeyring(), hasWebViewSignIn())
         GmsCoreSettings.googleSignIn.value = choice
         preferences().edit().putBoolean(CHOSEN, true).apply()
         restart = firstChoice || providerForChoice(this, choice) != currentSignInProvider()

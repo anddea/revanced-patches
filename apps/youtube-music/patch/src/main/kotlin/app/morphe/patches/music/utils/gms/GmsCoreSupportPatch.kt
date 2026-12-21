@@ -1,6 +1,8 @@
 package app.morphe.patches.music.utils.gms
 
-import app.reseam.gmscore.settings.GmsCoreSettings
+import app.morphe.patches.music.utils.patch.PatchList.WEBVIEW_SIGN_IN
+import app.reseam.patch.ReseamPatch
+import app.reseam.patch.patch
 
 import app.morphe.extension.shared.settings.BaseAppSettings
 import app.reseam.patch.settings.section
@@ -20,13 +22,14 @@ import app.morphe.patches.music.utils.settings.settingsPatch
 import app.morphe.patches.shared.gms.gmsCoreSupportPatch
 
 @Suppress("unused")
-val gmsCoreSupportPatch = gmsCoreSupportPatch(
+val gmsCoreSupportPatch: ReseamPatch = gmsCoreSupportPatch(
     name = GMSCORE_SUPPORT.title,
     description = GMSCORE_SUPPORT.summary,
     fromPackageName = YOUTUBE_MUSIC_PACKAGE_NAME,
     spoofedPackageSignature = "afb0fed5eeaebdd86f56a97742f4b6b33ef59875",
     mainActivityOnCreateFingerprint = mainActivityFingerprint,
-    block = { knownToKeyring ->
+    webViewEnabled = { WEBVIEW_SIGN_IN.included },
+    block = {
         dependsOn(
             sharedExtensionPatch,
             spoofUserAgentPatch,
@@ -35,28 +38,20 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
-
+    },
+    registerSettings = { signIn ->
         // Spoofing video streams is on by default when GmsCore support is applied.
         val misc = MusicSettingsPages.of(CategoryType.MISC)
-        settings(
-            musicSettings,
-            section(
+        musicSettings.register(gmsCoreSupportPatch, buildList {
+            add(section(
                 misc,
                 misc.title,
                 YouTubeSharedSettings.spoofVideoStreams.copy(default = true),
                 BaseAppSettings.gmsCoreSettings,
                 BaseAppSettings.gmsShowDialog,
-            ),
-        )
-        settings(musicSettings) {
-            val baseSignIn = GmsCoreSettings.googleSignIn
-            val signIn = if (knownToKeyring()) baseSignIn else baseSignIn.copy(
-                default = "gmscore", choices = baseSignIn.choices.filter { it.value != "play_services" },
-            )
-            listOf(
-                section(misc, misc.title, signIn),
-            )
-        }
+            ))
+            if (signIn != null) add(section(misc, misc.title, signIn))
+        })
     },
     executeBlock = { packageName, packageNameYouTube ->
         fixFileProviderAuthority(packageNameYouTube, packageName)
@@ -67,3 +62,12 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
         GMSCORE_SUPPORT.markIncluded()
     },
 )
+
+@Suppress("unused")
+val webViewSignInPatch = patch(WEBVIEW_SIGN_IN.title) {
+    description(WEBVIEW_SIGN_IN.summary)
+    enabledByDefault(false)
+    compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
+    dependsOn(gmsCoreSupportPatch)
+    execute { WEBVIEW_SIGN_IN.markIncluded() }
+}
