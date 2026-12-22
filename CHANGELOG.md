@@ -1,3 +1,11 @@
+# [5.0.0-dev.6](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.5...v5.0.0-dev.6) (2026-12-22)
+
+
+### Features
+
+* Add a separate `WebView sign-in` patch ([6a7f83c](https://github.com/anddea/revanced-patches/commit/6a7f83cd990cf65e4f2bae489351c7f2f7d9cbbe))
+* Multiple improvements ([#2030](https://github.com/anddea/revanced-patches/issues/2030)) by @COOLak ([446dcdd](https://github.com/anddea/revanced-patches/commit/446dcdd600d10b51c3a8598ff8ed4f5b1ebea3c0))
+
 # [5.0.0-dev.5](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.4...v5.0.0-dev.5) (2026-12-18)
 
 

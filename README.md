@@ -109,6 +109,7 @@
 | `Video playback` | Adds options to customize settings related to video playback, such as default video quality and playback speed | 21.45.90 ~ 19.28.42 |
 | `Visual preferences icons for YouTube` | Adds icons to specific preferences in the settings | 21.45.90 ~ 19.28.42 |
 | `Voice Over Translation` | Adds an option to enable Yandex voice-over translation of video audio tracks | 21.45.90 ~ 19.28.42 |
+| `WebView sign-in` | ⚠️ Adds Google sign-in through WebView. If you use it, other apps signed with the same key could access your Google account without asking. Your patching tool may reuse this key for every app. Avoid installing other patched apps, and only use apps and patches you fully trust | 21.45.90 ~ 19.28.42 |
 | `Wide search bar` | Adds a wide search bar to the top of the home and subscription feed | 21.45.90 ~ 19.28.42 |
 </details>
 
@@ -168,6 +169,7 @@
 | `Video playback` | Adds options to customize settings related to video playback, such as default video quality and playback speed | 9.45.51 ~ 6.20.51 |
 | `Visual preferences icons for YouTube Music` | Adds icons to specific preferences in the settings | 9.45.51 ~ 6.20.51 |
 | `Watch history` | Adds an option to change the domain of the watch history or check its status | 9.45.51 ~ 6.20.51 |
+| `WebView sign-in` | ⚠️ Adds Google sign-in through WebView. If you use it, other apps signed with the same key could access your Google account without asking. Your patching tool may reuse this key for every app. Avoid installing other patched apps, and only use apps and patches you fully trust | 9.45.51 ~ 6.20.51 |
 </details>
 
 
