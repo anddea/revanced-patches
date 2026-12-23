@@ -1,3 +1,11 @@
+# [5.0.0-dev.7](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.6...v5.0.0-dev.7) (2026-12-23)
+
+
+### Features
+
+* Improvements to settings ([24c1665](https://github.com/anddea/revanced-patches/commit/24c1665ae94abd2452bcddc6f5382b64c9241019))
+* Improvements to theme settings ([d23864d](https://github.com/anddea/revanced-patches/commit/d23864d416d9f587b10361a195850495223715f7))
+
 # [5.0.0-dev.6](https://github.com/anddea/revanced-patches/compare/v5.0.0-dev.5...v5.0.0-dev.6) (2026-12-22)
 
 
