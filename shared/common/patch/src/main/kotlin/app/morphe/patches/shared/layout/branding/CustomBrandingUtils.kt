@@ -149,7 +149,6 @@ data class BrandingIcon(
     val hasAdaptiveLayers: Boolean,
     val hasMonochromeLayers: Boolean = hasAdaptiveLayers,
     val hasLauncherResource: Boolean = hasAdaptiveLayers,
-    val hasCustomHeader: Boolean = true,
     val systemVariants: SystemVariants? = null,
 ) {
     /** Existing adaptive presets referenced by one stable launcher alias. */
@@ -843,6 +842,21 @@ private fun PatchRuntime.addSystemIcon(
     }
     add(variants.light, "")
     add(variants.dark, "-night")
+
+    // The toolbar selects its theme explicitly, independently of Android's night qualifier.
+    if (config.dynamicHeaderUsesThemes) {
+        config.dynamicHeaderResourceNames.forEach { header ->
+            fun alias(theme: String, source: String) {
+                val suffix = "_${header}_$theme"
+                addBrandingDrawableFallback(
+                    IconResource.HEADER.named(key + suffix),
+                    "@drawable/${IconResource.HEADER.named(source + suffix)}",
+                )
+            }
+            alias("light", variants.light)
+            alias("dark", variants.dark)
+        }
+    }
 }
 
 private fun PatchRuntime.addAdaptiveIcon(
@@ -870,7 +884,7 @@ private fun PatchRuntime.addAdaptiveIcon(
 /** Copies icon-specific header and splash resources to stable names consumed by the extension. */
 private fun PatchRuntime.copyDynamicBrandingResources(config: CustomBrandingConfig) {
     val dynamicHeaderIcons = config.icons.filter {
-        it.hasAdaptiveLayers && it.hasCustomHeader && it.key != config.originalSettingsIconKey
+        it.hasAdaptiveLayers && it.key != config.originalSettingsIconKey
     }
 
     dynamicHeaderIcons.forEach { icon ->

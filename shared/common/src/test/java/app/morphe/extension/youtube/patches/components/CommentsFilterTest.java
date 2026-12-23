@@ -35,6 +35,37 @@ public class CommentsFilterTest {
         PlayerCommentsSettings.hideCommentsCarouselFilterStrings.setValue(filters);
     }
 
+    @Test public void previewModeChangesWithoutRebuildingTheFilter() throws Exception {
+        var filter = new CommentsFilter();
+        var field = app.morphe.extension.shared.patches.components.Filter.class.getDeclaredField("pathCallbacks");
+        field.setAccessible(true);
+        @SuppressWarnings("unchecked")
+        var groups = (java.util.List<app.morphe.extension.shared.patches.components.StringFilterGroup>)
+                field.get(filter);
+        var preview = PlayerCommentsSettings.hidePreviewComment;
+        var mode = PlayerCommentsSettings.hidePreviewCommentType;
+        boolean oldPreview = preview.getValue(), oldMode = mode.getValue();
+        try {
+            preview.setValue(true);
+            mode.setValue(false);
+            var original = groups.stream().filter(g -> g.check("comments_entry_point_simplebox").isFiltered())
+                    .findFirst().orElseThrow();
+            mode.setValue(true);
+            assertFalse(original.isEnabled());
+            var text = groups.stream().filter(g -> g.check("comments_entry_point_teaser").isFiltered())
+                    .findFirst().orElseThrow();
+            var type = app.morphe.extension.shared.patches.components.Filter.FilterContentType.PATH;
+            assertFalse(filter.isFiltered("comments_entry_point_teaser", "", "", new byte[0], text, type, 0));
+            assertTrue(filter.isFiltered("comments_entry_point_teaser.e|ContainerType", "", "", new byte[0], text, type, 0));
+            preview.setValue(false);
+            assertFalse(text.isEnabled());
+            assertFalse(original.isEnabled());
+        } finally {
+            preview.setValue(oldPreview);
+            mode.setValue(oldMode);
+        }
+    }
+
     @Test public void hidesOnlyPostedAttachmentsWhenEnabled() throws Exception {
         var filter = new CommentsFilter();
         var field = app.morphe.extension.shared.patches.components.Filter.class

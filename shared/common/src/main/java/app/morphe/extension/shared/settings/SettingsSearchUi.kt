@@ -31,11 +31,23 @@ object SettingsSearchUi {
     }
     @JvmStatic
     @Export
-    fun install(scroll: ScrollView, bundle: ReseamBundle, ui: Ui) {
+    external fun openPage(navigate: Any, page: Any)
+
+    @JvmStatic
+    @Export
+    fun install(scroll: ScrollView, bundle: ReseamBundle, ui: Ui, navigate: Any) {
         if (!RvxSettingsUi.owns(bundle.name)) return
+        val layout = scroll.parent as? ViewGroup
+        layout?.children()?.filterIsInstance<app.reseam.runtime.ui.TopBar>()?.firstOrNull()
+            ?.children()?.filterIsInstance<android.widget.TextView>()?.firstOrNull()?.let {
+                RvxSettingsAccent.styleHeading(it, bundle, ui)
+            }
         val body = scroll.getChildAt(0) as? LinearLayout ?: return
         val search = body.children().filterIsInstance<SearchBar>().firstOrNull() ?: return
         val field = search.children().filterIsInstance<EditText>().firstOrNull() ?: return
+
+        val results = body.getChildAt(body.indexOfChild(search) + 1) as? LinearLayout ?: return
+        SettingsMatches(bundle, ui, results, field) { openPage(navigate, it) }.attach(search)
 
         // Use the settings palette for the caret and let Android blink it while the editor has focus.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {

@@ -21,6 +21,14 @@ internal fun installRvxSettingsAccent() {
         val custom = thisObject.field(colors)
         whenNotNull(custom) { returnValue(custom) }
     }
+    // Section labels are also created after page construction, e.g. for search results.
+    val owner = "patch_rvxBundle"
+    ui.classDef.addField(NewField(owner, "Lapp/reseam/runtime/ReseamBundle;", AccessFlags.PUBLIC.toUInt()))
+    val bundle = ui.field(owner)
+    ui.method("sectionLabel").after {
+        val source = thisObject.field(bundle)
+        whenNotNull(source) { RvxSettingsAccent.styleHeading(result, source, thisObject) }
+    }
     val session = klass("app.reseam.runtime.SettingsSession")
     val refresher = RvxSettingsAccent.Refresher.descriptor
     val theme = session.method("theme")
@@ -28,6 +36,7 @@ internal fun installRvxSettingsAccent() {
     // so pickers and dialogs inherit the selected settings colors too.
     klass("app.reseam.runtime.ReseamBundle").method("ui").after {
         val settingsUi = result
+        settingsUi.set(bundle, thisObject)
         val custom = RvxSettingsAccent.palette(thisObject, settingsUi)
         whenNotNull(custom) {
             settingsUi.set(colors, newInstance(COLORS, "(Lorg/json/JSONObject;)V", custom))

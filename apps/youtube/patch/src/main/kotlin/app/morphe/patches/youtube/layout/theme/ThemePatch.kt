@@ -46,6 +46,7 @@ import app.morphe.extension.youtube.patches.utils.bindings.DrawableColorPatch
 import app.morphe.extension.shared.utils.bindings.Utils
 import app.morphe.patches.shared.layout.branding.addThemeSplashStyle
 import app.morphe.patches.shared.layout.branding.customBrandingSplashThemePatch
+import app.morphe.patches.shared.layout.theme.resolveThemeColor
 import app.morphe.patches.shared.mainactivity.injectOnCreateMethodCall
 import app.morphe.patches.shared.mainactivity.onConfigurationChangedMethod
 import app.morphe.patches.shared.mapping.ResourceType
@@ -402,8 +403,8 @@ val themePatch = patch(THEME.title) {
     settings(youtubeSettings) { rows.sections() }
 
     execute {
-        val customDarkThemeColor = options[darkThemeColorOption]
-        val customLightThemeColor = options[lightThemeColorOption]
+        val customDarkThemeColor = resources.resolveThemeColor(options[darkThemeColorOption])
+        val customLightThemeColor = resources.resolveThemeColor(options[lightThemeColorOption])
         fun hasColor(name: String) = resources.exists("color", name)
 
         // Replacing the resource repaints both of its uses, because the resource system
@@ -432,22 +433,9 @@ val themePatch = patch(THEME.title) {
         // Save the original modern foreground before redirecting the shared white resources.
         // The embedded runtime table overrides these slots only for MNC 1/3; MNC 2 falls
         // back to these app entries. This also avoids MCC/MNC writes through ResourceScope.
-        fun originalColor(name: String): String {
-            var current = name
-            repeat(16) {
-                val value = requireNotNull(resources.getRaw("color", current)).toUInt()
-                val reference = resources.reference(value)
-                if (reference?.startsWith("@color/") == true) {
-                    current = reference.removePrefix("@color/")
-                } else {
-                    return "#${value.toString(16).padStart(8, '0')}"
-                }
-            }
-            error("Cyclic stock theme color: $name")
-        }
         (2..4).forEach { shade ->
             resources.addAt(0x7f062014u + (shade - 2).toUInt(), "color",
-                "revanced_runtime_modern_white$shade", originalColor("yt_white$shade"))
+                "revanced_runtime_modern_white$shade", resources.resolveThemeColor("@color/yt_white$shade"))
         }
         if (hasColor("yt_ref_color_constants_default_grey5")) {
             val lightBackgroundAttributes = setOf(

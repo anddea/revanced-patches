@@ -39,12 +39,14 @@ import android.util.DisplayMetrics;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.Map;
 import java.util.Objects;
 
@@ -52,6 +54,9 @@ import app.morphe.extension.shared.settings.SeekBarRanges;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
+import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
+import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.VideoInformation;
 import app.reseam.runtime.Export;
 
 @SuppressWarnings({"SpellCheckingInspection", "unused"})
@@ -295,6 +300,53 @@ public final class MiniplayerPatch {
                 || (!IS_19_26_OR_GREATER && type == MODERN_1
                 && !PlayerMiniplayerSettings.miniplayerDoubleTapAction.getValue() && !PlayerMiniplayerSettings.miniplayerDragAndDrop.getValue())
                 || (IS_19_29_OR_GREATER && type == MODERN_3);
+    }
+
+    private static volatile NativeMinimalTitle nativeTitle;
+    private static volatile WeakReference<TextView> nativeTitleView = new WeakReference<>(null);
+
+    @Export
+    public static void setMinimalTitle(String videoId, @Nullable String title) {
+        if (CURRENT_TYPE != MINIMAL) return;
+        nativeTitle = new NativeMinimalTitle(videoId, title);
+        TextView view = nativeTitleView.get();
+        if (view != null) view.postInvalidateOnAnimation();
+    }
+
+    @Export
+    public static void bindMinimalTitle(ViewGroup controls) {
+        if (CURRENT_TYPE != MINIMAL) return;
+        TextView view = Utils.getChildViewByResourceName(controls, "floaty_title");
+        if (view == null || view == nativeTitleView.get()) return;
+        nativeTitleView = new WeakReference<>(view);
+
+        // A native update may empty the view after metadata arrives. Repair it before
+        // drawing, without keeping the activity's observer alive after detachment.
+        var listener = new View.OnAttachStateChangeListener() {
+            private final NativeMinimalTitle.Display display = new NativeMinimalTitle.Display();
+            private final ViewTreeObserver.OnPreDrawListener refresh = () -> {
+                if (PlayerType.getCurrent() != PlayerType.WATCH_WHILE_MINIMIZED) return true;
+                String id = VideoInformation.getVideoId();
+                String title = display.update(id, nativeTitle, view.getText());
+                if (title != null) {
+                    if (title.isEmpty()) view.setText("");
+                    else RestoreOriginalTitlesPatch.setTitleOfVideo(view, id, title);
+                }
+                return true;
+            };
+
+            @Override
+            public void onViewAttachedToWindow(View v) {
+                v.getViewTreeObserver().addOnPreDrawListener(refresh);
+            }
+
+            @Override
+            public void onViewDetachedFromWindow(View v) {
+                v.getViewTreeObserver().removeOnPreDrawListener(refresh);
+            }
+        };
+        view.addOnAttachStateChangeListener(listener);
+        if (view.isAttachedToWindow()) listener.onViewAttachedToWindow(view);
     }
 
     /**

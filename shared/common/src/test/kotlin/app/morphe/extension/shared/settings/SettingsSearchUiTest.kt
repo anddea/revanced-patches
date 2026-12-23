@@ -10,6 +10,8 @@ import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
+import android.widget.TextView
+import app.morphe.extension.shared.utils.BaseThemeUtils
 import app.reseam.runtime.Reseam
 import app.reseam.runtime.ui.Brand
 import app.reseam.runtime.ui.Theme
@@ -42,6 +44,9 @@ class SettingsSearchUiTest {
     private lateinit var scroll: ScrollView
     private lateinit var field: EditText
     private lateinit var content: View
+    private lateinit var ui: Ui
+    private lateinit var heading: TextView
+    private var primary = 0
     private var nativeQuery = ""
 
     @Before
@@ -50,13 +55,16 @@ class SettingsSearchUiTest {
         val name = BaseAppSettings.settingsSearchHistory.bundle
         val schemaText = javaClass.classLoader!!.getResourceAsStream("reseam/$name/settings.json")!!
             .bufferedReader().use { it.readText() }
+        val testSchema = JSONObject(schemaText).apply {
+            getJSONArray("pages").put(JSONObject("""{"id":"theme","title":{"text":"Настройки темы"}}"""))
+        }
         val assets = Files.createTempFile("settings-history-assets", ".apk").toFile().apply { deleteOnExit() }
         ZipOutputStream(assets.outputStream()).use {
             it.putNextEntry(ZipEntry("assets/reseam/$name/settings.json"))
-            it.write(schemaText.toByteArray())
+            it.write(testSchema.toString().toByteArray())
             it.closeEntry()
             for ((path, text) in mapOf(
-                "reseam/runtime/strings/default.json" to """{"clear_search":"Clear search"}""",
+                "reseam/runtime/strings/default.json" to """{"clear_search":"Clear search","back":"Back"}""",
                 "reseam/$name/strings/SharedSettingsStrings/default.json" to
                     """{"settings_search_history_remove":"Remove","settings_search_history_clear_all":"Clear all"}""",
             )) {
@@ -75,7 +83,7 @@ class SettingsSearchUiTest {
         val brand = Brand(schema.getJSONObject("brand").put("font", JSONObject.NULL), activity, "")
         val theme = Theme::class.java.getDeclaredConstructor(Brand::class.java, Boolean::class.javaPrimitiveType)
             .apply { isAccessible = true }.newInstance(brand, false)
-        val ui = Ui(activity, theme)
+        ui = Ui(activity, theme)
         val search = ui.searchBar("Search settings")
         field = search.getChildAt(1) as EditText
         search.onQueryChange { nativeQuery = it }
@@ -88,12 +96,71 @@ class SettingsSearchUiTest {
             addView(content)
         }
         scroll = ScrollView(activity).apply { addView(body) }
-        SettingsSearchUi.install(scroll, bundle, ui)
         page = Class.forName("app.reseam.runtime.ui.PageLayout").getDeclaredConstructor(Ui::class.java)
             .newInstance(ui) as LinearLayout
+        val bar = ui.topBar("RVX") {}
+        heading = bar.getChildAt(1) as TextView
+        primary = ui.colors.primary
+        page.addView(bar)
         page.addView(scroll)
+        SettingsSearchUi.install(scroll, bundle, ui, Any())
         activity.setContentView(page)
         body.requestFocus()
+    }
+
+    @Test
+    fun localizedPageTitleAppearsAlongsideNativeResults() {
+        val results = body.getChildAt(1) as LinearLayout
+        val native = View(body.context)
+        results.addView(native)
+        field.setText("настройки ТЕМЫ")
+        assertEquals(2, results.childCount)
+        assertSame(native, results.getChildAt(1))
+        val found = ArrayList<View>()
+        results.findViewsWithText(found, "Настройки темы", View.FIND_VIEWS_WITH_TEXT)
+        assertEquals("Настройки темы", (found.single() as TextView).text.toString())
+    }
+
+    @Test
+    fun pageTitleUsesSettingsAccent() {
+        assertEquals(primary, heading.currentTextColor)
+    }
+
+    @Test
+    fun appThemeUsesForegroundForPageAndSectionHeadings() {
+        val bundle = Reseam.bundle(BaseAppSettings.settingsSearchHistory.bundle)
+        val appTheme = YouTubeSharedSettings.settingsUseAppTheme
+        val original = appTheme.value
+        val light = BaseThemeUtils.getThemeLightColor()
+        try {
+            BaseThemeUtils.updateLightDarkModeStatus(2)
+            BaseThemeUtils.setThemeLightColor(0xffeeddaa.toInt())
+            appTheme.value = true
+            val section = ui.sectionLabel("Theme")
+            for (label in listOf(heading, section)) {
+                RvxSettingsAccent.styleHeading(label, bundle, ui)
+                assertEquals(0xffeeddaa.toInt(), label.currentTextColor)
+            }
+        } finally {
+            appTheme.value = original
+            BaseThemeUtils.setThemeLightColor(light)
+        }
+    }
+
+    @Test
+    fun pageMatchReplacesNoResultsMessage() {
+        val results = body.getChildAt(1) as LinearLayout
+        val empty = TextView(body.context)
+        results.addView(empty)
+        field.setText("Настройки темы")
+        assertNull(empty.parent)
+        assertEquals(1, results.childCount)
+    }
+
+    @Test
+    fun geminiIdsAreOrderedUniqueAndInBounds() {
+        assertEquals(listOf(2, 0), SettingsMatches.parseIds("[2,-1,2,3,0,1.2,null]", 3))
+        assertTrue(SettingsMatches.parseIds("invalid", 3).isEmpty())
     }
 
     private fun tap(view: View) {

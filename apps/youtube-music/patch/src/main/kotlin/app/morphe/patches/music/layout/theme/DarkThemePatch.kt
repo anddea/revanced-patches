@@ -60,6 +60,7 @@ import app.morphe.patches.shared.mainactivity.injectOnCreateMethodCall
 import app.morphe.patches.shared.mapping.resourceMappingPatch
 import app.morphe.patches.shared.layout.branding.addThemeSplashStyle
 import app.morphe.patches.shared.layout.branding.customBrandingSplashThemePatch
+import app.morphe.patches.shared.layout.theme.resolveThemeColor
 import app.reseam.patch.PatchRuntime
 import app.reseam.patch.after
 import app.reseam.patch.alwaysReturn
@@ -234,7 +235,7 @@ val darkThemePatch = patch(DARK_THEME.title) {
     settings(musicSettings) { rows.sections() }
 
     execute {
-        val customDarkThemeColor = options[darkThemeColorOption]
+        val customDarkThemeColor = resources.resolveThemeColor(options[darkThemeColorOption])
         fun hasColor(name: String) = resources.exists("color", name)
         val precompiledDarkThemeResources = stockDarkThemeColors.filterKeys(::hasColor)
 

@@ -60,6 +60,10 @@ def verify(apk, aapt2, icon, source, music=False, launcher_only=False):
             if match and re.search(r"android:enabled[^\n]*=true", alias):
                 enabled.append(match[1])
                 assert launcher_ref in alias
+        headers = ["action_bar_logo"] if music else [
+            "yt_wordmark_header_light", "yt_wordmark_header_dark",
+            "yt_premium_wordmark_header_light", "yt_premium_wordmark_header_dark",
+        ]
         if icon == "rvx_system" and not music:
             # A custom app name can change the suffix, but exactly one alias must be active.
             assert len(enabled) == 1 and re.fullmatch(r"\.revanced_rvx_system_\d+", enabled[0]), enabled
@@ -75,8 +79,18 @@ def verify(apk, aapt2, icon, source, music=False, launcher_only=False):
                     for role in ("custom_branding_splash", "notification_icon"):
                         wrapper = xml(f"res/drawable{qualifier}/revanced_{role}_{prefix}system.xml")
                         assert ref(f"drawable/revanced_{role}_{preset}") in wrapper
+                    for header in headers:
+                        base = "revanced_custom_branding_header_"
+                        manual_header = f"{base}{preset}_{header}"
+                        ref("drawable/" + manual_header)
+                        for density in ("mdpi", "hdpi", "xhdpi", "xxhdpi", "xxxhdpi"):
+                            assert f"res/drawable-{density}/{manual_header}.png" in names
+                        theme = "dark" if qualifier else "light"
+                        if header.endswith("_" + theme):
+                            wrapper = xml(f"res/drawable/{base}{prefix}system_{header}.xml")
+                            assert ref("drawable/" + manual_header) in wrapper
                     assert f"res/mipmap-night-anydpi/revanced_launcher_{preset}.xml" not in names
-            return {"apk": str(apk), "icon": icon, "status": "pass", "automatic": True, "manual": True}
+            return {"apk": str(apk), "icon": icon, "status": "pass", "automatic": True, "manual": True, "headers": True}
 
         assert enabled == [f".revanced_{icon}_1"], enabled
 
@@ -100,10 +114,6 @@ def verify(apk, aapt2, icon, source, music=False, launcher_only=False):
                     target = f"res/mipmap-{density}/revanced_adaptive_{role}_{icon}.png"
                     assert archive.read(target) == (source / "launcher" / f"mipmap-{density}" / filename).read_bytes(), target
 
-        headers = ["action_bar_logo"] if music else [
-            "yt_wordmark_header_light", "yt_wordmark_header_dark",
-            "yt_premium_wordmark_header_light", "yt_premium_wordmark_header_dark",
-        ]
         for header in headers:
             name = f"revanced_custom_branding_header_{icon}_{header}"
             ref("drawable/" + name)

@@ -59,6 +59,15 @@ public final class CommentsFilter extends Filter {
     private final StringFilterGroup timestampButton;
     private final StringTrieSearch exceptions = new StringTrieSearch();
 
+    private static StringFilterGroup previewGroup(boolean preserveSize, String... paths) {
+        return new StringFilterGroup(PlayerCommentsSettings.hidePreviewComment, paths) {
+            @Override
+            public boolean isEnabled() {
+                return super.isEnabled() && PlayerCommentsSettings.hidePreviewCommentType.getValue() == preserveSize;
+            }
+        };
+    }
+
     public CommentsFilter() {
         exceptions.addPatterns("macro_markers_list_item");
 
@@ -151,19 +160,16 @@ public final class CommentsFilter extends Filter {
                 "viewer_engagement_message" // message about poll, not poll itself
         );
 
-        final StringFilterGroup previewComment = new StringFilterGroup(
-                PlayerCommentsSettings.hidePreviewCommentOldMethod,
+        final StringFilterGroup previewComment = previewGroup(false,
                 COMMENT_ENTRY_POINT_TEASER_PATH,
                 "comments_entry_point_simplebox"
         );
 
-        commentsPreviewDots = new StringFilterGroup(
-                PlayerCommentsSettings.hidePreviewCommentOldMethod,
+        commentsPreviewDots = previewGroup(false,
                 VIDEO_METADATA_CAROUSEL_PATH
         );
 
-        previewCommentText = new StringFilterGroup(
-                PlayerCommentsSettings.hidePreviewCommentNewMethod,
+        previewCommentText = previewGroup(true,
                 COMMENT_ENTRY_POINT_TEASER_PATH
         );
 

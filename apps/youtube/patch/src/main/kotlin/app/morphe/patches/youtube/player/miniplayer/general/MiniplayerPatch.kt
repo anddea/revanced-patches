@@ -30,6 +30,9 @@ import app.morphe.patches.youtube.utils.patch.PatchList.MINIPLAYER
 import app.morphe.patches.youtube.utils.playservice.is_20_31_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_37_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_04_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_13_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_14_or_greater
+import app.morphe.patches.youtube.video.videoid.videoIdRead
 import app.morphe.patches.youtube.utils.playservice.is_21_29_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_32_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_39_or_greater
@@ -463,6 +466,36 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
                     MinimalMiniplayerPatch.isBarContainerVisibilityHooked.target.alwaysReturn(true)
                 }.onFailure { log.warn("Glass miniplayer: container visibility hook unavailable; retaining stock slide visibility: ${it.message}") }
             }
+            if (is_21_13_or_greater && !is_21_14_or_greater) {
+                // The native miniplayer maps the response to (title, author, live).
+                // Read the title on the foreground ID path, never from a prefetched response.
+                val idGetter = videoIdRead.previous {
+                    invokeInterface { params(); returns("Ljava/lang/String;") }
+                }
+                val id = idGetter.instruction.methodRef!!
+                val metadata = method("Native miniplayer title and author") {
+                    returns("Lj$/util/Optional;")
+                    params("Ljava/lang/Object;")
+                    calls { owner(id.definingClass); params(); returns("Ljava/lang/String;") }
+                    calls { name("<init>"); params("Ljava/lang/String;", "Ljava/lang/String;", "Z") }
+                }
+                val title = metadata.point {
+                    invokeDirect { name("<init>"); params("Ljava/lang/String;", "Ljava/lang/String;", "Z") }
+                }.writer(1).previous {
+                    invokeInterface { owner(id.definingClass); params(); returns("Ljava/lang/String;") }
+                }.instruction.methodRef!!
+                idGetter.captureArgumentAs("response", 0).before {
+                    val response = capture("response")
+                    MiniplayerPatch.setMinimalTitle(
+                        response.callInterface(id.definingClass, id.name, id.proto),
+                        response.callInterface(title.definingClass, title.name, title.proto),
+                    )
+                }
+                MiniplayerLegacyControlsFingerprintMatch1.captureAs("nativeControls").after {
+                    MiniplayerPatch.bindMinimalTitle(capture("nativeControls"))
+                }
+            }
+
             MiniplayerLegacyControlsFingerprintMatch1.captureAs("controls").after {
                 MinimalMiniplayerPatch.setLegacyControls(capture("controls"))
             }

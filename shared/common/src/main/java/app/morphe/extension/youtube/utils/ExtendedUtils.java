@@ -3,7 +3,6 @@ package app.morphe.extension.youtube.utils;
 import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 
 import app.morphe.extension.youtube.settings.PlayerFullscreenSettings;
-import app.morphe.extension.youtube.settings.PlayerCommentsSettings;
 import app.morphe.extension.youtube.patches.general.GeneralPatch;
 import app.morphe.extension.youtube.settings.GeneralSettings;
 import app.morphe.extension.shared.settings.SettingValues;
@@ -103,14 +102,6 @@ public class ExtendedUtils extends PackageUtils {
     public static boolean isSpoofingToLessThan(@NonNull String versionName) {
         if (!GeneralSettings.spoofAppVersion.getValue()) return false;
         return isVersionToLessThan(GeneralPatch.spoofAppVersionTarget(), versionName);
-    }
-
-    public static void setCommentPreviewSettings() {
-        final boolean enabled = PlayerCommentsSettings.hidePreviewComment.getValue();
-        final boolean newMethod = PlayerCommentsSettings.hidePreviewCommentType.getValue();
-
-        PlayerCommentsSettings.hidePreviewCommentOldMethod.setValue(enabled && !newMethod);
-        PlayerCommentsSettings.hidePreviewCommentNewMethod.setValue(enabled && newMethod);
     }
 
     public static LinearLayout prepareMainLayout(Context mContext) {

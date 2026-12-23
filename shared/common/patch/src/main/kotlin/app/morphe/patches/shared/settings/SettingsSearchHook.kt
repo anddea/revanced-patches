@@ -14,9 +14,15 @@ private const val PAGE = "Lapp/reseam/runtime/BuiltPage;"
 private const val SCROLL = "Landroid/widget/ScrollView;"
 
 internal fun installSettingsSearch() {
+    // Runtime lambdas use Reseam's own relocated Kotlin Function1.
+    val callback = "Lapp/reseam/runtime/kotlin/jvm/functions/Function1;"
+    SettingsSearchUi.openPage.implement {
+        param(0).cast(callback).callInterface(callback, "invoke", "(Ljava/lang/Object;)Ljava/lang/Object;", param(1))
+        returnVoid()
+    }
     // Install after the page is complete; the runtime owns result navigation and highlighting.
     SettingsScreen.settingsPage.target.after {
-        SettingsSearchUi.install(result.callVirtual(PAGE, "getScroll", "()$SCROLL"), param(0), param(1))
+        SettingsSearchUi.install(result.callVirtual(PAGE, "getScroll", "()$SCROLL"), param(0), param(1), param(4))
     }
 
     val session = klass(SESSION)
