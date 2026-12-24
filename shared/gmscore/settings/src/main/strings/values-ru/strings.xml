@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore не установлен</string>
+    <string name="gmscore_missing_message">Это приложение входит через GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), который не установлен. Установите его, откройте один раз и выдайте разрешения, которые он запросит, затем снова откройте это приложение.</string>
+    <string name="gmscore_get">Скачать GmsCore</string>
+    <string name="gmscore_close">Закрыть</string>
+    <string name="gmscore_mount_unsupported">Патч поддержки GmsCore ломает установки с монтированием</string>
+    <string name="gmscore_battery_optimized_title">Для GmsCore включена оптимизация батареи</string>
+    <string name="gmscore_battery_optimized_message">Android будет останавливать GmsCore в фоне, из-за чего вы выйдете из аккаунта и перестанут приходить уведомления. Отключите оптимизацию батареи для GmsCore.</string>
+    <string name="gmscore_open_settings">Открыть настройки</string>
+    <string name="gmscore_unavailable_title">GmsCore недоступен</string>
+    <string name="gmscore_unavailable_message">Приложение не может обратиться к GmsCore. Откройте GmsCore и проверьте его разрешения и настройки работы в фоне.</string>
+    <string name="gmscore_open_website">Открыть сайт</string>
+    <string name="gmscore_ignore">Игнорировать</string>
+    <string name="section_google_account">Аккаунт Google</string>
+    <string name="google_sign_in">Вход через</string>
+    <string name="google_sign_in_summary">Телефоны без сервисов Google Play всегда используют GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Как <xliff:g id="app">%1$s</xliff:g> будет входить в ваш аккаунт Google?</string>
+    <string name="google_sign_in_failed">Не удалось войти в Google. Повторите попытку.</string>
+    <string name="sign_in_setup_title">Настройка входа в Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> сначала нужно установить Reseam Keyring.\n\n• Пропатченные приложения никогда не видят ваш пароль\n• Данные для входа в Google остаются на этом телефоне\n• Каждое приложение получает только нужный ему доступ\n\nЭто нужно сделать только один раз. Android попросит разрешить установку.</string>
+    <string name="sign_in_setup_learn_more">Подробнее</string>
+    <string name="sign_in_setup_continue">Продолжить</string>
+    <string name="sign_in_setup_installing">Установка Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Не удалось установить Reseam Keyring. Повторите попытку.</string>
+    <string name="sign_in_setup_name_taken">Установлен поддельный Reseam Keyring. Сначала удалите его.</string>
+    <string name="keyring_update_title">Обновить Reseam Keyring</string>
+    <string name="keyring_update_message">В этом приложении есть более новая версия. Вы останетесь в своих аккаунтах.</string>
+    <string name="keyring_update_action">Обновить</string>
+    <string name="keyring_blocked_title">Reseam Keyring заблокирован</string>
+    <string name="keyring_blocked_message">Телефон блокирует приложение, через которое вы входите в Google.\n\n1. Нажмите «Открыть настройки»\n2. Включите «Автозапуск» или фоновую активность для Reseam Keyring\n3. Вернитесь сюда</string>
+    <string name="keyring_blocked_open_settings">Открыть настройки</string>
+    <string name="sign_in_again_title">Войдите в Google ещё раз</string>
+    <string name="sign_in_again_message">Вход в Google теперь выполняется через Reseam Keyring: данные для входа не попадают в пропатченные приложения. Android может предложить установить его.\n\nПока вы не войдёте снова, будут работать только загрузки. Чтобы сохранить их, используйте тот же аккаунт.</string>
+    <string name="signed_out">Вы не вошли в аккаунт. Работают только загрузки.</string>
+    <string name="sign_in_again_later">Не сейчас</string>
+    <string name="sign_in_again_sign_in">Войти</string>
+    <string name="gmscore_no_screen_handler">Нет приложения, которое может открыть этот экран</string>
+    <string name="google_sign_in_webview">Google WebView (без отдельного приложения)</string>
+    <string name="google_sign_in_choose_account">Выберите аккаунт</string>
+    <string name="google_sign_in_add_account">Добавить другой аккаунт</string>
+</resources>

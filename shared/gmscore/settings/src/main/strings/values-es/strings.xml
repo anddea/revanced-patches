@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore no está instalado</string>
+    <string name="gmscore_missing_message">Esta app inicia sesión mediante GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), que no está instalado. Instálalo, ábrelo una vez y concédele los permisos que pida; después vuelve a abrir esta app.</string>
+    <string name="gmscore_get">Obtener GmsCore</string>
+    <string name="gmscore_close">Cerrar</string>
+    <string name="gmscore_mount_unsupported">El parche de compatibilidad con GmsCore rompe las instalaciones montadas</string>
+    <string name="gmscore_battery_optimized_title">GmsCore tiene la optimización de batería activada</string>
+    <string name="gmscore_battery_optimized_message">Android detendrá GmsCore en segundo plano, lo que cierra tu sesión y rompe las notificaciones. Desactiva la optimización de batería para GmsCore.</string>
+    <string name="gmscore_open_settings">Abrir ajustes</string>
+    <string name="gmscore_unavailable_title">GmsCore no está disponible</string>
+    <string name="gmscore_unavailable_message">La app no puede acceder a GmsCore. Abre GmsCore y revisa sus permisos y sus ajustes de actividad en segundo plano.</string>
+    <string name="gmscore_open_website">Abrir sitio web</string>
+    <string name="gmscore_ignore">Ignorar</string>
+    <string name="section_google_account">Cuenta de Google</string>
+    <string name="google_sign_in">Iniciar sesión con</string>
+    <string name="google_sign_in_summary">Los teléfonos sin servicios de Google Play siempre usan GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">¿Cómo debe iniciar sesión <xliff:g id="app">%1$s</xliff:g> en tu cuenta de Google?</string>
+    <string name="google_sign_in_failed">No se pudo iniciar sesión en Google. Inténtalo de nuevo.</string>
+    <string name="sign_in_setup_title">Configurar el inicio de sesión de Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> necesita instalar primero Reseam Keyring.\n\n• Tus apps parcheadas nunca ven tu contraseña\n• Tu sesión de Google se queda en este teléfono\n• Cada app solo recibe el acceso que necesita\n\nSolo lo haces una vez. Android te pedirá que permitas la instalación.</string>
+    <string name="sign_in_setup_learn_more">Más información</string>
+    <string name="sign_in_setup_continue">Continuar</string>
+    <string name="sign_in_setup_installing">Instalando Reseam Keyring</string>
+    <string name="sign_in_setup_failed">No se pudo instalar Reseam Keyring. Inténtalo de nuevo.</string>
+    <string name="sign_in_setup_name_taken">Hay un Reseam Keyring falso instalado. Desinstálalo primero.</string>
+    <string name="keyring_update_title">Actualizar Reseam Keyring</string>
+    <string name="keyring_update_message">Esta app incluye una versión más reciente. Tus cuentas seguirán con la sesión iniciada.</string>
+    <string name="keyring_update_action">Actualizar</string>
+    <string name="keyring_blocked_title">Reseam Keyring está bloqueado</string>
+    <string name="keyring_blocked_message">Tu teléfono bloquea la app que inicia tu sesión en Google.\n\n1. Toca Abrir ajustes\n2. Activa Inicio automático o la actividad en segundo plano para Reseam Keyring\n3. Vuelve aquí</string>
+    <string name="keyring_blocked_open_settings">Abrir ajustes</string>
+    <string name="sign_in_again_title">Vuelve a iniciar sesión en Google</string>
+    <string name="sign_in_again_message">El inicio de sesión de Google ahora está en Reseam Keyring, que mantiene tu sesión fuera de tus apps parcheadas. Es posible que Android te pida instalarlo.\n\nHasta que vuelvas a iniciar sesión, solo funcionarán tus descargas. Usa la misma cuenta para conservarlas.</string>
+    <string name="signed_out">No has iniciado sesión. Solo funcionan las descargas.</string>
+    <string name="sign_in_again_later">Ahora no</string>
+    <string name="sign_in_again_sign_in">Iniciar sesión</string>
+    <string name="gmscore_no_screen_handler">No hay ninguna app disponible para abrir esta pantalla</string>
+</resources>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore n’est pas installé</string>
+    <string name="gmscore_missing_message">Cette application se connecte via GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), qui n’est pas installé. Installez-le, ouvrez-le une fois et accordez les autorisations qu’il demande, puis rouvrez cette application.</string>
+    <string name="gmscore_get">Obtenir GmsCore</string>
+    <string name="gmscore_close">Fermer</string>
+    <string name="gmscore_mount_unsupported">Le patch de prise en charge de GmsCore casse les installations montées</string>
+    <string name="gmscore_battery_optimized_title">L’optimisation de la batterie est active pour GmsCore</string>
+    <string name="gmscore_battery_optimized_message">Android arrêtera GmsCore en arrière-plan, ce qui vous déconnecte et casse les notifications. Désactivez l’optimisation de la batterie pour GmsCore.</string>
+    <string name="gmscore_open_settings">Ouvrir les paramètres</string>
+    <string name="gmscore_unavailable_title">GmsCore est indisponible</string>
+    <string name="gmscore_unavailable_message">L’application ne peut pas accéder à GmsCore. Ouvrez GmsCore et vérifiez ses autorisations et ses réglages d’activité en arrière-plan.</string>
+    <string name="gmscore_open_website">Ouvrir le site Web</string>
+    <string name="gmscore_ignore">Ignorer</string>
+    <string name="section_google_account">Compte Google</string>
+    <string name="google_sign_in">Se connecter avec</string>
+    <string name="google_sign_in_summary">Les téléphones sans services Google Play utilisent toujours GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Comment <xliff:g id="app">%1$s</xliff:g> doit-il se connecter à votre compte Google ?</string>
+    <string name="google_sign_in_failed">Impossible de se connecter à Google. Réessayez.</string>
+    <string name="sign_in_setup_title">Configurer la connexion à Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> doit d’abord installer Reseam Keyring.\n\n• Vos applications patchées ne voient jamais votre mot de passe\n• Votre connexion Google reste sur ce téléphone\n• Chaque application ne reçoit que l’accès dont elle a besoin\n\nVous ne le faites qu’une fois. Android vous demandera d’autoriser l’installation.</string>
+    <string name="sign_in_setup_learn_more">En savoir plus</string>
+    <string name="sign_in_setup_continue">Continuer</string>
+    <string name="sign_in_setup_installing">Installation de Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Impossible d’installer Reseam Keyring. Réessayez.</string>
+    <string name="sign_in_setup_name_taken">Un faux Reseam Keyring est installé. Désinstallez-le d’abord.</string>
+    <string name="keyring_update_title">Mettre à jour Reseam Keyring</string>
+    <string name="keyring_update_message">Cette application contient une version plus récente. Vos comptes restent connectés.</string>
+    <string name="keyring_update_action">Mettre à jour</string>
+    <string name="keyring_blocked_title">Reseam Keyring est bloqué</string>
+    <string name="keyring_blocked_message">Votre téléphone bloque l’application qui vous connecte à Google.\n\n1. Appuyez sur Ouvrir les paramètres\n2. Activez Démarrage automatique ou l’activité en arrière-plan pour Reseam Keyring\n3. Revenez ici</string>
+    <string name="keyring_blocked_open_settings">Ouvrir les paramètres</string>
+    <string name="sign_in_again_title">Reconnectez-vous à Google</string>
+    <string name="sign_in_again_message">La connexion à Google passe désormais par Reseam Keyring, qui garde vos identifiants hors de vos applications patchées. Android peut vous demander de l’installer.\n\nTant que vous n’êtes pas reconnecté, seuls vos téléchargements fonctionnent. Utilisez le même compte pour les conserver.</string>
+    <string name="signed_out">Vous êtes déconnecté. Seuls les téléchargements fonctionnent.</string>
+    <string name="sign_in_again_later">Pas maintenant</string>
+    <string name="sign_in_again_sign_in">Se connecter</string>
+    <string name="gmscore_no_screen_handler">Aucune application ne peut ouvrir cet écran</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="check_gms_core">Sprawdź GmsCore</string>
+    <string name="check_gms_core_description">Sprawdź, czy aplikacja GmsCore jest zainstalowana na urządzeniu i czy optymalizacja baterii jest wyłączona podczas uruchamiania aplikacji.\n\nJeśli GmsCore nie jest zainstalowany, aplikacja nie będzie działać, dlatego nie zaleca się wyłączania tej opcji</string>
+    <string name="disable_core_services">Wyłącz usługi podstawowe</string>
+    <string name="disable_core_services_description">Aby odtworzyć problem z odtwarzaniem, wyłączono kilka podstawowych usług, w tym PoToken.\n\nNie włączaj tej opcji, chyba że testujesz na niskim poziomie</string>
+    <string name="enable_po_token_by_default">Włącz PoToken domyślnie</string>
+    <string name="enable_po_token_by_default_description">Domyślnie włącza PoToken i wyłącza strumienie wideo typu „spoof”</string>
+    <string name="gms_core_vendor_group_id">Identyfikator grupy dostawców GmsCore</string>
+    <string name="gms_core_vendor_group_id_description">Sprzedawca\'ID grupy s dla GmsCore. Nie zmieniaj tej opcji, jeśli nie wiesz, co robisz</string>
+    <string name="gms_core_vendor_group_id_reseam_gmscore">Badania GmsCore</string>
+    <string name="package_name_description">Nazwa pakietu do wykorzystania w obsłudze GmsCore</string>
+    <string name="package_name_youtube">Nazwa pakietu YouTube</string>
+    <string name="package_name_youtube_clone">Klon</string>
+    <string name="package_name_youtube_default">Domyślna</string>
+    <string name="package_name_youtube_description">W przypadku Reseam Keyring wybierz app.reseam.android.youtube. Dla wszystkich pozostałych nazw pakietów użyj GmsCore</string>
+    <string name="package_name_youtube_music">Nazwa pakietu YouTube Music</string>
+    <string name="package_name_youtube_music_clone">Klon</string>
+    <string name="package_name_youtube_music_default">Domyślna</string>
+    <string name="package_name_youtube_music_description">W przypadku Reseam Keyring wybierz app.reseam.android.apps.youtube.music. Wszystkie pozostałe nazwy pakietów korzystają z GmsCore</string>
+    <string name="patch_all_manifest">Popraw wszystkie komponenty manifestu</string>
+    <string name="patch_all_manifest_description">Załataj wszystkie uprawnienia, intencje i uprawnienia dostawców treści obsługiwane przez GmsCore</string>
+</resources>

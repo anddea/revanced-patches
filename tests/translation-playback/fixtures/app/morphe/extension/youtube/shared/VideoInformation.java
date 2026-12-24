@@ -4,6 +4,9 @@ import app.morphe.extension.youtube.patches.voiceovertranslation.TranslationPlay
 
 public class VideoInformation {
     public static long time;
+    public static float playbackSpeed = 1;
+    public static float getPlaybackSpeed() { return playbackSpeed; }
+    public static boolean isAtEndOfVideo() { return length > 0 && time >= length; }
 
     public static long getVideoTime() {
         return time;
@@ -11,10 +14,12 @@ public class VideoInformation {
 
     public static String channel, author, title;
     public static long length;
+    public static long getVideoLength() { return length; }
     public static boolean live;
     public static Object player;
     public static String id = "";
     public static boolean playing, fail, available = true;
+    public static boolean deferPlay;
     public static int playCalls, pauseCalls;
 
     public static boolean isCurrentPlayer(Object p) {
@@ -34,7 +39,8 @@ public class VideoInformation {
         if (!available) return false;
         if (value) playCalls++;
         else pauseCalls++;
-        playing = TranslationPlaybackController.overridePlayWhenReady(player, value);
+        boolean requested = TranslationPlaybackController.overridePlayWhenReady(player, value);
+        playing = requested && !deferPlay;
         return true;
     }
 

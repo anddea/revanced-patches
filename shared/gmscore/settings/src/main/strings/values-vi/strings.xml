@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">Chưa cài GmsCore</string>
+    <string name="gmscore_missing_message">Ứng dụng này đăng nhập qua GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), nhưng GmsCore chưa được cài. Hãy cài đặt, mở một lần và cấp các quyền mà nó yêu cầu, sau đó mở lại ứng dụng này.</string>
+    <string name="gmscore_get">Tải GmsCore</string>
+    <string name="gmscore_close">Đóng</string>
+    <string name="gmscore_mount_unsupported">Bản vá hỗ trợ GmsCore làm hỏng bản cài đặt kiểu gắn</string>
+    <string name="gmscore_battery_optimized_title">GmsCore đang bị tối ưu hóa pin</string>
+    <string name="gmscore_battery_optimized_message">Android sẽ dừng GmsCore khi chạy nền, khiến bạn bị đăng xuất và không nhận được thông báo. Hãy tắt tối ưu hóa pin cho GmsCore.</string>
+    <string name="gmscore_open_settings">Mở cài đặt</string>
+    <string name="gmscore_unavailable_title">Không dùng được GmsCore</string>
+    <string name="gmscore_unavailable_message">Ứng dụng không truy cập được GmsCore. Hãy mở GmsCore và kiểm tra quyền cũng như cài đặt hoạt động trong nền.</string>
+    <string name="gmscore_open_website">Mở trang web</string>
+    <string name="gmscore_ignore">Bỏ qua</string>
+    <string name="section_google_account">Tài khoản Google</string>
+    <string name="google_sign_in">Đăng nhập bằng</string>
+    <string name="google_sign_in_summary">Điện thoại không có dịch vụ Google Play luôn dùng GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title"><xliff:g id="app">%1$s</xliff:g> nên đăng nhập vào tài khoản Google của bạn bằng cách nào?</string>
+    <string name="google_sign_in_failed">Không thể đăng nhập vào Google. Hãy thử lại.</string>
+    <string name="sign_in_setup_title">Thiết lập đăng nhập Google</string>
+    <string name="sign_in_setup_message">Trước tiên, <xliff:g id="app">%1$s</xliff:g> cần cài đặt Reseam Keyring.\n\n• Các ứng dụng đã vá không bao giờ thấy mật khẩu của bạn\n• Thông tin đăng nhập Google của bạn luôn nằm trên điện thoại này\n• Mỗi ứng dụng chỉ nhận được quyền truy cập cần thiết\n\nBạn chỉ cần làm việc này một lần. Android sẽ hỏi bạn có cho phép cài đặt không.</string>
+    <string name="sign_in_setup_learn_more">Tìm hiểu thêm</string>
+    <string name="sign_in_setup_continue">Tiếp tục</string>
+    <string name="sign_in_setup_installing">Đang cài đặt Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Không thể cài đặt Reseam Keyring. Hãy thử lại.</string>
+    <string name="sign_in_setup_name_taken">Có Reseam Keyring giả mạo trên máy. Hãy gỡ cài đặt trước.</string>
+    <string name="keyring_update_title">Cập nhật Reseam Keyring</string>
+    <string name="keyring_update_message">Ứng dụng này có kèm phiên bản mới hơn. Các tài khoản của bạn vẫn đăng nhập.</string>
+    <string name="keyring_update_action">Cập nhật</string>
+    <string name="keyring_blocked_title">Reseam Keyring bị chặn</string>
+    <string name="keyring_blocked_message">Điện thoại của bạn đang chặn ứng dụng giúp bạn đăng nhập vào Google.\n\n1. Nhấn Mở cài đặt\n2. Bật Tự khởi chạy hoặc hoạt động trong nền cho Reseam Keyring\n3. Quay lại đây</string>
+    <string name="keyring_blocked_open_settings">Mở cài đặt</string>
+    <string name="sign_in_again_title">Đăng nhập lại vào Google</string>
+    <string name="sign_in_again_message">Tính năng đăng nhập Google đã chuyển sang Reseam Keyring, giúp thông tin đăng nhập của bạn nằm ngoài các ứng dụng đã vá. Android có thể yêu cầu bạn cài đặt ứng dụng này.\n\nCho đến khi bạn đăng nhập lại, chỉ các nội dung đã tải xuống hoạt động. Hãy dùng cùng một tài khoản để giữ lại chúng.</string>
+    <string name="signed_out">Bạn đã đăng xuất. Chỉ nội dung tải xuống hoạt động.</string>
+    <string name="sign_in_again_later">Để sau</string>
+    <string name="sign_in_again_sign_in">Đăng nhập</string>
+    <string name="gmscore_no_screen_handler">Không có ứng dụng nào mở được màn hình này</string>
+</resources>

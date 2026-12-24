@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore tidak terpasang</string>
+    <string name="gmscore_missing_message">Aplikasi ini login melalui GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), yang belum terpasang. Pasang, buka sekali dan berikan izin yang dimintanya, lalu buka aplikasi ini lagi.</string>
+    <string name="gmscore_get">Dapatkan GmsCore</string>
+    <string name="gmscore_close">Tutup</string>
+    <string name="gmscore_mount_unsupported">Patch dukungan GmsCore merusak instalasi mount</string>
+    <string name="gmscore_battery_optimized_title">GmsCore dioptimalkan baterai</string>
+    <string name="gmscore_battery_optimized_message">Android akan menghentikan GmsCore di latar belakang, yang membuat Anda logout dan merusak notifikasi. Nonaktifkan pengoptimalan baterai untuk GmsCore.</string>
+    <string name="gmscore_open_settings">Buka setelan</string>
+    <string name="gmscore_unavailable_title">GmsCore tidak tersedia</string>
+    <string name="gmscore_unavailable_message">Aplikasi tidak dapat mengakses GmsCore. Buka GmsCore dan periksa izin serta setelan aktivitas latar belakangnya.</string>
+    <string name="gmscore_open_website">Buka situs</string>
+    <string name="gmscore_ignore">Abaikan</string>
+    <string name="section_google_account">Akun Google</string>
+    <string name="google_sign_in">Login dengan</string>
+    <string name="google_sign_in_summary">Ponsel tanpa layanan Google Play selalu memakai GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title">Bagaimana <xliff:g id="app">%1$s</xliff:g> login ke akun Google Anda?</string>
+    <string name="google_sign_in_failed">Tidak dapat login ke Google. Coba lagi.</string>
+    <string name="sign_in_setup_title">Siapkan login Google</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> perlu menginstal Reseam Keyring terlebih dahulu.\n\n• Aplikasi yang di-patch tidak pernah melihat sandi Anda\n• Login Google Anda tetap di ponsel ini\n• Setiap aplikasi hanya mendapat akses yang diperlukan\n\nAnda hanya perlu melakukannya sekali. Android akan meminta Anda mengizinkan penginstalan.</string>
+    <string name="sign_in_setup_learn_more">Pelajari lebih lanjut</string>
+    <string name="sign_in_setup_continue">Lanjutkan</string>
+    <string name="sign_in_setup_installing">Menginstal Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Tidak dapat menginstal Reseam Keyring. Coba lagi.</string>
+    <string name="sign_in_setup_name_taken">Reseam Keyring palsu terinstal. Uninstal dulu.</string>
+    <string name="keyring_update_title">Perbarui Reseam Keyring</string>
+    <string name="keyring_update_message">Aplikasi ini menyertakan versi yang lebih baru. Akun Anda tetap login.</string>
+    <string name="keyring_update_action">Update</string>
+    <string name="keyring_blocked_title">Reseam Keyring diblokir</string>
+    <string name="keyring_blocked_message">Ponsel Anda memblokir aplikasi yang membuat Anda login ke Google.\n\n1. Ketuk Buka setelan\n2. Aktifkan Mulai otomatis atau aktivitas latar belakang untuk Reseam Keyring\n3. Kembali ke sini</string>
+    <string name="keyring_blocked_open_settings">Buka setelan</string>
+    <string name="sign_in_again_title">Login ke Google lagi</string>
+    <string name="sign_in_again_message">Login Google kini dipindahkan ke Reseam Keyring, yang menjaga data login Anda di luar aplikasi yang di-patch. Android mungkin meminta Anda menginstalnya.\n\nSebelum Anda login lagi, hanya hasil download yang berfungsi. Gunakan akun yang sama agar tidak hilang.</string>
+    <string name="signed_out">Anda sudah logout. Hanya hasil download yang berfungsi.</string>
+    <string name="sign_in_again_later">Jangan sekarang</string>
+    <string name="sign_in_again_sign_in">Masuk</string>
+    <string name="gmscore_no_screen_handler">Tidak ada aplikasi untuk membuka layar ini</string>
+</resources>

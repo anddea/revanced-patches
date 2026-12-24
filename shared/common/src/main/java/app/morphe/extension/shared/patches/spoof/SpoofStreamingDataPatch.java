@@ -1,0 +1,136 @@
+package app.morphe.extension.shared.patches.spoof;
+
+import app.morphe.extension.youtube.settings.LiveChatTranslationSettings;
+import app.morphe.extension.shared.settings.SettingValues;
+import app.morphe.extension.music.settings.MiscellaneousSettings;
+import app.morphe.extension.shared.settings.BaseAppSettings;
+import static app.morphe.extension.shared.spoof.js.JavaScriptEngineSupport.supportsJavaScriptEngine;
+
+import android.net.Uri;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+import com.google.protos.youtube.api.innertube.StreamingDataOuterClass.StreamingData;
+
+import java.nio.ByteBuffer;
+import java.util.List;
+import java.util.Map;
+
+import app.morphe.extension.shared.patches.AppCheckPatch;
+import app.morphe.extension.shared.patches.PatchStatus;
+import app.morphe.extension.shared.spoof.ClientType;
+import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
+import app.morphe.extension.shared.spoof.js.JavaScriptManager;
+import app.morphe.extension.shared.utils.Logger;
+
+@SuppressWarnings("unused")
+public class SpoofStreamingDataPatch {
+    // Keep the old name for existing availability classes and settings that still reference it.
+    private static final boolean J2V8_LIBRARY_AVAILABILITY = supportsJavaScriptEngine();
+    private static final boolean JAVASCRIPT_ENGINE_AVAILABILITY = supportsJavaScriptEngine();
+
+    public static final boolean SPOOF_STREAMING_DATA =
+            BaseAppSettings.spoofStreamingData.getValue() && PatchStatus.SpoofStreamingData();
+
+    private static boolean isSpoofingEnabled() {
+        return SPOOF_STREAMING_DATA;
+    }
+
+    @NonNull
+    public static ClientType getSelectedClientType() {
+        if (AppCheckPatch.IS_YOUTUBE) {
+            return SettingValues.enumValue(LiveChatTranslationSettings.spoofVideoStreamsClientType, app.morphe.extension.shared.spoof.ClientType.class);
+        }
+
+        return SettingValues.enumValue(MiscellaneousSettings.spoofVideoStreamsClientType, app.morphe.extension.shared.spoof.ClientType.class);
+    }
+
+    /** Uses the client of the streams supplied for this video, even when other fetches finish later. */
+    public static boolean disableSABR(@Nullable String videoId) {
+        return SpoofVideoStreamsPatch.disableSABR(videoId);
+    }
+
+    public static boolean disableSABR() {
+        return SpoofVideoStreamsPatch.disableSABR();
+    }
+
+    public static boolean fixHLSCurrentTime(boolean original) {
+        return SpoofVideoStreamsPatch.fixHLSCurrentTime(original);
+    }
+
+    public static boolean usePlaybackStartFeatureFlag(boolean original) {
+        return SpoofVideoStreamsPatch.usePlaybackStartFeatureFlag(original);
+    }
+
+    public static void fetchStreams(String url, Map<String, String> requestHeader, @Nullable byte[] body) {
+        if (AppCheckPatch.IS_YOUTUBE) {
+            app.morphe.extension.youtube.patches.spoof.SpoofVideoStreamsPatch.setClientOrderToUse();
+        } else {
+            app.morphe.extension.music.patches.spoof.SpoofVideoStreamsPatch.setClientOrderToUse();
+        }
+        SpoofVideoStreamsPatch.fetchStreams(url, requestHeader, body);
+    }
+
+    @Nullable
+    public static StreamingData getStreamingData(@NonNull String videoId) {
+        if (!isSpoofingEnabled()) {
+            return null;
+        }
+
+        try {
+            byte[] playerResponse = SpoofVideoStreamsPatch.getStreamingData(videoId);
+            if (playerResponse == null) {
+                return null;
+            }
+
+            return StreamingDataOuterClassPatch.parseFrom(ByteBuffer.wrap(playerResponse));
+        } catch (Exception ex) {
+            Logger.printException(() -> "getStreamingData failure", ex);
+            return null;
+        }
+    }
+
+    public static List<Object> prioritizeVideoQuality(@Nullable String videoId, @NonNull List<Object> adaptiveFormats) {
+        return adaptiveFormats;
+    }
+
+    @Nullable
+    public static byte[] removeVideoPlaybackPostBody(Uri uri, int method, byte[] postData) {
+        return SpoofVideoStreamsPatch.removeVideoPlaybackPostBody(uri, method, postData);
+    }
+
+    @Nullable
+    public static String newPlayerResponseParameter(@NonNull String newlyLoadedVideoId, @Nullable String playerParameter) {
+        return playerParameter;
+    }
+
+    @Nullable
+    public static String newPlayerResponseParameter(@NonNull String newlyLoadedVideoId,
+                                                    @Nullable String playerParameter,
+                                                    @Nullable String newlyLoadedPlaylistId,
+                                                    boolean isShortAndOpeningOrPlaying) {
+        return playerParameter;
+    }
+
+    public static void initializeJavascript() {
+        if (isSpoofingEnabled()
+                && getSelectedClientType().requireJS
+                && JAVASCRIPT_ENGINE_AVAILABILITY) {
+            app.morphe.extension.shared.utils.Utils.runOnBackgroundThread(JavaScriptManager::getSignatureTimestamp);
+        }
+    }
+
+    public static String appendSpoofedClient(String format) {
+        return SpoofVideoStreamsPatch.appendSpoofedClient(format);
+    }
+
+    public static boolean isJavaScriptEngineAvailable() {
+        return J2V8_LIBRARY_AVAILABILITY;
+    }
+
+    public static boolean multiAudioTrackAvailable() {
+        return !SpoofVideoStreamsPatch.spoofingToClientWithNoMultiAudioStreams();
+    }
+
+}

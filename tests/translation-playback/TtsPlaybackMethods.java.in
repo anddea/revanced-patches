@@ -1,0 +1,55 @@
+package app.morphe.extension.youtube.patches.voiceovertranslation;
+
+import app.morphe.extension.shared.utils.Utils;
+import java.util.concurrent.CountDownLatch;
+
+
+class TtsPlaybackBoundaries {
+    MediaPlayer currentPlayer;
+    float currentPlaybackRate = 1.0f;
+    boolean currentPlaybackFollowsVideo, currentPlaybackCompleted, awaitingSeek;
+
+    static class VideoInformation {
+        static boolean playing, ended;
+        static boolean isPlayerPlaying() { return playing; }
+        static boolean isAtEndOfVideo() { return ended; }
+    }
+    static class GoogleVoiceOverTranslationPatch {
+        static final java.util.List<Exception> failures = new java.util.ArrayList<>();
+        static void logError(java.util.function.Supplier<String> error, Exception e) {
+            failures.add(e);
+            if (error.get().isEmpty()) throw new AssertionError("Missing playback diagnostic");
+        }
+    }
+
+    static class PlaybackParams {
+        float speed;
+        PlaybackParams setSpeed(float value) { speed = value; return this; }
+    }
+    static class MediaPlayer {
+        java.util.function.Consumer<MediaPlayer> completed, seekCompleted;
+        boolean delayed;
+        void setOnSeekCompleteListener(java.util.function.Consumer<MediaPlayer> listener) { seekCompleted = listener; }
+        void finishSeek() { seekCompleted.accept(this); }
+        void setOnCompletionListener(java.util.function.Consumer<MediaPlayer> listener) { completed = listener; }
+        boolean playing, fail;
+        int starts, pauses, rateChanges, position, seeks;
+        float rate = 1.0f;
+        boolean isPlaying() {
+            if (fail) throw new IllegalStateException("released audio");
+            return playing;
+        }
+        void start() { starts++; playing = true; }
+        void pause() { pauses++; playing = false; }
+        void seekTo(int time) { seeks++; position = time; if (!delayed) finishSeek(); }
+        void setPlaybackParams(PlaybackParams params) {
+            rateChanges++;
+            rate = params.speed;
+            playing = true;
+        }
+    }
+}
+
+public class TtsPlaybackMethods extends TtsPlaybackBoundaries {
+    // PRODUCTION_METHODS
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">未安裝 GmsCore</string>
+    <string name="gmscore_missing_message">這個應用程式透過 GmsCore (<xliff:g id="packageName">%1$s</xliff:g>) 登入，但尚未安裝 GmsCore。請安裝它、開啟一次並授予它要求的權限，然後再開啟這個應用程式。</string>
+    <string name="gmscore_get">取得 GmsCore</string>
+    <string name="gmscore_close">關閉</string>
+    <string name="gmscore_mount_unsupported">GmsCore 支援修補程式會使掛載安裝無法運作</string>
+    <string name="gmscore_battery_optimized_title">GmsCore 受到電池最佳化限制</string>
+    <string name="gmscore_battery_optimized_message">Android 會在背景停止 GmsCore，導致你被登出，也收不到通知。請為 GmsCore 關閉電池最佳化。</string>
+    <string name="gmscore_open_settings">開啟設定</string>
+    <string name="gmscore_unavailable_title">無法使用 GmsCore</string>
+    <string name="gmscore_unavailable_message">應用程式無法存取 GmsCore。請開啟 GmsCore，檢查它的權限和背景活動設定。</string>
+    <string name="gmscore_open_website">開啟網站</string>
+    <string name="gmscore_ignore">忽略</string>
+    <string name="section_google_account">Google 帳號</string>
+    <string name="google_sign_in">登入方式</string>
+    <string name="google_sign_in_summary">沒有 Google Play 服務的手機一律使用 GmsCore。</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_choice_title"><xliff:g id="app">%1$s</xliff:g> 要如何登入你的 Google 帳號？</string>
+    <string name="google_sign_in_failed">無法登入 Google。請再試一次。</string>
+    <string name="sign_in_setup_title">設定 Google 登入</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> 需要先安裝 Reseam Keyring。\n\n• 修補後的應用程式永遠看不到你的密碼\n• 你的 Google 登入資訊會留在這部手機上\n• 每個應用程式只會取得所需的存取權\n\n只需設定一次。Android 會請你允許安裝。</string>
+    <string name="sign_in_setup_learn_more">瞭解詳情</string>
+    <string name="sign_in_setup_continue">繼續</string>
+    <string name="sign_in_setup_installing">正在安裝 Reseam Keyring</string>
+    <string name="sign_in_setup_failed">無法安裝 Reseam Keyring。請再試一次。</string>
+    <string name="sign_in_setup_name_taken">已安裝假冒的 Reseam Keyring。請先解除安裝。</string>
+    <string name="keyring_update_title">更新 Reseam Keyring</string>
+    <string name="keyring_update_message">此應用程式附帶較新的版本。你的帳號會維持登入狀態。</string>
+    <string name="keyring_update_action">更新</string>
+    <string name="keyring_blocked_title">Reseam Keyring 遭到封鎖</string>
+    <string name="keyring_blocked_message">你的手機封鎖了用來登入 Google 的應用程式。\n\n1. 輕觸「開啟設定」\n2. 為 Reseam Keyring 開啟「自動啟動」或背景活動\n3. 返回這裡</string>
+    <string name="keyring_blocked_open_settings">開啟設定</string>
+    <string name="sign_in_again_title">請重新登入 Google</string>
+    <string name="sign_in_again_message">Google 登入已移至 Reseam Keyring，你的登入資訊不會再留在修補後的應用程式中。Android 可能會請你安裝它。\n\n重新登入之前，只能使用已下載的內容。請使用同一個帳戶以保留這些內容。</string>
+    <string name="signed_out">你已登出，只有下載內容可用。</string>
+    <string name="sign_in_again_later">稍後再說</string>
+    <string name="sign_in_again_sign_in">登入</string>
+    <string name="gmscore_no_screen_handler">沒有可開啟這個畫面的應用程式</string>
+</resources>

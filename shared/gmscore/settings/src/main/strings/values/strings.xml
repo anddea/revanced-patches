@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="gmscore_missing_title">GmsCore is not installed</string>
+    <string name="gmscore_missing_message">This app signs in through GmsCore (<xliff:g id="packageName">%1$s</xliff:g>), which is not installed. Install it, open it once and grant the permissions it asks for, then open this app again.</string>
+    <string name="gmscore_get">Get GmsCore</string>
+    <string name="gmscore_close">Close</string>
+    <string name="gmscore_mount_unsupported">The GmsCore support patch breaks mount installations</string>
+    <string name="gmscore_battery_optimized_title">GmsCore is battery optimized</string>
+    <string name="gmscore_battery_optimized_message">Android will stop GmsCore in the background, which signs you out and breaks notifications. Turn battery optimization off for GmsCore.</string>
+    <string name="gmscore_open_settings">Open settings</string>
+    <string name="gmscore_unavailable_title">GmsCore is unavailable</string>
+    <string name="gmscore_unavailable_message">The app cannot access GmsCore. Open GmsCore and check its permissions and background activity settings.</string>
+    <string name="gmscore_open_website">Open website</string>
+    <string name="gmscore_ignore">Ignore</string>
+    <string name="section_google_account">Google account</string>
+    <string name="google_sign_in">Sign in with</string>
+    <string name="google_sign_in_summary">Phones without Google Play services always use GmsCore.</string>
+    <string name="google_sign_in_keyring">Reseam Keyring</string>
+    <string name="google_sign_in_webview">Google WebView (no helper app)</string>
+    <string name="google_sign_in_choose_account">Choose an account</string>
+    <string name="google_sign_in_add_account">Add another account</string>
+    <string name="google_sign_in_gmscore" translatable="false">GmsCore</string>
+    <string name="google_sign_in_choice_title">How should <xliff:g id="app">%1$s</xliff:g> sign in to your Google account?</string>
+    <string name="google_sign_in_failed">Couldn\'t sign in to Google. Try again.</string>
+    <string name="sign_in_setup_title">Set up Google sign-in</string>
+    <string name="sign_in_setup_message"><xliff:g id="app">%1$s</xliff:g> needs to install Reseam Keyring first.\n\n• Your patched apps never see your password\n• Your Google login stays on this phone\n• Each app only gets the access it needs\n\nYou only do this once. Android will ask you to allow the install.</string>
+    <string name="sign_in_setup_learn_more">Learn more</string>
+    <string name="sign_in_setup_continue">Continue</string>
+    <string name="sign_in_setup_installing">Installing Reseam Keyring</string>
+    <string name="sign_in_setup_failed">Couldn\'t install Reseam Keyring. Try again.</string>
+    <string name="sign_in_setup_name_taken">A fake Reseam Keyring is installed. Uninstall it first.</string>
+    <string name="keyring_update_title">Update Reseam Keyring</string>
+    <string name="keyring_update_message">This app comes with a newer version. Your accounts stay signed in.</string>
+    <string name="keyring_update_action">Update</string>
+    <string name="keyring_blocked_title">Reseam Keyring is blocked</string>
+    <string name="keyring_blocked_message">Your phone is blocking the app that signs you in to Google.\n\n1. Tap Open settings\n2. Turn on Autostart or background activity for Reseam Keyring\n3. Come back here</string>
+    <string name="keyring_blocked_open_settings">Open settings</string>
+    <string name="sign_in_again_title">Sign in to Google again</string>
+    <string name="sign_in_again_message">Google sign-in has moved to Reseam Keyring, which keeps your login out of your patched apps. Android may ask you to install it.\n\nUntil you sign in again, only your downloads work. Use the same account to keep them.</string>
+    <string name="signed_out">You\'re signed out. Only downloads work.</string>
+    <string name="sign_in_again_later">Not now</string>
+    <string name="sign_in_again_sign_in">Sign in</string>
+    <string name="gmscore_no_screen_handler">No app is available to open this screen</string>
+</resources>

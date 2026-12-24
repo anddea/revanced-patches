@@ -14,9 +14,98 @@ import java.io.File;
 import java.util.*;
 
 public class GooglePauseMethodsTest {
+    @Test public void onlyAnActiveMatchingRejectionCanCloseAndConsumeTheFailure() {
+        TtsPrefetcher.rejected = true;
+        GooglePauseMethods.sessionEnabled = false;
+        assertFalse(GooglePauseMethods.stopUnavailableEdge("edge", "ru"));
+        assertEquals(0, GooglePauseMethods.notifications);
+        GooglePauseMethods.sessionEnabled = true;
+        assertTrue(GooglePauseMethods.stopUnavailableEdge("edge", "ru"));
+        assertFalse(GooglePauseMethods.sessionEnabled);
+        assertEquals(1, GooglePauseMethods.notifications);
+        assertFalse(GooglePauseMethods.stopUnavailableEdge("edge", "ru"));
+    }
+
+    @Test public void selectingAnotherVoiceRetiresTheRejectedQueue() {
+        TtsPrefetcher.rejected = true;
+        GooglePauseMethods.onVoiceChanged();
+        assertFalse(TtsPrefetcher.rejected);
+        assertEquals(1, TtsPrefetcher.clears);
+        assertTrue(GooglePauseMethods.sessionEnabled);
+        assertTrue(held());
+    }
+
+    @Test public void firstMillisecondAndExpiredCueUseANonnegativePlaybackPosition() throws Exception {
+        for (long time : new long[] {-1, 0}) {
+            before();
+            VideoInformation.time = time;
+            TranscriptSegment current = GooglePauseMethods.segments.get(0);
+            current.endMs = 1;
+            TranscriptSegment expired = new TranscriptSegment();
+            expired.endMs = 0;
+            GooglePauseMethods.segments.add(0, expired);
+            GooglePauseMethods.onEdgeStartupFailure("a", current, "edge", "ru");
+            assertFalse(held());
+            assertFalse(GooglePauseMethods.sessionEnabled);
+        }
+    }
+
+    @Test public void retryCannotReuseABusyOrAlreadyFailedMixer() {
+        GooglePauseMethods.lastSpokenIndex = 0;
+        assertFalse(GooglePauseMethods.startMix());
+        GooglePauseMethods.lastSpokenIndex = -1;
+        GooglePauseMethods.mixFailed = true;
+        assertFalse(GooglePauseMethods.startMix());
+        GooglePauseMethods.mixFailed = false;
+        assertTrue(GooglePauseMethods.startMix());
+    }
+
+    @Test public void availableCatalogDoesNotStartTheSystemService() {
+        GooglePauseMethods.tts = null;
+        VoiceCatalog.available = true;
+        GooglePauseMethods.voice = GooglePauseMethods.TTS_ENGINE_SYSTEM;
+        GooglePauseMethods.prepareEdgeVoices("a");
+        assertNull(GooglePauseMethods.tts);
+    }
+
+    @Test public void aSeekAfterAMixerTimeoutReleasesTheSeparatePlayerFirst() {
+        GooglePauseMethods.mixFailed = true;
+        GooglePauseMethods.lastSpokenIndex = 53;
+        TranscriptTranslator.waiting = new java.util.concurrent.CountDownLatch(1);
+        try {
+            assertTrue(GooglePauseMethods.resetAfterSeek(230000));
+            assertEquals(0, TranscriptTranslator.waiting.getCount());
+            assertEquals(1, GooglePauseMethods.retries);
+            assertEquals(1, GooglePauseMethods.stopped);
+            assertEquals(-1, GooglePauseMethods.lastSpokenIndex);
+            assertTrue(GooglePauseMethods.wasExplicitSeek);
+        } finally {
+            TranscriptTranslator.waiting = null;
+        }
+    }
+
+    @Test public void mixerRetryCannotSuppressAnUnavailableOrPreviewVoice() {
+        GooglePauseMethods.mixFailed = true;
+        GooglePauseMethods.mixerAvailable = false;
+        assertFalse(GooglePauseMethods.resetAfterSeek(10000));
+        assertEquals(1, GooglePauseMethods.retries);
+        GooglePauseMethods.mixFailed = true;
+        GooglePauseMethods.mixerAvailable = true;
+        GooglePauseMethods.isTestSpeaking = true;
+        assertFalse(GooglePauseMethods.resetAfterSeek(20000));
+        assertEquals(1, GooglePauseMethods.retries);
+    }
+
+    @Test public void aRegularSeekDoesNotStartAnotherMixer() {
+        assertFalse(GooglePauseMethods.resetAfterSeek(12000));
+        assertEquals(0, GooglePauseMethods.retries);
+        assertEquals(1, GooglePauseMethods.stopped);
+    }
+
     @Before
     public void before() throws Exception {
         new TranslationPlaybackControllerTest().before();
+        GooglePauseMethods.failure = null;
         Settings.GOOGLE_VOT_ENABLED.value = true;
         Settings.GOOGLE_VOT_PAUSE_WHILE_PREPARING.value = true;
         VideoInformation.id = "a";
@@ -30,6 +119,9 @@ public class GooglePauseMethodsTest {
         GooglePauseMethods.lang = "ru";
         GooglePauseMethods.voice = "edge";
         GooglePauseMethods.sessionEnabled = true;
+        GooglePauseMethods.mixFailed = GooglePauseMethods.isTestSpeaking = false;
+        GooglePauseMethods.mixerAvailable = true;
+        GooglePauseMethods.retries = 0;
         GooglePauseMethods.ttsReady = false;
         GooglePauseMethods.isLoading = true;
         GooglePauseMethods.transcriptGeneration = 1;
@@ -44,6 +136,10 @@ public class GooglePauseMethodsTest {
         GooglePauseMethods.nativeStartupAudio = null;
         GooglePauseMethods.tts = new GooglePauseMethods.FakeTts();
         GooglePauseMethods.ttsEngine = new GooglePauseMethods.FakeEngine();
+        VoiceCatalog.available = true;
+        EdgeTtsVoiceRepository.callback = null;
+        TtsPrefetcher.rejected = false;
+        TtsPrefetcher.rescans = 0;
         TtsPrefetcher.time = -1;
         TtsPrefetcher.updates = TtsPrefetcher.clears = 0;
         TtsPrefetcher.video = "";
@@ -56,6 +152,7 @@ public class GooglePauseMethodsTest {
         TtsCache.lang = "ru";
         TtsCache.text = "hello";
         Utils.background.clear();
+        Utils.toast = null;
         GooglePauseMethods.PlayerType.current = GooglePauseMethods.PlayerType.MAXIMIZED;
         GooglePauseMethods.MediaMetadataRetriever.duration = "1200";
     }
@@ -159,6 +256,7 @@ public class GooglePauseMethodsTest {
         var audio = nativeAudio(new byte[] {1});
         audio.file.delete();
         finishNative();
+        assertTrue(GooglePauseMethods.failure instanceof java.io.IOException);
         assertFalse(held());
         assertNull(GooglePauseMethods.nativeStartupAudio);
     }
@@ -234,6 +332,21 @@ public class GooglePauseMethodsTest {
         GooglePauseMethods.toggleTranslation();
         assertTrue(GooglePauseMethods.sessionEnabled);
         assertEquals(0, GooglePauseMethods.notifications);
+    }
+
+    @Test
+    public void pauseAndSameVideoReloadInvalidatePendingCaptionChecks() {
+        GooglePauseMethods.scheduledCheckForSegmentStartMs = 1234;
+        long first = GooglePauseMethods.segmentCheckGeneration;
+        GooglePauseMethods.onPlaybackPaused();
+        assertEquals(-1, GooglePauseMethods.scheduledCheckForSegmentStartMs);
+        assertNotEquals(first, GooglePauseMethods.segmentCheckGeneration);
+
+        GooglePauseMethods.scheduledCheckForSegmentStartMs = 1234;
+        long second = GooglePauseMethods.segmentCheckGeneration;
+        GooglePauseMethods.newVideoLoaded("a");
+        assertEquals(-1, GooglePauseMethods.scheduledCheckForSegmentStartMs);
+        assertNotEquals(second, GooglePauseMethods.segmentCheckGeneration);
     }
 
     @Test
@@ -412,6 +525,143 @@ public class GooglePauseMethodsTest {
     }
 
     @Test
+    public void prefetchPrioritizesTheCaptionContainingTheSeekPosition() {
+        TranscriptSegment current = new TranscriptSegment();
+        TranscriptSegment future = new TranscriptSegment();
+        future.startMs = 10000;
+        future.endMs = 20000;
+        var list = List.of(current, future);
+        assertSame(current, GooglePauseMethods.findNextToFetch("a", list, 9999, "edge", "ru").seg());
+        assertSame(future, GooglePauseMethods.findNextToFetch("a", list, 10000, "edge", "ru").seg());
+        current.lang = "en";
+        assertSame(future, GooglePauseMethods.findNextToFetch("a", list, 99, "edge", "ru").seg());
+    }
+
+    @Test
+    public void prefetchOnlyBackfillsUncachedTranslatedLinesAfterCurrentAudio() {
+        var past = new TranscriptSegment();
+        var current = new TranscriptSegment();
+        var future = new TranscriptSegment();
+        current.startMs = 10000;
+        current.endMs = 20000;
+        future.startMs = 20000;
+        future.endMs = 30000;
+        var list = List.of(past, current, future);
+        TtsCache.audio = new byte[] {1};
+        TtsCache.index = 1;
+        var next = GooglePauseMethods.findNextToFetch("a", list, 12000, "edge", "ru");
+        assertSame(future, next.seg());
+        assertEquals(2, next.index());
+        assertEquals(1, next.distance());
+        future.lang = "en";
+        next = GooglePauseMethods.findNextToFetch("a", list, 30000, "edge", "ru");
+        assertSame(past, next.seg());
+        assertEquals(3, next.distance());
+        past.lang = "en";
+        assertNull(GooglePauseMethods.findNextToFetch("a", list, 30000, "edge", "ru"));
+        TtsCache.audio = null;
+        next = GooglePauseMethods.findNextToFetch("a", list, 30000, "edge", "ru");
+        assertEquals(1, next.index());
+        assertEquals(2, next.distance());
+    }
+
+    @Test
+    public void aFailedPrefetchCannotStopADifferentSessionOrRunningVideo() {
+        var current = GooglePauseMethods.segments.get(0);
+        Runnable fail = () -> GooglePauseMethods.onEdgeStartupFailure("a", current, "edge", "ru");
+        GooglePauseMethods.sessionEnabled = false;
+        Utils.mainThread = false;
+        try {
+            assertThrows(IllegalStateException.class, fail::run);
+        } finally {
+            Utils.mainThread = true;
+        }
+        fail.run();
+        GooglePauseMethods.sessionEnabled = true;
+        GooglePauseMethods.currentVideoId = "other";
+        fail.run();
+        GooglePauseMethods.currentVideoId = "a";
+        VideoInformation.id = "other";
+        fail.run();
+        VideoInformation.id = "a";
+        assertTrue(held());
+        TranslationPlaybackController.ready(GOOGLE, "a");
+        fail.run();
+        assertTrue(GooglePauseMethods.sessionEnabled);
+        assertNull(Utils.toast);
+    }
+
+    @Test
+    public void edgeFailureReleasesOnlyTheMatchingHoldAndRespectsManualPause() throws Exception {
+        for (boolean paused : new boolean[] {false, true}) {
+            before();
+            if (paused) VideoInformation.setPlayerPlaying(false);
+            var segment = GooglePauseMethods.segments.get(0);
+            GooglePauseMethods.onEdgeStartupFailure("a", segment, "edge", "ru");
+            assertFalse(held());
+            assertEquals(!paused, VideoInformation.playing);
+            assertFalse(GooglePauseMethods.sessionEnabled);
+            assertEquals("localized:revanced_vot_http_error_title", Utils.toast);
+            GooglePauseMethods.onEdgeStartupFailure("a", segment, "edge", "ru");
+            assertEquals(1, GooglePauseMethods.stopped);
+        }
+    }
+
+    @Test
+    public void staleEdgeFailuresLeaveTheSelectedTrackAlone() {
+        var current = GooglePauseMethods.segments.get(0);
+        GooglePauseMethods.onEdgeStartupFailure("b", current, "edge", "ru");
+        GooglePauseMethods.onEdgeStartupFailure("a", current, "another", "ru");
+        GooglePauseMethods.onEdgeStartupFailure("a", current, "edge", "en");
+        GooglePauseMethods.onEdgeStartupFailure("a", new TranscriptSegment(), "edge", "ru");
+        VideoInformation.time = current.endMs;
+        GooglePauseMethods.onEdgeStartupFailure("a", current, "edge", "ru");
+        VideoInformation.time = 0;
+        TtsCache.audio = new byte[] {1};
+        GooglePauseMethods.onEdgeStartupFailure("a", current, "edge", "ru");
+        assertTrue(held());
+        assertTrue(GooglePauseMethods.sessionEnabled);
+        assertNull(Utils.toast);
+    }
+
+    @Test
+    public void cancelRetiresOnlyAnUnfinishedTranscript() {
+        GooglePauseMethods.isLoading = true;
+        long initial = GooglePauseMethods.transcriptGeneration;
+        int aborts = TranscriptTranslator.aborted;
+        GooglePauseMethods.toggleTranslation();
+        assertTrue(GooglePauseMethods.segments.isEmpty());
+        assertEquals(initial + 1, GooglePauseMethods.transcriptGeneration);
+        assertEquals(aborts + 1, TranscriptTranslator.aborted);
+        GooglePauseMethods.isLoading = false;
+        GooglePauseMethods.toggleTranslation();
+        assertEquals(1, GooglePauseMethods.loads);
+    }
+
+    @Test
+    public void edgeRejectionReleasesOnlyMissingSpeechAndAllowsAManualRetry() {
+        GooglePauseMethods.isLoading = false;
+        TtsPrefetcher.rejected = true;
+        assertFalse(GooglePauseMethods.stopUnavailableEdge("other", "ru"));
+        assertFalse(GooglePauseMethods.stopUnavailableEdge("edge", "en"));
+        assertTrue(held());
+        GooglePauseMethods.checkStartupReady();
+        assertFalse(GooglePauseMethods.sessionEnabled);
+        assertFalse(TtsPrefetcher.rejected);
+        assertFalse(held());
+        assertTrue(VideoInformation.playing);
+        assertEquals("localized:revanced_vot_http_error_title", Utils.toast);
+        GooglePauseMethods.toggleTranslation();
+        assertTrue(GooglePauseMethods.sessionEnabled);
+        assertTrue(held());
+        TtsPrefetcher.rejected = true;
+        TtsCache.audio = new byte[] {1};
+        GooglePauseMethods.checkStartupReady();
+        assertTrue(GooglePauseMethods.sessionEnabled);
+        assertFalse(held());
+    }
+
+    @Test
     public void edgeWaitsForMatchingAudio() {
         GooglePauseMethods.checkStartupReady();
         assertTrue(held());
@@ -469,6 +719,7 @@ public class GooglePauseMethodsTest {
         GooglePauseMethods.ttsReady = true;
         GooglePauseMethods.tts.throwsError = true;
         GooglePauseMethods.checkStartupReady();
+        assertTrue(GooglePauseMethods.failure instanceof IllegalStateException);
         assertFalse(held());
         assertNull(GooglePauseMethods.nativeStartupAudio);
     }
@@ -541,7 +792,7 @@ public class GooglePauseMethodsTest {
         TranscriptSegment second = new TranscriptSegment();
         second.text = "second";
         second.startMs = 10000;
-        second.playbackEndMs = 20000;
+        second.endMs = 20000;
         GooglePauseMethods.segments.add(second);
         VideoInformation.time = 10000;
         TtsCache.index = 1;
@@ -876,5 +1127,147 @@ public class GooglePauseMethodsTest {
         VideoInformation.time = -7;
         GooglePauseMethods.onVoiceChanged();
         assertEquals(0, TtsPrefetcher.time);
+    }
+
+    @Test
+    public void googleCancelRestoresPlaybackButKeepsExplicitPauseForBothEngines() throws Exception {
+        for (String voice : new String[] {"edge", "system"}) {
+            for (boolean manualPause : new boolean[] {false, true}) {
+                before();
+                GooglePauseMethods.voice = voice;
+                Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = true;
+                if (manualPause) VideoInformation.setPlayerPlaying(false);
+                GooglePauseMethods.toggleTranslation();
+                assertFalse(held());
+                assertEquals(!manualPause, VideoInformation.playing);
+                assertFalse(GooglePauseMethods.sessionEnabled);
+                assertTrue(Settings.GOOGLE_VOT_AUTO_TRANSLATE.get());
+                GooglePauseMethods.nativeStartupFinished("prepare", true);
+                Utils.drain();
+                assertEquals(!manualPause, VideoInformation.playing);
+                assertEquals(1, GooglePauseMethods.stopped);
+            }
+        }
+    }
+
+    @Test public void sessionAndProviderChangesRequireMainThreadBeforeAnyChanges() throws Exception {
+        for (Runnable action : new Runnable[] {GooglePauseMethods::toggleTranslation,
+                GooglePauseMethods::onVoiceChanged, GooglePauseMethods::reloadTranscript}) {
+            before();
+            Utils.mainThread = false;
+            assertThrows(IllegalStateException.class, action::run);
+            assertTrue(GooglePauseMethods.sessionEnabled);
+            assertEquals(0, GooglePauseMethods.stopped);
+            assertEquals(1, GooglePauseMethods.transcriptGeneration);
+        }
+    }
+
+    @Test
+    public void manualEdgeSelectionLoadsVoicesWithoutOpeningThePicker() {
+        Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = false;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = false;
+        GooglePauseMethods.sessionEnabled = false;
+        VoiceCatalog.available = false;
+        GooglePauseMethods.toggleTranslation();
+        assertNotNull(EdgeTtsVoiceRepository.callback);
+        VoiceCatalog.available = true;
+        EdgeTtsVoiceRepository.callback.run();
+        assertEquals(1, TtsPrefetcher.rescans);
+        GooglePauseMethods.toggleTranslation();
+        EdgeTtsVoiceRepository.callback.run();
+        assertEquals(1, TtsPrefetcher.rescans);
+    }
+
+    @Test
+    public void manualSystemSpeechDoesNotLoadEdge() {
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = true;
+        GooglePauseMethods.sessionEnabled = false;
+        GooglePauseMethods.toggleTranslation();
+        assertNull(EdgeTtsVoiceRepository.callback);
+    }
+
+    @Test
+    public void availableEdgeVoiceDoesNotInitializeNativeSpeechOrRescan() {
+        Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = true;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = false;
+        GooglePauseMethods.tts = null;
+        GooglePauseMethods.newVideoLoaded("b");
+        assertNull(GooglePauseMethods.tts);
+        assertNotNull(EdgeTtsVoiceRepository.callback);
+        EdgeTtsVoiceRepository.callback.run();
+        assertEquals(0, TtsPrefetcher.rescans);
+    }
+
+    @Test
+    public void nativeVoiceDoesNotFetchAnEdgeCatalog() {
+        Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = true;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = true;
+        GooglePauseMethods.newVideoLoaded("b");
+        assertNull(EdgeTtsVoiceRepository.callback);
+    }
+
+    @Test
+    public void missingEdgeVoicesRescanWhenCatalogArrives() {
+        Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = true;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = false;
+        VoiceCatalog.available = false;
+        GooglePauseMethods.tts = null;
+        GooglePauseMethods.newVideoLoaded("b");
+        assertNotNull(GooglePauseMethods.tts);
+        assertNotNull(EdgeTtsVoiceRepository.callback);
+        EdgeTtsVoiceRepository.callback.run();
+        assertEquals(0, TtsPrefetcher.rescans);
+        VoiceCatalog.available = true;
+        EdgeTtsVoiceRepository.callback.run();
+        assertEquals(1, TtsPrefetcher.rescans);
+        Utils.background.forEach(Runnable::run);
+        assertEquals(0, GooglePauseMethods.ttsEngine.warmups);
+    }
+
+    @Test
+    public void retiredVideoCatalogCallbackDoesNotRescan() {
+        Settings.GOOGLE_VOT_AUTO_TRANSLATE.value = true;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = false;
+        VoiceCatalog.available = false;
+        GooglePauseMethods.newVideoLoaded("b");
+        Runnable oldCallback = EdgeTtsVoiceRepository.callback;
+        GooglePauseMethods.newVideoLoaded("c");
+        VoiceCatalog.available = true;
+        oldCallback.run();
+        assertEquals(0, TtsPrefetcher.rescans);
+    }
+
+    @Test public void aMixerPauseDoesNotTouchTheSeparatePlayer() {
+        GooglePauseMethods.mixing = true;
+        try {
+            GooglePauseMethods.onPlaybackPaused();
+            assertEquals(0, GooglePauseMethods.ttsEngine.pauses);
+            assertEquals(0, GooglePauseMethods.stopped);
+        } finally {
+            GooglePauseMethods.mixing = false;
+        }
+    }
+
+    @Test public void automaticStartupFetchesTheCatalogOnlyOnceAndHonorsASwitchToSystem() {
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = false;
+        GooglePauseMethods.sessionEnabled = false;
+        VoiceCatalog.available = false;
+        EdgeTtsVoiceRepository.callback = null;
+        GooglePauseMethods.startAutomaticTranslation();
+        Runnable first = EdgeTtsVoiceRepository.callback;
+        assertNotNull(first);
+        GooglePauseMethods.startAutomaticTranslation();
+        assertSame(first, EdgeTtsVoiceRepository.callback);
+        VoiceCatalog.available = true;
+        Settings.GOOGLE_VOT_USE_NATIVE_TTS.value = true;
+        first.run();
+        assertEquals(0, TtsPrefetcher.rescans);
+    }
+
+    @Test public void everySeekInvalidatesExactlyOneGenerationOfCallbacks() {
+        GooglePauseMethods.segmentCheckGeneration = 31;
+        long before = GooglePauseMethods.segmentCheckGeneration;
+        GooglePauseMethods.cancelSegmentCheck();
+        assertEquals(before + 1, GooglePauseMethods.segmentCheckGeneration);
     }
 }

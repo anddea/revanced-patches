@@ -4,11 +4,9 @@
 
 import logging
 from pathlib import Path
-from xml.etree import ElementTree as ET
-
-from defusedxml import ElementTree as DefusedET
 
 from config.settings import Settings
+from handlers.trs import QUEUES
 from utils.xml_processor import XMLProcessor
 
 logger = logging.getLogger("xml_tools")
@@ -22,15 +20,15 @@ def sort_file(path: Path) -> None:
 
     """
     try:
-        _, _, strings = XMLProcessor.parse_file(path)
-        new_root = ET.Element("resources")
-
-        for name in sorted(strings.keys()):
-            data = strings[name]
-            string_elem = DefusedET.fromstring(data["text"])
-            new_root.append(string_elem)
-
-        XMLProcessor.write_file(path, new_root)
+        _, root, _ = XMLProcessor.parse_file(path)
+        if root is None:
+            return
+        named = iter(sorted(root.findall("./*[@name]"), key=lambda elem: elem.attrib["name"]))
+        ordered = [next(named) if "name" in elem.attrib else elem for elem in root]
+        if ordered == list(root):
+            return
+        root[:] = ordered
+        XMLProcessor.write_file(path, root)
         logger.debug("Sorted strings in %s", path)
 
     except Exception:
@@ -44,14 +42,10 @@ def process(app: str) -> None:
         app: Application name (youtube/music)
 
     """
-    settings = Settings()
-    base_path = settings.get_resource_path(app, "settings")
-    translations = settings.get_resource_path(app, "translations")
-
-    # Sort main strings file
-    sort_file(base_path / "host/values/strings.xml")
-
-    # Sort translation files
-    for lang_dir in translations.iterdir():
-        if lang_dir.is_dir():
-            sort_file(lang_dir / "strings.xml")
+    for host_path, locales in Settings().string_catalogs(app, include_translation_queues=True).values():
+        sort_file(host_path)
+        for lang_dir in locales.values():
+            for filename in ("strings.xml", *QUEUES):
+                path = lang_dir / filename
+                if path.is_file():
+                    sort_file(path)

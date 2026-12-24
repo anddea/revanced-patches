@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="change_installer_package_name">Изменить название пакета установщика</string>
+    <string name="change_installer_package_name_description">Подделать название установочного пакета, чтобы создать впечатление, что приложение было установлено из магазина Google Play</string>
+    <string name="change_version_code">Изменить код версии</string>
+    <string name="change_version_code_description">Изменяет код версии приложения на значение, указанное в параметрах патча. За исключением случаев монтирования, это может помешать магазинам приложений обновлять приложение и позволить установить приложение поверх существующей версии с более высоким кодом версии. По умолчанию установлен максимальный код версии</string>
+    <string name="change_version_code_version_code">Код версии</string>
+    <string name="change_version_code_version_code_description">Код версии, который следует использовать (1 ~ 2147483647)</string>
+    <string name="change_version_code_version_code_highest">Наивысший</string>
+    <string name="change_version_code_version_code_lowest">Минимальное</string>
+    <string name="disable_edge_to_edge_display">Отключить режим «от края до края»</string>
+    <string name="disable_edge_to_edge_display_description">Отключите принудительный режим отображения от края до края для Android 15+ путем изменения целевой версии SDK приложения. Этот патч не работает, если приложение установлено путем монтирования</string>
+    <string name="override_certificate_pinning">Обойти привязку сертификатов</string>
+    <string name="override_certificate_pinning_description">Отменяет привязку сертификатов, что позволяет просматривать трафик через прокси-сервер</string>
+    <string name="spoof_signature">Подменить подпись</string>
+    <string name="spoof_signature_certificate_data">Данные сертификата</string>
+    <string name="spoof_signature_certificate_data_description">Строка сертификата, закодированная в Base64</string>
+    <string name="spoof_signature_description">Подделывает подпись приложения</string>
+    <string name="spoof_signature_package_name">Имя пакета</string>
+    <string name="spoof_signature_package_name_description">Имя пакета</string>
+    <string name="spoof_wifi_connection">Подделка подключения к Wi-Fi</string>
+    <string name="spoof_wifi_connection_description">Имитирует существующее Wi-Fi-соединение</string>
+</resources>

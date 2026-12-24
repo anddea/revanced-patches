@@ -10,7 +10,6 @@ body:
 
         Before creating a new bug report, please keep the following in mind:
 
-        - If your bug is not related to [unique features](https://github.com/anddea/revanced-patches/wiki/Unique-features), open your bug report in [Morphe](https://github.com/MorpheApp/morphe-patches/issues) first.
         - **Do not submit a duplicate bug report**: You can review existing bug reports [here](https://github.com/anddea/revanced-patches/labels/Bug%20report).
         - **Check if this issue reproduces in unpatched apps as well**: Most bugs can also be reproduced in unpatched apps.
   - type: dropdown
@@ -27,10 +26,10 @@ body:
     attributes:
       label: Tools used
       options:
-        - Morphe Manager
-        - URV Manager
+        - Reseam Manager
+        - UPM | Universal Patch Manager
         - Revancify/Enhancify
-        - Morphe CLI
+        - Reseam CLI
     validations:
       required: true
   - type: textarea

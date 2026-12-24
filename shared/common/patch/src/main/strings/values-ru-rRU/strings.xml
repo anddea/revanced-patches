@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="check_gms_core">Проверьте GmsCore</string>
+    <string name="check_gms_core_description">Проверьте, установлен ли на устройстве GmsCore и отключены ли в нём настройки оптимизации батареи при запуске приложения. \n \n Если GmsCore не установлен, приложение не будет работать, поэтому отключать эту функцию не рекомендуется</string>
+    <string name="disable_core_services">Отключить основные службы</string>
+    <string name="disable_core_services_description">Чтобы воспроизвести проблему с воспроизведением, отключены несколько основных служб, включая PoToken. \n \nНе включайте этот параметр, если вы не проводите тестирование на низком уровне</string>
+    <string name="gms_core_vendor_group_id">Идентификатор группы поставщиков GmsCore</string>
+    <string name="gms_core_vendor_group_id_description">Идентификатор группы поставщика для GmsCore. Не изменяйте этот параметр, если не знаете, что делаете</string>
+    <string name="package_name_description">Имя пакета, которое следует использовать в поддержке GmsCore</string>
+    <string name="package_name_youtube">Имя пакета YouTube</string>
+    <string name="package_name_youtube_clone">Клон</string>
+    <string name="package_name_youtube_default">По умолчанию</string>
+    <string name="package_name_youtube_description">Для Reseam Keyring выберите app.reseam.android.youtube. Все остальные имена пакетов используют GmsCore</string>
+    <string name="package_name_youtube_music">Имя пакета YouTube Music</string>
+    <string name="package_name_youtube_music_clone">Клон</string>
+    <string name="package_name_youtube_music_default">По умолчанию</string>
+    <string name="package_name_youtube_music_description">Для Reseam Keyring выберите app.reseam.android.apps.youtube.music. Все остальные имена пакетов используют GmsCore</string>
+    <string name="patch_all_manifest">Примените исправления ко всем компонентам манифеста</string>
+    <string name="patch_all_manifest_description">Исправление всех разрешений, интентов и полномочий поставщиков контента, поддерживаемых GmsCore</string>
+</resources>
