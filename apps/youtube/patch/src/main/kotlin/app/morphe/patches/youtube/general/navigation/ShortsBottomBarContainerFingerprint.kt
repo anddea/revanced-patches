@@ -13,9 +13,11 @@ package app.morphe.patches.youtube.general.navigation
 import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.mapping.ResourceType
 import app.morphe.patches.shared.mapping.getResourceId
+import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.method
+import app.reseam.patch.methods
 
 internal val ShortsBottomBarContainerFingerprint = method("ShortsBottomBarContainerFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
@@ -23,6 +25,25 @@ internal val ShortsBottomBarContainerFingerprint = method("ShortsBottomBarContai
     params("Landroid/view/View;", "Landroid/os/Bundle;")
     strings("r_pfvc")
     literals(getResourceId(ResourceType.ID, "bottom_bar_container"))
-    calls { name("getHeight") }
-    opcode(Opcode.MOVE_RESULT)
+}
+
+// YouTube 21.51 extracts setting the Shorts player bottom padding into a private static `(View, I)V` helper.
+internal val ShortsBottomBarPaddingHelper2151Fingerprint = method("ShortsBottomBarPaddingHelper2151Fingerprint") {
+    inClass(classTarget("ShortsBottomBarContainerFingerprint class") { ShortsBottomBarContainerFingerprint.method.classDef })
+    exactFlags(AccessFlags.PRIVATE or AccessFlags.STATIC)
+    returns("V")
+    params("Landroid/view/View;", "I")
+    calls { owner("Landroid/view/View;"); name("setPadding") }
+}
+
+internal val ShortsBottomBarGetHeightPoints = ShortsBottomBarContainerFingerprint.let {
+    methods("ShortsBottomBarGetHeightCheck") {
+        exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+        returns("V")
+        params("Landroid/view/View;", "Landroid/os/Bundle;")
+        strings("r_pfvc")
+        literals(getResourceId(ResourceType.ID, "bottom_bar_container"))
+        calls { name("getHeight") }
+        opcode(Opcode.MOVE_RESULT)
+    }
 }

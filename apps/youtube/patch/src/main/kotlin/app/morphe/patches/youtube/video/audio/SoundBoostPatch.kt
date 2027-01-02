@@ -32,7 +32,11 @@ val soundBoostPatch = patch {
     execute {
         rows.addPreference(arrayOf("SETTINGS: VOLUME_BOOST"))
 
-        AudioTrackSessionIdFingerprintMatch1.captureAs("audioSessionId").after {
+        (if (AudioTrackSessionIdFingerprint.all.isNotEmpty()) {
+            AudioTrackSessionIdFingerprintMatch1
+        } else {
+            AudioTrackSessionIdSinkFingerprintMatch1
+        }).captureAs("audioSessionId").after {
             SoundBoostPatch.onAudioSessionId(capture("audioSessionId"))
         }
     }

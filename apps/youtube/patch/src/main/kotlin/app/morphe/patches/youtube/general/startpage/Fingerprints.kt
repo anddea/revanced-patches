@@ -37,6 +37,8 @@
 
 package app.morphe.patches.youtube.general.startpage
 
+import app.reseam.patch.dex.literal
+import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.point
@@ -59,7 +61,8 @@ internal val BrowseIdFingerprint = method("BrowseIdFingerprint") {
 
     //parameters() // 20.30 and earlier is no parameters = listOf(.  20.31+ parameter is L.),
     strings("FEwhat_to_watch")
-    literals(512L)
+    // YouTube 21.51 removed literal 512 from the helper taking 1 parameter.
+    custom { instructions.any { it.literal == 512L } || parameterTypes.size == 1 }
 }
 
 internal val BrowseIdFingerprintMatch0 = BrowseIdFingerprint.point { string("FEwhat_to_watch") }

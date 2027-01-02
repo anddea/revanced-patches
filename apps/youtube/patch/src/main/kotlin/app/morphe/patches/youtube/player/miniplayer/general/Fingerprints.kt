@@ -137,7 +137,7 @@ internal val MiniplayerHorizontalDragPlaybackFingerprintMatch2 = MiniplayerHoriz
 /**
  * Matches the Rect drag method so its previous bounds and screen width fields can be reused.
  */
-internal val MiniplayerRectDragFieldsNameFingerprint = method("MiniplayerRectDragFieldsNameFingerprint") {
+internal val MiniplayerRectDragFieldsNameFingerprint = methods("MiniplayerRectDragFieldsNameFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("Landroid/graphics/Rect;")
     params("I", "I")
@@ -154,7 +154,7 @@ internal val MiniplayerRectDragFieldsNameFingerprint = method("MiniplayerRectDra
     calls { owner("Landroid/graphics/Rect;"); name("width"); params(); returns("I") }
 }
 
-internal val MiniplayerRectDragFieldsNameFingerprintMatch1 = MiniplayerRectDragFieldsNameFingerprint.point {
+internal val MiniplayerRectDragFieldsNameFingerprintMatch1 = MiniplayerRectDragFieldsNameFingerprint.single().point {
     opcode(Opcode.IF_GEZ)
     then {
         opcode(Opcode.IGET_OBJECT)
@@ -176,8 +176,30 @@ internal val MiniplayerRectDragFieldsNameFingerprintMatch1 = MiniplayerRectDragF
     field { type("Landroid/graphics/Rect;") }
 }
 
-private val miniplayerRectDragClass = classTarget("MiniplayerRectDragFieldsNameFingerprint class") {
-    MiniplayerRectDragFieldsNameFingerprint.method.classDef
+// YouTube 21.51 removed the `(II)Rect` drag helper; identify the controller and its previous bounds field
+// from the `(IIII)V` bounds updater that calls Rect.set, Rect.width, and Rect.centerX.
+internal val MiniplayerOffscreenBounds2151Fingerprint = method("MiniplayerOffscreenBounds2151Fingerprint") {
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("V")
+    params("I", "I", "I", "I")
+    calls { owner("Landroid/graphics/Rect;"); name("set"); params("I", "I", "I", "I"); returns("V") }
+    calls { owner("Landroid/graphics/Rect;"); name("width"); params(); returns("I") }
+    calls { owner("Landroid/graphics/Rect;"); name("centerX"); params(); returns("I") }
+}
+
+internal val MiniplayerOffscreenBounds2151PreviousRect = MiniplayerOffscreenBounds2151Fingerprint.point {
+    opcode(Opcode.IGET_OBJECT)
+    field { type("Landroid/graphics/Rect;") }
+    then {
+        invoke(Opcode.INVOKE_VIRTUAL) { owner("Landroid/graphics/Rect;"); name("set"); params("I", "I", "I", "I"); returns("V") }
+    }
+}.previous {
+    opcode(Opcode.IGET_OBJECT)
+    field { type("Landroid/graphics/Rect;") }
+}
+
+internal val miniplayerRectDragClass = classTarget("MiniplayerRectDragFieldsNameFingerprint class") {
+    (MiniplayerRectDragFieldsNameFingerprint.all.singleOrNull() ?: MiniplayerOffscreenBounds2151Fingerprint).method.classDef
 }
 
 internal val MiniplayerHorizontalRepositionFingerprint = method("MiniplayerHorizontalRepositionFingerprint") {

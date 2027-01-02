@@ -312,7 +312,13 @@ val miniplayerPatch = patch(MINIPLAYER.title) {
             whenTrue(MiniplayerPatch.pausePlaybackWithHorizontalDrag()) { returnVoid() }
         }
 
-        val previousRectField = MiniplayerRectDragFieldsNameFingerprintMatch1.field("previousRectField")
+        val previousRectField = (
+            if (MiniplayerRectDragFieldsNameFingerprint.all.isNotEmpty()) {
+                MiniplayerRectDragFieldsNameFingerprintMatch1
+            } else {
+                MiniplayerOffscreenBounds2151PreviousRect
+            }
+        ).field("previousRectField")
         if (is_20_37_or_greater) {
             // Exposed so the bar shape can be applied on demand. Only this setter runs the
             // pass that lays the player out, the plain one records the rect and nothing redraws.

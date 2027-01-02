@@ -96,7 +96,11 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     private final StringFilterGroup commentsFilter = new StringFilterGroup(
             FeedVideoFilterSettings.hideKeywordContentComments,
-            "comment_thread.eml"
+            "comment_thread.eml",
+            "comment_thread.e-wb",
+            "comment_thread.e-js-wb",
+            "comment_thread.e-b",
+            "comment_thread.e-js-b"
     );
 
     /**

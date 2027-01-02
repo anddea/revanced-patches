@@ -48,6 +48,7 @@ import app.morphe.patches.shared.paramsLike
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.isSet
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.typeRef
@@ -112,6 +113,7 @@ internal val engagementPanelTitleParentFingerprint = method("engagementPanelTitl
 internal val recyclerViewSmoothScrollToPositionFingerprint = method("recyclerViewSmoothScrollToPositionFingerprint") {
     returns("V")
     params("I")
-    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    // YouTube 21.51 drops FINAL from RecyclerView.smoothScrollToPosition(int).
+    custom { AccessFlags.PUBLIC.isSet(info.accessFlags) && !isStatic }
     strings("Cannot smooth scroll without a LayoutManager set. Call setLayoutManager with a non-null argument.")
 }

@@ -43,6 +43,8 @@ internal fun PatchRuntime.installBufferedSeekbar() {
             sharedFadeRead = true)
         "21.45.90" -> PainterLayout("jta", "jtg", "jti", "jtb", "jue", "jsw", "hY", "Q", "asdt", "r", "jth",
             sharedFadeRead = true)
+        "21.51.370" -> PainterLayout("jwl", "jwr", "jwt", "jwm", "jxp", "jwh", "iw", "R", "auce", "s", "jws",
+            sharedFadeRead = true)
         else -> null
     }
     val install = layout?.let { runCatching { prepareBuffer(it) }.getOrNull() }

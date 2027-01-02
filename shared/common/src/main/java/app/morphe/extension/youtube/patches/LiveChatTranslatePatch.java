@@ -44,6 +44,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.ResourceUtils;
 import app.morphe.extension.shared.utils.Utils;
@@ -106,6 +107,7 @@ public final class LiveChatTranslatePatch {
             "overlay",
             "button_inner",
             "avatar.eml",
+            "avatar.e-",
             "emoji_picker",
             "super_chat_item_header_subtext",
     };
@@ -114,7 +116,7 @@ public final class LiveChatTranslatePatch {
      * Inside a Super Chat card {@link #ATTRIBUTED_TEXT} holds the author name, and the message is
      * the text of the card itself.
      */
-    private static final String SUPER_CHAT_ITEM = "super_chat_item.eml";
+    private static final String SUPER_CHAT_ITEM = "super_chat_item";
     private static final String ATTRIBUTED_TEXT = "live_chat_attributed_text";
 
     private static final int MIN_TEXT_LENGTH = 2;
@@ -352,7 +354,7 @@ public final class LiveChatTranslatePatch {
                 return false;
             }
         }
-        return path.indexOf(SUPER_CHAT_ITEM) < 0 || path.indexOf(ATTRIBUTED_TEXT) < 0;
+        return !LithoFilterPatch.containsTemplate(path.toString(), SUPER_CHAT_ITEM) || path.indexOf(ATTRIBUTED_TEXT) < 0;
     }
 
     private static boolean isResolvedPending(CharSequence text) {

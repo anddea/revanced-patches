@@ -36,6 +36,7 @@ import java.util.concurrent.Executors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.shared.utils.Utils;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
@@ -230,7 +231,7 @@ public final class FeedVideoCards {
     private static boolean isVideoText(String text) {
         return text.length() >= MIN_TEXT_LENGTH
                 && !text.contains("/vi")
-                && !text.contains(".eml")
+                && !LithoFilterPatch.containsTemplateExtension(text)
                 && !text.startsWith("http")
                 && !text.contains("://");
     }
@@ -323,7 +324,7 @@ public final class FeedVideoCards {
             String identifier = null;
             for (ProtoNode node : textNodes) {
                 String text = node.getText();
-                if (identifier == null && text.contains(".eml")) {
+                if (identifier == null && LithoFilterPatch.containsTemplateExtension(text)) {
                     identifier = text;
                 }
                 if (!text.contains("/vi")) {

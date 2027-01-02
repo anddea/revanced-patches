@@ -27,8 +27,8 @@ internal val DoubleTapChapterSkipConfigFingerprint = method("DoubleTapChapterSki
     returnsLike("L")
     opcodeSequence(Opcode.IGET_BOOLEAN, Opcode.CONST_4, Opcode.IF_EQZ)
     opcode(Opcode.IPUT_BOOLEAN)
-    hasParam("Landroid/os/Handler;")
-    custom { parameterTypes.getOrNull(2) == "Landroid/os/Handler;" }
+    // YouTube 21.51 moves Handler into a wrapper parameter; match by feature flag 45767151L instead.
+    literals(45767151L)
 }
 
 internal val DoubleTapChapterSkipConfigFingerprintMatch0 = DoubleTapChapterSkipConfigFingerprint.point {

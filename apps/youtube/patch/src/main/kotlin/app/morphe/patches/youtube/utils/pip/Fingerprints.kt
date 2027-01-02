@@ -106,14 +106,36 @@ internal val pipPlaybackModernV2FingerprintMatch2 = pipPlaybackModernV2Fingerpri
 }
 
 // 21.45 makes the eligibility helper private and branches on false.
-internal val pipPlaybackModernV3Fingerprint = method("pipPlaybackModernV3Fingerprint") {
+internal val pipPlaybackModernV3Fingerprint = methods("pipPlaybackModernV3Fingerprint") {
     returns("Z")
     params("Landroid/view/View;")
     stringsContaining("Error entering picture and picture")
     opcodeSequence(Opcode.INVOKE_DIRECT, Opcode.MOVE_RESULT, Opcode.IF_EQZ)
 }
 
-internal val pipPlaybackModernV3FingerprintMatch2 = pipPlaybackModernV3Fingerprint.point {
+internal val pipPlaybackModernV3FingerprintMatch2 = pipPlaybackModernV3Fingerprint.single().point {
+    opcode(Opcode.INVOKE_DIRECT)
+    then { opcode(Opcode.MOVE_RESULT) }
+    then { opcode(Opcode.IF_EQZ) }
+}
+
+// YouTube 21.51 extracts enterPictureInPictureMode + error logging into a static helper.
+private val pipEnterHelperFingerprint = method("pipEnterHelperFingerprint") {
+    returns("Z")
+    stringsContaining("Error entering picture and picture")
+}
+
+internal val pipPlaybackModernV4Fingerprint = method("pipPlaybackModernV4Fingerprint") {
+    returns("Z")
+    params("Landroid/view/View;")
+    opcodeSequence(Opcode.INVOKE_DIRECT, Opcode.MOVE_RESULT, Opcode.IF_EQZ)
+    calls {
+        owner(pipEnterHelperFingerprint.owner)
+        name(pipEnterHelperFingerprint.name)
+    }
+}
+
+internal val pipPlaybackModernV4FingerprintMatch2 = pipPlaybackModernV4Fingerprint.point {
     opcode(Opcode.INVOKE_DIRECT)
     then { opcode(Opcode.MOVE_RESULT) }
     then { opcode(Opcode.IF_EQZ) }

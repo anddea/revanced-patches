@@ -150,7 +150,11 @@ internal val EngagementPanelEdgeToEdgeFeatureFlagFingerprint = methods("Engageme
 }
 
 private val showFloatingMicrophoneButtonClass = classTarget("ShowFloatingMicrophoneButtonParentFingerprint class") {
-    ShowFloatingMicrophoneButtonParentFingerprint.method.classDef
+    val all = ShowFloatingMicrophoneButtonParentFingerprint.all
+    val preferred = all.filterNot {
+        it.method.classDef.interfaces.contains($$"Landroid/view/View$OnClickListener;")
+    }
+    (preferred.ifEmpty { all }).single().method.classDef
 }
 
 /**
@@ -189,12 +193,11 @@ internal val ShowFloatingMicrophoneButtonStubFingerprintMatch0 =
 /**
  * 21.11+
  */
-internal val ShowFloatingMicrophoneButtonParentFingerprint = method("ShowFloatingMicrophoneButtonParentFingerprint") {
+internal val ShowFloatingMicrophoneButtonParentFingerprint = methods("ShowFloatingMicrophoneButtonParentFingerprint") {
     exactFlags(AccessFlags.PRIVATE or AccessFlags.FINAL)
     returns("V")
     params("Z")
     strings("Current FAB View Wrapper does not support this operation. Text: ")
-    custom { !classDef.interfaces.contains($$"Landroid/view/View$OnClickListener;") }
 }
 
 /**

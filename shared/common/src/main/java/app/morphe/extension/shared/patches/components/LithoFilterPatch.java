@@ -191,6 +191,30 @@ public final class LithoFilterPatch {
     private static final String LITHO_COMPONENT_EXTENSION = ".e";
     private static final byte[] LITHO_COMPONENT_EXTENSION_BYTES = LITHO_COMPONENT_EXTENSION.getBytes(StandardCharsets.US_ASCII);
 
+    /**
+     * Returns true when {@code text} carries a known Litho template extension across legacy
+     * {@code .eml*} and YouTube 21.51+ {@code .e-wb}/{@code .e-js-wb}/{@code .e-b}/{@code .e-js-b}.
+     */
+    public static boolean containsTemplateExtension(String text) {
+        return text.contains(".eml")
+                || text.contains(".e-wb")
+                || text.contains(".e-js-wb")
+                || text.contains(".e-b")
+                || text.contains(".e-js-b");
+    }
+
+    /** Matches {@code <stem>.eml*} or {@code <stem>.e-*} anywhere in {@code text}. */
+    public static boolean containsTemplate(String text, String templateStem) {
+        return text.contains(templateStem + ".eml")
+                || text.contains(templateStem + ".e-");
+    }
+
+    /** Matches {@code <stem>.eml*} or {@code <stem>.e-*} at the start of {@code text}. */
+    public static boolean startsWithTemplate(String text, String templateStem) {
+        return text.startsWith(templateStem + ".eml")
+                || text.startsWith(templateStem + ".e-");
+    }
+
     private static final byte[] EMPTY_BYTE_ARRAY = new byte[0];
 
     /**

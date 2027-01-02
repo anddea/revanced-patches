@@ -41,6 +41,7 @@ import app.reseam.patch.MethodTarget
 import app.reseam.patch.ValueRef
 import app.reseam.patch.addMethod
 import app.reseam.patch.after
+import app.reseam.patch.points
 import app.reseam.patch.alwaysReturn
 import app.reseam.patch.before
 import app.reseam.patch.classTarget
@@ -49,6 +50,7 @@ import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.isSet
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.parameterTypes
+import app.reseam.patch.dex.stringValue
 import app.reseam.patch.dex.typeRef
 import app.reseam.patch.field
 import app.reseam.patch.klass
@@ -143,8 +145,7 @@ internal val nativeDownloadsPatch = patch {
         val playerResponseGetter = playerResponseGetterFingerprint(fromBytes.owner, playerResponseType)
 
         // Replace the player response before it is cached and returned.
-        OfflinePlayerResponseFingerprintMatch1.captureArgumentAs("playerResponseModel", 2).before {
-            val playerResponseModel = capture("playerResponseModel")
+        val replaceOfflinePlayerResponse: app.reseam.patch.CodeScope.(app.reseam.patch.ValueRef) -> Unit = { playerResponseModel ->
             whenNotNull(playerResponseModel) {
                 val playerResponse = playerResponseModel.cast(playerResponseModelType)
                     .callInterface(playerResponseModelType, playerResponseGetter.name, playerResponseGetter.proto)
@@ -157,6 +158,27 @@ internal val nativeDownloadsPatch = patch {
                     val replaced = call(fromBytes, bytes, responseTime)
                     BaseInAppDownloadsPatch.onOfflinePlayerResponseReplaced(replaced)
                     whenNotNull(replaced) { playerResponseModel.assign(replaced) }
+                }
+            }
+        }
+        val usesLegacyCacheString = OfflinePlayerResponseFingerprint.method.instructions.any {
+            it.stringValue == "Some error occurred when reading from the cache player response"
+        }
+        if (usesLegacyCacheString) {
+            OfflinePlayerResponseFingerprintMatch1.captureArgumentAs("playerResponseModel", 2).before {
+                replaceOfflinePlayerResponse(capture("playerResponseModel"))
+            }
+        } else {
+            // YouTube 21.51 may Deflater-compress the response before caching it, so hook the
+            // PlayerResponseModel returned by the network fetch in both branches prior to compression.
+            OfflinePlayerResponseFingerprint.points {
+                invokeVirtual {
+                    returns(playerResponseModelType)
+                    paramCount(1)
+                }
+            }.all.forEach { call ->
+                call.next { resultOf() }.captureAs("playerResponseModel").after {
+                    replaceOfflinePlayerResponse(capture("playerResponseModel"))
                 }
             }
         }

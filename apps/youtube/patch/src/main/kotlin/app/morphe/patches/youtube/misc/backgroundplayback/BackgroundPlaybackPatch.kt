@@ -197,7 +197,11 @@ val backgroundPlaybackPatch = patch(REMOVE_BACKGROUND_PLAYBACK_RESTRICTIONS.titl
         }
 
         // Force allowing background play for videos labeled for kids.
-        KidsBackgroundPlaybackPolicyControllerFingerprint.alwaysReturn()
+        (if (KidsBackgroundPlaybackPolicyControllerFingerprint.all.isNotEmpty()) {
+            KidsBackgroundPlaybackPolicyControllerFingerprint.single()
+        } else {
+            KidsBackgroundPlaybackPolicyController2151Fingerprint
+        }).alwaysReturn()
 
         onCreateHook(BackgroundPlaybackPatch.initialize)
 

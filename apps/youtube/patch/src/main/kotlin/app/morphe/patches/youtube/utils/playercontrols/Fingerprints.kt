@@ -4,11 +4,13 @@ import app.morphe.patches.youtube.utils.resourceid.bottomUiContainerStub
 import app.morphe.patches.youtube.utils.resourceid.controlsLayoutStub
 import app.morphe.patches.youtube.utils.resourceid.fullScreenButton
 import app.morphe.patches.youtube.utils.resourceid.heatseekerViewstub
+import app.morphe.patches.youtube.utils.resourceid.videoExploderBottomUiContainerStub
 import app.morphe.patches.youtube.utils.youtubeControlsOverlayFingerprint
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Method
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.literal
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.parameterTypes
@@ -47,7 +49,13 @@ internal val playerTopControlsInflateFingerprint = method("playerTopControlsInfl
 internal val playerBottomControlsInflateFingerprint = method("playerBottomControlsInflateFingerprint") {
     returns("Ljava/lang/Object;")
     params()
-    literals(bottomUiContainerStub)
+    // YouTube 21.51 removed the flag branch and always inflates video_exploder_bottom_ui_container_stub.
+    custom {
+        instructions.any {
+            it.literal == bottomUiContainerStub ||
+                (videoExploderBottomUiContainerStub != -1L && it.literal == videoExploderBottomUiContainerStub)
+        }
+    }
 }
 
 internal val overlayViewInflateFingerprint = method("overlayViewInflateFingerprint") {

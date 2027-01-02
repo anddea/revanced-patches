@@ -24,7 +24,7 @@ import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
 
-internal val compactYpcOfferModuleViewFingerprint = method("compactYpcOfferModuleViewFingerprint") {
+internal val compactYpcOfferModuleViewFingerprint = methods("compactYpcOfferModuleViewFingerprint") {
     returns("V")
     exactFlags(AccessFlags.PROTECTED or AccessFlags.FINAL)
     params("I", "I")
@@ -38,7 +38,7 @@ internal val compactYpcOfferModuleViewFingerprint = method("compactYpcOfferModul
     custom { owner.endsWith("/CompactYpcOfferModuleView;") }
 }
 
-internal val compactYpcOfferModuleViewFingerprintMatch0 = compactYpcOfferModuleViewFingerprint.point {
+internal val compactYpcOfferModuleViewFingerprintMatch0 = compactYpcOfferModuleViewFingerprint.single().point {
     opcode(Opcode.ADD_INT_2ADDR)
     then { opcode(Opcode.ADD_INT_2ADDR) }
     then { opcode(Opcode.INVOKE_VIRTUAL) }
@@ -78,11 +78,14 @@ internal val PlayerOverlayTimelyShelfFingerprint = methods("PlayerOverlayTimelyS
 
 // YouTube 21.39: the timely shelf handler was split up; "player_overlay_timely_shelf" is now
 // compared inside a switch-lambda (Object)V that also contains "menu_item_stable_volume".
+// YouTube 21.51 moves "menu_item_stable_volume" to a different lambda; match via Optional.get() as well.
 internal val playerOverlayTimelyShelfSwitchFingerprint = method("playerOverlayTimelyShelfSwitchFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     params("Ljava/lang/Object;")
-    stringsContaining("player_overlay_timely_shelf", "menu_item_stable_volume")
+    stringsContaining("player_overlay_timely_shelf")
+    calls { owner($$"Lj$/util/Optional;"); name("get"); params(); returns("Ljava/lang/Object;") }
+    opcode(Opcode.CHECK_CAST)
 }
 
 /**

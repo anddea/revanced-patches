@@ -41,13 +41,24 @@ internal fun PatchRuntime.installOfflineWatchProgressiveExo() {
             }
         }.single()
         val allocationIndex = code.indices.single { code[it].opcode == Opcode.NEW_INSTANCE && code[it].typeRef == constructor.definingClass }
-        val flagIndex = allocationIndex - 10
-        val branchIndex = allocationIndex - 6
-        val idIndex = allocationIndex - 2
-        check(code.subList(flagIndex, allocationIndex).map { it.opcode } == listOf(
+        val legacySequence = listOf(
             Opcode.IGET_BOOLEAN, Opcode.IGET_WIDE, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_WIDE,
             Opcode.IF_EQZ, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.IF_EQZ, Opcode.IGET_OBJECT, Opcode.IF_EQZ,
-        )) { "Progressive player selection changed" }
+        )
+        // YouTube 21.51+ drops the removed flag-check call right after the first IF_EQZ.
+        val compactSequence = listOf(
+            Opcode.IGET_BOOLEAN, Opcode.IGET_WIDE, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT_WIDE,
+            Opcode.IF_EQZ, Opcode.IGET_OBJECT, Opcode.IF_EQZ,
+        )
+        val (flagIndex, branchIndex, idIndex) = when {
+            allocationIndex >= legacySequence.size &&
+                code.subList(allocationIndex - legacySequence.size, allocationIndex).map { it.opcode } == legacySequence ->
+                Triple(allocationIndex - 10, allocationIndex - 6, allocationIndex - 2)
+            allocationIndex >= compactSequence.size &&
+                code.subList(allocationIndex - compactSequence.size, allocationIndex).map { it.opcode } == compactSequence ->
+                Triple(allocationIndex - 7, allocationIndex - 3, allocationIndex - 2)
+            else -> error("Progressive player selection changed")
+        }
         val flag = requireNotNull(code[flagIndex].fieldRef)
         val videoId = requireNotNull(code[idIndex].fieldRef)
         val formatType = constructor.parameterTypes[2]
@@ -115,9 +126,16 @@ private fun PatchRuntime.resolveOfflineTransport(constructor: MethodRef, formatU
     }
     val createSource = contract.methods.single()
     val sourceType = createSource.returnType
-    val defaultSource = bytecode.classes.single { candidate -> sourceType in candidate.interfaces && candidate.methods.any {
-        it.containsString("/android_asset/") && it.containsString("content")
-    } }
+    val defaultSource = bytecode.classes.singleOrNull { candidate ->
+        sourceType in candidate.interfaces && candidate.methods.any {
+            it.containsString("/android_asset/") && it.containsString("content")
+        }
+    } ?: bytecode.classes.single { candidate ->
+        // Media3 in YouTube 21.51+ moves "/android_asset/" into a helper class.
+        sourceType in candidate.interfaces && candidate.methods.any {
+            it.containsString("rtmp") && it.containsString("content")
+        }
+    }
     val defaultConstructor = defaultSource.methods.single { it.name == "<init>" && it.parameterTypes == listOf(CONTEXT, sourceType) }
     val placeholder = bytecode.classes.single { candidate -> sourceType in candidate.interfaces && candidate.methods.any {
         it.containsString("PlaceholderDataSource cannot be opened")

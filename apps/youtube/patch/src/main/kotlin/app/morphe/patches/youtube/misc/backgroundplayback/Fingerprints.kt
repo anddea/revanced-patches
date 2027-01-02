@@ -61,7 +61,7 @@ internal val AutomaticPlaybackPausedInFlyoutFeatureFlagFingerprint = methods("Au
     literals(AUTOMATIC_PLAYBACK_PAUSED_IN_FLYOUT_FEATURE_FLAG)
 }
 
-internal val KidsBackgroundPlaybackPolicyControllerFingerprint = method("KidsBackgroundPlaybackPolicyControllerFingerprint") {
+internal val KidsBackgroundPlaybackPolicyControllerFingerprint = methods("KidsBackgroundPlaybackPolicyControllerFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     paramsLike("I", "L", "L")
@@ -76,6 +76,14 @@ internal val KidsBackgroundPlaybackPolicyControllerFingerprint = method("KidsBac
         Opcode.IF_NE,
         Opcode.IGET_OBJECT,
     )
+}
+
+// YouTube 21.51 extracts the shared kids background playback policy body into a private method called by both handlers.
+internal val KidsBackgroundPlaybackPolicyController2151Fingerprint = method("KidsBackgroundPlaybackPolicyController2151Fingerprint") {
+    exactFlags(AccessFlags.PRIVATE or AccessFlags.FINAL)
+    returns("V")
+    paramsLike("I", "Z", "Z", "Z", "L")
+    literals(5L, 19L)
 }
 
 internal val BackgroundPlaybackManagerFingerprint = method("BackgroundPlaybackManagerFingerprint") {

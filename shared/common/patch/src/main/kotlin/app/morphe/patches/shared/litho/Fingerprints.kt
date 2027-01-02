@@ -47,6 +47,7 @@ import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.stringValue
+import app.reseam.patch.dex.typeRef
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
@@ -236,7 +237,7 @@ internal val ProtobufBufferReferenceLegacyFingerprint = methods("ProtobufBufferR
  * [ProtobufBufferReferenceLegacyFingerprint] relies on, so identify the class by its own ByteBuffer field.
  * Only used when that fingerprint does not match: on older versions this looser shape also matches other classes.
  */
-internal val ProtobufBufferReferenceLegacyByteBufferFingerprint = method("ProtobufBufferReferenceLegacyByteBufferFingerprint") {
+internal val ProtobufBufferReferenceLegacyByteBufferFingerprint = methods("ProtobufBufferReferenceLegacyByteBufferFingerprint") {
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     params("I", "Ljava/nio/ByteBuffer;")
@@ -247,6 +248,27 @@ internal val ProtobufBufferReferenceLegacyByteBufferFingerprint = method("Protob
         Opcode.SUB_INT_2ADDR,
     )
     custom { classDef.fields.any { field -> field.fieldType == "Ljava/nio/ByteBuffer;" } }
+}
+
+/**
+ * YouTube 21.51 widens the ByteBuffer field to Object and inserts `move-object; check-cast ByteBuffer`
+ * between `iput` and `ByteBuffer.getInt(int)`. Only used when the stricter ByteBuffer-field shapes do not match.
+ */
+internal val ProtobufBufferReferenceLegacyCastByteBufferFingerprint = method("ProtobufBufferReferenceLegacyCastByteBufferFingerprint") {
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
+    returns("V")
+    params("I", "Ljava/nio/ByteBuffer;")
+    custom {
+        instructions.windowed(6).any {
+            it[0].opcode == Opcode.IPUT &&
+                it[1].opcode == Opcode.MOVE_OBJECT &&
+                it[2].opcode == Opcode.CHECK_CAST &&
+                it[2].typeRef == "Ljava/nio/ByteBuffer;" &&
+                it[3].opcode == Opcode.INVOKE_VIRTUAL &&
+                it[4].opcode == Opcode.MOVE_RESULT &&
+                it[5].opcode == Opcode.SUB_INT_2ADDR
+        }
+    }
 }
 
 internal val EmptyComponentFingerprint = method("EmptyComponentFingerprint") {

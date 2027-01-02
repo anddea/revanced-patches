@@ -30,7 +30,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.UriTempla
 
 /** Upstream template-cache helpers shared with the two-row video action bar. */
 final class FeedCardLayoutPatch {
-    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("-\\w+");
+    private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("-[\\w-]+");
     private static final long TEMPLATE_LOOKUP_INTERVAL_MILLIS = 10_000;
     private static final long TEMPLATE_CONFIRM_INTERVAL_MILLIS = 1000;
     /**
@@ -197,12 +197,35 @@ final class FeedCardLayoutPatch {
         return builder.build();
     }
 
+    /**
+     * Matches template identifiers across legacy {@code .eml} / {@code .eml-*} and YouTube 21.51+
+     * {@code .e-wb} / {@code .e-js-wb} formats (e.g. {@code compactify_video_action_bar.e-js-wb|...}).
+     */
+    static boolean containsTemplate(String text, String templateStem) {
+        return text.contains(templateStem + ".eml")
+                || text.contains(templateStem + ".e-");
+    }
+
     private static boolean isTemplate(String uri, String template) {
-        if (!uri.startsWith(template)) {
+        final int hashStart = uri.indexOf('|');
+        if (hashStart <= 0) {
             return false;
         }
-        final int hashStart = uri.indexOf('|', template.length());
-        return hashStart == template.length() || (hashStart > 0
-                && TEMPLATE_SUFFIX_PATTERN.matcher(uri.substring(template.length(), hashStart)).matches());
+        String key = uri.substring(0, hashStart);
+        if (matchesTemplateKey(key, template)) {
+            return true;
+        }
+        // YouTube 21.51+ stores cached templates as "<stem>.e-wb|<hash>" or "<stem>.e-js-wb|<hash>"
+        // instead of "<stem>.eml-fe|<hash>".
+        if (template.endsWith(".eml")) {
+            return matchesTemplateKey(key, template.substring(0, template.length() - 2));
+        }
+        return false;
+    }
+
+    private static boolean matchesTemplateKey(String key, String prefix) {
+        return key.equals(prefix)
+                || (key.startsWith(prefix)
+                && TEMPLATE_SUFFIX_PATTERN.matcher(key.substring(prefix.length())).matches());
     }
 }

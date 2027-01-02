@@ -95,17 +95,17 @@ public class RestoreOldVideoActionBarPatch {
     private static final boolean FIX_VIDEO_ACTION_BAR = LAYOUT == VideoActionBarLayout.CLASSIC
             || LAYOUT == VideoActionBarLayout.CLASSIC_TWO_ROWS;
 
-    private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar.eml";
+    private static final String VIDEO_ACTION_BAR_TEMPLATE = "compactify_video_action_bar";
     /**
      * Template of the action bar of the large screens, such as tablets, whose layout is not changed.
      * The name is also part of the name of {@link #VIDEO_ACTION_BAR_TEMPLATE}.
      */
-    private static final String LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.eml";
+    private static final String LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar";
 
     /**
      * Template of the title of the watch page, with the channel name, the views and the date below it.
      */
-    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata.eml";
+    private static final String VIDEO_METADATA_TEMPLATE = "video_metadata";
 
     /**
      * Field path of the channel name below the title of the watch page: element, element type,
@@ -187,7 +187,7 @@ public class RestoreOldVideoActionBarPatch {
      */
     @Export
     public static byte[] removeSubtitleChannelCommand(byte[] bytes) {
-        if (!FeedVideoCards.getElementText(bytes).contains(VIDEO_METADATA_TEMPLATE)) {
+        if (!FeedCardLayoutPatch.containsTemplate(FeedVideoCards.getElementText(bytes), VIDEO_METADATA_TEMPLATE)) {
             return bytes;
         }
 
@@ -221,14 +221,14 @@ public class RestoreOldVideoActionBarPatch {
     @Export
     public static byte[] setVideoActionBarLayout(byte[] bytes) {
         final String elementText = FeedVideoCards.getElementText(bytes);
-        if (!elementText.contains(LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE)) {
+        if (!FeedCardLayoutPatch.containsTemplate(elementText, LARGE_SCREEN_VIDEO_ACTION_BAR_TEMPLATE)) {
             return bytes;
         }
 
         try {
             Element element = Element.parseFrom(bytes);
             ComponentType componentType = element.getType().getComponentType();
-            if (!elementText.contains(VIDEO_ACTION_BAR_TEMPLATE)) {
+            if (!FeedCardLayoutPatch.containsTemplate(elementText, VIDEO_ACTION_BAR_TEMPLATE)) {
                 // The action bar of the large screens keeps its layout, but the buttons that the server sends
                 // without an icon name, such as the like and dislike buttons, get the icon of the button.
                 VideoActionBarModel actionBarModel = componentType.getModel().getVideoActionBarModel();
@@ -480,7 +480,7 @@ public class RestoreOldVideoActionBarPatch {
             boolean changed = false;
             for (TertiaryContents row : renderer.getTertiaryContentsList()) {
                 byte[] bytes = row.getElementRenderer().getNewElement().toByteArray();
-                if (!FeedVideoCards.getElementText(bytes).contains(VIDEO_ACTION_BAR_TEMPLATE)) {
+                if (!FeedCardLayoutPatch.containsTemplate(FeedVideoCards.getElementText(bytes), VIDEO_ACTION_BAR_TEMPLATE)) {
                     newRenderer.addTertiaryContents(row);
                     continue;
                 }

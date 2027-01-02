@@ -15,10 +15,16 @@ import app.morphe.patches.shared.mapping.getResourceId
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.method
+import app.reseam.patch.methods
 import app.reseam.patch.point
 
-private val reelWatchFragmentMethod = method("ShortsNavigationBarModeFingerprint parent") {
+private val reelWatchFragmentMethod = methods("ShortsNavigationBarModeFingerprint parent") {
     literals(getResourceId(ResourceType.LAYOUT, "reel_watch_fragment"))
+}
+
+// YouTube 21.51 omits the reel_watch_fragment layout id literal; match by reel_watch_fragment_root instead.
+private val reelWatchFragmentRootMethods = methods("ShortsNavigationBarModeFingerprint root parent") {
+    literals(getResourceId(ResourceType.ID, "reel_watch_fragment_root"))
 }
 
 /**
@@ -27,7 +33,12 @@ private val reelWatchFragmentMethod = method("ShortsNavigationBarModeFingerprint
  * and the fourth one is the mode of the navigation bar.
  */
 internal val ShortsNavigationBarModeFingerprint = method("ShortsNavigationBarModeFingerprint") {
-    inClass(classTarget("ShortsNavigationBarModeFingerprint parent class") { reelWatchFragmentMethod.method.classDef })
+    inClass(
+        classTarget("ShortsNavigationBarModeFingerprint parent class") {
+            val methods = reelWatchFragmentMethod.all.ifEmpty { reelWatchFragmentRootMethods.all }
+            methods.map { it.method.classDef }.distinctBy { it.descriptor }.single()
+        }
+    )
     opcodeSequence(
         Opcode.IGET_OBJECT,
         Opcode.IF_NEZ,

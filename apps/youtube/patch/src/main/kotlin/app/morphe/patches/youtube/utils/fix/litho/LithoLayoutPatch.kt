@@ -37,7 +37,12 @@ val lithoLayoutPatch = patch {
         injectOnBackPressedMethodCall(DoubleBackToClosePatch.closeActivityOnBackPressed)
 
         // Inject the methods which start of ScrollView
-        scrollPositionFingerprintMatch0.next { opcode(Opcode.INVOKE_DIRECT) }.callee()
+        val scrollToTopCall = if (scrollPositionFingerprint.all.isNotEmpty()) {
+            scrollPositionFingerprintMatch0.next { opcode(Opcode.INVOKE_DIRECT) }
+        } else {
+            scrollPositionFingerprint2151Match0.next { opcode(Opcode.INVOKE_VIRTUAL) }
+        }
+        scrollToTopCall.callee()
             .points { opcode(Opcode.RETURN_VOID) }.all.last()
             .previous { opcode(Opcode.INVOKE_VIRTUAL) }
             .before { DoubleBackToClosePatch.onStartScrollView() }

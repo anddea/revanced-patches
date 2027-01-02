@@ -14,6 +14,7 @@ import app.morphe.patches.shared.ANYWHERE
 import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.paramsLike
 import app.reseam.patch.MethodTarget
+import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.descriptor
@@ -170,8 +171,21 @@ internal val QualityFormatsFeatureFlagFingerprintMatch0 = QualityFormatsFeatureF
 
 private const val PLAYBACK_CONTROLLER = "Lcom/google/android/libraries/youtube/media/interfaces/PlaybackController;"
 
+private val PlaybackControllerTrackChangeFingerprint = method("PlaybackControllerTrackChangeFingerprint") {
+    exactFlags(AccessFlags.FINAL)
+    returns("Z")
+    params("Z")
+    accesses { type(PLAYBACK_CONTROLLER) }
+    strings("track_change")
+}
+
+private val PlaybackControllerWrapperClass = classTarget("PlaybackControllerWrapper class") {
+    bytecode.findClass("Lcom/google/android/libraries/youtube/media/player/exo2/platypus/PlaybackControllerWrapper;")
+        ?: PlaybackControllerTrackChangeFingerprint.method.classDef
+}
+
 private val PlaybackControllerWrapperBooleanSetters = methods("PlaybackControllerWrapperBooleanSetters") {
-    inClass(klass("Lcom/google/android/libraries/youtube/media/player/exo2/platypus/PlaybackControllerWrapper;"))
+    inClass(PlaybackControllerWrapperClass)
     exactFlags(AccessFlags.FINAL)
     returns("Z")
     params("Z")
@@ -200,7 +214,6 @@ internal val PlaybackControllerSetVideoFormatsFingerprint = PlaybackControllerWr
  * if the boolean parameter is true.
  */
 internal val AsyncMediaFetchControllerSetVideoFormatsFingerprint = method("AsyncMediaFetchControllerSetVideoFormatsFingerprint") {
-    inClass(klass("Lcom/google/android/libraries/youtube/media/player/exo2/platypus/AsyncMediaFetchControllerWrapper;"))
     returns("V")
     paramsLike("L", "Z")
     literals(45779716L)
