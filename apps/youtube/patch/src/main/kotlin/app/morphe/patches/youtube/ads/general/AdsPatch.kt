@@ -115,17 +115,18 @@ val adsPatch = adsPatch(
         // endregion
 
         // region patch for hide get premium
-
-        compactYpcOfferModuleViewFingerprintMatch0.captureAs("measuredWidth")
-            .next { opcode(Opcode.ADD_INT_2ADDR) }
-            .captureAs("measuredHeight")
-            .after {
-                whenTrue(AdsPatch.hideGetPremium()) {
-                    capture("measuredWidth").assign(int(0))
-                    capture("measuredHeight").assign(int(0))
+        // YouTube 21.51 removes CompactYpcOfferModuleView and its layout completely.
+        if (compactYpcOfferModuleViewFingerprint.all.isNotEmpty()) {
+            compactYpcOfferModuleViewFingerprintMatch0.captureAs("measuredWidth")
+                .next { opcode(Opcode.ADD_INT_2ADDR) }
+                .captureAs("measuredHeight")
+                .after {
+                    whenTrue(AdsPatch.hideGetPremium()) {
+                        capture("measuredWidth").assign(int(0))
+                        capture("measuredHeight").assign(int(0))
+                    }
                 }
-            }
-
+        }
         // endregion
 
         // region patch for hide player overlay ad

@@ -33,9 +33,11 @@ import app.morphe.patches.youtube.utils.playservice.is_20_19_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_20_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_28_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_20_30_or_greater
+import app.morphe.patches.youtube.utils.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.morphe.patches.youtube.utils.resourceid.fullScreenButton
 import app.morphe.patches.youtube.utils.resourceid.sharedResourceIdPatch
+import app.morphe.patches.youtube.utils.resourceid.videoExploderBottomUiContainerStub
 import app.reseam.patch.ExtMethod
 import app.reseam.patch.MethodTarget
 import app.reseam.patch.MethodsTarget
@@ -121,8 +123,15 @@ private fun PatchRuntime.insertTopControl(resourceDirectoryName: String, startEl
     topControlEnds.add(endElementId.substringAfter('/'))
 }
 
-private fun MethodTarget.viewStubInflateResult() =
-    point { invoke { owner("Landroid/view/ViewStub;"); name("inflate") } }.next { resultOf() }.captureAs("view")
+private fun MethodTarget.viewStubInflateResult(stubId: Long = -1L) =
+    if (stubId != -1L && points { invoke { owner("Landroid/view/ViewStub;"); name("inflate") } }.all.size > 1) {
+        point { literal(stubId) }
+            .next { invoke { owner("Landroid/view/ViewStub;"); name("inflate") } }
+            .next { resultOf() }
+            .captureAs("view")
+    } else {
+        point { invoke { owner("Landroid/view/ViewStub;"); name("inflate") } }.next { resultOf() }.captureAs("view")
+    }
 
 /**
  * Up to YouTube 21.13 the "hide controls immediately" branch calls setTranslationY inline.
@@ -194,7 +203,8 @@ private fun injectControls() {
     if (ordered.isEmpty()) return
     ordered.filter { it.initializeButton != null }.groupBy { it.topControl }.forEach { (top, group) ->
         val inflateMethod = if (top) playerTopControlsInflateFingerprint else playerBottomControlsInflateFingerprint
-        inflateMethod.viewStubInflateResult().after { group.forEach { call(it.initializeButton!!, capture("view")) } }
+        val stubId = if (top) -1L else videoExploderBottomUiContainerStub
+        inflateMethod.viewStubInflateResult(stubId).after { group.forEach { call(it.initializeButton!!, capture("view")) } }
     }
     controlsOverlayVisibilityFingerprint.before { ordered.forEach { call(it.setVisibility, param(0), param(1)) } }
     PlayerControlsPatch.fullscreenButtonVisibilityCallbacksExist.target.alwaysReturn(true)
@@ -250,6 +260,7 @@ val playerControlsPatch = patch {
             overrideWithExploderLayout(
                 playerBottomControlsExploderFeatureFlagFingerprint,
                 PLAYER_BOTTOM_CONTROLS_EXPLODER_FEATURE_FLAG,
+                warnIfMissing = !is_21_46_or_greater,
             )
         }
 

@@ -43,7 +43,9 @@ import app.morphe.patches.shared.overrideFeatureFlag
 import app.morphe.patches.shared.overrideResult
 import app.morphe.patches.shared.spoof.guide.addClientOSVersionHook
 import app.morphe.patches.youtube.utils.compatibility.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.patches.youtube.utils.fix.padding.BrowseListBottomPaddingFingerprint
 import app.morphe.patches.youtube.utils.fix.padding.BrowseListBottomPaddingFingerprintMatch2
+import app.morphe.patches.youtube.utils.fix.padding.BrowseListBottomPaddingHelperFingerprintMatch3
 import app.morphe.patches.youtube.utils.navigation.addBottomBarContainerHook
 import app.morphe.patches.youtube.utils.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.utils.navigation.hookNavigationIconMap
@@ -328,15 +330,22 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                 // The height of the navigation bar is passed to the object that reserves that room below
                 // the Shorts player, right after the view. Other patches can change the height after
                 // it's read, so the room is replaced where it's passed.
-                val reserveRoom = ShortsBottomBarContainerFingerprint.point { invoke { name("getHeight") } }
-                    .next { opcode(Opcode.INVOKE_DIRECT_RANGE) }
-                val parameterTypes = reserveRoom.instruction.methodRef!!.parameterTypes
-                val heightParameterIndex = parameterTypes.indices.first { index ->
-                    parameterTypes[index] == "Landroid/view/View;" && parameterTypes.getOrNull(index + 1) == "I"
-                } + 1
-                // The first argument is the instance.
-                reserveRoom.captureArgumentAs("height", heightParameterIndex + 1).before {
-                    capture("height").assign(NavigationButtonsPatch.getShortsPlayerBottomRoom(capture("height")))
+                if (ShortsBottomBarGetHeightPoints.all.isNotEmpty()) {
+                    val reserveRoom = ShortsBottomBarContainerFingerprint.point { invoke { name("getHeight") } }
+                        .next { opcode(Opcode.INVOKE_DIRECT_RANGE) }
+                    val parameterTypes = reserveRoom.instruction.methodRef!!.parameterTypes
+                    val heightParameterIndex = parameterTypes.indices.first { index ->
+                        parameterTypes[index] == "Landroid/view/View;" && parameterTypes.getOrNull(index + 1) == "I"
+                    } + 1
+                    // The first argument is the instance.
+                    reserveRoom.captureArgumentAs("height", heightParameterIndex + 1).before {
+                        capture("height").assign(NavigationButtonsPatch.getShortsPlayerBottomRoom(capture("height")))
+                    }
+                } else {
+                    // YouTube 21.51 passes the room height into a private static `(View, I)V` padding helper.
+                    ShortsBottomBarPaddingHelper2151Fingerprint.before {
+                        param(1).assign(NavigationButtonsPatch.getShortsPlayerBottomRoom(param(1)))
+                    }
                 }
             }
 
@@ -346,7 +355,12 @@ val navigationBarComponentsPatch = patch(NAVIGATION_BAR_COMPONENTS.title) {
                 // is refreshed in between, as when coming back from the Shorts player, it's set to clip to
                 // its padding again, so the bottom padding is left as an empty band between the feed and
                 // the navigation bar. The list is set to draw into its padding again with the padding.
-                BrowseListBottomPaddingFingerprintMatch2.captureArgumentAs("list", 0).after {
+                val browseListPaddingPoint = if (BrowseListBottomPaddingFingerprint.all.isNotEmpty()) {
+                    BrowseListBottomPaddingFingerprintMatch2
+                } else {
+                    BrowseListBottomPaddingHelperFingerprintMatch3
+                }
+                browseListPaddingPoint.captureArgumentAs("list", 0).after {
                     capture("list").callVirtual(
                         "Landroid/support/v7/widget/RecyclerView;",
                         "setClipToPadding",

@@ -15,7 +15,10 @@ import app.morphe.patches.shared.exactFlags
 import app.morphe.patches.shared.paramsLike
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.methodRef
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.parameterTypes
+import app.reseam.patch.dex.returnType
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
@@ -85,6 +88,19 @@ internal val BackButtonFinishActivityOnNewVideoIntentFingerprint = method("BackB
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     paramsLike("L")
-    opcodeSequence(Opcode.IGET_OBJECT, Opcode.INVOKE_VIRTUAL, Opcode.MOVE_RESULT, Opcode.IPUT_BOOLEAN)
-    custom { parameterTypes == listOf(AppWatchDescriptorToStringFingerprint.owner) }
+    // YouTube 21.51 writes the flag through a boolean setter `(Z)V` instead of a direct `iput-boolean`.
+    custom {
+        parameterTypes == listOf(AppWatchDescriptorToStringFingerprint.owner) &&
+            instructions.windowed(4).any {
+                it[0].opcode == Opcode.IGET_OBJECT &&
+                    it[1].opcode == Opcode.INVOKE_VIRTUAL &&
+                    it[1].methodRef?.parameterTypes?.isEmpty() == true &&
+                    it[1].methodRef?.returnType == "Z" &&
+                    it[2].opcode == Opcode.MOVE_RESULT &&
+                    (it[3].opcode == Opcode.IPUT_BOOLEAN ||
+                        (it[3].opcode == Opcode.INVOKE_VIRTUAL &&
+                            it[3].methodRef?.parameterTypes == listOf("Z") &&
+                            it[3].methodRef?.returnType == "V"))
+            }
+    }
 }

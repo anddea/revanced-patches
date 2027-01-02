@@ -13,6 +13,7 @@ import app.morphe.patches.shared.mapping.getResourceId
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.parameterTypes
@@ -62,13 +63,23 @@ private val sectionListControllerClass = classTarget("SectionListControllerFinge
 internal val SectionListControllerConstructorFingerprint = method("SectionListControllerConstructorFingerprint") {
     inClass(sectionListControllerClass)
     name("<init>")
-    accesses { type("Landroid/view/View;") }
+    // YouTube 21.51 narrows the stored list view field from View to RecyclerView.
+    custom {
+        instructions.any {
+            it.opcode == Opcode.IPUT_OBJECT &&
+                (it.fieldRef?.fieldType == "Landroid/view/View;" ||
+                    it.fieldRef?.fieldType == "Landroid/support/v7/widget/RecyclerView;")
+        }
+    }
     opcode(Opcode.IPUT_OBJECT, Opcode.RETURN_VOID)
 }
 
 internal val SectionListControllerConstructorFingerprintMatch0 = SectionListControllerConstructorFingerprint.point {
     opcode(Opcode.IPUT_OBJECT)
-    field { type("Landroid/view/View;") }
+    where {
+        fieldRef?.fieldType == "Landroid/view/View;" ||
+            fieldRef?.fieldType == "Landroid/support/v7/widget/RecyclerView;"
+    }
 }
 
 // Morphe matched the last of these (MatchAfterLast).

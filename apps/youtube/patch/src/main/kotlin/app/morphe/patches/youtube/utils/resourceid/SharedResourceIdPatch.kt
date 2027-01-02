@@ -48,6 +48,8 @@ var bottomSheetFooterText = -1L
     private set
 var bottomUiContainerStub = -1L
     private set
+var videoExploderBottomUiContainerStub = -1L
+    private set
 var captionToggleContainer = -1L
     private set
 var castMediaRouteButton = -1L
@@ -300,6 +302,7 @@ internal val sharedResourceIdPatch = patch {
         bottomBarContainer = getResourceId(ID, "bottom_bar_container")
         bottomSheetFooterText = getResourceId(ID, "bottom_sheet_footer_text")
         bottomUiContainerStub = getResourceId(ID, "bottom_ui_container_stub")
+        videoExploderBottomUiContainerStub = getResourceId(ID, "video_exploder_bottom_ui_container_stub")
         captionToggleContainer = getResourceId(ID, "caption_toggle_container")
         castMediaRouteButton = getResourceId(LAYOUT, "castmediaroutebutton")
         cfFullscreenButton = getResourceId(ID, "cf_fullscreen_button")

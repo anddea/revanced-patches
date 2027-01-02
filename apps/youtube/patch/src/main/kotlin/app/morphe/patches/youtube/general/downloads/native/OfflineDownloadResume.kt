@@ -20,6 +20,7 @@ import app.reseam.patch.dex.methodRef
 import app.reseam.patch.field
 import app.reseam.patch.klass
 import app.reseam.patch.point
+import app.reseam.patch.points
 import app.reseam.patch.types.NewField
 
 /**
@@ -159,17 +160,47 @@ private fun applyDownloadStartTime(playerResponseModelType: String, descriptorTy
         field { owner(loadTargetType) }
     }.field("playerField")
     val playerType = playerField.type
-    val startTimeSetter = loadMethod.point {
+    val staticStartTimeSetters = loadMethod.points {
         invoke(Opcode.INVOKE_STATIC) { params(playerType, "J"); returns("V") }
-    }.callee("startTimeSetter")
+    }.all
 
-    OfflineDownloadResume.setStartTime.implement {
-        call(startTimeSetter, param(0).cast(loadTargetType).field(playerField), param(1))
-        returnVoid()
+    if (staticStartTimeSetters.isNotEmpty()) {
+        val startTimeSetter = staticStartTimeSetters.first().callee("startTimeSetter")
+
+        OfflineDownloadResume.setStartTime.implement {
+            call(startTimeSetter, param(0).cast(loadTargetType).field(playerField), param(1))
+            returnVoid()
+        }
+
+        loadMethod.point {
+            invoke(Opcode.INVOKE_STATIC) { params(playerType, "J"); returns("V") }
+            then(within = ANYWHERE) { invoke { owner(loadMethod.owner); params("Z", "I", playerType); returns("V") } }
+        }.before { InAppDownloadsPatch.applyDownloadStartTime(param(0), param(1)) }
+    } else {
+        // YouTube 21.51 inlines the start-time setter as `player.getState().startTimeMs = value`.
+        val startTimeFieldPoint = loadMethod.points {
+            invoke(Opcode.INVOKE_INTERFACE) { owner(playerType); params() }
+            then { opcode(Opcode.MOVE_RESULT_OBJECT) }
+            then {
+                opcode(Opcode.IPUT_WIDE)
+                field { type("J") }
+            }
+        }.all.first()
+        val startTimeField = startTimeFieldPoint.field("startTimeField")
+        val getStateMethod = startTimeFieldPoint
+            .previous { opcode(Opcode.MOVE_RESULT_OBJECT) }
+            .previous { invoke(Opcode.INVOKE_INTERFACE) { owner(playerType); params() } }
+            .callee("getStateMethod")
+
+        OfflineDownloadResume.setStartTime.implement {
+            param(0).cast(loadTargetType).field(playerField)
+                .callInterface(playerType, getStateMethod.name, getStateMethod.proto)
+                .set(startTimeField, param(1))
+            returnVoid()
+        }
+
+        loadMethod.point {
+            invoke { owner(loadMethod.owner); params("Z", "I", playerType); returns("V") }
+        }.before { InAppDownloadsPatch.applyDownloadStartTime(param(0), param(1)) }
     }
-
-    loadMethod.point {
-        invoke(Opcode.INVOKE_STATIC) { params(playerType, "J"); returns("V") }
-        then(within = ANYWHERE) { invoke { owner(loadMethod.owner); params("Z", "I", playerType); returns("V") } }
-    }.before { InAppDownloadsPatch.applyDownloadStartTime(param(0), param(1)) }
 }

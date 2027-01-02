@@ -16,12 +16,13 @@ import app.morphe.patches.youtube.utils.scrollTopParentFingerprint
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.literal
 import app.reseam.patch.klass
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
 
-internal val scrollPositionFingerprint = method("scrollPositionFingerprint") {
+internal val scrollPositionFingerprint = methods("scrollPositionFingerprint") {
     returns("V")
     flags(AccessFlags.PROTECTED or AccessFlags.FINAL)
     params("Landroid/os/Bundle;")
@@ -36,9 +37,25 @@ internal val scrollPositionFingerprint = method("scrollPositionFingerprint") {
     }
 }
 
-internal val scrollPositionFingerprintMatch0 = scrollPositionFingerprint.point {
+internal val scrollPositionFingerprintMatch0 = scrollPositionFingerprint.single().point {
     opcode(Opcode.IF_NEZ)
     then { opcode(Opcode.INVOKE_DIRECT) }
+}.previous { opcode(Opcode.IF_NEZ) }
+
+// YouTube 21.51 inlines scroll position restoration into a multi-parameter method and calls scrollToTop via invoke-virtual.
+internal val scrollPositionFingerprint2151 = method("scrollPositionFingerprint2151") {
+    returns("V")
+    strings("scroll_position")
+    opcodeSequence(
+        Opcode.IF_NEZ,
+        Opcode.INVOKE_VIRTUAL
+    )
+    custom { parameterTypes.contains("Landroid/os/Bundle;") }
+}
+
+internal val scrollPositionFingerprint2151Match0 = scrollPositionFingerprint2151.point {
+    opcode(Opcode.IF_NEZ)
+    then { opcode(Opcode.INVOKE_VIRTUAL) }
 }.previous { opcode(Opcode.IF_NEZ) }
 
 // The patch resolves this against the class of scrollTopParentFingerprint.
@@ -115,9 +132,13 @@ internal val RecyclerViewTopScrollingCallingMethodFingerprint = method("Recycler
     flags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("Z")
     params()
-    literals(45359224L, 45414493L)
+    // YouTube 21.51 removed flag 45414493; keep 45385099 to distinguish the feed fragment from the sibling class.
+    literals(45359224L)
     calls { returns("V"); params() }
-    custom { info.accessFlags.toInt() == (AccessFlags.PUBLIC or AccessFlags.FINAL) }
+    custom {
+        info.accessFlags.toInt() == (AccessFlags.PUBLIC or AccessFlags.FINAL) &&
+            instructions.any { it.literal == 45414493L || it.literal == 45385099L }
+    }
 }
 
 internal val RecyclerViewTopScrollingCallingMethodFingerprintMatch0 = RecyclerViewTopScrollingCallingMethodFingerprint.point {

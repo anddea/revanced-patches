@@ -21,6 +21,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 
+import app.morphe.extension.shared.patches.components.LithoFilterPatch;
 import app.morphe.extension.shared.utils.Logger;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 
@@ -32,8 +33,8 @@ import app.morphe.extension.youtube.patches.utils.ProtoNode;
  */
 public final class InboxResponseFlattener {
 
-    private static final String GROUP_TEMPLATE_PREFIX = "expandable_inbox_notification.eml";
-    private static final String ROW_TEMPLATE_PREFIX = "inbox_notification.eml";
+    private static final String GROUP_TEMPLATE_PREFIX = "expandable_inbox_notification";
+    private static final String ROW_TEMPLATE_PREFIX = "inbox_notification";
 
     private static final int[] TEMPLATE_NAME = {1, 168777401, 3, 172035250};
     private static final int[] ROW_MODEL = {1, 168777401, 5, 363936123};
@@ -322,7 +323,7 @@ public final class InboxResponseFlattener {
      */
     private static boolean hasTemplate(ProtoNode element, String prefix) {
         String template = element.children == null ? null : templateName(element.children);
-        return template != null && template.startsWith(prefix);
+        return template != null && LithoFilterPatch.startsWithTemplate(template, prefix);
     }
 
     /**

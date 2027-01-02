@@ -20,6 +20,7 @@ import app.reseam.patch.before
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.invokeRegisters
 import app.reseam.patch.dex.methodRef
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.dex.regA
 import app.reseam.patch.patch
@@ -48,14 +49,34 @@ val fixPagePaddingPatch = patch {
         // at the bottom behind the keyboard, except while the legacy miniplayer is shown.
         if (is_20_21_or_greater) {
             val keyboard = PageBottomMarginFingerprint.reserveLocal("keyboard visible", Type.Boolean)
-            val keyboardBranch = PageBottomMarginFingerprintMatch2.jumpSource()
-            keyboardBranch.captureArgumentAs("keyboard", 0, Type.Boolean).before {
-                local(keyboard).assign(capture("keyboard"))
-            }
-
-            val inset = keyboardBranch.next {
-                opcode(Opcode.IGET)
-                field { owner("Landroid/graphics/Rect;"); name("bottom") }
+            val instructions = PageBottomMarginFingerprint.method.instructions
+            val bottomIndex = PageBottomMarginFingerprintMatch2.index
+            val inset = if (
+                bottomIndex >= 2 &&
+                instructions[bottomIndex - 1].opcode == Opcode.IF_NEZ &&
+                instructions[bottomIndex - 2].opcode == Opcode.IF_NEZ
+            ) {
+                // YouTube 21.51+: `if-nez vLegacy, :kb; if-nez vNewFlag, :kb; iget vMargin, rect, Rect.bottom`.
+                // Save vLegacy before the first branch and vNewFlag before the fallthrough branch so `keyboard`
+                // equals `vLegacy || vNewFlag` on both paths into the margin constructor.
+                val newFlagBranch = PageBottomMarginFingerprintMatch2.previous { opcode(Opcode.IF_NEZ) }
+                val legacyBranch = newFlagBranch.previous { opcode(Opcode.IF_NEZ) }
+                legacyBranch.captureArgumentAs("keyboardLegacy", 0, Type.Boolean).before {
+                    local(keyboard).assign(capture("keyboardLegacy"))
+                }
+                newFlagBranch.captureArgumentAs("keyboardNew", 0, Type.Boolean).before {
+                    local(keyboard).assign(capture("keyboardNew"))
+                }
+                PageBottomMarginFingerprintMatch2
+            } else {
+                val keyboardBranch = PageBottomMarginFingerprintMatch2.jumpSource()
+                keyboardBranch.captureArgumentAs("keyboard", 0, Type.Boolean).before {
+                    local(keyboard).assign(capture("keyboard"))
+                }
+                keyboardBranch.next {
+                    opcode(Opcode.IGET)
+                    field { owner("Landroid/graphics/Rect;"); name("bottom") }
+                }
             }
             val marginRegister = checkNotNull(inset.instruction.regA)
             // Both branches write the margin, so read it at the constructor that consumes it.
@@ -73,7 +94,12 @@ val fixPagePaddingPatch = patch {
         }
 
         if (is_20_26_or_greater) {
-            BrowseListBottomPaddingFingerprintMatch2
+            val paddingCall = if (BrowseListBottomPaddingFingerprint.all.isNotEmpty()) {
+                BrowseListBottomPaddingFingerprintMatch2
+            } else {
+                BrowseListBottomPaddingHelperFingerprintMatch3
+            }
+            paddingCall
                 .captureArgumentAs("list", 0)
                 .captureArgumentAs("bottomPadding", 4)
                 .before {

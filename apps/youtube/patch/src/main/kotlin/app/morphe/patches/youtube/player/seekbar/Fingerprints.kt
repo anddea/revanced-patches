@@ -34,6 +34,8 @@ import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.literal
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
+import app.reseam.patch.dex.parameterTypes
+import app.reseam.patch.dex.returnType
 import app.reseam.patch.dex.typeRef
 import app.reseam.patch.klass
 import app.reseam.patch.method
@@ -155,7 +157,18 @@ internal val LottieCompositionFactoryFromJsonInputStreamFingerprint = method("Lo
     exactFlags(AccessFlags.PUBLIC or AccessFlags.STATIC)
     params("Ljava/io/InputStream;", "Ljava/lang/String;")
     returnsLike("L")
-    custom { instructions.any { it.literal == 2L || it.literal == 3L } }
+    // YouTube 21.51 changes lambda discriminators away from 2/3; match the async task helper call as well.
+    custom {
+        instructions.any { it.literal == 2L || it.literal == 3L } ||
+            instructions.any {
+                it.opcode == Opcode.INVOKE_STATIC &&
+                    it.methodRef?.parameterTypes == listOf(
+                        "Ljava/lang/String;",
+                        "Ljava/util/concurrent/Callable;",
+                        "Ljava/lang/Runnable;",
+                    )
+            }
+    }
 }
 
 internal val SetBoundsFingerprint = method("SetBoundsFingerprint") {
@@ -503,7 +516,23 @@ internal val SeekbarBigBoardsUpdateFingerprint = method("SeekbarBigBoardsUpdateF
     returns("Z")
     params()
     literals(1L)
-    opcodeSequence(Opcode.SGET_OBJECT, Opcode.IF_EQ, Opcode.SGET_OBJECT, Opcode.IF_EQ, Opcode.SGET_OBJECT)
+    // YouTube 21.51 inserts `const/4 v3, 0` between the first `sget-object` and `if-eq`.
+    custom {
+        instructions.windowed(5).any {
+            it[0].opcode == Opcode.SGET_OBJECT &&
+                it[1].opcode == Opcode.IF_EQ &&
+                it[2].opcode == Opcode.SGET_OBJECT &&
+                it[3].opcode == Opcode.IF_EQ &&
+                it[4].opcode == Opcode.SGET_OBJECT
+        } || instructions.windowed(6).any {
+            it[0].opcode == Opcode.SGET_OBJECT &&
+                it[1].opcode == Opcode.CONST_4 &&
+                it[2].opcode == Opcode.IF_EQ &&
+                it[3].opcode == Opcode.SGET_OBJECT &&
+                it[4].opcode == Opcode.IF_EQ &&
+                it[5].opcode == Opcode.SGET_OBJECT
+        }
+    }
 }
 
 /**
@@ -538,13 +567,34 @@ internal val SeekbarBigBoardsUpdateLegacyFingerprint = method("SeekbarBigBoardsU
 internal val SeekbarBigBoardsScrubFingerprint = method("SeekbarBigBoardsScrubFingerprint") {
     inClass(seekbarBigBoardsScaleTypeClass)
     returns("V")
-    params("I", "J")
     opcode(Opcode.INVOKE_DIRECT)
-    calls { owner(SeekbarBigBoardsScaleTypeFingerprint.owner); params("J"); returns("V") }
+    custom {
+        val expectedCalleeParams = when {
+            parameterTypes == listOf("I", "J") -> listOf("J")
+            parameterTypes.size == 3 &&
+                parameterTypes[0] == "I" &&
+                parameterTypes[1].startsWith("L") &&
+                parameterTypes[2] == "J" -> listOf(parameterTypes[1], "J")
+            else -> return@custom false
+        }
+        instructions.any {
+            it.opcode == Opcode.INVOKE_DIRECT &&
+                it.methodRef?.let { ref ->
+                    ref.definingClass == owner &&
+                        ref.returnType == "V" &&
+                        ref.parameterTypes == expectedCalleeParams
+                } == true
+        }
+    }
 }
 
 internal val SeekbarBigBoardsScrubFingerprintMatch0 = SeekbarBigBoardsScrubFingerprint.point {
-    invoke(Opcode.INVOKE_DIRECT) { owner(SeekbarBigBoardsScrubFingerprint.owner); params("J"); returns("V") }
+    invoke(Opcode.INVOKE_DIRECT) { owner(SeekbarBigBoardsScrubFingerprint.owner); returns("V") }
+    where {
+        methodRef?.parameterTypes?.let {
+            it == listOf("J") || (it.size == 2 && it[0].startsWith("L") && it[1] == "J")
+        } == true
+    }
 }
 
 internal val ShortsDisableSeekbarThumbnailsFeatureFlagFingerprint = methods("ShortsDisableSeekbarThumbnailsFeatureFlagFingerprint") {

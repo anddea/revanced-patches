@@ -16,6 +16,7 @@ import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.literal
 import app.reseam.patch.dex.opcode
+import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.dex.stringValue
 import app.reseam.patch.method
 import app.reseam.patch.methods
@@ -35,7 +36,8 @@ private val audioSinkClass = classTarget("audioSinkFingerprint class") { audioSi
 internal val ApplySkipSilenceFingerprint = method("ApplySkipSilenceFingerprint") {
     inClass(audioSinkClass)
     returns("V")
-    params("J")
+    // YouTube 21.51 adds a boolean parameter to applyAudioProcessorPlaybackParameters.
+    custom { parameterTypes == listOf("J") || parameterTypes == listOf("J", "Z") }
     accesses { owner(audioSinkClass.descriptor) }
     opcode(Opcode.IGET_OBJECT, Opcode.IGET_BOOLEAN, Opcode.IPUT_BOOLEAN)
 }
@@ -71,7 +73,8 @@ internal val SetSkipSilenceEnabledFingerprint = method("SetSkipSilenceEnabledFin
 internal val SkipSilenceProcessorEnabledFingerprint = method("SkipSilenceProcessorEnabledFingerprint") {
     inClass(audioSinkClass)
     returns("V")
-    params("J")
+    // YouTube 21.51 adds a boolean parameter alongside J.
+    custom { parameterTypes == listOf("J") || parameterTypes == listOf("J", "Z") }
     accesses { owner(audioSinkClass.descriptor) }
     opcode(Opcode.IGET_BOOLEAN, Opcode.IPUT_BOOLEAN)
 }

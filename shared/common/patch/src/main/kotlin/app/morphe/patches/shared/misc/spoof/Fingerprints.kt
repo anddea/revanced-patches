@@ -43,7 +43,8 @@ internal val CuepointListFingerprint = method("CuepointListFingerprint") {
 
 val BuildInnerTubeProtoRequestUriFingerprint = methods("BuildInnerTubeProtoRequestUriFingerprint") {
     params()
-    strings("key", "asig")
+    // YouTube 21.51 omits the "key" query parameter literal here while keeping "youtubei/v1" and "asig".
+    strings("youtubei/v1", "asig")
     calls {
         owner($$"Landroid/net/Uri$Builder;")
         name("appendQueryParameter")
@@ -139,7 +140,8 @@ internal val CreateStreamingDataFingerprintMatch7 = CreateStreamingDataFingerpri
 }
 
 internal fun abrStateDataFingerprint(playerConfigClass: String) = method("abrStateDataFingerprint") {
-    returns("J")
+    // YouTube 21.51 returns DataSpec (an object) instead of a long.
+    custom { returnType == "J" || returnType.startsWith("L") }
     accesses { type(playerConfigClass) }
     accesses { owner(playerConfigClass) }
     strings("/videoplayback", "AbrStateDataSpec: Unexpected http body.")

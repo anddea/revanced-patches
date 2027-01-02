@@ -47,6 +47,7 @@ import app.morphe.patches.youtube.utils.playservice.is_21_07_or_greater
 import app.morphe.patches.youtube.utils.playservice.is_21_11_or_greater
 import app.morphe.patches.youtube.utils.playservice.versionCheckPatch
 import app.morphe.patches.youtube.utils.resourceid.darkBackground
+import app.morphe.patches.youtube.utils.resourceid.donationCompanion
 import app.morphe.patches.youtube.utils.resourceid.eduOverlayStub
 import app.morphe.patches.youtube.utils.resourceid.scrimOverlay
 import app.morphe.patches.youtube.utils.resourceid.sharedResourceIdPatch
@@ -255,11 +256,12 @@ val playerComponentsPatch = patch(PLAYER_COMPONENTS.title) {
         // endregion
 
         // region patch for hide crowdfunding box
-
-        crowdfundingBoxFingerprintMatch2.captureArgumentAs("crowdfundingBox", 1).before {
-            PlayerPatch.hideCrowdfundingBox(capture("crowdfundingBox"))
+        // YouTube 21.51 removes the donation_companion layout resource.
+        if (donationCompanion != -1L) {
+            crowdfundingBoxFingerprintMatch2.captureArgumentAs("crowdfundingBox", 1).before {
+                PlayerPatch.hideCrowdfundingBox(capture("crowdfundingBox"))
+            }
         }
-
         // endregion
 
         // region patch for hide double-tap overlay filter

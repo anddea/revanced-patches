@@ -437,7 +437,8 @@ val seekbarComponentsPatch = patch(SEEKBAR_COMPONENTS.title) {
         // Scale it to the video when it is shown.
         val seekMethod = checkNotNull(SeekbarBigBoardsScrubFingerprintMatch0.instruction.methodRef)
         SeekbarBigBoardsScrubFingerprint.points {
-            invokeDirect { owner(seekMethod.definingClass); name(seekMethod.name); params("J"); returns("V") }
+            invokeDirect { owner(seekMethod.definingClass); name(seekMethod.name); returns("V") }
+            where { methodRef?.proto == seekMethod.proto }
         }.all.last().previous { }.after {
             SeekbarThumbnailPreviewPatch.setBigBoardScale(thisObject.fieldOfType("Landroid/widget/ImageView;"))
         }

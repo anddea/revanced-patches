@@ -26,11 +26,13 @@ private const val ADD_ON_LAYOUT_CHANGE_LISTENER =
     "Landroid/view/View;->addOnLayoutChangeListener(Landroid/view/View${'$'}OnLayoutChangeListener;)V"
 
 internal val ToolbarLayoutFingerprint = method("ToolbarLayoutFingerprint") {
-    flags(AccessFlags.PROTECTED or AccessFlags.CONSTRUCTOR)
     literals(getResourceId(ResourceType.ID, "toolbar_container"))
     opcode(Opcode.CHECK_CAST)
+    // YouTube 21.51 makes the toolbar layout controller constructor PUBLIC instead of PROTECTED.
     custom {
-        info.accessFlags.toInt() == (AccessFlags.PROTECTED or AccessFlags.CONSTRUCTOR) &&
+        val flags = info.accessFlags.toInt()
+        (flags == (AccessFlags.PROTECTED or AccessFlags.CONSTRUCTOR) ||
+            flags == (AccessFlags.PUBLIC or AccessFlags.CONSTRUCTOR)) &&
                 instructions.any {
                     it.opcode == Opcode.CHECK_CAST &&
                             it.typeRef == "Lcom/google/android/apps/youtube/app/ui/actionbar/MainCollapsingToolbarLayout;"

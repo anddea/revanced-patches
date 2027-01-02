@@ -58,7 +58,10 @@ val pipStateHookPatch = patch {
         // YouTube 21.39: PiP entry method signature changed (returns Z); use the V2 fingerprint.
         val pipAllowedCheck =
             if (is_21_04_or_greater) {
-                if (is_21_45_or_greater) pipPlaybackModernV3FingerprintMatch2
+                if (is_21_45_or_greater) {
+                    if (pipPlaybackModernV3Fingerprint.all.isNotEmpty()) pipPlaybackModernV3FingerprintMatch2
+                    else pipPlaybackModernV4FingerprintMatch2
+                }
                 else if (pipPlaybackModernFingerprint.all.isNotEmpty()) pipPlaybackModernFingerprintMatch2
                 else pipPlaybackModernV2FingerprintMatch2
             } else pipPlaybackFingerprintMatch4

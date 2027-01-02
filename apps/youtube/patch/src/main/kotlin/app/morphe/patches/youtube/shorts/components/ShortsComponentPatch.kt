@@ -390,6 +390,15 @@ private val shortsNavigationBarMethods = methods("shortsNavigationBarMethods") {
     literals(bottomBarContainer)
 }
 
+// YouTube 21.51 extracts reading the bottom bar height into a private no-arg helper on the same fragment.
+private val shortsNavigationBarHeight2151Methods = methods("shortsNavigationBarHeight2151Methods") {
+    exactFlags(AccessFlags.PRIVATE or AccessFlags.FINAL)
+    returns("I")
+    params()
+    literals(bottomBarContainer)
+    calls { name("getHeight") }
+}
+
 internal val shortsNavigationBarPatch = patch {
     dependsOn(
         navigationBarHookPatch,
@@ -399,7 +408,13 @@ internal val shortsNavigationBarPatch = patch {
     execute {
         val methods = shortsNavigationBarMethods.all
         check(methods.isNotEmpty()) { "shortsNavigationBarPatch failed" }
-        methods.forEach {
+        val heightMethods = methods.filter {
+            it.points { invoke { name("getHeight") } }.all.isNotEmpty()
+        }.ifEmpty {
+            shortsNavigationBarHeight2151Methods.all
+        }
+        check(heightMethods.isNotEmpty()) { "shortsNavigationBarPatch height lookup failed" }
+        heightMethods.forEach {
             it.point { literal(bottomBarContainer) }
                 .next { invoke { name("getHeight") } }
                 .next { resultOf() }

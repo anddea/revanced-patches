@@ -90,21 +90,42 @@ internal val snackBarComponentsBytecodePatch = patch {
             .next { opcode(Opcode.SGET_OBJECT) }
             .field("darkThemeField")
 
+        val darkThemeType = darkThemeField.type
         BottomUiContainerThemeFingerprint.points {
             opcode(Opcode.SGET_OBJECT)
-            field { owner(darkThemeField.owner); name(darkThemeField.name); type(darkThemeField.type) }
+            field { owner(darkThemeField.owner); name(darkThemeField.name); type(darkThemeType) }
         }.forEach {
-            previous { opcode(Opcode.MOVE_RESULT_OBJECT) }
+            // YouTube 21.51 interleaves getContext() between reading the theme enum and loading darkTheme.
+            previous { invoke { returns(darkThemeType) } }
+                .next { opcode(Opcode.MOVE_RESULT_OBJECT) }
                 .captureAs("appTheme")
                 .next {
                     opcode(Opcode.SGET_OBJECT)
-                    field { owner(darkThemeField.owner); name(darkThemeField.name); type(darkThemeField.type) }
+                    field { owner(darkThemeField.owner); name(darkThemeField.name); type(darkThemeType) }
                 }
                 .captureAs("darkTheme")
                 .after {
-                    capture("appTheme").assign(
-                        SnackBarPatch.invertSnackBarThemeEnum(capture("appTheme"), capture("darkTheme"))
-                    )
+                    val app = capture("appTheme")
+                    val dark = capture("darkTheme")
+                    val inverted = SnackBarPatch.invertSnackBarThemeEnum(app, dark)
+                    // Keep appTheme typed as the concrete theme enum (never widened to Enum or nulled)
+                    // because YouTube 21.51+ reads its fields after the light/dark comparison.
+                    whenFalse(
+                        callStatic(
+                            "Ljava/util/Objects;",
+                            "equals",
+                            "(Ljava/lang/Object;Ljava/lang/Object;)Z",
+                            inverted,
+                            app,
+                        )
+                    ) {
+                        whenNull(inverted) {
+                            dark.assign(nullObject)
+                        }
+                        whenNotNull(inverted) {
+                            dark.assign(app)
+                        }
+                    }
                 }
         }
 

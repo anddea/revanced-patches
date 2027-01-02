@@ -52,6 +52,7 @@ import app.reseam.patch.dex.Method
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.descriptor
 import app.reseam.patch.dex.fieldRef
+import app.reseam.patch.dex.literal
 import app.reseam.patch.dex.methodRef
 import app.reseam.patch.dex.opcode
 import app.reseam.patch.dex.parameterTypes
@@ -247,7 +248,8 @@ internal val formatStreamModelConstructorFingerprint = method("formatStreamModel
         Opcode.IGET_WIDE,
         Opcode.IPUT_WIDE,
     )
-    literals(45374643L)
+    // YouTube 21.51 replaced feature flag 45374643 with 45900669.
+    custom { instructions.any { it.literal == 45374643L || it.literal == 45900669L } }
 }
 
 internal val formatStreamModelConstructorFingerprintMatch0 = formatStreamModelConstructorFingerprint.point {

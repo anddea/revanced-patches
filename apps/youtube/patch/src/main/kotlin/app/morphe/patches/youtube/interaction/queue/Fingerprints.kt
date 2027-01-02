@@ -6,6 +6,7 @@ package app.morphe.patches.youtube.interaction.queue
 import app.morphe.patches.shared.paramsLike
 import app.reseam.patch.classTarget
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.returnType
 import app.reseam.patch.field
 import app.reseam.patch.method
 import app.reseam.patch.point
@@ -18,7 +19,8 @@ internal val ActiveDevicesRequestFingerprint = method("ActiveDevicesRequestFinge
 }
 
 internal val ActiveDevicesSenderFingerprint = method("ActiveDevicesSenderFingerprint") {
-    returns(FUTURE)
+    // YouTube 21.51 turns the sender into a suspend function returning Object while still awaiting the ListenableFuture.
+    custom { returnType == FUTURE || returnType == "Ljava/lang/Object;" }
     hasParam("Ljava/lang/String;")
     calls(ActiveDevicesRequestFingerprint)
 }

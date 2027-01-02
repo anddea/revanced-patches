@@ -174,6 +174,8 @@ internal val PivotBarRendererListFingerprint = method("PivotBarRendererListFinge
     calls { owner("Ljava/lang/Class;"); name("isInstance"); params("Ljava/lang/Object;"); returns("Z") }
     callsMethod { parameterTypes.size == 1 && typeMatches(parameterTypes[0], "L") && typeMatches(returnType, "L") }
     custom {
+        // YouTube 21.51 also matches an unrelated creation view setup taking Android View.
+        if (parameterTypes[0].startsWith("Landroid/")) return@custom false
         fun accessesOwnObjectField(opcode: Opcode) = instructions.any {
             it.opcode == opcode &&
                     it.fieldRef?.let { field -> field.definingClass == owner && typeMatches(field.fieldType, "L") } == true

@@ -11,9 +11,12 @@
 package app.morphe.patches.youtube.utils.fix.padding
 
 import app.morphe.patches.shared.ANYWHERE
+import app.morphe.patches.shared.exactFlags
+import app.reseam.patch.dex.AccessFlags
 import app.reseam.patch.dex.Opcode
 import app.reseam.patch.dex.descriptor
 import app.reseam.patch.dex.methodRef
+import app.reseam.patch.dex.parameterTypes
 import app.reseam.patch.method
 import app.reseam.patch.methods
 import app.reseam.patch.point
@@ -52,7 +55,11 @@ internal val KeyboardHidesNavigationBarFeatureFlagFingerprintMatch0 = KeyboardHi
  */
 internal val PageBottomMarginFingerprint = method("PageBottomMarginFingerprint") {
     returns("V")
-    params("Landroid/graphics/Rect;")
+    // YouTube 21.51 adds a trailing boolean parameter for flag 45886095.
+    custom {
+        parameterTypes == listOf("Landroid/graphics/Rect;") ||
+            parameterTypes == listOf("Landroid/graphics/Rect;", "Z")
+    }
     calls { owner("Landroid/view/View;"); name("findFocus"); params(); returns("Landroid/view/View;") }
     calls { owner("Landroid/view/View;"); name("onCheckIsTextEditor"); params(); returns("Z") }
     accesses { owner("Landroid/graphics/Rect;"); name("bottom") }
@@ -92,7 +99,7 @@ internal val FeedListPaddingFingerprint = method("FeedListPaddingFingerprint") {
  * Sets the bottom padding of the list of a browse page laid out behind the navigation bar,
  * to the navigation bar height plus the bottom window inset, once the window insets are known.
  */
-internal val BrowseListBottomPaddingFingerprint = method("BrowseListBottomPaddingFingerprint") {
+internal val BrowseListBottomPaddingFingerprint = methods("BrowseListBottomPaddingFingerprint") {
     returns("V")
     params("Ljava/lang/Object;")
     calls { owner("Landroid/support/v7/widget/RecyclerView;"); name("getPaddingRight") }
@@ -101,7 +108,7 @@ internal val BrowseListBottomPaddingFingerprint = method("BrowseListBottomPaddin
     opcode(Opcode.IGET)
 }
 
-internal val BrowseListBottomPaddingFingerprintMatch2 = BrowseListBottomPaddingFingerprint.point {
+internal val BrowseListBottomPaddingFingerprintMatch2 = BrowseListBottomPaddingFingerprint.single().point {
     where { methodRef?.let { it.definingClass == "Landroid/support/v7/widget/RecyclerView;" && it.name == "getPaddingRight" } == true }
     then(within = 6) {
         opcode(Opcode.IGET)
@@ -110,4 +117,24 @@ internal val BrowseListBottomPaddingFingerprintMatch2 = BrowseListBottomPaddingF
     then(within = 6) {
         where { methodRef?.let { it.definingClass == "Landroid/support/v7/widget/RecyclerView;" && it.name == "setPadding" } == true }
     }
+}
+
+/**
+ * YouTube 21.51+ extracts the browse list bottom padding update into a static helper
+ * `(RecyclerView, int)V` called by both the inset consumer and the fragment layout setup.
+ */
+internal val BrowseListBottomPaddingHelperFingerprint = method("BrowseListBottomPaddingHelperFingerprint") {
+    exactFlags(AccessFlags.PUBLIC or AccessFlags.STATIC)
+    returns("V")
+    params("Landroid/support/v7/widget/RecyclerView;", "I")
+    calls { owner("Landroid/support/v7/widget/RecyclerView;"); name("getPaddingLeft"); params(); returns("I") }
+    calls { owner("Landroid/support/v7/widget/RecyclerView;"); name("getPaddingTop"); params(); returns("I") }
+    calls { owner("Landroid/support/v7/widget/RecyclerView;"); name("getPaddingRight"); params(); returns("I") }
+    calls { owner("Landroid/support/v7/widget/RecyclerView;"); name("setPadding"); params("I", "I", "I", "I"); returns("V") }
+}
+
+// Match setPadding directly so FixPagePaddingPatch's before-hook cannot invalidate the point
+// when NavigationBarComponentsPatch resolves this same target afterward.
+internal val BrowseListBottomPaddingHelperFingerprintMatch3 = BrowseListBottomPaddingHelperFingerprint.point {
+    where { methodRef?.let { it.definingClass == "Landroid/support/v7/widget/RecyclerView;" && it.name == "setPadding" } == true }
 }

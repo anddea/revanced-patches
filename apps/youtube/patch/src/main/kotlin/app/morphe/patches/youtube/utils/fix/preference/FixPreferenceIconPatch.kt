@@ -17,7 +17,9 @@ import app.reseam.patch.ValueRef
 import app.reseam.patch.addMethod
 import app.reseam.patch.after
 import app.reseam.patch.dex.Opcode
+import app.reseam.patch.dex.fieldRef
 import app.reseam.patch.dex.methodRef
+import app.reseam.patch.dex.opcode
 import app.reseam.patch.klass
 import app.reseam.patch.patch
 import app.reseam.patch.point
@@ -31,9 +33,16 @@ private const val PREFERENCE_GROUP = "Landroidx/preference/PreferenceGroup;"
  */
 internal fun addPreferenceScreenHook(hook: CodeScope.(screen: ValueRef) -> Unit) {
     val getPreferenceScreen = requireNotNull(PreferenceScreenSyntheticFingerprintMatch1.instruction.methodRef)
+    // 21.51 types getPreferenceScreen on the base fragment class while the runnable field holds the subclass.
+    val fragmentField = requireNotNull(
+        PreferenceScreenSyntheticFingerprint.method.instructions.firstOrNull {
+            it.opcode == Opcode.IGET_OBJECT &&
+                it.fieldRef?.definingClass == PreferenceScreenSyntheticFingerprint.owner
+        }?.fieldRef
+    )
     // 21.45+ reuses the fragment register and p0 before returning, and after {} reads p0 saved at entry.
     PreferenceScreenSyntheticFingerprint.after {
-        val screen = thisObject.fieldOfType(getPreferenceScreen.definingClass)
+        val screen = thisObject.fieldOfType(fragmentField.fieldType)
             .callVirtual(getPreferenceScreen.definingClass, getPreferenceScreen.name, getPreferenceScreen.proto)
         whenNotNull(screen) { hook(screen) }
     }

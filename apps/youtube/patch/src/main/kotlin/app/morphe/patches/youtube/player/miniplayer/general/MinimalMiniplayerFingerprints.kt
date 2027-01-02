@@ -31,7 +31,7 @@ private const val GET_LAYOUT_PARAMS =
 private const val SET_VISIBILITY = "Landroid/view/ViewGroup;->setVisibility(I)V"
 
 internal val MiniplayerOffscreenHandlerFingerprint = method("MiniplayerOffscreenHandlerFingerprint") {
-    inClass(classTarget("MiniplayerRectDragFieldsNameFingerprint class") { MiniplayerRectDragFieldsNameFingerprint.method.classDef })
+    inClass(miniplayerRectDragClass)
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returns("V")
     params("I", "I", "I", "I")

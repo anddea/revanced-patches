@@ -154,7 +154,8 @@ private fun PatchRuntime.hookLitho(isYouTubeMusic: Boolean) {
     // the looser ByteBuffer-field shape is only a fallback for
     // YouTube 21.39 / YouTube Music 9.40; on older versions it also matches unrelated classes.
     val protobufBufferLegacy = ProtobufBufferReferenceLegacyFingerprint.singleOrNone()
-        ?: ProtobufBufferReferenceLegacyByteBufferFingerprint
+        ?: ProtobufBufferReferenceLegacyByteBufferFingerprint.singleOrNone()
+        ?: ProtobufBufferReferenceLegacyCastByteBufferFingerprint
 
     if (!isYouTubeMusic) {
         // Legacy non-native buffer. Supported YT Music versions use the native Upb encode

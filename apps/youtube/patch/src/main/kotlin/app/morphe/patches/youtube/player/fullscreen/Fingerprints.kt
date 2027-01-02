@@ -42,8 +42,8 @@ internal val OpenVideosFullscreenPortraitFingerprint = method("OpenVideosFullscr
 
 internal val OpenVideosFullscreenPortraitFingerprintMatch1 = OpenVideosFullscreenPortraitFingerprint.point {
     opcode(Opcode.MOVE_RESULT) // Conditional check to modify.
-    // Open videos fullscreen portrait feature flag.
-    then(within = 6) { literal(45666112L) } // Cannot be more than 5.
+    // Open videos fullscreen portrait feature flag (distance increased to 7 in YouTube 21.51).
+    then(within = 8) { literal(45666112L) }
 }
 
 internal val OpenVideosFullscreenPortraitFingerprintMatch0 = OpenVideosFullscreenPortraitFingerprintMatch1.previous {
@@ -52,7 +52,7 @@ internal val OpenVideosFullscreenPortraitFingerprintMatch0 = OpenVideosFullscree
 
 internal val OpenVideosFullscreenPortraitFingerprintMatch2 = OpenVideosFullscreenPortraitFingerprint.point {
     opcode(Opcode.MOVE_RESULT)
-    then(within = 6) { literal(45666112L) }
+    then(within = 8) { literal(45666112L) }
     then(within = 11) { opcode(Opcode.MOVE_RESULT) }
 }
 

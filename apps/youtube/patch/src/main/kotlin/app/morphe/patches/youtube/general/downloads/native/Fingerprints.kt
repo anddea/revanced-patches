@@ -394,7 +394,13 @@ internal val OfflinePlayerResponseFingerprint = method("OfflinePlayerResponseFin
     exactFlags(AccessFlags.PUBLIC or AccessFlags.FINAL)
     returnsLike("L")
     paramsLike("L")
-    strings("Some error occurred when reading from the cache player response")
+    // YouTube 21.51 replaced the cache-read error string with the shared in-flight request message.
+    custom {
+        instructions.any {
+            it.stringValue == "Some error occurred when reading from the cache player response" ||
+                it.stringValue == "Shared in-flight offline player request did not complete for "
+        }
+    }
     calls {
         params("Ljava/lang/Object;", "Ljava/lang/Object;")
         returns("Lcom/google/common/util/concurrent/ListenableFuture;")
